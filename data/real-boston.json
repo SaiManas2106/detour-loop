@@ -1,0 +1,2427 @@
+[
+  {
+    "id": "293631",
+    "lift": "802",
+    "text": "Please use adjacent State Street Elevator 967.",
+    "header": "State Elevator 802 (Oak Grove platform to Forest Hills, Wonderland platforms) unavailable",
+    "created": 1549051333,
+    "modified": 1666290081,
+    "year": 2019,
+    "expected": [
+      "967"
+    ],
+    "reason": "The notice directs riders to the adjacent State Street elevator."
+  },
+  {
+    "id": "293731",
+    "lift": "861",
+    "text": "Riders looking to exit the Red Line at Central should exit at Kendall. Shuttle pick-up is located at Main St near station entrance for Alewife platform. Riders looking to board at Central should use shuttle service to Kendall. Shuttle pick-up is located on Mass Ave near Elevator 861. Please see an MBTA employee or access a station call box to request shuttle at both Central and Kendall.\r\n\r\nUnavailable Elevator:\r\nCentral Elevator 861 (Ashmont/Braintree platform to street)",
+    "header": "Central Elevator 861 (Ashmont/Braintree platform to street) is out of service through spring 2020 for replacement. Shuttle service available to/from Central and Kendall stations. Please see an MBTA employee or access a station call box for shuttle.",
+    "created": 1549118664,
+    "modified": 1585831145,
+    "year": 2019,
+    "expected": [],
+    "reason": "The only lift number identifies the closed elevator and a shuttle pickup landmark."
+  },
+  {
+    "id": "293732",
+    "lift": "821",
+    "text": "Please use Harvard Square Elevator 973 at end of upper busway (Brattle Square at Brattle and Mount Auburn Streets).",
+    "header": "Harvard Elevator 821 (Lobby to Harvard Square) is out of service through the end of 2019 to allow for this unit to be replaced.",
+    "created": 1549118770,
+    "modified": 1572503416,
+    "year": 2019,
+    "expected": [
+      "973"
+    ],
+    "reason": "Riders are directed to the elevator at the end of the upper busway."
+  },
+  {
+    "id": "332088",
+    "lift": "887",
+    "text": "If on the Blue Line, exit at Revere Beach and use the pedestrian bridge to cross over the tracks to board a Government-Center-bound train to return to Beachmont. If boarding, take a Government Center-bound train to Suffolk Downs. At Suffolk Downs, use the pedestrian bridge to cross over the tracks and board a Wonderland-bound train.",
+    "header": "Beachmont Elevator 887 (Wonderland platform to lobby) unavailable on Monday, September 16, due to maintenance",
+    "created": 1568296118,
+    "modified": 1568701801,
+    "year": 2019,
+    "expected": [],
+    "reason": "The directions use pedestrian bridges and train transfers."
+  },
+  {
+    "id": "332630",
+    "lift": "922",
+    "text": "If exiting, exit the train at Tufts Medical Center and switch to an Oak Grove-bound train. Exit at Chinatown using Chinatown Elevator 876. If boarding, take the Silver Line to Tufts Medical Center. Alternatively, if you are able, follow Washington Street for one-quarter of a mile to Downtown Crossing Elevator 892 (corner of Winter and Washington Streets).",
+    "header": "Chinatown Elevator 922 (Forest Hills platform to street) unavailable due to maintenance",
+    "created": 1568590044,
+    "modified": 1568595083,
+    "year": 2019,
+    "expected": [
+      "876",
+      "892"
+    ],
+    "reason": "Both the exit and the optional walk to another station name lifts."
+  },
+  {
+    "id": "332648",
+    "lift": "718",
+    "text": "If exiting the station, please use Assembly elevator 717 located at the opposite end of the platform. Take Assembly elevator 716 from the lobby to the entrance at Foley St.\r\nIf entering the station, please use Assembly elevator 716 located at the entrance at Foley St. Take elevator 717 from the lobby to the north end of the platform.",
+    "header": "Assembly Elevator 718 (Revolution Drive to unpaid lobby) unavailable due to maintenance",
+    "created": 1568623645,
+    "modified": 1568628924,
+    "year": 2019,
+    "expected": [
+      "717",
+      "716"
+    ],
+    "reason": "The exit and entrance directions use the same pair in reverse order."
+  },
+  {
+    "id": "332651",
+    "lift": "807",
+    "text": "Customers should use adjacent Quincy Adams Elevator 806.",
+    "header": "Quincy Adams Elevator 807 (Lobby to parking garage) unavailable due to maintenance",
+    "created": 1568628564,
+    "modified": 1568635523,
+    "year": 2019,
+    "expected": [
+      "806"
+    ],
+    "reason": "The adjacent Quincy Adams elevator is recommended."
+  },
+  {
+    "id": "332741",
+    "lift": "964",
+    "text": "If exiting, exit the Green Line at Copley and see station personnel or use the call box to request assistance. If boarding, see station personnel or use the call box at Arlington to request assistance.",
+    "header": "Arlington Elevator 964 (Lobby to street) unavailable due to maintenance",
+    "created": 1568658083,
+    "modified": 1568663963,
+    "year": 2019,
+    "expected": [],
+    "reason": "The notice directs riders to staff or a call box."
+  },
+  {
+    "id": "332815",
+    "lift": "844",
+    "text": "If exiting, exit the Orange Line at Forest Hills and see station personnel or use the call box to request assistance. If boarding, see station personnel or use the call box at Green Street to request assistance.",
+    "header": "Green Street Elevator 844 (Platform to paid lobby) unavailable due to maintenance",
+    "created": 1568673444,
+    "modified": 1568720963,
+    "year": 2019,
+    "expected": [],
+    "reason": "Staff and call boxes provide help at either station."
+  },
+  {
+    "id": "332846",
+    "lift": "924",
+    "text": "If exiting, use Aquarium Elevator 913 at the opposite end of the platform. If boarding, cross the Rose Kennedy Greenway and use the opposite Aquarium entrance at 200 State Street.",
+    "header": "Aquarium Elevator 924 (Wonderland platform to Atlantic Avenue lobby) unavailable due to maintenance",
+    "created": 1568708243,
+    "modified": 1568714365,
+    "year": 2019,
+    "expected": [
+      "913"
+    ],
+    "reason": "The exit names an elevator. The entrance number is a street address."
+  },
+  {
+    "id": "332866",
+    "lift": "885",
+    "text": "If exiting, exit the Blue Line at Wonderland and switch to a Government Center-bound train. Exit at Revere Beach using Revere Beach Elevator 884. If boarding, take Revere Beach Elevator 884 to Beachmont and switch to a Wonderland-bound train.",
+    "header": "Revere Beach Elevator 885 (Wonderland platform to lobby) unavailable due to maintenance",
+    "created": 1568718803,
+    "modified": 1568725887,
+    "year": 2019,
+    "expected": [
+      "884"
+    ],
+    "reason": "Both directions name the same elevator at Revere Beach."
+  },
+  {
+    "id": "332916",
+    "lift": "800",
+    "text": "Customers desiring elevator service to exit at Oak Grove must exit the train at Malden Center and see station personnel for further assistance. Customer desiring elevator service to enter the station should utilize the call box for further assistance. Alternatively, use Bus Routes 132, 136, or 137 to connect between Oak Grove and Malden Center.",
+    "header": "Oak Grove Elevator 800 (Busway, parking lot to lobby) unavailable due to maintenance",
+    "created": 1568722884,
+    "modified": 1568732363,
+    "year": 2019,
+    "expected": [],
+    "reason": "The numbers identify bus routes connecting the stations."
+  },
+  {
+    "id": "333107",
+    "lift": "876",
+    "text": "If exiting, exit the Orange Line at Tufts Medical Center. Take the elevators to the street. At the street, cross Washington Street to take the Silver Line to Chinatown. Alternatively, if you are able, exit at Downtown Crossing and follow Washington Street one-quarter of a mile south to Boylston and Essex Streets. \r\nIf boarding, use Chinatown Elevator 922 and take the Forest Hills-bound train to Tufts Medical Center. At Tufts, switch to an Oak Grove-bound train.",
+    "header": "Chinatown Elevator 876 (Oak Grove platform to street) unavailable due to maintenance",
+    "created": 1568807843,
+    "modified": 1568816363,
+    "year": 2019,
+    "expected": [
+      "922"
+    ],
+    "reason": "Only the boarding directions name an elevator by number."
+  },
+  {
+    "id": "333133",
+    "lift": "901",
+    "text": "To exit to the street or reach the platforms, customers can use South Station Elevator 918 in the lobby.",
+    "header": "South Station Elevator 901 (Ashmont/Braintree platform to lobby, Airport/Design Center platform) unavailable due to maintenance",
+    "created": 1568811683,
+    "modified": 1568820804,
+    "year": 2019,
+    "expected": [
+      "918"
+    ],
+    "reason": "The lobby elevator serves the street and platforms."
+  },
+  {
+    "id": "333148",
+    "lift": "823",
+    "text": "Use Elevs 978 & 804 at street to go btwn Green Line platforms.",
+    "header": "Park Street Elevator 823 (Green Line underpass to Copley & West platform) unavailable due to maintenance",
+    "created": 1568818045,
+    "modified": 1568818764,
+    "year": 2019,
+    "expected": [
+      "978",
+      "804"
+    ],
+    "reason": "The abbreviated plural names both lifts for the transfer."
+  },
+  {
+    "id": "333227",
+    "lift": "896",
+    "text": "Customers coming from South Station or JFK/UMass should use the Red Line. \r\nFor customers coming from the Old Colony Lines, please contact the conductor to arrange a stop at Braintree. At Braintree, customers may transfer to the Red Line for Alewife-bound service to Quincy Center. Please contact station personnel for assistance.",
+    "header": "Quincy Center Elevator 896 (Commuter Rail platform to lobby) unavailable due to maintenance",
+    "created": 1568845283,
+    "modified": 1568890975,
+    "year": 2019,
+    "expected": [],
+    "reason": "The detour involves a conductor and a Red Line transfer."
+  },
+  {
+    "id": "333254",
+    "lift": "852",
+    "text": "If exiting, exit the Orange Line at Back Bay and see station personnel or use the call box to request assistance. If boarding, see station personnel or use the call box at Massachusetts Avenue to request assistance.",
+    "header": "Massachusetts Avenue Elevator 852 (Platform to paid lobby) unavailable due to maintenance",
+    "created": 1568857764,
+    "modified": 1568860765,
+    "year": 2019,
+    "expected": [],
+    "reason": "Riders are directed to staff or the call box."
+  },
+  {
+    "id": "333421",
+    "lift": "972",
+    "text": "Customers desiring elevator access to exit the station on the inbound side must continue to Copley or Arlington and transfer to outbound service back to Kenmore. Customers desiring inbound service can use the outbound elevator and take the C- or D-Line one stop and transfer back to inbound service. Please see station personnel for assistance.",
+    "header": "Kenmore Elevator 972 (Park Street & North platform to lobby, busway) unavailable due to maintenance",
+    "created": 1568926643,
+    "modified": 1568929523,
+    "year": 2019,
+    "expected": [],
+    "reason": "The outbound elevator is unnamed."
+  },
+  {
+    "id": "333493",
+    "lift": "940",
+    "text": "Please use Courthouse Elevator 939 to exit/enter Courthouse. This elevator is located on the opposite side of the lobby. At the street, cross Seaport Boulevard to use Courthouse Elevator 939.",
+    "header": "Courthouse Elevator 940 (Lobby to Seaport Boulevard, Fan Pier Boulevard) unavailable due to maintenance",
+    "created": 1568979563,
+    "modified": 1568980644,
+    "year": 2019,
+    "expected": [
+      "939"
+    ],
+    "reason": "The same opposite-side elevator serves both directions."
+  },
+  {
+    "id": "333512",
+    "lift": "908",
+    "text": "If exiting the Green Line, take elevator 906 down, then elevator 905 up, and elevator 904 to the exit.\r\nIf boarding use the Orange Line lobby at Congress Street.",
+    "header": "Haymarket Elevator 908 (Green Line lobby to busway, Sudbury Street, New Chardon Street) unavailable due to maintenance",
+    "created": 1568986045,
+    "modified": 1568992763,
+    "year": 2019,
+    "expected": [
+      "906",
+      "905",
+      "904"
+    ],
+    "reason": "The Green Line exit calls for three consecutive lifts."
+  },
+  {
+    "id": "333523",
+    "lift": "841",
+    "text": "Please contact station personnel or conductor for assistance. For inbound commuter rail riders, please disembark at Back Bay and return to Forest Hills via the Orange Line.\r\n\r\nFor outbound customers, please take the Orange Line to Back Bay and board the commuter rail at Back Bay. Please contact station personnel for assistance.",
+    "header": "Forest Hills Elevator 841 (Commuter Rail platform to lobby) unavailable on Tue Sep 24 due to maintenance.",
+    "created": 1568993357,
+    "modified": 1569393001,
+    "year": 2019,
+    "expected": [],
+    "reason": "The directions use staff assistance and a Back Bay transfer."
+  },
+  {
+    "id": "333524",
+    "lift": "861",
+    "text": "If exiting at Central Square, exit the Red Line at Harvard Square and take the Route 1 bus service to Central Square. Alternatively, exit at Kendall, take an Alewife-bound train to Central Square, and exit using Central Square Elevator 860. If boarding at Central Square, cross the street and take Elevator 860 to the Alewife-bound platform. Take the Red Line to Harvard Square and switch to an Ashmont-/Braintree-bound train.",
+    "header": "Central Elevator 861 (Ashmont/Braintree platform to street) unavailable on Mon Oct 14 due to maintenance.",
+    "created": 1568993426,
+    "modified": 1569425715,
+    "year": 2019,
+    "expected": [
+      "860"
+    ],
+    "reason": "The optional return trip and the boarding route use the same lift. The other number is a bus route."
+  },
+  {
+    "id": "333525",
+    "lift": "948",
+    "text": "Use Kenmore Elevator 972 at the Kenmore busway.",
+    "header": "Kenmore Elevator 948 (Lobby to Commonwealth Avenue) unavailable on Wed Sep 25 due to maintenance.",
+    "created": 1568993551,
+    "modified": 1569479401,
+    "year": 2019,
+    "expected": [
+      "972"
+    ],
+    "reason": "The busway elevator is named directly."
+  },
+  {
+    "id": "333844",
+    "lift": "702",
+    "text": "Please use elevator 701 or 703.",
+    "header": "Wonderland Elevator 702 (Main lobby to garage) unavailable due to maintenance",
+    "created": 1569145643,
+    "modified": 1569162444,
+    "year": 2019,
+    "expected": [
+      "701",
+      "703"
+    ],
+    "reason": "Either of two numbered elevators is offered."
+  },
+  {
+    "id": "333908",
+    "lift": "865",
+    "text": "If exiting, exit the train and at the opposite side of the platform, wait for an Oak Grove train to arrive. Cross through the train to the opposite platform and use Wellington Elevator 864 to reach lobby.\r\nIf boarding, please use Wellington Elevator 864 to the Oak Grove-bound platform and cross to the Forest Hills platform through an Oak Grove train.",
+    "header": "Wellington Elevator 865 (Forest Hills platform to lobby) unavailable due to maintenance",
+    "created": 1569188843,
+    "modified": 1569196163,
+    "year": 2019,
+    "expected": [
+      "864"
+    ],
+    "reason": "Both directions use the same Wellington elevator."
+  },
+  {
+    "id": "334037",
+    "lift": "866",
+    "text": "If exiting at Kendall, exit the Red Line at Harvard Square, take an Ashmont-/Braintree-bound Red Line train to Kendall, and exit using Kendall Elevator 863. If boarding at Kendall, cross street and use Kendall Elevator 863 to board an Ashmont-/Braintree-bound train to Charles/MGH. At Charles/MGH, board an Alewife-bound Red Line train.",
+    "header": "Kendall/MIT Elevator 866 (Alewife platform to street) unavailable due to maintenance",
+    "created": 1569267443,
+    "modified": 1569274045,
+    "year": 2019,
+    "expected": [
+      "863"
+    ],
+    "reason": "Both directions use the same Kendall elevator."
+  },
+  {
+    "id": "334162",
+    "lift": "817",
+    "text": "If exiting at Davis Square, exit the Red Line at Harvard Square and take the Route 96 bus service to Davis Square or ask station personnel for assistance. If boarding at Davis Square, take the Route 96 bus service to Harvard Square and board the Red Line.",
+    "header": "Davis Elevator 817 (Lobby to College Avenue) unavailable due to maintenance",
+    "created": 1569327923,
+    "modified": 1569330323,
+    "year": 2019,
+    "expected": [],
+    "reason": "The number is a bus route to Harvard Square."
+  },
+  {
+    "id": "334204",
+    "lift": "804",
+    "text": "Use Park St Elev 892 @ Winter & Washington Sts or Elev 978 on Boston Common.",
+    "header": "Park Street Elevator 804 (Government Center & North lobby to Tremont Street, Winter Street) unavailable due to maintenance",
+    "created": 1569340163,
+    "modified": 1569342326,
+    "year": 2019,
+    "expected": [
+      "892",
+      "978"
+    ],
+    "reason": "Two abbreviated elevator names give alternative routes."
+  },
+  {
+    "id": "334272",
+    "lift": "813",
+    "text": "Use Elevator 961 at the opposite end of the platform/lobby.",
+    "header": "Alewife Elevator 813 (Platform to main lobby) unavailable due to maintenance",
+    "created": 1569364163,
+    "modified": 1569382643,
+    "year": 2019,
+    "expected": [
+      "961"
+    ],
+    "reason": "The opposite end of the platform or lobby has the recommended lift."
+  },
+  {
+    "id": "334313",
+    "lift": "810",
+    "text": "Use Bus Routes 210, 211, 212, or 215 for connections between Quincy Center and North Quincy.",
+    "header": "Quincy Center Elevator 810 (Red Line platform to lobby) unavailable due to maintenance",
+    "created": 1569410243,
+    "modified": 1569413963,
+    "year": 2019,
+    "expected": [],
+    "reason": "All numbers are bus routes."
+  },
+  {
+    "id": "334388",
+    "lift": "860",
+    "text": "If exiting at Central Square, exit the Red Line at Harvard Square, switch to an Ashmont-/Braintree-bound train, and exit at Central Square. If boarding at Central Square, take the Route 1 bus service to Harvard Square and board the Red Line.",
+    "header": "Central Elevator 860 (Alewife platform to street) unavailable on Mon Oct 14 due to maintenance",
+    "created": 1569425771,
+    "modified": 1571121016,
+    "year": 2019,
+    "expected": [],
+    "reason": "The number refers to a bus service."
+  },
+  {
+    "id": "334512",
+    "lift": "927",
+    "text": "If exiting, use South Station Elevator 919 up to the P1 Level of the Silver Line. Take South Station Elevator 918 up to the lobby. \r\nIf boarding, use South Station Elevator 918 to the P1 level of the Silver Line. Take South Station Elevator 919 to the Red Line P2 Alewife platform.",
+    "header": "South Station Elevator 927 (South Station platform to Alewife platform) unavailable due to maintenance",
+    "created": 1569496763,
+    "modified": 1569499285,
+    "year": 2019,
+    "expected": [
+      "919",
+      "918"
+    ],
+    "reason": "Both directions use the same two lifts. P1 and P2 identify levels."
+  },
+  {
+    "id": "334517",
+    "lift": "858",
+    "text": "If exiting, exit the Orange Line at Back Bay and see station personnel or use the call box to request assistance. If boarding, see station personnel or use the call box at Tufts Medical Center to request assistance. Alternatively, travel to nearby Chinatown Station.",
+    "header": "Tufts Medical Center Elevator 858 (Oak Grove platform to Washington Street lobby) unavailable due to maintenance",
+    "created": 1569498083,
+    "modified": 1569505043,
+    "year": 2019,
+    "expected": [],
+    "reason": "The alternatives are staff assistance or travel to Chinatown."
+  },
+  {
+    "id": "334573",
+    "lift": "815",
+    "text": "Please use the adjacent Alewife Elevator 814.",
+    "header": "Alewife Elevator 815 (Main lobby to parking garage) is unavailable while it is being replaced.",
+    "created": 1569512874,
+    "modified": 1603978754,
+    "year": 2019,
+    "expected": [
+      "814"
+    ],
+    "reason": "The notice recommends an adjacent Alewife lift."
+  },
+  {
+    "id": "334642",
+    "lift": "976",
+    "text": "Customers desiring to enter the station for inbound service must use the outbound elevator, utilize the B-, C-, or D-Line service to Kenmore, and then transfer to inbound service. Customers desiring to exit on the inbound side must continue to Arlington and transfer to outbound service back to Copley.",
+    "header": "Copley Elevator 976 (Park Street & North lobby to street) unavailable due to maintenance",
+    "created": 1569534804,
+    "modified": 1569544403,
+    "year": 2019,
+    "expected": [],
+    "reason": "The outbound elevator has no stated number."
+  },
+  {
+    "id": "335154",
+    "lift": "978",
+    "text": "Use Elevator 804 for Red/Green Line lobby to street level.",
+    "header": "Park Street Elevator 978 (Copley & West platform to street) unavailable due to maintenance",
+    "created": 1569840684,
+    "modified": 1569843803,
+    "year": 2019,
+    "expected": [
+      "804"
+    ],
+    "reason": "The lobby to street route names a lift."
+  },
+  {
+    "id": "335193",
+    "lift": "982",
+    "text": "Please use adjacent Porter Square Elevator 985 to reach the street or the lobby.",
+    "header": "Porter Elevator 982 (Lobby to street) unavailable due to maintenance",
+    "created": 1569848003,
+    "modified": 1569853644,
+    "year": 2019,
+    "expected": [
+      "985"
+    ],
+    "reason": "An adjacent Porter Square lift serves the lobby and street."
+  },
+  {
+    "id": "335197",
+    "lift": "868",
+    "text": "Customers desiring elevator service at Broadway must continue to Andrew and see station personnel for further assistance. Customers desiring elevator service to enter the station should use the call box for further assistance.",
+    "header": "Broadway Elevator 868 (Lobby to street) unavailable due to maintenance",
+    "created": 1569848843,
+    "modified": 1569850644,
+    "year": 2019,
+    "expected": [],
+    "reason": "The detour uses staff at Andrew or a call box."
+  },
+  {
+    "id": "335233",
+    "lift": "923",
+    "text": "Please use Aquarium Elevator 914 at the opposite end of the platform.",
+    "header": "Aquarium Elevator 923 (Bowdoin platform to Atlantic Avenue lobby) unavailable due to maintenance",
+    "created": 1569868643,
+    "modified": 1569872363,
+    "year": 2019,
+    "expected": [
+      "914"
+    ],
+    "reason": "The Aquarium lift at the opposite end is recommended."
+  },
+  {
+    "id": "335341",
+    "lift": "831",
+    "text": "If exiting the station, take the Red Line to JFK/UMass via a Braintree-bound train and use JFK/UMass Elevator 830. For customers coming from Ashmont, continue on the Red Line to Andrew. At Andrew, take a Braintree-bound train to JFK/UMass and use JFK/UMass Elevator 830.\r\nIf boarding, take an Alewife-bound train to Andrew. At Andrew, board an Ashmont-bound train.",
+    "header": "JFK/UMass Elevator 831 (Ashmont branch platform to lobby) unavailable due to maintenance",
+    "created": 1569928403,
+    "modified": 1569933203,
+    "year": 2019,
+    "expected": [
+      "830"
+    ],
+    "reason": "Both exit routes name the same JFK/UMass lift."
+  },
+  {
+    "id": "335500",
+    "lift": "720",
+    "text": "Please use adjacent Government Center Elevator 721.",
+    "header": "Government Center Elevator 720 (Green Line platform to street) unavailable due to maintenance",
+    "created": 1569965004,
+    "modified": 1569967763,
+    "year": 2019,
+    "expected": [
+      "721"
+    ],
+    "reason": "The adjacent Government Center lift is named."
+  },
+  {
+    "id": "335802",
+    "lift": "955",
+    "text": "To go from the Bowdoin platform to the mezzanine, take Airport Elevator 932 to Airport Elevator 931 to Wonderland or exit to Athletic Field.",
+    "header": "Airport Elevator 955 (Bremen Street to unpaid mezzanine) unavailable due to maintenance",
+    "created": 1570112963,
+    "modified": 1570116563,
+    "year": 2019,
+    "expected": [
+      "932",
+      "931"
+    ],
+    "reason": "Both Airport lifts appear in the route to the mezzanine."
+  },
+  {
+    "id": "335925",
+    "lift": "934",
+    "text": "Customers desiring elevator access to the viaduct are asked to take the Route 7 bus service from South Station.",
+    "header": "World Trade Center Elevator 934 (Lobby to World Trade Center Avenue) unavailable due to maintenance",
+    "created": 1570165764,
+    "modified": 1570168643,
+    "year": 2019,
+    "expected": [],
+    "reason": "The number is a bus route."
+  },
+  {
+    "id": "335954",
+    "lift": "876",
+    "text": "Chinatown Station is closed from 8:45 PM on Friday, October 4, until end of service on Sunday, October 6. There is no elevator access at the station.",
+    "header": "Chinatown Elevator 876 (Oak Grove platform to street) unavailable from 8:45 PM on Friday, October 4, through Sunday, October 6, due to the Orange Line weekend diversion. Learn more: mbta.com/OLwork",
+    "created": 1570188791,
+    "modified": 1570429816,
+    "year": 2019,
+    "expected": [],
+    "reason": "The dates and times describe a station closure."
+  },
+  {
+    "id": "335965",
+    "lift": "909",
+    "text": "If exiting, travel along the Green Line platform to reach the main station lobby. Once there, pass through the fare gates. Turn right to use North Station Elevator 912 (lobby to Haverhill Street and Causeway Street) located adjacent to the fare gates. Alternatively, continue down the passageway towards the Commuter Rail to reach North Station Elevator 731 (passageway to Commuter Rail and TD Garden). \r\n\r\nIf boarding, travel one-tenth of a mile down Canal or Beverly Streets to the North Station entrances on Causeway Street.",
+    "header": "North Station Elevator 909 (Orange Line, Green Line lobby to Valenti Way) unavailable from 8:45 PM on Friday, October 4, through Sunday, October 6, due to the Orange Line weekend diversion. Learn more at: mbta.com/OLwork",
+    "created": 1570190312,
+    "modified": 1570429816,
+    "year": 2019,
+    "expected": [
+      "912",
+      "731"
+    ],
+    "reason": "Riders can turn toward the fare gates or continue down the passageway to another lift."
+  },
+  {
+    "id": "335966",
+    "lift": "911",
+    "text": "The Orange Line at North Station will be closed from 8:45 PM on Friday, October 4, through Sunday, October 6. There will be no elevator access to the Orange Line at North Station. \r\n\r\nIf on the Green Line or Commuter Rail, please use North Station Elevator 731 (Passageway to Causeway St), Elevator 732 (Passageway to Commuter Rail and TD Garden), Elevator 910 (Lobby to Inbound Green Line Platform), Elevator 912 (Lobby to Causeway Street), or Elevator 941 (Lobby to Commuter Rail, TD Garden).",
+    "header": "North Station Elevator 911 (Oak Grove platform to paid lobby) unavailable from 8:45 PM on Friday, October 4, through Sunday, October 6, due to the Orange Line weekend diversion. Learn more at: mbta.com/OLwork",
+    "created": 1570190424,
+    "modified": 1570429816,
+    "year": 2019,
+    "expected": [
+      "731",
+      "732",
+      "910",
+      "912",
+      "941"
+    ],
+    "reason": "The list offers five lifts for Green Line or commuter rail riders despite the Orange Line closure."
+  },
+  {
+    "id": "335968",
+    "lift": "903",
+    "text": "The Orange Line at Haymarket will be closed from 8:45 PM on Friday, October 4, through Sunday, October 6. There will be no elevator access to the Orange Line at Haymarket. \r\n\r\nIf on the Green Line, please use Haymarket Elevator 908 (Green Line lobby to busway, Sudbury Street, & New Chardon Street).",
+    "header": "Haymarket Elevator 903 (Oak Grove platform to Congress Street lobby) unavailable from 8:45 PM on Friday, October 4, through Sunday, October 6, due to the Orange Line weekend diversion. Learn more at: mbta.com/OLwork",
+    "created": 1570190737,
+    "modified": 1570429816,
+    "year": 2019,
+    "expected": [
+      "908"
+    ],
+    "reason": "The Green Line option names one lift despite the Orange Line closure."
+  },
+  {
+    "id": "335982",
+    "lift": "802",
+    "text": "The Orange Line at State Street will be closed from 8:45 PM on Friday, October 4, through Sunday, October 6. There will be no elevator access to the Orange Line at State Street. \r\n\r\nIf on the Blue Line, please use State Street Elevator 974 (Bowdoin platform to Congress St, State St) and Elevator 975 (Wonderland platform to Congress St, Exchange Place).",
+    "header": "State Elevator 802 (Oak Grove platform to Forest Hills, Wonderland platforms) unavailable from 8:45 PM on Friday, October 4, through Sunday, October 6, due to the Orange Line weekend diversion. Learn more at: mbta.com/OLwork",
+    "created": 1570193895,
+    "modified": 1570429816,
+    "year": 2019,
+    "expected": [
+      "974",
+      "975"
+    ],
+    "reason": "The Blue Line directions name two lifts. The other numbers describe the closure window."
+  },
+  {
+    "id": "335985",
+    "lift": "998",
+    "text": "If exiting the Red Line, please use Elevator 869 (Alewife platform to Summer Street Concourse). From the concourse, use the elevator located through the glass doors and to the left of the MBTA's CharlieCard Store. This elevator will take you to the lobby of 101 Arch Street, located off of Summer Street. \r\n\r\nIf boarding the Red Line, travel to 101 Arch Street and take the elevator in the back left corner of the lobby to the Summer Street Concourse. From the concourse, use Elevator 869 to access the Alewife platform. \r\n\r\nAlternatively, the elevator located within Roche Bros. can be used to access the Summer Street Concourse at Downtown Crossing.",
+    "header": "Downtown Crossing Elevator 998 (Oak Grove Platform to Red Line Alewife Platform) unavailable from 8:45 PM on Friday, October 4, through Sunday, October 6, due to the Orange Line weekend diversion. Learn more at: mbta.com/OLwork",
+    "created": 1570194250,
+    "modified": 1570429816,
+    "year": 2019,
+    "expected": [
+      "869"
+    ],
+    "reason": "The same numbered platform lift appears twice. Arch Street has a street number and the other lifts are unnamed."
+  },
+  {
+    "id": "335993",
+    "lift": "891",
+    "text": "The Orange Line at Downtown Crossing is closed from 8:45 PM on Friday, October 4, through Sunday, October 6. There will be no elevator access to the Orange Line side of Downtown Crossing.\r\n\r\nIf exiting the Red Line - Alewife platform, please use Elevator 869 (Alewife platform to Summer Street Concourse). From the concourse, use the elevator located through the glass doors and to the left of the MBTA's CharlieCard Store. This elevator will take you to the lobby of 101 Arch Street, located off of Summer Street. \r\n\r\nIf boarding the Red Line to Alewife, travel to 101 Arch Street and take the elevator in the back left corner of the lobby to the Summer Street Concourse. From the concourse, use Elevator 869 to access the Alewife platform.",
+    "header": "Downtown Crossing Elevator 891 (Oak Grove platform to Franklin Street) unavailable from 8:45 PM on Friday, October 4, through Sunday, October 6 due to the Orange Line weekend diversion. Learn more at: mbta.com/OLwork",
+    "created": 1570197479,
+    "modified": 1570429816,
+    "year": 2019,
+    "expected": [
+      "869"
+    ],
+    "reason": "The Red Line directions name one lift. Other numbers describe an address and closure times."
+  },
+  {
+    "id": "335995",
+    "lift": "892",
+    "text": "The Orange Line at Downtown Crossing is closed from 8:45 PM on Friday, October 4, through Sunday, October 6. There will be no elevator access to the Orange Line side of Downtown Crossing. The Winter Street Concourse connecting Downtown Crossing to Park Street will be closed.\r\n\r\nFor access to Washington St & Winter St, please use the Red Line at Park Street to use Elevator 979 (Red Line center platform to Copley & West Platform), Elevator 808 (Red Line center platform to Government Center & North), Elevator 978 (Copley & West platform to street), Elevator 804 (Government Center & North lobby to Tremont Street, Winter Street).",
+    "header": "Downtown Crossing Elevator 892 (Forest Hills platform to Washington Street, Winter Street) unavailable from 8:45 PM on Friday, October 4, through Sunday, October 6 due to the Orange Line weekend diversion. Learn more at: mbta.com/OLwork",
+    "created": 1570198152,
+    "modified": 1570429816,
+    "year": 2019,
+    "expected": [
+      "979",
+      "808",
+      "978",
+      "804"
+    ],
+    "reason": "The Park Street detour names four elevators for access to the street."
+  },
+  {
+    "id": "336040",
+    "lift": "985",
+    "text": "Please use nearby Porter Square Elevator 982 to access the lobby or street.",
+    "header": "Porter Elevator 985 (Lobby to street) unavailable due to maintenance",
+    "created": 1570214603,
+    "modified": 1570220723,
+    "year": 2019,
+    "expected": [
+      "982"
+    ],
+    "reason": "The nearby Porter Square lift serves the lobby or street."
+  },
+  {
+    "id": "336398",
+    "lift": "904",
+    "text": "If exiting, take elevator 905, then turn right to reach Haymarket Elevator 906. Take 906 to the sub level, exit fare gates, and use elevator 908 to exit to the street. \r\nIf boarding, use Haymarket Elevator 903 to the Oak Grove platform, then 907 to cross under the Orange Line tracks, then 905 to reach the platform.",
+    "header": "Haymarket Elevator 904 (Forest Hills platform to Congress Street lobby) unavailable due to maintenance",
+    "created": 1570445673,
+    "modified": 1570451194,
+    "year": 2019,
+    "expected": [
+      "905",
+      "906",
+      "908",
+      "903",
+      "907"
+    ],
+    "reason": "Both routes include numbered steps, including the bare number for the underpass lift."
+  },
+  {
+    "id": "336449",
+    "lift": "905",
+    "text": "If exiting, please use Haymarket Elevator 904 to go up to the lobby at Congress Street. If you are transferring to the Green Line, take Haymarket Elevator 904 up to the lobby. At the lobby, take Haymarket Elevator 903 down to the Oak Grove platform. Exit to the right and travel to the end of the platform to use Haymarket Elevator 907 to cross under the Orange Line tracks. Upon exiting Haymarket Elevator 907, turn right and proceed to Haymarket Elevator 906 to reach the Green Line platform.",
+    "header": "Haymarket Elevator 905 (Underpass to Forest Hills platform) unavailable due to maintenance",
+    "created": 1570456353,
+    "modified": 1570457313,
+    "year": 2019,
+    "expected": [
+      "904",
+      "903",
+      "907",
+      "906"
+    ],
+    "reason": "The transfer adds three lifts after the initial trip to the lobby."
+  },
+  {
+    "id": "336544",
+    "lift": "949",
+    "text": "If exiting the station, use South Station Elevator 926 on the opposite side of the lobby or go up the ramp to use the commuter rail elevator. The commuter rail elevator is located 200 feet down a hall that starts at the stairs and escalators to the commuter rail, next to the Shoe & Key shop. \r\nIf entering the station, cross Atlantic Avenue to reach South Station Elevator 926 or go into the commuter rail lobby and use the elevator near the information desk.",
+    "header": "South Station Elevator 949 (Lobby to Dewey Square) unavailable due to maintenance",
+    "created": 1570491633,
+    "modified": 1570494274,
+    "year": 2019,
+    "expected": [
+      "926"
+    ],
+    "reason": "The lobby lift is named twice. The commuter rail lift is unnamed and its distance is given in feet."
+  },
+  {
+    "id": "337027",
+    "lift": "903",
+    "text": "If exiting the station, take elevator 906, turn right, and take elevator 905 to the Oak Grove platform. \r\nIf boarding from the street, use Elevator 904 to the Forest Hills platform, then elevators 905 and 906 to cross under the Orange Line tracks.",
+    "header": "Haymarket Elevator 903 (Oak Grove platform to Congress Street lobby) unavailable due to maintenance",
+    "created": 1570718433,
+    "modified": 1570720234,
+    "year": 2019,
+    "expected": [
+      "906",
+      "905",
+      "904"
+    ],
+    "reason": "The two lifts used to exit also serve boarding after a third lift from the street."
+  },
+  {
+    "id": "337143",
+    "lift": "892",
+    "text": "If exiting, travel down the Winter Street Concourse. Take Park Street Elevator 804 on your left to the street. \r\nIf boarding, take Park Street Elevator 804 (located at the intersection of Winter Street and Tremont Street) down to the lobby. Take a right and travel down the Winter Street Concourse.",
+    "header": "Downtown Crossing Elevator 892 (Forest Hills platform to Washington Street, Winter Street) unavailable due to maintenance",
+    "created": 1570784313,
+    "modified": 1570787913,
+    "year": 2019,
+    "expected": [
+      "804"
+    ],
+    "reason": "The same Park Street lift serves both routes along the concourse."
+  },
+  {
+    "id": "337387",
+    "lift": "711",
+    "text": "Use elevator 710.",
+    "header": "Wonderland Elevator 711 (Ocean Avenue to pedestrian plaza) unavailable due to maintenance",
+    "created": 1570870593,
+    "modified": 1570898433,
+    "year": 2019,
+    "expected": [
+      "710"
+    ],
+    "reason": "A single alternate lift is named."
+  },
+  {
+    "id": "337464",
+    "lift": "979",
+    "text": "Use Elevator 808 at end of Red Line platform connecting to lobby.",
+    "header": "Park Street Elevator 979 (Red Line center platform to Copley & West platform) unavailable due to maintenance",
+    "created": 1570915713,
+    "modified": 1570919554,
+    "year": 2019,
+    "expected": [
+      "808"
+    ],
+    "reason": "The recommended lift connects the platform to the lobby."
+  },
+  {
+    "id": "337611",
+    "lift": "881",
+    "text": "If exiting, please exit the train on the left (Forest Hills-bound platform) to access Sullivan Square Elevator 840. \r\nIf boarding, please use Sullivan Square Elevator 840 to the Forest Hills-bound platform. As you exit the elevator at the platform level, turn right to board an Oak Grove-bound train.",
+    "header": "Sullivan Square Elevator 881 (Lobby to Oak Grove platform) unavailable due to maintenance",
+    "created": 1571028273,
+    "modified": 1571048553,
+    "year": 2019,
+    "expected": [
+      "840"
+    ],
+    "reason": "The Forest Hills platform lift serves both directions."
+  },
+  {
+    "id": "337623",
+    "lift": "733",
+    "text": "If exiting, use Wollaston Elevator 734 (platform to Newport Ave lobby).Â  Proceed up the passageway ramp to the parking lot lobby.If boarding, proceed down the passageway from to the Newport Ave lobby and use Wollaston Elevator 734 (Newport Ave lobby to platform).",
+    "header": "Wollaston Elevator 733 (Parking lot lobby to pedestrian bridge) unavailable from Tue Oct 15 through Wed Oct 16 due to maintenance.",
+    "created": 1571047605,
+    "modified": 1571293816,
+    "year": 2019,
+    "expected": [
+      "734"
+    ],
+    "reason": "The same Newport Avenue lobby lift serves both directions."
+  },
+  {
+    "id": "337625",
+    "lift": "734",
+    "text": "If exiting, use Wollaston Elevator 735 (platform to pedestrian bridge) and then transfer to Wollaston Elevator 733 (Pedestrian bridge to parking lot lobby). If boarding, proceed up the passageway ramp to the parking lot lobby and use Wollaston Elevator 733 (Parking lot lobby to pedestrian bridge). Transfer to Wollaston Elevator 735 (Pedestrian bridge to platform).",
+    "header": "Wollaston Elevator 734 (Newport Ave lobby to platform) unavailable on Fri Oct 18",
+    "created": 1571047770,
+    "modified": 1571466615,
+    "year": 2019,
+    "expected": [
+      "735",
+      "733"
+    ],
+    "reason": "The two lifts connect via the pedestrian bridge in both directions."
+  },
+  {
+    "id": "337862",
+    "lift": "843",
+    "text": "If exiting the station, exit using the Washington Street/Arboretum exit and turn right down the ramp to Hyde Park Avenue. If entering the station from Hyde Park Avenue, turn right to go up the ramp and bear left to the Washington Street/Arboretum entrance.",
+    "header": "Forest Hills Elevator 843 (Lower busway to upper lobby) unavailable due to maintenance",
+    "created": 1571178033,
+    "modified": 1571182713,
+    "year": 2019,
+    "expected": [],
+    "reason": "The directions use a ramp."
+  },
+  {
+    "id": "338201",
+    "lift": "863",
+    "text": "If exiting at Kendall, exit the Red Line at Charles/MGH, switch to an Alewife train, and exit at Kendall using Kendall Elevator 866. If boarding at Kendall, cross the street and use Kendall Elevator 866 to board an Alewife-bound train to Harvard Square. At Harvard Square, board an Ashmont-/Braintree-bound Red Line train. Alternatively, take the Route 68 bus connecting Harvard Square and Kendall.",
+    "header": "Kendall/MIT Elevator 863 (Ashmont/Braintree platform to street) unavailable on Tue Oct 22 due to maintenance",
+    "created": 1571329935,
+    "modified": 1571812216,
+    "year": 2019,
+    "expected": [
+      "866"
+    ],
+    "reason": "Both Kendall directions use the same lift. The last number is a bus route."
+  },
+  {
+    "id": "338919",
+    "lift": "51",
+    "text": "The elevator at Framingham connecting the Inbound and Outbound platforms is out of service. Please use Concord street (intersection of Routes 126 & 135) to cross over to the outbound platform.",
+    "header": "Worcester Line: Framingham Elevator 51 (Waverly Street/inbound platform to pedestrian bridge) is temporarily out of service for preventative maintenance.",
+    "created": 1571673543,
+    "modified": 1571673543,
+    "year": 2019,
+    "expected": [],
+    "reason": "The two numbers name roads at an intersection."
+  },
+  {
+    "id": "339047",
+    "lift": "803",
+    "text": "Please use State Street Elevator 975 at the Wonderland Blue Line lobby (53 State Street). Alternatively, if exiting, take the Orange Line to Downtown Crossing and exit to Washington Street via Downtown Crossing Elevator 892. Turn left on Washington Street and travel one-third of a mile to Washington, School, and Milk Streets.",
+    "header": "State Elevator 803 (Forest Hills platform to Washington Street, Milk Street) unavailable due to maintenance",
+    "created": 1571712513,
+    "modified": 1571753914,
+    "year": 2019,
+    "expected": [
+      "975",
+      "892"
+    ],
+    "reason": "The lobby lift and optional Downtown Crossing exit are named. State Street has an address number."
+  },
+  {
+    "id": "339257",
+    "lift": "850",
+    "text": "Customers desiring to exit the station must continue to Jackson Square and see station personnel or the call box to utilize bus service back to Ruggles. Customers desiring elevator service to enter the station must see station personnel for further assistance.",
+    "header": "Ruggles Elevator 850 (Orange Line platform to upper lobby) unavailable",
+    "created": 1571830062,
+    "modified": 1571830466,
+    "year": 2019,
+    "expected": [],
+    "reason": "Staff and bus service are suggested."
+  },
+  {
+    "id": "340085",
+    "lift": "808",
+    "text": "Use Elevator 979 connecting Red Line center platform to Green Line west, & add'l elevator to street",
+    "header": "Park Street Elevator 808 (Red Line center platform to Government Center & North platform, Winter Street Concourse) unavailable due to maintenance",
+    "created": 1572250353,
+    "modified": 1572258515,
+    "year": 2019,
+    "expected": [
+      "979"
+    ],
+    "reason": "The transfer lift is numbered. The additional street elevator has no ID."
+  },
+  {
+    "id": "340309",
+    "lift": "840",
+    "text": "If exiting, exit the train and at the opposite side of the platform, wait for an Oak Grove train to arrive. Cross through the train to the opposite platform and use Sullivan Square Elevator 881 to reach the lobby. \r\nIf boarding, please use Sullivan Square Elevator 881 to the Oak Grove-bound platform. As you exit the elevator at the platform level, turn left to wait for an Oak Grove-bound train. Cross through the train to the opposite platform and wait for a Forest Hills-bound train.",
+    "header": "Sullivan Square Elevator 840 (Platform to lobby) unavailable due to maintenance",
+    "created": 1572303753,
+    "modified": 1572316593,
+    "year": 2019,
+    "expected": [
+      "881"
+    ],
+    "reason": "The same lift serves both routes through the train."
+  },
+  {
+    "id": "340425",
+    "lift": "962",
+    "text": "If exiting, exit the Green Line at Copley and transfer to inbound service back to Arlington to utilize Arlington Elevator 963. If boarding, use Arlington Elevator 963 to access an inbound train to Park Street and switch to an outbound train.",
+    "header": "Arlington Elevator 962 (Copley & West platform to lobby) unavailable on Tue Nov 5 due to maintenance",
+    "created": 1572366978,
+    "modified": 1573025415,
+    "year": 2019,
+    "expected": [
+      "963"
+    ],
+    "reason": "Both routes use the inbound Arlington lift."
+  },
+  {
+    "id": "340464",
+    "lift": "965",
+    "text": "Please use Maverick Elevator 966 at Lewis Courtyard.",
+    "header": "Maverick Elevator 965 (Platform to Maverick Square, busway) unavailable due to maintenance",
+    "created": 1572380193,
+    "modified": 1572425433,
+    "year": 2019,
+    "expected": [
+      "966"
+    ],
+    "reason": "The notice directs riders to the Lewis Courtyard lift."
+  },
+  {
+    "id": "340549",
+    "lift": "855",
+    "text": "Please contact station personnel official or conductor for assistance. Alternatively, please board at South Station.",
+    "header": "Back Bay Elevator 855 (Commuter Rail tracks 1 and 3 to lobby) unavailable due to maintenance",
+    "created": 1572410433,
+    "modified": 1572433353,
+    "year": 2019,
+    "expected": [],
+    "reason": "Riders can contact staff or board at South Station."
+  },
+  {
+    "id": "340687",
+    "lift": "842",
+    "text": "If exiting, exit the Orange Line at Green Street and see station personnel or use the call box to request assistance. If boarding, see station personnel or use the call box at Forest Hills to request assistance. Alternatively, the Route 39 bus service operates from Back Bay to Forest Hills every fifteen minutes or less.",
+    "header": "Forest Hills Elevator 842 (Orange Line platform to main upper lobby) unavailable due to maintenance",
+    "created": 1572469713,
+    "modified": 1572477273,
+    "year": 2019,
+    "expected": [],
+    "reason": "The number is a bus route offered alongside staff assistance."
+  },
+  {
+    "id": "340760",
+    "lift": "936",
+    "text": "If exiting, exit the Silver Line at Silver Line Way. At Silver Line Way, board any Silver Line inbound service back to World Trade Center. If boarding, use the inbound elevator and service to Courthouse and transfer to outbound service.",
+    "header": "World Trade Center Elevator 936 (Airport/Design Center platform to lobby) unavailable due to maintenance",
+    "created": 1572509913,
+    "modified": 1572525034,
+    "year": 2019,
+    "expected": [],
+    "reason": "The inbound elevator has no identifying number."
+  },
+  {
+    "id": "340770",
+    "lift": "973",
+    "text": "Please use Harvard Square Elevator 821 to connect to the main lobby and the corner of JFK, Brattle, and Mount Auburn Streets.",
+    "header": "Harvard Elevator 973 (Upper busway to Brattle Square) unavailable due to maintenance",
+    "created": 1572519513,
+    "modified": 1572521193,
+    "year": 2019,
+    "expected": [
+      "821"
+    ],
+    "reason": "The named lift connects the main lobby with the street."
+  },
+  {
+    "id": "340936",
+    "lift": "938",
+    "text": "Customers desiring to enter on the outbound side must utilize the inbound elevator and service to South Station and then transfer to outbound service. Customers desiring elevator access to exit on the outbound side must continue to World Trade Center and transfer to inbound service back to Courthouse. Please see station personnel for assistance.",
+    "header": "Courthouse Elevator 938 (Airport/Design Center platform to lobby) unavailable due to maintenance",
+    "created": 1572554913,
+    "modified": 1572568113,
+    "year": 2019,
+    "expected": [],
+    "reason": "The notice refers to the inbound lift without a number."
+  },
+  {
+    "id": "341589",
+    "lift": "921",
+    "text": "If exiting, exit the Green Line at Copley and transfer to outbound E-Line train for service back to Prudential. If boarding, enter using outbound Prudential Elevator 920. Take the train to Northeastern and transfer to inbound service.\r\nAlternatively, use the Route 39 bus service to connect between Prudential and Back Bay.",
+    "header": "Prudential Elevator 921 (Park Street & North platform to lobby) unavailable due to maintenance",
+    "created": 1572835051,
+    "modified": 1572842611,
+    "year": 2019,
+    "expected": [
+      "920"
+    ],
+    "reason": "The boarding route uses the outbound lift. The other number is a bus route."
+  },
+  {
+    "id": "341697",
+    "lift": "966",
+    "text": "Please use Maverick Elevator 965 at Maverick Square busway.",
+    "header": "Maverick Elevator 966 (Platform to Lewis Courtyard) unavailable on Thu Nov 7 due to maintenance",
+    "created": 1572884127,
+    "modified": 1573198216,
+    "year": 2019,
+    "expected": [
+      "965"
+    ],
+    "reason": "The alternative is the busway elevator."
+  },
+  {
+    "id": "341976",
+    "lift": "929",
+    "text": "Please use Lynn Parking Garage Elevator 930.",
+    "header": "Lynn Elevator 929 (Street to parking garage) unavailable due to maintenance",
+    "created": 1572980371,
+    "modified": 1572986612,
+    "year": 2019,
+    "expected": [
+      "930"
+    ],
+    "reason": "Riders are directed to the parking garage elevator."
+  },
+  {
+    "id": "342182",
+    "lift": "830",
+    "text": "If exiting the station, take the Red Line to JFK/UMass via an Ashmont-bound train and use JFK/UMass Elevator 831. If coming from Quincy/Braintree, continue on the Red Line to Andrew. At Andrew, take an Ashmont-bound train to JFK/UMass and use JFK/UMass Elevator 831. \r\nIf boarding, take an Alewife-bound train to Andrew. At Andrew, board a Braintree-bound train.",
+    "header": "JFK/UMass Elevator 830 (Braintree branch platform to lobby) unavailable due to maintenance",
+    "created": 1573059691,
+    "modified": 1573065451,
+    "year": 2019,
+    "expected": [
+      "831"
+    ],
+    "reason": "Both exit paths name the same JFK/UMass lift."
+  },
+  {
+    "id": "342821",
+    "lift": "889",
+    "text": "If exiting, exit the Blue Line at Orient Heights and see station personnel or use the call box to request assistance. If boarding, see station personnel or use the call box at Wood Island to request assistance. Alternatively, use the Route 120 bus service to connect between Wood Island and Orient Heights.",
+    "header": "Wood Island Elevator 889 (Bowdoin platform to pedestrian bridge) unavailable due to maintenance",
+    "created": 1573297771,
+    "modified": 1573304251,
+    "year": 2019,
+    "expected": [],
+    "reason": "The number refers to the bus between Wood Island and Orient Heights."
+  },
+  {
+    "id": "342837",
+    "lift": "951",
+    "text": "If exiting at Charles/MGH, exit the train at Park Street and switch to an Alewife-bound Red Line train. Exit Charles/MGH using Charles/MGH Elevator 952. If boarding at Charles/MGH, take an Alewife-bound Red Line train to Kendall and see station personnel for assistance boarding an Ashmont-/Braintree-bound train.",
+    "header": "Charles/MGH Elevator 951 (Ashmont/Braintree platform to lobby) unavailable due to maintenance",
+    "created": 1573310491,
+    "modified": 1573315532,
+    "year": 2019,
+    "expected": [
+      "952"
+    ],
+    "reason": "The return trip names the exit lift at Charles/MGH."
+  },
+  {
+    "id": "342925",
+    "lift": "898",
+    "text": "Customers desiring to enter and exit the station can utilize North Quincy Elevator 897 (Hancock Street parking to north lobby). For assistance traveling around the station, use the call box or see station personnel.",
+    "header": "North Quincy Elevator 898 (Newport Avenue parking to northern lobby) unavailable due to maintenance",
+    "created": 1573365571,
+    "modified": 1573368212,
+    "year": 2019,
+    "expected": [
+      "897"
+    ],
+    "reason": "Both directions can use the Hancock Street lift."
+  },
+  {
+    "id": "342952",
+    "lift": "879",
+    "text": "Use shuttle bus between Broadway and Andrew Stas. If getting off at Andrew (southbound) get off at Broadway and see station personnel or use a call box to request shuttle.",
+    "header": "Andrew Elevator 879 (Ashmont/Braintree platform to paid lobby) unavailable",
+    "created": 1573409605,
+    "modified": 1573418144,
+    "year": 2019,
+    "expected": [],
+    "reason": "A shuttle connects the two stations."
+  },
+  {
+    "id": "343010",
+    "lift": "911",
+    "text": "If exiting, take the Orange Line to Community College and return to North Station on a Forest Hills-bound train and exit using North Station Elevator 910. If boarding, use North Station Elevator 910 to board a Forest Hills-bound train. At Haymarket, switch to an Oak Grove-bound train. \r\nAlternatively, customers may exit at Haymarket, cross New Chardon Street, and travel three-tenths of a mile down Canal Street to North Station at Causeway Street.",
+    "header": "North Station Elevator 911 (Oak Grove platform to paid lobby) unavailable due to maintenance",
+    "created": 1573474532,
+    "modified": 1573485452,
+    "year": 2019,
+    "expected": [
+      "910"
+    ],
+    "reason": "One North Station lift serves both routes. The alternative is a walk."
+  },
+  {
+    "id": "344098",
+    "lift": "805",
+    "text": "If exiting the Red Line, exit at Quincy Center and see station personnel for assistance. If boarding at Quincy Adams, use the call box or see station personnel for assistance. Alternatively, use Bus Route 238 to connect between Quincy Adams and Quincy Center.",
+    "header": "Quincy Adams Elevator 805 (Lobby to platform) unavailable due to maintenance",
+    "created": 1574052571,
+    "modified": 1574062892,
+    "year": 2019,
+    "expected": [],
+    "reason": "Riders can use staff assistance or a numbered bus route."
+  },
+  {
+    "id": "344547",
+    "lift": "886",
+    "text": "If on the Blue Line, exit at Suffolk Downs and to board a Wonderland-bound train to return to Beachmont. If boarding, take a Wonderland-bound Blue Line train to Revere Beach and use the footbridge to cross over the tracks to board a Government Center-bound train.",
+    "header": "Beachmont Elevator 886 (Bowdoin platform to lobby) unavailable due to maintenance",
+    "created": 1574242661,
+    "modified": 1574257532,
+    "year": 2019,
+    "expected": [],
+    "reason": "Riders cross via a footbridge."
+  },
+  {
+    "id": "344621",
+    "lift": "910",
+    "text": "If exiting, exit the train to Haymarket and return to North Station on an Oak Grove- (Orange Line) or Lechmere-/North Station- (Green Line) bound train. Alternatively, customers may exit at Haymarket, cross New Chardon Street, and travel three-tenths of a mile down Canal Street to North Station at Causeway Street.",
+    "header": "North Station Elevator 910 (Lobby to Forest Hills, Copley & West platform) unavailable due to maintenance",
+    "created": 1574265932,
+    "modified": 1574270011,
+    "year": 2019,
+    "expected": [],
+    "reason": "The detour uses train transfers or a walk along Canal Street."
+  },
+  {
+    "id": "344976",
+    "lift": "869",
+    "text": "If exiting, travel to the north end of the platform to the Orange Line-Red Line passageway and use Downtown Crossing Elevator 998 or 999. Both elevators will transport you to the paid fare area of the Orange Line Oak Grove-bound platform.\r\nIf entering, travel down the Downtown Crossing concourse to the Oak Grove-bound platform and use Downtown Crossing Elevator 998 or 999 located in the paid fare area. Both elevators will transport you to Orange Line-Red Line passageway.",
+    "header": "Downtown Crossing Elevator 869 (Alewife platform to Summer Street Concourse) unavailable due to maintenance",
+    "created": 1574419652,
+    "modified": 1574429851,
+    "year": 2019,
+    "expected": [
+      "998",
+      "999"
+    ],
+    "reason": "Riders can use either of the two elevators in both directions."
+  },
+  {
+    "id": "346873",
+    "lift": "906",
+    "text": "If boarding/exiting the Green Line, use Haymarket Elevator 908 at the New Sudbury and New Chardon Streets entrance to enter the Green Line. If boarding/exiting the Orange Line, use Elevators 903 or 904 at the Congress Street entrance.",
+    "header": "Haymarket Elevator 906 (Underpass to Green Line platforms, busway) unavailable due to maintenance",
+    "created": 1575421651,
+    "modified": 1575423931,
+    "year": 2019,
+    "expected": [
+      "908",
+      "903",
+      "904"
+    ],
+    "reason": "Green Line riders have one lift and Orange Line riders have two options."
+  },
+  {
+    "id": "347396",
+    "lift": "811",
+    "text": "If exiting the Red Line, exit at Quincy Adams and see station personnel for assistance. If boarding at Braintree, use the call box or see station personnel for assistance. Alternatively, use Bus Routes 230 or 236 to connect between Braintree and Quincy Center.",
+    "header": "Braintree Elevator 811 (Red Line platform to lobby) unavailable due to maintenance",
+    "created": 1575626732,
+    "modified": 1575631293,
+    "year": 2019,
+    "expected": [],
+    "reason": "Both numbers are bus routes."
+  },
+  {
+    "id": "347887",
+    "lift": "870",
+    "text": "To exit the Red Line nearby, exit the train at Park Street using the center platform. Take the Park Street Elevator 808 to the lobby, take a left, and travel down the Winter Street Concourse toward the Orange Line. Exit through the fare gates and take Downtown Crossing Elevator 892 to the street.\r\nTo access Ashmont/Braintree Red Line service, take an Alewife train one stop to Park Street and exit on the left to transfer to Ashmont/Braintree service.",
+    "header": "Downtown Crossing Elevator 870 (Ashmont/Braintree platform to Summer Street Concourse) unavailable due to maintenance",
+    "created": 1575891211,
+    "modified": 1575893492,
+    "year": 2019,
+    "expected": [
+      "808",
+      "892"
+    ],
+    "reason": "Exiting uses two named lifts with a walk through the concourse in between."
+  },
+  {
+    "id": "348303",
+    "lift": "917",
+    "text": "If exiting, exit the Green Line at Northeastern University and board the Route 39 bus service to Prudential. If boarding, take the Route 39 bus service to Northeastern University and board the Green Line.",
+    "header": "Prudential Elevator 917 (Lobby to Prudential Center) unavailable due to maintenance",
+    "created": 1576039051,
+    "modified": 1576043732,
+    "year": 2019,
+    "expected": [],
+    "reason": "Both references are to the same bus route."
+  },
+  {
+    "id": "349044",
+    "lift": "981",
+    "text": "Customers desiring to enter the station for outbound service must use the inbound elevator to North Station and transfer to outbound service to Lechmere. Customers desiring to exit at Science Park must continue to Lechmere and transfer to inbound service back to Science Park.",
+    "header": "Science Park/West End Elevator 981 (Lechmere platform to lobby) unavailable due to maintenance",
+    "created": 1576318779,
+    "modified": 1576497819,
+    "year": 2019,
+    "expected": [],
+    "reason": "The inbound lift is unnamed."
+  },
+  {
+    "id": "349307",
+    "lift": "953",
+    "text": "If exiting the station, exit the Red Line at Fields corner and switch to an Ashmont-bound train. Exit at Shawmut and use Shawmut Elevator 954. If boarding, use Shawmut Elevator 954 and take an Ashmont-bound train to Ashmont. Then switch to an Alewife-bound train.",
+    "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable due to maintenance",
+    "created": 1576496252,
+    "modified": 1576502855,
+    "year": 2019,
+    "expected": [
+      "954"
+    ],
+    "reason": "Riders use the same Shawmut lift in each direction."
+  },
+  {
+    "id": "349496",
+    "lift": "980",
+    "text": "Customers desiring elevator service to enter on the inbound side must use the outbound elevator and utilize service to Lechmere for inbound service. Customers desiring to exit on the inbound side must continue to North Station and transfer to outbound service back to Science Park.",
+    "header": "Science Park/West End Elevator 980 (Copley & West platform to lobby) unavailable due to maintenance",
+    "created": 1576583251,
+    "modified": 1576587814,
+    "year": 2019,
+    "expected": [],
+    "reason": "The outbound lift has no ID."
+  },
+  {
+    "id": "349704",
+    "lift": "860",
+    "text": "Passengers desiring elevator service to or from Central may utilize shuttle van service to or from Harvard. The shuttle van boards at Mass in Central Sq and in front of the Coop in Harvard Sq. In addition, passengers can utilize the Route 1 between Central and Harvard.",
+    "header": "Central Elevator 860 (Alewife platform to street) unavailable due to maintenance",
+    "created": 1576641212,
+    "modified": 1576706015,
+    "year": 2019,
+    "expected": [],
+    "reason": "The number identifies a bus route offered alongside shuttle service."
+  },
+  {
+    "id": "350035",
+    "lift": "897",
+    "text": "Riders who desire elevator access should use the entrance on Newport Ave (Elevator 898). We've added additional ADA parking at the Squantum St / Busway entrance (Elevator 900).",
+    "header": "From December 26 to January 9 and again on January 17 to 19, Elevator 897 (Hancock Street parking to northern lobby) will be unavailable as the sidewalk is being replaced.",
+    "created": 1576788577,
+    "modified": 1578641416,
+    "year": 2019,
+    "expected": [
+      "898"
+    ],
+    "reason": "The Newport Avenue entrance is recommended. The other lift identifies the location of extra parking."
+  },
+  {
+    "id": "350443",
+    "lift": "937",
+    "text": "If exiting, exit the Silver Line at South Station and transfer to outbound service back to Courthouse. If boarding, board outbound service to World Trade Center and switch to inbound service.",
+    "header": "Courthouse Elevator 937 (South Station platform to lobby) unavailable due to maintenance",
+    "created": 1576964131,
+    "modified": 1576984652,
+    "year": 2019,
+    "expected": [],
+    "reason": "Silver Line transfers replace direct access."
+  },
+  {
+    "id": "350502",
+    "lift": "912",
+    "text": "If exiting, travel down the passageway toward the Commuter Rail and use North Station Elevator 731 (passageway to Causeway Street). Alternatively, pass through the fare gates and walk the full length of the Green Line platform to reach the opposite lobby at Valenti Way. At this lobby, use North Station Elevator 909 (lobby to Valenti Way) to reach the street level. If boarding, cross Causeway Street to use North Station Elevator 731 to reach the lobby.",
+    "header": "North Station Elevator 912 (Orange Line, Green Line lobby to Causeway Street) unavailable due to maintenance",
+    "created": 1577035651,
+    "modified": 1577053052,
+    "year": 2019,
+    "expected": [
+      "731",
+      "909"
+    ],
+    "reason": "The passageway route and the alternative via Valenti Way each name a lift."
+  },
+  {
+    "id": "350787",
+    "lift": "860",
+    "text": "There is a shuttle bus at Harvard Square to provide access to and from Central Square.\r\nIf exiting, exit the Red Line at Harvard Square and see an MBTA employee to request the shuttle bus to Central. \r\nIf boarding at Central, please see an MBTA employee to request the shuttle bus.",
+    "header": "Central Elevator 860 (Alewife platform to street) unavailable due to maintenance",
+    "created": 1577225731,
+    "modified": 1577476533,
+    "year": 2019,
+    "expected": [],
+    "reason": "Staff can arrange a shuttle bus."
+  },
+  {
+    "id": "351114",
+    "lift": "935",
+    "text": "If exiting, exit the Silver Line at Courthouse. At Courthouse, board any Silver Line outbound service back to World Trade Center. If boarding, use the outbound elevator and service to Silver Line Way Station and then transfer to inbound service.",
+    "header": "World Trade Center Elevator 935 (South Station platform to lobby) unavailable due to maintenance",
+    "created": 1577632291,
+    "modified": 1577641652,
+    "year": 2019,
+    "expected": [],
+    "reason": "The outbound elevator is unnamed."
+  },
+  {
+    "id": "352297",
+    "lift": "957",
+    "text": "If exiting the station, exit the Red Line at Savin Hill and switch to an Ashmont-bound train. Exit using Fields Corner Elevator 958. If boarding, use Fields Corner Elevator 958 to board an Ashmont-bound train. Exit at Shawmut and board an Alewife-bound train.",
+    "header": "Fields Corner Elevator 957 (Paid lobby to Alewife platform) unavailable due to maintenance",
+    "created": 1578574531,
+    "modified": 1578582334,
+    "year": 2020,
+    "expected": [
+      "958"
+    ],
+    "reason": "The exit and boarding instructions name the same lift at Fields Corner."
+  },
+  {
+    "id": "352671",
+    "lift": "944",
+    "text": "Customers coming from North Station should use the Orange Line to Malden Center. For customers coming inbound on the Haverhill Line, please contact the conductor for assistance.",
+    "header": "Malden Center Elevator 944 (Lobby to Commuter Rail platform) unavailable due to maintenance",
+    "created": 1578781052,
+    "modified": 1578783452,
+    "year": 2020,
+    "expected": [],
+    "reason": "The notice suggests the Orange Line or conductor assistance."
+  },
+  {
+    "id": "353099",
+    "lift": "977",
+    "text": "Customers desiring to enter the station must use the inbound elevator and utilize service to Arlington for westbound service. Customers desiring to exit on the westbound side must continue to Kenmore and transfer to inbound service to Copley.",
+    "header": "Copley Elevator 977 (Kenmore & West, Heath Street lobby to street) unavailable due to maintenance",
+    "created": 1579117411,
+    "modified": 1579121132,
+    "year": 2020,
+    "expected": [],
+    "reason": "The inbound lift has no ID."
+  },
+  {
+    "id": "353190",
+    "lift": "860",
+    "text": "If exiting at Central Square, exit the Red Line at Harvard Square and see station personnel to be directed to a shuttle bus back to Central. If boarding at Central Square shuttle bus service is available to Kendall. See station personnel for assistance.",
+    "header": "Central Elevator 860 (Alewife platform to street) unavailable due to maintenance",
+    "created": 1579169131,
+    "modified": 1579172971,
+    "year": 2020,
+    "expected": [],
+    "reason": "Both options involve shuttles and staff."
+  },
+  {
+    "id": "355115",
+    "lift": "715",
+    "text": "Please use elevator 714 in paid lobby.",
+    "header": "Orient Heights Elevator 715 (Saratoga Street to unpaid pedestrian bridge) unavailable due to maintenance",
+    "created": 1580642732,
+    "modified": 1580650651,
+    "year": 2020,
+    "expected": [
+      "714"
+    ],
+    "reason": "The paid lobby elevator is recommended."
+  },
+  {
+    "id": "355755",
+    "lift": "852",
+    "text": "If exiting, exit the Orange Line at Back Bay and see station personnel or use the call box to request assistance. A shuttle bus will be available to take passengers to Mass Ave. If boarding, see station personnel or use the call box at Massachusetts Avenue to request assistance.",
+    "header": "Massachusetts Avenue Elevator 852 (Platform to paid lobby) unavailable",
+    "created": 1581074540,
+    "modified": 1581079044,
+    "year": 2020,
+    "expected": [],
+    "reason": "A shuttle and staff assistance are offered."
+  },
+  {
+    "id": "355828",
+    "lift": "945",
+    "text": "Customers desiring service to exit the station must continue to Oak Grove and board any of the following bus routes back to Malden: Route 131, 132, 136, or 137. Customers desiring service to enter the station should see station personnel for further assistance.",
+    "header": "Malden Center Elevator 945 (Lobby to Orange Line platform) unavailable due to maintenance",
+    "created": 1581106051,
+    "modified": 1581108332,
+    "year": 2020,
+    "expected": [],
+    "reason": "All four numbers refer to bus routes back to Malden."
+  },
+  {
+    "id": "356611",
+    "lift": "860",
+    "text": "If exiting at Central Square, exit the Red Line at Harvard Square and take a Route 1 bus to return to Central or exit at Kendall Station & use shuttle bus service to Central. Shuttle pick-up is on Main St. near the station entrance for the Alewife platform. Please see station personnel or use a station call box to request the shuttle. If boarding at Central, use the shuttle bus for service to Kendall Station. The shuttle pick-up location is on Massachusetts Ave. near Elevator 861.",
+    "header": "Central Elevator 860 (Alewife platform to street) unavailable on Mon Mar 2 due to maintenance",
+    "created": 1581617864,
+    "modified": 1581617864,
+    "year": 2020,
+    "expected": [],
+    "reason": "A lift marks the shuttle pickup location. The other number is a bus route."
+  },
+  {
+    "id": "356738",
+    "lift": "961",
+    "text": "Please use Elevator 813 located at the opposite end of platform/lobby.",
+    "header": "Alewife Elevator 961 (Platform to Russell Field, Rindge Avenue) unavailable due to maintenance",
+    "created": 1581703651,
+    "modified": 1581704852,
+    "year": 2020,
+    "expected": [
+      "813"
+    ],
+    "reason": "Riders are directed to the opposite end of the platform or lobby."
+  },
+  {
+    "id": "357378",
+    "lift": "807",
+    "text": "Please see station personnel or use a call box for assistance.",
+    "header": "Quincy Adams Elevator 807 (Lobby to parking garage) unavailable due to maintenance",
+    "created": 1582294411,
+    "modified": 1582306051,
+    "year": 2020,
+    "expected": [],
+    "reason": "Station personnel or a call box can provide assistance."
+  },
+  {
+    "id": "357519",
+    "lift": "848",
+    "text": "Please use the call box or see station personnel for assistance traveling around the station to the lower busway.",
+    "header": "Ruggles Elevator 848 (Lower busway to upper lobby) unavailable due to maintenance",
+    "created": 1582397851,
+    "modified": 1582465171,
+    "year": 2020,
+    "expected": [],
+    "reason": "Staff or a call box can help riders reach the lower busway."
+  },
+  {
+    "id": "358177",
+    "lift": "847",
+    "text": "Customers desiring elevator service at Roxbury Crossing must continue to Ruggles and board the Route 22 bus back to Roxbury Crossing. Customers desiring to enter the station should see station personnel for further assistance.",
+    "header": "Roxbury Crossing Elevator 847 (Platform to paid lobby) unavailable due to maintenance",
+    "created": 1582841611,
+    "modified": 1582859252,
+    "year": 2020,
+    "expected": [],
+    "reason": "The number identifies the bus back to Roxbury Crossing."
+  },
+  {
+    "id": "358739",
+    "lift": "907",
+    "text": "If exiting, please use Haymarket Elevator 903 to go up to the lobby at Congress Street. \r\nIf you are transferring to the Green Line, take Haymarket Elevator 903 up to the lobby. At the lobby, take Haymarket Elevator 904 down to the Forest Hills platform. Exit to the left and travel to the end of the platform to use Haymarket Elevator 905 up to the sub level to exit. Turn right and proceed to Haymarket Elevator 906 to reach the Green Line platform.",
+    "header": "Haymarket Elevator 907 (Underpass to Oak Grove platform) unavailable due to maintenance",
+    "created": 1583246971,
+    "modified": 1583250212,
+    "year": 2020,
+    "expected": [
+      "903",
+      "904",
+      "905",
+      "906"
+    ],
+    "reason": "The Green Line transfer adds three lifts after the initial lobby lift."
+  },
+  {
+    "id": "359438",
+    "lift": "920",
+    "text": "If exiting, please exit the Green Line at Northeastern University and transfer to inbound E-Line train service back to Prudential. If boarding, use the inbound Prudential Elevator 921 and take the Green Line to Arlington. Then transfer to outbound service. Alternatively, use Route 39 bus service to connect between Prudential and Back Bay.",
+    "header": "Prudential Elevator 920 (Heath Street platform to lobby) unavailable due to maintenance",
+    "created": 1583710291,
+    "modified": 1583719892,
+    "year": 2020,
+    "expected": [
+      "921"
+    ],
+    "reason": "The boarding directions name an inbound lift. The other number is a bus route."
+  },
+  {
+    "id": "360300",
+    "lift": "969",
+    "text": "At the lobby level, travel along the busway to the Peabody Square lobby. At the Peabody Square lobby, use Ashmont Elevator 968 to reach the Alewife-bound platform.",
+    "header": "Ashmont Elevator 969 (Mattapan Line lobby to Alewife platform) unavailable due to maintenance",
+    "created": 1584481292,
+    "modified": 1584484772,
+    "year": 2020,
+    "expected": [
+      "968"
+    ],
+    "reason": "The Peabody Square lobby lift leads to the Alewife platform."
+  },
+  {
+    "id": "361368",
+    "lift": "968",
+    "text": "At the lobby level, travel along the busway to the Mattapan trolley/bus arrival lobby. At the lobby, use Ashmont Elevator 969 to reach the Alewife-bound platform.",
+    "header": "Ashmont Elevator 968 (Peabody Square lobby to Alewife platform) unavailable on Mon Apr 13 due to maintenance.",
+    "created": 1586360740,
+    "modified": 1586845816,
+    "year": 2020,
+    "expected": [
+      "969"
+    ],
+    "reason": "The trolley and bus lobby lift leads to the Alewife platform."
+  },
+  {
+    "id": "362009",
+    "lift": "708",
+    "text": "Use walkway @ Wonderland for access between lobby & crosswalk.",
+    "header": "Wonderland Elevator 708 (Main lobby to pedestrian bridge) unavailable due to maintenance",
+    "created": 1587290971,
+    "modified": 1587293491,
+    "year": 2020,
+    "expected": [],
+    "reason": "Access is via a walkway."
+  },
+  {
+    "id": "362263",
+    "lift": "970",
+    "text": "At the platform Level, contact the Motorperson for assistance. Alternatively, use the Beale Street walkway to travel to Dorchester Avenue, the busway, and Peabody Square.",
+    "header": "Ashmont Elevator 970 (Ashmont platform to Mattapan Line lobby, busway) unavailable due to maintenance",
+    "created": 1587912451,
+    "modified": 1587917852,
+    "year": 2020,
+    "expected": [],
+    "reason": "The alternatives are motorperson assistance and a walkway."
+  },
+  {
+    "id": "362589",
+    "lift": "952",
+    "text": "If exiting at Charles/MGH, exit the train at Kendall and see station personnel for assistance switching to an Ashmont-/Braintree-bound train. Exit at Charles/MGH using Charles/MGH Elevator 951. If boarding at Charles/MGH, use Charles/MGH Elevator 951 to take an Ashmont-/Braintree-bound train to Park Street and switch to an Alewife-bound train.",
+    "header": "Charles/MGH Elevator 952 (Alewife platform to lobby) unavailable due to maintenance",
+    "created": 1588623332,
+    "modified": 1588630772,
+    "year": 2020,
+    "expected": [
+      "951"
+    ],
+    "reason": "The same Charles/MGH lift is named for both directions."
+  },
+  {
+    "id": "362934",
+    "lift": "861",
+    "text": "If boarding at Central Square a shuttle bus will be available to take passengers to Kendall. As an alternative, cross the street and take Elevator 860 to the Alewife-bound platform. Take the Red Line to Harvard Square and switch to an Ashmont-/Braintree-bound train.If exiting at Central Square, exit the Red Line at Harvard Square and take the Route 1 bus service to Central Square. Alternatively, exit at Kendall, take an Alewife-bound train to Central Square, and exit using Central Square Elevator 860.",
+    "header": "Central Elevator 861 (Ashmont/Braintree platform to street) unavailable due to maintenance",
+    "created": 1589448691,
+    "modified": 1589454692,
+    "year": 2020,
+    "expected": [
+      "860"
+    ],
+    "reason": "The optional trip across the street and the return trip use the same lift. The other number belongs to a bus."
+  },
+  {
+    "id": "363046",
+    "lift": "710",
+    "text": "Use ramp to elevator 708.",
+    "header": "Wonderland Elevator 710 (Wonderland platform to pedestrian plaza) unavailable due to maintenance",
+    "created": 1589708732,
+    "modified": 1589715092,
+    "year": 2020,
+    "expected": [
+      "708"
+    ],
+    "reason": "A ramp leads to the named lift."
+  },
+  {
+    "id": "363437",
+    "lift": "947",
+    "text": "To access the station, please use the main entrance on Savin Hill Avenue by exiting the parking lot and turning right to go up the hill to the main entrance. Please contact a station personnel for assistance.",
+    "header": "Savin Hill Elevator 947 (Sydney Street to unpaid lobby) unavailable due to maintenance",
+    "created": 1590606932,
+    "modified": 1590620131,
+    "year": 2020,
+    "expected": [],
+    "reason": "The main entrance is accessible by going up the hill."
+  },
+  {
+    "id": "363457",
+    "lift": "865",
+    "text": "If exiting, exit the train at Malden Station and see station personnel or use a call box to request a shuttle to Wellington.\r\nIf boarding, please see station personnel or use a call box to request a shuttle to Malden to board the system.",
+    "header": "Wellington Elevator 865 (Forest Hills platform to lobby) unavailable due to maintenance",
+    "created": 1590655891,
+    "modified": 1590660092,
+    "year": 2020,
+    "expected": [],
+    "reason": "Staff can request a shuttle between Malden and Wellington."
+  },
+  {
+    "id": "363619",
+    "lift": "971",
+    "text": "Customers desiring to exit the station must continue to St. Mary's (C-Line), or Fenway (D-Line) and transfer to inbound service back to Kenmore. \r\nCustomers desiring to enter the station for outbound service must use the inbound elevator and service to Copley or Arlington. Then transfer to outbound service.",
+    "header": "Kenmore Elevator 971 (Westbound platform to lobby) unavailable due to maintenance",
+    "created": 1590799892,
+    "modified": 1590934652,
+    "year": 2020,
+    "expected": [],
+    "reason": "The inbound elevator is unnamed."
+  },
+  {
+    "id": "363827",
+    "lift": "880",
+    "text": "If exiting the station, exit at Broadway and switch to an Ashmont-/Braintree-bound train. Exit the train at Andrew and use Andrew Elevator 879 to reach the lobby. If boarding at Andrew, take Andrew Elevator 879 to an Ashmont/Braintree train. Exit at JFK/UMass and switch to an Alewife-bound train.",
+    "header": "Andrew Elevator 880 (Alewife platform to paid lobby) unavailable due to maintenance",
+    "created": 1591087171,
+    "modified": 1591090771,
+    "year": 2020,
+    "expected": [
+      "879"
+    ],
+    "reason": "The same Andrew lift serves both routes."
+  },
+  {
+    "id": "364423",
+    "lift": "925",
+    "text": "To exit, use Aquarium Elevator 913 (Wonderland platform) or Aquarium Elevator 914 (Bowdoin platform) located at the opposite end of the platform to access the State St lobby, then use Aquarium Elevator 915 to access the street. To board, cross the Rose Kennedy Greenway, then continue west along State St to the Aquarium State St entrance and use Aquarium Elevator 915.",
+    "header": "Aquarium Elevator 925 (Atlantic Avenue lobby to Long Wharf) unavailable due to maintenance",
+    "created": 1591904731,
+    "modified": 1591906772,
+    "year": 2020,
+    "expected": [
+      "913",
+      "914",
+      "915"
+    ],
+    "reason": "Either platform lift leads to the lobby, where another named lift serves the street."
+  },
+  {
+    "id": "364446",
+    "lift": "945",
+    "text": "A shuttle bus will be available to transport customers between Malden Center and Oak Grove. To exit the Orange Line, exit the train at Oak Grove and find station personnel or use a station call box to request the shuttle bus to Malden Center. To board the Orange Line, find station personnel or use a station call box at Malden Center to request the shuttle bus to Oak Grove. Alternatively, customers may also use Bus Routes 132, 136 or 137 for transportation between Malden Center and Oak Grove.",
+    "header": "Malden Center Elevator 945 (Lobby to Orange Line platform) unavailable due to maintenance",
+    "created": 1591964852,
+    "modified": 1591994376,
+    "year": 2020,
+    "expected": [],
+    "reason": "The shuttle alternative lists three bus routes."
+  },
+  {
+    "id": "364486",
+    "lift": "721",
+    "text": "Please use nearby Government Center Elevator 720.",
+    "header": "Government Center Elevator 721 (Green Line platform to street) unavailable due to maintenance",
+    "created": 1591998933,
+    "modified": 1592002892,
+    "year": 2020,
+    "expected": [
+      "720"
+    ],
+    "reason": "The nearby Government Center lift is recommended."
+  },
+  {
+    "id": "364805",
+    "lift": "912",
+    "text": "To exit, proceed up the passageway (to TD Garden) and use North Station Elevator 731 to access Causeway St. Alternatively, pass through the fare gates and walk the full length of the Green Line platform to reach the opposite lobby at Valenti Way. At this lobby, use North Station Elevator 909 (lobby to Valenti Way) to reach the street level. To board, cross Causeway St and use North Station Elevator 731 to access the passageway and lobby. Alternatively, enter the main TD Garden entrance, turn right and use North Station Elevator 732 to access the passageway.",
+    "header": "North Station Elevator 912 (Orange Line, Green Line lobby to Causeway Street) unavailable due to maintenance",
+    "created": 1592406933,
+    "modified": 1592425651,
+    "year": 2020,
+    "expected": [
+      "731",
+      "909",
+      "732"
+    ],
+    "reason": "The passageway, Valenti Way and TD Garden options each name a lift."
+  },
+  {
+    "id": "365109",
+    "lift": "971",
+    "text": "To exit when traveling on a Cleveland Circle or Riverside-bound train, exit the train at the first stop after Kenmore. Proceed to the eastbound platform, then take an eastbound train to Kenmore and use Kenmore Elevator 972. To exit when traveling on a Boston College-bound train, exit the train at Boston University East. Proceed to the eastbound platform, then take an eastbound train to Kenmore and use Kenmore Elevator 972. To board, use Kenmore Elevator 972 to access the eastbound platform. Take a eastound train to Copley, then cross Boylston St to the westbound platform and transfer to an westbound train. See station personnel at the Copley westbound lobby to gain entry at the faregate.",
+    "header": "Kenmore Elevator 971 (Westbound platform to lobby) unavailable due to maintenance",
+    "created": 1592739691,
+    "modified": 1592743651,
+    "year": 2020,
+    "expected": [
+      "972"
+    ],
+    "reason": "Two exit routes and the boarding route name the same Kenmore lift."
+  },
+  {
+    "id": "365397",
+    "lift": "934",
+    "text": "To access World Trade Center Ave from the lobby, use World Trade Center Elevator 935 to access the South Station platform. Take an SL1, SL2 or SL3 bus inbound to South Station, then proceed to the Route 7 bus stop located on Summer St. Take a Route 7 (City Point) bus to Summer St opposite WTC Ave. To access the lobby from World Trade Center Ave, travel south on World Trade Center Ave to the Route 7 bus stop at Summer St & WTC Ave, and take a Route 7 (Otis & Summer) bus to Summer St & Atlantic Ave. Proceed to the South Station Silver Line platform, then take an SL1, SL2 or SL3 bus outbound to World Trade Center and use World Trade Center Elevator 935.",
+    "header": "World Trade Center Elevator 934 (Lobby to World Trade Center Avenue) unavailable due to maintenance",
+    "created": 1592994331,
+    "modified": 1593005252,
+    "year": 2020,
+    "expected": [
+      "935"
+    ],
+    "reason": "The platform lift is named in both directions. The remaining numbers identify bus services."
+  },
+  {
+    "id": "365635",
+    "lift": "805",
+    "text": "A shuttle bus will be available to transport customers between Quincy Adams and Quincy Center. To exit, exit the train at Quincy Center and find station personnel or use a station call box to request the shuttle bus to Quincy Center. To board, find station personnel or use a station call box at Quincy Adams to request the shuttle bus to Quincy Center. Alternatively, customers may also use Bus Routes 230 and 238 for transportation between Quincy Center and Quincy Adams (bus stop at Independence Ave and Verchild St).",
+    "header": "Quincy Adams Elevator 805 (Lobby to platform) unavailable due to maintenance",
+    "created": 1593236131,
+    "modified": 1593236974,
+    "year": 2020,
+    "expected": [],
+    "reason": "The numbers describe two alternative bus routes."
+  },
+  {
+    "id": "365752",
+    "lift": "804",
+    "text": "To exit, travel down the Winter St concourse towards Downtown Crossing. At the end of the concourse, exit through the faregate and use Downtown Crossing Elevator 892 to access the corner of Washington St and Winter St. To board, travel down Winter St towards Downtown Crossing to the corner of Washington St and Winter St, and use Downtown Crossing 892 to access the Downtown Crossing lobby. At the lobby, exit through the faregate, turn left and proceed up the Winter St concourse to Park Street. Alternatively, cross Tremont St to the Boston Common and use Park Street Elevator 978 to access the Green Line Copley and westbound platform.",
+    "header": "Park Street Elevator 804 (Government Center & North lobby to Tremont Street, Winter Street) unavailable due to maintenance",
+    "created": 1593360691,
+    "modified": 1593377491,
+    "year": 2020,
+    "expected": [
+      "892",
+      "978"
+    ],
+    "reason": "The Downtown Crossing lift appears in both directions. The Park Street lift is an alternative."
+  },
+  {
+    "id": "366039",
+    "lift": "811",
+    "text": "A shuttle bus will be available to transport customers between Braintree and Quincy Adams. To exit, exit the train at Quincy Adams and find station personnel or use a station call box to request the shuttle bus to Braintree. To board, find station personnel or use a station call box at Braintree to request the shuttle bus to Quincy Adams. Alternatively, customers may also use Bus Routes 230 and 236 for transportation between Braintree and Quincy Center.",
+    "header": "Braintree Elevator 811 (Red Line platform to lobby) unavailable due to maintenance",
+    "created": 1593681812,
+    "modified": 1593693453,
+    "year": 2020,
+    "expected": [],
+    "reason": "The numbered alternatives are bus routes."
+  },
+  {
+    "id": "366092",
+    "lift": "872",
+    "text": "A shuttle bus will be available to transport customers between Andrew and Broadway. To exit at Andrew, exit the train at Broadway and find station personnel or use a station call box to request the shuttle bus to Andrew. To board the Red Line, find station personnel or use a station call box to request the shuttle bus to Broadway.",
+    "header": "Andrew Elevator 872 (Lobby to street) unavailable due to maintenance",
+    "created": 1593722011,
+    "modified": 1593727891,
+    "year": 2020,
+    "expected": [],
+    "reason": "The directions rely on a shuttle and station staff."
+  },
+  {
+    "id": "366096",
+    "lift": "922",
+    "text": "To exit, exit the train at Tufts Mediical Center, then take an Oak Grove-bound train to Chinatown and use Chinatown Elevator 876. To board, proceed to the Silver Line SL5 bus stop at Washington St and Essex St, and take an SL5 (Downtown) bus to Tufts Medical Center (stay on bus past the Temple Pl stop). Alternatively, if possible, travel 0.2 miles south on Washington St to Tufts Medical Center.",
+    "header": "Chinatown Elevator 922 (Forest Hills platform to Boylston St, Washington St) unavailable due to maintenance",
+    "created": 1593724171,
+    "modified": 1593737852,
+    "year": 2020,
+    "expected": [
+      "876"
+    ],
+    "reason": "The Chinatown exit names one elevator. The other numbers describe a bus service and walking distance."
+  },
+  {
+    "id": "366164",
+    "lift": "978",
+    "text": "To exit, enter throught the faregates, turn left, and use Park Street Elevator 979 to access the Red Line center platform. At the Red Line platform, proceed to the end of the platform and take Park Street Elevator 808 to the Winter St concourse, then exit through the nearby faregate and use Park Street Elevator 804 to access the corner of Tremont St and Winter St. To board, cross Tremont St to the corner of Tremont St and Winter St, and take Park Street Elevator 804 to the Winter St concourse. At the Winter St concourse, exit through the faregate, then take Park Street Elevator 808 to the Red Line center platform and use Park Street Elevator 979 to access Green Line westbound platform.",
+    "header": "Park Street Elevator 978 (Copley & West platform to Boston Common) unavailable due to maintenance",
+    "created": 1593808411,
+    "modified": 1593809131,
+    "year": 2020,
+    "expected": [
+      "979",
+      "808",
+      "804"
+    ],
+    "reason": "The two directions traverse three named lifts in opposite orders."
+  },
+  {
+    "id": "366238",
+    "lift": "845",
+    "text": "A shuttle bus will be available to transport customers between Stony Brook and Jackson Square. To exit, exit the train at Jackson Square and find station personnel or use a station call box to request the shuttle bus to Stony Brook. To board, find station personnel or use a station call box at Stony Brook to request the shuttle bus to Jackson Square.",
+    "header": "Stony Brook Elevator 845 (Platform to paid lobby) unavailable due to maintenance",
+    "created": 1594012891,
+    "modified": 1594038932,
+    "year": 2020,
+    "expected": [],
+    "reason": "The notice routes riders to a shuttle between Stony Brook and Jackson Square."
+  },
+  {
+    "id": "366304",
+    "lift": "813",
+    "text": "To exit, use Elevator 961 located at the opposite end of the platform. To board, travel east down the Alewife Linear Path to the Russell Field entrance, and use Elevator 961.",
+    "header": "Alewife Elevator 813 (Platform to main lobby) unavailable due to maintenance",
+    "created": 1594122571,
+    "modified": 1594123892,
+    "year": 2020,
+    "expected": [
+      "961"
+    ],
+    "reason": "The same lift serves the exit and the Russell Field entrance."
+  },
+  {
+    "id": "366469",
+    "lift": "913",
+    "text": "To exit, use Aquarium Elevator 924 located at the opposite end of the platform to access the Atlantic Ave lobby. To board, travel west along State St towards Long Wharf, then cross the Rose Kennedy Greenway. Continue to the Aquarium Atlantic Ave entrance and use Aquarium Elevator 924 located on the rear side of the station headhouse.",
+    "header": "Aquarium Elevator 913 (Wonderland platform to State Street lobby) unavailable due to maintenance",
+    "created": 1594304611,
+    "modified": 1594308812,
+    "year": 2020,
+    "expected": [
+      "924"
+    ],
+    "reason": "The named lift connects to the Atlantic Avenue lobby in both directions."
+  },
+  {
+    "id": "366520",
+    "lift": "876",
+    "text": "To exit, exit the train at Tufts Medical Center and proceed to the Washington St exit. At street level, cross Washington St, then take a Silver Line SL4 or SL5 bus to Washington St and Essex St (Chinatown Station). Alternatively, if possible, travel 0.2 miles north on Washington St to Chinatown Station. To board, use Chinatown Elevator 922 to access the Forest Hills platform. Take an Forest Hills-bound train to Tufts Medical Center transfer to an Oak Grove-bound train.",
+    "header": "Chinatown Elevator 876 (Oak Grove platform to Washington St, Essex St) unavailable due to maintenance",
+    "created": 1594374091,
+    "modified": 1594382252,
+    "year": 2020,
+    "expected": [
+      "922"
+    ],
+    "reason": "Only the boarding directions name a lift. Other numbers describe buses and walking distance."
+  },
+  {
+    "id": "366556",
+    "lift": "821",
+    "text": "To exit, use Harvard Elevator 973 located at the end of upper busway. To board, use Harvard Elevator 973 located at the corner of Brattle St and Brattle Sq.",
+    "header": "Harvard Elevator 821 (Lobby to Harvard Square) unavailable due to maintenance",
+    "created": 1594404811,
+    "modified": 1594424611,
+    "year": 2020,
+    "expected": [
+      "973"
+    ],
+    "reason": "The busway and street descriptions identify the same recommended lift."
+  },
+  {
+    "id": "366754",
+    "lift": "869",
+    "text": "To exit, travel to the north end of the platform to the Orange Line-Red Line passageway and use Downtown Crossing Elevator 998 or 999 to access the Orange Line Oak Grove platform. To board the Red Line, travel down the Downtown Crossing Summer St concourse to the Orange Line Oak Grove platform and use Downtown Crossing Elevator 998 or 999 to access the Orange Line-Red Line passageway.",
+    "header": "Downtown Crossing Elevator 869 (Alewife platform to Summer Street Concourse) unavailable due to maintenance",
+    "created": 1594668931,
+    "modified": 1594693052,
+    "year": 2020,
+    "expected": [
+      "998",
+      "999"
+    ],
+    "reason": "Either of two lifts serves the transfer in both directions."
+  },
+  {
+    "id": "366763",
+    "lift": "931",
+    "text": "To access the Bowdoin platform or Bremen St lobby from the Wonderland platform, use Airport Elevator 956 located in the unpaid section of the busway lobby. To access the Wonderland platform or Airport busway from the Bowdoin platform, use Airport Elevator 955 located in the unpaid section of the Bremen St lobby.",
+    "header": "Airport Elevator 931 (Wonderland platform to paid pedestrian bridge) unavailable due to maintenance",
+    "created": 1594676611,
+    "modified": 1594682852,
+    "year": 2020,
+    "expected": [
+      "956",
+      "955"
+    ],
+    "reason": "The two platform directions name different Airport lifts."
+  },
+  {
+    "id": "366902",
+    "lift": "857",
+    "text": "A shuttle bus will be available to transport customers between Tufts Medical Center and Back Bay. To exit, exit the train at Back Bay and find station personnel or use a station call box to request the shuttle bus to Tufts Medical Center. To board, find station personnel or use a station call box at Tufts Medical Center to request the shuttle bus to Back Bay. Alternatively, cross Washington St, then take a Silver Line SL4 or SL5 bus to Washington St and Essex St (Chinatown Station).",
+    "header": "Tufts Medical Center Elevator 857 (Lobby to Washington Street) unavailable due to maintenance",
+    "created": 1594877972,
+    "modified": 1594878332,
+    "year": 2020,
+    "expected": [],
+    "reason": "The alternative to the shuttle uses numbered Silver Line bus services."
+  },
+  {
+    "id": "367024",
+    "lift": "976",
+    "text": "To exit, exit the train at Arlington and proceed to the westbound platform, then take a westbound train to Copley and use Copley Elevator 977. To board, cross Boylston St and use Copley Elevator 977 to access the westbound platform. Take a Boston College, Cleveland Circle or Riverside-bound train to Kenmore, then proceed to the eastbound platform and transfer to an eastbound train.",
+    "header": "Copley Elevator 976 (Park Street & North platform to Boylston Street) unavailable due to maintenance",
+    "created": 1594986692,
+    "modified": 1594991252,
+    "year": 2020,
+    "expected": [
+      "977"
+    ],
+    "reason": "Both directions use the same westbound Copley lift."
+  },
+  {
+    "id": "367189",
+    "lift": "896",
+    "text": "To exit when traveling from South Station or JFK/UMass, take a Braintree-bound Red Line train to Quincy Center and use Quincy Center Elevator 810. To exit when traveling inbound on the Middleboro, Kingston or Greenbush Line, notify a Commuter Rail conductor as soon as possible so arrangements can be made for the train to stop at Braintree. At Braintree, take an Alewife-bound Red Line train to Quincy Center and use Quincy Center Elevator 810. Please contact station personnel for assistance. To board the Commuter Rail, take a Braintree-bound Red Line train to Braintree, then transfer to a Middleboro, Kingston or Greenbush Line train. Alternatively, if traveling to South Station or JFK/UMass, take an Alewife-bound Red Line train.",
+    "header": "Quincy Center Elevator 896 (Commuter Rail platform to lobby) unavailable due to maintenance",
+    "created": 1595218532,
+    "modified": 1595220692,
+    "year": 2020,
+    "expected": [
+      "810"
+    ],
+    "reason": "Both exit paths name one lift at Quincy Center."
+  },
+  {
+    "id": "367603",
+    "lift": "852",
+    "text": "A shuttle bus will be available to transport customers between Massachusetts Avenue and Back Bay. To exit, exit the train at Back Bay and find station personnel or use a station call box to request the shuttle bus to Massachusetts Avenue. To board, find station personnel or use a station call box at Massachusetts Avenue to request the shuttle bus to Back Bay.",
+    "header": "Massachusetts Avenue Elevator 852 (Platform to paid lobby) unavailable due to maintenance",
+    "created": 1595668171,
+    "modified": 1595677051,
+    "year": 2020,
+    "expected": [],
+    "reason": "Riders can request a shuttle to or from Back Bay."
+  },
+  {
+    "id": "368256",
+    "lift": "863",
+    "text": "To exit, exit the train Charles/MGH, then take an Alewife-bound train to Kendall/MIT and use Kendall/MIT Elevator 866. To board, cross Main St and use Kendall/MIT Elevator 866 to access the Alewife platform. Take an Alewife-bound train to Harvard, then transfer to an Ashmont or Braintree-bound train. Alternatively, take a Route 68 bus to Harvard to access the Red Line.",
+    "header": "Kendall/MIT Elevator 863 (Ashmont/Braintree platform to Main Street) unavailable due to maintenance",
+    "created": 1596287131,
+    "modified": 1596302732,
+    "year": 2020,
+    "expected": [
+      "866"
+    ],
+    "reason": "One Kendall/MIT lift serves both routes. The alternative number identifies a bus."
+  },
+  {
+    "id": "368409",
+    "lift": "867",
+    "text": "A shuttle bus will be available to transport customers between Broadway and Andrew. To exit, exit the train at Andrew and find station personnel or use a station call box to request the shuttle bus to Broadway. To board, find station personnel or use a station call box at Broadway to request the shuttle bus to Andrew.",
+    "header": "Broadway Elevator 867 (Platform to lobby) unavailable due to maintenance",
+    "created": 1596469171,
+    "modified": 1596472292,
+    "year": 2020,
+    "expected": [],
+    "reason": "Staff arrange the shuttle between Broadway and Andrew."
+  },
+  {
+    "id": "369400",
+    "lift": "844",
+    "text": "A shuttle bus will be available to transport customers between Green Street and Forest Hills. To exit, exit the train at Forest Hills and find station personnel or use a station call box to request the shuttle bus to Green Street. To board, find station personnel or use a station call box at Green Street to request the shuttle bus to Forest Hills.",
+    "header": "Green Street Elevator 844 (Platform to paid lobby) unavailable due to maintenance",
+    "created": 1597423051,
+    "modified": 1597427131,
+    "year": 2020,
+    "expected": [],
+    "reason": "The only recommendation is shuttle service arranged through station staff."
+  },
+  {
+    "id": "369476",
+    "lift": "865",
+    "text": "Please exit the train at Malden Center, and see station personnel for a free shuttle bus back to Wellington.",
+    "header": "Wellington Elevator 865 (Forest Hills platform to lobby) unavailable due to maintenance",
+    "created": 1597506186,
+    "modified": 1597559116,
+    "year": 2020,
+    "expected": [],
+    "reason": "Station staff can arrange a shuttle from Malden Center."
+  },
+  {
+    "id": "370728",
+    "lift": "830",
+    "text": "To exit when coming from Boston/Cambridge, take an Ashmont-bound train to JFK/UMass, exit onto the Ashmont platform, and use JFK/UMass Elevator 831. To exit when coming from Quincy/Braintree, exit the train at Andrew, then take an Ashmont-bound train to JFK/UMass and use JFK/UMass Elevator 831. To board, use JFK/UMass Elevator 831 to access the Ashmont Branch platform. Take an Alewife-bound train to Andrew, then transfer to an Ashmont-bound train.",
+    "header": "JFK/UMass Elevator 830 (Braintree branch platform to lobby) unavailable due to maintenance",
+    "created": 1598882492,
+    "modified": 1598885612,
+    "year": 2020,
+    "expected": [
+      "831"
+    ],
+    "reason": "Both exit paths and boarding name the same Ashmont platform lift."
+  },
+  {
+    "id": "372500",
+    "lift": "849",
+    "text": "Please see station personnel or a train conductor for assistance. To exit, exit the train at Back Bay, then take a Forest Hills-bound train to Ruggles and use Ruggles Elevator 850. To board, use Ruggles Elevator 850 to access the Orange Line platform, then take a Oak Grove-bound train to Back Bay and transfer to the Commuter Rail. Check the Commuter Rail train schedules for train arrival/departure times at Back Bay by visiting mbta.com/schedules.",
+    "header": "Ruggles Elevator 849 (Commuter Rail platform to upper lobby) unavailable due to maintenance",
+    "created": 1601059292,
+    "modified": 1601066491,
+    "year": 2020,
+    "expected": [
+      "850"
+    ],
+    "reason": "The Orange Line transfer uses the same Ruggles lift in both directions."
+  },
+  {
+    "id": "372595",
+    "lift": "977",
+    "text": "To exit a Boston College, Cleveland Circle or Riverside-bound train, exit the train at Kenmore and proceed to the eastbound platform, then take an eastbound train to Copley and use Copley Elevator 976. To exit a Heath Street-bound train, exit the train at Prudential and proceed to the eastbound platform, then take an eastbound train to Copley and use Copley Elevator 976. To board, cross Boylston St and use Copley Elevator 976 to access the eastbound platform. Take a eastbound train to Arlington, then proceed to the westbound platform and transfer to a westbound train.",
+    "header": "Copley Elevator 977 (Kenmore & West, Heath Street platform to Boylston Street) unavailable due to maintenance",
+    "created": 1601145811,
+    "modified": 1601156131,
+    "year": 2020,
+    "expected": [
+      "976"
+    ],
+    "reason": "Both return paths and boarding name the eastbound Copley lift."
+  },
+  {
+    "id": "374174",
+    "lift": "961",
+    "text": "To exit, use Elevator 813 located at the opposite end of the platform to access the main lobby. To board, travel west down the Alewife Linear Path to the main station entrance and use Elevator 813.",
+    "header": "Alewife Elevator 961 (Platform to Russell Field, Rindge Avenue lobby) unavailable due to maintenance",
+    "created": 1602972572,
+    "modified": 1602981332,
+    "year": 2020,
+    "expected": [
+      "813"
+    ],
+    "reason": "The main lobby lift serves both directions."
+  },
+  {
+    "id": "374352",
+    "lift": "964",
+    "text": "A shuttle bus will be available to transport customers between Arlington and Copley. To exit, exit the train at Copley and find station personnel or use a station call box to request the shuttle bus to Arlington. To board, find station personnel or use a station call box at Arlington to request the shuttle bus to Copley.",
+    "header": "Arlington Elevator 964 (Lobby to Boylston Street) unavailable due to maintenance",
+    "created": 1603204411,
+    "modified": 1603206691,
+    "year": 2020,
+    "expected": [],
+    "reason": "A shuttle connects Arlington and Copley."
+  },
+  {
+    "id": "374655",
+    "lift": "939",
+    "text": "To exit, use Courthouse Elevator 940 located at the opposite side of the lobby. To board, cross Seaport Blvd at Thomson Pl and use Courthouse Elevator 940.",
+    "header": "Courthouse Elevator 939 (Lobby to Seaport Boulevard, Thomson Place) unavailable due to maintenance",
+    "created": 1603496371,
+    "modified": 1603498171,
+    "year": 2020,
+    "expected": [
+      "940"
+    ],
+    "reason": "The same Courthouse lift is recommended in both directions."
+  },
+  {
+    "id": "377227",
+    "lift": "734",
+    "text": "To exit, use Wollaston Elevator 735 to access the pedestrian bridge. At the pedestrian bridge, use Wollaston Elevator 733 to access to parking lot lobby and Newport Ave lobby. To board, proceed up the passageway ramp to the parking lot lobby and use Wollaston Elevator 733 to access the pedestrian bridge. At the pedestrian bridge, use Wollaston Elevator 735 to access the platform.",
+    "header": "Wollaston Elevator 734 (Newport Ave lobby to platform) unavailable due to maintenance",
+    "created": 1606054982,
+    "modified": 1606116317,
+    "year": 2020,
+    "expected": [
+      "735",
+      "733"
+    ],
+    "reason": "Both routes use the platform and lobby lifts connected by a bridge."
+  },
+  {
+    "id": "377245",
+    "lift": "847",
+    "text": "A shuttle bus will be available to transport customers between Roxbury Crossing and Ruggles. To exit, exit the train at Ruggles and find station personnel or use a station call box to request the shuttle bus to Roxbury Crossing. To board, find station personnel or use a station call box at Roxbury Crossing to request the shuttle bus to Ruggles. Alternatively, customers may also use Bus Route 22 for transportation between Roxbury Crossing and Ruggles.",
+    "header": "Roxbury Crossing Elevator 847 (Platform to paid lobby) unavailable from Mon Jan 11 through Tue Jan 12 due to maintenance",
+    "created": 1606126813,
+    "modified": 1608136127,
+    "year": 2020,
+    "expected": [],
+    "reason": "The number is a bus route offered alongside shuttle service."
+  },
+  {
+    "id": "378010",
+    "lift": "51",
+    "text": "The elevator at Framingham connecting the Inbound and Outbound platforms is out of service. Please proceed to Concord street to cross over to the outbound platform.",
+    "header": "Framingham Elevator 51 (Waverly Street to pedestrian bridge) unavailable due to maintenance",
+    "created": 1607001379,
+    "modified": 1607012182,
+    "year": 2020,
+    "expected": [],
+    "reason": "Crossing via Concord Street avoids the unavailable lift."
+  },
+  {
+    "id": "379722",
+    "lift": "944",
+    "text": "To exit the Commuter Rail when traveling from North Station, take an Oak Grove-bound Orange Line train to Malden Center and use Malden Center Elevator 945. To exit Commuter Rail when traveling to North Station, exit the train at North Station, then transfer to an Oak Grove-bound Orange Line train to Malden Center and use Malden Center Elevator 945. To board the Commuter Rail, take a Forest Hills-bound Orange Line train to North Station, then transfer to a Haverhill Line train. Please notify station personnel or a train conductor if assistance is required.",
+    "header": "Malden Center Elevator 944 (Lobby to Commuter Rail platform) unavailable due to maintenance",
+    "created": 1608286411,
+    "modified": 1608295052,
+    "year": 2020,
+    "expected": [
+      "945"
+    ],
+    "reason": "Both exit options use one Malden Center lift after a train transfer."
+  },
+  {
+    "id": "382243",
+    "lift": "858",
+    "text": "A shuttle bus will be available to transport customers between Tufts Medical Center and Back Bay. To exit, exit the train at Back Bay and find station personnel or use a station call box to request the shuttle bus to Tufts Medical Center. To board, find station personnel or use a station call box at Tufts Medical Center to request the shuttle bus to Back Bay. Alternatively, use Tufts Medical Center Elevator 858 to access the Forest Hills platform. Take an Forest Hills-bound train to Back Bay and transfer to an Oak Grove-bound train.",
+    "header": "Tufts Medical Center Elevator 858 (Oak Grove platform to Washington Street lobby) unavailable due to maintenance",
+    "created": 1612006532,
+    "modified": 1612037371,
+    "year": 2021,
+    "expected": [],
+    "reason": "The only lift in the alternative is the source lift itself."
+  },
+  {
+    "id": "382743",
+    "lift": "986",
+    "text": "A shuttle bus will be available to transport customers between Porter and Waltham Station. To request the shuttle, notify a Commuter Rail conductor before arriving at Waltham, or, if at Porter, see station personnel or use a station call box. Alternatively, to exit the Commuter Rail, exit the train at North Station and take a Forest Hills-bound Orange Line train to Downtown Crossing. At Downtown Crossing, travel down the Winter St concourse to Park Street and take an Alewife-bound Red Line to Porter. To board the Commuter Rail, take an Ashmont or Braintree-bound Red Line train to Downtown Crossing. At Downtown Crossing, transfer to an Oak Grove-bound Orange Line train to North Station, and board any Fitchburg-bound Commuter Rail train.",
+    "header": "Porter Elevator 986 (Commuter Rail platform to lobby) unavailable due to maintenance",
+    "created": 1612645532,
+    "modified": 1612649012,
+    "year": 2021,
+    "expected": [],
+    "reason": "The detour uses a shuttle or transfers between train lines."
+  },
+  {
+    "id": "383690",
+    "lift": "863",
+    "text": "A shuttle bus will be available at Kendall to take passengers to Central to access the Red Line. Please use a station callbox or see station personnel. Alternatively customers can exit the train at Charles/MGH, then take an Alewife-bound train to Kendall/MIT and use Kendall/MIT Elevator 866. To board, cross Main St and use Kendall/MIT Elevator 866 to access the Alewife platform. Take an Alewife-bound train to Harvard, then transfer to an Ashmont or Braintree-bound train. Route 68 bus service to Harvard to access the Red Line can also be used.",
+    "header": "Kendall/MIT Elevator 863 (Ashmont/Braintree platform to Main Street) unavailable due to maintenance",
+    "created": 1614082175,
+    "modified": 1614880732,
+    "year": 2021,
+    "expected": [
+      "866"
+    ],
+    "reason": "The alternative to a shuttle names one lift. The last number refers to a bus."
+  },
+  {
+    "id": "384906",
+    "lift": "800",
+    "text": "A shuttle bus will be available to transport customers between Oak Grove and Malden Center. To exit, exit the train at Malden Center and find station personnel or use a station call box to request the shuttle bus to Oak Grove. To board, find station personnel or use a station call box to request the shuttle bus to Malden Center. Alternatively, customers may utilize the Oak Grove Elevator 744 located at the station entrance on Washington Street.",
+    "header": "Oak Grove Elevator 800 (Busway, Commuter Rail, parking lot to lobby) unavailable due to maintenance",
+    "created": 1615800211,
+    "modified": 1615803212,
+    "year": 2021,
+    "expected": [
+      "744"
+    ],
+    "reason": "The Washington Street entrance lift is offered as a shuttle alternative."
+  },
+  {
+    "id": "384910",
+    "lift": "806",
+    "text": "A shuttle bus is available. Please see station personnel for assistance or use a call box to request the shuttle.",
+    "header": "Quincy Adams Elevator 806 (Lobby to parking garage) unavailable due to maintenance",
+    "created": 1615802953,
+    "modified": 1615875916,
+    "year": 2021,
+    "expected": [],
+    "reason": "Staff or a call box can arrange shuttle service."
+  },
+  {
+    "id": "385783",
+    "lift": "973",
+    "text": "To exit, use Harvard Elevator 821 located in the main lobby. To board, use Harvard Elevator 821 located at the corner of JFK St, Brattle St and Mass Ave (Harvard Sq).",
+    "header": "Harvard Elevator 973 (Upper busway to Brattle Square) unavailable due to maintenance",
+    "created": 1617182612,
+    "modified": 1617194613,
+    "year": 2021,
+    "expected": [
+      "821"
+    ],
+    "reason": "The main lobby lift is named for both exit and boarding."
+  },
+  {
+    "id": "386181",
+    "lift": "846",
+    "text": "A shuttle bus will be available to transport customers between Jackson Square and Stony Brook. To exit, exit the train at Stony Brook and find station personnel or use a station call box to request the shuttle bus to Jackson Square. To board, find station personnel or use a station call box at Jackson Square to request the shuttle bus to Stony Brook. Alternatively, customers may also use Bus Route 22 for transportation between Jackson Square and Roxbury Crossing.",
+    "header": "Jackson Square Elevator 846 (Platform to paid lobby) unavailable due to maintenance",
+    "created": 1617791971,
+    "modified": 1617799172,
+    "year": 2021,
+    "expected": [],
+    "reason": "The number describes a bus route between Jackson Square and Roxbury Crossing."
+  },
+  {
+    "id": "388738",
+    "lift": "933",
+    "text": "A shuttle bus will be available to transport customers between Community College and Sullivan. To exit, exit the train at Sullivan and find station personnel or use a station call box to request the shuttle bus to Community College. To board, find station personnel or use a station call box at Community College to request the shuttle bus to Sullivan.",
+    "header": "Community College Elevator 933 (Paid lobby to platform) unavailable due to maintenance",
+    "created": 1620696931,
+    "modified": 1620697052,
+    "year": 2021,
+    "expected": [],
+    "reason": "A shuttle connects Community College and Sullivan."
+  },
+  {
+    "id": "394298",
+    "lift": "944",
+    "text": "To exit the Commuter Rail when traveling from North Station, take an Oak Grove-bound Orange Line train to Sullivan Square take the Orange Line bus shuttle to Malden Center. To exit Commuter Rail when traveling to North Station, exit the train at North Station, then transfer to an Oak Grove-bound Orange Line train to Sullivan Square and board the Orange Line Bus shuttle to  Malden Center. To board the Commuter Rail, take a Forest Hills-bound Orange Line bus shuttle to Sullivan Square and board the Orange Line to North Station, then transfer to a Haverhill Line train. Please notify station personnel or a train conductor if assistance is required.",
+    "header": "Malden Center Elevator 944 (Lobby to Commuter Rail platform) and Elevator 321 (street level to Commuter Rail platform) are currently unavailable due to a power issue.",
+    "created": 1624967110,
+    "modified": 1624980106,
+    "year": 2021,
+    "expected": [],
+    "reason": "The routes combine train services with a shuttle."
+  },
+  {
+    "id": "395006",
+    "lift": "851",
+    "text": "A shuttle bus will be available to transport customers between Forsyth St entrance and the Ruggles upper busway (lobby). Please see station personnel or use a station call box to request the shuttle bus. Alternatively, upon request, assistance navigating between the Forsyth St entrance and the Ruggles upper busway can be provided.",
+    "header": "Ruggles Elevator 851 (Forsyth Street to upper lobby) unavailable due to maintenance",
+    "created": 1625562331,
+    "modified": 1625573119,
+    "year": 2021,
+    "expected": [],
+    "reason": "The options are a shuttle or help navigating between entrances."
+  },
+  {
+    "id": "395539",
+    "lift": "956",
+    "text": "To access the Bowdoin platform or Bremen St lobby from the busway lobby, use Airport Elevator 931 located on the Wonderland platform. To access the Wonderland platform or Airport busway from the Bremen St lobby, use Airport Elevator 932 located on the Bowdoin platform. See station personnel or use a station call box to gain entry at the faregate.",
+    "header": "Airport Elevator 956 (Busway lobby to unpaid pedestrian bridge) unavailable due to maintenance",
+    "created": 1625861371,
+    "modified": 1625867851,
+    "year": 2021,
+    "expected": [
+      "931",
+      "932"
+    ],
+    "reason": "The routes between the busway and Bremen Street lobbies name different lifts."
+  },
+  {
+    "id": "401537",
+    "lift": "735",
+    "text": "To exit, use Wollaston Elevator 734 to access the Newport Ave lobby. At the lobby, proceed up the passageway ramp to the parking lot lobby. To board, proceed down the passageway ramp to the Newport Ave lobby and use Wollaston Elevator 734 to access the platform.",
+    "header": "Wollaston Elevator 735 (Platform to pedestrian bridge) unavailable due to maintenance",
+    "created": 1629722011,
+    "modified": 1629723909,
+    "year": 2021,
+    "expected": [
+      "734"
+    ],
+    "reason": "Both directions use one lift between the lobby and platform."
+  },
+  {
+    "id": "404050",
+    "lift": "806",
+    "text": "Customers traveling southbound should get off at Quincy Center and see station personnel for free shuttle bus service to Quincy Adams. Customers traveling northbound should see station personnel at Braintree and request a free shuttle bus to Quincy Adams.",
+    "header": "Quincy Adams Elevator 806 (Lobby to parking garage) unavailable due to maintenance",
+    "created": 1630945566,
+    "modified": 1630976252,
+    "year": 2021,
+    "expected": [],
+    "reason": "Both directions offer a free shuttle to Quincy Adams."
+  },
+  {
+    "id": "405015",
+    "lift": "810",
+    "text": "A shuttle bus will be available to transport customers between Quincy Center and Quincy Adams. To exit the Red Line, exit the train at Quincy Adams and find station personnel or use a station call box to request the shuttle bus to Quincy Center. To board the Red Line, find station personnel or use a station call box at Quincy Center to request the shuttle bus to Quincy Adams. Alternatively, customers may also use Bus Routes 210, 211 and 212 for transportation between Quincy Center and North Quincy.",
+    "header": "Quincy Center Elevator 810 (Red Line platform to lobby) unavailable due to maintenance",
+    "created": 1631350052,
+    "modified": 1631356892,
+    "year": 2021,
+    "expected": [],
+    "reason": "All numbers are alternate bus routes."
+  },
+  {
+    "id": "406283",
+    "lift": "936",
+    "text": "To exit, exit the bus at Silver Line Way and proceed to the inbound platform, then take an SL1, SL2 or SL3 bus inbound to World Trade Center and use World Trade Center Elevator 935. To board, use World Trade Center Elevator 935 to access the South Station platform. Take an SL1, SL2 or SL3 bus inbound to Courthouse, then proceed to the Airport/Design Center/Chelsea platform and transfer to an inbound SL1, SL2 or SL3 bus.",
+    "header": "World Trade Center Elevator 936 (Airport/Design Center/Chelsea platform to lobby) unavailable due to maintenance",
+    "created": 1631899412,
+    "modified": 1631902988,
+    "year": 2021,
+    "expected": [
+      "935"
+    ],
+    "reason": "The platform lift serves both directions. The remaining digits belong to Silver Line services."
+  },
+  {
+    "id": "411317",
+    "lift": "935",
+    "text": "To exit, exit the bus at Courthouse and proceed to the Airport/Design Center/Chelsea platform, then take an SL1, SL2 or SL3 bus outbound to World Trade Center and use World Trade Center Elevator 936. To board, use World Trade Center Elevator 936 to access the Airport/Design Center/Chelsea platform. Take an SL1, SL2 or SL3 bus outbound to Silver Line Way, then proceed to the South Station platform and transfer to an inbound SL1, SL2 or SL3 bus.",
+    "header": "World Trade Center Elevator 935 (South Station platform to lobby) unavailable due to maintenance",
+    "created": 1634241091,
+    "modified": 1634241229,
+    "year": 2021,
+    "expected": [
+      "936"
+    ],
+    "reason": "The exit and boarding routes name one platform lift. The other numbers are Silver Line services."
+  },
+  {
+    "id": "412453",
+    "lift": "728",
+    "text": "Ruggles Elev 848 (lobby to lower busway side platform) is unavailable. See station staff for help traveling between lobby and lower busway.",
+    "header": "Ruggles Elevator 728 (Lobby to lower busway center platform) unavailable due to maintenance",
+    "created": 1634557664,
+    "modified": 1638811396,
+    "year": 2021,
+    "expected": [],
+    "reason": "The only other numbered lift is explicitly unavailable. Riders are told to seek staff help."
+  },
+  {
+    "id": "412511",
+    "lift": "850",
+    "text": "A shuttle bus will be available to transport customers between Ruggles and Back Bay. To exit, exit the train at Back Bay and find station personnel or use a station call box to request the shuttle bus to Ruggles. Alternatively, customers may also use Bus Route 22 for transportation between Ruggles, Jackson Square and Roxbury Crossing.",
+    "header": "Ruggles Elevator 850 (Orange Line platform to upper lobby) unavailable",
+    "created": 1634565974,
+    "modified": 1634637001,
+    "year": 2021,
+    "expected": [],
+    "reason": "The number describes a bus route offered as a shuttle alternative."
+  },
+  {
+    "id": "412626",
+    "lift": "865",
+    "text": "To board, use a station call box or see station personnel to get a shuttle bus to Assembly. To exit, stay on the train to Assembly and take a shuttle back to Wellington.",
+    "header": "Wellington Elevator 865 (Forest Hills platform to lobby) unavailable due to maintenance",
+    "created": 1634637194,
+    "modified": 1634644259,
+    "year": 2021,
+    "expected": [],
+    "reason": "The directions use a shuttle between Assembly and Wellington."
+  },
+  {
+    "id": "412647",
+    "lift": "712",
+    "text": "To access the Wonderland platform or Saratoga St busway from the Bowdoin platform, use Orient Heights Elevator 713 located in the Bennington St busway. To access the Bowdoin platform or Bennington St busway from the Wonderland platform, use Orient Heights Elevator 715 located in the Saratoga St busway.",
+    "header": "Orient Heights Elevator 712 (Bowdoin platform to paid pedestrian bridge) unavailable due to maintenance",
+    "created": 1634642492,
+    "modified": 1634645373,
+    "year": 2021,
+    "expected": [
+      "713",
+      "715"
+    ],
+    "reason": "The two routes name different lifts at the two busways."
+  },
+  {
+    "id": "413301",
+    "lift": "744",
+    "text": "Customers may utilize the Oak Grove Elevator 800 located at the station entrance on Banks Place (busway/parking lot). Alternatively,  shuttle bus can be requested to transport customers between Oak Grove and Malden Center. To exit at Oak Grove, exit the train at Malden Center and find station personnel or use a station call box to request a shuttle bus to Oak Grove. To board the Orange Line, find station personnel or use a station call box to request a shuttle bus to Malden Center.",
+    "header": "Oak Grove Elevator 744 (Washington Street to lobby) unavailable due to maintenance",
+    "created": 1634922630,
+    "modified": 1634970327,
+    "year": 2021,
+    "expected": [
+      "800"
+    ],
+    "reason": "The Banks Place lift is offered alongside shuttle service."
+  },
+  {
+    "id": "436414",
+    "lift": "980",
+    "text": "Science Park Elevator 980 (street to Copley & West platform) is out of service. Customers desiring elevator service to enter on the Copley & West side must use the Lechmere & North elevator and utilize service to Lechmere for Copley & West service. Customers desiring to exit on the Copley & West side must continue to North Station and transfer to Lechmere & North service back to Science Park.",
+    "header": "Science Park/West End Elevator 980 (Copley & West platform to lobby) unavailable due to maintenance",
+    "created": 1647854491,
+    "modified": 1647855332,
+    "year": 2022,
+    "expected": [],
+    "reason": "Only the unavailable source is numbered. The alternative lift is described by direction."
+  },
+  {
+    "id": "436415",
+    "lift": "981",
+    "text": "Science Park Elevator 981 (street to Lechmere & North platform) is out of service. Customers desiring to enter the station for Lechmere & North service must use the Copley & West elevator to North Station and transfer to Lechmere & North service to Lechmere. Customers desiring to exit at Science Park must continue to Lechmere and transfer to Copley & West service back to Science Park.",
+    "header": "Science Park/West End Elevator 981 (Lechmere & North platform to lobby) unavailable due to maintenance",
+    "created": 1647854491,
+    "modified": 1647855332,
+    "year": 2022,
+    "expected": [],
+    "reason": "The numbered lift is the source. The Copley and West lift has no ID."
+  },
+  {
+    "id": "438336",
+    "lift": "976",
+    "text": "To exit, exit the train at Arlington and and a shuttle bus will accommodate passengers back to Copley. To board, take the shuttle to Arlington for eastbound service.",
+    "header": "Copley Elevator 976 (Park Street & East platform to Boylston Street) unavailable due to maintenance",
+    "created": 1649241692,
+    "modified": 1649246851,
+    "year": 2022,
+    "expected": [],
+    "reason": "A shuttle connects Copley with Arlington."
+  },
+  {
+    "id": "442084",
+    "lift": "724",
+    "text": "To exit, exit the train at Green Street and take a shuttle bus to Forest Hills. To board, board a shuttle bus in the lower busway at Forest Hills to Green Street.",
+    "header": "Forest Hills Elevator 724 (Orange Line platform to Southwest Corridor Park lobby) unavailable due to electrical work",
+    "created": 1651665651,
+    "modified": 1651684610,
+    "year": 2022,
+    "expected": [],
+    "reason": "The detour is a shuttle between Green Street and Forest Hills."
+  },
+  {
+    "id": "444225",
+    "lift": "859",
+    "text": "To exit, exit the train at Back Bay and take an Oak Grove bound train back to Tufts. To board, cross Washington St, then take a Silver Line SL4 or SL5 bus to Washington St and Essex St (Chinatown Station).",
+    "header": "Tufts Medical Center Elevator 859 (Forest Hills platform to Washington Street lobby) unavailable due to maintenance",
+    "created": 1652864132,
+    "modified": 1652878291,
+    "year": 2022,
+    "expected": [],
+    "reason": "The numbers identify Silver Line buses."
+  },
+  {
+    "id": "444940",
+    "lift": "968",
+    "text": "To board, travel along the busway to the Mattapan trolley/busway lobby and use Ashmont Elevator 969.",
+    "header": "Ashmont Elevator 968 (Alewife platform to Peabody Square lobby) unavailable due to maintenance",
+    "created": 1653237331,
+    "modified": 1653240092,
+    "year": 2022,
+    "expected": [
+      "969"
+    ],
+    "reason": "The route along the busway leads to the named Ashmont lift."
+  },
+  {
+    "id": "445968",
+    "lift": "715",
+    "text": "A shuttle bus will be available, upon request, to transport customers between Orient Heights and Wood Island. To exit, exit the train at  Wood Island and find station personnel or use a station call box to request the shuttle bus to Orient Heights. To board, find station personnel or use a station call box to request the shuttle bus to Wood Island.",
+    "header": "Orient Heights Elevator 715 (Saratoga Street Busway to unpaid pedestrian bridge) unavailable.",
+    "created": 1653768410,
+    "modified": 1653783171,
+    "year": 2022,
+    "expected": [],
+    "reason": "A shuttle connects Orient Heights with Wood Island."
+  },
+  {
+    "id": "448414",
+    "lift": "831",
+    "text": "A shuttle bus will be available, upon request, to transport customers between JFK/Umass and Fields Corner. Please see station personnel or use a station call box for assistance.",
+    "header": "JFK/UMass Elevator 831 (Ashmont branch platform to lobby) unavailable",
+    "created": 1654980427,
+    "modified": 1654991572,
+    "year": 2022,
+    "expected": [],
+    "reason": "Staff can arrange a shuttle to or from Fields Corner."
+  },
+  {
+    "id": "456707",
+    "lift": "964",
+    "text": "Please find station personnel or use a station call box for assistance.",
+    "header": "Arlington Elevator 964 (Lobby to Boylston Street) unavailable due to maintenance",
+    "created": 1659923218,
+    "modified": 1659939916,
+    "year": 2022,
+    "expected": [],
+    "reason": "The notice directs riders to staff or a call box."
+  },
+  {
+    "id": "465432",
+    "lift": "771",
+    "text": "To board or exit, use the accessible walkway that connects the station entrance with Prospect St.",
+    "header": "Union Square Elevator 771 (Platform to Prospect Street) unavailable",
+    "created": 1664881213,
+    "modified": 1664888639,
+    "year": 2022,
+    "expected": [],
+    "reason": "An accessible walkway connects the entrance to Prospect Street."
+  },
+  {
+    "id": "465891",
+    "lift": "945",
+    "text": "A shuttle bus will be available to transport customers between Malden Center and Wellington. To exit the Orange Line, exit the train at Wellington and find station personnel or use a station call box to request the shuttle bus to Malden Center. To board the Orange Line, find station personnel or use a station call box at Malden Center to request the shuttle bus to Wellington.",
+    "header": "Malden Center Elevator 945 (Lobby to Orange Line platform) unavailable due to maintenance",
+    "created": 1665067892,
+    "modified": 1665156932,
+    "year": 2022,
+    "expected": [],
+    "reason": "A shuttle connects Malden Center with Wellington."
+  }
+]

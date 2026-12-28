@@ -1,0 +1,294 @@
+[
+  {
+    "id": "1048476",
+    "lift": "897",
+    "text": "At the street level, travel across the parking lot to the south lobby/busway. At the south lobby, use North Quincy Elevator 900 to reach the platform.",
+    "header": "North Quincy Elevator 897 (Hancock Street parking to northern lobby) is unavailable due to maintenance.",
+    "created": 1796179682,
+    "modified": 1796179682,
+    "source": "lamp",
+    "expected": [
+      "900"
+    ],
+    "reason": "The south lobby lift is the stated way to the platform.",
+    "novel_pre2024": false,
+    "novel_predecember": false,
+    "near_prior": true
+  },
+  {
+    "id": "1048936",
+    "lift": "831",
+    "text": "To exit when coming from Boston/Cambridge, take a Braintree-bound train to JFK/UMass, exit onto the Braintree platform, and use JFK/UMass Elevator 830. To exit when traveling from Quincy/Braintree, exit the train at Andrew, then take a Braintree-bound train to JFK/UMass and use JFK/UMass Elevator 830. To board, use JFK/UMass Elevator 830 to access the Braintree Branch platform. Take an Alewife-bound train to Andrew, then transfer to an Braintree-bound train.",
+    "header": "JFK/UMass Elevator 831 (Ashmont branch platform to lobby) is unavailable due to maintenance.",
+    "created": 1796363521,
+    "modified": 1796363521,
+    "source": "lamp",
+    "expected": [
+      "830"
+    ],
+    "reason": "The same lift is recommended for arriving and departing passengers.",
+    "novel_pre2024": false,
+    "novel_predecember": false,
+    "near_prior": true
+  },
+  {
+    "id": "1048968",
+    "lift": "729",
+    "text": "Please use the elevator next to this one, Braintree elevator 730.",
+    "header": "Braintree Elevator 729 (Busway to Commuter Rail platform, parking garage) is unavailable.",
+    "created": 1796389280,
+    "modified": 1796389279,
+    "source": "lamp",
+    "expected": [
+      "730"
+    ],
+    "reason": "The adjacent Braintree lift is explicitly recommended.",
+    "novel_pre2024": true,
+    "novel_predecember": false,
+    "near_prior": false
+  },
+  {
+    "id": "1049318",
+    "lift": "766",
+    "text": "To exit, use Gilman Square Elevator 765 located at the opposite end of the platform to access the Community Path and Medford St. To board, travel south along the Community Path to the Medford St entrance and use Gilman Square Elevator 765.",
+    "header": "Gilman Square Elevator 766 (Platform to School Street lobby) is unavailable due to maintenance.",
+    "created": 1796550361,
+    "modified": 1796550361,
+    "source": "lamp",
+    "expected": [
+      "765"
+    ],
+    "reason": "The directions repeat one alternative for boarding and exiting.",
+    "novel_pre2024": false,
+    "novel_predecember": false,
+    "near_prior": false
+  },
+  {
+    "id": "1049325",
+    "lift": "744",
+    "text": "To exit, use Oak Grove Elevator 745 located at the opposite end of the lobby to access the busway and parking lot. To board, travel to the intersection of Washington St and Winter St, then turn left onto Winter St. Proceed to Banks Pl, then turn left and continue to the busway/parking lot entrance and use Oak Grove Elevator 745 to access the lobby. See station personnel or use a station call box if assistance is required. Alternatively, customers may also use Bus Route 132 for transportation between the Oak Grove Washington St entrance and Malden Center.",
+    "header": "Oak Grove Elevator 744 (Washington Street to lobby) is unavailable due to maintenance.",
+    "created": 1796560681,
+    "modified": 1796560681,
+    "source": "lamp",
+    "expected": [
+      "745"
+    ],
+    "reason": "The replacement lift is named twice. The other number is a bus route.",
+    "novel_pre2024": false,
+    "novel_predecember": false,
+    "near_prior": false
+  },
+  {
+    "id": "1049742",
+    "lift": "996",
+    "text": "Please use nearby Salem Elevator 997.",
+    "header": "Salem Elevator 996 (Bridge St to parking garage to busway and platforms) is unavailable due to maintenance.",
+    "created": 1796744222,
+    "modified": 1796744222,
+    "source": "lamp",
+    "expected": [
+      "997"
+    ],
+    "reason": "The notice directs riders to a nearby Salem lift.",
+    "novel_pre2024": false,
+    "novel_predecember": false,
+    "near_prior": true
+  },
+  {
+    "id": "1049755",
+    "lift": "777",
+    "text": "To board: Use Kendall/MIT Elevator 866 located inside the station entrance.",
+    "header": "Kendall/MIT Elevator 777 (Alewife platform to Main Street) is unavailable due to maintenance.",
+    "created": 1796751498,
+    "modified": 1796751498,
+    "source": "lamp",
+    "expected": [
+      "866"
+    ],
+    "reason": "The boarding direction identifies a lift inside the entrance.",
+    "novel_pre2024": true,
+    "novel_predecember": false,
+    "near_prior": false
+  },
+  {
+    "id": "1049772",
+    "lift": "779",
+    "text": "To exit: Go to the north end of the platform. Take the ramp to the parking lot.\\nTo board: Take the path near the accessible drop-off/pick-up area. Take the ramp to the platform.",
+    "header": "East Taunton Elevator 779 (Platform to pedestrian bridge) is unavailable.",
+    "created": 1796758483,
+    "modified": 1796758483,
+    "source": "lamp",
+    "expected": [],
+    "reason": "Both movements use ramps.",
+    "novel_pre2024": true,
+    "novel_predecember": false,
+    "near_prior": false
+  },
+  {
+    "id": "1049799",
+    "lift": "750",
+    "text": "To exit: Go to the east end of the platform. Take the ramp to Washington St. To board: Go east on North Ave for one block. Turn right on Washington St. Take the ramp to the Track 1 platform.",
+    "header": "Natick Center Elevator 750 (Track 1 to street) is unavailable and is expected to return to service on Fri 12/11.",
+    "created": 1796766029,
+    "modified": 1796766028,
+    "source": "lamp",
+    "expected": [],
+    "reason": "Track numbers identify a platform served by a ramp.",
+    "novel_pre2024": true,
+    "novel_predecember": false,
+    "near_prior": false
+  },
+  {
+    "id": "1050755",
+    "lift": "876",
+    "text": "To exit, exit the train at Tufts Medical Center and proceed to the Washington St exit. At street level, cross Washington St, then take a Silver Line SL4 or SL5 bus to Washington St and Essex St (Chinatown Station). Alternatively, if possible, travel 0.2 miles north on Washington St to Chinatown Station. To board, use Chinatown Elevator 922 to access the Forest Hills platform. Take a Forest Hills-bound train to Tufts Medical Center transfer to an Oak Grove-bound train.",
+    "header": "Chinatown Elevator 876 (Oak Grove platform to Washington St, Essex St) is unavailable due to maintenance.",
+    "created": 1797202202,
+    "modified": 1797202202,
+    "source": "lamp",
+    "expected": [
+      "922"
+    ],
+    "reason": "Boarding includes a named Chinatown lift. The exit alternatives are a bus and walking.",
+    "novel_pre2024": true,
+    "novel_predecember": false,
+    "near_prior": true
+  },
+  {
+    "id": "1051014",
+    "lift": "845",
+    "text": "A shuttle bus will be available to transport customers between Stony Brook and Forest Hills. To exit, exit the train at Forest Hills and find station personnel or use a station call box to request the shuttle bus to Stony Brook. To board, find station personnel or use a station call box at Stony Brook to request the shuttle bus to Forest Hills.",
+    "header": "Stony Brook Elevator 845 (Platform to paid lobby) is unavailable due to maintenance.",
+    "created": 1797336302,
+    "modified": 1797339909,
+    "source": "lamp",
+    "expected": [],
+    "reason": "A shuttle is offered for both trips.",
+    "novel_pre2024": true,
+    "novel_predecember": true,
+    "near_prior": true
+  },
+  {
+    "id": "1051081",
+    "lift": "897",
+    "text": "A shuttle bus will be available to transport customers between North Quincy and Quincy Center. To exit the Red Line, exit the train at Quincy Center and find station personnel or use a station call box to request the shuttle bus to North Quincy. To board the Red Line, find station personnel or use a station call box at North Quincy to request the shuttle bus to Quincy Center.",
+    "header": "North Quincy Elevator 897 (Hancock Street parking to northern lobby) is unavailable due to maintenance.",
+    "created": 1797349381,
+    "modified": 1797350842,
+    "source": "lamp",
+    "expected": [],
+    "reason": "A shuttle and assistance are the only alternatives given.",
+    "novel_pre2024": true,
+    "novel_predecember": true,
+    "near_prior": false
+  },
+  {
+    "id": "1051200",
+    "lift": "780",
+    "text": "Please use pedestrian ramp at end of parking garage hallway.",
+    "header": "Worcester Elevator 780 (Platform to buses, Union Station) is unavailable.",
+    "created": 1797380112,
+    "modified": 1797380112,
+    "source": "lamp",
+    "expected": [],
+    "reason": "The instruction directs people to the pedestrian ramp.",
+    "novel_pre2024": true,
+    "novel_predecember": true,
+    "near_prior": false
+  },
+  {
+    "id": "1051472",
+    "lift": "781",
+    "text": "Please us elevator in main building at 2 Washington Sq.",
+    "header": "Worcester Elevator 781 (Platform to pedestrian bridge) is unavailable.",
+    "created": 1797511340,
+    "modified": 1797511339,
+    "source": "lamp",
+    "expected": [],
+    "reason": "The unnumbered elevator is identified by its building address.",
+    "novel_pre2024": true,
+    "novel_predecember": true,
+    "near_prior": false
+  },
+  {
+    "id": "1051588",
+    "lift": "790",
+    "text": "A shuttle bus will be available to transport customers between Jackson Square and Stony Brook.\r\nTo exit: Take a Forest Hills train to Stony Brook. Find station personnel or use a station call box to request the shuttle bus to Jackson Square.\r\nTo board: Find station personnel or use a station call box at Jackson Square to request the shuttle bus to Stony Brook.\r\nAlternate route: Use Bus Route 22 between Jackson Square and Roxbury Crossing.",
+    "header": "Jackson Square Elevator 790 (Platform to paid lobby) is unavailable.",
+    "created": 1797548499,
+    "modified": 1797548499,
+    "source": "lamp",
+    "expected": [],
+    "reason": "The choices are a shuttle, a train connection and a bus route.",
+    "novel_pre2024": true,
+    "novel_predecember": true,
+    "near_prior": true
+  },
+  {
+    "id": "1052010",
+    "lift": "841",
+    "text": "Please see station personnel or a train conductor for assistance. To exit, exit the train at Ruggles or Back Bay, then take a Forest Hills-bound train to Forest Hills and use Forest Hills Elevator 842. To board, use Forest Hills Elevator 842 to access the Orange Line platform, then take an Oak Grove-bound train to Ruggles or Back Bay and transfer to the Commuter Rail. Check the Commuter Rail train schedules for train arrival/departure times at Ruggles and Back Bay by visiting mbta.com/schedules.",
+    "header": "Forest Hills Elevator 841 (Commuter Rail platform to lobby) is unavailable due to maintenance.",
+    "created": 1797770402,
+    "modified": 1797770402,
+    "source": "lamp",
+    "expected": [
+      "842"
+    ],
+    "reason": "The Orange Line transfer includes the same alternate lift in both directions.",
+    "novel_pre2024": true,
+    "novel_predecember": false,
+    "near_prior": true
+  },
+  {
+    "id": "1051587",
+    "lift": "846",
+    "text": "Please use nearby Jackson Square Elevator 790.",
+    "header": "Jackson Square Elevator 846 (Platform to paid lobby) is unavailable.",
+    "created": 1797548485,
+    "modified": 1797952972,
+    "source": "lamp",
+    "expected": [
+      "790"
+    ],
+    "reason": "The selected revision names an alternate lift at Jackson Square.",
+    "novel_pre2024": true,
+    "novel_predecember": true,
+    "near_prior": false
+  },
+  {
+    "id": "1052589",
+    "lift": "915",
+    "text": "To exit, use Aquarium Elevator 924 (Wonderland platform) or Aquarium Elevator 923 (Bowdoin platform) located at the opposite end of the platform to access the Atlantic Ave lobby, then use Aquarium Elevator 925 to access Long Wharf. To board, travel west along State St towards Long Wharf, then cross the Rose Kennedy Greenway.  Continue to the Aquarium Atlantic Ave entrance and use Aquarium Elevator 925 located on the rear side of the station headhouse.",
+    "header": "Aquarium Elevator 915 (State Street lobby to street) is unavailable due to maintenance.",
+    "created": 1798108681,
+    "modified": 1798108681,
+    "source": "lamp",
+    "expected": [
+      "923",
+      "924",
+      "925"
+    ],
+    "reason": "Either of two platform lifts is followed by a third lift to Long Wharf.",
+    "novel_pre2024": true,
+    "novel_predecember": false,
+    "near_prior": true
+  },
+  {
+    "id": "1052965",
+    "lift": "922",
+    "text": "To exit, exit the train at Tufts Medical Center, then take an Oak Grove-bound train to Chinatown and use Chinatown Elevator 876. To board, proceed to the Silver Line SL5 bus stop at Washington St and Essex St, and take an SL5 (Downtown) bus to Tufts Medical Center (stay on bus past the Temple Pl stop). Alternatively, if possible, travel 0.2 miles south on Washington St to Tufts Medical Center.",
+    "header": "Chinatown Elevator 922 (Forest Hills platform to Boylston St, Washington St) is unavailable due to maintenance.",
+    "created": 1798459261,
+    "modified": 1798459261,
+    "source": "api-v3",
+    "expected": [
+      "876"
+    ],
+    "reason": "One named lift is recommended for exiting. The other numbers are buses and distance.",
+    "novel_pre2024": true,
+    "novel_predecember": false,
+    "near_prior": true
+  }
+]
