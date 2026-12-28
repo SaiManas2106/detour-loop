@@ -22,6 +22,8 @@ Assistance means an editable list of IDs computed using the frozen reader. Empty
 
 ## Interpretation
 
+The current reader matches all 16 reference sets before any human checks them. This exercise can test effort and typing mistakes under correct suggestions. It cannot measure whether people detect an incorrect suggestion. Test that separately with fresh, independently adjudicated material containing real reader errors, with participants informed that some suggestions may be wrong. Keep those results separate from the [blind review](human-review.md).
+
 - **Primary** · Compare exact ID sets per reader, eight per condition. Count uncertainty as a non-match and report it separately. Inspect omitted recommendations, added lifts and incorrect suggestions accepted without correction. Accuracy matters more than speed.
 - **Secondary** · Report the median elapsed time per condition and the count excluded for hidden-tab interruptions. Timing runs from rendering each prompt through answer confirmation, including corrections. Pauses between items are excluded. Other interruptions may still affect timing.
 - **Before making a claim** · Report the number of people, form allocation, prior familiarity, differences per reader, ambiguous labels and all disagreements. Look for an accuracy gain or comparable accuracy with less effort across both form orders. A single session or small convenience sample is exploratory. Independent human reference labels on fresh bulletins would be needed for a stronger test.

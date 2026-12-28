@@ -11,3 +11,8 @@ artifacts/
 *.log
 *.key
 *.pem
+private-reviews/
+detour-blind-*.json
+detour-reader-*.json
+detour-simulation*.json
+decisions.json

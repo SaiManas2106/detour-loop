@@ -1,0 +1,72 @@
+"""Scripted fixtures only. No human performance data."""
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+
+from tools import human_review as review
+
+
+class HumanReview(unittest.TestCase):
+    def test_blind_repeatable_build(self):
+        data = review.packet()
+        self.assertEqual(len(data["cases"]), 215)
+        self.assertEqual(data["batch"], "31ab73fc32354fe9149893b769aa7b77ea183d85c1cc39738c6f29a589237728")
+        for case in data["cases"]:
+            self.assertEqual(set(case), {"id", "date", "text", "source"})
+        data["cases"][0]["text"] = "</script><img src=x>"
+        page = review.render(data)
+        self.assertNotIn("<img", page)
+        self.assertIn("connect-src 'none'", page)
+        self.assertNotRegex(page, "innerHTML|localStorage|sessionStorage|fetch\\(")
+        payload = page.split('type="application/json">')[1].split("</script>")[0]
+        self.assertEqual(json.loads(payload), data)
+
+    def test_invalid_ids_and_repeated_cases(self):
+        for bad in [["12"], ["3", "3"], ["1a"], ["１２３"], [True], [4], "1", [[]]]:
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                review.answers([["a", bad]], {"a": "12"})
+        for rows in [[["a", []], ["a", None]], [["b", None]], [1]]:
+            with self.assertRaises(ValueError):
+                review.answers(rows, {"a": "12"})
+
+    def test_scripted_comparison_and_confirmation(self):
+        data = dict(schema="script", batch="demo")
+        cases = [dict(id=str(n), source="12", text="Use elevator 025.") for n in range(6)]
+        with TemporaryDirectory() as tmp, patch.object(review, "packet", return_value=dict(data, cases=cases)):
+            a, b, form = [Path(tmp) / (s + ".json") for s in ("a", "b", "form")]
+            def save(path, values):
+                rows = [[str(i), v] for i, v in enumerate(values)]
+                path.write_text(json.dumps(dict(data, answers=rows)), encoding="utf-8")
+            save(a, [["025", "3"], [], None, ["4"], None, []])
+            save(b, [["3", "025"], [], None, [], ["025"]])
+            stats = review.compare(a, b)
+            self.assertEqual(stats["agreement"], 2 / 3)
+            self.assertEqual(stats["omitted_b"], ["5"])
+            self.assertEqual(stats["unresolved"], ["2", "3", "4", "5"])
+            self.assertNotIn("reader_resolved_only", stats)
+            sheet = review.compare(a, b, worksheet=True)
+            form.write_text(json.dumps(sheet))
+            with self.assertRaises(ValueError):
+                review.compare(a, b, adjudication=form)
+            sheet["confirmed"] = True
+            sheet["decisions"] = [["2", None], ["3", []], ["4", ["025"]]]
+            form.write_text(json.dumps(sheet))
+            result = review.compare(a, b, adjudication=form)
+            self.assertEqual(result["unresolved"], ["2", "5"])
+            self.assertEqual(result["reader_resolved_only"], dict(scored=4, exact=1, tp=2, fp=2, fn=1,
+                                                                  precision=.5, recall=2 / 3))
+            sheet["decisions"].append(["1", []])
+            form.write_text(json.dumps(sheet))
+            with self.assertRaises(ValueError):
+                review.compare(a, b, adjudication=form)
+            save(a, [])
+            with self.assertRaises(ValueError):
+                review.compare(a, b, adjudication=form)
+            self.assertIsNone(review.compare(a, b)["agreement"])
+            with self.assertRaises(ValueError):
+                review.compare(a, a)
+            b.write_text('{"batch":"wrong"}')
+            with self.assertRaises(ValueError):
+                review.compare(a, b)

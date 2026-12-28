@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Detour Loop · Blind notice review</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#f3f6f6;color:#122b3b;font:16px/1.53 "Segoe UI",system-ui,sans-serif}
+main,header,footer{max-width:780px;width:92%;margin:auto}
+header,.row,.actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding:24px 0;font-weight:700;font-size:23px;letter-spacing:-.05em}header b{color:#c54724}
+.k{font:600 12px/1.5 Consolas,monospace;text-transform:uppercase;letter-spacing:.07em;color:#425b69}
+main{border:1px solid #d5e0e2;border-radius:20px;box-shadow:0 10px 24px #132f4010;background:white;padding:clamp(17px,4vw,34px)}
+h1,h2{letter-spacing:-.04em;line-height:1.13;margin:12px 0}h1{font-size:clamp(27px,5vw,39px)}h2{font-size:23px}
+p{margin:12px 0;color:#435969}button,input,select{font:inherit;min-height:44px;padding:9px 14px;border:1px solid #bdcbcf;background:white;border-radius:9px;color:inherit;max-width:100%}
+input{display:block;width:100%;margin:7px 0;font:18px Consolas,monospace}button,select{cursor:pointer;font-size:15px;font-weight:600}
+button:hover{background:#e8f3fa}.go{background:#112e40;color:white;border-color:#112e40}.go:hover{background:#25475c}
+.actions{justify-content:flex-start;margin-top:16px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #128795;outline-offset:3px}
+footer,.note{font-size:14px;color:#51646f}footer{margin:18px auto}aside{background:#e9f4f3;padding:14px 18px;border-radius:12px;margin:17px 0;color:#15524b}
+blockquote{font-size:clamp(17px,2.4vw,20px);line-height:1.48;background:#102b3e;color:white;padding:21px;border-radius:14px;margin:18px 0;overflow-wrap:anywhere}
+blockquote .k{display:block;color:#ffaf8a;margin-bottom:9px}#body{white-space:pre-wrap}progress{width:100%;height:9px;accent-color:#057b72}
+#warning{color:#a73516;font-weight:600}label{font-weight:600}#tools{margin-top:20px;border-top:1px solid #d4dfe3;padding-top:16px}
+#save{color:#065952;background:#e9f4f3;border-color:#b1d5cd}#state{color:#166553;font-weight:600}
+@media(max-width:500px){.actions button,#tools button,#jump{width:100%}header{padding:17px 0;gap:0}blockquote{padding:16px}}
+</style></head>
+<body>
+<header><div><b>↻</b> Detour Loop</div><span class="k">Blind review · Offline</span></header>
+<main>
+<section id="intro">
+<div class="k">215 historical notices · MassDOT / MBTA</div>
+<h1>Which other lifts should a rider use?</h1>
+<p>Read the original directions on your own. Include every numbered lift recommended for any passenger, even on an optional route or an intermediate step.</p>
+<aside>Leave out the source lift, warnings, landmarks, addresses, descriptions, crew use and lifts that require a future reopening. Keep leading zeros.</aside>
+<p>Choose <strong>No other lift</strong> when the text gives no qualifying ID. Choose <strong>Unsure</strong> when the directions are ambiguous. You can revisit any notice.</p>
+<p class="note">There is no timer. Work stays in this tab until you download a copy. To take a break, save your progress before closing. Resume with your own JSON file. No names or timestamps are collected.</p>
+<div class="actions"><button id="begin" class="go">Start review →</button><button id="resume">Resume from JSON</button>
+<input hidden type="file" id="file" accept=".json,application/json" aria-label="Saved review"></div>
+</section>
+<section id="review" hidden>
+<div class="row k"><span id="position"></span><span id="counts" aria-live="polite"></span></div>
+<progress value="0" max="215" aria-label="Notices answered"></progress>
+<div id="card">
+<h2 tabindex="-1" id="question">Which other lifts are recommended?</h2>
+<blockquote><span class="k" id="source"></span><span id="body"></span></blockquote>
+<label for="answer">Recommended lift IDs</label>
+<input id="answer" maxlength="96" autocomplete="off" spellcheck="false" aria-describedby="hint state warning">
+<div id="hint" class="note">Separate numbers with commas. Include alternatives and intermediate steps. Exclude warnings, landmarks and the source lift.</div>
+<div class="note" id="state"></div>
+<div class="actions"><button class="go" id="submit">Confirm IDs →</button><button id="none">No other lift</button><button id="unsure">Unsure</button><button id="undo" hidden>Discard edit</button></div>
+</div>
+<div id="finish" hidden>
+<h2 tabindex="-1" id="done">Every notice has an answer.</h2>
+<aside>Check any uncertain answers if you wish. Save a final copy before closing this tab.</aside>
+</div>
+<div class="row" id="tools">
+<select id="jump" aria-label="Go to notice"></select>
+<button id="next">Next unanswered</button><button id="check">Review unsure</button>
+<button id="save">Save progress</button>
+</div>
+<div class="note" id="saved" role="status"></div>
+</section>
+<div role="alert" id="warning"></div>
+<noscript>Enable JavaScript locally to open this review.</noscript>
+</main>
+<footer>Historical text for research only · No live travel guidance · No network access</footer>
+<script id="packet" type="application/json">__PACKET__</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const {schema,batch,cases}=JSON.parse(el('packet').textContent);
+const sources=new Map(cases.map(c=>[c.id,c.source]));
+const total=cases.length;
+let records=new Map(),index=-1,original='';
+const valid=(ids,source)=>Array.isArray(ids)&&ids.length<=16&&new Set(ids).size===ids.length&&
+  ids.every(v=>typeof v==='string'&&/^[0-9]{1,5}$/.test(v)&&v!==source);
+const warn=message=>{el('warning').textContent=message};
+const dirty=()=>index>=0&&el('answer').value!==original;
+function ready(){
+ if(!dirty())return true;
+ warn('Confirm the edited IDs or discard the edit first.');
+ el('answer').focus();
+ return false;
+}
+function nextIndex(test){
+ for(let offset=1;offset<=total;offset++){
+  const i=(index+offset)%total;
+  if(test(cases[i].id))return i;
+ }
+ return -1;
+}
+const unanswered=()=>nextIndex(id=>!records.has(id));
+const uncertain=()=>nextIndex(id=>records.get(id)===null);
+function describe(value){
+ if(value===undefined)return 'Unanswered';
+ if(value===null)return 'Unsure';
+ return value.length?value.join(', '):'No other lift';
+}
+function show(i){
+ index=i;
+ const done=i===-1;
+ const unsure=[...records.values()].filter(v=>v===null).length;
+ el('intro').hidden=true;
+ el('review').hidden=false;
+ el('card').hidden=done;
+ el('finish').hidden=!done;
+ el('next').hidden=records.size===total;
+ el('check').hidden=!unsure;
+ el('undo').hidden=true;
+ el('saved').textContent='Download a copy before closing. Only confirmed answers are saved.';
+ warn('');
+ el('position').textContent=done?'Review complete':'Notice '+(i+1)+' of '+total;
+ el('counts').textContent=records.size+' answered · '+unsure+' unsure';
+ document.querySelector('progress').value=records.size;
+ el('save').textContent=records.size===total?'Download answers':'Save progress';
+ el('jump').value=String(i);
+ if(!done){
+  const row=cases[i],current=records.get(row.id);
+  el('source').textContent='Source lift '+row.source+' · Notice '+row.id+' · '+row.date+' UTC';
+  el('body').textContent=row.text;
+  original=current?current.join(', '):'';
+  el('answer').value=original;
+  el('state').textContent='Current answer · '+describe(current);
+ }
+ window.scrollTo(0,0);
+ el(done?'done':'question').focus({preventScroll:true});
+}
+function start(){
+ const jump=el('jump');
+ jump.replaceChildren(new Option('Revisit a notice','-1'));
+ jump.options[0].disabled=true;
+ cases.forEach((row,i)=>jump.add(new Option('',String(i))));
+ cases.forEach((row,i)=>updateOption(i));
+ show(unanswered());
+}
+function updateOption(i){
+ const row=cases[i],value=records.get(row.id);
+ el('jump').options[i+1].textContent=(i+1)+' · '+row.id+' · '+
+    (value===undefined?'Open':value===null?'Unsure':'Answered');
+}
+function submit(value){
+ const row=cases[index];
+ if(value!==null&&!valid(value,row.source)){
+  warn('Use distinct numeric IDs other than the source lift, separated by commas.');
+  el('answer').focus();
+  return;
+ }
+ records.set(row.id,value===null?null:value.sort());
+ updateOption(index);
+ show(unanswered());
+}
+el('begin').onclick=start;
+el('answer').oninput=()=>{el('undo').hidden=!dirty();warn('')};
+el('undo').onclick=()=>show(index);
+el('submit').onclick=()=>submit(el('answer').value.split(',').map(s=>s.trim()));
+el('answer').onkeydown=e=>{if(e.key==='Enter'&&!e.repeat)el('submit').click()};
+el('none').onclick=()=>submit([]);
+el('unsure').onclick=()=>submit(null);
+el('next').onclick=()=>{if(ready())show(unanswered())};
+el('check').onclick=()=>{if(ready())show(uncertain())};
+el('jump').onchange=e=>{if(ready())show(Number(e.target.value));else e.target.value=String(index)};
+el('save').onclick=()=>{
+ if(!ready())return;
+ const link=document.createElement('a');
+ const data=JSON.stringify({schema,batch,answers:[...records]});
+ link.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+ link.download='detour-blind-'+records.size+'.json';
+ link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+ el('saved').textContent='Download requested for '+records.size+' answers. Check your file before closing.';
+};
+el('resume').onclick=()=>el('file').click();
+el('file').onchange=async e=>{
+ const file=e.target.files[0];
+ if(!file)return;
+ e.target.value='';
+ el('begin').disabled=el('resume').disabled=true;
+ try{
+  if(file.size>65536)throw Error();
+  const data=JSON.parse(await file.text());
+  if(Object.keys(data).sort().join(',')!=='answers,batch,schema'||data.schema!==schema||data.batch!==batch||
+     !Array.isArray(data.answers)||data.answers.length>total)throw Error();
+  const checked=new Map();
+  for(const entry of data.answers){
+   if(!Array.isArray(entry)||entry.length!==2)throw Error();
+   const [id,value]=entry;
+   if(!sources.has(id)||checked.has(id)||(value!==null&&!valid(value,sources.get(id))))throw Error();
+   checked.set(id,value);
+  }
+  records=checked;
+  start();
+ }catch{
+  warn('Cannot resume. Choose an unchanged JSON export from this review.');
+ }finally{
+  el('begin').disabled=el('resume').disabled=false;
+ }
+};
+</script></body></html>

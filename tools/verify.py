@@ -79,6 +79,7 @@ def main():
         ("real regressions", [*PYTHON, "tools/agency_eval.py", "--current"]),
         ("whole notices", [*PYTHON, "tools/full_notices.py"]),
         ("editor exercise", [*PYTHON, "tools/editor_trial.py"]),
+        ("blind review", [*PYTHON, "tools/human_review.py", "build"]),
         ("replay", [*PYTHON, "tools/replay.py"]),
         ("confirm", [*PYTHON, "tools/confirm.py"]),
     ]
