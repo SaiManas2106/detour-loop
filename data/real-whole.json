@@ -1,0 +1,884 @@
+[
+  {
+    "id": "481163",
+    "lift": null,
+    "text": "Maverick Elevator 965 (Platform to Maverick Square, busway) unavailable due to maintenance\n\nTo exit, exit at Wood Island and use a call box or see station personnel to request a shuttle bus to Maverick. To board, use a call box or see station personnel for a shuttle bus to Wood Island. ",
+    "header": "Maverick Elevator 965 (Platform to Maverick Square, busway) unavailable due to maintenance",
+    "description": "To exit, exit at Wood Island and use a call box or see station personnel to request a shuttle bus to Maverick. To board, use a call box or see station personnel for a shuttle bus to Wood Island. ",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "965"
+    ],
+    "created": 1673526456,
+    "modified": 1673528367,
+    "expected": [],
+    "reason": "Riders request a shuttle between Wood Island and Maverick."
+  },
+  {
+    "id": "482811",
+    "lift": null,
+    "text": "Forest Hills Elevator 724 (Orange Line platform to Southwest Corridor Park lobby) unavailable due to maintenance\n\nTo exit, use Forest Hills Elevator 842 located at the opposite end of the platform to access the main lobby. To board, travel to the intersection of Arborway and Washington St, and turn left on Washington St. Proceed on Washington St to main station entrance and use Forest Hills Elevator 842.",
+    "header": "Forest Hills Elevator 724 (Orange Line platform to Southwest Corridor Park lobby) unavailable due to maintenance",
+    "description": "To exit, use Forest Hills Elevator 842 located at the opposite end of the platform to access the main lobby. To board, travel to the intersection of Arborway and Washington St, and turn left on Washington St. Proceed on Washington St to main station entrance and use Forest Hills Elevator 842.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "724"
+    ],
+    "created": 1674658771,
+    "modified": 1674663452,
+    "expected": [
+      "842"
+    ],
+    "reason": "Both directions use the Forest Hills lift that connects to the main lobby."
+  },
+  {
+    "id": "485379",
+    "lift": null,
+    "text": "Alewife Elevator 961 (Platform to Russell Field, Rindge Avenue lobby) unavailable due to maintenance\n\nTo exit, get off at Davis square, and use station callbox or ask station official about accessible shuttle to Alewife. To board, ask station official about accessible shuttle and board at Davis.",
+    "header": "Alewife Elevator 961 (Platform to Russell Field, Rindge Avenue lobby) unavailable due to maintenance",
+    "description": "To exit, get off at Davis square, and use station callbox or ask station official about accessible shuttle to Alewife. To board, ask station official about accessible shuttle and board at Davis.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "961"
+    ],
+    "created": 1676076091,
+    "modified": 1676079572,
+    "expected": [],
+    "reason": "Station staff arrange an accessible shuttle to or from Davis."
+  },
+  {
+    "id": "486076",
+    "lift": null,
+    "text": "Forest Hills Elevator 724 (Orange Line platform to Southwest Corridor Park lobby) unavailable due to maintenance\n\nA shuttle bus will be available to transport customers between Forest Hills and Green St. Find station personnel or use a station call box to request assistance",
+    "header": "Forest Hills Elevator 724 (Orange Line platform to Southwest Corridor Park lobby) unavailable due to maintenance",
+    "description": "A shuttle bus will be available to transport customers between Forest Hills and Green St. Find station personnel or use a station call box to request assistance",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "724"
+    ],
+    "created": 1676567492,
+    "modified": 1676573491,
+    "expected": [],
+    "reason": "The detour uses a shuttle between Forest Hills and Green Street."
+  },
+  {
+    "id": "486725",
+    "lift": null,
+    "text": "Medford/Tufts Elevator 770 (Platform to lobby) unavailable due to maintenance\n\nA shuttle bus will be available to transport customers between Medford/Tufts and Ball Sq. To exit, exit the train at Ball Sq and find station personnel or use a station call box to request the shuttle bus to Medford/Tufts. To board, find station personnel or use a station call box at Medford/Tufts to request the shuttle bus to Ball Sq.",
+    "header": "Medford/Tufts Elevator 770 (Platform to lobby) unavailable due to maintenance",
+    "description": "A shuttle bus will be available to transport customers between Medford/Tufts and Ball Sq. To exit, exit the train at Ball Sq and find station personnel or use a station call box to request the shuttle bus to Medford/Tufts. To board, find station personnel or use a station call box at Medford/Tufts to request the shuttle bus to Ball Sq.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "770"
+    ],
+    "created": 1677106341,
+    "modified": 1677137115,
+    "expected": [],
+    "reason": "The closure directions offer a shuttle between Medford/Tufts and Ball Square."
+  },
+  {
+    "id": "486756",
+    "lift": null,
+    "text": "Gilman Square Elevator 765 (Platform to Medford Street lobby) unavailable due to maintenance\n\nTo exit, use Gilman Square Elevator 766 located at the opposite end of the platform to access School St. To board, travel north along the Community Path to the School St entrance and use Gilman Square Elevator 766.",
+    "header": "Gilman Square Elevator 765 (Platform to Medford Street lobby) unavailable due to maintenance",
+    "description": "To exit, use Gilman Square Elevator 766 located at the opposite end of the platform to access School St. To board, travel north along the Community Path to the School St entrance and use Gilman Square Elevator 766.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "765"
+    ],
+    "created": 1677145171,
+    "modified": 1677169292,
+    "expected": [
+      "766"
+    ],
+    "reason": "Both routes use the lift at the School Street entrance."
+  },
+  {
+    "id": "487679",
+    "lift": null,
+    "text": "Alewife Elevator 961 (Platform to Russell Field, Rindge Avenue) unavailable due to maintenance\n\nIf boarding, please use shuttle bus service to Davis station. The bus is located in the busway. If exiting, please exit at Davis and see station personnel or use a call box to get the shuttle to Alewife.",
+    "header": "Alewife Elevator 961 (Platform to Russell Field, Rindge Avenue) unavailable due to maintenance",
+    "description": "If boarding, please use shuttle bus service to Davis station. The bus is located in the busway. If exiting, please exit at Davis and see station personnel or use a call box to get the shuttle to Alewife.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "961"
+    ],
+    "created": 1677797756,
+    "modified": 1677806132,
+    "expected": [],
+    "reason": "The busway and Davis station are shuttle pickup points."
+  },
+  {
+    "id": "488055",
+    "lift": null,
+    "text": "Andrew Elevator 879 (Ashmont/Braintree platform to lobby) unavailable due to maintenance\n\nTo exit, exit the train at Broadway and see station personnel or use the call box to request a bus to Andrew. To board, request a shuttle from station personnel.",
+    "header": "Andrew Elevator 879 (Ashmont/Braintree platform to lobby) unavailable due to maintenance",
+    "description": "To exit, exit the train at Broadway and see station personnel or use the call box to request a bus to Andrew. To board, request a shuttle from station personnel.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "879"
+    ],
+    "created": 1678103252,
+    "modified": 1678105531,
+    "expected": [],
+    "reason": "The notice directs riders to a bus from Broadway or staff for a shuttle."
+  },
+  {
+    "id": "488285",
+    "lift": null,
+    "text": "Alewife Elevator 961 (Platform to Russell Field, Rindge Avenue lobby) unavailable due to maintenance\n\nTo exit, exit at Davis and see station personnel or use a call box to request a shuttle. To board, a shuttle bus will be available in the Alewife busway to take passengers to Davis. ",
+    "header": "Alewife Elevator 961 (Platform to Russell Field, Rindge Avenue lobby) unavailable due to maintenance",
+    "description": "To exit, exit at Davis and see station personnel or use a call box to request a shuttle. To board, a shuttle bus will be available in the Alewife busway to take passengers to Davis. ",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "961"
+    ],
+    "created": 1678226731,
+    "modified": 1678291652,
+    "expected": [],
+    "reason": "The notice recommends a shuttle from Davis or the Alewife busway."
+  },
+  {
+    "id": "488519",
+    "lift": null,
+    "text": "Oak Grove Elevator 745 (Busway, parking lot to lobby) unavailable due to maintenance\n\nTo board, exit the station lobby, turn left and proceed towards the bike cage. At the bike cage, turn left and travel straight across the parking lot crosswalk to Oak Grove Elevator 800 (Lobby to main busway/parking lot). To exit, after exiting thrhough the faregates, turn left and proceed to Oak Grove Elevator 800 (Lobby to main busway/parking lot).",
+    "header": "Oak Grove Elevator 745 (Busway, parking lot to lobby) unavailable due to maintenance",
+    "description": "To board, exit the station lobby, turn left and proceed towards the bike cage. At the bike cage, turn left and travel straight across the parking lot crosswalk to Oak Grove Elevator 800 (Lobby to main busway/parking lot). To exit, after exiting thrhough the faregates, turn left and proceed to Oak Grove Elevator 800 (Lobby to main busway/parking lot).",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "745"
+    ],
+    "created": 1678386812,
+    "modified": 1678462412,
+    "expected": [
+      "800"
+    ],
+    "reason": "Both directions lead riders to the busway and parking lot lift."
+  },
+  {
+    "id": "489432",
+    "lift": null,
+    "text": "Downtown Crossing Elevator 998 (Oak Grove platform to Alewife platform) unavailable due to maintenance\n\nPlease use nearby State station.",
+    "header": "Downtown Crossing Elevator 998 (Oak Grove platform to Alewife platform) unavailable due to maintenance",
+    "description": "Please use nearby State station.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "998"
+    ],
+    "created": 1678990411,
+    "modified": 1678995092,
+    "expected": [],
+    "reason": "Riders are directed to State station without a named alternative lift."
+  },
+  {
+    "id": "490656",
+    "lift": null,
+    "text": "Ball Square Elevator 769 (Platform to Broadway lobby) unavailable due to maintenance\n\nTo exit, proceed to the track crossing located at the south end of the platform, then continue to the Boston Ave lobby. To board, use the Boston Ave entrance located at the intersection of Boston Ave and Broadway.",
+    "header": "Ball Square Elevator 769 (Platform to Broadway lobby) unavailable due to maintenance",
+    "description": "To exit, proceed to the track crossing located at the south end of the platform, then continue to the Boston Ave lobby. To board, use the Boston Ave entrance located at the intersection of Boston Ave and Broadway.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "769"
+    ],
+    "created": 1679907091,
+    "modified": 1679924132,
+    "expected": [],
+    "reason": "The detour uses a track crossing and the Boston Avenue entrance."
+  },
+  {
+    "id": "491578",
+    "lift": null,
+    "text": "Oak Grove Elevator 745 (Busway, parking lot to lobby) unavailable due to maintenance\n\nTo exit, use Oak Grove Elevator 744 located at the opposite end of the lobby to access Washington St. To board, travel to the intersection of Banks Pl and Winter St, then turn right onto Winter St. Proceed to Washington St, then turn right and continue to the Washington St entrance and use Oak Grove Elevator 744. Alternatively, a shuttle bus will be available to transport customers, upon their request, between the Oak Grove busway entrance and Malden Center. Find station personnel or use a station call box to request the shuttle bus.",
+    "header": "Oak Grove Elevator 745 (Busway, parking lot to lobby) unavailable due to maintenance",
+    "description": "To exit, use Oak Grove Elevator 744 located at the opposite end of the lobby to access Washington St. To board, travel to the intersection of Banks Pl and Winter St, then turn right onto Winter St. Proceed to Washington St, then turn right and continue to the Washington St entrance and use Oak Grove Elevator 744. Alternatively, a shuttle bus will be available to transport customers, upon their request, between the Oak Grove busway entrance and Malden Center. Find station personnel or use a station call box to request the shuttle bus.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "745"
+    ],
+    "created": 1680465451,
+    "modified": 1680470612,
+    "expected": [
+      "744"
+    ],
+    "reason": "The Washington Street lift serves both routes. A shuttle is another option."
+  },
+  {
+    "id": "494336",
+    "lift": null,
+    "text": "State Elevator 967 (Oak Grove platform to Forest Hills, Wonderland platforms) unavailable due to maintenance\n\nA shuttle bus will be available to transport customers between State and Haymarket. Find station personnel or use a station call box to request a shuttle bus.",
+    "header": "State Elevator 967 (Oak Grove platform to Forest Hills, Wonderland platforms) unavailable due to maintenance",
+    "description": "A shuttle bus will be available to transport customers between State and Haymarket. Find station personnel or use a station call box to request a shuttle bus.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "967"
+    ],
+    "created": 1681933531,
+    "modified": 1681960652,
+    "expected": [],
+    "reason": "A shuttle connects State and Haymarket."
+  },
+  {
+    "id": "508512",
+    "lift": null,
+    "text": "Union Square Elevator 771 (Platform to Prospect Street) unavailable due to maintenance\n\nAn accessible van is available to transport customers between the station entrance at Prospect St and the entrance located at the intersection of Allen St and Charlestown St. Please see station personnel or use a station call box to request the van.",
+    "header": "Union Square Elevator 771 (Platform to Prospect Street) unavailable due to maintenance",
+    "description": "An accessible van is available to transport customers between the station entrance at Prospect St and the entrance located at the intersection of Allen St and Charlestown St. Please see station personnel or use a station call box to request the van.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "771"
+    ],
+    "created": 1688661931,
+    "modified": 1688670691,
+    "expected": [],
+    "reason": "An accessible van connects the entrances."
+  },
+  {
+    "id": "510880",
+    "lift": null,
+    "text": "Boston Landing Elevator 726 (Platform to Arthur Street pedestrian bridge) is back in service. ",
+    "header": "Boston Landing Elevator 726 (Platform to Arthur Street pedestrian bridge) is back in service. ",
+    "description": "",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "726"
+    ],
+    "created": 1689681939,
+    "modified": 1693401362,
+    "expected": [],
+    "reason": "The heading announces a return to service and gives no directions."
+  },
+  {
+    "id": "513864",
+    "lift": null,
+    "text": "Union Square Elevator 771 (Platform to Prospect Street) unavailable due to maintenance\n\nSee station personnel or use a station callbox to request a shuttle to Lechmere.",
+    "header": "Union Square Elevator 771 (Platform to Prospect Street) unavailable due to maintenance",
+    "description": "See station personnel or use a station callbox to request a shuttle to Lechmere.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "771"
+    ],
+    "created": 1690884571,
+    "modified": 1690893691,
+    "expected": [],
+    "reason": "The alternative is a shuttle to Lechmere."
+  },
+  {
+    "id": "514165",
+    "lift": null,
+    "text": "Beverly Elevator 994 (Parking garage to platform walkway) unavailable due to maintenance\n\nPlease use nearby Beverly Elevator 995.",
+    "header": "Beverly Elevator 994 (Parking garage to platform walkway) unavailable due to maintenance",
+    "description": "Please use nearby Beverly Elevator 995.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "994"
+    ],
+    "created": 1690981532,
+    "modified": 1691018852,
+    "expected": [
+      "995"
+    ],
+    "reason": "The body recommends a different nearby Beverly lift."
+  },
+  {
+    "id": "514515",
+    "lift": null,
+    "text": "North Station Elevator 910 (Lobby to Forest Hills, Copley & West platform) unavailable due to maintenance\n\nTo exit, exit the train at State and take an Orange Line Oak Grove-bound train to North Station and use North Station Elevator 911. To board, use North Station Elevator 911 to access the Oak Grove platform. Take an Oak Grove-bound train to Community College, then transfer to a Forest Hills-bound train. For customers seeking to board a Green Line Copley & West train: Transfer over to the Orange Line and take a Forest Hills-bound train to Downtown Crossing where you will then travel down the Winter St concourse which will bring you to Park Street station and from there you can proceed to the Green Line Copley & West platform.",
+    "header": "North Station Elevator 910 (Lobby to Forest Hills, Copley & West platform) unavailable due to maintenance",
+    "description": "To exit, exit the train at State and take an Orange Line Oak Grove-bound train to North Station and use North Station Elevator 911. To board, use North Station Elevator 911 to access the Oak Grove platform. Take an Oak Grove-bound train to Community College, then transfer to a Forest Hills-bound train. For customers seeking to board a Green Line Copley & West train: Transfer over to the Orange Line and take a Forest Hills-bound train to Downtown Crossing where you will then travel down the Winter St concourse which will bring you to Park Street station and from there you can proceed to the Green Line Copley & West platform.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "910"
+    ],
+    "created": 1691091571,
+    "modified": 1691105372,
+    "expected": [
+      "911"
+    ],
+    "reason": "The exit and boarding instructions use the same North Station lift. The Green Line option adds a train transfer."
+  },
+  {
+    "id": "523322",
+    "lift": null,
+    "text": "Framingham Elevator 50 (Worcester/Framingham platform to pedestrian bridge) will be out of service on Monday, September 18, 2023, for maintenance.\n\nTo travel from the Worcester platform to the South Station platform, travel east along walkway in the station parking lot. At the end of the walkway, then turn left and safely cross the railroad tracks at the parking lot exit. Immediately after crossing the tracks, turn right and continue to Concord St. At Concord St., turn right and safely cross the railroad tracks. At Waverly St., turn right and continue straight for approximately 800 ft to the station parking lot and platform.\r\n                \r\nTo travel from the South Station platform to the Worcester platform, travel east on Waverly St. to Concord St. At Concord St., turn left and safely cross the railroad tracks. Immediately after crossing the tracks, turn left at the walkway leading towards the station parking lot and continue for approximately 400 ft. At the parking lot entrance, turn left, safely cross the railroad tracks and continue straight to the platform. \r\n",
+    "header": "Framingham Elevator 50 (Worcester/Framingham platform to pedestrian bridge) will be out of service on Monday, September 18, 2023, for maintenance.",
+    "description": "To travel from the Worcester platform to the South Station platform, travel east along walkway in the station parking lot. At the end of the walkway, then turn left and safely cross the railroad tracks at the parking lot exit. Immediately after crossing the tracks, turn right and continue to Concord St. At Concord St., turn right and safely cross the railroad tracks. At Waverly St., turn right and continue straight for approximately 800 ft to the station parking lot and platform.\r\n                \r\nTo travel from the South Station platform to the Worcester platform, travel east on Waverly St. to Concord St. At Concord St., turn left and safely cross the railroad tracks. Immediately after crossing the tracks, turn left at the walkway leading towards the station parking lot and continue for approximately 400 ft. At the parking lot entrance, turn left, safely cross the railroad tracks and continue straight to the platform. \r\n",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "50"
+    ],
+    "created": 1694863218,
+    "modified": 1695105016,
+    "expected": [],
+    "reason": "The directions use walkways and street crossings. Other numbers describe dates and distances."
+  },
+  {
+    "id": "524551",
+    "lift": null,
+    "text": "Charles/MGH Elevator 951 (Ashmont/Braintree platform to lobby) unavailable due to maintenance\n\nA shuttle bus will be available to transport customers between Charles/MGH and Kendall. Find station personnel or use a station call box to request the shuttle bus.",
+    "header": "Charles/MGH Elevator 951 (Ashmont/Braintree platform to lobby) unavailable due to maintenance",
+    "description": "A shuttle bus will be available to transport customers between Charles/MGH and Kendall. Find station personnel or use a station call box to request the shuttle bus.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "951"
+    ],
+    "created": 1695322081,
+    "modified": 1695472285,
+    "expected": [],
+    "reason": "A shuttle links Charles/MGH with Kendall."
+  },
+  {
+    "id": "528038",
+    "lift": null,
+    "text": "Broadway Elevator 867 (Platform to lobby) unavailable due to maintenance\n\nA shuttle bus will be available to transport customers between Broadway and South Station. To board, find station personnel or use a station call box at Broadway to request the shuttle bus to South Station. Shuttle Buses are in place this weekend, for service from Broadway to Ashmont & North Quincy.",
+    "header": "Broadway Elevator 867 (Platform to lobby) unavailable due to maintenance",
+    "description": "A shuttle bus will be available to transport customers between Broadway and South Station. To board, find station personnel or use a station call box at Broadway to request the shuttle bus to South Station. Shuttle Buses are in place this weekend, for service from Broadway to Ashmont & North Quincy.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "867"
+    ],
+    "created": 1696681292,
+    "modified": 1696693292,
+    "expected": [],
+    "reason": "The directions use shuttle buses for the transfer."
+  },
+  {
+    "id": "530460",
+    "lift": null,
+    "text": "South Station Elevator 918 (Ashmont/Braintree platform to Airport/Design Center/Chelsea platform and lobby) unavailable through Fri Nov 3 due to maintenance\n\nA shuttle bus will be available to transport customers between South Station and Park St. To exit, exit the train at Park St and find station personnel or use a station call box to request the shuttle bus to South Station. To board, find station personnel or use a station call box at South Station to request the shuttle bus to Park St.",
+    "header": "South Station Elevator 918 (Ashmont/Braintree platform to Airport/Design Center/Chelsea platform and lobby) unavailable through Fri Nov 3 due to maintenance",
+    "description": "A shuttle bus will be available to transport customers between South Station and Park St. To exit, exit the train at Park St and find station personnel or use a station call box to request the shuttle bus to South Station. To board, find station personnel or use a station call box at South Station to request the shuttle bus to Park St.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "918"
+    ],
+    "created": 1697674891,
+    "modified": 1699079416,
+    "expected": [],
+    "reason": "The alternative is a shuttle to or from Park Street. The header includes a date."
+  },
+  {
+    "id": "537373",
+    "lift": null,
+    "text": "JFK/UMass Elevator 830 (Braintree branch platform to lobby) unavailable due to maintenance\n\nA shuttle bus will be available to transport customers between JFK/UMass and North Quincy. Find station personnel or use a station call box to request the shuttle bus.\r\n",
+    "header": "JFK/UMass Elevator 830 (Braintree branch platform to lobby) unavailable due to maintenance",
+    "description": "A shuttle bus will be available to transport customers between JFK/UMass and North Quincy. Find station personnel or use a station call box to request the shuttle bus.\r\n",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "830"
+    ],
+    "created": 1700351491,
+    "modified": 1700359292,
+    "expected": [],
+    "reason": "The detour uses a shuttle between JFK/UMass and North Quincy."
+  },
+  {
+    "id": "542047",
+    "lift": null,
+    "text": "Kenmore Elevator 971 (Westbound platform to lobby) unavailable due to maintenance\n\nTo exit when traveling on a Cleveland Circle-bound train, exit the train at the first stop after Kenmore. Proceed to the eastbound platform, then take an eastbound train to Kenmore and use Kenmore Elevator 972. To exit when traveling on a Boston College-bound train, exit the train at Boston University East. Proceed to the eastbound platform, then take an eastbound train to Kenmore and use Kenmore Elevator 972. To exit and connect to D Branch shuttle service towards Riverside, take a C Branch Train and exit at St. Mary's Street. Proceed to the eastbound platform, then take an eastbound train to Kenmore and use Kenmore Elevator 972 - then follow signage to shuttles towards Riverside. To board, use Kenmore Elevator 972 to access the eastbound platform. Take a eastound train to Copley, then cross Boylston St to the westbound platform and transfer to an westbound train. See station personnel at the Copley westbound lobby to gain entry at the faregate.",
+    "header": "Kenmore Elevator 971 (Westbound platform to lobby) unavailable due to maintenance",
+    "description": "To exit when traveling on a Cleveland Circle-bound train, exit the train at the first stop after Kenmore. Proceed to the eastbound platform, then take an eastbound train to Kenmore and use Kenmore Elevator 972. To exit when traveling on a Boston College-bound train, exit the train at Boston University East. Proceed to the eastbound platform, then take an eastbound train to Kenmore and use Kenmore Elevator 972. To exit and connect to D Branch shuttle service towards Riverside, take a C Branch Train and exit at St. Mary's Street. Proceed to the eastbound platform, then take an eastbound train to Kenmore and use Kenmore Elevator 972 - then follow signage to shuttles towards Riverside. To board, use Kenmore Elevator 972 to access the eastbound platform. Take a eastound train to Copley, then cross Boylston St to the westbound platform and transfer to an westbound train. See station personnel at the Copley westbound lobby to gain entry at the faregate.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "971"
+    ],
+    "created": 1702567053,
+    "modified": 1702572092,
+    "expected": [
+      "972"
+    ],
+    "reason": "Each return trip and the boarding route use the eastbound Kenmore lift."
+  },
+  {
+    "id": "550405",
+    "lift": null,
+    "text": "Haymarket Elevator 908 (Green Line lobby to busway, Sudbury Street, New Chardon Street) unavailable from Thu Feb 15 through Fri Feb 16 due to maintenance\n\nTo board the Green Line, a shuttle bus will be available upon request to transport customers between Haymarket and North Station. Find station personnel or use a station call box to request a shuttle bus.\r\n\nAt the Orange Line Forest Hills platform, use Haymarket Elevator 904 for access the Congress St lobby.\r\nAt the Oak Grove platform, proceed to the end of platform and take Haymarket Elevator 907 to the Orange Line underpass, then proceed to the end of the hallway and use Haymarket Elevator 906 to access the Green Line platform.",
+    "header": "Haymarket Elevator 908 (Green Line lobby to busway, Sudbury Street, New Chardon Street) unavailable from Thu Feb 15 through Fri Feb 16 due to maintenance",
+    "description": "To board the Green Line, a shuttle bus will be available upon request to transport customers between Haymarket and North Station. Find station personnel or use a station call box to request a shuttle bus.\r\n\nAt the Orange Line Forest Hills platform, use Haymarket Elevator 904 for access the Congress St lobby.\r\nAt the Oak Grove platform, proceed to the end of platform and take Haymarket Elevator 907 to the Orange Line underpass, then proceed to the end of the hallway and use Haymarket Elevator 906 to access the Green Line platform.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "908"
+    ],
+    "created": 1706272220,
+    "modified": 1708155015,
+    "expected": [
+      "904",
+      "907",
+      "906"
+    ],
+    "reason": "The Forest Hills platform route uses one lift and the Oak Grove route uses two. The header includes closure dates."
+  },
+  {
+    "id": "554008",
+    "lift": null,
+    "text": "Copley Elevator 976 (Park Street & North platform to Boylston Street) unavailable due to maintenance. An accessible van will be available at Copley for riders that need it. \n\nTo board, see station personnel to get an accessible van. To exit, exit the train at Arlington and see station personnel or use a call box to get an accessible van. ",
+    "header": "Copley Elevator 976 (Park Street & North platform to Boylston Street) unavailable due to maintenance. An accessible van will be available at Copley for riders that need it. ",
+    "description": "To board, see station personnel to get an accessible van. To exit, exit the train at Arlington and see station personnel or use a call box to get an accessible van. ",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "976"
+    ],
+    "created": 1708002451,
+    "modified": 1708740811,
+    "expected": [],
+    "reason": "The header and body both offer an accessible van."
+  },
+  {
+    "id": "554219",
+    "lift": null,
+    "text": "Haymarket Elevator 903 (Oak Grove platform to Congress Street lobby) unavailable\n\nGreen Line Passengers: shuttle bus will be available upon request to transport customers between Haymarket and North Station. Find station personnel or use a station call box to request a shuttle bus.\r\n\nTo board the Orange Line, take Haymarket Elevator 904 to the Forest Hills platform, then proceed to the end of the platform and use Haymarket Elevator 905 to access the Orange Line underpass. At the underpass, use Haymarket Elevator 907 to access the Oak Grove platform.",
+    "header": "Haymarket Elevator 903 (Oak Grove platform to Congress Street lobby) unavailable",
+    "description": "Green Line Passengers: shuttle bus will be available upon request to transport customers between Haymarket and North Station. Find station personnel or use a station call box to request a shuttle bus.\r\n\nTo board the Orange Line, take Haymarket Elevator 904 to the Forest Hills platform, then proceed to the end of the platform and use Haymarket Elevator 905 to access the Orange Line underpass. At the underpass, use Haymarket Elevator 907 to access the Oak Grove platform.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "903"
+    ],
+    "created": 1708043064,
+    "modified": 1708068316,
+    "expected": [
+      "904",
+      "905",
+      "907"
+    ],
+    "reason": "The Orange Line route uses three lifts. Green Line riders can request a shuttle."
+  },
+  {
+    "id": "554278",
+    "lift": null,
+    "text": "Wellington Elevator 865 (Forest Hills platform to lobby) unavailable due to maintenance\n\nTo exit the train when traveling on an Oak Grove or Forest Hills bound train, exit the train at Malden and see station personnel or use a call box to request a shuttle to Wellington. To board a Forest Hills or Oak Grove bound train, see station personnel or use a call box to request a shuttle to Malden. ",
+    "header": "Wellington Elevator 865 (Forest Hills platform to lobby) unavailable due to maintenance",
+    "description": "To exit the train when traveling on an Oak Grove or Forest Hills bound train, exit the train at Malden and see station personnel or use a call box to request a shuttle to Wellington. To board a Forest Hills or Oak Grove bound train, see station personnel or use a call box to request a shuttle to Malden. ",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "865"
+    ],
+    "created": 1708091370,
+    "modified": 1708097491,
+    "expected": [],
+    "reason": "Travelers use a shuttle between Wellington and Malden for either train direction."
+  },
+  {
+    "id": "555764",
+    "lift": null,
+    "text": "Haymarket Elevator 903 (Oak Grove platform to Congress Street lobby) unavailable due to maintenance\n\nTo exit, exit at North Station and see station personnel to request an accessible shuttle bus to Haymarket. To board, board see station personnel to request an accessible shuttle bus to North Station.",
+    "header": "Haymarket Elevator 903 (Oak Grove platform to Congress Street lobby) unavailable due to maintenance",
+    "description": "To exit, exit at North Station and see station personnel to request an accessible shuttle bus to Haymarket. To board, board see station personnel to request an accessible shuttle bus to North Station.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "903"
+    ],
+    "created": 1709042131,
+    "modified": 1709045971,
+    "expected": [],
+    "reason": "Riders can request an accessible shuttle between North Station and Haymarket."
+  },
+  {
+    "id": "557977",
+    "lift": null,
+    "text": "Kenmore Elevator 972 (Park Street & North platform to lobby, busway) unavailable beginning at 8:18 AM\n\nPlease see a station official to request an accessible shuttle bus between Kenmore and Copley.",
+    "header": "Kenmore Elevator 972 (Park Street & North platform to lobby, busway) unavailable beginning at 8:18 AM",
+    "description": "Please see a station official to request an accessible shuttle bus between Kenmore and Copley.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "972"
+    ],
+    "created": 1709991541,
+    "modified": 1710054017,
+    "expected": [],
+    "reason": "The time marks the start of the outage. The detour is a shuttle to or from Copley."
+  },
+  {
+    "id": "573148",
+    "lift": null,
+    "text": "Revere Beach Elevator 884 (Bowdoin platform to lobby) unavailable\n\nA shuttle bus will be available upon request to transport customers between Revere and Wonderland.",
+    "header": "Revere Beach Elevator 884 (Bowdoin platform to lobby) unavailable",
+    "description": "A shuttle bus will be available upon request to transport customers between Revere and Wonderland.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "884"
+    ],
+    "created": 1716591651,
+    "modified": 1716595641,
+    "expected": [],
+    "reason": "The alternative is a shuttle on request."
+  },
+  {
+    "id": "574336",
+    "lift": null,
+    "text": "Maverick Elevator 965 (Platform to Maverick Square, busway) unavailable due to maintenance\n\nTo exit, offboard at Wood Island where shuttle buses will take passengers to Maverick. To board, speak with a Transit Ambassador to request shuttle service.",
+    "header": "Maverick Elevator 965 (Platform to Maverick Square, busway) unavailable due to maintenance",
+    "description": "To exit, offboard at Wood Island where shuttle buses will take passengers to Maverick. To board, speak with a Transit Ambassador to request shuttle service.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "965"
+    ],
+    "created": 1717151131,
+    "modified": 1717153586,
+    "expected": [],
+    "reason": "Riders use shuttle buses or request help from a transit ambassador."
+  },
+  {
+    "id": "579555",
+    "lift": null,
+    "text": "Malden Center Elevator 945 (Lobby to Orange Line platform) unavailable due to maintenance.\n\nA shuttle bus will be available to transport customers between Oak Grove, Malden Center, and Wellington. Find station personnel or use a station call box to request the shuttle bus.",
+    "header": "Malden Center Elevator 945 (Lobby to Orange Line platform) unavailable due to maintenance.",
+    "description": "A shuttle bus will be available to transport customers between Oak Grove, Malden Center, and Wellington. Find station personnel or use a station call box to request the shuttle bus.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "945"
+    ],
+    "created": 1719222656,
+    "modified": 1719232945,
+    "expected": [],
+    "reason": "A shuttle connects three stations."
+  },
+  {
+    "id": "579915",
+    "lift": null,
+    "text": "North Station Elevator 910 (Lobby to Forest Hills, Copley & West platform) unavailable due to maintenance\n\nTo exit, exit the train at Haymarket and a shuttle bus will be available to transport customers between Haymarket and North Station. Find station personnel or use a station call box to request the shuttle bus.",
+    "header": "North Station Elevator 910 (Lobby to Forest Hills, Copley & West platform) unavailable due to maintenance",
+    "description": "To exit, exit the train at Haymarket and a shuttle bus will be available to transport customers between Haymarket and North Station. Find station personnel or use a station call box to request the shuttle bus.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "910"
+    ],
+    "created": 1719343861,
+    "modified": 1719349621,
+    "expected": [],
+    "reason": "The notice directs riders to a shuttle at Haymarket."
+  },
+  {
+    "id": "580839",
+    "lift": null,
+    "text": "Assembly Elevator 716 (Foley Street to unpaid lobby) unavailable\n\nA shuttle bus will be available to transport customers between Wellington and Community College. Find station personnel or use a station call box to request the shuttle bus.",
+    "header": "Assembly Elevator 716 (Foley Street to unpaid lobby) unavailable",
+    "description": "A shuttle bus will be available to transport customers between Wellington and Community College. Find station personnel or use a station call box to request the shuttle bus.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "716"
+    ],
+    "created": 1719826521,
+    "modified": 1719840386,
+    "expected": [],
+    "reason": "A shuttle connects Wellington and Community College."
+  },
+  {
+    "id": "583377",
+    "lift": null,
+    "text": "Beachmont Elevator #886 (Bowdoin platform to lobby) is unavailable due to maintenance. A shuttle bus will run between Beachmont and Suffolk Downs due to both elevators being out of service at Beachmont. ",
+    "header": "Beachmont Elevator #886 (Bowdoin platform to lobby) is unavailable due to maintenance. A shuttle bus will run between Beachmont and Suffolk Downs due to both elevators being out of service at Beachmont. ",
+    "description": "",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "886"
+    ],
+    "created": 1721095081,
+    "modified": 1721102402,
+    "expected": [],
+    "reason": "Both lifts are unavailable. The heading offers a shuttle to Suffolk Downs."
+  },
+  {
+    "id": "584557",
+    "lift": null,
+    "text": "Beachmont Elevator 887 (Wonderland platform to lobby) unavailable due to maintenance",
+    "header": "Beachmont Elevator 887 (Wonderland platform to lobby) unavailable due to maintenance",
+    "description": "",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "887"
+    ],
+    "created": 1721596020,
+    "modified": 1721649963,
+    "expected": [],
+    "reason": "The heading reports a lift outage without directions."
+  },
+  {
+    "id": "594920",
+    "lift": null,
+    "text": "Quincy Center Elevator 896 (Commuter Rail platform to lobby) unavailable due to maintenance\n\nTo exit when traveling from South Station or JFK/UMass, take a Braintree-bound Red Line shuttle bus from Ashmont to Braintree. To exit when traveling inbound on the Middleboro, Kingston or Greenbush Line, notify a Commuter Rail conductor as soon as possible so arrangements can be made for the train to stop at Braintree. At Braintree, take an Alewife-bound Red Line shuttle bus to Quincy Center. Please contact station personnel for assistance. To board the Commuter Rail, take a Braintree-bound Red Line shuttle bus to Braintree, then transfer to a Middleboro, Kingston or Greenbush Line train. Alternatively, if traveling to South Station or JFK/UMass, take an Ashmont-bound Red Line shuttle bus. Connect at Ashmont to Red Line service to South Station or JFK/UMass.",
+    "header": "Quincy Center Elevator 896 (Commuter Rail platform to lobby) unavailable due to maintenance",
+    "description": "To exit when traveling from South Station or JFK/UMass, take a Braintree-bound Red Line shuttle bus from Ashmont to Braintree. To exit when traveling inbound on the Middleboro, Kingston or Greenbush Line, notify a Commuter Rail conductor as soon as possible so arrangements can be made for the train to stop at Braintree. At Braintree, take an Alewife-bound Red Line shuttle bus to Quincy Center. Please contact station personnel for assistance. To board the Commuter Rail, take a Braintree-bound Red Line shuttle bus to Braintree, then transfer to a Middleboro, Kingston or Greenbush Line train. Alternatively, if traveling to South Station or JFK/UMass, take an Ashmont-bound Red Line shuttle bus. Connect at Ashmont to Red Line service to South Station or JFK/UMass.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "896"
+    ],
+    "created": 1726230661,
+    "modified": 1726243201,
+    "expected": [],
+    "reason": "The alternatives involve train transfers, shuttle buses and a conductor."
+  },
+  {
+    "id": "609650",
+    "lift": null,
+    "text": "Lansdowne Elevator 990 (Street to Track 5 (South Station platform) and bridge) unavailable from Fri Nov 22 through Sat Nov 23 due to maintenance",
+    "header": "Lansdowne Elevator 990 (Street to Track 5 (South Station platform) and bridge) unavailable from Fri Nov 22 through Sat Nov 23 due to maintenance",
+    "description": "",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "990"
+    ],
+    "created": 1730987517,
+    "modified": 1732348817,
+    "expected": [],
+    "reason": "The heading lists the closed lift, track and maintenance dates."
+  },
+  {
+    "id": "609651",
+    "lift": null,
+    "text": "Lansdowne Elevator 991 (Track 5 (South Station platform) to bridge) unavailable from Sat Nov 23 through Sun Nov 24 due to maintenance",
+    "header": "Lansdowne Elevator 991 (Track 5 (South Station platform) to bridge) unavailable from Sat Nov 23 through Sun Nov 24 due to maintenance",
+    "description": "",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "991"
+    ],
+    "created": 1730987551,
+    "modified": 1732435217,
+    "expected": [],
+    "reason": "The additional numbers identify a track and the dates of the outage."
+  },
+  {
+    "id": "609652",
+    "lift": null,
+    "text": "Lansdowne Elevator 992 (Track 7 (outbound platform) to west side of bridge) unavailable from Wed Nov 20 through Thu Nov 21 due to maintenance",
+    "header": "Lansdowne Elevator 992 (Track 7 (outbound platform) to west side of bridge) unavailable from Wed Nov 20 through Thu Nov 21 due to maintenance",
+    "description": "",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "992"
+    ],
+    "created": 1730987587,
+    "modified": 1732125017,
+    "expected": [],
+    "reason": "The heading lists the closed lift, outbound track and scheduled dates."
+  },
+  {
+    "id": "619684",
+    "lift": null,
+    "text": "Ashmont Elevator 968 (Alewife platform to Peabody Square lobby) unavailable due to maintenance\n\nTo board an Alewife train, see station personnel to request a shuttle bus to Fields Corner.",
+    "header": "Ashmont Elevator 968 (Alewife platform to Peabody Square lobby) unavailable due to maintenance",
+    "description": "To board an Alewife train, see station personnel to request a shuttle bus to Fields Corner.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "968"
+    ],
+    "created": 1735238221,
+    "modified": 1735241140,
+    "expected": [],
+    "reason": "Station staff can request a shuttle to Fields Corner."
+  },
+  {
+    "id": "619687",
+    "lift": null,
+    "text": "Ashmont Elevator 970 (Ashmont platform to Mattapan Line lobby, busway) unavailable due to maintenance\n\nExit the Ashmont Train at Fields Corner and see station personnel for assistance. At Fields Corner a shuttle bus will be available for service to Ashmont.",
+    "header": "Ashmont Elevator 970 (Ashmont platform to Mattapan Line lobby, busway) unavailable due to maintenance",
+    "description": "Exit the Ashmont Train at Fields Corner and see station personnel for assistance. At Fields Corner a shuttle bus will be available for service to Ashmont.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "970"
+    ],
+    "created": 1735238341,
+    "modified": 1735241140,
+    "expected": [],
+    "reason": "A shuttle is available at Fields Corner."
+  },
+  {
+    "id": "620332",
+    "lift": null,
+    "text": "Winchester Center Elevator 747 (Track 2 (inbound platform) to Waterfield parking) is currently out of service until further notice.\n\nA shuttle bus will be available to transport customers between Winchester Center and North Stations. To exit, exit the train at North Station and find station personnel or use a station call box to request the shuttle bus to Winchester Center. To board, find station personnel or use a station call box at Winchester Center to request the shuttle bus to North Station.",
+    "header": "Winchester Center Elevator 747 (Track 2 (inbound platform) to Waterfield parking) is currently out of service until further notice.",
+    "description": "A shuttle bus will be available to transport customers between Winchester Center and North Stations. To exit, exit the train at North Station and find station personnel or use a station call box to request the shuttle bus to Winchester Center. To board, find station personnel or use a station call box at Winchester Center to request the shuttle bus to North Station.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "747"
+    ],
+    "created": 1735667196,
+    "modified": 1735681305,
+    "expected": [],
+    "reason": "The other header number identifies a track. The detour uses a shuttle to North Station."
+  },
+  {
+    "id": "651832",
+    "lift": null,
+    "text": "Oak Grove Elevator 800 (Busway, Commuter Rail, parking lot to lobby) unavailable due to maintenance\n\nTo exit, upon exiting the faregates, turn left and proceed to Oak Grove Elevator 745 to access the busway and parking lot. To board, proceed to the station entrance located near the busway and use Oak Grove Elevator 745 to access the lobby. Alternatively, customers may utilize the Oak Grove Elevator 744 (Lobby to Washington St) located at the station entrance on Washington St.",
+    "header": "Oak Grove Elevator 800 (Busway, Commuter Rail, parking lot to lobby) unavailable due to maintenance",
+    "description": "To exit, upon exiting the faregates, turn left and proceed to Oak Grove Elevator 745 to access the busway and parking lot. To board, proceed to the station entrance located near the busway and use Oak Grove Elevator 745 to access the lobby. Alternatively, customers may utilize the Oak Grove Elevator 744 (Lobby to Washington St) located at the station entrance on Washington St.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "800"
+    ],
+    "created": 1750772726,
+    "modified": 1750834443,
+    "expected": [
+      "745",
+      "744"
+    ],
+    "reason": "One lift connects the busway and lobby. The Washington Street lift is an explicit alternative."
+  },
+  {
+    "id": "652943",
+    "lift": null,
+    "text": "East Taunton Elevator 779 (Platform to pedestrian bridge) unavailable due to maintenance",
+    "header": "East Taunton Elevator 779 (Platform to pedestrian bridge) unavailable due to maintenance",
+    "description": "",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "779"
+    ],
+    "created": 1751216814,
+    "modified": 1753723947,
+    "expected": [],
+    "reason": "The heading reports a maintenance outage with no instructions."
+  },
+  {
+    "id": "657362",
+    "lift": null,
+    "text": "Elevator #779 from the pedestrian bridge to the platform is temporarily out of service at East Taunton until further notice. Please use the accessible ramp for access to the platform.",
+    "header": "Elevator #779 from the pedestrian bridge to the platform is temporarily out of service at East Taunton until further notice. Please use the accessible ramp for access to the platform.",
+    "description": "",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "779"
+    ],
+    "created": 1753455813,
+    "modified": 1762544669,
+    "expected": [],
+    "reason": "The alternative is a ramp to the platform."
+  },
+  {
+    "id": "669630",
+    "lift": null,
+    "text": "Natick Center Elevator 751 (Track 2 to street) unavailable\n\nTo exit: Go to the east end of the platform. Take the ramp to Washington St.\r\nTo board: Go south on Main St. Turn left on South Ave and go one block. Turn left on Washington St. Take the ramp to the Track 2 platform.",
+    "header": "Natick Center Elevator 751 (Track 2 to street) unavailable",
+    "description": "To exit: Go to the east end of the platform. Take the ramp to Washington St.\r\nTo board: Go south on Main St. Turn left on South Ave and go one block. Turn left on Washington St. Take the ramp to the Track 2 platform.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "751"
+    ],
+    "created": 1759418792,
+    "modified": 1762538236,
+    "expected": [],
+    "reason": "The route uses a ramp. The repeated number identifies the track."
+  },
+  {
+    "id": "670600",
+    "lift": null,
+    "text": "Worcester Elevator 782 (parking lot to pedestrian bridge) will be unavailable from Thursday, Oct 9th at 7:30AM until Friday, Oct 10th at 7:30AM for testing. Passengers may use the elevators located at 2 Washington Sq. for ADA access to the platform.",
+    "header": "Worcester Elevator 782 (parking lot to pedestrian bridge) will be unavailable from Thursday, Oct 9th at 7:30AM until Friday, Oct 10th at 7:30AM for testing. Passengers may use the elevators located at 2 Washington Sq. for ADA access to the platform.",
+    "description": "",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "782"
+    ],
+    "created": 1759858290,
+    "modified": 1760095801,
+    "expected": [],
+    "reason": "The alternative elevators are identified by an address only. The heading also includes testing dates and times."
+  },
+  {
+    "id": "670697",
+    "lift": null,
+    "text": "Winchester Center Elevator 748 (Track 1 (outbound platform) to Waterfield St, parking) unavailable for platform repair work. The ramp and the North elevator off Main St. will still be open.\n\nPlease use nearby Winchester Center Elevator 749.",
+    "header": "Winchester Center Elevator 748 (Track 1 (outbound platform) to Waterfield St, parking) unavailable for platform repair work. The ramp and the North elevator off Main St. will still be open.",
+    "description": "Please use nearby Winchester Center Elevator 749.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "748"
+    ],
+    "created": 1759878254,
+    "modified": 1760770741,
+    "expected": [
+      "749"
+    ],
+    "reason": "The body names the nearby alternative. The track number and the unnamed north elevator add no further IDs."
+  },
+  {
+    "id": "671885",
+    "lift": null,
+    "text": "North Station Elevator 911 (Oak Grove platform to paid lobby) unavailable due to maintenance\n\nTo board, see station personnel or use station callbox to request a shuttle bus to Community College.",
+    "header": "North Station Elevator 911 (Oak Grove platform to paid lobby) unavailable due to maintenance",
+    "description": "To board, see station personnel or use station callbox to request a shuttle bus to Community College.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "911"
+    ],
+    "created": 1760384911,
+    "modified": 1760388451,
+    "expected": [],
+    "reason": "Staff or a call box can arrange a shuttle to Community College."
+  },
+  {
+    "id": "674614",
+    "lift": null,
+    "text": "Route 128 Elevator 52 (Lobby to South Station platform) is currently unavailable. \n\nThe elevator at Route 128 Station connecting the inbound platform to the lobby is out of service. Please see station personnel for assistance.",
+    "header": "Route 128 Elevator 52 (Lobby to South Station platform) is currently unavailable. ",
+    "description": "The elevator at Route 128 Station connecting the inbound platform to the lobby is out of service. Please see station personnel for assistance.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "52"
+    ],
+    "created": 1761419378,
+    "modified": 1761461644,
+    "expected": [],
+    "reason": "The station name includes a route number. The body restates the outage and directs riders to staff."
+  },
+  {
+    "id": "677599",
+    "lift": null,
+    "text": "Chinatown Elevator 922 (Forest Hills Platform to Boylston St, Washington St) is unavailable through Sun, Jan 11, 2026, while it undergoes major equipment upgrades. There is no elevator access to the Forest Hills platform.\n\nThe elevator will be closed for work that will significantly improve its long-term reliability.\r\n\nTo board: go to the Silver Line SL5 bus stop at Washington St and Essex St. Take an SL5 (Downtown) bus to Tufts Medical Center (stay on bus past the Temple Pl stop). Alternate route: travel 0.2 miles south on Washington St to Tufts Medical Center.\r\n\nTo exit: get off the train at Tufts Medical Center. Go to the Washington St exit. At street level, cross Washington St. Take a Silver Line SL4 (South Station) or SL5 (Downtown) bus to Washington St and Essex St (Chinatown Station). Alternatively, if possible, travel 0.2 miles north on Washington St to Chinatown Station.",
+    "header": "Chinatown Elevator 922 (Forest Hills Platform to Boylston St, Washington St) is unavailable through Sun, Jan 11, 2026, while it undergoes major equipment upgrades. There is no elevator access to the Forest Hills platform.",
+    "description": "The elevator will be closed for work that will significantly improve its long-term reliability.\r\n\nTo board: go to the Silver Line SL5 bus stop at Washington St and Essex St. Take an SL5 (Downtown) bus to Tufts Medical Center (stay on bus past the Temple Pl stop). Alternate route: travel 0.2 miles south on Washington St to Tufts Medical Center.\r\n\nTo exit: get off the train at Tufts Medical Center. Go to the Washington St exit. At street level, cross Washington St. Take a Silver Line SL4 (South Station) or SL5 (Downtown) bus to Washington St and Essex St (Chinatown Station). Alternatively, if possible, travel 0.2 miles north on Washington St to Chinatown Station.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "922"
+    ],
+    "created": 1762520326,
+    "modified": 1767205135,
+    "expected": [],
+    "reason": "The directions use Silver Line buses or walking. The numbers refer to dates, routes and distance."
+  },
+  {
+    "id": "679816",
+    "lift": null,
+    "text": "Worcester Union Station Elevator 781 (Platform to pedestrian bridge) is temporarily out of service. For ADA access, please use the elevator located inside Union Station.",
+    "header": "Worcester Union Station Elevator 781 (Platform to pedestrian bridge) is temporarily out of service. For ADA access, please use the elevator located inside Union Station.",
+    "description": "",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "781"
+    ],
+    "created": 1763486286,
+    "modified": 1765478678,
+    "expected": [],
+    "reason": "The heading recommends a lift inside Union Station without giving its number."
+  },
+  {
+    "id": "684273",
+    "lift": null,
+    "text": "Chinatown Elevator 876 (Oak Grove platform to Washington St, Essex St) unavailable due to maintenance\n\nTo exit, exit the train at Tufts Medical Center and proceed to the Washington St exit. At street level, cross Washington St, then take a Silver Line SL4 or SL5 bus to Washington St and Essex St (Chinatown Station). Alternatively, if possible, travel 0.2 miles south on Washington St to board a train at Tufts Medical Center.",
+    "header": "Chinatown Elevator 876 (Oak Grove platform to Washington St, Essex St) unavailable due to maintenance",
+    "description": "To exit, exit the train at Tufts Medical Center and proceed to the Washington St exit. At street level, cross Washington St, then take a Silver Line SL4 or SL5 bus to Washington St and Essex St (Chinatown Station). Alternatively, if possible, travel 0.2 miles south on Washington St to board a train at Tufts Medical Center.",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "876"
+    ],
+    "created": 1765796971,
+    "modified": 1765809032,
+    "expected": [],
+    "reason": "The detour uses Silver Line buses or a short walk."
+  },
+  {
+    "id": "684378",
+    "lift": null,
+    "text": "Worcester Elevator 781 (Platform to pedestrian bridge) is unavailable due to repairs. Please use the elevator to the main building at the other end of the platform.",
+    "header": "Worcester Elevator 781 (Platform to pedestrian bridge) is unavailable due to repairs. Please use the elevator to the main building at the other end of the platform.",
+    "description": "",
+    "effect_detail": "ELEVATOR_CLOSURE",
+    "facility_ids": [
+      "781"
+    ],
+    "created": 1765817770,
+    "modified": 1765892516,
+    "expected": [],
+    "reason": "The lift serving the main building is identified only by location."
+  }
+]
