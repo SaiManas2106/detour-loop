@@ -1,0 +1,58 @@
+[
+  {
+    "id": "verify22-1",
+    "agency": "JR East",
+    "station": "Akita",
+    "template": "platform-renewal",
+    "url": "https://www.jreast.co.jp/akita/news/pdf/ev-construction.pdf",
+    "kind": "elevator",
+    "language": "ja",
+    "expected": [],
+    "direction": false,
+    "mapLabels": [],
+    "sha256": "4ef16bc5633c9e91e93a1f83e009bc5be572d96bc7e7e728879f16281936ec01"
+  },
+  {
+    "id": "verify22-2",
+    "agency": "Tokyo International Air Terminal",
+    "station": "Haneda International Terminal",
+    "template": "lobby-extension",
+    "url": "https://tokyo-haneda.com/old_resource/inter/info/N0000262/20161220.pdf",
+    "kind": "airport",
+    "language": "ja",
+    "expected": [],
+    "direction": true,
+    "mapLabels": [],
+    "sha256": "43a1b2d028aa1f6ccb3760ec14a6dd10129bce8c66a3f6529d6d9d310244ce3b"
+  },
+  {
+    "id": "verify22-3",
+    "agency": "Shinjuku Foundation",
+    "station": "Shinjuku Cosmic Center",
+    "template": "education-side",
+    "url": "https://www.regasu-shinjuku.or.jp/regasu/wp-content/uploads/2025/11/c86fe5cf4e27888d2d32ea5382f307bc.pdf",
+    "kind": "facility",
+    "language": "ja",
+    "expected": [],
+    "direction": true,
+    "mapLabels": [],
+    "sha256": "251a1cea2fdb2b9417bc93cb6274f60cb46effeff3ca94c7828447a46694b843"
+  },
+  {
+    "id": "verify22-4",
+    "agency": "Nippon Kanzai",
+    "station": "Nadia Park",
+    "template": "alternate-bank",
+    "url": "https://www.bunka758.or.jp/news/seishonen/files/pdf/e5b0272f056d640793054acfa35429f47373ec3d.pdf",
+    "kind": "facility",
+    "language": "ja",
+    "expected": [
+      "K5",
+      "K6",
+      "KE2"
+    ],
+    "direction": false,
+    "mapLabels": [],
+    "sha256": "bfcd5781ea79808ab9dd43ef01817cc866adc107c595549e9082c83866af1969"
+  }
+]
