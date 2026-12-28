@@ -15,7 +15,8 @@
 
   function admissible(text,raw,start) {
     const left=text.slice(0,start), right=text.slice(start+raw.length);
-    if (/^[a-z]$/.test(raw)) return false;
+    if (/^[a-z]$/.test(raw))
+      return raw!=='a' && !!rx.routeLetter && left.endsWith('\n') && rx.routeLetter.test(right);
     if (rx.segmented.test(raw) && ((rx.pluralRange.test(left)&&!rx.listContinuation.test(right))||rx.timeOrRange.test(right))) return false;
     if (raw.startsWith('x')&&left.trimEnd().endsWith('(')&&right.trimStart().startsWith(')')&&
         rx.countLabel.test('('+raw+')')) return false;

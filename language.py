@@ -26,7 +26,8 @@ def admissible(text,raw,start,rules):
     if len(raw)==1 and raw.isalpha():
         # Lowercase articles in "take the lift a few stops" aren't labels.
         if not re.fullmatch('[A-Z]',raw):
-            return False
+            return (raw != 'a' and 'routeLetter' in rules and left.endswith('\n')
+                    and bool(rules['routeLetter'].match(right)))
     if rules['segmented'].fullmatch(raw):
         if rules['pluralRange'].search(left) and not rules['listContinuation'].match(right):
             return False

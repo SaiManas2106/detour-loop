@@ -34,11 +34,11 @@ ELEVENTH = {k: re.compile(v, re.I) for k, v in RULES_11.items()}
 
 
 def sources():
-    # These interpreters understand an extra optional inventory rule.
-    # Replay with the original grammar, where that branch remains disabled.
+    # These interpreters understand optional inventory and route rules.
+    # Replay with the original grammar, where those branches remain disabled.
     replay = {**READERS,
-              "language.py": "b1cde1694a9e05c3425a8b9c047e78ae06866eb913fd2ef0a6c2feecbb932171",
-              "web/inspect.js": "af362e41936293d99df7258d20356ab5161b01e02017f8cf5fffa635ae92fc82"}
+              "language.py": "d0dce4a9d32472dbb7e4d65bb0e62bff3483dc6fe4dccbb7ac2f661e10e4990b",
+              "web/inspect.js": "3194d7b5a555802f9e181e600f8849b881ffcafae53f5b5f2f449680dde8f1ff"}
     for path, digest in replay.items():
         file = FROZEN if path == "data/language.json" else ROOT / path
         if hashlib.sha256(file.read_bytes().replace(b"\r\n", b"\n")).hexdigest() != digest:

@@ -13,6 +13,13 @@ class RouteTests(TestCase):
         for r in refs:
             self.assertEqual(text[r["offset"]], r["to"])
 
+    def test_lowercase_route_keeps_exact_offset_and_excludes_article(self):
+        text = "Gate\nh Elevator\nExit 5\nk Lift\nStreet"
+        refs = list(references(text))
+        self.assertEqual([(r["to"], text[r["offset"]]) for r in refs], [("H", "h"), ("K", "k")])
+        self.assertFalse(list(references("Please use lift h for entry.")))
+        self.assertFalse(list(references("Gate\na lift\nStreet")))
+
     def test_no_prose_or_next_step_confusion(self):
         for text in ("Use a lift to proceed.", "Gate\na lift\nExit 3", "Route\nElevator\n4 Platform",
                      "Gate\nElevator\nJ Concourse", "Zone E Elevator 3 is closed."):

@@ -19,32 +19,41 @@ EXAMPLES = (("Platform [[7]]", False), ("Elevator [[31]]", True),
             ("East Gate (route [[8]])", False), ("[[K]] Elevator", True))
 
 
-def thread(text):
-    history = [dict(role="system", content=PROMPT)]
-    for notice, expected in EXAMPLES:
+CLARIFICATION = """
+Read word order. An entrance number describes an entrance even if followed by the word elevator. A code can be lowercase. Return true only if this exact code names the elevator itself."""
+MORE = (("Entrance [[12]] Elevator", False), ("[[h]] Elevator", True),
+        ("Exit [[7]] (Elevator)", False), ("Lift [[R]]", True))
+
+
+def thread(text, revised=False):
+    history = [dict(role="system", content=PROMPT + (CLARIFICATION if revised else ""))]
+    for notice, expected in EXAMPLES + (MORE if revised else ()):
         history.extend([dict(role="user", content=json.dumps(notice)),
                         dict(role="assistant", content=json.dumps({"use": expected}))])
     return history + [dict(role="user", content=json.dumps(text, ensure_ascii=False))]
 
 
-def questions(text):
+REVISED_TOKEN = re.compile(TOKEN.pattern + r"|^[b-z](?=[ \t]+(?:[Ee]levator|[Ll]ift)[ \t]*$)")
+
+
+def questions(text, revised=False):
     index = 0
     for line in text.splitlines(keepends=True):
         clean = re.sub(r"\[{2}|\]{2}", "  ", line)
-        for token in TOKEN.finditer(line):
+        for token in (REVISED_TOKEN if revised else TOKEN).finditer(line.rstrip("\r\n")):
             code = canonical(token.group()) or token.group()
             marked = clean[:token.start()] + "[[" + token.group() + "]]" + clean[token.end():]
             yield (code, index + token.start(), index + token.end()), marked.strip()
         index += len(line)
 
 
-def infer(text, cache):
+def infer(text, cache, revised=False):
     votes = []
-    for span, prompt in questions(text):
+    for span, prompt in questions(text, revised):
         if prompt not in cache:
             start = time.monotonic()
             try:
-                value = focused.classify(prompt, thread)
+                value = focused.classify(prompt, lambda t: thread(t, revised))
             except local.LocalError:
                 value = "FAILED"
             cache[prompt] = (value, round((time.monotonic() - start) * 1000))
@@ -61,9 +70,9 @@ def compare(rules, spans, votes):
                 failure=any(v[3] == "FAILED" for v in votes))
 
 
-def exact_steps(text):
+def exact_steps(text, revised=False):
     spans = {}
-    for (code, start, end), question in questions(text):
+    for (code, start, end), question in questions(text, revised):
         if re.fullmatch(r"(?:(?:elevator|lift)\s+(?:no\.?\s*)?\[\[[^]]+\]\]|"
                         r"\[\[[^]]+\]\]\s+(?:elevator|lift))", question, re.I):
             spans[code] = [start, end]
