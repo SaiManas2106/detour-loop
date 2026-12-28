@@ -7,6 +7,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+import group_reader
 import structured_reader
 import mention_model
 import mention_llama
@@ -22,15 +23,20 @@ def read(text, method):
         raise ValueError("Provide one nonempty notice up to 16,000 characters.")
     started = time.monotonic()
     evidence = {}
-    if method in ("mention-llama", "mention-linear", "structured"):
-        groups = list(structured_reader.contextualize(text) if method == "structured" else mentions(text))
+    extractors = {"structured": structured_reader.contextualize, "groups": group_reader.contextualize,
+                  "mention-llama": mentions, "mention-linear": mentions}
+    if method in extractors:
+        groups = list(extractors[method](text))
         for m in groups:
             for code, start, end in m.codes:
                 evidence.setdefault(code, []).append([start, end])
     else:
         for code, (start, end), _ in fit.events(text, EXPANDED):
             evidence.setdefault(code, []).append([start, end])
-    if method == "structured":
+    if method == "groups":
+        result = group_reader.predict(text, group_reader.load())
+        detail, failed = result["scores"], False
+    elif method == "structured":
         result = structured_reader.predict(text, structured_reader.load())
         detail, failed = result["scores"], False
     elif method == "mention-linear":
@@ -57,16 +63,20 @@ def read(text, method):
         failed = False
     else:
         raise ValueError("Unknown method")
-    return dict(method=method, recommended_ids=result["model"], failed=failed,
+    report = dict(method=method, recommended_ids=result["model"], failed=failed,
                 candidates=detail, source_spans=evidence,
                 offsets="Unicode code points, zero based, end exclusive",
                 elapsed_ms=round((time.monotonic() - started) * 1000),
                 review="Check the original notice. No output confirms a working lift or an accessible route.")
+    if method == "groups":
+        report["source_forms"] = {key: text[a:b] for key, (a, b) in result["evidence"].items()}
+        report["range_warning"] = "Read grouped labels in context. No individual members inferred."
+    return report
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=["linear", "llama", "mention-linear", "mention-llama", "structured"], required=True)
+    parser.add_argument("--model", choices=["linear", "llama", "mention-linear", "mention-llama", "structured", "groups"], required=True)
     args = parser.parse_args()
     try:
         text = sys.stdin.buffer.read(64004).decode("utf-8-sig")
