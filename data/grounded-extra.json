@@ -1,0 +1,444 @@
+{
+  "inputs": {
+    "extra": "be0a1f71e8f0382d508f43c0034c4c0df154245e04b103279ab56b76484ebff2"
+  },
+  "runtime": {
+    "model": "llama3.2:3b",
+    "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "version": "0.40.22",
+    "quantization": "Q4_K_M",
+    "options": {
+      "temperature": 0,
+      "seed": 490,
+      "num_ctx": 2048,
+      "num_predict": 96
+    },
+    "prompt_sha256": "f9819d451430f0d4ad7c6d0d3b16febe034035f66f73ff1d8cff9df2256c97bc"
+  },
+  "scores": {
+    "primary": {
+      "cases": 12,
+      "positive_cases": 7,
+      "failures": 0,
+      "metrics": {
+        "baseline": {
+          "exact": 8,
+          "tp": 4,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.5,
+          "false_alerts": 0,
+          "failed_ids": [
+            "x9-01",
+            "x9-03",
+            "x9-10",
+            "x9-11"
+          ],
+          "precision_interval": [
+            0.510109,
+            1
+          ],
+          "recall_interval": [
+            0.215216,
+            0.784784
+          ],
+          "lost": {},
+          "gained": {},
+          "target_on_sample": true
+        },
+        "rules": {
+          "exact": 8,
+          "tp": 4,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.5,
+          "false_alerts": 0,
+          "failed_ids": [
+            "x9-01",
+            "x9-03",
+            "x9-10",
+            "x9-11"
+          ],
+          "precision_interval": [
+            0.510109,
+            1
+          ],
+          "recall_interval": [
+            0.215216,
+            0.784784
+          ],
+          "lost": {},
+          "gained": {},
+          "target_on_sample": true
+        },
+        "model": {
+          "exact": 7,
+          "tp": 3,
+          "fp": 0,
+          "fn": 5,
+          "precision": 1.0,
+          "recall": 0.375,
+          "false_alerts": 0,
+          "failed_ids": [
+            "x9-04",
+            "x9-08",
+            "x9-10",
+            "x9-11",
+            "x9-12"
+          ],
+          "valid_exact": 7,
+          "precision_interval": [
+            0.438503,
+            1
+          ],
+          "recall_interval": [
+            0.136844,
+            0.694258
+          ],
+          "lost": {
+            "x9-04": [
+              "23"
+            ],
+            "x9-08": [
+              "45"
+            ],
+            "x9-12": [
+              "5"
+            ]
+          },
+          "gained": {
+            "x9-01": [
+              "5"
+            ],
+            "x9-03": [
+              "5"
+            ]
+          },
+          "target_on_sample": false
+        },
+        "combined": {
+          "exact": 8,
+          "tp": 4,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.5,
+          "false_alerts": 0,
+          "failed_ids": [
+            "x9-01",
+            "x9-03",
+            "x9-10",
+            "x9-11"
+          ],
+          "precision_interval": [
+            0.510109,
+            1
+          ],
+          "recall_interval": [
+            0.215216,
+            0.784784
+          ],
+          "lost": {},
+          "gained": {},
+          "target_on_sample": true
+        }
+      },
+      "calls": 6,
+      "bypassed": 7,
+      "candidates_missed": 2,
+      "call_failures": 0
+    }
+  },
+  "details": [
+    {
+      "id": "x9-01",
+      "agency": "Tokyu Hotels",
+      "station": "Shibuya Station",
+      "url": "https://www.tokyuhotels.co.jp/en/shibuya-e/access/index.html",
+      "sha256": "a03a2f5df6f2ae8861c31e7c93fe6f2c7024bfd372b05b11bdb3987644e4af6a",
+      "expected": [
+        "5"
+      ],
+      "baseline": [],
+      "rules": [],
+      "model": [
+        "5"
+      ],
+      "combined": [],
+      "additions": {},
+      "spans": {
+        "5": [
+          153,
+          154
+        ]
+      },
+      "votes": {
+        "5": "USE"
+      },
+      "failure": false,
+      "ms": 1845
+    },
+    {
+      "id": "x9-02",
+      "agency": "Tokyu Hotels",
+      "station": "Shibuya Station",
+      "url": "https://www.tokyuhotels.co.jp/en/shibuya-e/access/index.html",
+      "sha256": "4752f450a14ced872c78636d1174cfa50714106691ee8bbfcf00e01cdf6ab359",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "x9-03",
+      "agency": "Tokyu Hotels",
+      "station": "Shibuya Station",
+      "url": "https://www.tokyuhotels.co.jp/en/shibuya-e/access/index.html",
+      "sha256": "bd5630262868699787c8fadd1c9fb9b1497e323262344b1ac83e2f740d5abf2f",
+      "expected": [
+        "1",
+        "5"
+      ],
+      "baseline": [
+        "1"
+      ],
+      "rules": [
+        "1"
+      ],
+      "model": [
+        "1",
+        "5"
+      ],
+      "combined": [
+        "1"
+      ],
+      "additions": {},
+      "spans": {
+        "1": [
+          250,
+          251
+        ],
+        "5": [
+          906,
+          907
+        ]
+      },
+      "votes": {
+        "1": "USE",
+        "5": "USE"
+      },
+      "failure": false,
+      "ms": 8333
+    },
+    {
+      "id": "x9-04",
+      "agency": "Tokyu Hotels",
+      "station": "Shibuya Station",
+      "url": "https://www.tokyuhotels.co.jp/en/shibuya-e/access/index.html",
+      "sha256": "694dd2dd4e9b9d01a125e3f63757f237f79d3390f2ad4def6c9ccf8e9a880594",
+      "expected": [
+        "23"
+      ],
+      "baseline": [
+        "23"
+      ],
+      "rules": [
+        "23"
+      ],
+      "model": [],
+      "combined": [
+        "23"
+      ],
+      "additions": {},
+      "spans": {
+        "23": [
+          345,
+          347
+        ]
+      },
+      "votes": {
+        "23": "OTHER"
+      },
+      "failure": false,
+      "ms": 4216
+    },
+    {
+      "id": "x9-05",
+      "agency": "Tokyu Hotels",
+      "station": "Shibuya Station",
+      "url": "https://www.tokyuhotels.co.jp/en/cerulean-h/access/index.html",
+      "sha256": "3ee3fd7785811f5ee4e53d97760b13f12914f0383aa3ba312e1f6e004f1b6130",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "x9-06",
+      "agency": "Tokyu Hotels",
+      "station": "Shibuya Station",
+      "url": "https://www.tokyuhotels.co.jp/en/cerulean-h/access/index.html",
+      "sha256": "6361d251fc301ea6d991a919d48f40bd1d5b94869446f51bb9f281b2b885cdf5",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "x9-07",
+      "agency": "Tokyu Hotels",
+      "station": "Shibuya Station",
+      "url": "https://www.tokyuhotels.co.jp/en/cerulean-h/access/index.html",
+      "sha256": "9304a4b9f46ab5c256a6a1ed0969978e9ceef9d07050e2137d389cead86864dc",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "x9-08",
+      "agency": "Tokyu Hotels",
+      "station": "Shibuya Station",
+      "url": "https://www.tokyuhotels.co.jp/en/cerulean-h/access/index.html",
+      "sha256": "bc382f696158d80e11ef17149c2e471bf0ef59b197dc97a797096c025a130f47",
+      "expected": [
+        "45"
+      ],
+      "baseline": [
+        "45"
+      ],
+      "rules": [
+        "45"
+      ],
+      "model": [],
+      "combined": [
+        "45"
+      ],
+      "additions": {},
+      "spans": {
+        "45": [
+          268,
+          270
+        ]
+      },
+      "votes": {
+        "45": "OTHER"
+      },
+      "failure": false,
+      "ms": 2938
+    },
+    {
+      "id": "x9-09",
+      "agency": "Tokyu Hotels",
+      "station": "Shibuya Station",
+      "url": "https://www.tokyuhotels.co.jp/en/cerulean-h/access/index.html",
+      "sha256": "aabbf9cf3c1c9b17bfb14667d5db572d375ef4e1e31d73a675075efb8ebbe123",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "x9-10",
+      "agency": "Tokyu Hotels",
+      "station": "Shibuya Station",
+      "url": "https://www.tokyuhotels.co.jp/en/cerulean-h/access/index.html",
+      "sha256": "e36f87a2163e95bc5176a23b150edb2d867c906189ced46acad34abc81a19e88",
+      "expected": [
+        "23"
+      ],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "x9-11",
+      "agency": "Tokyu Hotels",
+      "station": "Shibuya Station",
+      "url": "https://www.tokyuhotels.co.jp/en/cerulean-h/access/index.html",
+      "sha256": "3dcb905c65a1e0ffd80d7c0112bc954065c416517c7d2c8ed424e7d4340eb8c2",
+      "expected": [
+        "23"
+      ],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "x9-12",
+      "agency": "Tokyu Hotels",
+      "station": "Shibuya Station",
+      "url": "https://www.tokyuhotels.co.jp/en/cerulean-h/access/index.html",
+      "sha256": "bd051e1014e449ff1834a477e7507264564cb519d4542d2728053a5cf6d07b58",
+      "expected": [
+        "5"
+      ],
+      "baseline": [
+        "5"
+      ],
+      "rules": [
+        "5"
+      ],
+      "model": [],
+      "combined": [
+        "5"
+      ],
+      "additions": {},
+      "spans": {
+        "5": [
+          111,
+          112
+        ]
+      },
+      "votes": {
+        "5": "OTHER"
+      },
+      "failure": false,
+      "ms": 4149
+    }
+  ]
+}

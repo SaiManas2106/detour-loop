@@ -1,0 +1,141 @@
+"""Verify the frozen binary lift-ID comparison or capture a private local run."""
+import argparse
+import json
+from pathlib import Path
+import re
+import sys
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from tools import local_study as first
+from tools.canada import ELEVENTH
+from tools.operator_check import extract, parity, RX, DATA
+import grounded_reader as reader
+import local_reader as local
+
+SOURCES = {
+    "retest": first.LOCK,
+    "confirm": {"confirm": "605416b92bf9eefc33894e4f035174bdfd956e1ea26c8f805d0524afd71bd064"},
+    "extra": {"extra": "be0a1f71e8f0382d508f43c0034c4c0df154245e04b103279ab56b76484ebff2"},
+}
+# A map lists options for reaching a floor. Primary criterion requires a
+# passenger instruction. Recalculate with all four possible links as well.
+ALTERNATE = {"confirm9-005": ["C", "D", "G", "H"]}
+METHODS = ("baseline", "rules", "model", "combined")
+
+
+def samples(group):
+    seen = set()
+    for name, locks in SOURCES.items():
+        rows = first.load(locks, ALTERNATE)
+        for row in rows:
+            key = re.sub(r"\W", "", row["text"].casefold())
+            if key in seen:
+                raise ValueError("Repeated passage between samples")
+            seen.add(key)
+        if name == group:
+            return rows
+    raise ValueError("Unknown group")
+
+
+def totals(rows):
+    result = first.summarize(rows, METHODS)
+    result["calls"] = sum(len(r["votes"]) for r in rows)
+    result["bypassed"] = sum(not r["votes"] for r in rows)
+    result["candidates_missed"] = sum(len(set(r["expected"]) - r["votes"].keys()) for r in rows)
+    result["call_failures"] = sum(v == "FAILED" for r in rows for v in r["votes"].values())
+    return result
+
+
+def summarize(rows):
+    scores = {"primary": totals(rows)}
+    if any(r["id"] in ALTERNATE for r in rows):
+        scores["alternative"] = totals([dict(r, expected=ALTERNATE.get(r["id"], r["expected"])) for r in rows])
+    return scores
+
+
+def record(row, i, group, votes=None):
+    text = row["text"]
+    baseline, _ = extract(text, ELEVENTH)
+    decision = reader.infer(text) if votes is None else reader.decide(text, votes)
+    return dict(id=f"notice-{i:03d}" if group == "retest" else row["id"], agency=row["agency"],
+                station=row["station"], url=row["url"], sha256=first.sha(text),
+                expected=sorted(row["expected"]), baseline=baseline, **decision)
+
+
+def capture(group):
+    rows = samples(group)
+    runtime = local.identity()
+    runtime["prompt_sha256"] = first.sha(reader.PROMPT)
+    details = [record(row, i, group) for i, row in enumerate(rows, 1)]
+    return dict(inputs=SOURCES[group], runtime=runtime, scores=summarize(details), details=details)
+
+
+def verify(group, report, inputs=False):
+    rows = report["details"]
+    if (report["inputs"] != SOURCES[group] or report["runtime"]["digest"] != local.DIGEST
+            or report["runtime"]["options"] != local.OPTIONS
+            or report["runtime"]["prompt_sha256"] != first.sha(reader.PROMPT)
+            or len({r["sha256"] for r in rows}) != len(rows)
+            or len({r["id"] for r in rows}) != len(rows)
+            or not rows or report["scores"] != summarize(rows)):
+        raise ValueError("Unexpected inputs or estimates")
+    for r in rows:
+        votes = r["votes"]
+        added = set(r["additions"])
+        url = urlsplit(r["url"])
+        if (url.scheme != "https" or url.username or set(r["spans"]) != set(votes)
+                or set(votes.values()) - {"USE", "OTHER", "FAILED"}
+                or r["failure"] != ("FAILED" in votes.values())
+                or sorted(k for k, v in votes.items() if v == "USE") != r["model"]
+                or not added <= set(r["model"]) or added & set(r["rules"])
+                or sorted(set(r["rules"]) | added) != r["combined"]):
+            raise ValueError("Invalid source, verdict or unexplained addition")
+    if group == "retest":
+        old = json.loads(first.REPORT.read_bytes())["details"]
+        for before, after in zip(old, rows, strict=True):
+            if any(before[k] != after[k] for k in ("id", "sha256", "expected", "baseline")):
+                raise ValueError("Retest diverged from the initial sample")
+    if inputs:
+        checks = []
+        for i, (row, r) in enumerate(zip(samples(group), rows, strict=True), 1):
+            current = record(row, i, group, r["votes"])
+            if any(r[k] != v for k, v in current.items()):
+                raise ValueError("Changed source or prediction")
+            checks.append([row["text"], extract(row["text"], RX)[1]])
+        parity(checks)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--capture", choices=SOURCES)
+    parser.add_argument("--inputs", action="store_true")
+    args = parser.parse_args()
+    seen = set()
+    for group in [args.capture] if args.capture else SOURCES:
+        name = f"grounded-{group}.json"
+        path = DATA / name
+        if args.capture:
+            path = first.INPUT / name
+            if path.exists():
+                raise ValueError("Keep the first run")
+            report = capture(group)
+            with path.open("x", encoding="utf-8", newline="\n") as f:
+                json.dump(report, f, indent=2)
+                f.write("\n")
+        report = json.loads(path.read_bytes())
+        verify(group, report, args.inputs)
+        for r in report["details"]:
+            if r["sha256"] in seen:
+                raise ValueError("Duplicate passage")
+            seen.add(r["sha256"])
+        for label, scores in report["scores"].items():
+            print(group, label, scores["calls"], "calls", scores["call_failures"], "failed")
+            for key, m in scores["metrics"].items():
+                print(key, m["tp"], "correct", m["fp"], "extra", m["fn"], "missed", m["lost"])
+    print("Verified", len(seen), "passages with binary candidate decisions")
+
+
+if __name__ == "__main__":
+    main()

@@ -49,10 +49,10 @@ def summarize(rows, methods=("baseline", "model", "combined")):
     return out
 
 
-def load():
+def load(locks=LOCK, alternate=None):
     groups = []
     seen = set()
-    for folder, digest in LOCK.items():
+    for folder, digest in locks.items():
         path = INPUT / folder
         raw = (path / "rows.json").read_bytes()
         if hashlib.sha256(raw).hexdigest() != digest:
@@ -66,7 +66,8 @@ def load():
             raise ValueError("Check blind copy")
         for r in rows:
             key = re.sub(r"\W", "", r["text"].casefold())
-            if not key or key in seen or sorted(r["expected"]) != second[r["id"]]:
+            other = (alternate or {}).get(r["id"], sorted(r["expected"]))
+            if not key or key in seen or other != second[r["id"]]:
                 raise ValueError("Resolve duplicates or conflicting labels before inference")
             seen.add(key)
             groups.append(r)

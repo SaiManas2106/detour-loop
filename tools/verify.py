@@ -83,6 +83,7 @@ def main():
         ("station guide retest", [*PYTHON, "tools/guide_eval.py", "--current"]),
         ("Canadian notices", [*PYTHON, "tools/canada.py"]),
         ("local extraction", [*PYTHON, "tools/local_study.py"]),
+        ("candidate classification", [*PYTHON, "tools/grounded_study.py"]),
         ("masked directions", [*PYTHON, "tools/direction_study.py"]),
         ("operator transfer", [*PYTHON, "tools/operator_check.py"]),
         ("operator retest", [*PYTHON, "tools/operator_check.py", "--current"]),
