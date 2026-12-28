@@ -18,6 +18,9 @@ FAMILIES = (
     ("BART","Bay Area Rapid Transit","San Francisco Bay Area Rapid Transit District"),
     ("ETS","Edmonton Transit Service","Edmonton Transit System"),
     ("MTA","NYCT","New York City Transit","MTA New York City Transit"),
+    ("OC Transpo","OC Transpo (Otranspo indexed copy)","Ottawa-Carleton Regional Transit Commission"),
+    ("STAR Rennes","STAR","Keolis Rennes"),
+    ("Storstockholms Lokaltrafik","SL","AB Storstockholms Lokaltrafik","Region Stockholm SL"),
     ("Sound Transit","Sound Transit (ST Live archive)"),
     ("MBTA","Massachusetts Bay Transportation Authority"),
     ("MARTA","Metropolitan Atlanta Rapid Transit Authority"),
@@ -106,7 +109,7 @@ def history():
     prior=History()
     for path in sorted(DATA.glob("*.json")):
         # These rounds are replayed in order after the earlier evidence.
-        if path.name.startswith(("copy-", "feed-", "swap-")):
+        if path.name.startswith(("copy-", "feed-", "swap-", "direction-")):
             continue
         for r in records(json.loads(path.read_bytes())):
             prior.add(r)

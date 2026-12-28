@@ -1,0 +1,116 @@
+{
+  "version": "dd08945",
+  "sl_records": 109,
+  "sl_sha256": "5a78f49cb82c2b49280266d49defa9f397e46a2827bc3e259321df4f573fdb68",
+  "rows": [
+    {
+      "agency": "STAR Rennes",
+      "station": "Gares",
+      "id": "rennes-1",
+      "url": "https://www.star.fr/actualites/travaux-ascenseurs",
+      "template": "direction",
+      "group": "operator-outage",
+      "sha256": "7624c25b52c2cc30901c81518dfaf05f25f288a628ec7b6fa1c379c1a30821c6",
+      "normalized": "103b0039014583190800ec34fe902e895797d522c9c1200cc04c18836c2d3b05",
+      "expected": [],
+      "instructions": [
+        4,
+        7,
+        12,
+        13
+      ]
+    },
+    {
+      "agency": "STAR Rennes",
+      "station": "Italie",
+      "id": "rennes-2",
+      "url": "https://www.star.fr/actualites/travaux-ascenseurs",
+      "template": "direction",
+      "group": "operator-outage",
+      "sha256": "4b628a1d4ec9da4e400dc3d40ca3f5d287ffd568e192177d06e0ee0f0c7b5676",
+      "normalized": "f11ad1466aa6bf622992c387cb8bc18c43550becf2e83a2b147dee4e844365fc",
+      "expected": [],
+      "instructions": [
+        5,
+        8,
+        9,
+        13,
+        14
+      ]
+    },
+    {
+      "agency": "STAR Rennes",
+      "station": "Jacques Cartier",
+      "id": "rennes-3",
+      "url": "https://www.star.fr/actualites/travaux-ascenseurs",
+      "template": "other",
+      "group": "operator-outage",
+      "sha256": "f759d7c1ee4db6de0ba088a0344e2a52985a004bfa3a996193eca0f4a3c29bb7",
+      "normalized": "61ee5d66fbac4fd38e5edd6a8c81cd94313dc584911d8473cae3f85f5ac4f0eb",
+      "expected": [],
+      "instructions": [
+        4
+      ]
+    },
+    {
+      "agency": "STAR Rennes",
+      "station": "Henri-Fréville",
+      "id": "rennes-4",
+      "url": "https://www.star.fr/actualites/travaux-ascenseurs",
+      "template": "garage",
+      "group": "other",
+      "sha256": "5d57d251ac1d81de698eabf4ed799e314386d1053ff8333569485cb7d90a4ede",
+      "normalized": "651d9fba40645a5fb4c42983a31b8cc23bc03ba70554641309830ec2e86ec102",
+      "expected": [],
+      "instructions": []
+    },
+    {
+      "agency": "Storstockholms Lokaltrafik",
+      "station": "Östermalmstorg",
+      "id": "12541129",
+      "url": "https://deviations.integration.sl.se/v1/messages?future=true",
+      "template": "entrance closure",
+      "group": "other",
+      "sha256": "43b5aa88c92f8fe1fe19ee3d9f8d36687fec599ae250e3edb83b174aac536837",
+      "normalized": "c3ea8c1369629dc7de282a7802ff7fc94e5e6dab4c99120d0f841047f295312d",
+      "expected": [],
+      "instructions": []
+    },
+    {
+      "agency": "Storstockholms Lokaltrafik",
+      "station": "Solna centrum",
+      "id": "13751151",
+      "url": "https://deviations.integration.sl.se/v1/messages?future=true",
+      "template": "different entrance",
+      "group": "operator-outage",
+      "sha256": "f854b00ed844d442510529e0f47e3adeebf2a4a18bc0aede9a83813541e9bc9b",
+      "normalized": "f3dd08dfd3d7e631db5362691b8435a7b729c28ae2728a5df2a7e0fcbf81917f",
+      "expected": [],
+      "instructions": []
+    },
+    {
+      "agency": "Storstockholms Lokaltrafik",
+      "station": "Vällingby",
+      "id": "13765769",
+      "url": "https://deviations.integration.sl.se/v1/messages?future=true",
+      "template": "different entrance",
+      "group": "operator-outage",
+      "sha256": "fd5e35fd6a9297fcdb1b3bc7ebe0bc14fd19269a6569207bc5966d09472475a3",
+      "normalized": "305ce0753455a2b437d4a98db901e7d88193508b9a6a38d7ddb30df9fdbca9e0",
+      "expected": [],
+      "instructions": []
+    },
+    {
+      "agency": "Storstockholms Lokaltrafik",
+      "station": "Huddinge",
+      "id": "13533822",
+      "url": "https://deviations.integration.sl.se/v1/messages?future=true",
+      "template": "bus",
+      "group": "operator-outage",
+      "sha256": "d5bab44381dec2dd24ce6ea422ae078d44ff26233c2cdc8789cd41b5596c8716",
+      "normalized": "7c92ab6a34a03bb6f60c62df32ed218825718deb4eace019b352213b52858c67",
+      "expected": [],
+      "instructions": []
+    }
+  ]
+}
