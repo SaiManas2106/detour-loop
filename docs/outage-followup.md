@@ -1,0 +1,7 @@
+# Candidate coverage and another independent test
+
+The first 42 passages are locked for [the initial run](outage-plan.md). During the coverage check, the earlier candidate expression failed to represent identifiers with three leading letters, and single letters wrapped in quotes. The original measurements must include these misses. The revised [candidate detector](../outage_tokens.py) supports longer equipment prefixes and quoted IDs. Both standalone model versions use the identical extended candidate inventory. Neither uses the desk's recommendations.
+
+Keep the classifier weights, threshold, role prompt and local model unchanged. Replay the known notices with the wider inventory. Reuse an existing model decision only when the exact marked messages and model settings are unchanged. Score any remaining questions with the frozen model. Report original and revised scores, including failed calls and missing candidates.
+
+Separately, test all previously unopened notices from the new collections, where available. Prioritize airport and public transport agencies. Keep campuses separate and identify previously sampled operators. Compare the original whole-notice prompt on the original inventory, the revised prompt on the original inventory, and the same revised prompt with the new inventory. Use only standalone predictions. No further changes based on any follow-up outcome. The same 95% sample threshold, reference-level recall protection, duplicate checks and uncertainty limits apply.
