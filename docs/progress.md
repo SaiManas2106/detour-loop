@@ -28,6 +28,16 @@ The project starts with a plan and a hypothesis. Each version below records a de
 | [68d1743](https://github.com/SaiManas2106/detour-loop/commit/68d1743e5dc7b19026ff239beeddd2a73f131eca) | Three first runs in the desk. Browser and Python checks cover 553 records. | Show which cases are now familiar and why the 95% target remains uncertain. |
 | [3e7963e](https://github.com/SaiManas2106/detour-loop/commit/3e7963e74c1c5bb8bf209b4a2bcfbf04c1a6b968) | [Separate blind review packets](human-review.md) and paired scoring against the same answers. No human sessions yet. | A solo dry run is possible. Independent label validation and editor effort are separate questions. |
 
+## Transfer to Sound Transit and search failure analysis
+
+| Stage | First evidence | Change or remaining limit |
+|---|---|---|
+| [Initial 20 notices](https://github.com/SaiManas2106/detour-loop/commit/7aa57e21e5111511aeeb216cf927085dffa279f8) | Seven missed garage lift IDs | [Read letter prefixes and lists](https://github.com/SaiManas2106/detour-loop/commit/133fafcf1e1d57cff011ba1f07cb5fee80bf1bd8) before testing other stations. |
+| [22 notices at new stations](https://github.com/SaiManas2106/detour-loop/commit/d783b64d78f015115b835c0ef75bc5315419bc05) | 15 correct, two extra, 88.24% precision | [Separate the next step number from the elevator](https://github.com/SaiManas2106/detour-loop/commit/cc2f357df8acd419c754e4353fedae9b90c1e448). |
+| [20 unseen alerts on new archive pages](https://github.com/SaiManas2106/detour-loop/commit/093aae1b1cbddadf8cc714f2e885cef3b865e3a6) | 20 correct, one extra, 95.24% precision and 100% recall | [Repaired the remaining status error](https://github.com/SaiManas2106/detour-loop/commit/0da311de37b4f518350dc48238904978ba798153) after scoring. All positives at three prior stations. [Selection details](cross-agency.md). |
+| [30 new Pinecone prompts](https://github.com/SaiManas2106/detour-loop/commit/c5732747f0d17fcd76c2a780bf8c7a57f84f59e4) | Strict matching preserved just 2/25 target lines | Revised the filter before the [next 20 prompts](https://github.com/SaiManas2106/detour-loop/commit/eb81d37641667a75db8c5e5927b17b184e44c180). Recall still fell from 80% to 53.33%. |
+| [Current desk](https://github.com/SaiManas2106/detour-loop/commit/84518c690bcd430a665ea86026a2107d7ed6f097) | [Known rerun](search-quality.md) recovered 69/70 target lines | Display all original results beside suggestions. Start a [separate pilot](volunteer.md) on historical Boston notices. |
+
 ## Verify the history
 
 From a trusted full clone, run `python -B tools/check_history.py`. This [optional check](../tools/check_history.py) retrieves the original Python reader and rule file from each of four fixed commits into an isolated temporary directory. It compares all 284 baseline predictions and all 284 first-test predictions with the stored results. It requires local Git history. For a source ZIP, run `python -B tools/verify.py` instead to reproduce the measurements from the included rule snapshots.

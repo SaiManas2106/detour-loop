@@ -1,6 +1,6 @@
 # New agency, new equipment codes
 
-We froze the reader at [d4abe16](https://github.com/SaiManas2106/detour-loop/commit/d4abe166e891faa5602fda4541ce552472737315) before scoring a previously unused network. Instructions came from archived Sound Transit alerts, as preserved by the independent [ST Live archive](https://stlive.net/?historical=1). All 42 selected pages were checked against their archived headline and body. These are historical examples. No agency endorsement, live status or verification of actual travel is implied.
+We froze the reader at [d4abe16](https://github.com/SaiManas2106/detour-loop/commit/d4abe166e891faa5602fda4541ce552472737315) before scoring a previously unused network. Instructions came from archived Sound Transit alerts, as preserved by the independent [ST Live archive](https://stlive.net/?historical=1). All 42 pages in the first two samples were checked against their archived headline and body. These are historical examples. No agency endorsement, live status or verification of actual travel is implied.
 
 ## Before the location holdout
 
@@ -12,7 +12,7 @@ The [frozen manifest and scoring tool](../tools/cross_agency.py) binds each batc
 
 ## Search holdout
 
-An independent author prepared 30 synthetic questions from the bulletin collection, including controls and requests with more than one relevant line. The selector designer has no access to them. Frozen LF SHA-256 is `e15f7fb6bd783dcf6eeeee2e6381f7fca8a95d7ec6526d50b0ec63454899fe72`. No claims of real user searches.
+An independent author prepared 30 synthetic questions from the bulletin collection, including controls and requests with more than one relevant line. The selector designer did not have access to those questions before the first filter was frozen. Frozen LF SHA-256 is `e15f7fb6bd783dcf6eeeee2e6381f7fca8a95d7ec6526d50b0ec63454899fe72`. No claims of real user searches.
 
 ## Held-out stations
 
@@ -28,7 +28,7 @@ Run `python -B tools/cross_agency.py` to verify stored totals and disjointness. 
 
 ## Confirmation on previously unsampled pages
 
-The [step-boundary correction](https://github.com/SaiManas2106/detour-loop/commit/cc2f357) removed both false alarms in the [known rerun](../data/cross-rerun.json). The next comparison ran the frozen fix on [20 different archived alerts](../data/cross-confirm.json). Both AI label readings agreed. The existing reader and revised rules received only the same unaltered text.
+The [step-boundary correction](https://github.com/SaiManas2106/detour-loop/commit/cc2f357df8acd419c754e4353fedae9b90c1e448) removed both false alarms in the [known rerun](../data/cross-rerun.json). The next comparison ran the frozen fix on [20 different archived alerts](../data/cross-confirm.json). Both AI label readings agreed. The existing reader and revised rules received only the same unaltered text.
 
 | Reader | Correct | Extra | Missed | Exact alerts | Precision | Recall |
 |---|---:|---:|---:|---:|---:|---:|

@@ -10,6 +10,14 @@ Detour Loop is a single-editor review agent. It checks active English elevator i
 
 [Follow the development milestones and commit history](docs/progress.md) · [Read the prespecified test plan](docs/precision-plan.md) · [Run a private human review](docs/human-review.md)
 
+## What happened outside Boston?
+
+On 20 previously unscored Sound Transit alerts, the revised reader found all 20 recommended lift IDs and added one extra. **Precision rose from 73.33% to 95.24% and recall from 55% to 100%** against the original version on those same alerts. All the positive examples came from three familiar stations. On a separate first test at 11 unfamiliar station groups, precision was **88.24%** with 100% recall. Both samples were small, deliberately selected and labeled by AI. [Compare the first runs, errors and known reruns](docs/cross-agency.md).
+
+The [90-question Pinecone study](docs/search-quality.md) checks which draft sentences to inspect. On the last 20 unseen questions, filtering hid useful lines. **Evidence & tests** now shows the full original ranking beside a two-line shortlist. Search alone cannot put a sentence on hold.
+
+[Try the voluntary six-notice pilot](https://saimanas2106.github.io/detour-loop/) · [How responses are handled](docs/volunteer.md). This separate exercise uses historical Boston examples and requires no login. Human results are pending.
+
 ## Can the reader distinguish a direction from a warning?
 
 A closed lift can appear in the same sentence as the alternative. We measure whether the rules identify the lift a passenger is directed to use. Each distinct recommendation within a notice counts once. These numbers concern text extraction. Conflict timing, retrieval of draft sentences and changes in service are different questions.
@@ -20,7 +28,7 @@ A closed lift can appear in the same sentence as the alternative. We measure whe
 | [12 network notices without source IDs](docs/network-study.md) | 11 | 1 | 0 | 91.67% | 100% | Tied, below the 95% target |
 | [57 full announcements without source IDs](docs/whole-study.md) | 16 | 0 | 0 | 100% | 100% | 88.89% precision at the same recall |
 
-Each sample tested the reader frozen at that point. Corrections on the first two samples now recover both misses and remove the extra link. Those reruns use known examples. **The final gain involved familiar wording.** When we excluded repeated sentences of 20 letters or more, only 22 of 57 notices remained. Both versions found the same four links with no errors. AI-assisted labels await human review. Further tests on a different writing style are needed.
+Each sample tested the reader frozen at that point. Corrections on the first two samples now recover both misses and remove the extra link. Those reruns use known examples. **The final gain involved familiar wording.** When we excluded repeated sentences of 20 letters or more, only 22 of 57 notices remained. Both versions found the same four links with no errors. AI-assisted labels await human review. The Sound Transit study above tests a different writing style.
 
 ## Try to break the loop
 
@@ -83,7 +91,7 @@ Run `python app.py --batch` to process 20 historical observations across five wa
 | [60-minute forecast](docs/forecast.md) | Of 1,721 eligible alerts in January–November 2026, 23 changed wording. The context model ranked changes better than timing alone but flagged only three changes at the fixed threshold. | Experimental. Probability error was higher than timing alone. Never used to hold or release text or predict lift restoration. |
 | [2025 challenge](docs/new-sample.md) | Found 33 of 33 labeled references plus two expired targets. A time-aware number search added one extra. | Corrected expiry handling subsequently matched all 42 pairs. |
 | [2023 confirmation](docs/confirm-results.md) | A new set of 32 pairs yielded 24/25 references with zero extras, tying time-aware number search. | The missing instruction appeared only in a heading. A subsequent fix recovered it. |
-| [40 editor searches](docs/search-quality.md) | On ten harder paraphrases, hybrid ranked a relevant sentence first eight times and full text seven. | Hybrid still suggested something for all 15 unsupported questions across both sets. |
+| [First 40 editor searches](docs/search-quality.md) | On ten harder paraphrases, hybrid ranked a relevant sentence first eight times and full text seven. | Hybrid still suggested something for all 15 unsupported questions across both sets. |
 | [2026 archive screen](docs/incidence.md) | 2,492 alerts. 159 met strict identity and timing filters. Five pairs had reciprocal references. Two also listed another option. | All five were early in 2026. None of the 571 alerts created from October 1 to December 27 had explicit ends. |
 | [24 archived pairs](docs/sources.md) | 19 directed references flagged for review, zero extra flags. A time-aware numeric check tied this result. | All 19 were uncertain. Zero qualified as bounded conflicts. This deliberately selected sample cannot measure a population rate. |
 | [22 synthetic draft sentences](docs/retrieval.md) | Number matching surfaced 6 of 12 labeled candidates. Adding curated place names surfaced 10. Both Pinecone variants tied the rules at 10. All methods left 10 controls untouched. | Same vocabulary as the development set. Two ambiguous references were missed. |

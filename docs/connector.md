@@ -40,3 +40,5 @@ Run from the repository root in an authorized Sprite shell. The commands below a
 On a hybrid index, repeat the same held-out queries with `DETOUR_PINECONE=bm25` for the text-only comparison. Use the same candidate limit and corpus. No re-seeding is needed. If the gateway rejects document search, treat the integration as unverified. Do not substitute a direct provider request or pass off local results as connected.
 
 For offline regression tests run `python -B -m unittest discover -s tests -p test_gateway.py -v` from the repository root. Python 3.11 or newer is sufficient.
+
+For a single public example on the private Sprite, run `python3 tools/editor_search.py --lookup maverick` with the hybrid connector enabled. The question is sent to Pinecone. Use only public example text and leave personal details out. Check both the suggested lines and the original ranking. A missing suggestion can reflect a filtering error. A returned sentence cannot establish service status. See the [query experiments](search-quality.md) for the frozen results and offline replay.

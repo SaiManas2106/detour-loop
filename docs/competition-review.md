@@ -12,6 +12,8 @@ The [Fly.io rules](https://fly.io/hackmas/) call for a personal agent built duri
 
 **Public code.** The [source and version history](https://github.com/SaiManas2106/detour-loop) are public. The [progress record](progress.md) links the first measurements, corrections and limitations.
 
+The [volunteer pilot](https://saimanas2106.github.io/detour-loop/) lets adults review six historical notices without automatically sending their answers. It is separate from the agent demo and competition announcement.
+
 **Pending approval for the demo, post and entry.** The [official form](https://docs.google.com/forms/d/e/1FAIpQLSfyfa0GMCBakU0rt54H54aFKYaVroS7R0yL96fNtbItREuRxg/viewform) requires a public GitHub repository, public demo URL and public post URL. Include a short demo and tag @flydotio on X, Bluesky, LinkedIn or Reddit. Supply entrant details, agent name, connector and a one- or two-sentence description. Verify all three links signed out. Submit by January 1 at 11:59 pm Pacific, equivalent to January 2 at 08:59 CET. Keep the demo available through the January 4–7 announcement period. The form leaves the required hosting duration unspecified.
 
 ## What other builders are showing
