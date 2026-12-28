@@ -23,6 +23,10 @@ def audit():
         expected=[] if y["group"]=="operator-outage" else ["outside direct operator outages"]
         if item["review"]!=expected:
             raise ValueError(f"Check exposure of {y['id']}")
+    parking=role_audit.read("direction-parking")
+    item,=operator_gate.screen_batch(history,[parking])
+    if item["review"]!=["outside direct operator outages"]:
+        raise ValueError("Check prior exposure of parking notice")
     return history,lock
 
 

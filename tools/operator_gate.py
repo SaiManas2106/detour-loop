@@ -11,6 +11,7 @@ DATA = Path(__file__).resolve().parents[1]/"data"
 # Previous sources identified by directory IDs or archived by a third party.
 # This map is evaluation metadata only. The reader never sees it.
 FAMILIES = (
+    ("Ichinoya","Ichinoya Parking","株式会社いちのや"),
     ("DMRC","Delhi Metro","Delhi Metro Rail Corporation","Delhi Metro Rail Corporation Limited"),
     ("Renfe","Renfe Viajeros","Renfe Cercanías"),
     ("SNCF","SNCF Voyageurs","Société nationale des chemins de fer français"),
@@ -153,14 +154,14 @@ def audit():
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--batch",type=Path,help="Local JSON labels to screen after both locked rounds")
+    parser.add_argument("--batch",type=Path,help="Local JSON labels to screen after all locked rounds")
     args=parser.parse_args()
     prior,rows=audit()
     if args.batch:
         import sys
         sys.path.insert(0,str(DATA.parent))
-        from tools import feed_audit
-        prior,_=feed_audit.audit()
+        from tools import unnumbered
+        prior,_=unnumbered.audit()
         rows=screen_batch(prior,json.loads(args.batch.read_bytes()))
     for r in rows:
         print(r["id"],r["operator"],", ".join(r["review"]) or "check provenance manually")

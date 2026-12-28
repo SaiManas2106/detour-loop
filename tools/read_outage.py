@@ -7,7 +7,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-import status_reader
+import service_reader
 import location_reader
 import context_reader
 import notice_reader
@@ -25,7 +25,7 @@ import local_reader as local
 import outage_reader as role
 from outage_tokens import EXPANDED
 
-READERS = {"copy": status_reader, "location": location_reader, "context": context_reader, "notice": notice_reader, "map": map_reader, "bulletin": bulletin_reader, "transit": transit_reader,
+READERS = {"copy": service_reader, "location": location_reader, "context": context_reader, "notice": notice_reader, "map": map_reader, "bulletin": bulletin_reader, "transit": transit_reader,
            "layout": layout_reader, "groups": group_reader, "structured": structured_reader}
 
 
@@ -89,6 +89,9 @@ def read(text, method):
         report["warnings"] = result["warnings"]
     if method == "copy":
         report["affected"]=result["affected"]
+        report["maintenance"]=result["maintenance"]
+        if result["maintenance"]:
+            report["review"]="Check the equipment named in the work notice and verify any replacement separately."
         report["spacing_repaired"]=result["spacing_repaired"]
         report["track_leads"]=result["track_leads"]
         if report["track_leads"]:

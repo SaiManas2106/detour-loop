@@ -168,6 +168,19 @@ const assert=require('node:assert/strict');
      await p.waitForSelector('#noticeResult .exitFinding');
      assert.match(await p.innerText('#noticeResult .exitFinding'),/Same exit numbers/);
    }
+   await p.selectOption('#noticeChoice','12');
+   assert.equal(await p.locator('#noticeResult mark.affected').innerText(),'３');
+   assert.equal(await p.locator('#noticeResult .suggested').innerText(),'７');
+   assert.match(await p.innerText('#noticeResult'),/Named in the work notice.*3/);
+   if(!p.url().startsWith('file:')){
+     await p.fill('#liftDraft','3');
+     await p.locator('#noticeRead').click();
+     await p.waitForSelector('#liftFinding');
+     assert.match(await p.innerText('#liftFinding'),/Missing.*7.*work notice.*3.*Hold/);
+   }
+   await p.selectOption('#noticeChoice','13');
+   assert.equal(await p.locator('#noticeResult .location').innerText(),'Prendre l’ascenseur direction Jardin');
+   assert.equal(await p.locator('#noticeResult .suggested').count(),0);
    await p.selectOption('#noticeChoice','4');
    assert.equal(await p.locator('#noticeResult .suggested').count(),3);
    await p.selectOption('#noticeChoice','5');

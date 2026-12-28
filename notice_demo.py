@@ -2,7 +2,7 @@
 from functools import lru_cache
 
 import copy_reader
-import status_reader
+import service_reader
 
 EXAMPLES = (
     ("Conflicting advice", "Affected equipment: Elevator 29\nDetour: Please use elevator 29."),
@@ -17,6 +17,8 @@ EXAMPLES = (
     ("A switched lift number", "Lift 06 is closed. Use lift 02 to reach platform 4."),
     ("A track to verify", "Lift 52 to platform 4. Arrive at platform 4 and use the lift."),
     ("Two lifts, one landmark", "エレベーター（81号機）の隣のエレベーター（23号機）をご利用ください。"),
+    ("Maintenance across lines", "エレベーター（３号機）の\n点検作業を行います。反対側のエレベーター（７号機）をご利用ください。"),
+    ("Direction without a lift ID", "2. Prendre l’ascenseur direction Jardin."),
 )
 
 
@@ -28,18 +30,18 @@ def _load():
 def inspect(text, draft=None, lift_ids=None):
     if not isinstance(text, str) or not text.strip() or len(text) > 1600:
         raise ValueError("Supply one short notice.")
-    data = status_reader.predict(text, _load())
+    data = service_reader.predict(text, _load())
     marks = [dict(span=span, role="location", id=None) for span in data["description_spans"]]
     marks.extend(dict(span=x["span"], role="map", id=x["id"]) for x in data["map_leads"])
     check = None
     copied = None
     if lift_ids is not None:
-        copied=status_reader.compare(data,copy_reader.parse_ids(lift_ids))
+        copied=service_reader.compare(data,copy_reader.parse_ids(lift_ids))
     marks.extend(dict(span=x["span"], role="track", id=x["id"]) for x in data["track_leads"])
     if draft is not None:
         if not isinstance(draft,str) or not draft.strip() or len(draft)>1600:
             raise ValueError("Supply one short draft.")
-        check = copy_reader.compare_exits(data,status_reader.predict(draft,_load()))
+        check = copy_reader.compare_exits(data,service_reader.predict(draft,_load()))
     for item in data["warnings"]:
         marks.append(dict(span=item["span"], role="warning", id=item["id"]))
     for code in data["model"]:
@@ -47,6 +49,7 @@ def inspect(text, draft=None, lift_ids=None):
     for item in data["conflicts"]:
         for span in item["affected_spans"]:
             marks.append(dict(span=span, role="affected", id=item["id"]))
+    marks.extend(dict(span=x["span"], role="affected", id=x["id"]) for x in data["maintenance"])
     for item in data["affected"]:
         if not copied or item["id"] not in copied["affected"]:
             continue
@@ -55,6 +58,7 @@ def inspect(text, draft=None, lift_ids=None):
             marks.append(mark)
     return dict(marks=sorted(marks, key=lambda x: x["span"]),
                 affected=sorted({m["id"] for m in data["affected"]}),
+                maintenance=sorted({m["id"] for m in data["maintenance"]}),
                 spacing_repaired=bool(data["spacing_repaired"]),
                 copied=copied, tracks=data["track_leads"],
                 update=bool(data["update_spans"]), comparison=check, places=data["places"],
@@ -112,7 +116,7 @@ def archive_demo(status,scale,paired):
                       conflicts=row["conflict"],update_spans=row["updated"])
         examples.append(dict(title=title,alert=key,description=description,
                              affected=row["affected"],expected=row["after"],draft=draft,
-                             result=status_reader.compare(source,draft),
+                             result=service_reader.compare(source,draft),
                              url="https://performancedata.mbta.com/",literal=True))
     all_rows = scale["all"]
     controls = paired["all"]

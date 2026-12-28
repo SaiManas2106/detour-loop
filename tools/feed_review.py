@@ -112,7 +112,8 @@ def check(versions,reader,weights):
         result = reader.predict(text,weights)
         rows.append(dict(sha256=hashlib.sha256(text.encode()).hexdigest(),
                          scope=scope(text),recommended=sorted(set(result["model"])),
-                         conflict=bool(result["conflicts"]),updated=bool(result["update_spans"])))
+                         conflict=bool(result["conflicts"] or set(result["model"]).intersection(
+                         m["id"] for m in result.get("maintenance",[]))),updated=bool(result["update_spans"])))
     if not rows:
         raise ValueError("Missing passenger text")
     return dict(versions=rows,scope_changed=any(r["scope"]!=rows[0]["scope"] for r in rows),
@@ -140,12 +141,12 @@ def review(snapshot,reader):
 
 
 def main():
-    import status_reader
+    import service_reader
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("snapshot",type=Path)
     args = parser.parse_args()
     try:
-        print(json.dumps(review(collect(args.snapshot),status_reader),indent=2))
+        print(json.dumps(review(collect(args.snapshot),service_reader),indent=2))
     except (OSError,ValueError,TypeError,KeyError,AttributeError) as err:
         parser.exit(2,f"Cannot review this snapshot ({err}).\n")
 

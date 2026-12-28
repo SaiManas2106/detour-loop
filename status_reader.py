@@ -48,13 +48,13 @@ def reported(text,mention):
     return bool(DOWN.match(right))
 
 
-def predict(text,weights):
+def predict(text,weights,*,additional_filter=None):
     if not isinstance(text,str) or not text.strip() or len(text)>16000:
         raise ValueError("Provide one nonempty notice up to 16,000 characters.")
     affected = []
     def status(source,m):
         if not reported(source,m):
-            return False
+            return bool(additional_filter and additional_filter(source,m))
         key,a,b = m.codes[0]
         affected.append(dict(id=key,span=[a,b]))
         return True

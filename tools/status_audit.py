@@ -90,8 +90,8 @@ def summary(readings):
     return result
 
 
-def regression(private=False):
-    weights = revised.load()
+def regression(private=False,reader=revised):
+    weights = reader.load()
     old = [r for s in ("real-boston","real-whole","real-recent","real-network") for r in audit.read(s)]
     if private:
         old += copy_first.known()+audit.sources("copy-sources")+audit.sources("copy-confirm")
@@ -99,7 +99,7 @@ def regression(private=False):
                "map_leads","update_spans")
     for r in old:
         a = base.predict(r["text"],weights)
-        b = revised.predict(r["text"],weights)
+        b = reader.predict(r["text"],weights)
         if any(a[k]!=b[k] for k in signals):
             raise ValueError("Earlier output changed for "+str(r["id"]))
     return len(old)
