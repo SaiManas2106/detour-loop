@@ -18,6 +18,15 @@ Run `python -B tools/replay.py` with Python 3.11+ and open `artifacts/Detour-Loo
 
 ![Two archived directions pointing back to each other, with two draft holds and a separate wording check](docs/review-desk.png)
 
+## Why keep checking after the first review?
+
+Sometimes the clock changes the decision. Sometimes the agency changes the instructions. **Impact → See the 08:00 check** shows two estimates expiring at Maverick. Advance once to see when the agency actually published new wording. Open **What if we kept the old directions?** to inspect nine real changes at other times.
+
+- [Timing audit](docs/revision-audit.md) · 109 estimates expired and 24 scheduled windows began without a new publication. The app and a separate SQL query agreed at all 16,830 instants tested.
+- [Wording audit](docs/updated-text.md) · Keeping the previous list through 32 changes would have retained 10 stale lift references and missed one new reference. Both readers matched the revised labels. Only four positive links remained after removing known and duplicate wording.
+
+Both studies use historical Boston notices. They assess the review workflow at a known agency. They cannot establish time savings for a person or performance at an unfamiliar agency.
+
 ## What changes for the editor?
 
 | Question | Observed result | Where it applies |

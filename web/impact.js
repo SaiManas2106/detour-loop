@@ -24,6 +24,9 @@
    const total=data.methods.all.lines;
    const score=studies['confirmation-results'].metrics;
    const changes=studies.timing;
+   const examples=studies.changed_ids;
+   const revision=studies.revision_scores;
+   const carried=revision.transitions.copy_prior;
    const run=studies.workload;
    const count=run?.counts;
    const who=data.cases.find(c=>c.station===chosen)||data.cases[0];
@@ -68,7 +71,16 @@
     <p class="mini">Separate 2026 example · no confirmation of restored service</p></div>
     <button class="primary" id="expiryExample">See the 08:00 check →</button>
    </section>
-   <details class="iMethod"><summary>How to interpret these numbers</summary>
+   <details id="revisedCases" class="iMethod">
+    <summary>What if we kept the old directions? · ${examples.length} of ${revision.transitions.n} edits changed the lift list</summary>
+    <p>Copying the previous list would have kept ${carried.extra} old references and missed ${carried.missed} new one. Both the English desk and the local model matched the revised list on all ${revision.transitions.n} edits in this Boston sample.</p>
+    <label class="picker"><span class="upper">Inspect a change · 2022 archive</span>
+      <select id="revisionChoice">${examples.map((x,i)=>`<option value="${i}">Lift ${esc(x.lift)} · notice #${esc(x.id)}</option>`).join('')}</select>
+    </label>
+    <div id="versions" role="status"></div>
+    <p class="mini">The IDs show what the text recommends. A missing ID cannot establish that the earlier lift reopened or that no other route exists. Labels were AI-assisted. Of ${revision.versions.n} versions, ${revision.prior_text_count} repeated earlier text. Just ${revision.distinct_unmatched.notice.correct} correct links remained after removing known and duplicate wording.</p>
+   </details>
+   <details class="iMethod" id="methodLimits"><summary>How to interpret these numbers</summary>
    <p>In a separate 2022 timing audit we compared the app with an independent SQL query at ${fmt(changes.points)} instants for 1,804 alert IDs. The state and source version agreed at every check, including when later revisions were withheld. Four ambiguous IDs were excluded. The audit checks timing only.</p>
    <p>Five historical situations, 22 invented lines. A positive means an editor should inspect that sentence. Search results alone never authorize a hold. The original top two occupied slots already covered by place or lift matches at Maverick and Assembly.</p>
    <p>The standalone multilingual reader is a separate test. Its first readings on 36 operator outage passages found 22 correct IDs and two extra, all positives at one operator. This leaves transfer to other operators uncertain.</p>
@@ -100,6 +112,14 @@
      }).join('');
    };
    for(const id of ['#queueMethod','#strictReview','#queueStation']) $(id).onchange=update;
+   const versions=()=>{
+     const x=examples[+$('#revisionChoice').value];
+     const ids=rows=>rows.length?'Lift '+rows.map(esc).join(' and lift '):'No other lift ID recommended';
+     $('#versions').innerHTML=`<div><span class="upper">Previous · Boston</span><strong>${ids(x.prior)}</strong><small>${stamp(x.before)}</small></div>
+        <div><span class="upper">Revised · Boston</span><strong>${ids(x.current)}</strong><small>${stamp(x.after)}</small></div>`;
+   };
+   $('#revisionChoice').onchange=versions;
+   versions();
    $('#expiryExample').onclick=async()=>{
       station='maverick';
       view('workspace');editing(false);

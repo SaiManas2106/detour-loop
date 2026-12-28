@@ -66,6 +66,8 @@ def public_studies():
     studies={k:read(k+'.json') for k in STUDIES if (DATA/(k+'.json')).is_file()}
     studies["reader_examples"]=fixtures()
     studies["timing"]=read("revision-results.json")["all"]
+    studies["changed_ids"]=read("revision-examples.json")
+    studies["revision_scores"]=read("revision-readings.json")["metrics"]
     if (DATA/'wide-test-scores.json').is_file():
         studies['wide'] = recorded_station_search()
     if (DATA/'lookup-final.json').is_file():

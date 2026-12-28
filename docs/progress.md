@@ -114,3 +114,9 @@ The first 26 commits were created locally. Before the first public push, GitHub 
 A second notice pushed a relevant draft sentence down to third place at each of two stations. The [original measurements](retrieval.md) are preserved. [Eight comparable policies](impact.md) show how the extra review question changes when ambiguous lines count. The [revised shortlist](https://github.com/SaiManas2106/detour-loop/commit/ae4a245) recovers both examples. A simple digit-free lift rule tied it. The [interactive desk](https://github.com/SaiManas2106/detour-loop/commit/4d8cdba) lets readers inspect each sentence and reconsider the labels.
 
 The [warning check](https://github.com/SaiManas2106/detour-loop/commit/344ee79) separates direct prohibitions from suggestions under a detour heading. The [bounded cache](https://github.com/SaiManas2106/detour-loop/commit/12e19e5) reuses the text reading and recomputes all time checks. [Six paired runs](../data/workload.json) compared all 8,664 hourly outputs. These improvements were tested locally.
+
+## Following a source over time
+
+[The audit](revision-audit.md) tested exact publication, start, end and withdrawal boundaries. The [first run](https://github.com/SaiManas2106/detour-loop/commit/3271cd0) distinguished 133 timing changes without a new notice. The [desk](https://github.com/SaiManas2106/detour-loop/commit/9d47bcc) shows which sources changed between observations.
+
+The [updated-text study](updated-text.md) fixed labels in [9f71e67](https://github.com/SaiManas2106/detour-loop/commit/9f71e67). Keeping the previous lift list would have missed nine changes. The desk and local reader tied. Familiar Boston language limits the generalization claim.

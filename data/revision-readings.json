@@ -1,0 +1,794 @@
+{
+  "labels": "03efe407d5080d00b152f07211634456a4f5b56e412340988c0973c9976d55f7",
+  "metrics": {
+    "versions": {
+      "n": 59,
+      "number": {
+        "correct": 23,
+        "extra": 2,
+        "missed": 0,
+        "exact": 57,
+        "precision": 0.92,
+        "recall": 1.0
+      },
+      "desk": {
+        "correct": 23,
+        "extra": 0,
+        "missed": 0,
+        "exact": 59,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "notice": {
+        "correct": 23,
+        "extra": 0,
+        "missed": 0,
+        "exact": 59,
+        "precision": 1.0,
+        "recall": 1.0
+      }
+    },
+    "normalized_texts": 44,
+    "prior_text_count": 23,
+    "distinct_unmatched": {
+      "n": 26,
+      "number": {
+        "correct": 4,
+        "extra": 2,
+        "missed": 0,
+        "exact": 24,
+        "precision": 0.6667,
+        "recall": 1.0
+      },
+      "desk": {
+        "correct": 4,
+        "extra": 0,
+        "missed": 0,
+        "exact": 26,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "notice": {
+        "correct": 4,
+        "extra": 0,
+        "missed": 0,
+        "exact": 26,
+        "precision": 1.0,
+        "recall": 1.0
+      }
+    },
+    "transitions": {
+      "n": 32,
+      "number": {
+        "correct": 7,
+        "extra": 1,
+        "missed": 0,
+        "exact": 31,
+        "precision": 0.875,
+        "recall": 1.0
+      },
+      "desk": {
+        "correct": 7,
+        "extra": 0,
+        "missed": 0,
+        "exact": 32,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "notice": {
+        "correct": 7,
+        "extra": 0,
+        "missed": 0,
+        "exact": 32,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "copy_prior": {
+        "correct": 6,
+        "extra": 10,
+        "missed": 1,
+        "exact": 23,
+        "precision": 0.375,
+        "recall": 0.8571
+      }
+    },
+    "changed": {
+      "n": 9,
+      "number": {
+        "correct": 1,
+        "extra": 0,
+        "missed": 0,
+        "exact": 9,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "desk": {
+        "correct": 1,
+        "extra": 0,
+        "missed": 0,
+        "exact": 9,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "notice": {
+        "correct": 1,
+        "extra": 0,
+        "missed": 0,
+        "exact": 9,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "copy_prior": {
+        "correct": 0,
+        "extra": 10,
+        "missed": 1,
+        "exact": 0,
+        "precision": 0.0,
+        "recall": 0.0
+      }
+    }
+  },
+  "predictions": [
+    {
+      "id": "426874",
+      "at": 1642007971,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "9d324eaa62ab36ed2bff29009a42cf6f277be04fae80d03b774b286d4736b507",
+      "seen": true
+    },
+    {
+      "id": "426874",
+      "at": 1642008085,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "9632ebfbe85b7660e41f870e8dfe77e64877335c5440574f345624480a4dddc0",
+      "seen": false
+    },
+    {
+      "id": "427748",
+      "at": 1642707426,
+      "number": [
+        "864"
+      ],
+      "desk": [],
+      "notice": [],
+      "normalized": "eea9ef1357a3d8dc6e3dc73cd5036d8e650a69805604e5a48b43a21dc4d11025",
+      "seen": false
+    },
+    {
+      "id": "427748",
+      "at": 1642708249,
+      "number": [
+        "864"
+      ],
+      "desk": [],
+      "notice": [],
+      "normalized": "c2a80aaa63fb0d8ca8df1c47312e63890c5d9f3a820f2b5458b114b524caa26d",
+      "seen": false
+    },
+    {
+      "id": "427749",
+      "at": 1642707440,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "eea9ef1357a3d8dc6e3dc73cd5036d8e650a69805604e5a48b43a21dc4d11025",
+      "seen": false
+    },
+    {
+      "id": "427749",
+      "at": 1642708231,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "c2a80aaa63fb0d8ca8df1c47312e63890c5d9f3a820f2b5458b114b524caa26d",
+      "seen": false
+    },
+    {
+      "id": "427749",
+      "at": 1642708264,
+      "number": [
+        "865"
+      ],
+      "desk": [
+        "865"
+      ],
+      "notice": [
+        "865"
+      ],
+      "normalized": "f17625d418f1ae28aa36dae461cce507f77a87504c59633b15e4f74cd870ef76",
+      "seen": true
+    },
+    {
+      "id": "431941",
+      "at": 1645553897,
+      "number": [
+        "744"
+      ],
+      "desk": [
+        "744"
+      ],
+      "notice": [
+        "744"
+      ],
+      "normalized": "46de6c2bb61eedcca54fcc557de96d0b457fd8de959290aefbccc0f8c2fcf298",
+      "seen": true
+    },
+    {
+      "id": "431941",
+      "at": 1645732023,
+      "number": [
+        "744"
+      ],
+      "desk": [
+        "744"
+      ],
+      "notice": [
+        "744"
+      ],
+      "normalized": "600c13095fe11026d36d1b9c73703cd1903b956378a7e84414e74e278aaed985",
+      "seen": false
+    },
+    {
+      "id": "432446",
+      "at": 1645203216,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "8b17fb11be0fe11c5a5fd57884c27bb55feb44ecfbcca5ef88b82d48bd690a22",
+      "seen": false
+    },
+    {
+      "id": "432446",
+      "at": 1645213636,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "a9253dc8529dd214e5f22397888e78d3390daa47593e26f68c18f97fd7a3876b",
+      "seen": false
+    },
+    {
+      "id": "437657",
+      "at": 1649336416,
+      "number": [
+        "744"
+      ],
+      "desk": [
+        "744"
+      ],
+      "notice": [
+        "744"
+      ],
+      "normalized": "600c13095fe11026d36d1b9c73703cd1903b956378a7e84414e74e278aaed985",
+      "seen": false
+    },
+    {
+      "id": "437657",
+      "at": 1665068887,
+      "number": [
+        "744"
+      ],
+      "desk": [
+        "744"
+      ],
+      "notice": [
+        "744"
+      ],
+      "normalized": "5e9edd05d498905ae1be5d8b20a6dadd20414cb455c1b4da787da677008d8a44",
+      "seen": false
+    },
+    {
+      "id": "438066",
+      "at": 1649076407,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "2972362be53017c94d3fefc10c01be78ddd55c0dcb98783fdfb4f0c3dbc141db",
+      "seen": false
+    },
+    {
+      "id": "438066",
+      "at": 1649083555,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "6deafbb9c45ad467b3f1c71076bbdd0d2c09aaead8fe275206c0efbc239cef71",
+      "seen": false
+    },
+    {
+      "id": "438342",
+      "at": 1649242696,
+      "number": [
+        "976"
+      ],
+      "desk": [
+        "976"
+      ],
+      "notice": [
+        "976"
+      ],
+      "normalized": "c69e09593d251b449c232db5b11856c7ebe9aa3ba53e7b706391ff3495b49dad",
+      "seen": true
+    },
+    {
+      "id": "438342",
+      "at": 1649244800,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "fdec5c8ddcb9f9557b9a915c2b728d023f121d7a7e1bbd36a2cd6295a0d8aa5b",
+      "seen": false
+    },
+    {
+      "id": "440947",
+      "at": 1650975856,
+      "number": [
+        "938"
+      ],
+      "desk": [
+        "938"
+      ],
+      "notice": [
+        "938"
+      ],
+      "normalized": "b0555c7753ec5f1942a4c629110443647dbcd3ac9285f89e9ae139a393f6a284",
+      "seen": true
+    },
+    {
+      "id": "440947",
+      "at": 1651253408,
+      "number": [
+        "938"
+      ],
+      "desk": [
+        "938"
+      ],
+      "notice": [
+        "938"
+      ],
+      "normalized": "62bb88787728bbd2278454ad3fdc67e797010e22d68a6c251b24fa5cf9ce0b7f",
+      "seen": false
+    },
+    {
+      "id": "441931",
+      "at": 1651588576,
+      "number": [
+        "876"
+      ],
+      "desk": [
+        "876"
+      ],
+      "notice": [
+        "876"
+      ],
+      "normalized": "ae317327aa669438745402d7c3f35da1d0be89fb1ef909ca4030c91b422b4182",
+      "seen": true
+    },
+    {
+      "id": "441931",
+      "at": 1651593697,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "5eab0dbe4fbff05181604f54d7b1c7ac39f524159f74aae585962b156106d0e4",
+      "seen": false
+    },
+    {
+      "id": "442062",
+      "at": 1651662256,
+      "number": [
+        "807"
+      ],
+      "desk": [
+        "807"
+      ],
+      "notice": [
+        "807"
+      ],
+      "normalized": "7d154191abd6be4ade5a80cab151ba032cf4a6f4f378ef07940f8dfbdb786c7d",
+      "seen": true
+    },
+    {
+      "id": "442062",
+      "at": 1651663670,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "a6a4c3e4724d107028752d1100851ffcdf6b57fa982e457eb2acc6b4d601bc6e",
+      "seen": false
+    },
+    {
+      "id": "442077",
+      "at": 1651664722,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "77d5bba54df16af1f82c13e7486f84770d748ec4a2a1fde18dbc449beb6eeaf9",
+      "seen": false
+    },
+    {
+      "id": "442077",
+      "at": 1651665726,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "77d5bba54df16af1f82c13e7486f84770d748ec4a2a1fde18dbc449beb6eeaf9",
+      "seen": false
+    },
+    {
+      "id": "442081",
+      "at": 1651665122,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "b9d9cc5bf9f51f0521d4c27167278da7524aa7099fc260315eedbd6f4602060a",
+      "seen": true
+    },
+    {
+      "id": "442081",
+      "at": 1651665711,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "b9d9cc5bf9f51f0521d4c27167278da7524aa7099fc260315eedbd6f4602060a",
+      "seen": true
+    },
+    {
+      "id": "442085",
+      "at": 1651665693,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "edc3b9c9b2779e51dd8d4860114f7fd1144decb12684821f283301b159a065e4",
+      "seen": true
+    },
+    {
+      "id": "442085",
+      "at": 1651665750,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "edc3b9c9b2779e51dd8d4860114f7fd1144decb12684821f283301b159a065e4",
+      "seen": true
+    },
+    {
+      "id": "443176",
+      "at": 1652288520,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "b5bd1c11522582233f895b0e3fd3160a4a31c71c6a5318ff2cea801458d12a08",
+      "seen": false
+    },
+    {
+      "id": "443176",
+      "at": 1652288541,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "7dba0076493b5ab5c34bffb84777299c650dcf1e64980cb0eb18c08e60886843",
+      "seen": false
+    },
+    {
+      "id": "443176",
+      "at": 1652303165,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "20f82756514c6b0be8ac5c174c9a5f20a226c10ea3f4918b27d5e4240236acf2",
+      "seen": false
+    },
+    {
+      "id": "443176",
+      "at": 1652893336,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "20f82756514c6b0be8ac5c174c9a5f20a226c10ea3f4918b27d5e4240236acf2",
+      "seen": false
+    },
+    {
+      "id": "443176",
+      "at": 1655326381,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "20f82756514c6b0be8ac5c174c9a5f20a226c10ea3f4918b27d5e4240236acf2",
+      "seen": false
+    },
+    {
+      "id": "443176",
+      "at": 1661984322,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "f2e282191acd5e30f91e322ba74a3d95a211b1047f3b4a711b7163a11f472f61",
+      "seen": false
+    },
+    {
+      "id": "443176",
+      "at": 1663364052,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "9a0af945579511844f4435325206a755ad91a68182272cdcfaa475a8a4f08095",
+      "seen": false
+    },
+    {
+      "id": "444625",
+      "at": 1653048496,
+      "number": [
+        "802"
+      ],
+      "desk": [
+        "802"
+      ],
+      "notice": [
+        "802"
+      ],
+      "normalized": "8529d3573eba3fb04bf473983ba75c7d9d066e9e9d676d8e704264fe9f4bc82b",
+      "seen": true
+    },
+    {
+      "id": "444625",
+      "at": 1653049790,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "5f86e7fcaef1308007c6f16ea1fafab0d2620df4f019ad58d30bf23e2f512cbd",
+      "seen": false
+    },
+    {
+      "id": "454093",
+      "at": 1658338816,
+      "number": [
+        "716",
+        "717"
+      ],
+      "desk": [
+        "716",
+        "717"
+      ],
+      "notice": [
+        "716",
+        "717"
+      ],
+      "normalized": "96cc43d0d5cb0ec4fa75a9558ccd9af27ee5e10841862bd32d7919b36d1b8725",
+      "seen": true
+    },
+    {
+      "id": "454093",
+      "at": 1658339500,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "f8830f6c9e82165907d24004c15e165b345e5f70adea31875af0ffbb3bf1aebc",
+      "seen": false
+    },
+    {
+      "id": "454094",
+      "at": 1658338936,
+      "number": [
+        "718",
+        "719"
+      ],
+      "desk": [
+        "718",
+        "719"
+      ],
+      "notice": [
+        "718",
+        "719"
+      ],
+      "normalized": "4209ad9e3fe97101d631b1376aa872caf11c33c3366322151ef47c7667d480c5",
+      "seen": true
+    },
+    {
+      "id": "454094",
+      "at": 1658339518,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "f8830f6c9e82165907d24004c15e165b345e5f70adea31875af0ffbb3bf1aebc",
+      "seen": false
+    },
+    {
+      "id": "454784",
+      "at": 1658759176,
+      "number": [
+        "6476",
+        "949"
+      ],
+      "desk": [
+        "6476",
+        "949"
+      ],
+      "notice": [
+        "6476",
+        "949"
+      ],
+      "normalized": "0bd526e8ea231cad09f845f98fa91da38a128b0427036ee40d27abc54e9dbfc3",
+      "seen": true
+    },
+    {
+      "id": "454784",
+      "at": 1658766294,
+      "number": [
+        "6476",
+        "949"
+      ],
+      "desk": [
+        "6476",
+        "949"
+      ],
+      "notice": [
+        "6476",
+        "949"
+      ],
+      "normalized": "0bd526e8ea231cad09f845f98fa91da38a128b0427036ee40d27abc54e9dbfc3",
+      "seen": true
+    },
+    {
+      "id": "462813",
+      "at": 1663363283,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "b8647514fceef27c1378eb44e83f8a40b3f5730d375ccb8b6b160f525dfbb011",
+      "seen": true
+    },
+    {
+      "id": "462813",
+      "at": 1663435227,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "923545ccf11bf552211432ef1f6832a43cdeda956df426e2608bc3578f05a1a7",
+      "seen": false
+    },
+    {
+      "id": "468500",
+      "at": 1666349776,
+      "number": [
+        "800"
+      ],
+      "desk": [
+        "800"
+      ],
+      "notice": [
+        "800"
+      ],
+      "normalized": "c448a82f49121168970f3950c53a8fa1e39468f5340ccbf5ab328e456cf5383d",
+      "seen": false
+    },
+    {
+      "id": "468500",
+      "at": 1666351773,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "785136b83f4a8ec601fb580f4f2b44218b45f6b34633720acd1df8b641baba0b",
+      "seen": true
+    },
+    {
+      "id": "471015",
+      "at": 1667481413,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "1d18d26f49720fe7a9dfcce1b11a04bd5bc910b9ea498907186286668c3b02d5",
+      "seen": false
+    },
+    {
+      "id": "471015",
+      "at": 1667499404,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "923545ccf11bf552211432ef1f6832a43cdeda956df426e2608bc3578f05a1a7",
+      "seen": false
+    },
+    {
+      "id": "472341",
+      "at": 1668093626,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "1d18d26f49720fe7a9dfcce1b11a04bd5bc910b9ea498907186286668c3b02d5",
+      "seen": false
+    },
+    {
+      "id": "472341",
+      "at": 1668108825,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "923545ccf11bf552211432ef1f6832a43cdeda956df426e2608bc3578f05a1a7",
+      "seen": false
+    },
+    {
+      "id": "473618",
+      "at": 1668779680,
+      "number": [
+        "853"
+      ],
+      "desk": [
+        "853"
+      ],
+      "notice": [
+        "853"
+      ],
+      "normalized": "012530233901de41901ddb9fdd6420f92df9d875d125255eee0d5d043a4c416b",
+      "seen": true
+    },
+    {
+      "id": "473618",
+      "at": 1668780005,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "4c425941ac6746cf9593881f964a54c8dda1cf44b01fdeb02b22808823d603ea",
+      "seen": false
+    },
+    {
+      "id": "474881",
+      "at": 1669648336,
+      "number": [
+        "912"
+      ],
+      "desk": [
+        "912"
+      ],
+      "notice": [
+        "912"
+      ],
+      "normalized": "b54f4d5f61c622ac24d2da70399b1c517cbefb02e7f4ce878aea0e0ac29379fa",
+      "seen": true
+    },
+    {
+      "id": "474881",
+      "at": 1669816696,
+      "number": [
+        "912"
+      ],
+      "desk": [
+        "912"
+      ],
+      "notice": [
+        "912"
+      ],
+      "normalized": "b54f4d5f61c622ac24d2da70399b1c517cbefb02e7f4ce878aea0e0ac29379fa",
+      "seen": true
+    },
+    {
+      "id": "479380",
+      "at": 1672143856,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "4e19841c934868adca6ff7bd715fdfdca8d4a5678566112eaecf812fcff17cd8",
+      "seen": true
+    },
+    {
+      "id": "479380",
+      "at": 1672245954,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "df0a55229245d141dabfcacae6d6848e4ad490edcb224e1c05b645be051048d7",
+      "seen": false
+    },
+    {
+      "id": "479380",
+      "at": 1672249124,
+      "number": [],
+      "desk": [],
+      "notice": [],
+      "normalized": "4e19841c934868adca6ff7bd715fdfdca8d4a5678566112eaecf812fcff17cd8",
+      "seen": true
+    }
+  ]
+}
