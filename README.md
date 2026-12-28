@@ -18,11 +18,17 @@ Run `python -B tools/replay.py` with Python 3.11+ and open `artifacts/Detour-Loo
 
 ![Two archived directions pointing back to each other, with two draft holds and a separate wording check](docs/review-desk.png)
 
+## Can a shorter draft drop an exit?
+
+Open **Impact → Check an omitted exit**. A [historical Sapporo bulletin](https://www.city.sapporo.jp/documents/213902/202603_16-22.pdf#page=3) listed lifts near two exits. Switch between three sample drafts to see the missed exit, an unsupported addition and the corrected list. [See the comparison](docs/exit-comparison.png) · [Test an edit and inspect the results](docs/role-results.md)
+
+The [latest transfer tests](docs/role-results.md#what-happened-on-new-data) include 20 public passages. Five of the 11 strict rail notices directed readers to other lifts by location or role. None supplied an explicit alternative equipment ID. Both readers also kept all 185 links in 116 controlled variations of familiar wording. This tests number sensitivity. The 95% precision target on new operators remains open.
+
 ## Would a lift number alone catch the problem?
 
 Open **Impact → See a real example from Dortmund**. An archived notice sent readers to lift 2. A second listed that lift as unavailable during overlapping dates. Of four possible matches by number, three involved a different station. **One pair needed verification before the editor reused the wording.** [Inspect all four matches](docs/station-comparison.png) · [Check the dates, sources and limitations](docs/context-results.md)
 
-The local reader retained every previously correct ID in paired tests. On familiar Boston notices it reduced extra IDs from three to one. On familiar New York directions it reduced misses from six to one. Both readers found both alternatives in the new third-party archive. The new operator-issued lift notices contained no numbered alternatives. The [95% precision target across unseen operators](docs/context-results.md#what-happened-on-previously-unseen-passages) remains open.
+The local reader retained every previously correct ID in paired tests. On familiar Boston notices it reduced extra IDs from three to one. On familiar New York directions it reduced misses from six to one. Both readers found both alternatives in the new third-party archive. The new operator-issued lift notices contained no numbered alternatives. [See those earlier results](docs/context-results.md#what-happened-on-previously-unseen-passages).
 
 ## Why keep checking after the first review?
 

@@ -124,3 +124,7 @@ The [updated-text study](updated-text.md) fixed labels in [9f71e67](https://gith
 ## Following a detour across notices
 
 [The new comparison](context-results.md) uses [precommitted labels](https://github.com/SaiManas2106/detour-loop/commit/d39206a) and [first predictions](https://github.com/SaiManas2106/detour-loop/commit/5eb6d46). The [desk](https://github.com/SaiManas2106/detour-loop/commit/a95084d) shows how four number matches in the Dortmund archive narrow to one pair at the same station. Reviewing the original highlights revealed a missing opening-hours condition in Nuremberg. The [fix](https://github.com/SaiManas2106/detour-loop/commit/f9aa863) keeps the entire condition and preserves the first result for comparison.
+
+## Checking omitted exits and unfamiliar numbers
+
+[The transfer audit](role-results.md) keeps separate [first readings](../data/role-results.json), [corrections](../data/role-retest.json) and a [later four-passage test](../data/location-verify-first.json). A [real municipal example](exit-comparison.png) shows what the editor can verify before shortening a bulletin. [The identifier check](../data/id-swaps.json) changes numeric labels on 65 familiar passages, holding the wording fixed. These comparisons do not yet establish precision on additional operators with numbered alternatives.
