@@ -39,6 +39,12 @@ These are public descriptions by builders. They establish design comparisons. Ac
 
 None of these pages establishes global novelty or what an operator does internally. The opportunity is narrow and testable. Show an editor the exact incompatible directions, preserve other options and let a reviewer challenge the result with their own wording. Actual savings and demand remain open questions.
 
+## What a judge can verify in the preview
+
+Open **Impact**. Compare reading all 22 sentences with the original top two and the revised shortlist. Use Maverick and Assembly to see why two phrases disappeared from the rankings. Then exclude ambiguous wording. In the strict interpretation the new list adds two unnecessary questions, and a simple local rule ties the revised selection. Keep the two original holds separate from the extra question.
+
+The [workload comparison](impact.md) also distinguishes faster software from time savings for an editor. The laptop reproduced every hourly output with a median engine time of 4.76 seconds versus 119.86 seconds on six paired runs. The benchmark contains repeated instructions. No external editor has supplied a measured time saving.
+
 ## Verification targets before release
 
 1. In **Test notices**, let a judge edit two to six notices and their timing in the browser. Change one direction, compare decisions before and after, then remove an end time. An unresolved interval should produce a review lead without certifying a closure. Verify that entered text stays local.

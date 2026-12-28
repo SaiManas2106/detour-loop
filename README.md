@@ -176,6 +176,8 @@ The evaluators check the frozen language studies and real-notice results and ref
 
 To render a 76-second captioned walkthrough, run `node tools/film.cjs` with the same browser prerequisites and FFmpeg on the path or Python's `imageio-ffmpeg` package. This writes `artifacts/Detour-Loop.mp4`. The film uses the local desk and labels the private test results separately.
 
+To package a private preview after rendering the film, run `python -B tools/showcase.py` and `node tools/check_showcase.cjs`. Open `artifacts/Detour-Loop-showcase.html` and select **76s tour**. This standalone file includes the movie, a text walkthrough, recorded ranks and local exercises. It has no dependency on the private Sprite. Building it does not deploy anything.
+
 ## Implementation
 
 - [Standalone reader](notice_reader.py) scores individual mentions and checks for explicit prohibitions. Try `python -B tools/read_outage.py --model notice` with one passage on standard input. The advisory panel and the versioned desk serve separate purposes.
