@@ -2,6 +2,10 @@
 
 An editor sees two separate problems. A draft can mention the wrong lift without giving its number. A search can also retrieve a perfectly unrelated sentence. The useful question is how much text the editor sees **and** what the shortlist misses. [Study plan](impact-plan.md) · [Line-level results](../data/impact.json) · [Original labels](retrieval.md)
 
+## When two saved reports disagree
+
+In **Impact → Compare Prague reports**, an editor can see why a guide that would pass a check against one status list needs a second look. [The Prague comparison](network-watch.md) separates two status flags from three guides with lift numbers missing from the index. It measures the review queue. A pilot would need to measure correct decisions and elapsed time against an editor using the same two reports and station names.
+
 ## When the source lists two exits and the draft keeps one
 
 In **Impact → Check an omitted exit**, compare three invented drafts with the access points in a historical Sapporo notice. The desk checks omissions and additions separately, without treating the exit number as an equipment ID. [See the source, drafts and limits](role-results.md).

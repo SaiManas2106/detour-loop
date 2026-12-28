@@ -18,11 +18,15 @@ Run `python -B tools/replay.py` with Python 3.11+ and open `artifacts/Detour-Loo
 
 ![Two archived directions pointing back to each other, with two draft holds and a separate wording check](docs/review-desk.png)
 
+## Would a second report change an editorial decision?
+
+Open **Impact → Compare Prague reports**. Turn the comparison off and back on. Two saved views of [DPP’s status list](https://www.dpp.cz/cestovani/bezbarierove-cestovani/stav-vytahu-a-plosin) disagree on lift 398. An editor now has a specific instruction to hold and a question for the operator. Of 45 station guides, two have status flags and three contain numbers absent from the index. The reports cannot establish current service. [See the desk](docs/network-watch.png) · [Check the first result on 36 reserved guides and the separate retest](docs/network-watch.md)
+
 ## Can a shorter draft drop an exit?
 
 Open **Impact → Check an omitted exit**. A [historical Sapporo bulletin](https://www.city.sapporo.jp/documents/213902/202603_16-22.pdf#page=3) listed lifts near two exits. Switch between three sample drafts to see the missed exit, an unsupported addition and the corrected list. [See the comparison](docs/exit-comparison.png) · [Test an edit and inspect the results](docs/role-results.md)
 
-The [latest transfer tests](docs/role-results.md#what-happened-on-new-data) include 20 public passages. Five of the 11 strict rail notices directed readers to other lifts by location or role. None supplied an explicit alternative equipment ID. Both readers also kept all 185 links in 116 controlled variations of familiar wording. This tests number sensitivity. The 95% precision target on new operators remains open.
+The [location transfer tests](docs/role-results.md#what-happened-on-new-data) include 20 public passages. Five of the 11 strict rail notices directed readers to other lifts by location or role. None supplied an explicit alternative equipment ID. Both readers also kept all 185 links in 116 controlled variations of familiar wording. This tests number sensitivity. The 95% precision target on new operators remains open.
 
 ## Would a lift number alone catch the problem?
 

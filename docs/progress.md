@@ -128,3 +128,7 @@ The [updated-text study](updated-text.md) fixed labels in [9f71e67](https://gith
 ## Checking omitted exits and unfamiliar numbers
 
 [The transfer audit](role-results.md) keeps separate [first readings](../data/role-results.json), [corrections](../data/role-retest.json) and a [later four-passage test](../data/location-verify-first.json). A [real municipal example](exit-comparison.png) shows what the editor can verify before shortening a bulletin. [The identifier check](../data/id-swaps.json) changes numeric labels on 65 familiar passages, holding the wording fixed. These comparisons do not yet establish precision on additional operators with numbered alternatives.
+
+## Comparing two captures of one status page
+
+We [split the Prague stations](https://github.com/SaiManas2106/detour-loop/commit/908b228) before testing the guides. The [first reading](https://github.com/SaiManas2106/detour-loop/commit/e53b0fc) found 64 of 73 indexed lifts at reserved stations. A [retest](https://github.com/SaiManas2106/detour-loop/commit/45d9022) recovered the nine missed references without losing any of the original matches. The [desk comparison](network-watch.md) retains all five additional numbers for investigation. The underlying reports do not supply a numbered substitute lift, so they cannot settle the cross-operator precision question.
