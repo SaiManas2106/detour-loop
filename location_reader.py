@@ -3,9 +3,10 @@ import re
 import unicodedata
 
 import evidence_reader as base
+from language import canonical
+from outage_mentions import Mention
 
 load = base.load
-contextualize = base.contextualize
 THRESHOLD = base.THRESHOLD
 SIDE = r"(?:北東|北西|南東|南西|北|南|東|西|中央)"
 SIDE_CODE = re.compile(r"(?P<key>" + SIDE + r"[0-9０-９]{1,3})(?=エレベータ)")
@@ -22,6 +23,42 @@ ACTION = re.compile(r"(?:ご利用|お使い|使用)(?:を(?:。|$)|[）)]?を?�
 VETO = re.compile(r"使用不可|利用不可|利用でき|利用いただけま[せず]|ご遠慮|禁止|閉鎖|休止|使用停止|"
                   r"ご利用いただくため|使用でき|運転停止|工事対象|お控え|使えま[せず]")
 EN_VETO = re.compile(r"\b(?:not|avoid|never|instead of|except|closed|unavailable|cannot|don['’]t)\b",re.I)
+
+
+UNIT_ID = r"[A-Z]{1,4}-?\d{1,5}[A-Z]?"
+NAMES = re.compile(UNIT_ID)
+UNITS = re.compile(r"(?<![A-Za-z0-9-])(" + UNIT_ID + r"(?:[ \t]*[、，,・/][ \t]*" +
+                   UNIT_ID + r"){0,15})[ \t]*号機")
+ASSET = re.compile(r"エレベータ[ー]?|エスカレータ[ー]?|空調機|発電機|航空機|飛行機|給湯器")
+
+
+def unit_mentions(text, value):
+    """Expand a list like 'AB5、AB7号機' only inside a lift instruction."""
+    used = set()
+    for m in base.mentions(text,value):
+        used.update(a for _,a,_ in m.codes)
+        yield m
+    if "号機" not in value:
+        return
+    for hit in UNITS.finditer(value):
+        prefix = value[max(0,hit.start()-320):hit.start()]
+        assets = list(ASSET.finditer(prefix))
+        if not assets or not base.WORD.fullmatch(assets[-1][0]):
+            continue
+        left = re.split("[。；！？\n]",prefix)[-1]
+        right = re.split("[。；！？\n]",value[hit.end():hit.end()+140],maxsplit=1)[0]
+        if (not ACTION.search(right) or base.STOP.search(left+right) or
+                VETO.search(left+right) or base.STATE.search(left+right) or
+                re.search("以外|を除|ではなく|代わりに|利用不可|を避け",right)):
+            continue
+        codes = tuple((canonical(m[0]),m.start(),m.end())
+                      for m in NAMES.finditer(value,*hit.span(1)) if m.start() not in used)
+        if codes:
+            yield Mention(codes,left[-80:],right,"","","native")
+
+
+def contextualize(text):
+    return unit_mentions(text,base.normalize(text))
 
 
 def decide(text, mention, labels):
@@ -68,8 +105,9 @@ def places(text, spans):
     return found
 
 
-def predict(text, weights):
-    data = base.predict(text, weights, decide=decide)
+def predict(text, weights, *, expand_units=True):
+    data = base.predict(text, weights, decide=decide,
+                        extract=unit_mentions if expand_units else base.mentions)
     current = data["description_spans"]
     ids = {span[0] for span in data["evidence"].values()}
     data["description_spans"] = sorted(current+list(additional(text, current, ids)))

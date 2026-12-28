@@ -23,11 +23,46 @@ def review(row):
     return result
 
 
-def repeat(captures):
+def confirmation(captures, record, known):
+    name = "location-verify"
+    original = audit.read(name+"-first")
+    versions = {"before":audit.context_reader, "current":current}
+    labels = audit.read(name)
+    audit.summarize(labels,original,versions)
+    if captures:
+        rows = audit.sources(name)
+        audit.held_apart(known,rows)
+        class Initial:
+            @staticmethod
+            def predict(text, weights):
+                return current.predict(text,weights,expand_units=False)
+        if audit.compare(rows,dict(versions,current=Initial)) != original:
+            raise ValueError("Initial confirmation changed")
+        revised = audit.compare(rows,versions)
+        if record:
+            with (audit.DATA/(name+"-retest.json")).open("x", encoding="utf-8",newline="\n") as f:
+                json.dump(revised,f,indent=2)
+                f.write("\n")
+        if revised != audit.read(name+"-retest"):
+            raise ValueError("Unexpected change to confirmation retest")
+    else:
+        revised = audit.read(name+"-retest")
+    audit.summarize(labels,revised,versions)
+    for x,p,q in zip(labels,original,revised,strict=True):
+        if p["normalized"] != q["normalized"] or p["before"] != q["before"]:
+            raise ValueError("Different confirmation rows")
+        if (set(x["expected"]) & set(p["current"]["ids"])) - set(q["current"]["ids"]):
+            raise ValueError("Lost a correct reference on retest")
+        print(x["agency"],x["kind"],p["current"]["ids"],q["current"]["ids"])
+
+
+def repeat(captures, record_confirmation=False):
     original = audit.read("role-results")
     results = {}
+    earlier = audit.historical(VERSIONS) if captures else []
     if captures:
-        audit.historical(VERSIONS)
+        earlier.extend(x for name in audit.SETS for x in audit.sources(name))
+    confirmation(captures,record_confirmation,earlier)
     for name in audit.SETS:
         labels = audit.read(name)
         if captures:
@@ -54,10 +89,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--captures",action="store_true")
     parser.add_argument("--record",action="store_true")
+    parser.add_argument("--record-confirmation",action="store_true")
     args = parser.parse_args()
-    if args.record and not args.captures:
+    if (args.record or args.record_confirmation) and not args.captures:
         parser.error("Recording requires original texts")
-    results = repeat(args.captures)
+    results = repeat(args.captures,args.record_confirmation)
     if audit.context_eval.known(current) != audit.read("context-known"):
         raise ValueError("Familiar text changed")
     if audit.warning_check.run(current,list(audit.warning_check.cases()))[0] != (48,0,0):

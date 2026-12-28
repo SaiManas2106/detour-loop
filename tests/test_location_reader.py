@@ -9,6 +9,21 @@ class LocationTests(TestCase):
     def parse(self,text):
         return reader.predict(text,role_audit.WEIGHTS)
 
+    def test_abbreviated_units_require_both_elevator_and_instruction(self):
+        for intro in ("空調機工事。", "エスカレーター点検。", ""):
+            d = self.parse(intro+"B-23号機、C8、C9号機をご利用ください。")
+            self.assertEqual(d["model"],[])
+        for tail in ("運転停止。","を使用しないでください。","は工事中。","を除くすべてをご利用ください。"):
+            self.assertEqual(self.parse("エレベーター交換。B-23号機"+tail)["model"],[])
+
+    def test_group_source_spans_and_hyphens(self):
+        for ids in (("T-85","K1","K2"),("W-45","AD2","BA8")):
+            notice = "エレベーター工事。奥の {} 号機、左の {}、{} 号機をご利用ください。".format(*ids)
+            z = read(notice,"location")
+            self.assertEqual(set(z["source_forms"].values()),set(ids))
+            self.assertEqual(len(z["recommended_ids"]),3)
+            self.assertTrue(all(z["source_forms"][k] in notice for k in z["recommended_ids"]))
+
     def test_sides_sharing_digits(self):
         for a,b in (("北","南"),("西","東")):
             t = f"{a}７エレベーターは使用停止。{b}７エレベーターをご利用ください。"

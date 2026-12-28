@@ -93,14 +93,14 @@ def directions(text, coded):
         yield [sentence.start(), sentence.end()]
 
 
-def predict(text, weights, *, decide=role):
+def predict(text, weights, *, decide=role, extract=mentions):
     value = normalize(text)
     labels = list(MAP.finditer(text))
     label_offsets = {m.start("code") for m in labels}
     ignored, coded = [], set()
 
     def candidates(source):
-        for m in mentions(text, source):
+        for m in extract(text, source):
             kind = decide(source, m, label_offsets)
             if not kind:
                 coded.update(a for _,a,_ in m.codes)
