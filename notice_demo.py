@@ -2,6 +2,7 @@
 from functools import lru_cache
 
 import copy_reader
+import status_reader
 
 EXAMPLES = (
     ("Conflicting advice", "Affected equipment: Elevator 29\nDetour: Please use elevator 29."),
@@ -27,19 +28,18 @@ def _load():
 def inspect(text, draft=None, lift_ids=None):
     if not isinstance(text, str) or not text.strip() or len(text) > 1600:
         raise ValueError("Supply one short notice.")
-    data = copy_reader.predict(text, _load())
+    data = status_reader.predict(text, _load())
     marks = [dict(span=span, role="location", id=None) for span in data["description_spans"]]
     marks.extend(dict(span=x["span"], role="map", id=x["id"]) for x in data["map_leads"])
     check = None
     copied = None
     if lift_ids is not None:
-        copied=copy_reader.compare_ids(data["model"],copy_reader.parse_ids(lift_ids))
-        copied["hold"]=bool(data["conflicts"] or data["update_spans"])
+        copied=status_reader.compare(data,copy_reader.parse_ids(lift_ids))
     marks.extend(dict(span=x["span"], role="track", id=x["id"]) for x in data["track_leads"])
     if draft is not None:
         if not isinstance(draft,str) or not draft.strip() or len(draft)>1600:
             raise ValueError("Supply one short draft.")
-        check = copy_reader.compare_exits(data,copy_reader.predict(draft,_load()))
+        check = copy_reader.compare_exits(data,status_reader.predict(draft,_load()))
     for item in data["warnings"]:
         marks.append(dict(span=item["span"], role="warning", id=item["id"]))
     for code in data["model"]:
@@ -47,7 +47,15 @@ def inspect(text, draft=None, lift_ids=None):
     for item in data["conflicts"]:
         for span in item["affected_spans"]:
             marks.append(dict(span=span, role="affected", id=item["id"]))
+    for item in data["affected"]:
+        if not copied or item["id"] not in copied["affected"]:
+            continue
+        mark=dict(span=item["span"], role="affected", id=item["id"])
+        if mark not in marks:
+            marks.append(mark)
     return dict(marks=sorted(marks, key=lambda x: x["span"]),
+                affected=sorted({m["id"] for m in data["affected"]}),
+                spacing_repaired=bool(data["spacing_repaired"]),
                 copied=copied, tracks=data["track_leads"],
                 update=bool(data["update_spans"]), comparison=check, places=data["places"],
                 suggested=data["model"], conflicts=[r["id"] for r in data["conflicts"]])

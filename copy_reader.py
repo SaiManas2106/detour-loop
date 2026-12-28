@@ -78,7 +78,7 @@ def contextualize(text):
     return iter(sorted([*previous.contextualize(text),*groups(text)],key=lambda m:m.codes[0][1]))
 
 
-def predict(text, weights):
+def predict(text, weights, *, status_check=None):
     if not isinstance(text,str) or not text.strip() or len(text)>16000:
         raise ValueError("Provide one nonempty notice up to 16,000 characters.")
     units=list(groups(text))
@@ -89,6 +89,8 @@ def predict(text, weights):
         # only to these spans, never to another occurrence of the same ID.
         if any(a in vetoed for _,a,_ in m.codes):
             return "warning"
+        if status_check and status_check(source,m):
+            return "status"
         return previous.decide(source,m,labels)
 
     data = previous.predict(text, weights,role=role)

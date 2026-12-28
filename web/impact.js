@@ -1,6 +1,8 @@
 'use strict';
 function copyVerdict(c){
- const hold=c.hold?' Hold for source verification regardless of the list.':'';
+ const hold=c.affected?.length?' The draft names a lift reported unavailable ('+c.affected.map(esc).join(', ')+'). Hold for verification.':
+   c.hold?' Hold for source verification regardless of the list.':'';
+ if(c.affected?.length&&!c.source.length)return 'No numbered alternative was identified.'+hold;
  if(c.status==='manual')return 'Review manually. No direct replacement IDs were found.'+hold;
  if(c.status==='same')return 'The lift IDs match.'+hold+' Check the rest of the wording.';
  return [c.missing.length?'Missing from the draft — '+c.missing.map(esc).join(', ')+'.':'',
@@ -363,11 +365,13 @@ function exitVerdict(c){
     const warnings=output.marks.filter(m=>m.role==='warning').map(m=>m.id);
     const map=output.marks.filter(m=>m.role==='map').map(m=>m.id);
     const described=output.marks.some(m=>m.role==='location');
-    const title=output.conflicts.length?'Check the same lift in both fields':output.suggested.length?'Check the suggested IDs':described?'A lift is described without an ID':'No recommendation identified';
+    const title=output.copied?.affected?.length?'Check the unavailable lift in the draft':output.conflicts.length?'Check the same lift in both fields':output.suggested.length?'Check the suggested IDs':described?'A lift is described without an ID':'No recommendation identified';
     const result=$('#noticeResult');
     result.innerHTML=`<h2>${title}</h2><p class="original">${html}${esc(chars.slice(at).join(''))}</p>
       ${output.conflicts.length?`<p><b>Affected and suggested</b> · ${esc(output.conflicts.join(', '))}. Hold for verification.</p>`:''}
-      ${described?'<p><b>Check which lift this means.</b> The highlighted description needs a station record or confirmation from the operator.</p>':''}
+      ${output.affected?.length&&!output.conflicts.length?`<p><b>Reported unavailable in this text</b> · ${output.affected.map(esc).join(', ')}</p>`:''}
+     ${output.spacing_repaired?'<p class="mini">The reader treated a damaged space as whitespace. Check the original numbers above.</p>':''}
+     ${described?'<p><b>Check which lift this means.</b> The highlighted description needs a station record or confirmation from the operator.</p>':''}
       ${map.length?`<p><b>Map labels to verify</b> · ${map.map(esc).join(', ')}. These share the location named in the notice.</p>`:''}
       ${output.places?.length?`<p><b>Places in the directions</b> · ${output.places.map(x=>(x.kind==='exit'?'Exit ':'')+esc(x.key)).join(', ')}</p>`:''}
       ${output.update?'<p><b>Restoration wording found.</b> Check whether an update supersedes the earlier direction.</p>':''}

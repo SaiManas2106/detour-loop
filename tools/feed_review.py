@@ -140,12 +140,12 @@ def review(snapshot,reader):
 
 
 def main():
-    import copy_reader
+    import status_reader
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("snapshot",type=Path)
     args = parser.parse_args()
     try:
-        print(json.dumps(review(collect(args.snapshot),copy_reader),indent=2))
+        print(json.dumps(review(collect(args.snapshot),status_reader),indent=2))
     except (OSError,ValueError,TypeError,KeyError,AttributeError) as err:
         parser.exit(2,f"Cannot review this snapshot ({err}).\n")
 

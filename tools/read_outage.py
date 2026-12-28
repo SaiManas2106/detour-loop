@@ -7,7 +7,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-import copy_reader
+import status_reader
 import location_reader
 import context_reader
 import notice_reader
@@ -25,7 +25,7 @@ import local_reader as local
 import outage_reader as role
 from outage_tokens import EXPANDED
 
-READERS = {"copy": copy_reader, "location": location_reader, "context": context_reader, "notice": notice_reader, "map": map_reader, "bulletin": bulletin_reader, "transit": transit_reader,
+READERS = {"copy": status_reader, "location": location_reader, "context": context_reader, "notice": notice_reader, "map": map_reader, "bulletin": bulletin_reader, "transit": transit_reader,
            "layout": layout_reader, "groups": group_reader, "structured": structured_reader}
 
 
@@ -88,6 +88,8 @@ def read(text, method):
     if method in ("copy","location", "context", "notice"):
         report["warnings"] = result["warnings"]
     if method == "copy":
+        report["affected"]=result["affected"]
+        report["spacing_repaired"]=result["spacing_repaired"]
         report["track_leads"]=result["track_leads"]
         if report["track_leads"]:
             report["review"]="Check the track and lift references together. A shared location cannot confirm the lift."
