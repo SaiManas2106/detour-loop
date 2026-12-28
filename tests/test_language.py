@@ -89,6 +89,9 @@ class PassengerReaderTests(unittest.TestCase):
             ("Use lift 11 from the plaza while the south exit is closed.", ["11"]),
             ("Use lift 11 to reach the concourse because lift 12 is closed.", ["11"]),
             ("Take elevator 110 to the trains. The accessible toilet is unavailable.", ["110"]),
+            ("Lift 64, the lift at exit D serving the concourse, remains out of service.", []),
+            ("Take lift 64, the lift at exit D, to reach platform 3.", ["64"]),
+            ("Take lift 64, the elevator at exit D, while lift 8 is closed.", ["64"]),
         ]:
             with self.subTest(text=text):
                 self.assertEqual([x["to"] for x in references(text)],expected)

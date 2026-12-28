@@ -17,6 +17,8 @@ SIXTH={k:re.compile(v,re.I) for k,v in json.loads(
     (ROOT/"tools"/"sixth_language.json").read_bytes()).items()}
 SEVENTH={k:re.compile(v,re.I) for k,v in json.loads(
     (ROOT/"tools"/"seventh_language.json").read_bytes()).items()}
+EIGHTH={k:re.compile(v,re.I) for k,v in json.loads(
+    (ROOT/"tools"/"eighth_language.json").read_bytes()).items()}
 LOCKS={
     "confirm":("23e8cf3a6d40c44964f2ea3a0d6b760d2c99035be71ac6919c410ba3fd01e5ce",
                "8da29ef1f0535f3782ba2d9b68132bb3023eeda781b238de58eecf687818177b"),
@@ -112,13 +114,13 @@ def verify(doc,prior):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inputs",action="store_true",help="Recompute from the original private snapshots")
-    parser.add_argument("--record",choices=[*LOCKS,"rerun"],help="Create a score once from the original inputs")
+    parser.add_argument("--record",choices=[*LOCKS,"rerun","corrected"],help="Create a score once from the original inputs")
     args=parser.parse_args()
     prior=[]
     found=0
-    for label in ("dev","sydney","test","rerun","confirm"):
-        part="test" if label=="rerun" else label
-        grammar=SEVENTH if label=="test" else RX
+    for label in ("dev","sydney","test","rerun","confirm","corrected"):
+        part={"rerun":"test","corrected":"confirm"}.get(label,label)
+        grammar={"test":SEVENTH,"confirm":EIGHTH}.get(label,RX)
         path=DATA/f"cross-{label}.json"
         if label==args.record:
             if path.exists():
@@ -140,7 +142,7 @@ def main():
             prior=prior+doc["details"]
         found+=1
         print(label,json.dumps(doc["summary"]))
-    if not args.record and found!=5:
+    if not args.record and found!=6:
         raise ValueError("Missing reports")
     print("Verified",found,"agency batches", "with source rerun" if args.inputs else "from stored predictions")
 

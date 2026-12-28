@@ -1,0 +1,326 @@
+{
+  "batch": "confirm",
+  "hashes": [
+    "23e8cf3a6d40c44964f2ea3a0d6b760d2c99035be71ac6919c410ba3fd01e5ce",
+    "8da29ef1f0535f3782ba2d9b68132bb3023eeda781b238de58eecf687818177b"
+  ],
+  "summary": {
+    "cases": 20,
+    "stations": 12,
+    "positives": 8,
+    "positive_stations": 3,
+    "lost": {},
+    "metrics": {
+      "baseline": {
+        "exact": 11,
+        "tp": 11,
+        "fp": 4,
+        "fn": 9,
+        "precision": 0.733333,
+        "recall": 0.55,
+        "false_alerts": 4,
+        "failed_ids": [
+          "8547",
+          "10013",
+          "10487",
+          "10875",
+          "12492",
+          "14389",
+          "15517",
+          "15943",
+          "19009"
+        ],
+        "precision_interval": [
+          0.480496,
+          0.891025
+        ],
+        "recall_interval": [
+          0.342085,
+          0.741802
+        ]
+      },
+      "revised": {
+        "exact": 20,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_alerts": 0,
+        "failed_ids": [],
+        "precision_interval": [
+          0.838875,
+          1
+        ],
+        "recall_interval": [
+          0.838875,
+          1
+        ]
+      }
+    }
+  },
+  "details": [
+    {
+      "id": "6887",
+      "url": "https://stlive.net/alert/6887",
+      "station": "International District/Chinatown",
+      "sha256": "63df90c7861afda7d9eb194a9a9def404ede085a406137a1bd3f714474b7f107",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "8468",
+      "url": "https://stlive.net/alert/8468",
+      "station": "University of Washington",
+      "sha256": "3a8cf0484e5e1d79e46d7dbd018d4b510baf3a15e403291e5930421540a2c006",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "8547",
+      "url": "https://stlive.net/alert/8547",
+      "station": "Shoreline North",
+      "sha256": "a745e69df36ce32f7b1925f3367c14c60b1fc27679f5647e303bd1711093fbdf",
+      "expected": [
+        "G01",
+        "G02"
+      ],
+      "baseline": [],
+      "revised": [
+        "G01",
+        "G02"
+      ]
+    },
+    {
+      "id": "9752",
+      "url": "https://stlive.net/alert/9752",
+      "station": "International District/Chinatown",
+      "sha256": "fec60d9abe636644ce670c2d05c5fd0037ef094bee873cca4b4ebbec04e41436",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "9772",
+      "url": "https://stlive.net/alert/9772",
+      "station": "Bellevue Downtown",
+      "sha256": "23b303bc8a20a15a3e9a63c5f0ff5a74e7d8d90118b1cf131389eeeeb710a2b4",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "10013",
+      "url": "https://stlive.net/alert/10013",
+      "station": "Redmond Technology",
+      "sha256": "68024d8b04b4eaafc4de75d03cf6e0a13549e9a32c7fbf0406a96a30a0766d41",
+      "expected": [],
+      "baseline": [
+        "2"
+      ],
+      "revised": []
+    },
+    {
+      "id": "10133",
+      "url": "https://stlive.net/alert/10133",
+      "station": "Shoreline North",
+      "sha256": "0601fccac2a904ffd69361aa440c846695f374fadba850898fd0671315797fe4",
+      "expected": [
+        "1",
+        "2",
+        "3"
+      ],
+      "baseline": [
+        "1",
+        "2",
+        "3"
+      ],
+      "revised": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "10487",
+      "url": "https://stlive.net/alert/10487",
+      "station": "Shoreline North",
+      "sha256": "6bbfc9f7af450621ae870ee5fea5200e62f9c5ae8c77aab26c1b6ca040cc08d0",
+      "expected": [
+        "1",
+        "G1",
+        "G2"
+      ],
+      "baseline": [
+        "1"
+      ],
+      "revised": [
+        "1",
+        "G1",
+        "G2"
+      ]
+    },
+    {
+      "id": "10875",
+      "url": "https://stlive.net/alert/10875",
+      "station": "Shoreline North",
+      "sha256": "5fca7aff8ccb1e3bc3fcf6d031b3c3e98f5cda35def3c8b073f35b3db6da2afd",
+      "expected": [
+        "1",
+        "G1",
+        "G2"
+      ],
+      "baseline": [
+        "1"
+      ],
+      "revised": [
+        "1",
+        "G1",
+        "G2"
+      ]
+    },
+    {
+      "id": "11651",
+      "url": "https://stlive.net/alert/11651",
+      "station": "SeaTac Airport",
+      "sha256": "796293267e07d96a460218c8759d4b8c733def0171d8dc5290488ca551cc7fd5",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "12168",
+      "url": "https://stlive.net/alert/12168",
+      "station": "University of Washington",
+      "sha256": "a86cfeaabf7d03750ba16a8c90742e7e250fbcc50b9df5aa0bc88117b20a8418",
+      "expected": [
+        "1"
+      ],
+      "baseline": [
+        "1"
+      ],
+      "revised": [
+        "1"
+      ]
+    },
+    {
+      "id": "12492",
+      "url": "https://stlive.net/alert/12492",
+      "station": "Shoreline North",
+      "sha256": "55d185114eb5eaa25119183eb80ff288bb45e4078fad5073f7960d8e7a123fe6",
+      "expected": [
+        "2",
+        "3",
+        "S02"
+      ],
+      "baseline": [
+        "2",
+        "3"
+      ],
+      "revised": [
+        "2",
+        "3",
+        "S02"
+      ]
+    },
+    {
+      "id": "14110",
+      "url": "https://stlive.net/alert/14110",
+      "station": "International District/Chinatown",
+      "sha256": "6c36ce95d23071dad4b880c442aa576b7871f2a1729d237e23d05e0273eed651",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "14389",
+      "url": "https://stlive.net/alert/14389",
+      "station": "Star Lake",
+      "sha256": "e2433ab4c94f547fadf04ec921f9a6252347d97a4e0eaf09b4c6aa2362b85390",
+      "expected": [],
+      "baseline": [
+        "2"
+      ],
+      "revised": []
+    },
+    {
+      "id": "15231",
+      "url": "https://stlive.net/alert/15231",
+      "station": "Puyallup",
+      "sha256": "9b78e1b62cac62b25128c1941c85336a1927c2d8af4fc9be058b9b69d5e4cea0",
+      "expected": [
+        "1",
+        "2"
+      ],
+      "baseline": [
+        "1",
+        "2"
+      ],
+      "revised": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "15517",
+      "url": "https://stlive.net/alert/15517",
+      "station": "Shoreline North",
+      "sha256": "b7ceb235567c0972f07ddea30fd7e7631138efb0791fc0d8cc534a7555190f11",
+      "expected": [
+        "2",
+        "G1",
+        "G2"
+      ],
+      "baseline": [
+        "2"
+      ],
+      "revised": [
+        "2",
+        "G1",
+        "G2"
+      ]
+    },
+    {
+      "id": "15943",
+      "url": "https://stlive.net/alert/15943",
+      "station": "Northgate",
+      "sha256": "175d75685aecf21752e6c4e67400421d2377ab753304c639383f5a0b0dfbd96e",
+      "expected": [],
+      "baseline": [
+        "4"
+      ],
+      "revised": []
+    },
+    {
+      "id": "17848",
+      "url": "https://stlive.net/alert/17848",
+      "station": "Tukwila",
+      "sha256": "e6c4b935de9472c211e108cc36f7ab3da4bf48dfeaee939de90b5ab56485e2b7",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "19009",
+      "url": "https://stlive.net/alert/19009",
+      "station": "Judkins Park",
+      "sha256": "81d174b13042b3d20cacba359cc53c2bacc0e0c79684ded5617b0052e72011f2",
+      "expected": [],
+      "baseline": [
+        "2"
+      ],
+      "revised": []
+    },
+    {
+      "id": "19789",
+      "url": "https://stlive.net/alert/19789",
+      "station": "Spring District",
+      "sha256": "2153850f7233092d76a17c7debd9ce1f800d4a2de1d93a6382d0a612a333a29b",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    }
+  ]
+}
