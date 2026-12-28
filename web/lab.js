@@ -49,8 +49,18 @@ function fromArchive(item){
   return {name:item.id+' · '+place,notices:visible.map(cleanNotice),at:item.at,reference:item.reason};
 }
 const option=(key,name)=>`<option value="${esc(key)}">${esc(name)}</option>`;
-async function setupLab(){
-  if(studyData)return;
+// The tour and the tab can request the same examples before the first
+// response returns. Keep one set of objects for the lifetime of the desk.
+let labSetup,labRequest=0;
+function setupLab(){
+  if(!labSetup)labSetup=loadLabExamples().catch(error=>{
+    labSetup=null;
+    studyData=null;
+    throw error;
+  });
+  return labSetup;
+}
+async function loadLabExamples(){
   studyData=await dataset('research');
   const picker=$('#labCases');
   const section=(name,entries)=>{
@@ -63,9 +73,11 @@ async function setupLab(){
   picker.onchange=()=>resetLab(picker.value);
 }
 async function openLab(copy,caseId){
+  const request=++labRequest;
   view('lab');
   try{
     await setupLab();
+    if(request!==labRequest||$('#lab').hidden)return;
     if(copy){
       const name=cases[copy.station].name+' · '+time(copy.at);
       examplesById.review={name,notices:copy.notices.map(cleanNotice),at:copy.at};
@@ -76,6 +88,7 @@ async function openLab(copy,caseId){
     $('#labTab').focus({preventScroll:true});
     window.scrollTo(0,0);
   }catch{
+    if(request!==labRequest||$('#lab').hidden)return;
     $('#labContext').textContent='Examples unavailable. Reload the page before checking notices.';
   }
 }

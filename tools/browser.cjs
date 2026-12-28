@@ -120,6 +120,7 @@ const assert=require('node:assert/strict');
    assert.match(await p.locator('#verdict').innerText(),/Circular advice/);
    assert.match(await p.locator('#quotes').innerText(),/manual/i);
    await p.locator('#revert').click();
+   assert.equal(await p.locator('#breakCycle').innerText(),'Restore the loop ↺');
    assert.doesNotMatch(await p.locator('#verdict').innerText(),/Circular/);
    await p.locator('#breakCycle').click();
    await p.selectOption('#labCases','demo5');
@@ -272,7 +273,14 @@ const assert=require('node:assert/strict');
    await p.locator('#showOther').click();
    assert.equal(await p.locator('#drafts .unchanged:visible').count(),4);
    await p.locator('#showOther').click();
-   await p.locator('#help').click();await p.locator('#tourTry').click();
+   await p.locator('#help').click();
+   await p.evaluate(()=>{
+     document.querySelector('#tourTry').click();
+     if(!document.querySelector('.labRow')&&!document.querySelector('#challenge').hidden)
+       throw Error('Edit available before notices loaded');
+     if(setupLab()!==setupLab())throw Error('Two simultaneous example requests');
+     document.querySelector('#labTab').click();
+   });
    await p.waitForSelector('#breakCycle');await p.locator('#reviewTab').click();
    await p.evaluate(()=>window.scrollTo(0,0));
  }
