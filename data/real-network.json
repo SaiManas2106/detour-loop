@@ -1,0 +1,184 @@
+[
+  {
+    "id": "352743",
+    "lift": null,
+    "text": "Back Bay Elevator 856 (Commuter Rail tracks 5 and 7 to lobby) is not operating due to a mechanical issue.",
+    "header": "Back Bay Elevator 856 (Commuter Rail tracks 5 and 7 to lobby) is not operating due to a mechanical issue.",
+    "description": "",
+    "effect_detail": "SERVICE_CHANGE",
+    "facility_ids": [],
+    "created": 1578864242,
+    "modified": 1578872899,
+    "expected": [],
+    "reason": "The service notice reports an elevator failure. The other numbers identify rail tracks."
+  },
+  {
+    "id": "389576",
+    "lift": null,
+    "text": "Due to police activity at Summer St and Atlantic Ave, the main entrance to South Station is closed and Elevator 926 is unavailable. Customers seeking access to the station can use all other entrances and Elevator 949 as an alternate.",
+    "header": "Due to police activity at Summer St and Atlantic Ave, the main entrance to South Station is closed and Elevator 926 is unavailable. Customers seeking access to the station can use all other entrances and Elevator 949 as an alternate.",
+    "description": "",
+    "effect_detail": "STATION_ISSUE",
+    "facility_ids": [],
+    "created": 1621473431,
+    "modified": 1621480942,
+    "expected": [
+      "949"
+    ],
+    "reason": "The entrance closure rules out one lift and explicitly offers the other as an alternate."
+  },
+  {
+    "id": "401598",
+    "lift": null,
+    "text": "Downtown Crossing: The staircase from the Orange Line Oak Grove platform connecting to the Red Line Alewife platform is closed due to maintenance. Customers can use Escalator 332 or use Elevators 998 or 999 to transfer between platforms.\n\nAffected routes:\r\nOrange Line\r\nRed Line",
+    "header": "Downtown Crossing: The staircase from the Orange Line Oak Grove platform connecting to the Red Line Alewife platform is closed due to maintenance. Customers can use Escalator 332 or use Elevators 998 or 999 to transfer between platforms.",
+    "description": "Affected routes:\r\nOrange Line\r\nRed Line",
+    "effect_detail": "STATION_ISSUE",
+    "facility_ids": [],
+    "created": 1629749880,
+    "modified": 1629786373,
+    "expected": [
+      "998",
+      "999"
+    ],
+    "reason": "Both elevators are options for the transfer. The other machine is an escalator."
+  },
+  {
+    "id": "483229",
+    "lift": null,
+    "text": "The College Ave entrance to Davis is temporarily blocked from Red Line service due to Police Activity. Davis Escalator 339 & Elevator 817 are inaccessible. Customers can still use College Ave for bus service. For access to Red Line, please use Holland St.\n\nAffected lines:\r\nRed Line\r\nFitchburg Line",
+    "header": "The College Ave entrance to Davis is temporarily blocked from Red Line service due to Police Activity. Davis Escalator 339 & Elevator 817 are inaccessible. Customers can still use College Ave for bus service. For access to Red Line, please use Holland St.",
+    "description": "Affected lines:\r\nRed Line\r\nFitchburg Line",
+    "effect_detail": "STATION_ISSUE",
+    "facility_ids": [],
+    "created": 1674914265,
+    "modified": 1674916876,
+    "expected": [],
+    "reason": "Both machines at the entrance are inaccessible. Riders are directed to a different street."
+  },
+  {
+    "id": "494210",
+    "lift": null,
+    "text": "The ramp at the Prospect St entrance has been closed so a new accessible walkway to be built. To exit or enter the station at Prospect St., please use Union Square Elevator 771\n\nAffected lines:\r\nGreen Line D branch",
+    "header": "The ramp at the Prospect St entrance has been closed so a new accessible walkway to be built. To exit or enter the station at Prospect St., please use Union Square Elevator 771",
+    "description": "Affected lines:\r\nGreen Line D branch",
+    "effect_detail": "STATION_ISSUE",
+    "facility_ids": [],
+    "created": 1681862492,
+    "modified": 1700062072,
+    "expected": [
+      "771"
+    ],
+    "reason": "The notice directs riders entering or exiting at the closed ramp to the named lift."
+  },
+  {
+    "id": "494242",
+    "lift": null,
+    "text": "The Prospect St entrance to Union Square will be permanently closed beginning Thu, Apr 20, so a new accessible walkway can be built. To enter or exit the station at Prospect St please use elevator 771.",
+    "header": "The Prospect St entrance to Union Square will be permanently closed beginning Thu, Apr 20, so a new accessible walkway can be built. To enter or exit the station at Prospect St please use elevator 771.",
+    "description": "",
+    "effect_detail": "STATION_ISSUE",
+    "facility_ids": [],
+    "created": 1681902208,
+    "modified": 1682517541,
+    "expected": [
+      "771"
+    ],
+    "reason": "The entrance closure includes a numbered elevator for both directions. The other number is a date."
+  },
+  {
+    "id": "594835",
+    "lift": null,
+    "text": "Elevator #780 is now back in service at Worcester Union Station. \n\nAffected lines:\r\nFramingham/Worcester Line",
+    "header": "Elevator #780 is now back in service at Worcester Union Station. ",
+    "description": "Affected lines:\r\nFramingham/Worcester Line",
+    "effect_detail": "STATION_ISSUE",
+    "facility_ids": [],
+    "created": 1726180923,
+    "modified": 1726257616,
+    "expected": [],
+    "reason": "The notice announces a return to service without directing riders to a lift."
+  },
+  {
+    "id": "617003",
+    "lift": null,
+    "text": "Downtown Crossing Escalator 332 (Alewife platform to Oak Grove platform) is unavailable due to maintenance. Riders can use adjacent elevators 998 or 999 to the Oak Grove platform. ",
+    "header": "Downtown Crossing Escalator 332 (Alewife platform to Oak Grove platform) is unavailable due to maintenance. Riders can use adjacent elevators 998 or 999 to the Oak Grove platform. ",
+    "description": "",
+    "effect_detail": "ESCALATOR_CLOSURE",
+    "facility_ids": [
+      "332"
+    ],
+    "created": 1734042859,
+    "modified": 1734645774,
+    "expected": [
+      "998",
+      "999"
+    ],
+    "reason": "Either of the adjacent lifts can substitute for the closed escalator."
+  },
+  {
+    "id": "652952",
+    "lift": null,
+    "text": " Elevator #779 from the pedestrian bridge to the platform is temporarily out of service at East Taunton until further notice. Please use Elevator #778 at the opposite end of the station/platform.\n\nAffected lines:\r\nFall River/New Bedford Line",
+    "header": " Elevator #779 from the pedestrian bridge to the platform is temporarily out of service at East Taunton until further notice. Please use Elevator #778 at the opposite end of the station/platform.",
+    "description": "Affected lines:\r\nFall River/New Bedford Line",
+    "effect_detail": "STATION_ISSUE",
+    "facility_ids": [],
+    "created": 1751221610,
+    "modified": 1753455823,
+    "expected": [
+      "778"
+    ],
+    "reason": "One lift is unavailable and the notice directs riders to the opposite end for the other."
+  },
+  {
+    "id": "673383",
+    "lift": null,
+    "text": "Green Line: There is no train service between Medford/Tufts, Union Sq., and Park St., through Nov 13, for track work. Use shuttle buses between Medford/Tufts & North Station. Use the Orange Line downtown. Union Sq. riders use Rt 87 to Lechmere\n\nC Branch eastbound service will be terminating at Kenmore. Riders can take any westbound B or D Branch train to Kenmore to board a train towards Cleveland Circle. \r\n\nTravel Time:\r\nRiders using the shuttles buses should budget extra travel time. For example, a rider traveling to Park St from Medford/Tufts should add at least an additional 45 minutes of travel in additional to their regular commute.     \r\n\nAccessibility Information:\r\nAccessible van service will be available at Magoun Square. Riders can request this service by seeing onsite personnel.        MBTA buses that service Union Sq. are accessible.\r\n\nUnion Square Bus Alternatives:\r\nRoute 87 riders can connect to shuttles at Lechmere.\r\nRoute 91 riders can connect to shuttles at East Somerville, the Red Line at Central, or the Orange Line at Sullivan Square. \r\nRoute 109 riders can connect to shuttles at East Somerville, the Red Line at Harvard, or the Orange Line at Sullivan Square. \r\n\nOrange Line Access from Park St:\r\nRiders can use the Winter Street Concourse to walk between the Green Line at Park St and the Orange Line at Downtown Crossing. The entrance to the Concourse is adjacent to the Green Line track with service towards Government Center and points north.\r\n - As soon as you enter the concourse, turn right and exit through the faregate.\r\n- Take Park elevator 804 to Tremont St and turn left.\r\n - Turn right on Winter St.\r\n - Turn left on Washington St and go approximately 200 to 300 ft.\r\n - Turn right at the Franklin St plaza and take DTX elevator 891 to the Orange Line northbound platform.\r\n\nFree Bluebikes Access:\r\nDuring this closure, the City of Boston is offering a promotion code for up to five free Bluebikes unlocks, MBTAGREEN114. After 30 minutes, a charge of $0.25/minute will be applied.\r\n\nShuttle stops:\r\n\nMedford/Tufts:\r\nCollege Ave @ Boston Ave\r\n\nBall Square:\r\nNorthbound - Ball Sq Station (Boston Ave @ Broadway)\r\nSouthbound - Ball Sq Station (Broadway @ Boston Ave)\r\n \r\nMagoun Square:\r\nNorthbound - The stop has been relocated to Medford Street @ Broadway (near the CVS) due to construction.\r\nSouthbound - 532 Medford St (Medford St @ Broadway)\r\n\nGilman Square:\r\nNorthbound & Southbound - Medford St @ School St\r\n\nEast Somerville:\r\nNorthbound - McGrath Hwy @ Alston St\r\nSouthbound - Medford St @ Washington St\r\n\nUnion Square:\r\nNo shuttle buses. \r\n\nLechmere:\r\nNorthbound & Southbound - Lechmere Busway\r\n\nScience Park/West End:\r\nNorthbound - Nashua Street Park\r\nSouthbound - 6 Whittier Place (Martha Rd @ Whittier Place)\r\n\nNorth Station:\r\nNorthbound - Nashua St @ Red Auerbach Way \r\n\nSubway Connections:\r\n- North Station (Transfer within Station to Orange Line)\r\n- Haymarket (Transfer within Station to Orange Line.)\r\n- Government Center (use State, 0.2 mi.)\r\n- Park Street (use the Winter St Concourse to Downtown Crossing, 0.2 mi.)",
+    "header": "Green Line: There is no train service between Medford/Tufts, Union Sq., and Park St., through Nov 13, for track work. Use shuttle buses between Medford/Tufts & North Station. Use the Orange Line downtown. Union Sq. riders use Rt 87 to Lechmere",
+    "description": "C Branch eastbound service will be terminating at Kenmore. Riders can take any westbound B or D Branch train to Kenmore to board a train towards Cleveland Circle. \r\n\nTravel Time:\r\nRiders using the shuttles buses should budget extra travel time. For example, a rider traveling to Park St from Medford/Tufts should add at least an additional 45 minutes of travel in additional to their regular commute.     \r\n\nAccessibility Information:\r\nAccessible van service will be available at Magoun Square. Riders can request this service by seeing onsite personnel.        MBTA buses that service Union Sq. are accessible.\r\n\nUnion Square Bus Alternatives:\r\nRoute 87 riders can connect to shuttles at Lechmere.\r\nRoute 91 riders can connect to shuttles at East Somerville, the Red Line at Central, or the Orange Line at Sullivan Square. \r\nRoute 109 riders can connect to shuttles at East Somerville, the Red Line at Harvard, or the Orange Line at Sullivan Square. \r\n\nOrange Line Access from Park St:\r\nRiders can use the Winter Street Concourse to walk between the Green Line at Park St and the Orange Line at Downtown Crossing. The entrance to the Concourse is adjacent to the Green Line track with service towards Government Center and points north.\r\n - As soon as you enter the concourse, turn right and exit through the faregate.\r\n- Take Park elevator 804 to Tremont St and turn left.\r\n - Turn right on Winter St.\r\n - Turn left on Washington St and go approximately 200 to 300 ft.\r\n - Turn right at the Franklin St plaza and take DTX elevator 891 to the Orange Line northbound platform.\r\n\nFree Bluebikes Access:\r\nDuring this closure, the City of Boston is offering a promotion code for up to five free Bluebikes unlocks, MBTAGREEN114. After 30 minutes, a charge of $0.25/minute will be applied.\r\n\nShuttle stops:\r\n\nMedford/Tufts:\r\nCollege Ave @ Boston Ave\r\n\nBall Square:\r\nNorthbound - Ball Sq Station (Boston Ave @ Broadway)\r\nSouthbound - Ball Sq Station (Broadway @ Boston Ave)\r\n \r\nMagoun Square:\r\nNorthbound - The stop has been relocated to Medford Street @ Broadway (near the CVS) due to construction.\r\nSouthbound - 532 Medford St (Medford St @ Broadway)\r\n\nGilman Square:\r\nNorthbound & Southbound - Medford St @ School St\r\n\nEast Somerville:\r\nNorthbound - McGrath Hwy @ Alston St\r\nSouthbound - Medford St @ Washington St\r\n\nUnion Square:\r\nNo shuttle buses. \r\n\nLechmere:\r\nNorthbound & Southbound - Lechmere Busway\r\n\nScience Park/West End:\r\nNorthbound - Nashua Street Park\r\nSouthbound - 6 Whittier Place (Martha Rd @ Whittier Place)\r\n\nNorth Station:\r\nNorthbound - Nashua St @ Red Auerbach Way \r\n\nSubway Connections:\r\n- North Station (Transfer within Station to Orange Line)\r\n- Haymarket (Transfer within Station to Orange Line.)\r\n- Government Center (use State, 0.2 mi.)\r\n- Park Street (use the Winter St Concourse to Downtown Crossing, 0.2 mi.)",
+    "effect_detail": "SUSPENSION",
+    "facility_ids": [],
+    "created": 1760986062,
+    "modified": 1763107142,
+    "expected": [
+      "804",
+      "891"
+    ],
+    "reason": "The walking transfer calls for two elevators. The remaining numbers refer to dates, transit services, travel time, walking distances, bike access and addresses."
+  },
+  {
+    "id": "1007380",
+    "lift": null,
+    "text": "Lynn Elevators 929 (Street to parking garage) and 930 (Street to parking garage) are unavailable until further notice. Please use the accessible parking spaces on the ground level of the garage while the elevators are out of service.",
+    "header": "Lynn Elevators 929 (Street to parking garage) and 930 (Street to parking garage) are unavailable until further notice. Please use the accessible parking spaces on the ground level of the garage while the elevators are out of service.",
+    "description": null,
+    "effect_detail": "ACCESS_ISSUE",
+    "facility_ids": [
+      "929",
+      "930"
+    ],
+    "created": 1777399223,
+    "modified": 1777399697,
+    "expected": [],
+    "reason": "Both garage lifts are unavailable. The alternative is ground-level parking."
+  },
+  {
+    "id": "1008588",
+    "lift": null,
+    "text": "Correction: Back Bay Escalator 143 (Lobby to Commuter Rail tracks 1 and 3) is unavailable until further notice due to maintenance.\n\nPlease use Back Bay Elevator 855 (Commuter Rail Track 1 & 3)",
+    "header": "Correction: Back Bay Escalator 143 (Lobby to Commuter Rail tracks 1 and 3) is unavailable until further notice due to maintenance.",
+    "description": "Please use Back Bay Elevator 855 (Commuter Rail Track 1 & 3)",
+    "effect_detail": "FACILITY_ISSUE",
+    "facility_ids": [
+      "143"
+    ],
+    "created": 1778005587,
+    "modified": 1778050801,
+    "expected": [
+      "855"
+    ],
+    "reason": "The correction names one elevator as an alternative to an escalator. The other numbers also include train tracks."
+  }
+]
