@@ -1,0 +1,323 @@
+{
+  "location-probe": {
+    "retest": [
+      {
+        "ids": [],
+        "descriptions": [
+          [
+            56,
+            90
+          ]
+        ],
+        "labels": [
+          "1",
+          "2"
+        ],
+        "places": [],
+        "updates": []
+      },
+      {
+        "ids": [],
+        "descriptions": [
+          [
+            130,
+            183
+          ]
+        ],
+        "labels": [],
+        "places": [],
+        "updates": [
+          [
+            30,
+            33
+          ],
+          [
+            257,
+            262
+          ]
+        ]
+      },
+      {
+        "ids": [],
+        "descriptions": [
+          [
+            474,
+            542
+          ]
+        ],
+        "labels": [],
+        "places": [],
+        "updates": []
+      },
+      {
+        "ids": [],
+        "descriptions": [],
+        "labels": [],
+        "places": [],
+        "updates": []
+      },
+      {
+        "ids": [],
+        "descriptions": [],
+        "labels": [],
+        "places": [],
+        "updates": []
+      },
+      {
+        "ids": [],
+        "descriptions": [],
+        "labels": [],
+        "places": [],
+        "updates": []
+      },
+      {
+        "ids": [],
+        "descriptions": [],
+        "labels": [],
+        "places": [],
+        "updates": []
+      },
+      {
+        "ids": [],
+        "descriptions": [],
+        "labels": [],
+        "places": [],
+        "updates": []
+      }
+    ],
+    "all": {
+      "ids": {
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "exact": 8,
+        "precision": null,
+        "recall": null
+      },
+      "descriptions": {
+        "correct": 3,
+        "extra": 0,
+        "missed": 0,
+        "exact": 8,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "labels": {
+        "correct": 2,
+        "extra": 0,
+        "missed": 0,
+        "exact": 8,
+        "precision": 1.0,
+        "recall": 1.0
+      }
+    },
+    "operators": {
+      "ids": {
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "exact": 6,
+        "precision": null,
+        "recall": null
+      },
+      "descriptions": {
+        "correct": 2,
+        "extra": 0,
+        "missed": 0,
+        "exact": 6,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "labels": {
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "exact": 6,
+        "precision": null,
+        "recall": null
+      }
+    }
+  },
+  "location-holdout": {
+    "retest": [
+      {
+        "ids": [],
+        "descriptions": [
+          [
+            157,
+            197
+          ],
+          [
+            369,
+            384
+          ]
+        ],
+        "labels": [],
+        "places": [],
+        "updates": []
+      },
+      {
+        "ids": [],
+        "descriptions": [
+          [
+            63,
+            123
+          ]
+        ],
+        "labels": [],
+        "places": [],
+        "updates": []
+      },
+      {
+        "ids": [],
+        "descriptions": [
+          [
+            356,
+            430
+          ]
+        ],
+        "labels": [],
+        "places": [],
+        "updates": []
+      },
+      {
+        "ids": [],
+        "descriptions": [],
+        "labels": [],
+        "places": [],
+        "updates": []
+      },
+      {
+        "ids": [],
+        "descriptions": [],
+        "labels": [],
+        "places": [],
+        "updates": []
+      },
+      {
+        "ids": [],
+        "descriptions": [
+          [
+            114,
+            151
+          ]
+        ],
+        "labels": [],
+        "places": [],
+        "updates": []
+      },
+      {
+        "ids": [],
+        "descriptions": [
+          [
+            49,
+            72
+          ]
+        ],
+        "labels": [],
+        "places": [
+          {
+            "key": "4",
+            "kind": "exit",
+            "span": [
+              49,
+              50
+            ]
+          },
+          {
+            "key": "6",
+            "kind": "exit",
+            "span": [
+              52,
+              53
+            ]
+          }
+        ],
+        "updates": []
+      },
+      {
+        "ids": [],
+        "descriptions": [
+          [
+            88,
+            129
+          ]
+        ],
+        "labels": [],
+        "places": [
+          {
+            "key": "\u897f8",
+            "kind": "side",
+            "span": [
+              101,
+              103
+            ]
+          }
+        ],
+        "updates": []
+      }
+    ],
+    "all": {
+      "ids": {
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "exact": 8,
+        "precision": null,
+        "recall": null
+      },
+      "descriptions": {
+        "correct": 6,
+        "extra": 0,
+        "missed": 0,
+        "exact": 8,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "labels": {
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "exact": 8,
+        "precision": null,
+        "recall": null
+      }
+    },
+    "operators": {
+      "ids": {
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "exact": 4,
+        "precision": null,
+        "recall": null
+      },
+      "descriptions": {
+        "correct": 3,
+        "extra": 0,
+        "missed": 0,
+        "exact": 4,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "labels": {
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "exact": 4,
+        "precision": null,
+        "recall": null
+      }
+    }
+  },
+  "stress": {
+    "n": 126,
+    "correct": 72,
+    "extra": 0,
+    "missed": 0,
+    "exact": 126,
+    "precision": 1.0,
+    "recall": 1.0,
+    "errors": {}
+  }
+}

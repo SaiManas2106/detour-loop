@@ -31,12 +31,13 @@ def metrics(examples):
                 recall=round(correct/(correct+missed),5) if correct+missed else None)
 
 
-def score(rows, *, preserve_times=True):
+def score(rows, *, preserve_times=True, candidate=None):
     results = []
     for r in rows:
         t = r["text"]
         before = notice_reader.predict(t, BASE)
-        after = context_reader.predict(t, LATEST, preserve_times=preserve_times)
+        after = (candidate.predict(t,LATEST) if candidate else
+                 context_reader.predict(t, LATEST, preserve_times=preserve_times))
         expected = set(r["expected"])
         if (set(before["model"]) & expected) - set(after["model"]):
             raise ValueError(f"Lost a previously correct link in {r['id']}")
@@ -62,7 +63,7 @@ def report(rows):
     return summary
 
 
-def known():
+def known(candidate=None):
     result = {}
     for region, files in [("Boston", ["real-boston", "real-recent", "real-network", "real-whole"]),
                           ("New York", ["external-dev","external-test"])]:
@@ -75,7 +76,7 @@ def known():
                 if name in {"real-boston","real-recent"}:
                     text = ((r.get("header") or "") + "\n" + text).strip()
                 rows.append(dict(r, id=name+"-"+r["id"], text=text))
-        result[region] = report(score(rows))
+        result[region] = report(score(rows,candidate=candidate))
     return result
 
 

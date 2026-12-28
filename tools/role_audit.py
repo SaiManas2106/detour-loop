@@ -116,14 +116,14 @@ def stress(versions):
     return result
 
 
-def historical():
+def historical(versions=VERSIONS):
     from tools.map_study import sources as old
     earlier = [r for batch in old() for r in batch]
     if len(earlier) != 249:
         raise ValueError("Missing prior examples")
     for name in ("context-development", "context-transfer"):
         earlier.extend(sources(name))
-    for reader in list(VERSIONS.values())[1:]:
+    for reader in list(versions.values())[1:]:
         for r in earlier:
             p = reader.predict(r["text"],WEIGHTS)
             if set(p["model"]) != set(r["expected"]):
@@ -137,7 +137,7 @@ def report(rows_by_set):
     data = {}
     for name,rows in rows_by_set.items():
         data[name] = dict(scores=summarize(read(name),rows,VERSIONS),rows=rows)
-    first = [{k:r[k] for k in ("id",)} | {k:r["before"][k] for k in ("ids","descriptions")}
+    first = [dict(id=r["id"],ids=r["before"]["ids"],descriptions=r["before"]["descriptions"])
              for r in rows_by_set["location-probe"]]
     if first != read("location-probe-first"):
         raise ValueError("The baseline changed")
