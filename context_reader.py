@@ -71,11 +71,11 @@ def descriptions(text, spans, *, preserve_times=True):
     return out
 
 
-def predict(text, weights, *, preserve_times=True):
+def predict(text, weights, *, preserve_times=True, extract=contextualize):
     warnings, unavailable, seen = [], {}, set()
 
     def eligible(source):
-        for m in contextualize(source):
+        for m in extract(source):
             start = m.codes[0][1]
             seen.update(a for _, a, _ in m.codes)
             head = source[max(0, start-120):start]
