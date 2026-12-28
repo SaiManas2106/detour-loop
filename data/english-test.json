@@ -1,0 +1,409 @@
+[
+  {
+    "id": "en-test-001",
+    "text": "Lift 67 has failed. No passenger access is permitted to lift 61 or lift 62. Call for the accessible van at the information desk.",
+    "lift": "67",
+    "expected": [],
+    "reason": "The passenger restriction applies to both named lifts."
+  },
+  {
+    "id": "en-test-002",
+    "text": "EL687 is out of action. Our recommended replacement for the trip to the pedestrian tunnel is elevator EL683 near gate 17.",
+    "lift": "EL687",
+    "expected": [
+      "EL683"
+    ],
+    "reason": "The advice expressly identifies a replacement elevator."
+  },
+  {
+    "id": "en-test-003",
+    "text": "With lift 86 off limits, head for lift 83 and ride it to the walkway. Continue on foot past lift 82 to the south doors.",
+    "lift": "86",
+    "expected": [
+      "83"
+    ],
+    "reason": "The pronoun refers to the first lift and the second is passed on foot."
+  },
+  {
+    "id": "en-test-004",
+    "text": "Elevator 427 is not running. Please board the replacement bus outside 430 Station Avenue, below the sign for elevator 432.",
+    "lift": "427",
+    "expected": [],
+    "reason": "The sign and the address locate the bus."
+  },
+  {
+    "id": "en-test-005",
+    "text": "EL9321 is out of service. If you enter at the west gate, travel up in EL9320. At the east gate, travel up in EL9326.",
+    "lift": "EL9321",
+    "expected": [
+      "EL9320",
+      "EL9326"
+    ],
+    "reason": "Both gate-specific instructions apply during the outage."
+  },
+  {
+    "id": "en-test-006",
+    "text": "As lift 55 is shut, we advise passengers with luggage to ride lift 58 from the taxi entrance at 96 Park Street.",
+    "lift": "55",
+    "expected": [
+      "58"
+    ],
+    "reason": "The lift number is distinct from the entrance address."
+  },
+  {
+    "id": "en-test-007",
+    "text": "Elevator 13476 has been shut down. To get to the accessible bus, follow the green line past elevator 13471 and out through door 22.",
+    "lift": "13476",
+    "expected": [],
+    "reason": "The green line goes past the elevator to a bus."
+  },
+  {
+    "id": "en-test-008",
+    "text": "Elevator 913 is closed for modernization. If you are coming from the ferry, ascend in elevator 919. Otherwise ride elevator 911 from the bus deck.",
+    "lift": "913",
+    "expected": [
+      "919",
+      "911"
+    ],
+    "reason": "The two approach directions have different current instructions."
+  },
+  {
+    "id": "en-test-009",
+    "text": "While elevator EL-461 is being serviced, choose any of the three lobby elevators for platform access — EL-457, EL-459 or EL-465.",
+    "lift": "EL-461",
+    "expected": [
+      "EL-457",
+      "EL-459",
+      "EL-465"
+    ],
+    "reason": "The three listed lobby units are all recommended choices."
+  },
+  {
+    "id": "en-test-010",
+    "text": "Lift 32 is out of action. We recommend lift 28 for the market exit and lift 35 for the library exit.",
+    "lift": "32",
+    "expected": [
+      "28",
+      "35"
+    ],
+    "reason": "The recommendation covers two lifts for different exits."
+  },
+  {
+    "id": "en-test-011",
+    "text": "Lift EL88 is out of order. Neither EL84 nor EL87 is available to passengers during construction. Please ask at the kiosk for accessible transport.",
+    "lift": "EL88",
+    "expected": [],
+    "reason": "The notice excludes both alternatives during construction."
+  },
+  {
+    "id": "en-test-012",
+    "text": "Elevator EL3534 has failed. A message on EL3537 says to use the north ramp for the station exit.",
+    "lift": "EL3534",
+    "expected": [],
+    "reason": "A posted message directs passengers to a ramp."
+  },
+  {
+    "id": "en-test-013",
+    "text": "Lift 153 is out for the weekend. For level access, our recommended alternative is lift 152 inside the rail terminal.",
+    "lift": "153",
+    "expected": [
+      "152"
+    ],
+    "reason": "The terminal lift is expressly recommended during the closure."
+  },
+  {
+    "id": "en-test-014",
+    "text": "Lift 79 is under repair. Please avoid lifts 73 and 75 until the smoke alarm test is over. Staff at the barrier can arrange onward travel.",
+    "lift": "79",
+    "expected": [],
+    "reason": "The warning covers both lifts in the list."
+  },
+  {
+    "id": "en-test-015",
+    "text": "Elevator EL14 is not working. The route through EL18 will be available only after the building reopens next month. Please follow the step-free path through the garden.",
+    "lift": "EL14",
+    "expected": [],
+    "reason": "The other elevator belongs to a future route."
+  },
+  {
+    "id": "en-test-016",
+    "text": "Elevator 1738 is down for the evening. To reach the tram, go up in elevator 1741 and come down in elevator 1750 on the far side of the bridge.",
+    "lift": "1738",
+    "expected": [
+      "1741",
+      "1750"
+    ],
+    "reason": "The crossing includes an ascent and a descent by elevator."
+  },
+  {
+    "id": "en-test-017",
+    "text": "Lift 76014 is out of service. For step-free travel to the platforms, change to lift 76018 at the ticket gates or lift 76022 by the taxi rank.",
+    "lift": "76014",
+    "expected": [
+      "76018",
+      "76022"
+    ],
+    "reason": "Each location offers a lift to the platforms."
+  },
+  {
+    "id": "en-test-018",
+    "text": "EL-803 is unavailable today. Board EL-808 from the platform, then change to EL-812 at the mezzanine for the coach terminal.",
+    "lift": "EL-803",
+    "expected": [
+      "EL-808",
+      "EL-812"
+    ],
+    "reason": "Both units are required for the transfer."
+  },
+  {
+    "id": "en-test-019",
+    "text": "Lift 568 is closed today. If lift 571 passes its safety check tomorrow, we will direct passengers there. Today’s accessible service departs from bus bay 16.",
+    "lift": "568",
+    "expected": [],
+    "reason": "The other lift is a conditional plan for tomorrow."
+  },
+  {
+    "id": "en-test-020",
+    "text": "Lift 4809 is closed for maintenance. Walk past escalator 4811, turn left and go down in lift 4806 to platform 11.",
+    "lift": "4809",
+    "expected": [
+      "4806"
+    ],
+    "reason": "The escalator is a landmark and the lift provides the descent."
+  },
+  {
+    "id": "en-test-021",
+    "text": "Elevator 2216 is out of service. For a step-free trip to the terminal, choose between elevators 2213 and 2218 on the lower level.",
+    "lift": "2216",
+    "expected": [
+      "2213",
+      "2218"
+    ],
+    "reason": "Both lower level elevators are offered as alternatives."
+  },
+  {
+    "id": "en-test-022",
+    "text": "Elevator 3905 is unavailable. Passengers for the express should ride one of the following elevators — 3909, 3912 or 3914.",
+    "lift": "3905",
+    "expected": [
+      "3909",
+      "3912",
+      "3914"
+    ],
+    "reason": "All three numbers belong to a choice of elevator rides."
+  },
+  {
+    "id": "en-test-023",
+    "text": "Elevator EL2704 is closed while a door is replaced. We suggest EL2709 or EL2713 for access to the outgoing trains.",
+    "lift": "EL2704",
+    "expected": [
+      "EL2709",
+      "EL2713"
+    ],
+    "reason": "Both alternatives are suggested for departure access."
+  },
+  {
+    "id": "en-test-024",
+    "text": "EL724 is temporarily disconnected. Riders who need a lift should go to EL721 at the end of the hall and ride it to the bus bays.",
+    "lift": "EL724",
+    "expected": [
+      "EL721"
+    ],
+    "reason": "The instruction refers back to the unit at the end of the hall."
+  },
+  {
+    "id": "en-test-025",
+    "text": "Elevator 802 is offline. Board elevator 807 at the ticket machines rather than elevator 806 at the car park.",
+    "lift": "802",
+    "expected": [
+      "807"
+    ],
+    "reason": "The instruction favors the ticket machine elevator and excludes the car park option."
+  },
+  {
+    "id": "en-test-026",
+    "text": "Lift 326 is unavailable at present. Please travel in lift 322 up to the crossing, then in lift 331 down to the eastbound side.",
+    "lift": "326",
+    "expected": [
+      "322",
+      "331"
+    ],
+    "reason": "Both lifts form part of the transfer across the tracks."
+  },
+  {
+    "id": "en-test-027",
+    "text": "Elevator 34812 is out of order. We hope to reopen elevator 34819 as an alternative by midday. Until we confirm that, please travel by tram 24.",
+    "lift": "34812",
+    "expected": [],
+    "reason": "The reopening is an expectation and the current advice is to ride the tram."
+  },
+  {
+    "id": "en-test-028",
+    "text": "Elevator 7835 has stopped working. Ignore the old signs that say “Take elevator 7839 to the trains.” The temporary route follows the riverside ramp.",
+    "lift": "7835",
+    "expected": [],
+    "reason": "The notice withdraws the posted instruction."
+  },
+  {
+    "id": "en-test-029",
+    "text": "Lift EL-57 is unavailable. Bypass EL-53 and ride EL-59 from the bookstore entrance to the main hall.",
+    "lift": "EL-57",
+    "expected": [
+      "EL-59"
+    ],
+    "reason": "The rider bypasses one unit and boards the other."
+  },
+  {
+    "id": "en-test-030",
+    "text": "Lift EL110 is closed for inspection. You may see staff riding EL112 during testing. The temporary passenger entrance is on the bridge.",
+    "lift": "EL110",
+    "expected": [],
+    "reason": "The second lift is mentioned only in connection with staff testing."
+  },
+  {
+    "id": "en-test-031",
+    "text": "Elevator 6854 is closed. Could elevator 6863 be a substitute? We are still checking and ask passengers to stay on the train for one more stop.",
+    "lift": "6854",
+    "expected": [],
+    "reason": "The other elevator appears only in an unanswered question."
+  },
+  {
+    "id": "en-test-032",
+    "text": "With EL-241 down, passengers heading to the lower platforms should board EL-239 in the atrium. Those going up to the street should board EL-248.",
+    "lift": "EL-241",
+    "expected": [
+      "EL-239",
+      "EL-248"
+    ],
+    "reason": "Both groups receive an instruction to board a working alternative."
+  },
+  {
+    "id": "en-test-033",
+    "text": "Elevator 2025 is down. The freight crew will be using elevator 2028 to bring in parts. Please follow the temporary walkway along the canal.",
+    "lift": "2025",
+    "expected": [],
+    "reason": "The crew uses the other elevator and passengers follow a walkway."
+  },
+  {
+    "id": "en-test-034",
+    "text": "Elevator EL-7845 remains closed. From the parking deck, please avoid the passage to EL-7840 and follow the sloping path to the tram stop.",
+    "lift": "EL-7845",
+    "expected": [],
+    "reason": "The rider is directed away from the passage to the elevator."
+  },
+  {
+    "id": "en-test-035",
+    "text": "While elevator 245 is being replaced, ride elevator 243 from the arcade to track 6.",
+    "lift": "245",
+    "expected": [
+      "243"
+    ],
+    "reason": "The arcade elevator is the recommended ride to the track."
+  },
+  {
+    "id": "en-test-036",
+    "text": "Lift EL456 is closed. The button for EL452 has been covered to prevent boarding. Staff will meet you at the ticket desk for a shuttle transfer.",
+    "lift": "EL456",
+    "expected": [],
+    "reason": "Boarding the other lift is prevented and a shuttle is offered."
+  },
+  {
+    "id": "en-test-037",
+    "text": "EL-209 has been shut down. Once repairs to EL-207 are complete, we plan to recommend it for the transfer. Please ask for the connecting bus at stand 31 until then.",
+    "lift": "EL-209",
+    "expected": [],
+    "reason": "The alternative is a plan contingent on completion of repairs."
+  },
+  {
+    "id": "en-test-038",
+    "text": "EL-35 is awaiting repairs. For access to the platform, board the electric cart opposite EL-39 and stay on until the last stop.",
+    "lift": "EL-35",
+    "expected": [],
+    "reason": "The cart is the only equipment passengers are asked to board."
+  },
+  {
+    "id": "en-test-039",
+    "text": "Elevator EL852 is under repair. We advise riding EL857 as far as the covered crossing and continuing down in EL861 to track 9.",
+    "lift": "EL852",
+    "expected": [
+      "EL857",
+      "EL861"
+    ],
+    "reason": "The advice covers both segments of the transfer."
+  },
+  {
+    "id": "en-test-040",
+    "text": "Lift EL-657 is closed. For an accessible exit, please ride EL-652 instead of EL-659, which stops below street level.",
+    "lift": "EL-657",
+    "expected": [
+      "EL-652"
+    ],
+    "reason": "Only the lift that reaches the exit is recommended."
+  },
+  {
+    "id": "en-test-041",
+    "text": "Lift 86944 has been taken out of passenger service. A marshal stationed between lifts 86940 and 86951 can arrange a shuttle for you.",
+    "lift": "86944",
+    "expected": [],
+    "reason": "Two lift numbers identify a meeting point for shuttle assistance."
+  },
+  {
+    "id": "en-test-042",
+    "text": "Lift EL-69 has stopped working. Go up one level in EL-65, cross the glass walkway and descend in EL-71.",
+    "lift": "EL-69",
+    "expected": [
+      "EL-65",
+      "EL-71"
+    ],
+    "reason": "The walkway route includes rides in two units."
+  },
+  {
+    "id": "en-test-043",
+    "text": "EL-8903 is offline. For the station exit, ride EL-8907 to the arcade and continue outside on the level path beside EL-8911.",
+    "lift": "EL-8903",
+    "expected": [
+      "EL-8907"
+    ],
+    "reason": "The second code locates the path after the elevator ride."
+  },
+  {
+    "id": "en-test-044",
+    "text": "Elevator EL-5127 is closed. Please disregard earlier advice to use EL-5124. The accessible route now follows the new ramp from the cycle park.",
+    "lift": "EL-5127",
+    "expected": [],
+    "reason": "The earlier advice has been withdrawn."
+  },
+  {
+    "id": "en-test-045",
+    "text": "EL156 has been taken out of service. For step-free entry, please ride EL151 from the courtyard at 23 South Street.",
+    "lift": "EL156",
+    "expected": [
+      "EL151"
+    ],
+    "reason": "The courtyard unit is the recommended ride and the other number is an address."
+  },
+  {
+    "id": "en-test-046",
+    "text": "Elevator 52407 is temporarily closed. Go around the work area and ride elevator 52409 to the concourse. From there, transfer to elevator 52415 for the street.",
+    "lift": "52407",
+    "expected": [
+      "52409",
+      "52415"
+    ],
+    "reason": "The street route specifies two successive rides."
+  },
+  {
+    "id": "en-test-047",
+    "text": "EL940 is down. The shuttle picks up just beyond the doors marked “Elevators EL941 and EL942” on the ground floor.",
+    "lift": "EL940",
+    "expected": [],
+    "reason": "The sign identifies shuttle pickup and gives no direction to board either unit."
+  },
+  {
+    "id": "en-test-048",
+    "text": "EL-327 is out of service. Engineers are looking into whether passengers could ride EL-320 instead. For now, the accessible route begins at the ramp on the plaza.",
+    "lift": "EL-327",
+    "expected": [],
+    "reason": "The alternative remains under investigation."
+  }
+]

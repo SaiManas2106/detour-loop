@@ -1,0 +1,470 @@
+[
+  {
+    "id": "NY-EL123",
+    "station": "175 St",
+    "lift": "EL123",
+    "text": "Proceed to 176 St and Broadway. Then take a downtown Bx7, M5 or M100 (176 St and Broadway) to 168 St station, where A service is available. Take an A train to 168 St, then use elevators to exit station and take an uptown M5 (167 St and Broadway), uptown M100, or Riverdale-bound Bx7 (167 St and St Nicholas Av) to 175 St and Broadway. Proceed one block west to Ft Washington Av.",
+    "expected": [],
+    "reason": "The exit lift is unspecified. The two routes contain street and bus numbers."
+  },
+  {
+    "id": "NY-EL139",
+    "station": "168 St",
+    "lift": "EL139",
+    "text": "If you are on the street: Take an uptown Bx7 or M100 bus (St. Nicholas Av and 167 St) to 175 St. Proceed to Ft. Washington Av and 177 St for A service. \n\nIf you are on the mezzanine: Take an uptown A to 175 St. Use elevators to exit the station and proceed to Broadway and 176 St and take a downtown Bx7 or M100 bus to 168 St, or downtown M5 LTD bus to 167 St.\n",
+    "expected": [],
+    "reason": "The exit elevators are not numbered. Bus numbers and street names are unrelated."
+  },
+  {
+    "id": "NY-EL149",
+    "station": "Inwood-207 St",
+    "lift": "EL149",
+    "text": "If you are on the mezzanine: \nUse EL148 to exit the station and take a downtown Bx7 bus to 185 St and Broadway. Then, proceed west on 184 St to Overlook Terrace for 181 St A station. \nIf you are on the platform: \nTake a Downtown and Brooklyn-bound A to 181 St. Then, use elevators to exit the station and take an uptown Bx7 bus (185 St and Broadway) to 204 St and Broadway.",
+    "expected": [
+      "EL148"
+    ],
+    "reason": "A specific mezzanine exit precedes the bus connection. Other elevators remain unnamed."
+  },
+  {
+    "id": "NY-EL183",
+    "station": "Gun Hill Rd",
+    "lift": "EL183",
+    "text": "If you are on the street: \nTake an uptown 2 or 5 to 233 St and use elevators to transfer to a downtown 2 or 5. \nOr, take a Clasons Point-bound Bx39 bus (White Plains Rd and Gun Hill Rd) to Pelham \nPkwy 2/5 station (White Plains Rd and Pelham Pkwy). \nIf you are on the platform: \nTake a downtown 2 or 5 to Pelham Pkwy.\nThen either: \nUse elevators to transfer to an uptown 2 or 5 to Gun Hill Rd. \nOr, \nUse elevators to exit the station and take Wakefield-bound Bx39 bus (White Plains Rd \nand Pelham Pkwy) to Gun Hill Rd station (White Plains Rd and E Gun Hill Rd).",
+    "expected": [],
+    "reason": "The multiple alternative journeys refer to lifts in general terms."
+  },
+  {
+    "id": "NY-EL193",
+    "station": "233 St",
+    "lift": "EL193",
+    "text": "If you are on the mezzanine: \nUse the elevator at the other end of the mezzanine to take a downtown 2 or 5 to Gun \nHill Rd. Use elevators to transfer to an uptown 2 or 5. \nOr, exit the station and take a Wakefield-bound Bx39 bus (E Gun Hill Rd and White \nPlains Rd) to 233 St and White Plains Rd. \nIf you are on the platform:\nTake an uptown 2 to 241 St. Remain on the train or wait at the platform for the next \ndowntown 2 to 233 St.",
+    "expected": [],
+    "reason": "A lift is identified by its position, without a number."
+  },
+  {
+    "id": "NY-EL197",
+    "station": "Hunts Point Av",
+    "lift": "EL197",
+    "text": "If you are on the mezzanine: \nTake a Bronx-bound 6 to Pelham Bay Park. Remain on the train or wait at the platform \nfor a Manhattan-bound 6. \nOr, exit through the faregate and use the elevator to exit the station. Then take a \nRiverbank Pk-bound Bx19 bus (Southern Blvd and E 163 St) to E 149 St and Melrose Av \nfor 3 Av-149 St 2/5 station. \nFor 6 service, take a Manhattan-bound 5 to 125 St and transfer to the 6 across the \nplatform. \nIf you are on the platform: \nTake a Manhattan-bound 6 to 125 St.\nThen either: \nUse elevators to transfer to a Bronx-bound 6 to Hunts Pt Av. \nOr, \nUse elevators to exit the 125 St station and take a Hub-Bound M125 bus to Bergen Ave \nand E 149 St. Transfer to a Botanical Garden-bound Bx19 to Southern Boulevard at \nHunts Pt Av.",
+    "expected": [],
+    "reason": "The exit and transfer lifts are not numbered."
+  },
+  {
+    "id": "NY-EL206",
+    "station": "Grand Central-42 St",
+    "lift": "EL206",
+    "text": "If you are on the mezzanine: Use elevator to take a downtown 6 to Bleecker St. Use elevators to transfer to uptown 6. Or, take a downtown 6 to 23rd St.  Exit faregate and use elevator to exit station.  Cross street, use elevator and enter faregate to take an uptown 6.  If you are on the platform: Take an uptown 6 to 51 St then either: Use elevators to transfer to a downtown 6 to Grand Central-42 St. Or, take an M101 LTD, M102, or M103 bus (corner of Lexington Av and 50 St) to Lexington Av/42 St. Grand Central-42 St is one block north.",
+    "expected": [],
+    "reason": "The multiple elevator steps are all unnumbered."
+  },
+  {
+    "id": "NY-EL209",
+    "station": "34 St-Herald Sq",
+    "lift": "EL209",
+    "text": "If you are on the mezzanine: Take an uptown B, D, F or M to 47-50 Sts-Rockefeller Ctr and use elevators to transfer to a downtown B, D, F or M. Or, take a northbound M5 or M7 bus to 50 St. Transfer to a downtown B, D, F or M at 47-50 Sts-Rockefeller Ctr. If you are on the platform:  Take a downtown B, D, F or M to W 4 St-Washington Sq then either: Use elevators to transfer to an uptown B, D, F or M to 34 St-Herald Sq. Or, exit station and take a northbound M55 bus (6 Av and W 3 St) to 34 St-Herald Sq.",
+    "expected": [],
+    "reason": "The station and bus numbers are unrelated to the unnamed transfer lifts."
+  },
+  {
+    "id": "NY-EL231X",
+    "station": "Times Sq-42 St",
+    "lift": "EL231X",
+    "text": "If you are on the street: \nUse  EL619 at the NW corner of 43 St and Broadway. \n\nIf you are on the mezzanine:\nFollow signs to exit at 43 St and Broadway and use EL619.",
+    "expected": [
+      "EL619"
+    ],
+    "reason": "Both entry and exit paths refer to the same lift."
+  },
+  {
+    "id": "NY-EL238",
+    "station": "66 St-Lincoln Center",
+    "lift": "EL238",
+    "text": "If you are on the street, either:\nCross Broadway and take an uptown 1 train to 72 St. Then, use elevators to transfer to a downtown 1 train. \nOr, take an uptown M5/M5 LTD, M7, or M104 bus (66 & Broadway) to 72 St. Enter the 72 St 1/2/3 station at Broadway and 72 St for uptown 1 service. \n\nIf you are on the mezzanine/platform:\nUse a Help Point or ask a Station Agent to re-enter the station via the AutoGate. Take a downtown 1 to the 59 St-Columbus Circle A/B/C/D/1 station and use elevators to transfer to an uptown 1 to 66 St. ",
+    "expected": [],
+    "reason": "Street numbers and numbered services appear beside generic lift directions."
+  },
+  {
+    "id": "NY-EL317",
+    "station": "Borough Hall",
+    "lift": "EL317",
+    "text": "If you are on the street: \nTravel to the northeast corner of Court St and Joralemon St. Use elevator EL773 to enter the Borough Hall station for 2/3/4/5 service.\n\nIf you are on the mezzanine: \nUse the Manhattan-bound 2/3 platform to access the Manhattan-bound 4/5 platform. Use elevators to exit the station.",
+    "expected": [
+      "EL773"
+    ],
+    "reason": "The street entry names a lift. The exit instruction does not identify one."
+  },
+  {
+    "id": "NY-EL318",
+    "station": "Borough Hall",
+    "lift": "EL318",
+    "text": "If you are on the mezzanine:\nSee agent to exit the station and proceed to the northeast corner of Court St and Joralemon St. Use elevator EL-773 to re-enter the Borough Hall station. \nFor Manhattan-bound 2/3 service: use the Manhattan-bound 4/5 platform and follow signage to the Manhattan-bound 2/3. \nFor Brooklyn-bound 2/3 service: take a Manhattan-bound 2 or 3 to Fulton St and transfer cross-platform to a Brooklyn-bound 2 or 3.\n\nIf you are on the Manhattan-bound 2/3 platform: \nFollow signage towards the Manhattan-bound 4/5 platform and use elevators to exit the station. \n\nIf you are on the Brooklyn-bound 2/3 platform: \nTake a New Lots Av-bound 3 or Flatbush Av-Brooklyn College-bound 2 to Hoyt St. Exit the station and proceed west along Fulton St to Court St. ",
+    "expected": [
+      "EL773"
+    ],
+    "reason": "Re-entry after contacting an agent specifies an equipment ID."
+  },
+  {
+    "id": "NY-EL323",
+    "station": "Crown Hts-Utica Av",
+    "lift": "EL323",
+    "text": "Both elevators at this station are out of service for replacement. \n\nIf you are on the Manhattan-bound platform: Take a Manhattan-bound 3 to Eastern Pkwy. Proceed north along Washington Av to St. Johns Pl and take a Crown Heights-bound B45 bus to St. Johns Pl/Utica Av. Proceed south along Utica Av to Eastern Pkwy. \n\nIf you are on the New Lots Av-bound platform: See conductor in accessible boarding area for assistance. Take a Manhattan-bound 4 to Atlantic Av-Barclays Ctr and then take a New Lots Av-bound 3 or a Flatbush Av-bound 2 to Eastern Pkwy. Proceed north along Washington Av to St. Johns Pl and take a Crown Heights-bound B45 bus to St. Johns Pl/Utica Av. Proceed south along Utica Av to Eastern Pkwy. ",
+    "expected": [],
+    "reason": "A warning refers to two elevators without equipment numbers."
+  },
+  {
+    "id": "NY-EL325",
+    "station": "Canal St",
+    "lift": "EL325",
+    "text": "If you are on the street: Take a downtown M55 bus (Broadway and Walker St) to Warren St. Then proceed east to Brooklyn Bridge-City Hall 4/5/6 station. If you are at the platform:  Contact a station agent to re-enter through the faregate and take a downtown 6 to Brooklyn Bridge-City Hall. Then use elevators to transfer to an uptown 6 to Canal St.",
+    "expected": [],
+    "reason": "Station transfer directions include no equipment identifier."
+  },
+  {
+    "id": "NY-EL370",
+    "station": "DeKalb Av",
+    "lift": "EL370",
+    "text": "If you are on the street: \nFor Bay Ridge-95 St-bound R service:\nTake a Downtown Brooklyn-bound B41, B45, B67 bus to Livingston St & Jay St. Proceed north along Jay St and enter the Jay St – MetroTech station for Bay Ridge-95 St-bound R.\nAlternatively, proceed to Nevins St and Livingston St and take a Canarsie-bound B103 bus to 4 Av / Dean St. Enter the Atlantic Av-Barclays Center station via EL301 and take a Bay Ridge-95 St-bound R. \nFor Brighton Beach/Coney Island B/Q service: \nTake a Downtown Brooklyn-bound B41, B45, B67 bus to Livingston St & Jay St. Proceed north along Jay St and enter the Jay St – MetroTech station. Take a Bay Ridge – 95 St-bound R to DeKalb Av and transfer cross platform for onward B, Q service.\n\nFor northbound service:\nFor Manhattan-bound B: \nTake a Downtown Brooklyn-bound B41, B45, B67 bus to Livingston St & Jay St. Proceed north along Jay St and enter the Jay St – MetroTech station. Take a Bay Ridge – 95 St-bound R to DeKalb Av and transfer to a Brighton Beach-bound B or Coney Island-bound Q. Transfer at Atlantic Av to a Manhattan-bound B or Q. \n\nFor Manhattan-bound R/Q: \nTake a Downtown Brooklyn-bound B41, B45, B67 bus to Livingston St & Jay St. Proceed north along Jay St and enter the Jay St – MetroTech station for Manhattan-bound R. Transfer at 14 St – Union Sq for onward Q service. \n\nIf you are on the mezzanine: Take a Bay Riddge-95 St-bound R to Atlantic Av-Barclays Ctr. Exit the station and proceed north along 4 Av and then north along Flatbush Av to DeKalb Av. ",
+    "expected": [
+      "EL301"
+    ],
+    "reason": "One alternative bus connection includes a numbered entrance lift at a different station."
+  },
+  {
+    "id": "NY-EL389",
+    "station": "59 St",
+    "lift": "EL389",
+    "text": "If you are on the mezzanine: Exit through the faregate and use elevator to exit the station, then either: For Coney Island-bound N, take a Kings Plaza-bound B9 bus (60 St and 4 Av) to 8 Av for 8 Av N station. Or for 86 St R station, take a Bay Ridge-bound B37 bus (3 Av and 61 St) to 86 St. If you are on the platform: Take a Bay Ridge-bound R to 86 St and transfer across the platform to a Manhattan-bound R to 59 St. Or, take a Coney Island-bound N to 8 Av and use elevators to transfer to a Manhattan-bound N to 59 St.",
+    "expected": [],
+    "reason": "The exit and direction change do not name a particular lift."
+  },
+  {
+    "id": "NY-EL398",
+    "station": "Myrtle-Wyckoff Avs",
+    "lift": "EL398",
+    "text": "If you are on the mezzanine: Use the elevator at the other end of the corridor to exit the station, then either: To Middle Village-Metropolitan Av, take a Flushing-bound Q58 bus (Palmetto St between Myrtle Av and St. Nicholas Av) to Fresh Pond Rd and Bleecker St. Then transfer to a Jamaica-bound Q54 bus to Middle Village-Metropolitan Av M Station. Or, to Manhattan, take a Downtown-bound B54 bus (Myrtle Av) to Broadway. Then transfer to a Williamsburg-bound B46 bus to Flushing Av J/M Station. If you are on the platform: Take a Manhattan-bound M to Flushing Av. Then use the elevator to exit the station and take a Kings Plaza-bound B46 bus to Myrtle Av and transfer to a Ridgewood-bound B54 bus to Myrtle-Wyckoff Avs.",
+    "expected": [],
+    "reason": "The lift at the opposite end of the corridor has no explicit ID."
+  },
+  {
+    "id": "NY-EL407",
+    "station": "21 St-Queensbridge",
+    "lift": "EL407",
+    "text": "If you are on the mezzanine: \nTake a Manhattan-bound train to Roosevelt Island and transfer to a Forest Hills-bound M (Jamaica-bound F Nights, Weekends). \n\nIf you are on the platform: \nWeekdays from 6 AM to 9:30 pm: Take a Forest Hills-bound M to Northern Blvd and transfer to a Manhattan-bound M to 21 St - Queensbridge. \nNights and Weekends: Take a Jamaica-bound F to Jackson Hts-Roosevelt Av and transfer to a Manhattan-bound F to 21 St - Queensbridge.",
+    "expected": [],
+    "reason": "Time-of-day restrictions and station transfers do not name a lift."
+  },
+  {
+    "id": "NY-EL421",
+    "station": "Jackson Hts-Roosevelt Av",
+    "lift": "EL421",
+    "text": "For Manhattan-bound E/F/M/R service from the mezzanine: Take a Queens-bound E/F/M/R to Forest Hills-71 Av and then transfer to a Manhattan-bound E/F/M/R. \n\nOr, take a Manhattan-bound 7 to Queensboro Plaza and proceed east along Queens Plaza S to the Queens Plaza E/F/R station. \n\nTo exit the platform: Take a Manhattan-bound E/F/R to Queens Plaza and then transfer to a Queens-bound E/F/R to Jackson Hts-Roosevelt Av. ",
+    "expected": [],
+    "reason": "The paths specify lines and platforms, with no named elevator."
+  },
+  {
+    "id": "NY-EL426",
+    "station": "Junction Blvd",
+    "lift": "EL426",
+    "text": "If you are on the overpass: Take a Flushing-bound 7 to Flushing-Main St. Transfer on the same level to a Manhattan-bound 7 to Junction Blvd. If you are on the platform: Take a Manhattan-bound 7 to 74 St-Broadway, then either: Use elevators to transfer to a Flushing-bound 7 to Junction Blvd. Or, use elevators to exit the station and take an East Elmhurst-bound Q49 bus (74 St and Roosevelt Av) to 92 St and Astoria Blvd. Transfer to a Rego Park-bound Q72 bus to Roosevelt Av and Junction Blvd.",
+    "expected": [],
+    "reason": "Transfer and exit lifts are generic. The bus and street numbers are not equipment."
+  },
+  {
+    "id": "NY-EL434",
+    "station": "Kew Gardens-Union Tpke",
+    "lift": "EL434",
+    "text": "If you are on the street:  Take a East Midtown-bound Q60 (Queens Blvd/Union Tpke) to Queens Blvd and 108 St for the Forest Hills-71st Av E/F/M/R Station.  If you are on the mezzanine:  See a station agent to re-enter faregate and use elevator to take a Manhattan-bound E or F to Forest Hills 71 Av and then use elevators to exit station and take a South Jamaica-bound Q60 (Queens Blvd/71 Av) to Union Tpke.",
+    "expected": [],
+    "reason": "Rail access and exit steps use unnamed lifts."
+  },
+  {
+    "id": "NY-EL480",
+    "station": "Beach 67 St",
+    "lift": "EL480",
+    "text": "If you are on the street:  \nTake a Far Rockway Mott Av-bound Q22 bus (SW corner of Beach Channel Dr and 69 St) to Beach 21 St Terminal. Then, follow Beach 21 St to Mott Av for the Far Rockaway-Mott Av A station.  \nOr, take an Elmhurst-bound Q52-SBS bus (Rockaway Beach Blvd and Beach 67 St) to 157 St and Cross Bay Blvd. Then, travel to 159 Ave and 103 St for the Howard Beach/JFK Airport A station.  \n\nIf you are on the mezzanine:  \nUse EL481 to take a Far Rockaway-Mott Av-bound A train to Far Rockaway-Mott Av. Use the elevator to exit the station and take a Roxbury-bound Q22 bus (Mott Av and Beach 21 St) to Beach Channel Dr and Beach 67 St.  \n\nIf you are on the platform:  \nTake an A train to Howard Beach-JFK Airport.  \nThen, either:  \nUse elevators to exit the station and take an Arverne-bound Q52-SBS bus (SW corner of 157 Ave and Cross Bay Blvd) to Rockaway Beach Blvd and Beach 67 St.  \nOr,  \nUse elevators to transfer to a Far Rockaway-bound A train to Far Rockaway-Mott Av. Then, Use the elevator to exit the station and take a Roxbury-bound Q22 bus (Mott Av and Beach 21 St) to Beach Channel Dr and Beach 67 St.",
+    "expected": [
+      "EL481"
+    ],
+    "reason": "Only the mezzanine option identifies a specific lift."
+  },
+  {
+    "id": "NY-EL481",
+    "station": "Beach 67 St",
+    "lift": "EL481",
+    "text": "If you are on the mezzanine:  \nUse EL480 to exit the station. Then, take a Far Rockway Mott Av-bound Q22 bus (SW corner of Beach Channel Dr and 69 St) to Beach 21 St Terminal.",
+    "expected": [
+      "EL480"
+    ],
+    "reason": "A named exit lift precedes the bus step."
+  },
+  {
+    "id": "NY-EL487",
+    "station": "Rockaway Blvd",
+    "lift": "EL487",
+    "text": "If you are on the street: Proceed east to the SW corner of Liberty Av & 95 St and take a Jamaica Parsons-Hillside-bound Q112 bus to Lefferts Blvd for the Ozone Park-Lefferts Blvd A station. Then, take a Manhattan-bound A. For The Rockaways and Howard Beach-JFK Airport, transfer at Euclid Av for a Far Rockaway-Mott Av or Rockaway Park-Beach 116 St-bound A.  \n\nIf you are on the mezzanine: Take an Ozone Park-Lefferts Blvd A to Ozone Park-Lefferts Blvd. Then, transfer to an East New York-bound Q112 bus to Cross Bay Blvd/Liberty Av.  \n\nIf you are on the platform:  To exit the station, take a Manhattan-bound A to Euclid Av and transfer to an Ozone Park-Lefferts Blvd-bound A to Ozone Park-Lefferts Blvd. Then, transfer to an East New York-bound Q112 bus to Cross Bay Blvd/Liberty Av.  For The Rockaways and Howard Beach-JFK Airport, transfer at Euclid Av A/C to a Far Rockaway-Mott Av or Rockaway Park-Beach 116 St-bound A.  ",
+    "expected": [],
+    "reason": "Several bus numbers and street names occur without a specific lift."
+  },
+  {
+    "id": "NY-EL509",
+    "station": "Tremont Av",
+    "lift": "EL509",
+    "text": "If you are on the street: take a Riverdale-bound Bx1 or Kingsbridge Heights-bound Bx2 (Grand Concourse and E Tremont Ave) to Grand Concourse and E Kingsbridge Rd. Proceed to Kingsbridge Rd station. \n\nIf you are on the mezzanine: use EL511 to take a Bedford Prk Blvd-bound B or Norwood-205 St-bound D to Kingsbridge Rd. Then, use elevators to exit the station and take a Mott Haven-bound Bx1 or Bx2 (Grand Concourse and E Kingsbridge Rd) to E Tremont Ave.\n",
+    "expected": [
+      "EL511"
+    ],
+    "reason": "The mezzanine direction names an access lift before a rail transfer."
+  },
+  {
+    "id": "NY-EL510",
+    "station": "Tremont Av",
+    "lift": "EL510",
+    "text": "If you are on the mezzanine: use EL511 and take a Bedford Prk Blvd-bound B or Norwood-205 St-bound D to Kingsbridge Rd. Then, use elevators in the station to transfer to a Manhattan-bound B or D. ",
+    "expected": [
+      "EL511"
+    ],
+    "reason": "The first lift is explicit. The final transfer is generic."
+  },
+  {
+    "id": "NY-EL511",
+    "station": "Tremont Av",
+    "lift": "EL511",
+    "text": "If you are on the mezzanine: use EL510 and take a Manhattan-bound B or D train to 161 St-Yankee Stadium. Then, use elevators in the station to transfer to a Bedford Prk Blvd-bound B or Norwood-205 St-bound D. \n\nIf you are on the platform: take a Bedford Prk Blvd-bound B or Norwood-205 St-bound D to Kingsbridge Rd. Then, use elevators in the station to transfer to a Manhattan-bound B or D train to Tremont Av. \n",
+    "expected": [
+      "EL510"
+    ],
+    "reason": "The departure step names one lift before rail service changes."
+  },
+  {
+    "id": "NY-EL517",
+    "station": "181 St",
+    "lift": "EL517",
+    "text": "If you’re on the platform: \nTake an Inwood-207 St-bound A to Inwood-207 St. Then, stay on the train or transfer across the platform for the next Downtown and Brooklyn-bound A to 181st St. \nIf you’re on the mezzanine: \nUse EL518 to take a Downtown and Brooklyn-bound A to 175 St. Then, transfer across the platform to an Inwood-207 St-bound A.",
+    "expected": [
+      "EL518"
+    ],
+    "reason": "A lift is named on the mezzanine route for a change of direction."
+  },
+  {
+    "id": "NY-EL518",
+    "station": "181 St",
+    "lift": "EL518",
+    "text": "If you’re on the platform: \nTake a Downtown and Brooklyn-bound A to 175 St. Then, transfer across the platform to an Inwood-207 St-bound A. \nIf you’re on the mezzanine:\nUse EL517 to take an Inwood-207 St-bound A to Inwood-207 St. Then, stay on the train or transfer across the platform for the next Downtown and Brooklyn-bound A to 181st St. ",
+    "expected": [
+      "EL517"
+    ],
+    "reason": "The mezzanine route identifies the lift toward the terminal."
+  },
+  {
+    "id": "NY-EL619",
+    "station": "Times Sq-42 St",
+    "lift": "EL619",
+    "text": "If you are on the street, use elevator 231X at the southeast corner of 7 Ave & 42 St. If you are on the mezzanine, follow signs to exit at 7 Ave & 42 St and use elevator 231X.",
+    "expected": [
+      "EL231X"
+    ],
+    "reason": "The unprefixed equipment suffix resolves to EL231X in this station inventory."
+  },
+  {
+    "id": "NY-EL721",
+    "station": "Fulton St",
+    "lift": "EL721",
+    "text": "If you are on the 2/3 mezzanine: To transfer, exit station at Fulton St and William St. For A/C or J/Z, proceed to elevator entrance at the corner of Nassau St. For 4/5, use entrance at Fulton St and Broadway. If you are on the A/C platform: To transfer to 2/3, exit station and proceed to the southwest corner of William St and Fulton St to re-enter the station.  To exit to street, proceed through the faregate and use the elevator on the same level to exit station.",
+    "expected": [],
+    "reason": "Entrances are identified by location and level only."
+  },
+  {
+    "id": "NY-EL731",
+    "station": "South Ferry",
+    "lift": "EL731",
+    "text": "If you are on the mezzanine: Exit faregate and use elevator to exit station. Take an uptown M55 (State St & Whitehall St) to Church and Vesey St.  Use elevators in Oculus to reach WTC Cortlandt St 1 Station. If you are on the platform: Take an uptown 1 to Chambers St. Then use elevators to exit the station and take a downtown M20 bus (Chambers St and Hudson St) to South Ferry.",
+    "expected": [],
+    "reason": "Exit and station access lifts are generic. The numerical references are routes."
+  },
+  {
+    "id": "NY-EL741",
+    "station": "62 St",
+    "lift": "EL741",
+    "text": "If you are on the mezzanine: Use elevators to take a Coney Island-bound N train to Coney Island-Stillwell Av. If you are on the platform: Take a Coney Island-bound D  to Coney Island-Stillwell Av. Then either: Stay on train or transfer across the platform for a Manhattan-bound D. Or, use elevator at other end of passageway to access N platform and exit station using ramp.  Then take a Windsor Terrace-bound B68 (Stillwell Terminal) to Avenue M.  Then, transfer to a Shore Road bound B9 (Avenue M and Coney Island Avenue) to 60th Street and New Utrecht Av.",
+    "expected": [],
+    "reason": "A lift is described by where it is in the passageway. No ID is supplied."
+  },
+  {
+    "id": "NY-EL752",
+    "station": "8th Ave",
+    "lift": "EL752",
+    "text": "If you are on the street: \n\nUse EL753 to take a Manhattan-bound N to 59 St. Then, use elevators to transfer to a Coney Island-bound N.  \n\nIf you are on the platform: \n\nTake a Coney Island-bound N to New Utrecht and use elevators to transfer to a Manhattan-bound N.  ",
+    "expected": [
+      "EL753"
+    ],
+    "reason": "Access from the street uses one specific lift before a direction change."
+  },
+  {
+    "id": "NY-EL753",
+    "station": "8th Ave",
+    "lift": "EL753",
+    "text": "If you are on the street: Use EL752 to take a Coney Island-bound N to New Utrecht station. Then, use elevators to transfer to a Manhattan-bound N.  \nIf you are on the platform: Take a Manhattan-bound N to 59 St and use elevators to transfer to Coney Island-bound N.",
+    "expected": [
+      "EL752"
+    ],
+    "reason": "The street route specifies a departure lift. Remaining transfers are generic."
+  },
+  {
+    "id": "NY-EL755",
+    "station": "Eastern Pkwy-Brooklyn Museum",
+    "lift": "EL755",
+    "text": "If you are on the street: Take a Downtown Brooklyn-bound B41 bus (Flatbush Av and Grand Army Plaza) to Pacific St for 2/3 service at Atlantic Av-Barclays Ctr station. If you are on the mezzanine: See a station agent to re-enter through the faregate and use elevator to take a Manhattan-bound 2 or 3 to Atlantic Av-Barclays Ctr. Exit the station into the LIRR concourse and take the elevator to street. Then, take a Kings Plaza-bound B41 or B41 LTD bus (Flatbush Av and Atlantic Av) to Flatbush Av and Grand Army Plaza.",
+    "expected": [],
+    "reason": "Unnumbered lifts serve rail access and exit. Other numbers describe trains and a bus."
+  },
+  {
+    "id": "NY-EL760",
+    "station": "Kings Hwy",
+    "lift": "EL760",
+    "text": "If you are on the street: Take a Coney Island-bound Q to Coney Island-Stillwell Av and transfer on the same platform to a Manhattan-bound Q. Or, take a westbound B82 bus or B82 SBS to Bay Pkwy D station and use the elevator for subway service. \n\nIf you are on the platform: Take a Manhattan-bound B or Q to Church Av and use elevators to transfer to a Coney Island-bound B or Q to Kings Hwy. At Kings Hwy, transfer to a Coney Island-bound B82 bus or B82 SBS to E 16 St.\n",
+    "expected": [],
+    "reason": "The station access lift is not identified. Numerals identify buses and a street."
+  },
+  {
+    "id": "NY-EL763",
+    "station": "Greenpoint Av",
+    "lift": "EL763",
+    "text": "If you are on the street:  \n\nTake a Long Island City-bound B62 bus (Manhattan Av and Greenpoint Av) to Jackson Av and Thomson Av and proceed to Court Sq station.  \n\nOr, \n\nTake a Downtown Brooklyn-bound B62 bus (Manhattan Av and Greenpoint Av) to Jay St and Willoughby St for Jay St - MetroTech A/C/F/R station. Then, use elevators to take a Coney Island-bound F to Church Av F/G station. \n\nIf you are on the mezzanine:  \n\nSee a station agent to re-enter through the faregate and use elevator to take a Queens-bound G to Court Sq. Then, stay on train or transfer across the platform for a Brooklyn -bound G to Greenpoint Av.\n\n\n<a href=\"https://new.mta.info/document/143426\" target=\"_blank\" rel=\"noopener noreferrer\">See alternatives during modernization work.</a>\n",
+    "expected": [],
+    "reason": "The equipment is unnamed. The number in the linked document address is not a lift."
+  },
+  {
+    "id": "NY-EL771",
+    "station": "Livonia Av",
+    "lift": "EL771",
+    "text": "If you are on the street: For southbound service to Canarsie-Rockaway Pkwy, exit the station and proceed to  Rockaway Av/Livonia Av. Take a Canarsie-bound B60 to Rockaway Pkwy/Farragut Road. Proceed down Rockaway Pkwy to the Canarsie-Rockaway Pkwy L station. For northbound service to Manhattan, exit the station and proceed to Rockaway Av/Livonia Av. Take a Williamsburg Bridge Plaza-bound B60 to Wilson Av/Decatur St. Proceed down Wilson Av to the Wilson Av L station. OR Exit the station and proceed to Pennsylvania Av/Livonia Av. Take a Ridgewood-bound B20 to Decatur St/Wilson Av. Proceed along Wilson Av to the Wilson Av L station. If you are on the passageway: Go back to the Manhattan-bound platform using EL772 and take a Manhattan-bound L to Wilson Ave. Exit the station and proceed to Wilson Av/Cooper St. Take a Canarsie-bound B60 to Rockaway Av/Livonia Av to Rockaway Av/Livonia Av. Proceed to the Livonia Av L station. OR Exit the station and proceed to Wilson Av/Schaefer St. Take a Spring Creek-bound B20 to Pennsylvania Av/Livonia Av. Proceed to the Livonia Av L station. If you are on the platform: Take a Canarsie-Rockaway Pkwy-bound L to Canarsie-Rockaway Pkwy. Exit the station and proceed to Rockaway Pkwy/Glenwood Rd. Take a Williamsburg Bridge Plaza-bound B60 to Rockaway Av/Livonia Av. Proceed to the Livonia Av L station.",
+    "expected": [
+      "EL772"
+    ],
+    "reason": "The passageway instruction identifies a platform lift. Bus identifiers are excluded."
+  },
+  {
+    "id": "NY-EL773",
+    "station": "Borough Hall",
+    "lift": "EL773",
+    "text": "If you are on the street: \nTravel north along Court St to elevator EL317 to enter the Borough Hall station and proceed to the Manhattan-bound 2/3 platform. Follow signage to the Manhattan-bound 4/5 platform. Use elevators to transfer to Crown Heights-Utica Av-bound 4 and Flatbush Av-Brooklyn College-bound 5. \n\nIf you are on the mezzanine level:  \nUse the Manhattan-bound 4/5 platform to access the Manhattan-bound 2/3 platform. Use elevators to exit the station. ",
+    "expected": [
+      "EL317"
+    ],
+    "reason": "The street instruction points toward a specific entrance lift."
+  },
+  {
+    "id": "NY-EL776",
+    "station": "Lorimer St",
+    "lift": "EL776",
+    "text": "The closest accessible L station is Bedford Av. Travel west on Metropolitan Av to Meeker Av. Take Meeker Av to North 7 St and travel four blocks west to Bedford Av. The elevator (EL359) is located at the NE corner. \nOr, for Canarsie-bound service, take a Rego Park-bound Q59 bus (Metropolitan Av and Rodney St) to Grand St and Bushwick Av. Elevator access to Canarsie-bound service at Grand St L (EL786) is located on the NE corner, elevator access (EL785) to Manhattan-bound L is located on the NW corner. \nIf you are on the mezzanine: \nTake a Manhattan-bound L to Bedford Av and use the elevators to exit the station. Travel east on North 7 St to Meeker Av. Take Meeker Av to Metropolitan Av, and Metropolitan Av to Lorimer St. \nOr, take a Canarsie-bound L to Grand St and use the elevator to exit the station. Then, take a Williamsburg-bound Q59 bus (north side of Grand St west of Bushwick Av) to Metropolitan Av and Macri Sq.",
+    "expected": [
+      "EL359",
+      "EL786",
+      "EL785"
+    ],
+    "reason": "Three location descriptions identify lifts for the alternative stations and directions. These are contextual options."
+  },
+  {
+    "id": "NY-EL777",
+    "station": "Lorimer St",
+    "lift": "EL777",
+    "text": "If you are on the mezzanine:\nTake a Canarsie-bound L to Grand St and use the elevator to exit the station. Cross Bushwick Av to use the elevator (EL785) for Manhattan-bound service. \nOr, exit the station and travel to Bedford Av (L). Travel west on Metropolitan Av to Meeker Av. Take Meeker Av to North 7 St and travel four blocks west to Bedford Av. Use elevator EL359 at the northeast corner to access Bedford Av (L) station. \nIf you are on the platform: \nTake a Manhattan-bound L to Bedford Av. \nThen either: \nTransfer across the platform to a Canarsie-bound L to Lorimer St. \nOr, exit the station and travel east on North 7 St to Meeker Av. Take Meeker Av to Metropolitan Av, and Metropolitan Av to Lorimer St.",
+    "expected": [
+      "EL785",
+      "EL359"
+    ],
+    "reason": "Separate routes identify two lift options to reach the desired direction."
+  },
+  {
+    "id": "NY-EL778",
+    "station": "Lorimer St",
+    "lift": "EL778",
+    "text": "If you are on the mezzanine:\nUse nearby elevator EL777 to take a Manhattan-bound L to Bedford Av and transfer across the platform for a Canarsie-bound L. \nOr, exit the station and take a Rego Park-bound Q59 bus (Metropolitan Av and Rodney St) to Grand St and Bushwick Av. Elevator access (EL786) to Canarsie-bound service at Grand St L is located on the NE corner. \nIf you are on the platform:\nTake a Canarsie-bound L to Grand St and use the elevator to exit the station. \nThen either: \nCross Bushwick Av to use the elevator (EL785) for Manhattan-bound service back to Lorimer St. \nOr, take a Williamsburg-bound Q59 bus (north side of Grand St west of Bushwick Av) to Metropolitan Av and Macri Sq.",
+    "expected": [
+      "EL777",
+      "EL786",
+      "EL785"
+    ],
+    "reason": "Departure, alternate access and the return direction involve three distinct lifts."
+  },
+  {
+    "id": "NY-EL779",
+    "station": "Metropolitan Av",
+    "lift": "EL779",
+    "text": "If you are on the street: \nTravel east on Metropolitan Av to Graham Av and take a Greenpoint-bound B43 bus to Manhattan Av and Greenpoint Av. Use the elevator (EL763) to access Greenpoint Av (G) station.\nOr, travel one block west to Lorimer St and take a Manhattan-bound L to Bedford Av. Then, transfer to a Long Island City-bound B62 bus (Bedford Av and North 5 St) to Manhattan Av and Greenpoint Av. Use the elevator (EL763) to access Greenpoint Av (G) station. \nIf you are in the mezzanine: \nTake a Court Sq-bound G to Greenpoint Av. Then, exit the station and take a Lefferts Gardens-bound B43 bus (Manhattan Av and Calyer St) to Graham Av and Metropolitan Av. Travel west on Metropolitan Av to Union Av.",
+    "expected": [
+      "EL763"
+    ],
+    "reason": "Two different bus journeys end at the same named entrance lift."
+  },
+  {
+    "id": "NY-EL780",
+    "station": "Metropolitan Av",
+    "lift": "EL780",
+    "text": "If you are on the mezzanine: \nUse elevator EL779 to exit the station. Then, either: \nTravel east on Metropolitan Av to Graham Av and take a Greenpoint-bound B43 bus to Manhattan Av and Greenpoint Av. Use the elevator (EL763) to access Greenpoint Av (G) station.\nOr, travel one block west to Lorimer St and take a Manhattan-bound L to Bedford Av. Then, transfer to a Long Island City-bound B62 bus (Bedford Av and North 5 St) to Manhattan Av and Greenpoint Av. Use the elevator (EL763) to access Greenpoint Av (G) station. \nIf you are on the platform: \nTake a Court Sq-bound G to Greenpoint Av. \nThen, either: \nTransfer to a Church Av-bound G back to Metropolitan Av and use elevators to exit the station. \nOr, use elevators to exit the station and take a Lefferts Gardens-bound B43 bus (Manhattan Av and Calyer St) to Graham Av and Metropolitan Av. Travel west on Metropolitan Av to Union Av.",
+    "expected": [
+      "EL779",
+      "EL763"
+    ],
+    "reason": "The initial exit and later station entrance use different lifts."
+  },
+  {
+    "id": "NY-EL781",
+    "station": "Metropolitan Av",
+    "lift": "EL781",
+    "text": "If you are on the mezzanine: \nUse nearby elevator EL780 to take a Court Sq-bound G to Greenpoint Av. Use elevators to transfer to a Church Av-bound G. \nIf you are on the platform: \nTake a Church Av-bound G to 7 Av station. Then, use elevators to transfer to a Court Sq-bound G back to Metropolitan Av station.\n",
+    "expected": [
+      "EL780"
+    ],
+    "reason": "The first platform change specifies a lift. Generic exit elevators are excluded."
+  },
+  {
+    "id": "NY-EL785",
+    "station": "Grand St",
+    "lift": "EL785",
+    "text": "If you’re on the street:  \nCross the Bushwick Ave and use EL786 to take a Canarsie-bound L train to Myrtle-Wyckoff station. Then, transfer across the platform for a Manhattan-bound L train.  \nOr, \nTake a Williamsburg-bound Q59 bus (Grand St & Bushwick Av) to N 5 St. Then, proceed two blocks north and 2 blocks west to Bedford Av L station for service in both directions. \n\nIf you’re on the platform: \nTake a Manhattan-bound L train to Bedford Av station. Then, transfer across the platform to a Canarsie-bound L train to Grand St.",
+    "expected": [
+      "EL786"
+    ],
+    "reason": "A specific lift serves the direction-change route before transfer."
+  },
+  {
+    "id": "NY-EL786",
+    "station": "Grand St",
+    "lift": "EL786",
+    "text": "If you’re on the street: \n\nCross Bushwick Ave and use EL785 to take a Manhattan-bound L train to Bedford Av. Then, transfer across the platform for a Canarsie-bound L train.  \n\nOr,  \n\nTake a Canarsie-bound B60 (Montrose Av & Bushwick Av) to Wilson Av & Gates Av. Then, either: \n\nTransfer to a Ridgewood-bound B52 bus to Palmetto St & Wyckoff Av,  \n\nOr, travel three blocks north to Myrtle-Wyckoff station. \n\nIf you’re on the platform:  \n\nTake a Canarsie-bound L to Myrtle-Wyckoff station. Then, transfer across the platform to a Manhattan-bound L train to Grand St. ",
+    "expected": [
+      "EL785"
+    ],
+    "reason": "One named lift appears in the first alternative to reverse direction."
+  },
+  {
+    "id": "NY-EL787",
+    "station": "New Dorp",
+    "lift": "EL787",
+    "text": "If you are on the street:\nFollow New Dorp Ln to use EL 788 to take a St. George-bound SIR train to Dongan Hills station. Use ramps to transfer to a Tottenville-bound SIR train. \nIf you are on the platform: \nTake a Tottenville-bound SIR train to Great Kills station and use ramps to transfer to a St. George-bound SIR train to New Dorp station.",
+    "expected": [
+      "EL788"
+    ],
+    "reason": "The street route specifies one spaced equipment ID before rail travel."
+  },
+  {
+    "id": "NY-EL788",
+    "station": "New Dorp",
+    "lift": "EL788",
+    "text": "If you're on the street: \nFollow New Dorp Ln to use EL787 to take a Tottenville-bound SIR train to Great Kills. Use ramps to transfer to a St. George-bound SIR train. \nIf you're on the platform: \nTake a St. George-bound SIR train to Dongan Hills station and use ramps to transfer to a Tottenville-bound SIR train to New Dorp Station.",
+    "expected": [
+      "EL787"
+    ],
+    "reason": "The street route names a specific lift, followed by ramps."
+  },
+  {
+    "id": "NY-EL791",
+    "station": "Church Av",
+    "lift": "EL791",
+    "text": "If you are on the street: \nTake a Coney Island-bound Q to Avenue H and use  underpass to transfer to a Manhattan-bound Q. Transfer at Church Av for Manhattan-bound B. \n\nIf you are on the platform: \nTake a Manhattan-bound B or Q to Prospect Park. Transfer to a Brighton Beach-bound B or Coney Island-bound Q to Church Av. ",
+    "expected": [],
+    "reason": "Underpass and service changes only."
+  }
+]

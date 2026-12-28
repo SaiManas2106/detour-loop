@@ -1,0 +1,174 @@
+[
+  {
+    "id": "NY-EL130",
+    "station": "3 Av-149 St",
+    "lift": "EL130",
+    "text": "If you are on the street: For downtown 5 service, take a West Harlem-bound M125 bus\n(Bergen Av and E 149 St) to Lexington Av and 125 St.\nFor downtown 2 service, take a Riverbank Pk-bound Bx19 bus (E 149 St and Melrose Av) to 145 St and Malcolm X Blvd. Transfer to a 14 St-bound M7 bus to 135 St. Take a Manhattan-bound 5 to 125 St. Use elevators to exit the station and take a Hub-bound M125 bus (125 St and Lexington Av) to 3 Av and 149 St.",
+    "expected": [],
+    "reason": "The exit lifts are unnamed. The numbered rail and bus services are unrelated."
+  },
+  {
+    "id": "NY-EL220",
+    "station": "14 St-Union Sq",
+    "lift": "EL220",
+    "text": "This elevator is out of service for replacement. Read on for alternatives: \nIf you are on the mezzanine: Take an uptown N, Q, R or W to 34 St-Herald Sq and use elevators to transfer to a downtown N, Q, R or W. Or, exit station and take a westbound M14A or M14D bus to 14 St and 6 Av and transfer to a northbound M7 or M55 bus to 34 St-Herald Sq. If you are on the platform: Take a downtown R or W to City Hall, see agent to cross the platform and transfer to an uptown R or W to 14 St-Union Sq.",
+    "expected": [],
+    "reason": "A replacement warning and alternative rail service do not specify a lift ID."
+  },
+  {
+    "id": "NY-EL240",
+    "station": "72 St",
+    "lift": "EL240",
+    "text": "If you are on the street: Proceed south along Broadway to 66 St – Lincoln Center for downtown 1 service. Transfer at Times Sq – 42 St for 2/3. \n\nIf you are on the platform: Take a downtown 1 to 66 St – Lincoln Center. Exit the station and proceed north along Broadway to 72 St.",
+    "expected": [],
+    "reason": "The numbers are streets and rail lines."
+  },
+  {
+    "id": "NY-EL250",
+    "station": "86 St",
+    "lift": "EL250",
+    "text": "If you are on the street: Take a downtown M15LCL (2nd Av and 86 St) to 72 St Q Station. If you are on the mezzanine: See a station agent to re-enter faregate and take an uptown Q to 96 St.  Then use elevators to exit station and take a downtown M15 or M15SBS  (2nd Av and 96 St) to 86 St.",
+    "expected": [],
+    "reason": "The street and bus numbers do not identify the exit lifts."
+  },
+  {
+    "id": "NY-EL283",
+    "station": "57 St-7 Av",
+    "lift": "EL283",
+    "text": "If you are on the mezzanine: Use EL 282 to take a downtown NQRW to Times-Sq-42 St. Use elevators to transfer to an uptown NQRW. If you are on the platform: take a Q train to Lexington Av/63 St station, then either: Use platform elevator to transfer to a downtown Q train to 57/7. Or, follow the signs to exit the station at E 63 St and Lexington Avenue. Proceed one block south and take a southbound M101, M102, or M103 (E 62 St) 2 stops to E 56 St. Proceed one block north and take a westbound M31 or M57 (E 57 St and Lexington Avenue) 4 stops to W 57 St and 7th Avenue.",
+    "expected": [
+      "EL282"
+    ],
+    "reason": "A spaced ID identifies the downtown connection. Street and bus numbers are unrelated."
+  },
+  {
+    "id": "NY-EL307",
+    "station": "Atlantic Av-Barclays Ctr",
+    "lift": "EL307",
+    "text": "To exit the platform: Take a Manhattan-bound B or Q to DeKalb Av. Transfer to a 95 St-bound R to Atlantic Av-Barclays Ctr where stair-free transfers are available to D, N, Flatbush Av-bound 2, New Lots Av-bound 3, and 4/5. For Manhattan-bound 2/3, take a Manhattan-bound 4/5 to Borough Hall and transfer for 2/3. \n\nIf you are in the mezzanine: For B/Q, take a Manhattan-bound R to DeKalb Av and transfer to B/Q. ",
+    "expected": [],
+    "reason": "Train services and a stair-free transfer are named without equipment IDs."
+  },
+  {
+    "id": "NY-EL343",
+    "station": "Euclid Av",
+    "lift": "EL343",
+    "text": "If you are on the mezzanine: \nUse the elevator at the other end of the mezzanine to take a Manhattan-bound A or C to Utica Av. Then use elevators to transfer to a Queens-bound A. \n\nIf you are on the platform: \nTake an Ozone Pk-Lefferts Blvd-bound A to Ozone Pk-Lefferts Blvd, then either: Remain on the train or wait at the platform for the next Manhattan-bound A to Euclid Av. Or, use elevators to exit the station and take a Kew Gardens-bound Q10 bus (Lefferts Blvd and Liberty Av) to 101 Av. Then transfer to a Spring Creek-bound Q8 bus to Euclid Av.",
+    "expected": [],
+    "reason": "The other end of the mezzanine is a location only."
+  },
+  {
+    "id": "NY-EL34X",
+    "station": "34 St-Penn Station",
+    "lift": "EL34X",
+    "text": "From the street: Use elevator at NW corner of 33 St & 7 Av. Proceed one block south on 7 Av and turn right for EL618. From the concourse: Follow signs to the 1/2/3 proceed to EL618.",
+    "expected": [
+      "EL618"
+    ],
+    "reason": "Both starting points direct readers toward the same numbered lift."
+  },
+  {
+    "id": "NY-EL403",
+    "station": "Roosevelt Island",
+    "lift": "EL403",
+    "text": "If you are on the street: \nTake a Queens-bound train to 21 St-Queensbridge and transfer to a Manhattan-bound train.\n\nIf you are on the platform: \nTake a Manhattan-bound train to Lexington Av/63 St and then transfer to a Queens-bound train to Roosevelt Island.",
+    "expected": [],
+    "reason": "Rail transfers only. The numbers are locations."
+  },
+  {
+    "id": "NY-EL446",
+    "station": "Court Sq",
+    "lift": "EL446",
+    "text": "If you are on the street: \nProceed north along 23 St and then east along Queens Plaza S to the Queensboro Plaza N/W/7 station. \n\nIf you are on the mezzanine: \nTo exit: see a station agent to re-enter faregate and take a Flushing-bound 7 to Queensboro Plaza. Exit the station via elevator EL-478 and proceed west along Queens Plaza S and then south along 23 St. \nFor G, proceed west along Queens Plaza S to 21 St and take a Downtown Brooklyn-bound B62 bus to Manhattan Av/Greenpoint Av for the Greenpoint Av G station.",
+    "expected": [
+      "EL478"
+    ],
+    "reason": "The mezzanine alternative names the exit lift at another station using a hyphen."
+  },
+  {
+    "id": "NY-EL609",
+    "station": "6 Av",
+    "lift": "EL609",
+    "text": "If you are on the lower mezzanine: Exit the station. Cross 6 Av and use EL612 to re-enter the station for L service.\nIf you are on the L platform: Use EL610 (follow signage for 1/2/3 and downtown F/M) and EL612 to exit the station. For     uptown F/M, take a downtown F/M to W 4 St - Washington Sq and transfer to an uptown F/M. ",
+    "expected": [
+      "EL612",
+      "EL610"
+    ],
+    "reason": "Street re-entry needs 612. The platform exit sequence also names 610."
+  },
+  {
+    "id": "NY-EL610",
+    "station": "6 Av",
+    "lift": "EL610",
+    "text": "If you are on the L platform: Use EL609 (follow signage for uptown F/M) and EL611 to exit the station. For 1/2/3 and downtown F/M, cross 6 Av and re-enter the station using EL612.\n\nIf you are on the lower mezzanine: Exit the station. Cross 6 Av and use EL611 to re-enter the station for L service.",
+    "expected": [
+      "EL609",
+      "EL611",
+      "EL612"
+    ],
+    "reason": "The exit sequence uses two lifts. Re-entry adds another."
+  },
+  {
+    "id": "NY-EL611",
+    "station": "14 St",
+    "lift": "EL611",
+    "text": "If you are on the street: Cross 6 Av and re-enter the station via EL612 for L, 1/2/3, and downtown F/M.  For uptown F/M service, proceed to 16 St and take a Harlem 147 St-bound M7 to 34 St to access the 34 St - Herald Sq station.\n\nIf you are on the F/M uptown mezzanine: Take an uptown F/M to 34 St-Herald Sq station. Then, transfer to a downtown F/M to 14 St. \n\nIf you are on the L lower mezzanine: Use nearby EL609 to access L platform. Then, use EL610 (follow signage for 1/2/3 and downtown F/M) and EL612 to exit the station. For uptown F/M, proceed to 16 St and take a Harlem 147 St-bound M7 to 34 St to access the 34 St - Herald Sq station.",
+    "expected": [
+      "EL612",
+      "EL609",
+      "EL610"
+    ],
+    "reason": "The re-entry and lower-level path jointly name three distinct lifts."
+  },
+  {
+    "id": "NY-EL612",
+    "station": "6 Av",
+    "lift": "EL612",
+    "text": "If you are on the lower mezzanine: Use nearby EL610 to access L platform. Then, use EL609 (follow signage for uptown F/M) and EL611 to exit the station. For downtown F/M, take an uptown F/M to 34 St - Herald Sq and transfer to downtown service.\n\nOr, use the passageway towards the 1/2/3 and exit the station via EL615.\n\nIf you are on the F/M downtown mezzanine: Take a downtown F/M to W 4 St - Washington Sq and transfer to an  uptown F/M to 14 St.\n\nIf you are on the street: Cross 6 Av and re-enter the station via EL611 for  L, uptown F/M, and 1/2/3. For downtown F/M, take an uptown F/M to 34 St - Herald Sq and transfer to downtown service.",
+    "expected": [
+      "EL610",
+      "EL609",
+      "EL611",
+      "EL615"
+    ],
+    "reason": "The passageway exit counts alongside three lifts on the other route."
+  },
+  {
+    "id": "NY-EL613",
+    "station": "6 Av",
+    "lift": "EL613",
+    "text": "If you are on the platform: Take a downtown F/M to W 4 St - Washington Sq and transfer to an uptown F/M to 14 St.\n\nIf you are on the F/M downtown mezzanine: Exit the station. Cross 6 Av and re-enter the station via EL611 for L, uptown F/M, and 1/2/3.  For downtown F/M, take an uptown F/M to 34 St - Herald Sq and transfer to downtown service.",
+    "expected": [
+      "EL611"
+    ],
+    "reason": "Re-entry after crossing the avenue names one lift."
+  },
+  {
+    "id": "NY-EL615",
+    "station": "14 St",
+    "lift": "EL615",
+    "text": "If you are on the street: Proceed one avenue east to 6 Av and re-enter the station using EL612 (NW corner of 14 St and 6 Av). Use passageway for access to 1/2/3. \n\nIf you are in the mezzanine: Use passageway towards L/F/M to exit via EL612. Proceed one avenue west to 7 Av. ",
+    "expected": [
+      "EL612"
+    ],
+    "reason": "The street and passageway instructions both name the same lift."
+  },
+  {
+    "id": "NY-EL618",
+    "station": "34 St-Penn Station",
+    "lift": "EL618",
+    "text": "From the street: Use elevator at SW corner of 34 St & 7 Av. Proceed one block north on 7 Av and turn left for EL34X at the LIRR entrance. From the concourse: Follow signs to 34 St and proceed to EL34X.",
+    "expected": [
+      "EL34X"
+    ],
+    "reason": "The entrance reference has a suffix. Both approaches point to it."
+  },
+  {
+    "id": "NY-EL726X",
+    "station": "Cortlandt St",
+    "lift": "EL726X",
+    "text": "If you are on the platform: Use another elevator in the Oculus.  If you are on the mezzanine: Use another elevator in the Oculus.  Or, use elevator to take an uptown R or W to City Hall and see a station agent to transfer across the platform to downtown R or W.",
+    "expected": [],
+    "reason": "Another lift is suggested without an equipment number."
+  }
+]
