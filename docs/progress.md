@@ -13,6 +13,10 @@ The project starts with a plan and a hypothesis. Each version below records a de
 | [Private integration](verification.md) | Twenty decisions and version digests reproduced using a live Sprites connector | The historical review is independently runnable offline. |
 | [Human evaluation](editor-trial.md) | Two balanced forms, no participants yet | Measure the cost of checking suggestions and whether they improve decisions. |
 
+## Standalone models on outage notices
+
+[The plan](outage-plan.md) compares each model by itself. We [trained an offline classifier](https://github.com/SaiManas2106/detour-loop/commit/ec129f1) and [froze a new Llama prompt](https://github.com/SaiManas2106/detour-loop/commit/43014e2) before opening the first 42 passages. The [first run](../data/outage-first.json) exposed missing three-letter identifiers. A [candidate expansion](https://github.com/SaiManas2106/detour-loop/commit/0e2c09b) and [19 additional passages](../data/outage-followup.json) showed that identifying codes and interpreting them are separate problems. The trained classifier recovered both Seattle alternatives, misclassified an Atlanta concourse and lost one previously correct campus ID. [Review the release decision](outage-results.md).
+
 ## Local model and unfamiliar operators
 
 The [local comparison](local-results.md) began with [a fixed plan](https://github.com/SaiManas2106/detour-loop/commit/cb3e51146dd19d132559bf4ca6242da68b2292be). The first on-device model returned 60 extra lift IDs across 37 passages. The [directory check](https://github.com/SaiManas2106/detour-loop/commit/37239b5d536fb9564a6c615d23f87122bb0edd9f) removed three false alarms from the existing reader. The [next reader](https://github.com/SaiManas2106/detour-loop/commit/3a313e717e748ba450def2372ef8495b608ccab7) recovered bracketed options and adjacent boarding instructions. We published [the Swiss and Japanese readings](https://github.com/SaiManas2106/detour-loop/commit/ada89e083a8902585cab1e7a3e6fa3b383291ab8) before supporting letter-first lift steps.
