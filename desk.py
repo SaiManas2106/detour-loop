@@ -29,9 +29,11 @@ def public_studies():
     if (DATA/'lookup-final.json').is_file():
         from draft_match import select
         docs={d['id']:d for d in DRAFTS}
+        studies['directory']=read('guide-test.json')['summary']['metrics']
         studies['lookups']=[]
         for prompts,ranks in [('editor-challenge','search-challenge'),('editor-queries','search-transfer'),
-                              ('fresh-search','fresh-hits'),('final-search','final-hits')]:
+                              ('fresh-search','fresh-hits'),('final-search','final-hits'),
+                              ('transfer-search','transfer-hits'),('release-search','release-hits')]:
             hits=read(ranks+'.json')['hits']
             for q in read(prompts+'.json'):
                 found=hits[q['id']]

@@ -74,6 +74,17 @@
       <section>
         <div class="row"><h2>Outage notices</h2><button id="resetLab" class="link">Reset example</button></div>
         <p id="labContext" class="mini"></p>
+        <details id="guidePanel">
+          <summary class="more">Compare lift IDs with a station guide</summary>
+          <div class="guideBody">
+            <p class="mini" id="guideHint">Paste three columns for one station. Use tabs between the entrance, internal lift and location, or put each on a line and leave a blank line between rows. Use a dash for a missing field.</p>
+            <label for="guideText">Station guide</label>
+            <textarea id="guideText" maxlength="8000" spellcheck="false" aria-describedby="guideHint" rows="4" placeholder="Gate No.2&#10;Lift No.4&#10;East lobby"></textarea>
+            <div class="row"><span class="mini">Private to this tab · excluded from exports</span><button class="link" id="clearGuide" type="button">Clear guide</button></div>
+            <div id="guideResult" role="status" aria-live="polite"></div>
+            <p class="mini">A listing identifies equipment. Check current status separately. The guide never changes a hold.</p>
+          </div>
+        </details>
         <div id="labForms"></div>
         <div class="row"><button id="addLab" class="plain">+ Add notice</button><span class="mini">Up to six lifts</span></div>
         <button id="jumpReview" class="primary">View review ↓</button>

@@ -32,7 +32,8 @@ const examples=[
   ['EL codes and a warning',[['EL018','Take EL-071X or EL 022 to reach the concourse.'],['EL071X','Do not use EL018. Follow the signs to the ramp.'],['EL022','Use the shuttle outside the station.']]],
   ['Uncertain timing',[['612','To board, use lift 613.'],['613','To exit, take lift 612.','open']]],
   ['An earlier mistake at the bell',[['EL51X','To use the temporary accessible entrance, ring the bell between lifts EL51Y and EL51Z.'],['EL51Y','A shuttle is available.'],['EL51Z','Use the shuttle outside.']]],
-  ['Garage alternatives and an exit',[['S02','To exit, take the garage elevators (G1 or G2) to Exit B1.'],['G1','Use elevator S02 to reach the concourse.'],['B1','The platform ramp is on the other side.']]]
+  ['Garage alternatives and an exit',[['S02','To exit, take the garage elevators (G1 or G2) to Exit B1.'],['G1','Use elevator S02 to reach the concourse.'],['B1','The platform ramp is on the other side.']]],
+  ['Check a missing lift number',[['B','Take lift 3-07 to the street.'],['307','Use Lift B to reach the concourse.']]]
 ];
 let examplesById={},labOrigin,labInitial,studyData;
 const cleanNotice=n=>({lift:n.lift,text:(n.text||'').replace(/\r\n?/g,'\n'),state:n.state,
@@ -87,6 +88,9 @@ function resetLab(id){
   $('#labContext').textContent=(labOrigin.at?'Archive copy · '+stamp(labOrigin.at)+' Boston time':'Invented example')+
       ' · Use English and lift IDs such as 402, G1 or EL071X.';
   if(id==='demo4')$('#labContext').textContent='Test ride-048 · Two invented outages added. The lift IDs locate a bell. Select both under Review detected IDs to recreate the earlier error.';
+  $('#guidePanel').open=id==='demo6';
+  $('#guideText').value=id==='demo6'?'Lift B\t–\tMain concourse\nGate No.4\tLift No.307\tEast lobby':'';
+  if(id==='demo6')$('#labContext').textContent='Invented example · The directory lists 307. The draft says 3-07. Try changing the first instruction to 307 and watch the review change.';
   writeForms(labOrigin.notices);
   labInitial=readForms();
   recalculate();
@@ -161,6 +165,25 @@ function inspectMentions(initial,result) {
   };
   if(count)$('#revert').onclick=()=>{choices.clear();recalculate();$('#suppressed summary').focus()};
 }
+function compareGuide(review){
+  const panel=$('#guideResult'), text=$('#guideText').value;
+  $('#clearGuide').disabled=!text;
+  if(!text.trim()){panel.innerHTML='';return}
+  const parsed=DetourAudit.readStation(text);
+  const links=review?unique(review.links.map(r=>r.to)):[];
+  const missing=links.filter(id=>!parsed.ids.includes(id));
+  const caution=parsed.unresolved.length?'Check format in row '+parsed.unresolved.join(', ')+'. Comparison paused.':
+    !review?'Check the notice IDs before comparing.':
+    !links.length?'No directed lift IDs to compare.':
+    missing.length?'Check '+missing.join(', ')+' · absent from this copy of the guide.':
+    'All directed IDs appear in this copy of the guide.';
+  panel.className=parsed.unresolved.length||missing.length||!review?'needsCheck':'';
+  panel.innerHTML=`<strong>${esc(caution)}</strong><div class="inventory">${parsed.evidence.map(e=>
+    `<div><b>${esc(e.code)}</b><span>${esc(e.location)}</span><small>Row ${e.row} · ${e.column===1?'Entry':'Internal'}</small></div>`).join('')}</div>`;
+}
+$('#guideText').oninput=()=>{compareGuide(lastDirectoryReview)};
+$('#clearGuide').onclick=()=>{$('#guideText').value='';compareGuide(null);$('#guideText').focus()};
+let lastDirectoryReview=null;
 function recalculate(){
   const rows=readForms();
   const key=JSON.stringify(rows);
@@ -182,6 +205,7 @@ function recalculate(){
   $('#labDownload').hidden=true;
   $('#saveComparison').onclick=null;
   if(invalid){
+    lastDirectoryReview=null;compareGuide(null);
     $('#readback').innerHTML='';
     $('#jumpReview').textContent='Check the lift IDs ↓';
     $('#verdict').innerHTML='<h2>Check the lift IDs</h2><p>Use a different ID for each lift, such as 402 or EL071X. The previous finding has been cleared.</p>';
@@ -190,6 +214,7 @@ function recalculate(){
   const edited=key!==JSON.stringify(labInitial);
   const auto=runEdits(rows);
   const result=choices.size?runEdits(rows,choices):auto,initial=edited?runEdits(labInitial):auto;
+  lastDirectoryReview=result;compareGuide(result);
   inspectMentions(auto,result);
   if(choices.size||edited){
     $('#labDownload').hidden=false;
@@ -287,6 +312,19 @@ function evidenceView(studies){
     <p>We found all 20 recommendations and added one false flag. The earlier reader missed nine. Most recommendations came from one station.</p></div>
    <div class="pair"><div><b>${(latest.precision*100).toFixed(2)}%</b>Precision</div><div><b>${percent(latest.recall)}</b>Recall</div></div>
   </article>
+  <details class="study" id="guideStudy">
+   <summary>Station guide · Can two similar lift IDs hide a conflict?</summary>
+   <div class="studyBody">
+    <p>A draft says 3-07. A guide lists 307. Treat them as distinct unless an editor verifies the source. Try the invented example and edit the first instruction to see why it matters.</p>
+    <button class="plain" data-example="demo6">Check the two IDs →</button>
+    <h3>First test · 174 Delhi Metro stations</h3>
+    <p>We reserved these stations before building the directory reader. We knew the layout of the <a href="https://delhimetrorail.com/otherdocuments/Divyangjan%20Website-6-03-21.pdf" target="_blank" rel="noopener noreferrer">historical guide</a>. Two AI readings agreed on the IDs. The task was to list equipment, with no inference about outages.</p>
+    <div class="statbox">${metricsTable([['Prose reader',studies.directory.baseline],['Directory reader',studies.directory.revised]])}</div>
+    <p>The new reader found 12 additional IDs and missed five previously found ones. Fixing incomplete rows and descriptive notes recovered those five on a known rerun.</p>
+    <h3>What else went wrong?</h3>
+    <p>Two Atlanta instructions used “x2” for two rides. The reader counted it as a lift ID. It also missed two single-letter lifts in London. After correction a separate set of 32 synthetic signs exposed three false alarms, including a withdrawn instruction. The original measurements remain in the project history.</p>
+   </div>
+  </details>
   <details class="study" id="crossStudy">
    <summary>Sound Transit · First tests and an error in numbered instructions</summary>
    <div class="studyBody">
@@ -356,9 +394,9 @@ function studyView(d){
   <p>The initial agent kept two expired references. After correction it matched all 42 pairs on a rerun. On 32 new pairs from 2023 it missed one instruction found only in a heading. The current version reads that heading when the description is empty.</p>
   <div class="examples"><button class="plain" data-example="Y25-09">Inspect an expired notice →</button><button class="plain" data-example="Y23-24">Inspect a heading-only case →</button></div>
   </div></details>
-  <details class="study" id="searchStudy"><summary>Pinecone search · Inspect 90 recorded questions</summary><div class="studyBody">
-  <p>The private Sprite queried 22 sample draft lines. On 20 fresh questions the filter reduced unsupported suggestions from 10 to 4, but found only 8 of 15 relevant lines. Raw hybrid search found 12 in its first two positions. We now show every original result for inspection.</p>
-  <p><strong>Current replay on known questions.</strong> The suggestions below include later fixes. All 90 questions are synthetic. A suggestion can help an editor find a sentence. It cannot confirm service status.</p>
+  <details class="study" id="searchStudy"><summary>Pinecone search · Inspect 145 recorded questions</summary><div class="studyBody">
+  <p>For the last 25 questions, the private Sprite searched 22 sample draft lines. Raw top two found 22 of 28 relevant lines with 28 extras. Filtering found 19 with five extras. Every original result stays visible for review.</p>
+  <p><strong>Current replay on known questions.</strong> The suggestions below include later fixes. All 145 questions are synthetic. A suggestion can help an editor find a sentence. It cannot confirm service status.</p>
   <div id="searchBox" class="statbox"><label class="picker"><span class="upper">Recorded Pinecone query</span><select id="searchCases"></select></label><div id="searchProof"></div></div></div></details>`;
 }
 function enableStudies(d){
@@ -369,14 +407,17 @@ function enableStudies(d){
   select.innerHTML=tests.map(({question:q},i)=>option(i,cases[q.station].name+' · '+q.query)).join('');
   const show=()=>{
     const {question:q,raw,chosen}=tests[Number(select.value)];
+    const omitted=q.expected.filter(id=>!chosen.some(row=>row.id===id));
+    const extra=chosen.filter(row=>!q.expected.includes(row.id));
     const description=key=>esc(d.bulletins.find(doc=>doc.id===key)?.text||'No result');
     $('#searchProof').innerHTML=`<h3>${esc(q.query)}</h3>
       <p class="queryNote">${q.expected.length?'Expected '+esc(q.expected.join(', ')):'No supported answer'} · ${esc(q.reason)}</p>
+      ${omitted.length||extra.length?`<p class="reviewDiff">Compared with the label · ${omitted.length} missed · ${extra.length} extra</p>`:''}
       <div class="excerpts"><article><div class="upper">Current suggestions · Retest</div>
         ${chosen.length?`<ul id="shortList">${chosen.map(r=>`<li><strong>${esc(r.id)}</strong> ${description(r.id)}
           <small>Shared concepts · ${esc(r.evidence.join(', '))}</small></li>`).join('')}</ul>`:'<p>No suggested line. Check the original ranking.</p>'}
         </article><article><div class="upper">Pinecone · Original hybrid ranking</div>
-        <ol id="rawList">${raw.map(id=>`<li><strong>${esc(id)}</strong> ${description(id)}</li>`).join('')}</ol>
+        <ol id="rawList">${raw.map(id=>`<li><strong>${esc(id)}</strong> ${description(id)}${omitted.includes(id)?'<small class="reviewDiff">Relevant line missing from shortlist</small>':''}</li>`).join('')}</ol>
         </article></div>`;
   };
   select.onchange=show;show();
