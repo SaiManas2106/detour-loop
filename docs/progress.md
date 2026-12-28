@@ -13,6 +13,10 @@ The project starts with a plan and a hypothesis. Each version below records a de
 | [Private integration](verification.md) | Twenty decisions and version digests reproduced using a live Sprites connector | The historical review is independently runnable offline. |
 | [Human evaluation](editor-trial.md) | Two balanced forms, no participants yet | Measure the cost of checking suggestions and whether they improve decisions. |
 
+## Named alternatives at new publishers
+
+[Four consecutive studies](agency-transfer.md) preserved both failures and gains. The [first revision](https://github.com/SaiManas2106/detour-loop/commit/c1ddf88) lost recommendations in tables. The [structured model](https://github.com/SaiManas2106/detour-loop/commit/6d8e355) missed printed ranges. The [group model](https://github.com/SaiManas2106/detour-loop/commit/d46ccbf) missed all ten alternatives in a Milan snapshot. The [layout model](https://github.com/SaiManas2106/detour-loop/commit/c31b252) reads equipment status on each part of the trip. It found both substitutes at two additional Milan stations and all five in a separate small test of new facility publishers. The latter tied the last two readers. [Inspect individual predictions and the test for lost IDs](../data/layout-transfer.json).
+
 ## Standalone models on outage notices
 
 [The plan](outage-plan.md) compares each model by itself. We [trained an offline classifier](https://github.com/SaiManas2106/detour-loop/commit/ec129f1) and [froze a new Llama prompt](https://github.com/SaiManas2106/detour-loop/commit/43014e2) before opening the first 42 passages. The [first run](../data/outage-first.json) exposed missing three-letter identifiers. A [candidate expansion](https://github.com/SaiManas2106/detour-loop/commit/0e2c09b) and [19 additional passages](../data/outage-followup.json) showed that identifying codes and interpreting them are separate problems. The trained classifier recovered both Seattle alternatives, misclassified an Atlanta concourse and lost one previously correct campus ID. [Review the release decision](outage-results.md).
