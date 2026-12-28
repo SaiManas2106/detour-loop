@@ -9,7 +9,7 @@ import sys
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from language import references, canonical, RX
-from tools.language_eval import THIRD, metrics
+from tools.language_eval import THIRD, FOURTH, metrics
 
 DATA=ROOT/"data"
 DIGESTS={
@@ -39,11 +39,11 @@ def interval(k,n):
     return [round(max(0,centre-half),6),round(min(1,centre+half),6)]
 
 
-def score(row):
+def score(row,reader=FOURTH):
     text=row["text"]
     own=canonical(row["lift"] or "")
     item={"id":str(row["id"])}
-    for method,grammar,literal in [("prior",THIRD,False),("literal",RX,True),("reader",RX,False)]:
+    for method,grammar,literal in [("prior",THIRD,False),("literal",reader,True),("reader",reader,False)]:
         evidence=list(references(text,own,literal,grammar))
         for ref in evidence:
             pos,n=ref["offset"],ref["length"]
@@ -79,7 +79,7 @@ def report(rows):
         links=links,lost=lost,meets_point_targets=gates if eligible else None,metrics=measures)
 
 
-def evaluate():
+def evaluate(reader=FOURTH):
     early,recent=frozen("real-boston"),frozen("real-recent")
     raw=early+recent
     if len({str(x["id"]) for x in raw})!=len(raw):
@@ -88,7 +88,7 @@ def evaluate():
     for i,(r,h) in enumerate(zip(raw,second,strict=True)):
         if h["n"]!=i or sorted(h["expected"])!=sorted(r["expected"]):
             raise ValueError("Independent judgments differ. Preserve and adjudicate.")
-    details=list(map(score,raw))
+    details=[score(r,reader) for r in raw]
     groups={"all":report(details),"early":report(details[:len(early)]),"december":report(details[len(early):])}
     for key,predicate in {
         "api":lambda x:x["source"]=="api-v3",
@@ -106,19 +106,21 @@ def evaluate():
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--record",action="store_true",help="Save once after freezing the reader and data")
+    parser.add_argument("--current",action="store_true",help="Recheck the development fixes, not a new test")
     args=parser.parse_args()
-    output=evaluate()
+    target=DATA/"refined-results.json" if args.current else TARGET
+    output=evaluate(RX if args.current else FOURTH)
     payload=json.dumps(output,indent=2,ensure_ascii=False)+"\n"
     if args.record:
-        with TARGET.open("x",encoding="utf-8",newline="\n") as f:
+        with target.open("x",encoding="utf-8",newline="\n") as f:
             f.write(payload)
-    elif TARGET.read_text(encoding="utf-8")!=payload:
+    elif target.read_text(encoding="utf-8")!=payload:
         raise SystemExit("Results differ. Preserve the frozen measurement.")
     for key,g in output["groups"].items():
         print(key,g["cases"],"notices",g["links"],"links")
         for method,m in g["metrics"].items():
             print(" ",method,"exact/TP/FP/FN",m["exact"],m["tp"],m["fp"],m["fn"])
-    print("Verified",len(output["details"]),"MassDOT notices, two AI label passes. See data/agency-results.json.")
+    print("Verified",len(output["details"]),"MassDOT notices, two AI label passes.",target.name)
 
 
 if __name__=="__main__":

@@ -28,6 +28,8 @@ SECOND = {k:re.compile(v, re.I) for k,v in json.loads(
     (ROOT / 'tools' / 'second_language.json').read_text(encoding="utf-8")).items()}
 THIRD = {k:re.compile(v, re.I) for k,v in json.loads(
     (ROOT / 'tools' / 'third_language.json').read_text(encoding="utf-8")).items()}
+FOURTH = {k:re.compile(v, re.I) for k,v in json.loads(
+    (ROOT / 'tools' / 'fourth_language.json').read_text(encoding="utf-8")).items()}
 METHODS = ("legacy", "literal", "upgraded")
 
 
@@ -115,16 +117,36 @@ def main():
     version = parser.add_mutually_exclusive_group()
     version.add_argument("--second", action="store_true", help="Reproduce second frozen reader")
     version.add_argument("--third", action="store_true", help="Reproduce the 80-message reader")
+    version.add_argument("--fourth", action="store_true", help="Reproduce the first regression run")
     version.add_argument("--current", action="store_true", help="Verify the current regression run")
     args = parser.parse_args()
-    path = DATA / "language-regression.json" if args.current else DATA / "language-passenger.json" if args.third else (
-        DATA / "language-current.json" if args.second else RESULTS)
-    ACTIVE = language.RX if args.current else THIRD if args.third else SECOND if args.second else FIRST
+    if args.current or args.fourth:
+        path=DATA/"language-regression.json"
+        ACTIVE=language.RX if args.current else FOURTH
+    elif args.third:
+        path,ACTIVE=DATA/"language-passenger.json",THIRD
+    elif args.second:
+        path,ACTIVE=DATA/"language-current.json",SECOND
+    else:
+        path,ACTIVE=RESULTS,FIRST
     if args.record and path.exists():
         parser.error("The first run already exists. Omit --record to reproduce it.")
     if not args.record and not path.is_file():
         parser.error("No results yet. Use --record after freezing the reader.")
-    report = {"sets": {stem: evaluate(stem) for stem in SAMPLES if args.current or args.third or (stem != "passenger-eval" and (args.second or stem != "english-final"))}}
+    report = {"sets": {stem: evaluate(stem) for stem in SAMPLES if args.current or args.fourth or args.third or (stem != "passenger-eval" and (args.second or stem != "english-final"))}}
+    if args.current:
+        # The task excludes the source ID. Updated outage detection may drop
+        # mentions of the source itself. Compare every other ID and span.
+        expected=json.loads(path.read_text(encoding="utf-8"))
+        for name,group in report["sets"].items():
+            for case,past,now in zip(load(name),expected["sets"][name]["details"],group["details"],strict=True):
+                own=language.canonical(case["lift"],case["lift"])
+                for detail in (past,now):
+                    detail["references"]=[r for r in detail["references"] if r["to"]!=own]
+        if report!=expected:
+            raise SystemExit("Current reader changed prior non-self predictions.")
+        print("Verified 269 current ID sets and non-self spans against the fourth reader.")
+        return
     output = (json.dumps(report, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
     if args.record:
         with path.open("xb") as stream:

@@ -16,7 +16,8 @@
     let end=0;
     for (const match of text.matchAll(rx.mention)) {
       if (match.index < end) continue;
-      const token=match[1]||match[2];
+      if (match[3] && !rx.series.test(text.slice(0,match.index))) continue;
+      const token=match[1]||match[2]||match[3];
       end=match.index+match[0].length;
       const group=[[token,end-token.length]];
       let tail;
@@ -35,9 +36,10 @@
       }
       if (!literal && ((!rx.intent.test(clause) && !rx.purpose.test(suffix)) ||
         (rx.passive.test(suffix) && !rx.imperative.test(clause)))) continue;
+      const motion=rx.motion.test(clause)&&rx.direction.test(suffix);
       if (!literal && (rx.crew.test(clause) || rx.condition.test(sentence) ||
         rx.forbid.test(clause) || rx.landmark.test(clause) ||
-        rx.blocked.test(suffix) || rx.future.test(sentence) ||
+        (!motion && rx.blocked.test(suffix)) || rx.future.test(sentence) ||
         (rx.description.test(suffix) && !rx.imperative.test(clause)))) continue;
       let use='access';
       for (const part of left.matchAll(rx.heading)) use=part[1].toLowerCase();

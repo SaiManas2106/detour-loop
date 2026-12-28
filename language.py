@@ -20,7 +20,13 @@ def candidates(text,source='',rules=RX):
     end=0
     for m in rules['mention'].finditer(text):
         if m.start()<end: continue
+        # An omitted noun in a series needs an earlier, explicit lift
+        # direction in the same sentence and a travel purpose after the ID.
         token=m[1] or m[2]
+        if token is None:
+            if not rules['series'].search(text[:m.start()]):
+                continue
+            token=m[3]
         group=[(token,m.end()-len(token))]
         end=m.end()
         while tail:=rules['next'].match(text[end:]):
@@ -51,10 +57,12 @@ def references(text,source='',literal=False,rules=RX):
             intended=rules['intent'].search(clause) or rules['purpose'].search(suffix)
             if not intended or (rules['passive'].search(suffix) and not rules['imperative'].search(clause)):
                 continue
+        motion=('motion' in rules and rules['motion'].search(clause)
+                and rules['direction'].search(suffix))
         if not literal and (
             ('crew' in rules and (rules['crew'].search(clause) or rules['condition'].search(sentence)))
             or rules['forbid'].search(clause) or rules['landmark'].search(clause)
-            or rules['blocked'].search(suffix) or rules['future'].search(sentence)
+            or (not motion and rules['blocked'].search(suffix)) or rules['future'].search(sentence)
             or (rules['description'].search(suffix) and not rules['imperative'].search(clause))
         ):
             continue

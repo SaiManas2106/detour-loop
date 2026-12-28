@@ -37,6 +37,20 @@ class PassengerReaderTests(unittest.TestCase):
                 self.assertLessEqual(set(a["upgraded"]) & set(a["expected"]),set(b["upgraded"]),a["id"])
         self.assertEqual(after["passenger-eval"]["metrics"]["upgraded"]["exact"],80)
 
+    def test_vertical_direction_does_not_override_an_outage(self):
+        for text,expected in [
+            ("Ride lift 312 down, then lift 314 up.", ["312","314"]),
+            ("Lift 312 is down, use lift 314.", ["314"]),
+            ("Use elevator 110 to street level, then 111 to cross under the road.", ["110","111"]),
+            ("Take elevator 125, then a bus, then 129 to reach the terminal.", ["125"]),
+            ("Take bus 125, then 129 to reach the terminal.", []),
+            ("Use lift 121 to reach gate 27. Then 128 to enter the hall.", ["121"]),
+            ("Use lift 112, then 5 minutes to the stop.", ["112"]),
+            ("Lift 310 is being repaired. Take elevator 311 down.", ["311"]),
+        ]:
+            with self.subTest(text=text):
+                self.assertEqual([x["to"] for x in references(text)],expected)
+
     def test_exact_unicode_evidence(self):
         wording = "🛗 To exit, take EL-005X or EL 502. Do not use EL-503."
         refs = list(references(wording, "EL-004"))

@@ -27,8 +27,14 @@ The [protocol](precision-plan.md) was committed before opening any records. The 
 
 Two independent AI readings agreed on the sets of recommended IDs for all 215 records. One reviewer flagged ambiguity in a ramp direction in alert 363046. Excluding that case yields 170 of 172 links and zero extras. Human adjudication is still needed. The repetition of Boston language limits claims outside this setting.
 
+## What the subsequent correction changed
+
+The next reader recognizes a downwards journey when the preceding words describe taking a lift. A bare three- to five-digit number can complete a sequence only after an explicit lift direction within the same sentence, followed by a comma, “then” and a travel purpose. Intervening bus, rail and gate cues block this inference. These are narrow English conventions.
+
+The [rerun](../data/refined-results.json) recovered the two previously missed links with no new extra or lost links. All 215 messages matched on this **regression**. That is not an independent 100% accuracy result. To test transfer, keep a separate sample of actual network notices outside the elevator-closure cohort. Report this supplementary test separately, including errors and limited coverage, after the corrected reader is frozen.
+
 ## Reproduce
 
-Run `python -B tools/agency_eval.py` and `node tools/check_lab.cjs`. Inspect the [frozen predictions and every disagreement](../data/agency-results.json). The older and recent sampling documents give optional source verification commands. The private availability of the tools does not imply agency endorsement.
+Run `python -B tools/agency_eval.py` for the first score, `python -B tools/agency_eval.py --current` for the rerun and `node tools/check_lab.cjs` for browser parity. Inspect the [frozen predictions and every disagreement](../data/agency-results.json). The older and recent sampling documents give optional source verification commands.
 
 Data provided by **MassDOT** through [MBTA LAMP](https://performancedata.mbta.com/) and the [V3 alerts API](https://api-v3.mbta.com/alerts). Historical English instructions only. No warranty of accuracy or accessibility.

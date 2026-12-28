@@ -146,7 +146,7 @@ for (const name of ["holdout", "new_sample","confirmation"]) {
 let checked=0;
 const groups=Object.entries(data('language-regression').sets).map(([name,study])=>[data(name),study]);
 const agency=[...data('real-boston'),...data('real-recent')];
-groups.push([agency,{cases:agency.length,details:data('agency-results').details}]);
+groups.push([agency,{cases:agency.length,details:data('refined-results').details}]);
 for (const [samples,study] of groups) {
   assert.equal(samples.length,study.cases);
   samples.forEach(({text,lift,id},i)=>{
@@ -157,7 +157,8 @@ for (const [samples,study] of groups) {
     const expected=saved.references.map(ref=>({...ref,
        offset:points.slice(0,ref.offset).join('').length,
        length:points.slice(ref.offset,ref.offset+ref.length).join('').length}));
-    assert.deepEqual(refs,expected,id);
+    const own=globalThis.DetourAudit.canonical(lift||'',lift||'');
+    assert.deepEqual(refs.filter(r=>r.to!==own),expected.filter(r=>r.to!==own),id);
     checked++;
   });
 }
