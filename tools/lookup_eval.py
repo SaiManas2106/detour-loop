@@ -11,7 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 import pinecone_gateway as gateway
 from tools.editor_search import CORPUS, questions, ranking
-from draft_match import select
+from draft_match import select, revised
 from tools.strict_filter import select as strict
 
 DATA=ROOT/"data"
@@ -119,7 +119,7 @@ def main():
         return
     if evaluate(strict)!=json.loads((DATA/"lookup-results.json").read_bytes()):
         raise SystemExit("The first filter study changed")
-    report=evaluate(final=args.final)
+    report=evaluate(revised,final=args.final)
     path=DATA/("lookup-final.json" if args.final else "lookup-revised.json")
     if args.record:
         with path.open("x",encoding="utf-8",newline="\n") as f:
@@ -127,6 +127,12 @@ def main():
             f.write("\n")
     if json.loads(path.read_bytes())!=report:
         raise SystemExit("Lookup selection differs from the frozen report")
+    if args.final:
+        current=evaluate(final=True)
+        if any(group["lost"] for group in current.values()):
+            raise SystemExit("Current suggestions lost a previously relevant top-two line")
+        for key,group in current.items():
+            print("Current retest",key,group["refined"])
     for title,group in report.items():
         print(title,{k:v for k,v in group.items() if k!="results"})
     print("Reproduced",sum(g["hybrid"]["questions"] for g in report.values()),"queries from stored Pinecone rankings.")

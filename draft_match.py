@@ -164,7 +164,7 @@ _ATTRIBUTES = {'unpaid','paid','cash','debit','credit','card','bike','stroller',
                'outside','inside','weekdays','stairs','hours','pets','toilet'}
 
 
-def select(query, docs, hits):
+def revised(query, docs, hits):
     """Match complete requests first, then project editorial queries onto draft concepts."""
     plain=' '.join(re.findall(r'[a-z]+|[0-9]+',query.lower()))
     if re.search(r'\b(?:which|what) side\b',plain) and 'both' not in plain:
@@ -237,3 +237,45 @@ def select(query, docs, hits):
         return []
     best=max(options,key=lambda pairs:sum(len(terms) for _,terms in pairs))
     return [dict(id=k,evidence=sorted(tags)) for k,tags in best]
+
+
+# Distinguish precise attributes from a broad location or service mention.
+# These are query constraints, never passenger directions or schedule facts.
+_SPECIFIC = (
+    (r"\b(?:which|what) (?:end|side|corner|level|floor)\b|\bwhere (?:in|inside|within) ",
+     r"\b(?:north|east|south|west|upper|lower|level|floor|corner|side|unpaid|paid)\b"),
+    (r"\b(?:replace[sd]?|replacing|replacement for)\b", r"\breplac\w*\b"),
+    (r"\b(?:another|second|additional|extra) (?:fare|ticket|charge)\b",
+     r"\b(?:another|second|additional|extra) (?:fare|ticket|charge)\b"),
+)
+_PARTS = re.compile(r"\s+and\s+(?=(?:where|what|how|who|which|when|getting (?:in|out)|the separate)\b)", re.I)
+
+
+def select(query, docs, hits):
+    """Offer up to two supported leads. Retain the entire original list separately."""
+    plain=' '.join(re.findall(r'[a-z]+|[0-9]+',query.lower()))
+    for request,attribute in _SPECIFIC:
+        if re.search(request,plain):
+            hits=[h for h in hits if re.search(attribute, docs[h["id"]]["text"],re.I)]
+    if not hits:
+        return []
+    chosen=revised(query,docs,hits)
+    # Different questions in the same request can concern different locations.
+    # Require support for both parts before substituting the combined result.
+    parts=_PARTS.split(query,maxsplit=1)
+    if len(parts)==2 and len(chosen)<2:
+        groups=[]
+        for part in parts:
+            part=re.sub(r"\bgetting in\b","entrance",part,flags=re.I)
+            part=re.sub(r"\b(?:to )?catch a bus\b","busway",part,flags=re.I)
+            part=re.sub(r"\b(?:by car|in a car)\b","garage",part,flags=re.I)
+            group=revised(part,docs,hits)
+            if group:
+                groups.append(group[0])
+        if len(groups)==2 and groups[0]["id"]!=groups[1]["id"]:
+            return groups
+    # In a question asking which object a caution concerns, only return
+    # candidate lines containing the caution itself.
+    if re.search(r"\b(?:clear|warning|caution)\b.*\bor\b",plain):
+        chosen=[r for r in chosen if 'clear' in _terms(docs[r['id']]['text'])]
+    return chosen

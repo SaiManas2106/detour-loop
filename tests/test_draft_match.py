@@ -19,6 +19,23 @@ def choose(query, *lines):
 
 
 class DraftMatchTests(unittest.TestCase):
+    def test_requests_more_specific_than_the_named_object(self):
+        lines=('Take elevator 607 to the bridge.', 'Transfer at Civic Plaza.')
+        for query in ('Which end of the bridge has elevator 607?',
+                      'Where inside the bridge can I find lift 607?',
+                      'Which lift does 607 replace?',
+                      'Do I need a second fare to transfer at Civic Plaza?'):
+            with self.subTest(query=query):
+                self.assertEqual(choose(query,*lines),[])
+
+    def test_all_known_hits_survive_both_prior_frozen_studies(self):
+        from tools.lookup_eval import evaluate
+        fresh=evaluate(final=True)
+        self.assertEqual(sum(r["refined"]["questions"] for r in fresh.values()),90)
+        self.assertEqual(sum(r["refined"]["correct"] for r in fresh.values()),69)
+        self.assertEqual(sum(r["refined"]["extra"] for r in fresh.values()),0)
+        self.assertTrue(all(not r["lost"] for r in fresh.values()))
+
     def test_recorded_development_sets(self):
         docs = {d['id']: d for d in load('bulletins.json')}
         for prompts, results in [('editor-queries.json', 'search-transfer.json'),
