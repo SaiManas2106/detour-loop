@@ -1,0 +1,46 @@
+# Detour Loop at Hack-mas 2026
+
+Review date · December 28, 2026
+
+**Lead with the editor’s decision.** At Maverick, one outage notice directs readers to lift 966. The notice for 966 points back to 965. An editor needs to know which lines to hold, what else remains usable in the draft and when to revisit the decision. Let judges see the original instructions before introducing the technology.
+
+## What the competition requires
+
+The [Fly.io rules](https://fly.io/hackmas/) call for a personal agent built during December 26–January 1, running on a Fly Sprite and using at least one actual Sprites connector. A Fly account is required. AI development tools are allowed. Sweden is outside the listed geographic restrictions. Fly’s terms apply. The organizers publish no weighted scoring rubric and explicitly say video does not affect the score.
+
+**Verified privately.** Work began within the event window. The [recorded run](verification.md) processed 20 observations on a private Sprite. The agent made 11 fresh searches through the Pinecone connector, reused three results and skipped six observations. [Pinecone’s announcement under Updates](https://ke.linkedin.com/company/pinecone-io) identifies use of its connector as a condition for its AirPods Pro 3 prize. No further selection criteria were visible there. Check daily announcements again before release.
+
+**Pending approval.** The [official form](https://docs.google.com/forms/d/e/1FAIpQLSfyfa0GMCBakU0rt54H54aFKYaVroS7R0yL96fNtbItREuRxg/viewform) requires a public GitHub repository, public demo URL and public post URL. Include a short demo and tag @flydotio on X, Bluesky, LinkedIn or Reddit. Supply entrant details, agent name, connector and a one- or two-sentence description. Verify all three links signed out. Submit by January 1 at 11:59 pm Pacific, equivalent to January 2 at 08:59 CET. Keep the demo available through the January 4–7 announcement period. The form leaves the required hosting duration unspecified.
+
+## What other builders are showing
+
+These are public descriptions by builders. They establish design comparisons. Acceptance, judging outcomes and reported performance have not been independently verified.
+
+| Project | Demonstrated idea in the project description | What Detour Loop should show |
+|---|---|---|
+| [Assembly Point](https://github.com/PhiBao/assembly-point) | Household readiness checks with Box citations, unknown outcomes and a held-out comparison | An unseen incident, a strong simple baseline and the cost of a false hold |
+| [Fine Print](https://github.com/Arinzaay007/fine-print) | Side-by-side offer terms with selectable text and evidence offsets | The exact conflicting clauses and the source version behind each |
+| [Shift Handoff Guard](https://github.com/Maivinh2507/shift-handoff-guard-hackmas) | A synthetic handoff corrected over time in a recorded replay | Actual archived revisions, with later information hidden until its timestamp |
+| [LogMedic](https://github.com/audience024/logmedic-sprite) | Pinecone incident recall, Box export and labeled local fallback | Which sentence search added, how it ranked and whether the editor should act |
+
+## Existing products and limits on originality
+
+| Existing product | Documented capabilities | Distinction worth testing |
+|---|---|---|
+| [Arcadis TRANSIT-alerts](https://www.arcadis.com/en/digital/digital-products/transit-data-suite) | Names MBTA Alerts and describes automatic elevator notices, channel management and outage updates | Two consistent channels can still distribute the same contradictory advice. Cross-check the alternatives before reuse. |
+| [Qommute](https://qommute.com/en/our-solution/) | Already advertises consistency checks across passenger information channels | Show the exact instruction in a separate notice that invalidates a proposed fallback. A claim of general message consistency would be too broad. |
+| [TransitOPS](https://transitops.co/initiatives/pathways/) | Connects station pathway data to accessible alternatives and rider testing | Limit the finding to what two notices say at a particular instant. Do not promise usable physical routes. |
+| [BetaNYC mta-mcp](https://github.com/BetaNYC/mta-mcp/blob/main/docs/accessibility.md) | Gives event organizers a workflow for checking accessible directions and equipment | Revisit an existing event bulletin whenever a source changes and identify the affected sentences. |
+| [Detour](https://github.com/SaudSatopay/detour) | Uses a graph to study NYC network disruptions and reports baseline comparisons | Use the subtitle “Accessibility bulletin review” to make the different purpose clear. Its participation in this event is unverified. |
+
+None of these pages establishes global novelty or what an operator does internally. The opportunity is narrow and testable. Show an editor the exact incompatible directions, preserve other options and let a reviewer challenge the result with their own wording. Actual savings and demand remain open questions.
+
+## Verification targets before release
+
+1. In **Test notices**, let a judge edit two to six notices and their timing in the browser. Change one direction, compare decisions before and after, then remove an end time. An unresolved interval should produce a review lead without certifying a closure. Verify that entered text stays local.
+2. Load an independently labeled archive pair and explain any disagreement. Preserve the first result before tuning. The [evaluation protocol](round-two-plan.md) separates historical transfer from draft search. AI-assisted labels and repeated station language limit generalization.
+3. Check the private ranking comparison on unfamiliar prompts, including controls with no relevant draft. The [original benchmark](retrieval.md) tied place-name rules at 10 of 12. The [new test](search-quality.md) found a one-question first-place gain on ten harder paraphrases, alongside irrelevant suggestions for every unsupported question. Search rank alone cannot justify a hold.
+
+All 74 editable archive examples have passed the browser checks. The [2023 results](confirm-results.md) preserve the first missed instruction and the subsequent regression. The original public materials, live URLs and form still need a signed-out check after approval.
+
+Data provided by **MassDOT** through [MBTA LAMP](https://performancedata.mbta.com/). This independent historical analysis makes no claim of passenger impact, agency adoption or guaranteed access.

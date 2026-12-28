@@ -15,7 +15,7 @@
 
 | Component | Evidence | Limits |
 |---|---|---|
-| Sprite | One private Sprites 2 instance, 1 CPU, 1 GB, 20-second idle setting. The batch agent ran with the engine and desk from commit `1a59f76` and a fresh SQLite file. | On-demand historical execution. No public endpoint or always-running feed. |
+| Sprite | One private Sprites 2 instance, 1 CPU, 1 GB, 20-second idle setting. The updated batch ran with the engine at `3840ad2` and a fresh SQLite file. The later heading fallback reproduced all 20 version digests on the Sprite. | On-demand historical execution. No public endpoint or always-running feed. |
 | Pinecone | One project on the free tier. A dedicated index accepted 22 authored sentences. A hybrid query combines text ranking with integrated embeddings. | Only synthetic drafts were indexed. Active public headings generate the queries. No paid language model or ChatGPT login is needed. |
 | Authorization | The Sprite URL required authenticated organization access. The connector was restricted by Sprite name prefix and project label. Only the exact document search path remained after setup. Each station returned a known hit. A list request returned HTTP 403. | The provider key has project-wide capability on Starter. Scope at the gateway and isolation at the project both matter. The denial checks one path. |
 | Execution | [20 chronological observations](../data/sprite-trace.json) across five watches include 11 fresh searches, 3 saved results and 6 with no eligible active heading. A suspended Sprite woke for read-only testing. | A saved result is a cache hit. The final trace excludes setup, probes, earlier test runs and the two separate five-query benchmarks. |
@@ -48,6 +48,8 @@ python -B tools/replay.py
 node tools/browser.cjs
 ```
 
-All 70 Python tests passed with optional DuckDB installed. Without it, one archive test skips. The browser check requires Playwright for Node and Chromium. Run the replay builder first for the portable checks. Re-extraction of the 40 development rows and 24 held-out scenarios matched the frozen files. A second [archive scan](incidence.md) produced identical counts and records on the same input. No external user test or agency validation took place.
+Run `python -B tools/verify.py` to include the [additional archive evaluation](confirm-results.md) and [40 editor questions](search-quality.md). With optional DuckDB all 83 Python tests passed. Without it, one archive test skips. Node checks independently review 98 selected pairs. The browser test requires Playwright for Node and Chromium. Run the replay builder first for the portable checks. All 74 additional examples loaded with the expected number of marked references in the offline phone layout. A second [archive scan](incidence.md) produced identical counts and records on the same input. No external user test or agency validation took place.
+
+One subsequent private gateway probe returned a transient connection or response error. The next check returned five known matches and refused index listing. That result confirms the tested policy, without establishing uptime. Offline replay does not depend on continued availability.
 
 Data provided by **MassDOT** via [MBTA LAMP](https://performancedata.mbta.com/). Independent project. Historical examples only. No travel or equipment guarantees.

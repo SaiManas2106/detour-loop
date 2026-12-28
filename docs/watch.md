@@ -41,6 +41,7 @@ The state file stores scope, review time, alert IDs and digests, excluding bulle
 | `notices` | Selected notices plus any other station's notices connected by a flagged reference. Read their original text, dates, certainty and disposition. |
 | `conflicts` | Specific references between two applicable messages with explicit time bounds. The source text offset and length locate the exact ID. A reciprocal pair yields status `loop`. |
 | `possible` | Leads where at least one side has an unknown end. Investigate before editing. The same directed reference can occur in several clauses. |
+| `needs_refresh` | A link involving one fresh notice and one older open notice. Recheck the listed alert ID before acting. Repeated links and links already covered by current notices are omitted. Two stale inputs alone do not open a task. |
 | `unverified` | Other named lifts in the selected messages without qualifying conflicting evidence. Preserve alternatives for checking. Never assume they work. |
 | `status` | The highest priority reason for review. `review` means there is bounded source text to read, and `unknown` covers gaps and insufficient evidence. No status certifies access. |
 
@@ -53,5 +54,7 @@ The query takes the latest published revision per alert ID at or before the requ
 An unbounded notice becomes `stale_open` 24 hours after the later of its start or last revision. This is an editorial triage choice, **not an agency expiry rule**. It can set aside genuine long-running incidents. Stale, elapsed, ambiguous, scheduled and mismatched records cannot establish a conflict. They remain visible when directly selected. Read them separately if relevant. Tied rows with different projected fields require individual review.
 
 Publication time is approximated by the archive modification time. The export can be incomplete, replaced, or older than the requested instant. A legacy active period may differ from actual service impact. The watch can miss unnumbered references, negation, unusual wording and equipment represented by different IDs. Use it to decide which wording needs inspection. Review original sources before publication.
+
+After the archived evaluations, a separate follow-up list was added. On the same material this brought three 2025 and six 2023 directed links back to the editor's attention for a freshness check. They remain outside both scored conflict categories. For evidence offsets use the `text` field unless the reference explicitly specifies `field: header`.
 
 Run `python -m unittest tests.test_watch` to exercise the watch. The optional DuckDB test constructs a small temporary Parquet export to check withdrawal, repetition, type changes and exclusion of future revisions.

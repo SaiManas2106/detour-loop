@@ -6,6 +6,16 @@ Detour Loop is a single-editor review agent. It checks active English elevator i
 
 **Historical analysis only.** Data provided by **MassDOT** through [MBTA LAMP](https://performancedata.mbta.com/). Independent project. No agency endorsement, travel guidance, physical access or service guarantee. See the [data agreement](https://cdn.mbta.com/sites/default/files/2023-08/mbta-massdot-develop-license-agreement.pdf).
 
+## Try to break the loop
+
+Run `python -B tools/verify.py` from the repository root. Open `artifacts/Detour-Loop.html` in a browser. No sign-in or cloud configuration is required. The review desk shows recorded Sprite decisions. **Test notices** lets you change a copy and run a new check in your browser.
+
+1. Select **Test notices** and **Three lifts in a loop**. Notice the link from 403 back to 401.
+2. Replace the third instruction with “Do not use elevator 401.” The same number remains. The loop disappears and two other instructions still need checking.
+3. Give 401 an unknown end. See which link moves into the uncertain group. Choose any of the 74 dated pairs from the archive and inspect the original label after making your own assessment.
+
+[Watch the walkthrough as text](docs/walkthrough.md) or inspect the [editable example](docs/test-notices.png).
+
 ## Replay the private Sprite run
 
 Run `python tools/replay.py` from this folder, then open `artifacts/Detour-Loop.html` in a browser. This self-contained file recreates all 20 recorded observations. It verifies the evidence against the saved decision digests and works offline. A private Fly Sprite used the Pinecone connector for 11 fresh searches, reused three saved results and skipped six observations without an eligible heading. [See the verification record](docs/verification.md).
@@ -38,6 +48,9 @@ Run `python app.py --batch` to process 20 historical observations across five wa
 
 | Study | Finding | Limit |
 |---|---|---|
+| [2025 challenge](docs/new-sample.md) | Found 33 of 33 labeled references plus two expired targets. A time-aware number search added one extra. | Corrected expiry handling subsequently matched all 42 pairs. |
+| [2023 confirmation](docs/confirm-results.md) | A new set of 32 pairs yielded 24/25 references with zero extras, tying time-aware number search. | The missing instruction appeared only in a heading. A subsequent fix recovered it. |
+| [40 editor searches](docs/search-quality.md) | On ten harder paraphrases, hybrid ranked a relevant sentence first eight times and full text seven. | Hybrid still suggested something for all 15 unsupported questions across both sets. |
 | [2026 archive screen](docs/incidence.md) | 2,492 alerts. 159 met strict identity and timing filters. Five pairs had reciprocal references. Two also listed another option. | All five were early in 2026. None of the 571 alerts created from October 1 to December 27 had explicit ends. |
 | [24 archived pairs](docs/sources.md) | 19 directed references flagged for review, zero extra flags. A time-aware numeric check tied this result. | All 19 were uncertain. Zero qualified as bounded conflicts. This deliberately selected sample cannot measure a population rate. |
 | [22 synthetic draft sentences](docs/retrieval.md) | Number matching surfaced 6 of 12 labeled candidates. Adding curated place names surfaced 10. Both Pinecone variants tied the rules at 10. All methods left 10 controls untouched. | Same vocabulary as the development set. Two ambiguous references were missed. |
@@ -48,19 +61,17 @@ The archive study is retrospective. The running agent only reads the latest revi
 ## Verify
 
 ```sh
-python -m unittest discover -v
-python tools/evaluate.py
-python tools/retrieve.py
-python tools/replay.py
+python -B tools/verify.py
 ```
 
 The evaluators check the frozen files. Tests mock the external gateway. The DuckDB-specific check skips when that optional package is unavailable. For browser tests, install Playwright for Node and Chromium, then run `node tools/browser.cjs`. Set `CHROME_PATH` to an installed Chrome executable if needed. The test starts its own loopback server and temporary SQLite database.
 
-To render a 54-second captioned walkthrough, run `node tools/film.cjs` with the same browser prerequisites and FFmpeg on the path or Python's `imageio-ffmpeg` package. This writes `artifacts/Detour-Loop.mp4`. The film uses the local desk and labels the private test results separately.
+To render a 59-second captioned walkthrough, run `node tools/film.cjs` with the same browser prerequisites and FFmpeg on the path or Python's `imageio-ffmpeg` package. This writes `artifacts/Detour-Loop.mp4`. The film uses the local desk and labels the private test results separately.
 
 ## Implementation
 
-- [Engine](engine.py) selects time-visible revisions, identifies directed references and keeps possible overlaps separate. It handles a small English vocabulary, direct conflicts and reciprocal pairs. It cannot infer arbitrary routes or distinguish every wording of a negation.
+- [Engine](engine.py) selects time-visible revisions, identifies directed references and keeps possible overlaps separate. It detects cycles involving multiple lifts. It cannot infer arbitrary routes or distinguish every wording of a negation.
+- [Browser checker](web/inspect.js) runs independently of the server on up to six edited notices. Its synthetic time windows represent editor-selected states. [Node checks](tools/check_lab.cjs) compare it against the three archived test sets. The Python and JavaScript readers have different offset units and may disagree on unfamiliar language.
 - [Desk](desk.py) maintains reviews, version-specific acknowledgments and search evidence. [Gateway adapter](pinecone_gateway.py) ranks example sentences through the Fly Sprites 2 Pinecone connector. Search rank never establishes a closure. The query contains active public headings only. Example drafts are versioned separately from source notices.
 - [Web app](app.py) serves a private desk with no external assets. The local mode is usable offline. Use the [connector guide](docs/connector.md) for private setup and the [verification record](docs/verification.md) for the actual test status.
 - [Original plan](docs/plan.md) records the scope and evaluation split. Wonderland was added to development after the broader scan revealed a third option. It is excluded from the reserved evaluation.
