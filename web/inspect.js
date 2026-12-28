@@ -44,6 +44,7 @@
       const clause=left.split(rx.boundary).pop();
       let sentence=left.split(/[.!?;\n]/).pop()+text.slice(match.index,end)+suffix.split(/[.!?;\n]/)[0];
       if (!literal) {
+        if (rx.withdrawnAdvice.test(suffix.split(rx.scope)[0])) continue;
         const focus=clause+text.slice(match.index,end)+suffix.split(rx.scope)[0];
         if (rx.pending.test(focus)) continue;
         if (!rx.onlyWhen.test(sentence)) sentence=focus;

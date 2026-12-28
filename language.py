@@ -75,6 +75,11 @@ def references(text,source='',literal=False,rules=RX):
         if 'closeCode' in rules and '(' in text[start:end]:
             suffix=rules['closeCode'].sub(" ",suffix,count=1)
         sentence=re.split(r'[.!?;\n]',left)[-1]+text[start:end]+re.split(r'[.!?;\n]',suffix)[0]
+        # A directly following retraction can invalidate the quoted instruction.
+        # Do not let a retraction cross another instruction in the same sentence.
+        if not literal and 'withdrawnAdvice' in rules:
+            if rules['withdrawnAdvice'].match(rules['scope'].split(suffix)[0]):
+                continue
         # A fresh imperative can supersede an earlier description, but a
         # conditional reopening must still scope over the entire direction.
         if not literal and 'pending' in rules:
