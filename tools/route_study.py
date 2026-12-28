@@ -13,6 +13,8 @@ import route_steps as route
 import local_reader as local
 
 LOCKS = {
+    "metro": ("5d4e3c62c4dce871bb38baf07585ea3482eb957a0dc113d280f05e72b23bd1ed",
+              "06376f65c094ec18c04e6fcc0d0a0b8f38c3dc0590d51d977a500925a165d1bc"),
     "osaka": ("57330903560e70396c86cb58b2c4984fc0c8ce578c811bd27b268b0cf4072c79",
               "f83b58d16ba42f872207ae6c11e3d46480ae6236a57b8bad04a6c1592ba67840"),
 }
@@ -32,7 +34,9 @@ def source(group):
             or [{k: r[k] for k in ("id", "agency", "station", "url", "text")} for r in rows] != blind
             or len(labels) != len(rows) or len({r["text"] for r in rows}) != len(rows)):
         raise ValueError("Check source material")
-    second = {r["id"]: sorted(r["expected"]) for r in labels}
+    # Normalize case only, as in the passenger reader. Two literal "d"
+    # annotations on the additional lines differ only by case.
+    second = {r["id"]: sorted(k.upper() for k in r["expected"]) for r in labels}
     if any(second[r["id"]] != sorted(r["expected"]) for r in rows):
         raise ValueError("Resolve labels before inference")
     return rows

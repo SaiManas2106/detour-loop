@@ -1,0 +1,2725 @@
+{
+  "inputs": [
+    "5d4e3c62c4dce871bb38baf07585ea3482eb957a0dc113d280f05e72b23bd1ed",
+    "06376f65c094ec18c04e6fcc0d0a0b8f38c3dc0590d51d977a500925a165d1bc"
+  ],
+  "runtime": {
+    "model": "llama3.2:3b",
+    "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "version": "0.40.22",
+    "quantization": "Q4_K_M",
+    "options": {
+      "temperature": 0,
+      "seed": 490,
+      "num_ctx": 2048,
+      "num_predict": 96
+    },
+    "prompt_sha256": "1d187602555ba3553efe5ff70525bc7531201efdc8aa0d0a37876d7cb2f4c513"
+  },
+  "scores": {
+    "all": {
+      "cases": 53,
+      "positive_cases": 8,
+      "failures": 0,
+      "metrics": {
+        "baseline": {
+          "exact": 45,
+          "tp": 0,
+          "fp": 0,
+          "fn": 8,
+          "precision": null,
+          "recall": 0.0,
+          "false_alerts": 0,
+          "failed_ids": [
+            "metro9-M11-01",
+            "metro9-M11-02",
+            "metro9-M12-01",
+            "metro9-M12-02",
+            "metro9-M30-01",
+            "metro9-M30-02",
+            "metro9-T19-01",
+            "metro9-T19-02"
+          ],
+          "precision_interval": null,
+          "recall_interval": [
+            0,
+            0.324408
+          ],
+          "lost": {},
+          "gained": {},
+          "target_on_sample": false
+        },
+        "rules": {
+          "exact": 51,
+          "tp": 6,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.75,
+          "false_alerts": 0,
+          "failed_ids": [
+            "metro9-M11-01",
+            "metro9-M11-02"
+          ],
+          "precision_interval": [
+            0.609666,
+            1
+          ],
+          "recall_interval": [
+            0.409275,
+            0.928521
+          ],
+          "lost": {},
+          "gained": {
+            "metro9-M12-01": [
+              "A"
+            ],
+            "metro9-M12-02": [
+              "B"
+            ],
+            "metro9-M30-01": [
+              "D"
+            ],
+            "metro9-M30-02": [
+              "D"
+            ],
+            "metro9-T19-01": [
+              "A"
+            ],
+            "metro9-T19-02": [
+              "A"
+            ]
+          },
+          "target_on_sample": true
+        },
+        "model": {
+          "exact": 45,
+          "tp": 6,
+          "fp": 8,
+          "fn": 2,
+          "precision": 0.428571,
+          "recall": 0.75,
+          "false_alerts": 1,
+          "failed_ids": [
+            "metro9-M11-01",
+            "metro9-M11-02",
+            "metro9-M12-01",
+            "metro9-M12-02",
+            "metro9-M17-01",
+            "metro9-M30-01",
+            "metro9-M30-02",
+            "metro9-T19-02"
+          ],
+          "valid_exact": 45,
+          "precision_interval": [
+            0.213808,
+            0.674094
+          ],
+          "recall_interval": [
+            0.409275,
+            0.928521
+          ],
+          "lost": {},
+          "gained": {
+            "metro9-M12-01": [
+              "A"
+            ],
+            "metro9-M12-02": [
+              "B"
+            ],
+            "metro9-M30-01": [
+              "D"
+            ],
+            "metro9-M30-02": [
+              "D"
+            ],
+            "metro9-T19-01": [
+              "A"
+            ],
+            "metro9-T19-02": [
+              "A"
+            ]
+          },
+          "target_on_sample": false
+        },
+        "combined": {
+          "exact": 51,
+          "tp": 6,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.75,
+          "false_alerts": 0,
+          "failed_ids": [
+            "metro9-M11-01",
+            "metro9-M11-02"
+          ],
+          "precision_interval": [
+            0.609666,
+            1
+          ],
+          "recall_interval": [
+            0.409275,
+            0.928521
+          ],
+          "lost": {},
+          "gained": {
+            "metro9-M12-01": [
+              "A"
+            ],
+            "metro9-M12-02": [
+              "B"
+            ],
+            "metro9-M30-01": [
+              "D"
+            ],
+            "metro9-M30-02": [
+              "D"
+            ],
+            "metro9-T19-01": [
+              "A"
+            ],
+            "metro9-T19-02": [
+              "A"
+            ]
+          },
+          "target_on_sample": true
+        }
+      }
+    },
+    "unique_steps": {
+      "cases": 47,
+      "positive_cases": 8,
+      "failures": 0,
+      "metrics": {
+        "baseline": {
+          "exact": 39,
+          "tp": 0,
+          "fp": 0,
+          "fn": 8,
+          "precision": null,
+          "recall": 0.0,
+          "false_alerts": 0,
+          "failed_ids": [
+            "metro9-M11-01",
+            "metro9-M11-02",
+            "metro9-M12-01",
+            "metro9-M12-02",
+            "metro9-M30-01",
+            "metro9-M30-02",
+            "metro9-T19-01",
+            "metro9-T19-02"
+          ],
+          "precision_interval": null,
+          "recall_interval": [
+            0,
+            0.324408
+          ],
+          "lost": {},
+          "gained": {},
+          "target_on_sample": false
+        },
+        "rules": {
+          "exact": 45,
+          "tp": 6,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.75,
+          "false_alerts": 0,
+          "failed_ids": [
+            "metro9-M11-01",
+            "metro9-M11-02"
+          ],
+          "precision_interval": [
+            0.609666,
+            1
+          ],
+          "recall_interval": [
+            0.409275,
+            0.928521
+          ],
+          "lost": {},
+          "gained": {
+            "metro9-M12-01": [
+              "A"
+            ],
+            "metro9-M12-02": [
+              "B"
+            ],
+            "metro9-M30-01": [
+              "D"
+            ],
+            "metro9-M30-02": [
+              "D"
+            ],
+            "metro9-T19-01": [
+              "A"
+            ],
+            "metro9-T19-02": [
+              "A"
+            ]
+          },
+          "target_on_sample": true
+        },
+        "model": {
+          "exact": 39,
+          "tp": 6,
+          "fp": 8,
+          "fn": 2,
+          "precision": 0.428571,
+          "recall": 0.75,
+          "false_alerts": 1,
+          "failed_ids": [
+            "metro9-M11-01",
+            "metro9-M11-02",
+            "metro9-M12-01",
+            "metro9-M12-02",
+            "metro9-M17-01",
+            "metro9-M30-01",
+            "metro9-M30-02",
+            "metro9-T19-02"
+          ],
+          "valid_exact": 39,
+          "precision_interval": [
+            0.213808,
+            0.674094
+          ],
+          "recall_interval": [
+            0.409275,
+            0.928521
+          ],
+          "lost": {},
+          "gained": {
+            "metro9-M12-01": [
+              "A"
+            ],
+            "metro9-M12-02": [
+              "B"
+            ],
+            "metro9-M30-01": [
+              "D"
+            ],
+            "metro9-M30-02": [
+              "D"
+            ],
+            "metro9-T19-01": [
+              "A"
+            ],
+            "metro9-T19-02": [
+              "A"
+            ]
+          },
+          "target_on_sample": false
+        },
+        "combined": {
+          "exact": 45,
+          "tp": 6,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.75,
+          "false_alerts": 0,
+          "failed_ids": [
+            "metro9-M11-01",
+            "metro9-M11-02"
+          ],
+          "precision_interval": [
+            0.609666,
+            1
+          ],
+          "recall_interval": [
+            0.409275,
+            0.928521
+          ],
+          "lost": {},
+          "gained": {
+            "metro9-M12-01": [
+              "A"
+            ],
+            "metro9-M12-02": [
+              "B"
+            ],
+            "metro9-M30-01": [
+              "D"
+            ],
+            "metro9-M30-02": [
+              "D"
+            ],
+            "metro9-T19-01": [
+              "A"
+            ],
+            "metro9-T19-02": [
+              "A"
+            ]
+          },
+          "target_on_sample": true
+        }
+      }
+    },
+    "candidates": 164,
+    "calls": 69,
+    "failures": 0
+  },
+  "details": [
+    {
+      "id": "metro9-M11-01",
+      "station": "Esaka",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/M/m11/",
+      "sha256": "3922795842eb60e146b891377cd570fa34bd34c31bfc808b1f3c96771bf81239",
+      "sequence": "75b9ca6b4c83cbcd35bcbe8c5bf5e816075dde2af99d8210f5f1be41964c6e06",
+      "prompts": [
+        "22bbe1db28bb428d6fade97bf11a13321f74286ba0442172688c86941972dd27",
+        "d73c468a014587e60b4ed69af86d7e18948900ef00d0beb7ebe3064d611069a1",
+        "1f6541f12567f2ff753ba4c4d3eabfd387fbd7674192c374ab64879072bd4ec5",
+        "d7151a1e705ed8c6f0bd93af07267fad3793bd091b17c1fff364da3c2937a5b4"
+      ],
+      "votes": [
+        [
+          "1",
+          38,
+          39,
+          "OTHER",
+          1672
+        ],
+        [
+          "2",
+          44,
+          45,
+          "OTHER",
+          749
+        ],
+        [
+          "1",
+          63,
+          64,
+          "OTHER",
+          579
+        ],
+        [
+          "1",
+          104,
+          105,
+          "USE",
+          636
+        ]
+      ],
+      "steps": {},
+      "expected": [
+        "D"
+      ],
+      "baseline": [],
+      "rules": [],
+      "model": [
+        "1"
+      ],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-M11-02",
+      "station": "Esaka",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/M/m11/",
+      "sha256": "a2e2842dc48e04bd3ecc440afa223ba1c5b3e0c2f9b40468774eb4c5b4c6ee9e",
+      "sequence": "5c5cd819020250ac00134af6e643880b26f08b8a82c17dfba33ca3b3c00819e8",
+      "prompts": [
+        "222fe4b717250aead40d060b4b407ffeeb298a148d42db37178403707a2e1a2c",
+        "bf441957581429e86dfbeeb9f53b224924e2f2bd6cc0b8e513f3c13c2771c3c8",
+        "b2a7c00d53283c41b70a90980d44187a82b9511da561249827d91bcbafdd933c",
+        "5924913bc28eda1396d3156c1a29c7a2f6a26c8811e31f0862385aa381779cbc"
+      ],
+      "votes": [
+        [
+          "1",
+          38,
+          39,
+          "OTHER",
+          628
+        ],
+        [
+          "2",
+          42,
+          43,
+          "OTHER",
+          603
+        ],
+        [
+          "2",
+          60,
+          61,
+          "OTHER",
+          626
+        ],
+        [
+          "9",
+          101,
+          102,
+          "USE",
+          583
+        ]
+      ],
+      "steps": {},
+      "expected": [
+        "D"
+      ],
+      "baseline": [],
+      "rules": [],
+      "model": [
+        "9"
+      ],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-M12-01",
+      "station": "Higashimikuni",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/M/m12/",
+      "sha256": "3bda3cf8a2be198d0ce1dbb9ffb55e0d51c0b8b80fb1ed4af0cc6de8e2a01a5f",
+      "sequence": "07320fd21349fe60b89f23e2b1d436a85689f6015970a2fdbe0a089f3bcd51d1",
+      "prompts": [
+        "22bbe1db28bb428d6fade97bf11a13321f74286ba0442172688c86941972dd27",
+        "d73c468a014587e60b4ed69af86d7e18948900ef00d0beb7ebe3064d611069a1",
+        "1f6541f12567f2ff753ba4c4d3eabfd387fbd7674192c374ab64879072bd4ec5",
+        "a3cb909dbb1c8d8fed971c5305d0a165255236c7eee29013eb2ddd24a7a59f76",
+        "b9591316f34027b3c4b4bb92de5c806f5459eb77e6d8e273036cc27c9a085c40"
+      ],
+      "votes": [
+        [
+          "1",
+          38,
+          39,
+          "OTHER",
+          1672
+        ],
+        [
+          "2",
+          44,
+          45,
+          "OTHER",
+          749
+        ],
+        [
+          "1",
+          63,
+          64,
+          "OTHER",
+          579
+        ],
+        [
+          "A",
+          66,
+          67,
+          "USE",
+          609
+        ],
+        [
+          "3",
+          104,
+          105,
+          "USE",
+          551
+        ]
+      ],
+      "steps": {
+        "A": [
+          66,
+          67
+        ]
+      },
+      "expected": [
+        "A"
+      ],
+      "baseline": [],
+      "rules": [
+        "A"
+      ],
+      "model": [
+        "3",
+        "A"
+      ],
+      "combined": [
+        "A"
+      ],
+      "failure": false
+    },
+    {
+      "id": "metro9-M12-02",
+      "station": "Higashimikuni",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/M/m12/",
+      "sha256": "2d348214a762b75ed232dd45dd43b79a1eb700c1111fbbcdc36126d8424a62d5",
+      "sequence": "d1b71dbe8b03979c4be00e6e0bb8c8ccab0e496d80037b2c56bf8e9fec87e9f6",
+      "prompts": [
+        "222fe4b717250aead40d060b4b407ffeeb298a148d42db37178403707a2e1a2c",
+        "bf441957581429e86dfbeeb9f53b224924e2f2bd6cc0b8e513f3c13c2771c3c8",
+        "b2a7c00d53283c41b70a90980d44187a82b9511da561249827d91bcbafdd933c",
+        "483d9cfc3a3ce744bee53f832c39b632362f891cf5e03ba621c0e8a738266992",
+        "c902936ab1ade938b770bd32eb87628016912b1939787934cdbf790e11acac87"
+      ],
+      "votes": [
+        [
+          "1",
+          38,
+          39,
+          "OTHER",
+          628
+        ],
+        [
+          "2",
+          42,
+          43,
+          "OTHER",
+          603
+        ],
+        [
+          "2",
+          60,
+          61,
+          "OTHER",
+          626
+        ],
+        [
+          "B",
+          63,
+          64,
+          "USE",
+          596
+        ],
+        [
+          "4",
+          101,
+          102,
+          "USE",
+          710
+        ]
+      ],
+      "steps": {
+        "B": [
+          63,
+          64
+        ]
+      },
+      "expected": [
+        "B"
+      ],
+      "baseline": [],
+      "rules": [
+        "B"
+      ],
+      "model": [
+        "4",
+        "B"
+      ],
+      "combined": [
+        "B"
+      ],
+      "failure": false
+    },
+    {
+      "id": "metro9-M13-01",
+      "station": "Shin-Osaka",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/M/m13/",
+      "sha256": "d74a7c54ad4003313aaf98d04c7d523afb6ae5b287e8d3e99d585ca981e63554",
+      "sequence": "230baab84df9febb031d88ffb6519301276105395761fc971626b7c9a61f15e0",
+      "prompts": [
+        "e70a8fa9f723e41c5c3e571082be88d684619636799c2133c2da333e30f44266",
+        "6a3f1006486d566f0c6afc865fc38b528f5a4fb0c0d44ebbcd8dcfe70fa918e6",
+        "1c5b78c6c148a7f61d22dd82ab85a85f5b517951f32949bfe2e7f74a09f70333"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          733
+        ],
+        [
+          "2",
+          46,
+          47,
+          "OTHER",
+          603
+        ],
+        [
+          "1",
+          55,
+          56,
+          "OTHER",
+          626
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-M13-02",
+      "station": "Shin-Osaka",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/M/m13/",
+      "sha256": "36c22e139379447eda7a7485e4f8581419c01c3f901f4122d613963817af11ed",
+      "sequence": "736e8c887db1e0529b3406e73a16b38aea0f29529c4e8fe5d32cc7b312162f28",
+      "prompts": [
+        "ca258296e6fc5d615108f4c7e9a77fef22ac0122b94647795567d9f0232a9b6e",
+        "5e7d48af8635d704edba6059304ad95ae0c06bafd74152ad5b3706a68df3fee7",
+        "7fea926dd0c7e067f5058b2bc5237c38d5820c8dcd776f6ae42ab5da3eccac62"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          566
+        ],
+        [
+          "2",
+          46,
+          47,
+          "OTHER",
+          642
+        ],
+        [
+          "2",
+          55,
+          56,
+          "OTHER",
+          576
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-M13-03",
+      "station": "Shin-Osaka",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/M/m13/",
+      "sha256": "4c13680b11cb17c81054f428b38ca11ca2a92dde0937d93d210a60bf839720e2",
+      "sequence": "9e95ccc2339cf7bfa1fb60c26d2b363451f1e4903e5f73989eba168c8d1657c4",
+      "prompts": [
+        "a333f20ef9c4cddecf2c80d79b91afa7ffa6c55baab1f753c72c87783d3cc3ac",
+        "8815bbedcb936a42aaecaf67032bf8eb3a1ddae1e1332ff07c3034c4b345368c",
+        "bc1d5e2e8cded2222b10332198dae827c9627d790b67d38af7c4c7ea2484be7a"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          611
+        ],
+        [
+          "2",
+          46,
+          47,
+          "OTHER",
+          610
+        ],
+        [
+          "3",
+          55,
+          56,
+          "OTHER",
+          588
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-M14-01",
+      "station": "Nishinakajima-Minamigata",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/M/m14/",
+      "sha256": "b81b1e64bb0ccb1310818b70bd388a9e3f0682a117209d0b8349b7b7b8d26b08",
+      "sequence": "73d0120dee7f3622c024ec9c0ad9f7a5eb370ef913783f2ffac05d7b18f42a70",
+      "prompts": [
+        "42c8aaa64a3e59418ee5906862aaf9147f460696a1451b9050cc423d056ee8e7",
+        "d84970149bbff0e8d6a251fba97518bb6f6d90f89024654f2fb744b9d74bdb43"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          664
+        ],
+        [
+          "1",
+          51,
+          52,
+          "OTHER",
+          595
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-M14-02",
+      "station": "Nishinakajima-Minamigata",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/M/m14/",
+      "sha256": "602f55dc8d4e1d3ccadf2a57e926ba8261eba6921196456d788d537a1d42506a",
+      "sequence": "510116492250aebc2fc6a551e021b16f27db5e8d28416b3d62eecd9cb73d3eb8",
+      "prompts": [
+        "633c404f0cbeef66825cb760187b13f45b186357008abc6bfbbf157b7d330e07",
+        "480884c66946a72bf092a5257ad1e9cb2b030a924b29a6d0a215962ff94518f3"
+      ],
+      "votes": [
+        [
+          "2",
+          42,
+          43,
+          "OTHER",
+          640
+        ],
+        [
+          "2",
+          51,
+          52,
+          "OTHER",
+          638
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-M15-01",
+      "station": "Nakatsu",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/M/m15/",
+      "sha256": "c94ae43fcfd47a2a9b04284cb15be48e8aaa3b935ad198b09c60ec5118a0b3dd",
+      "sequence": "4f29d6459f12fb3d60e9582d5fd0ea993094a12df2f8a407d84de3d16252900d",
+      "prompts": [
+        "ccd472bbf3b8e1aa9d534c5b620e009a8be92216f909cd03adf95a54ce914478",
+        "5885f353267483bb01977e1f37b49e27965453760c7bb2b8b39692fa957e3c3a",
+        "943470f3a7e7588b348774e2048a35d7cc66eb02ff0873c4719692a777f52c41"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          578
+        ],
+        [
+          "2",
+          46,
+          47,
+          "OTHER",
+          631
+        ],
+        [
+          "2",
+          79,
+          80,
+          "OTHER",
+          567
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-M17-01",
+      "station": "Yodoyabashi",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/M/m17/",
+      "sha256": "6b5cf0a479200ab3835449095290e4b012d949a92c5ac57bd3b1dc0e95da63e0",
+      "sequence": "450982d5b45f6c5c92c72fd7a56fcc2cb25e9f055bc6bd03497cce3047fc1e3d",
+      "prompts": [
+        "e70a8fa9f723e41c5c3e571082be88d684619636799c2133c2da333e30f44266",
+        "6a3f1006486d566f0c6afc865fc38b528f5a4fb0c0d44ebbcd8dcfe70fa918e6",
+        "1c5b78c6c148a7f61d22dd82ab85a85f5b517951f32949bfe2e7f74a09f70333",
+        "b9591316f34027b3c4b4bb92de5c806f5459eb77e6d8e273036cc27c9a085c40"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          733
+        ],
+        [
+          "2",
+          46,
+          47,
+          "OTHER",
+          603
+        ],
+        [
+          "1",
+          55,
+          56,
+          "OTHER",
+          626
+        ],
+        [
+          "3",
+          86,
+          87,
+          "USE",
+          551
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [
+        "3"
+      ],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-M17-02",
+      "station": "Yodoyabashi",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/M/m17/",
+      "sha256": "f8a9c073d53cec1ef739f1962be874b4c7229d9d2744d615a56b77e1b3328c01",
+      "sequence": "11fabb8d6d90a7d0ddae7527fe8f484bf7e5b6c50223dba6dcdcfc781b07eacf",
+      "prompts": [
+        "ca258296e6fc5d615108f4c7e9a77fef22ac0122b94647795567d9f0232a9b6e",
+        "5e7d48af8635d704edba6059304ad95ae0c06bafd74152ad5b3706a68df3fee7",
+        "7fea926dd0c7e067f5058b2bc5237c38d5820c8dcd776f6ae42ab5da3eccac62"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          566
+        ],
+        [
+          "2",
+          46,
+          47,
+          "OTHER",
+          642
+        ],
+        [
+          "2",
+          55,
+          56,
+          "OTHER",
+          576
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-M21-01",
+      "station": "Daikokucho",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/M/m21/",
+      "sha256": "9bc72e15afedf56138a4d819c2a9ea52d88a0ed789694fcdfb09ed87601b8383",
+      "sequence": "a08fd616a6c598f4c2ac308799c85f61ea20d29ad742a365629ca2f08c2b808c",
+      "prompts": [
+        "42c8aaa64a3e59418ee5906862aaf9147f460696a1451b9050cc423d056ee8e7",
+        "d84970149bbff0e8d6a251fba97518bb6f6d90f89024654f2fb744b9d74bdb43",
+        "37f93ac22d7d17d49adf36e997f179e17347771c9e17afd4ca66ea316c8479dc"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          664
+        ],
+        [
+          "1",
+          51,
+          52,
+          "OTHER",
+          595
+        ],
+        [
+          "6",
+          80,
+          81,
+          "OTHER",
+          617
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-M21-02",
+      "station": "Daikokucho",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/M/m21/",
+      "sha256": "29d7a2a5e9dd5867e4e9bbc70b7a5b5655de9e4c7233c8658d220645292ae513",
+      "sequence": "a08fd616a6c598f4c2ac308799c85f61ea20d29ad742a365629ca2f08c2b808c",
+      "prompts": [
+        "22a861cd48061febb312b8002184bba051ab53b0f28c882f10d23c1201b5145f",
+        "0b91a257797b840836ece7f73f4a8088bfee19c6eadf08b73e384cd415fdc3a7",
+        "37f93ac22d7d17d49adf36e997f179e17347771c9e17afd4ca66ea316c8479dc"
+      ],
+      "votes": [
+        [
+          "4",
+          42,
+          43,
+          "OTHER",
+          613
+        ],
+        [
+          "2",
+          51,
+          52,
+          "OTHER",
+          566
+        ],
+        [
+          "6",
+          80,
+          81,
+          "OTHER",
+          617
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-M21-03",
+      "station": "Daikokucho",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/M/m21/",
+      "sha256": "9f743070e170e5a870568a9c60e10b39d0b2e155c365195fe912a9cc87c7c9d6",
+      "sequence": "d36d588821a9c3ed1c2291bb0cf7caede7a55aa61da39e0e0c3ff59f291d9939",
+      "prompts": [
+        "c42f5ceb3f215c7f3db377b214b080c79463bea32656f9dc29bba4f77c0fbe43",
+        "6611ef7d0a2c2279700e3b6675ab14a36c97bba8bed8a4af9189537831d07649",
+        "e25a29e8f7ef790ef433354aa735f5c552342c8c0f66ffc1bf81290d34953b24"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          640
+        ],
+        [
+          "3",
+          51,
+          52,
+          "OTHER",
+          577
+        ],
+        [
+          "3",
+          88,
+          89,
+          "OTHER",
+          647
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-M21-04",
+      "station": "Daikokucho",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/M/m21/",
+      "sha256": "28798c09d7bb5b6bc5a20c7e6a9b9fa456b7feb6d1cd44c1eaed8b612983c2d1",
+      "sequence": "b3337990563ee3bafe1a5e19e46237ca9ac0c2f6ebc10461f44b73c1d1f66193",
+      "prompts": [
+        "aeb7480b39a0911950d50121c360469c201ed84512c3225f90dce8901f97eda2",
+        "331c24fc37efa4c0f9b8bc1c247f47a034570eb51db382f4fd079cc59ca2cc15",
+        "0adef11953b052840c593f855f85024fcf4700dd7d6aac141e9b6538ca3dabbf"
+      ],
+      "votes": [
+        [
+          "4",
+          42,
+          43,
+          "OTHER",
+          609
+        ],
+        [
+          "4",
+          51,
+          52,
+          "OTHER",
+          584
+        ],
+        [
+          "2",
+          88,
+          89,
+          "OTHER",
+          657
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-M22-01",
+      "station": "Dobutsuen-mae",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/M/m22/",
+      "sha256": "c1c560777e0e5f0b2f4837438d22fe56771800963bc998c216da1981fcb1df4b",
+      "sequence": "0e0b464bf8e7d34621b017d5134973a2646f04ee1a3771bbd09d84c21d9bc207",
+      "prompts": [
+        "59d964ee2bd6a772993f7ee46694dc7f297c64b819d54ded0765d2c2bb7ecd9b",
+        "d5d0a3aafd14c20240fae47d7d3f2f87512586dbb9e787f196b092c5ecebb98e",
+        "9a85e0ddedf6d38a52e505cc2df2326628bf9063842e367805fef88fbb06e5f5"
+      ],
+      "votes": [
+        [
+          "1",
+          43,
+          44,
+          "OTHER",
+          578
+        ],
+        [
+          "2",
+          49,
+          50,
+          "OTHER",
+          624
+        ],
+        [
+          "1",
+          82,
+          83,
+          "OTHER",
+          636
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-M22-02",
+      "station": "Dobutsuen-mae",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/M/m22/",
+      "sha256": "5b826810bd22f6f66bbb129f648352bc06b5d1874a73c80195ecf92fcacd6be8",
+      "sequence": "28b2ab10ef88c49c2f5684ca3dea5457292f6e89865c45cb2e596834e0470e1d",
+      "prompts": [
+        "30ec14df48699e3321eb4381aa35c7f57b508dbbde4b540c92712b0ab87b8572",
+        "f7cb10780565f7470ddefebeb7dd88036a7b29156adb3db44ba5d7c114842044"
+      ],
+      "votes": [
+        [
+          "1",
+          38,
+          39,
+          "OTHER",
+          574
+        ],
+        [
+          "5",
+          60,
+          61,
+          "OTHER",
+          639
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-M22-03",
+      "station": "Dobutsuen-mae",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/M/m22/",
+      "sha256": "623251483819a4da83bbc9f583461a40fd01b49266cd80792f564a4a4a73c11e",
+      "sequence": "40077e8fd9da2d4e2e9845d003abf59eb639b0dceb857ef98771772a602002e8",
+      "prompts": [
+        "30ec14df48699e3321eb4381aa35c7f57b508dbbde4b540c92712b0ab87b8572",
+        "9979d958faa22a914190f618eef2384921533d6dfa96e95d42a52fb03141efd5",
+        "36387a63444236e8a69af0c2c6a7c123927958dd52fb2357132b17c9779d8af7",
+        "1015c3417633e883b7c8a299573a83500b8b3b745c3370530e537acb06513e54"
+      ],
+      "votes": [
+        [
+          "1",
+          38,
+          39,
+          "OTHER",
+          574
+        ],
+        [
+          "G",
+          49,
+          50,
+          "OTHER",
+          596
+        ],
+        [
+          "1",
+          94,
+          95,
+          "OTHER",
+          675
+        ],
+        [
+          "2",
+          100,
+          101,
+          "OTHER",
+          641
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-M22-04",
+      "station": "Dobutsuen-mae",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/M/m22/",
+      "sha256": "650c394337021462f82c02c1f2a1b78bc36060311ea73637cec09c9906fcac3e",
+      "sequence": "0fed23b6486fe004351acba87356cca5bc566ebfeddc4c55d82ebffd79621412",
+      "prompts": [
+        "de9cb7f349b25993486c7c49f675ed499bda54b69197f544fa8777f2261d389a",
+        "eeb9d5045821961b203fff57ec428307a25dafabc7aa9049a75842ac1d54e618",
+        "5fb9ed4f1aa974c7dbaaffedf09ea065ea37b6a263d7d4e9dd1bd5a68ea482c8"
+      ],
+      "votes": [
+        [
+          "2",
+          42,
+          43,
+          "OTHER",
+          583
+        ],
+        [
+          "1",
+          83,
+          84,
+          "OTHER",
+          742
+        ],
+        [
+          "2",
+          87,
+          88,
+          "OTHER",
+          659
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-M24-01",
+      "station": "Showacho",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/M/m24/",
+      "sha256": "38a9b46d6ba96f24a6a07b0f5befbae60e3676958461ac3a0354d960cccdd680",
+      "sequence": "56255d849af51012df91506cbd01fca6592d46d91e970b9cbbada58569632edd",
+      "prompts": [
+        "42c8aaa64a3e59418ee5906862aaf9147f460696a1451b9050cc423d056ee8e7",
+        "d84970149bbff0e8d6a251fba97518bb6f6d90f89024654f2fb744b9d74bdb43"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          664
+        ],
+        [
+          "1",
+          51,
+          52,
+          "OTHER",
+          595
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-M24-02",
+      "station": "Showacho",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/M/m24/",
+      "sha256": "6ea132be459e12a73112899806e9d45f7441acc454cfc98ce89f9d3a791c04ac",
+      "sequence": "56255d849af51012df91506cbd01fca6592d46d91e970b9cbbada58569632edd",
+      "prompts": [
+        "633c404f0cbeef66825cb760187b13f45b186357008abc6bfbbf157b7d330e07",
+        "480884c66946a72bf092a5257ad1e9cb2b030a924b29a6d0a215962ff94518f3"
+      ],
+      "votes": [
+        [
+          "2",
+          42,
+          43,
+          "OTHER",
+          640
+        ],
+        [
+          "2",
+          51,
+          52,
+          "OTHER",
+          638
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-M25-01",
+      "station": "Nishitanabe",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/M/m25/",
+      "sha256": "6ef25b7471c4aeaabcbd854b74ec9d56230d661adb0770e441b3f698373398a5",
+      "sequence": "6d6e5818fe984e6259d86cd41be283c6dea43995729a40a759a265346a09b17f",
+      "prompts": [
+        "42c8aaa64a3e59418ee5906862aaf9147f460696a1451b9050cc423d056ee8e7",
+        "d84970149bbff0e8d6a251fba97518bb6f6d90f89024654f2fb744b9d74bdb43",
+        "5f0ff4c2802978f5a17408f04e034d541863599802ae8a7bfa12eaa18ee08fd5"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          664
+        ],
+        [
+          "1",
+          51,
+          52,
+          "OTHER",
+          595
+        ],
+        [
+          "2",
+          76,
+          77,
+          "OTHER",
+          616
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-M25-02",
+      "station": "Nishitanabe",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/M/m25/",
+      "sha256": "7fdd4cc56a42d164b206bd1fdec5645bc0b84e2876998b9c0df911eba8526cb3",
+      "sequence": "67eb2326e6f493724c1e918e52aab2b0fd3ba4439b8184b705da606673d79096",
+      "prompts": [
+        "633c404f0cbeef66825cb760187b13f45b186357008abc6bfbbf157b7d330e07",
+        "480884c66946a72bf092a5257ad1e9cb2b030a924b29a6d0a215962ff94518f3",
+        "cfdfbc3b776ec6a63bfd408ea5ef8a955936df4cf9759ad681139235c6fa9ce3"
+      ],
+      "votes": [
+        [
+          "2",
+          42,
+          43,
+          "OTHER",
+          640
+        ],
+        [
+          "2",
+          51,
+          52,
+          "OTHER",
+          638
+        ],
+        [
+          "4",
+          74,
+          75,
+          "OTHER",
+          742
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-M26-01",
+      "station": "Nagai",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/M/m26/",
+      "sha256": "96ffb8a1ac1bfa4a58c80d346b23020f85092b10d98b8070af3e9dd43c4773ac",
+      "sequence": "230baab84df9febb031d88ffb6519301276105395761fc971626b7c9a61f15e0",
+      "prompts": [
+        "42c8aaa64a3e59418ee5906862aaf9147f460696a1451b9050cc423d056ee8e7",
+        "d84970149bbff0e8d6a251fba97518bb6f6d90f89024654f2fb744b9d74bdb43"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          664
+        ],
+        [
+          "1",
+          51,
+          52,
+          "OTHER",
+          595
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-M27-01",
+      "station": "Abiko",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/M/m27/",
+      "sha256": "07a681f8d39e47bcb030a03b4b9782782babb7271328565326eb3d52f5b5d5a2",
+      "sequence": "1af6f94f12d56fa593240e7e2abfe9326d6e424cd05bfa2c78f424d3916109ad",
+      "prompts": [
+        "42c8aaa64a3e59418ee5906862aaf9147f460696a1451b9050cc423d056ee8e7",
+        "d84970149bbff0e8d6a251fba97518bb6f6d90f89024654f2fb744b9d74bdb43"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          664
+        ],
+        [
+          "1",
+          51,
+          52,
+          "OTHER",
+          595
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-M27-02",
+      "station": "Abiko",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/M/m27/",
+      "sha256": "5a8da73d77680ebdea5410ebcf749e0f0db604acff373bf215b7f6345a75b686",
+      "sequence": "f538a99765253bdae3eb2f7a9aa338c5222dbb5535b3cf732479acf840c50de9",
+      "prompts": [
+        "633c404f0cbeef66825cb760187b13f45b186357008abc6bfbbf157b7d330e07",
+        "480884c66946a72bf092a5257ad1e9cb2b030a924b29a6d0a215962ff94518f3"
+      ],
+      "votes": [
+        [
+          "2",
+          42,
+          43,
+          "OTHER",
+          640
+        ],
+        [
+          "2",
+          51,
+          52,
+          "OTHER",
+          638
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-M30-01",
+      "station": "Nakamozu",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/M/m30/",
+      "sha256": "984d4430889621e88fc99e238393d5622492156201c4caa35c6ef98e54ffcbc7",
+      "sequence": "722a02d1756bdbf3ef36b9af19dcf0dc4babdad94858e6c465c298cffdc03b72",
+      "prompts": [
+        "22bbe1db28bb428d6fade97bf11a13321f74286ba0442172688c86941972dd27",
+        "d73c468a014587e60b4ed69af86d7e18948900ef00d0beb7ebe3064d611069a1",
+        "1f6541f12567f2ff753ba4c4d3eabfd387fbd7674192c374ab64879072bd4ec5",
+        "857a42c65b97d0c0bb68885b48b1ad7994f1e6b974f55c0ef7f587baa24587c2",
+        "d7151a1e705ed8c6f0bd93af07267fad3793bd091b17c1fff364da3c2937a5b4"
+      ],
+      "votes": [
+        [
+          "1",
+          38,
+          39,
+          "OTHER",
+          1672
+        ],
+        [
+          "2",
+          44,
+          45,
+          "OTHER",
+          749
+        ],
+        [
+          "1",
+          63,
+          64,
+          "OTHER",
+          579
+        ],
+        [
+          "D",
+          66,
+          67,
+          "USE",
+          647
+        ],
+        [
+          "1",
+          96,
+          97,
+          "USE",
+          636
+        ]
+      ],
+      "steps": {
+        "D": [
+          66,
+          67
+        ]
+      },
+      "expected": [
+        "D"
+      ],
+      "baseline": [],
+      "rules": [
+        "D"
+      ],
+      "model": [
+        "1",
+        "D"
+      ],
+      "combined": [
+        "D"
+      ],
+      "failure": false
+    },
+    {
+      "id": "metro9-M30-02",
+      "station": "Nakamozu",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/M/m30/",
+      "sha256": "baa264f24b66401c249861f5882ef86e616ef361fedda4ed0e052ad83924f470",
+      "sequence": "54a4c17f00a543e587886bab28d38c1a587d3ace21070f970b9919b32c5c2159",
+      "prompts": [
+        "222fe4b717250aead40d060b4b407ffeeb298a148d42db37178403707a2e1a2c",
+        "bf441957581429e86dfbeeb9f53b224924e2f2bd6cc0b8e513f3c13c2771c3c8",
+        "b2a7c00d53283c41b70a90980d44187a82b9511da561249827d91bcbafdd933c",
+        "857a42c65b97d0c0bb68885b48b1ad7994f1e6b974f55c0ef7f587baa24587c2",
+        "b9f4b527780124e3236e7760e38dbc6eb4f0c205110050ce70095aa2f9e5d434"
+      ],
+      "votes": [
+        [
+          "1",
+          38,
+          39,
+          "OTHER",
+          628
+        ],
+        [
+          "2",
+          42,
+          43,
+          "OTHER",
+          603
+        ],
+        [
+          "2",
+          60,
+          61,
+          "OTHER",
+          626
+        ],
+        [
+          "D",
+          63,
+          64,
+          "USE",
+          647
+        ],
+        [
+          "8",
+          93,
+          94,
+          "USE",
+          630
+        ]
+      ],
+      "steps": {
+        "D": [
+          63,
+          64
+        ]
+      },
+      "expected": [
+        "D"
+      ],
+      "baseline": [],
+      "rules": [
+        "D"
+      ],
+      "model": [
+        "8",
+        "D"
+      ],
+      "combined": [
+        "D"
+      ],
+      "failure": false
+    },
+    {
+      "id": "metro9-T11-01",
+      "station": "Dainichi",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/T/t11/",
+      "sha256": "7d5729c05bb2c5738691c2407ed6393924ff66107268eece7aa39add1518aa36",
+      "sequence": "a60da2fa9cf6b46738aebce2a1ffa511e9bf03f09663d567c2a284dbb5c48117",
+      "prompts": [
+        "ccd472bbf3b8e1aa9d534c5b620e009a8be92216f909cd03adf95a54ce914478",
+        "5885f353267483bb01977e1f37b49e27965453760c7bb2b8b39692fa957e3c3a"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          578
+        ],
+        [
+          "2",
+          46,
+          47,
+          "OTHER",
+          631
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-T12-01",
+      "station": "Moriguchi",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/T/t12/",
+      "sha256": "e1768d706caacb446bc7ff0176a4f65576029e04fc34d92f055e8dd0c0c3cb36",
+      "sequence": "d344c98205c41ea4ebc77bb95a454a015d4cdd2cd51d31dd5c390f630b7e859d",
+      "prompts": [
+        "ccd472bbf3b8e1aa9d534c5b620e009a8be92216f909cd03adf95a54ce914478",
+        "5885f353267483bb01977e1f37b49e27965453760c7bb2b8b39692fa957e3c3a",
+        "8afe19ebac02f35c1e9b29acd47e40ba57a7879f284aae663b05abdaff789a99"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          578
+        ],
+        [
+          "2",
+          46,
+          47,
+          "OTHER",
+          631
+        ],
+        [
+          "3",
+          67,
+          68,
+          "OTHER",
+          748
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-T13-01",
+      "station": "Taishibashi-Imaichi",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/T/t13/",
+      "sha256": "7e56672510248171eb7607eeac160f8e9349e352dbb6596ab2faec113943aa5a",
+      "sequence": "d63701230962835103f516f9fc9db68c170281ac4736e22c18b57be6ff13a6e4",
+      "prompts": [
+        "e70a8fa9f723e41c5c3e571082be88d684619636799c2133c2da333e30f44266",
+        "6a3f1006486d566f0c6afc865fc38b528f5a4fb0c0d44ebbcd8dcfe70fa918e6",
+        "1c5b78c6c148a7f61d22dd82ab85a85f5b517951f32949bfe2e7f74a09f70333",
+        "f511c7bb6c74db9ab221d7dde351042fde227536f742abfca36582a987faf7d3"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          733
+        ],
+        [
+          "2",
+          46,
+          47,
+          "OTHER",
+          603
+        ],
+        [
+          "1",
+          55,
+          56,
+          "OTHER",
+          626
+        ],
+        [
+          "3",
+          112,
+          113,
+          "OTHER",
+          719
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-T13-02",
+      "station": "Taishibashi-Imaichi",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/T/t13/",
+      "sha256": "4b518a7fd28081b894790907bff8014a81cddf385e0e7d294e5b9b769dc97915",
+      "sequence": "5ec3814f372dd4dff0e32a6088f00eed048d9739890ad7cb0a838bb549874cf9",
+      "prompts": [
+        "ca258296e6fc5d615108f4c7e9a77fef22ac0122b94647795567d9f0232a9b6e",
+        "5e7d48af8635d704edba6059304ad95ae0c06bafd74152ad5b3706a68df3fee7",
+        "7fea926dd0c7e067f5058b2bc5237c38d5820c8dcd776f6ae42ab5da3eccac62",
+        "9be32708a6aad4fff9a4a9de871b8e3212ed303b3b84ec528f0be28ca43cd9d8",
+        "c0e7f7045d6dc5658c4bdb584bcae2a95eda1aa0eab3dafafe7a064124a8d72d"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          566
+        ],
+        [
+          "2",
+          46,
+          47,
+          "OTHER",
+          642
+        ],
+        [
+          "2",
+          55,
+          56,
+          "OTHER",
+          576
+        ],
+        [
+          "1",
+          93,
+          94,
+          "OTHER",
+          717
+        ],
+        [
+          "2",
+          97,
+          98,
+          "OTHER",
+          616
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-T18-01",
+      "station": "Tenjimbashisuji 6-chome",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/T/t18/",
+      "sha256": "e486891cb7df9e0f146d43ee1017db643c1628a99a100c53c40cde6453984883",
+      "sequence": "0b56fa9f60c07d563a19210c184914f2ffe3b6b7ed39a8cadbc49fe41ec6eecb",
+      "prompts": [
+        "e70a8fa9f723e41c5c3e571082be88d684619636799c2133c2da333e30f44266",
+        "6a3f1006486d566f0c6afc865fc38b528f5a4fb0c0d44ebbcd8dcfe70fa918e6",
+        "1c5b78c6c148a7f61d22dd82ab85a85f5b517951f32949bfe2e7f74a09f70333"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          733
+        ],
+        [
+          "2",
+          46,
+          47,
+          "OTHER",
+          603
+        ],
+        [
+          "1",
+          55,
+          56,
+          "OTHER",
+          626
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-T18-02",
+      "station": "Tenjimbashisuji 6-chome",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/T/t18/",
+      "sha256": "3f3e3d98259e76e1dfc61737574132b38514e70e081f911038a66a4283781f62",
+      "sequence": "820f1cb8c7f8d94f59e2053ef104605d86bf974a58103ad479e40e227dfbade7",
+      "prompts": [
+        "ca258296e6fc5d615108f4c7e9a77fef22ac0122b94647795567d9f0232a9b6e",
+        "5e7d48af8635d704edba6059304ad95ae0c06bafd74152ad5b3706a68df3fee7",
+        "7fea926dd0c7e067f5058b2bc5237c38d5820c8dcd776f6ae42ab5da3eccac62",
+        "c1a26308149be4244a3ae97e540d4511a5791be52c8aa51a97e0667fa2e1d744"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          566
+        ],
+        [
+          "2",
+          46,
+          47,
+          "OTHER",
+          642
+        ],
+        [
+          "2",
+          55,
+          56,
+          "OTHER",
+          576
+        ],
+        [
+          "11",
+          111,
+          113,
+          "OTHER",
+          676
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-T19-01",
+      "station": "Nakazakicho",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/T/t19/",
+      "sha256": "223c21239203e805cc9c1ef4ee9586f3bbd0c315f669db58b65d25afc6863d20",
+      "sequence": "62494c757c6a6b49e04744122d4c0f70bc26d6a08e7c9f7b96b2c6e4c4f0ac76",
+      "prompts": [
+        "22bbe1db28bb428d6fade97bf11a13321f74286ba0442172688c86941972dd27",
+        "d73c468a014587e60b4ed69af86d7e18948900ef00d0beb7ebe3064d611069a1",
+        "1f6541f12567f2ff753ba4c4d3eabfd387fbd7674192c374ab64879072bd4ec5",
+        "a3cb909dbb1c8d8fed971c5305d0a165255236c7eee29013eb2ddd24a7a59f76"
+      ],
+      "votes": [
+        [
+          "1",
+          38,
+          39,
+          "OTHER",
+          1672
+        ],
+        [
+          "2",
+          44,
+          45,
+          "OTHER",
+          749
+        ],
+        [
+          "1",
+          63,
+          64,
+          "OTHER",
+          579
+        ],
+        [
+          "A",
+          66,
+          67,
+          "USE",
+          609
+        ]
+      ],
+      "steps": {
+        "A": [
+          66,
+          67
+        ]
+      },
+      "expected": [
+        "A"
+      ],
+      "baseline": [],
+      "rules": [
+        "A"
+      ],
+      "model": [
+        "A"
+      ],
+      "combined": [
+        "A"
+      ],
+      "failure": false
+    },
+    {
+      "id": "metro9-T19-02",
+      "station": "Nakazakicho",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/T/t19/",
+      "sha256": "0d4041376670567fad1825c1612383e1dbaa64e252fdc39e4e399bedac96726d",
+      "sequence": "1ab7aa762d6795871c9beaa29cfb13ad9e0209a833cf741c3a44b2626c0a3052",
+      "prompts": [
+        "222fe4b717250aead40d060b4b407ffeeb298a148d42db37178403707a2e1a2c",
+        "bf441957581429e86dfbeeb9f53b224924e2f2bd6cc0b8e513f3c13c2771c3c8",
+        "b2a7c00d53283c41b70a90980d44187a82b9511da561249827d91bcbafdd933c",
+        "a3cb909dbb1c8d8fed971c5305d0a165255236c7eee29013eb2ddd24a7a59f76",
+        "c902936ab1ade938b770bd32eb87628016912b1939787934cdbf790e11acac87"
+      ],
+      "votes": [
+        [
+          "1",
+          38,
+          39,
+          "OTHER",
+          628
+        ],
+        [
+          "2",
+          42,
+          43,
+          "OTHER",
+          603
+        ],
+        [
+          "2",
+          60,
+          61,
+          "OTHER",
+          626
+        ],
+        [
+          "A",
+          63,
+          64,
+          "USE",
+          609
+        ],
+        [
+          "4",
+          93,
+          94,
+          "USE",
+          710
+        ]
+      ],
+      "steps": {
+        "A": [
+          63,
+          64
+        ]
+      },
+      "expected": [
+        "A"
+      ],
+      "baseline": [],
+      "rules": [
+        "A"
+      ],
+      "model": [
+        "4",
+        "A"
+      ],
+      "combined": [
+        "A"
+      ],
+      "failure": false
+    },
+    {
+      "id": "metro9-T21-01",
+      "station": "Minamimorimachi",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/T/t21/",
+      "sha256": "f192281342f35566fa555e2eeca478d0503866ddfcbccd9ee3341a8766475144",
+      "sequence": "2ce0bad10667ef854346c1146c69a084349c9a05c1e6a99170ff9ded42106348",
+      "prompts": [
+        "42c8aaa64a3e59418ee5906862aaf9147f460696a1451b9050cc423d056ee8e7",
+        "d84970149bbff0e8d6a251fba97518bb6f6d90f89024654f2fb744b9d74bdb43"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          664
+        ],
+        [
+          "1",
+          51,
+          52,
+          "OTHER",
+          595
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-T21-02",
+      "station": "Minamimorimachi",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/T/t21/",
+      "sha256": "62a73321fca1d5bc0e8535b9276d59f3ee5df79fe633effc4888d8e236e1487b",
+      "sequence": "2ce0bad10667ef854346c1146c69a084349c9a05c1e6a99170ff9ded42106348",
+      "prompts": [
+        "633c404f0cbeef66825cb760187b13f45b186357008abc6bfbbf157b7d330e07",
+        "480884c66946a72bf092a5257ad1e9cb2b030a924b29a6d0a215962ff94518f3"
+      ],
+      "votes": [
+        [
+          "2",
+          42,
+          43,
+          "OTHER",
+          640
+        ],
+        [
+          "2",
+          51,
+          52,
+          "OTHER",
+          638
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-T21-03",
+      "station": "Minamimorimachi",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/T/t21/",
+      "sha256": "b7935625214805b4ae5a50db959b2428684968f347aac6ff4abac97ea4cd4fcd",
+      "sequence": "6e80f4d356866847a054c643ce7bf08ea9e7770fa03ad706aba0b53e341546a9",
+      "prompts": [
+        "c42f5ceb3f215c7f3db377b214b080c79463bea32656f9dc29bba4f77c0fbe43",
+        "6611ef7d0a2c2279700e3b6675ab14a36c97bba8bed8a4af9189537831d07649",
+        "e712c6667c7b65809f20c25de69f7f735dd50f493d31b493075b9ad8e05f5c5e"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          640
+        ],
+        [
+          "3",
+          51,
+          52,
+          "OTHER",
+          577
+        ],
+        [
+          "1",
+          87,
+          88,
+          "OTHER",
+          650
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-T21-04",
+      "station": "Minamimorimachi",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/T/t21/",
+      "sha256": "acde845318d280721c6ee0aa27336de0ba98b7201345be39d5327d1f32383a8c",
+      "sequence": "5279ad9dbf0168fcd2c6b143f604b0a791364b7f512b8f2997d05a03e087b73d",
+      "prompts": [
+        "872bede16edaebf297df1b206ec14592628eb13833ad43fd05baa8f27b3206e7",
+        "67e957c8dac5eba30b7734f552d77222ade0173254d18fae39ac428b9d779afd",
+        "04b9b076d0377c425aa0ac6cb46ed72f4824280edc1e24cdd93d60e5805dd3d5"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          674
+        ],
+        [
+          "4",
+          51,
+          52,
+          "OTHER",
+          665
+        ],
+        [
+          "2",
+          87,
+          88,
+          "OTHER",
+          644
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-T21-05",
+      "station": "Minamimorimachi",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/T/t21/",
+      "sha256": "cd95c37759067bc00cd94ada889d0651107effa739c6a489d6805d484d76b1d7",
+      "sequence": "6e80f4d356866847a054c643ce7bf08ea9e7770fa03ad706aba0b53e341546a9",
+      "prompts": [
+        "24ac2700528825cb397da1c68b6ad3f734ac8f708f7d5268b0b15a053eaa85b2",
+        "d73b429b1fc03a4c0b8c26913732f0871987d1ce82ca9d378279d69a016df4e6",
+        "e712c6667c7b65809f20c25de69f7f735dd50f493d31b493075b9ad8e05f5c5e"
+      ],
+      "votes": [
+        [
+          "2",
+          42,
+          43,
+          "OTHER",
+          669
+        ],
+        [
+          "5",
+          51,
+          52,
+          "OTHER",
+          641
+        ],
+        [
+          "1",
+          87,
+          88,
+          "OTHER",
+          650
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-T21-06",
+      "station": "Minamimorimachi",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/T/t21/",
+      "sha256": "f92d67f8b0944cddf92af5cf0f3d053697129f04fa80362b0b0229480f633588",
+      "sequence": "5279ad9dbf0168fcd2c6b143f604b0a791364b7f512b8f2997d05a03e087b73d",
+      "prompts": [
+        "07d06943f4ed3f1937c4adc8beae066f06e321831d8c99b1de3bde8ee86ae3b2",
+        "577ad3c939e44bef01e73845307f1b148cd9c56571913b83807e455412b3e177",
+        "04b9b076d0377c425aa0ac6cb46ed72f4824280edc1e24cdd93d60e5805dd3d5"
+      ],
+      "votes": [
+        [
+          "2",
+          42,
+          43,
+          "OTHER",
+          685
+        ],
+        [
+          "6",
+          51,
+          52,
+          "OTHER",
+          730
+        ],
+        [
+          "2",
+          87,
+          88,
+          "OTHER",
+          644
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-T22-01",
+      "station": "Temmabashi",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/T/t22/",
+      "sha256": "512e5610edaffa62a784f4ee21ed2c9ac3779c44d32c096420e9028b6a0b120a",
+      "sequence": "b59cfb38269894f6504b2fcb6e48c7cfa969be961d44c6060e41aadb050e008c",
+      "prompts": [
+        "e70a8fa9f723e41c5c3e571082be88d684619636799c2133c2da333e30f44266",
+        "6a3f1006486d566f0c6afc865fc38b528f5a4fb0c0d44ebbcd8dcfe70fa918e6",
+        "1c5b78c6c148a7f61d22dd82ab85a85f5b517951f32949bfe2e7f74a09f70333"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          733
+        ],
+        [
+          "2",
+          46,
+          47,
+          "OTHER",
+          603
+        ],
+        [
+          "1",
+          55,
+          56,
+          "OTHER",
+          626
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-T22-02",
+      "station": "Temmabashi",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/T/t22/",
+      "sha256": "eee6f4d132962e4e29039626c2eade07cb6eaa8d11d2897547147b13df725709",
+      "sequence": "1cecd872772b6f3319fb40b30957e081b6bc5ff7930680a64fef692304af85ad",
+      "prompts": [
+        "ca258296e6fc5d615108f4c7e9a77fef22ac0122b94647795567d9f0232a9b6e",
+        "5e7d48af8635d704edba6059304ad95ae0c06bafd74152ad5b3706a68df3fee7",
+        "7fea926dd0c7e067f5058b2bc5237c38d5820c8dcd776f6ae42ab5da3eccac62"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          566
+        ],
+        [
+          "2",
+          46,
+          47,
+          "OTHER",
+          642
+        ],
+        [
+          "2",
+          55,
+          56,
+          "OTHER",
+          576
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-T26-01",
+      "station": "Shitennoji-mae Yuhigaoka",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/T/t26/",
+      "sha256": "5cfcc0d47bd71d20f43a7f32cf74d1f78ee8886f4ba250743b899aaa5387fecc",
+      "sequence": "939fdd42cb763b97f9ce2f3a86d3e5ef96f041b4dfd1396f5d3b7b4a8fd2d7bc",
+      "prompts": [
+        "42c8aaa64a3e59418ee5906862aaf9147f460696a1451b9050cc423d056ee8e7",
+        "d84970149bbff0e8d6a251fba97518bb6f6d90f89024654f2fb744b9d74bdb43"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          664
+        ],
+        [
+          "1",
+          51,
+          52,
+          "OTHER",
+          595
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-T28-01",
+      "station": "Abeno",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/T/t28/",
+      "sha256": "6e4cc2db033e2d0e213819e7d60bedc0676dfd982ae96d4a89f28e10021999e1",
+      "sequence": "132e11796b22906843d51aed1c234bc36822df356f26dd8d70bc7e7740cd1b99",
+      "prompts": [
+        "e70a8fa9f723e41c5c3e571082be88d684619636799c2133c2da333e30f44266",
+        "6a3f1006486d566f0c6afc865fc38b528f5a4fb0c0d44ebbcd8dcfe70fa918e6",
+        "1c5b78c6c148a7f61d22dd82ab85a85f5b517951f32949bfe2e7f74a09f70333",
+        "5e412a51aa492f07c11eedf308b937da8dea0bcc4d4967b620f49044a3296879"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          733
+        ],
+        [
+          "2",
+          46,
+          47,
+          "OTHER",
+          603
+        ],
+        [
+          "1",
+          55,
+          56,
+          "OTHER",
+          626
+        ],
+        [
+          "6",
+          94,
+          95,
+          "OTHER",
+          705
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-T28-02",
+      "station": "Abeno",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/T/t28/",
+      "sha256": "ccbbabeea6a6aa5a6d7e9e34ce0c2a129241c64875ad5d947509d51dd6436f43",
+      "sequence": "57b9c2f984906b0351d2fefa1d90967e459119142a53a98e862c8d3ae7c18365",
+      "prompts": [
+        "ca258296e6fc5d615108f4c7e9a77fef22ac0122b94647795567d9f0232a9b6e",
+        "5e7d48af8635d704edba6059304ad95ae0c06bafd74152ad5b3706a68df3fee7",
+        "7fea926dd0c7e067f5058b2bc5237c38d5820c8dcd776f6ae42ab5da3eccac62"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          566
+        ],
+        [
+          "2",
+          46,
+          47,
+          "OTHER",
+          642
+        ],
+        [
+          "2",
+          55,
+          56,
+          "OTHER",
+          576
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-T30-01",
+      "station": "Tanabe",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/T/t30/",
+      "sha256": "bd7b2dce85dc9267a6400735471fce937f968c041ba2cd2ba4ff6a182145912b",
+      "sequence": "48009bf70da9872fa6479f5e49be52dc1e1dafb5825cbf9ffaf74908e0f2e038",
+      "prompts": [
+        "ccd472bbf3b8e1aa9d534c5b620e009a8be92216f909cd03adf95a54ce914478",
+        "5885f353267483bb01977e1f37b49e27965453760c7bb2b8b39692fa957e3c3a"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          578
+        ],
+        [
+          "2",
+          46,
+          47,
+          "OTHER",
+          631
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-T32-01",
+      "station": "Hirano",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/T/t32/",
+      "sha256": "cb381df4eabce2ac10329507f4fa9ecdb247f28b9a7971737e11251c16e1a529",
+      "sequence": "3a36c66496b6619a4f4b0b79fdac216e283174fc64c5e41d72a666652b8af92e",
+      "prompts": [
+        "ccd472bbf3b8e1aa9d534c5b620e009a8be92216f909cd03adf95a54ce914478",
+        "5885f353267483bb01977e1f37b49e27965453760c7bb2b8b39692fa957e3c3a"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          578
+        ],
+        [
+          "2",
+          46,
+          47,
+          "OTHER",
+          631
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-T33-01",
+      "station": "Kire-Uriwari",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/T/t33/",
+      "sha256": "bc79602777823dcd119acc8cce2e7f57f580d82d23af31c78ed96e0ff73a695a",
+      "sequence": "2d061084f9c94e842d102d2afa64013139d39a07bd3efb472fb0bf945765e3f5",
+      "prompts": [
+        "ccd472bbf3b8e1aa9d534c5b620e009a8be92216f909cd03adf95a54ce914478",
+        "5885f353267483bb01977e1f37b49e27965453760c7bb2b8b39692fa957e3c3a",
+        "7ed6ebb03bb1e90cb3f83da5e477dff01b8613e433046f4489da75e81c34c559"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          578
+        ],
+        [
+          "2",
+          46,
+          47,
+          "OTHER",
+          631
+        ],
+        [
+          "1",
+          67,
+          68,
+          "OTHER",
+          687
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-T34-01",
+      "station": "Deto",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/T/t34/",
+      "sha256": "df203a760f4bfca57fd25f2969b0dc20d418cfed2c496772442ee92a8e2b9f96",
+      "sequence": "1d1ebf014c25d3e68c8e78ec5810b3ca684ccdc1d9b742393410d2a0b030052f",
+      "prompts": [
+        "ca258296e6fc5d615108f4c7e9a77fef22ac0122b94647795567d9f0232a9b6e",
+        "5e7d48af8635d704edba6059304ad95ae0c06bafd74152ad5b3706a68df3fee7",
+        "7fea926dd0c7e067f5058b2bc5237c38d5820c8dcd776f6ae42ab5da3eccac62"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          566
+        ],
+        [
+          "2",
+          46,
+          47,
+          "OTHER",
+          642
+        ],
+        [
+          "2",
+          55,
+          56,
+          "OTHER",
+          576
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "metro9-T36-01",
+      "station": "Yao-minami",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/T/t36/",
+      "sha256": "c053e5686b7fa556e975207d257f8c8855a001d8fd09538e529b33d1aabc041f",
+      "sequence": "86805a8645bd42aa60191b4aa004b50cafae65195596972dca18b06211dbb775",
+      "prompts": [
+        "47d248f5c0f89358e9c5b2206352098f0fe5a78c977a6270e078cf2aa2aa2f99",
+        "60ff56955c9fc7198b739938078b39f0260ce566f83639eb8aa2919d193f6cb2"
+      ],
+      "votes": [
+        [
+          "\uff12",
+          42,
+          43,
+          "OTHER",
+          705
+        ],
+        [
+          "\uff13",
+          46,
+          47,
+          "OTHER",
+          845
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    }
+  ]
+}
