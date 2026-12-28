@@ -2,7 +2,7 @@
 
 **28 December 2026. The 95% operator target remains open.** Across three prospective rounds, 36 operator-issued elevator outage passages yielded 22 correct links, 2 extra and 0 missed, or **91.7% precision and 100% recall**. All 13 passages that named a replacement or intermediate lift came from the same operator, TCL in Lyon. The other 12 operators supplied controls. The revised reader removed both extras on retest. It still needs an independent positive test at further operators.
 
-[Protocol](transit-plan.md) · [First predictions](../data/transit-results.json) · [Field comparison](../data/bulletin-results.json) · [Final audit](../data/map-results.json)
+[Follow-up with Hamburg controls and a separate Dortmund archive](context-results.md) · [Protocol](transit-plan.md) · [First predictions](../data/transit-results.json) · [Field comparison](../data/bulletin-results.json) · [Final audit](../data/map-results.json)
 
 ## What changed for a reviewer
 

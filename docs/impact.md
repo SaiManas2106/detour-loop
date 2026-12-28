@@ -2,6 +2,10 @@
 
 An editor sees two separate problems. A draft can mention the wrong lift without giving its number. A search can also retrieve a perfectly unrelated sentence. The useful question is how much text the editor sees **and** what the shortlist misses. [Study plan](impact-plan.md) · [Line-level results](../data/impact.json) · [Original labels](retrieval.md)
 
+## When the same number means different lifts
+
+Open **Impact → See a real example from Dortmund**. Four archived notices produced four possible matches by lift number. Three linked different stations. One pair shared a station and overlapping date ranges. [Inspect the comparison](context-results.md) to see which instruction an editor should verify. This measures review candidates. The [human exercise](editor-trial.md) is needed to measure time and decision quality.
+
 ## Two descriptions disappeared
 
 At Maverick an outage notice for 965 was followed by another for 966. The recorded Pinecone search moved the courtyard description from second to third place. At Assembly the paid-lobby description moved the same way. In both cases two lines already flagged by number or place occupied the first two positions.

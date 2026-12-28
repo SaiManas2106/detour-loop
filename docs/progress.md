@@ -120,3 +120,7 @@ The [warning check](https://github.com/SaiManas2106/detour-loop/commit/344ee79) 
 [The audit](revision-audit.md) tested exact publication, start, end and withdrawal boundaries. The [first run](https://github.com/SaiManas2106/detour-loop/commit/3271cd0) distinguished 133 timing changes without a new notice. The [desk](https://github.com/SaiManas2106/detour-loop/commit/9d47bcc) shows which sources changed between observations.
 
 The [updated-text study](updated-text.md) fixed labels in [9f71e67](https://github.com/SaiManas2106/detour-loop/commit/9f71e67). Keeping the previous lift list would have missed nine changes. The desk and local reader tied. Familiar Boston language limits the generalization claim.
+
+## Following a detour across notices
+
+[The new comparison](context-results.md) uses [precommitted labels](https://github.com/SaiManas2106/detour-loop/commit/d39206a) and [first predictions](https://github.com/SaiManas2106/detour-loop/commit/5eb6d46). The [desk](https://github.com/SaiManas2106/detour-loop/commit/a95084d) shows how four number matches in the Dortmund archive narrow to one pair at the same station. Reviewing the original highlights revealed a missing opening-hours condition in Nuremberg. The [fix](https://github.com/SaiManas2106/detour-loop/commit/f9aa863) keeps the entire condition and preserves the first result for comparison.

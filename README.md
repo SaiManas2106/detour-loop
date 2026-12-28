@@ -18,6 +18,12 @@ Run `python -B tools/replay.py` with Python 3.11+ and open `artifacts/Detour-Loo
 
 ![Two archived directions pointing back to each other, with two draft holds and a separate wording check](docs/review-desk.png)
 
+## Would a lift number alone catch the problem?
+
+Open **Impact → See a real example from Dortmund**. An archived notice sent readers to lift 2. A second listed that lift as unavailable during overlapping dates. Of four possible matches by number, three involved a different station. **One pair needed verification before the editor reused the wording.** [Inspect all four matches](docs/station-comparison.png) · [Check the dates, sources and limitations](docs/context-results.md)
+
+The local reader retained every previously correct ID in paired tests. On familiar Boston notices it reduced extra IDs from three to one. On familiar New York directions it reduced misses from six to one. Both readers found both alternatives in the new third-party archive. The new operator-issued lift notices contained no numbered alternatives. The [95% precision target across unseen operators](docs/context-results.md#what-happened-on-previously-unseen-passages) remains open.
+
 ## Why keep checking after the first review?
 
 Sometimes the clock changes the decision. Sometimes the agency changes the instructions. **Impact → See the 08:00 check** shows two estimates expiring at Maverick. Advance once to see when the agency actually published new wording. Open **What if we kept the old directions?** to inspect nine real changes at other times.
