@@ -1,0 +1,14 @@
+{
+  "training_sha256": "49a1cd175896d735ca5c9fef96b0f1b0fd6d7b47885bf431a49a144a818f4999",
+  "examples": 171,
+  "observations": 168,
+  "threshold": 0.5,
+  "weights": {
+    "field:affected": -4.38303985,
+    "field:option": 1.6105305,
+    "field:schedule": -1.47495323,
+    "phrase:movement": 1.76794677,
+    "phrase:passage": 4.50750701,
+    "phrase:restriction": -4.47070254
+  }
+}
