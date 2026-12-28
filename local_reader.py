@@ -5,7 +5,7 @@ import json
 import re
 import time
 
-from language import references, canonical
+from language import references, canonical, RX
 
 MODEL = "llama3.2:3b"
 DIGEST = "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72"
@@ -133,9 +133,9 @@ def supported(text):
     return result
 
 
-def compare(text, model_ids):
+def compare(text, model_ids, rules=RX):
     """Do not use the model to remove prior recommendations or authorize travel."""
-    baseline = {r["to"] for r in references(text)}
+    baseline = {r["to"] for r in references(text, rules=rules)}
     eligible = supported(text)
     added = (set(model_ids) & eligible.keys()) - baseline
     return dict(baseline=sorted(baseline), model=sorted(set(model_ids)),

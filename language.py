@@ -94,6 +94,10 @@ def references(text,source='',literal=False,rules=RX):
             intended=rules['intent'].search(clause) or rules['purpose'].search(suffix)
             if not intended or (rules['passive'].search(suffix) and not rules['imperative'].search(clause)):
                 continue
+        # A bare station directory row has no instruction before the ID.
+        # Preserve positive cues such as "Recommended lift" and "Take lift".
+        if not literal and 'inventory' in rules and not clause.strip() and rules['inventory'].match(suffix):
+            continue
         # A location phrase can separate equipment and its status. Stop at
         # another piece of equipment, a new direction or a condition.
         location=rules['location'].match(suffix) if 'location' in rules else None

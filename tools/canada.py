@@ -4,10 +4,11 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tools.operator_check import DATA, NINTH, RX, extract, parity, summary
+from tools.operator_check import DATA, NINTH, extract, parity, summary
 
 REPORT = DATA / "canada-first.json"
 REPORT_SHA256 = "86cab537aac5fa51e2c68e8e98fa42e80c8f378dc60665aef7fc5e91e954420c"
@@ -25,9 +26,22 @@ READERS = {
 }
 
 
+FROZEN = ROOT / "tools/eleventh_language.json"
+if hashlib.sha256(FROZEN.read_bytes().replace(b"\r\n", b"\n")).hexdigest() != READERS["data/language.json"]:
+    raise ValueError("Check December 28 grammar snapshot")
+RULES_11 = json.loads(FROZEN.read_bytes())
+ELEVENTH = {k: re.compile(v, re.I) for k, v in RULES_11.items()}
+
+
 def sources():
-    for path, digest in READERS.items():
-        if hashlib.sha256((ROOT / path).read_bytes().replace(b"\r\n", b"\n")).hexdigest() != digest:
+    # These interpreters understand an extra optional inventory rule.
+    # Replay with the original grammar, where that branch remains disabled.
+    replay = {**READERS,
+              "language.py": "b1cde1694a9e05c3425a8b9c047e78ae06866eb913fd2ef0a6c2feecbb932171",
+              "web/inspect.js": "af362e41936293d99df7258d20356ab5161b01e02017f8cf5fffa635ae92fc82"}
+    for path, digest in replay.items():
+        file = FROZEN if path == "data/language.json" else ROOT / path
+        if hashlib.sha256(file.read_bytes().replace(b"\r\n", b"\n")).hexdigest() != digest:
             raise ValueError(f"{path} differs from the first reading")
     snapshots = {}
     for name, digest in LOCKS.items():
@@ -56,13 +70,13 @@ def evaluate():
     for row in sources():
         text = row["text"]
         before, _ = extract(text, NINTH)
-        current, spans = extract(text, RX)
+        current, spans = extract(text, ELEVENTH)
         samples.append([text, spans])
         group = "indexed" if row["agency"] == "OC Transpo (Otranspo indexed copy)" else "official"
         groups[group].append(dict(agency=row["agency"], station=row["station"], url=row["url"],
                                   sha256=hashlib.sha256(text.encode()).hexdigest(),
                                   expected=sorted(row["expected"]), baseline=before, revised=current))
-    parity(samples)
+    parity(samples, RULES_11)
     return dict(inputs_sha256=LOCKS, readers_sha256=READERS,
                 groups={name: dict(summary=score(rows), details=rows) for name, rows in groups.items()})
 

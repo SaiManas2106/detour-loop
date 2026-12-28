@@ -13,7 +13,8 @@ sys.path.insert(0, str(ROOT))
 import local_reader as local
 from tools.language_eval import metrics
 from tools.agency_eval import interval
-from tools.operator_check import extract, parity, RX
+from tools.operator_check import extract, parity
+from tools.canada import ELEVENTH, RULES_11
 
 INPUT = ROOT / "artifacts/operator9"
 REPORT = ROOT / "data/local-first.json"
@@ -133,13 +134,13 @@ def run():
             ids, elapsed = local.infer(text)
         except local.LocalError:
             ids, elapsed, failure = [], None, True
-        result = local.compare(text, ids)
-        _, evidence = extract(text, RX)
+        result = local.compare(text, ids, ELEVENTH)
+        _, evidence = extract(text, ELEVENTH)
         spans.append([text, evidence])
         details.append(dict(id=f"notice-{i:03d}", agency=row["agency"], station=row["station"],
                             url=row["url"], sha256=sha(text), expected=sorted(row["expected"]),
                             failure=failure, ms=elapsed, **result))
-    parity(spans)
+    parity(spans, RULES_11)
     return dict(runtime=runtime, inputs=LOCK, groups=groups(details), overall=summarize(details),
                 details=details)
 
@@ -164,7 +165,7 @@ def main():
         for original, r in zip(load(), report["details"], strict=True):
             if (r["sha256"] != sha(original["text"]) or sorted(original["expected"]) != r["expected"]
                     or not all(original[k] == r[k] for k in ("agency", "url", "station")) or
-                    any(r[k] != v for k, v in local.compare(original["text"], r["model"]).items())):
+                    any(r[k] != v for k, v in local.compare(original["text"], r["model"], ELEVENTH).items())):
                 raise ValueError("Source or decision differs")
     for k, m in report["overall"]["metrics"].items():
         print(k, m["tp"], "correct", m["fp"], "extra", m["fn"], "missed", m["lost"])

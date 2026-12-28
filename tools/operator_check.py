@@ -43,16 +43,18 @@ def slice_name(group, key):
     return "Perth development passages"
 
 
-def parity(samples):
+def parity(samples, grammar=None):
     script = r"""
     const fs = require('node:fs'), assert = require('node:assert/strict');
+    const [grammar, samples] = JSON.parse(fs.readFileSync(0,'utf-8'));
+    if (grammar) globalThis.DetourRules = grammar;
     require('./web/inspect.js');
-    for (const [text, expected] of JSON.parse(fs.readFileSync(0,'utf-8'))) {
+    for (const [text, expected] of samples) {
       const actual = [...globalThis.DetourAudit.references(text,'')].map(r =>
         [r.to, text.slice(r.offset, r.offset+r.length), Array.from(text.slice(0,r.offset)).length]);
       assert.deepEqual(actual, expected);
     }"""
-    subprocess.run(["node", "-e", script], cwd=ROOT, input=json.dumps(samples).encode(), check=True)
+    subprocess.run(["node", "-e", script], cwd=ROOT, input=json.dumps([grammar, samples]).encode(), check=True)
 
 
 def extract(text, grammar):
