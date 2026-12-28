@@ -12,6 +12,10 @@ class MapTest(TestCase):
         for item in r["mention_groups"]:
             self.assertEqual(item["ids"], [text[a:b] for a, b in item["spans"]])
 
+    def test_destination_punctuation(self):
+        text = "エレベーター（T）で3階（東口、広場）に上がってください。"
+        self.assertEqual(read(text, "map")["recommended_ids"], ["T"])
+
     def test_work_and_restriction(self):
         self.assertFalse(read("エレベーター（J・R）の点検工事を予定しています。", "map")["recommended_ids"])
 

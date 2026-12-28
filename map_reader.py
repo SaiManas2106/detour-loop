@@ -22,6 +22,14 @@ _TRAITS = {
 }
 
 
+def _clause(value, first):
+    # A comma inside a parenthesized destination list does not end a verb
+    # phrase. Match bounded, non-nested parentheses before splitting clauses.
+    value = re.sub(r"[（(][^()（）\n]{0,100}[）)]", " ", value)
+    pieces = re.split("[。；，、！？\n]", value)
+    return pieces[0][:100] if first else pieces[-1][-100:]
+
+
 def contextualize(text):
     if not isinstance(text, str) or not text.strip() or len(text) > 16000:
         raise ValueError("Provide one nonempty notice up to 16,000 characters.")
@@ -33,8 +41,8 @@ def contextualize(text):
     for hit in groups:
         codes = tuple((canonical(m[0]) or m[0].upper(), m.start(), m.end())
                       for m in _LABEL.finditer(text, hit.start(1), hit.end(1)))
-        left = re.split("[。；，、！？\n]", text[:hit.start()])[-1][-100:]
-        right = re.split("[。；，、！？\n]", text[hit.end():], maxsplit=1)[0][:100]
+        left = _clause(text[:hit.start()], False)
+        right = _clause(text[hit.end():], True)
         items.append(Mention(codes, left, right, "", "", "native"))
     yield from sorted(items, key=lambda x: x.codes[0][1])
 
