@@ -15,3 +15,9 @@ Commission 30 new synthetic questions with independent labels, 18 answerable and
 ## Human evidence
 
 Only actual volunteer responses count. A bot reply or a visit cannot establish that a person completed an exercise. The six Boston notices measure reading agreement and usability, separately from operator transfer and search relevance. Keep all codes, usernames and individual answers out of the repository.
+
+## First results and next unseen checks
+
+On [the operator sample](../data/operators-first.json), the original reader recovered both MARTA alternatives and flagged no London outage controls. It also read a ride count as an equipment label twice on an Atlanta wayfinding graphic, missed both letter-only London alternatives, and extracted only part of each compound number in the Perth passages. The [first search score](../data/search-audit.json) records a second problem. Filtering lost 10 of 23 correct raw top-two lines and found two different ones. Preserve all original hits.
+
+After corrections, test against two more independently authored, synthetic sets. The sign challenge has 32 items split evenly between positive examples and controls. LF digest `e52d1c068d0d19a5b4bae3a2bef61480b59d6cc3dfcf6b1b707469270b486450`. The search challenge has 25 prompts with 15 supported questions and 10 controls. LF digest `e03962fdf8c16b72022b771d5c49cbd3974e002279c40729562afdadd0233282`. Keep both sets sealed until the revisions are committed. Record any losses against the original reader as well as overall counts.
