@@ -1,0 +1,3653 @@
+{
+  "signature": {
+    "lock": "9368564c77346c5958e48d9944280e9ec2b5b6ec9f720fb955a1d283537c891f",
+    "old": [
+      "2e8b873c34b45ed1dab89634c5dedaf60b93b43eba6e6b257e98dc648970b2aa",
+      "5876da48df15d6d2dbc63889a608a0f776869c17331ce7935ccde71965893d68",
+      "53a7e6bdedd5a2c4b85a8cc6e7e04153b08acbcaa052858386daed3d375f8fb0"
+    ],
+    "weights": "65b53aeddd1f1a31ecbd26f3ef99d978ae1c210ae39cb38ad54f85cd92f48c44"
+  },
+  "batches": {
+    "new": {
+      "scores": {
+        "groups": {
+          "all": {
+            "full": {
+              "cases": 24,
+              "positives": 14,
+              "publishers": 9,
+              "methods": {
+                "linear": {
+                  "exact": 8,
+                  "tp": 8,
+                  "fp": 15,
+                  "fn": 12,
+                  "precision": 0.347826,
+                  "recall": 0.4,
+                  "false_alerts": 4,
+                  "failed_ids": [
+                    "transport13-001",
+                    "transport13-002",
+                    "transport13-004",
+                    "transport13-006",
+                    "transport13-008",
+                    "transport13-009",
+                    "transport13-010",
+                    "transport13-011",
+                    "transport13-012",
+                    "transport13-013",
+                    "transport13-015",
+                    "transport13-016",
+                    "f13-001",
+                    "f13-002",
+                    "f13-003",
+                    "f13-007"
+                  ],
+                  "precision_interval": [
+                    0.188113,
+                    0.551097
+                  ],
+                  "recall_interval": [
+                    0.218807,
+                    0.613418
+                  ]
+                },
+                "mention_linear": {
+                  "exact": 12,
+                  "tp": 9,
+                  "fp": 2,
+                  "fn": 11,
+                  "precision": 0.818182,
+                  "recall": 0.45,
+                  "false_alerts": 1,
+                  "failed_ids": [
+                    "transport13-002",
+                    "transport13-006",
+                    "transport13-008",
+                    "transport13-009",
+                    "transport13-011",
+                    "transport13-012",
+                    "transport13-013",
+                    "transport13-015",
+                    "transport13-016",
+                    "f13-002",
+                    "f13-003",
+                    "f13-007"
+                  ],
+                  "precision_interval": [
+                    0.523019,
+                    0.948632
+                  ],
+                  "recall_interval": [
+                    0.258198,
+                    0.657915
+                  ],
+                  "lost_vs": {
+                    "linear": {},
+                    "structured": {
+                      "f13-003": [
+                        "L9"
+                      ]
+                    },
+                    "groups": {
+                      "f13-003": [
+                        "L9"
+                      ]
+                    }
+                  },
+                  "passes_on_sample": false
+                },
+                "structured": {
+                  "exact": 12,
+                  "tp": 8,
+                  "fp": 2,
+                  "fn": 12,
+                  "precision": 0.8,
+                  "recall": 0.4,
+                  "false_alerts": 1,
+                  "failed_ids": [
+                    "transport13-002",
+                    "transport13-006",
+                    "transport13-008",
+                    "transport13-009",
+                    "transport13-011",
+                    "transport13-012",
+                    "transport13-013",
+                    "transport13-015",
+                    "transport13-016",
+                    "f13-001",
+                    "f13-002",
+                    "f13-007"
+                  ],
+                  "precision_interval": [
+                    0.490162,
+                    0.943318
+                  ],
+                  "recall_interval": [
+                    0.218807,
+                    0.613418
+                  ],
+                  "lost_vs": {
+                    "linear": {
+                      "f13-001": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    "mention_linear": {
+                      "f13-001": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    "groups": {}
+                  },
+                  "passes_on_sample": false
+                },
+                "groups": {
+                  "exact": 12,
+                  "tp": 8,
+                  "fp": 2,
+                  "fn": 12,
+                  "precision": 0.8,
+                  "recall": 0.4,
+                  "false_alerts": 1,
+                  "failed_ids": [
+                    "transport13-002",
+                    "transport13-006",
+                    "transport13-008",
+                    "transport13-009",
+                    "transport13-011",
+                    "transport13-012",
+                    "transport13-013",
+                    "transport13-015",
+                    "transport13-016",
+                    "f13-001",
+                    "f13-002",
+                    "f13-007"
+                  ],
+                  "precision_interval": [
+                    0.490162,
+                    0.943318
+                  ],
+                  "recall_interval": [
+                    0.218807,
+                    0.613418
+                  ],
+                  "lost_vs": {
+                    "linear": {
+                      "f13-001": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    "mention_linear": {
+                      "f13-001": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    "structured": {}
+                  },
+                  "passes_on_sample": false
+                }
+              }
+            },
+            "first_per_pattern": {
+              "cases": 24,
+              "positives": 14,
+              "publishers": 9,
+              "methods": {
+                "linear": {
+                  "exact": 8,
+                  "tp": 8,
+                  "fp": 15,
+                  "fn": 12,
+                  "precision": 0.347826,
+                  "recall": 0.4,
+                  "false_alerts": 4,
+                  "failed_ids": [
+                    "transport13-001",
+                    "transport13-002",
+                    "transport13-004",
+                    "transport13-006",
+                    "transport13-008",
+                    "transport13-009",
+                    "transport13-010",
+                    "transport13-011",
+                    "transport13-012",
+                    "transport13-013",
+                    "transport13-015",
+                    "transport13-016",
+                    "f13-001",
+                    "f13-002",
+                    "f13-003",
+                    "f13-007"
+                  ],
+                  "precision_interval": [
+                    0.188113,
+                    0.551097
+                  ],
+                  "recall_interval": [
+                    0.218807,
+                    0.613418
+                  ]
+                },
+                "mention_linear": {
+                  "exact": 12,
+                  "tp": 9,
+                  "fp": 2,
+                  "fn": 11,
+                  "precision": 0.818182,
+                  "recall": 0.45,
+                  "false_alerts": 1,
+                  "failed_ids": [
+                    "transport13-002",
+                    "transport13-006",
+                    "transport13-008",
+                    "transport13-009",
+                    "transport13-011",
+                    "transport13-012",
+                    "transport13-013",
+                    "transport13-015",
+                    "transport13-016",
+                    "f13-002",
+                    "f13-003",
+                    "f13-007"
+                  ],
+                  "precision_interval": [
+                    0.523019,
+                    0.948632
+                  ],
+                  "recall_interval": [
+                    0.258198,
+                    0.657915
+                  ],
+                  "lost_vs": {
+                    "linear": {},
+                    "structured": {
+                      "f13-003": [
+                        "L9"
+                      ]
+                    },
+                    "groups": {
+                      "f13-003": [
+                        "L9"
+                      ]
+                    }
+                  },
+                  "passes_on_sample": false
+                },
+                "structured": {
+                  "exact": 12,
+                  "tp": 8,
+                  "fp": 2,
+                  "fn": 12,
+                  "precision": 0.8,
+                  "recall": 0.4,
+                  "false_alerts": 1,
+                  "failed_ids": [
+                    "transport13-002",
+                    "transport13-006",
+                    "transport13-008",
+                    "transport13-009",
+                    "transport13-011",
+                    "transport13-012",
+                    "transport13-013",
+                    "transport13-015",
+                    "transport13-016",
+                    "f13-001",
+                    "f13-002",
+                    "f13-007"
+                  ],
+                  "precision_interval": [
+                    0.490162,
+                    0.943318
+                  ],
+                  "recall_interval": [
+                    0.218807,
+                    0.613418
+                  ],
+                  "lost_vs": {
+                    "linear": {
+                      "f13-001": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    "mention_linear": {
+                      "f13-001": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    "groups": {}
+                  },
+                  "passes_on_sample": false
+                },
+                "groups": {
+                  "exact": 12,
+                  "tp": 8,
+                  "fp": 2,
+                  "fn": 12,
+                  "precision": 0.8,
+                  "recall": 0.4,
+                  "false_alerts": 1,
+                  "failed_ids": [
+                    "transport13-002",
+                    "transport13-006",
+                    "transport13-008",
+                    "transport13-009",
+                    "transport13-011",
+                    "transport13-012",
+                    "transport13-013",
+                    "transport13-015",
+                    "transport13-016",
+                    "f13-001",
+                    "f13-002",
+                    "f13-007"
+                  ],
+                  "precision_interval": [
+                    0.490162,
+                    0.943318
+                  ],
+                  "recall_interval": [
+                    0.218807,
+                    0.613418
+                  ],
+                  "lost_vs": {
+                    "linear": {
+                      "f13-001": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    "mention_linear": {
+                      "f13-001": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    "structured": {}
+                  },
+                  "passes_on_sample": false
+                }
+              }
+            }
+          },
+          "transport": {
+            "full": {
+              "cases": 15,
+              "positives": 8,
+              "publishers": 1,
+              "methods": {
+                "linear": {
+                  "exact": 4,
+                  "tp": 0,
+                  "fp": 8,
+                  "fn": 9,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "false_alerts": 3,
+                  "failed_ids": [
+                    "transport13-001",
+                    "transport13-004",
+                    "transport13-006",
+                    "transport13-008",
+                    "transport13-009",
+                    "transport13-010",
+                    "transport13-011",
+                    "transport13-012",
+                    "transport13-013",
+                    "transport13-015",
+                    "transport13-016"
+                  ],
+                  "precision_interval": [
+                    0,
+                    0.324408
+                  ],
+                  "recall_interval": [
+                    0,
+                    0.299145
+                  ]
+                },
+                "mention_linear": {
+                  "exact": 7,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 9,
+                  "precision": null,
+                  "recall": 0.0,
+                  "false_alerts": 0,
+                  "failed_ids": [
+                    "transport13-006",
+                    "transport13-008",
+                    "transport13-009",
+                    "transport13-011",
+                    "transport13-012",
+                    "transport13-013",
+                    "transport13-015",
+                    "transport13-016"
+                  ],
+                  "precision_interval": null,
+                  "recall_interval": [
+                    0,
+                    0.299145
+                  ],
+                  "lost_vs": {
+                    "linear": {},
+                    "structured": {},
+                    "groups": {}
+                  },
+                  "passes_on_sample": false
+                },
+                "structured": {
+                  "exact": 7,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 9,
+                  "precision": null,
+                  "recall": 0.0,
+                  "false_alerts": 0,
+                  "failed_ids": [
+                    "transport13-006",
+                    "transport13-008",
+                    "transport13-009",
+                    "transport13-011",
+                    "transport13-012",
+                    "transport13-013",
+                    "transport13-015",
+                    "transport13-016"
+                  ],
+                  "precision_interval": null,
+                  "recall_interval": [
+                    0,
+                    0.299145
+                  ],
+                  "lost_vs": {
+                    "linear": {},
+                    "mention_linear": {},
+                    "groups": {}
+                  },
+                  "passes_on_sample": false
+                },
+                "groups": {
+                  "exact": 7,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 9,
+                  "precision": null,
+                  "recall": 0.0,
+                  "false_alerts": 0,
+                  "failed_ids": [
+                    "transport13-006",
+                    "transport13-008",
+                    "transport13-009",
+                    "transport13-011",
+                    "transport13-012",
+                    "transport13-013",
+                    "transport13-015",
+                    "transport13-016"
+                  ],
+                  "precision_interval": null,
+                  "recall_interval": [
+                    0,
+                    0.299145
+                  ],
+                  "lost_vs": {
+                    "linear": {},
+                    "mention_linear": {},
+                    "structured": {}
+                  },
+                  "passes_on_sample": false
+                }
+              }
+            },
+            "first_per_pattern": {
+              "cases": 15,
+              "positives": 8,
+              "publishers": 1,
+              "methods": {
+                "linear": {
+                  "exact": 4,
+                  "tp": 0,
+                  "fp": 8,
+                  "fn": 9,
+                  "precision": 0.0,
+                  "recall": 0.0,
+                  "false_alerts": 3,
+                  "failed_ids": [
+                    "transport13-001",
+                    "transport13-004",
+                    "transport13-006",
+                    "transport13-008",
+                    "transport13-009",
+                    "transport13-010",
+                    "transport13-011",
+                    "transport13-012",
+                    "transport13-013",
+                    "transport13-015",
+                    "transport13-016"
+                  ],
+                  "precision_interval": [
+                    0,
+                    0.324408
+                  ],
+                  "recall_interval": [
+                    0,
+                    0.299145
+                  ]
+                },
+                "mention_linear": {
+                  "exact": 7,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 9,
+                  "precision": null,
+                  "recall": 0.0,
+                  "false_alerts": 0,
+                  "failed_ids": [
+                    "transport13-006",
+                    "transport13-008",
+                    "transport13-009",
+                    "transport13-011",
+                    "transport13-012",
+                    "transport13-013",
+                    "transport13-015",
+                    "transport13-016"
+                  ],
+                  "precision_interval": null,
+                  "recall_interval": [
+                    0,
+                    0.299145
+                  ],
+                  "lost_vs": {
+                    "linear": {},
+                    "structured": {},
+                    "groups": {}
+                  },
+                  "passes_on_sample": false
+                },
+                "structured": {
+                  "exact": 7,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 9,
+                  "precision": null,
+                  "recall": 0.0,
+                  "false_alerts": 0,
+                  "failed_ids": [
+                    "transport13-006",
+                    "transport13-008",
+                    "transport13-009",
+                    "transport13-011",
+                    "transport13-012",
+                    "transport13-013",
+                    "transport13-015",
+                    "transport13-016"
+                  ],
+                  "precision_interval": null,
+                  "recall_interval": [
+                    0,
+                    0.299145
+                  ],
+                  "lost_vs": {
+                    "linear": {},
+                    "mention_linear": {},
+                    "groups": {}
+                  },
+                  "passes_on_sample": false
+                },
+                "groups": {
+                  "exact": 7,
+                  "tp": 0,
+                  "fp": 0,
+                  "fn": 9,
+                  "precision": null,
+                  "recall": 0.0,
+                  "false_alerts": 0,
+                  "failed_ids": [
+                    "transport13-006",
+                    "transport13-008",
+                    "transport13-009",
+                    "transport13-011",
+                    "transport13-012",
+                    "transport13-013",
+                    "transport13-015",
+                    "transport13-016"
+                  ],
+                  "precision_interval": null,
+                  "recall_interval": [
+                    0,
+                    0.299145
+                  ],
+                  "lost_vs": {
+                    "linear": {},
+                    "mention_linear": {},
+                    "structured": {}
+                  },
+                  "passes_on_sample": false
+                }
+              }
+            }
+          },
+          "elevator_outages": {
+            "full": {
+              "cases": 22,
+              "positives": 12,
+              "publishers": 8,
+              "methods": {
+                "linear": {
+                  "exact": 7,
+                  "tp": 7,
+                  "fp": 15,
+                  "fn": 11,
+                  "precision": 0.318182,
+                  "recall": 0.388889,
+                  "false_alerts": 4,
+                  "failed_ids": [
+                    "transport13-001",
+                    "transport13-004",
+                    "transport13-006",
+                    "transport13-008",
+                    "transport13-009",
+                    "transport13-010",
+                    "transport13-011",
+                    "transport13-012",
+                    "transport13-013",
+                    "transport13-015",
+                    "transport13-016",
+                    "f13-001",
+                    "f13-002",
+                    "f13-003",
+                    "f13-007"
+                  ],
+                  "precision_interval": [
+                    0.163606,
+                    0.526814
+                  ],
+                  "recall_interval": [
+                    0.203052,
+                    0.61381
+                  ]
+                },
+                "mention_linear": {
+                  "exact": 11,
+                  "tp": 8,
+                  "fp": 2,
+                  "fn": 10,
+                  "precision": 0.8,
+                  "recall": 0.444444,
+                  "false_alerts": 1,
+                  "failed_ids": [
+                    "transport13-006",
+                    "transport13-008",
+                    "transport13-009",
+                    "transport13-011",
+                    "transport13-012",
+                    "transport13-013",
+                    "transport13-015",
+                    "transport13-016",
+                    "f13-002",
+                    "f13-003",
+                    "f13-007"
+                  ],
+                  "precision_interval": [
+                    0.490162,
+                    0.943318
+                  ],
+                  "recall_interval": [
+                    0.245595,
+                    0.662836
+                  ],
+                  "lost_vs": {
+                    "linear": {},
+                    "structured": {
+                      "f13-003": [
+                        "L9"
+                      ]
+                    },
+                    "groups": {
+                      "f13-003": [
+                        "L9"
+                      ]
+                    }
+                  },
+                  "passes_on_sample": false
+                },
+                "structured": {
+                  "exact": 11,
+                  "tp": 7,
+                  "fp": 2,
+                  "fn": 11,
+                  "precision": 0.777778,
+                  "recall": 0.388889,
+                  "false_alerts": 1,
+                  "failed_ids": [
+                    "transport13-006",
+                    "transport13-008",
+                    "transport13-009",
+                    "transport13-011",
+                    "transport13-012",
+                    "transport13-013",
+                    "transport13-015",
+                    "transport13-016",
+                    "f13-001",
+                    "f13-002",
+                    "f13-007"
+                  ],
+                  "precision_interval": [
+                    0.452589,
+                    0.936775
+                  ],
+                  "recall_interval": [
+                    0.203052,
+                    0.61381
+                  ],
+                  "lost_vs": {
+                    "linear": {
+                      "f13-001": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    "mention_linear": {
+                      "f13-001": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    "groups": {}
+                  },
+                  "passes_on_sample": false
+                },
+                "groups": {
+                  "exact": 11,
+                  "tp": 7,
+                  "fp": 2,
+                  "fn": 11,
+                  "precision": 0.777778,
+                  "recall": 0.388889,
+                  "false_alerts": 1,
+                  "failed_ids": [
+                    "transport13-006",
+                    "transport13-008",
+                    "transport13-009",
+                    "transport13-011",
+                    "transport13-012",
+                    "transport13-013",
+                    "transport13-015",
+                    "transport13-016",
+                    "f13-001",
+                    "f13-002",
+                    "f13-007"
+                  ],
+                  "precision_interval": [
+                    0.452589,
+                    0.936775
+                  ],
+                  "recall_interval": [
+                    0.203052,
+                    0.61381
+                  ],
+                  "lost_vs": {
+                    "linear": {
+                      "f13-001": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    "mention_linear": {
+                      "f13-001": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    "structured": {}
+                  },
+                  "passes_on_sample": false
+                }
+              }
+            },
+            "first_per_pattern": {
+              "cases": 22,
+              "positives": 12,
+              "publishers": 8,
+              "methods": {
+                "linear": {
+                  "exact": 7,
+                  "tp": 7,
+                  "fp": 15,
+                  "fn": 11,
+                  "precision": 0.318182,
+                  "recall": 0.388889,
+                  "false_alerts": 4,
+                  "failed_ids": [
+                    "transport13-001",
+                    "transport13-004",
+                    "transport13-006",
+                    "transport13-008",
+                    "transport13-009",
+                    "transport13-010",
+                    "transport13-011",
+                    "transport13-012",
+                    "transport13-013",
+                    "transport13-015",
+                    "transport13-016",
+                    "f13-001",
+                    "f13-002",
+                    "f13-003",
+                    "f13-007"
+                  ],
+                  "precision_interval": [
+                    0.163606,
+                    0.526814
+                  ],
+                  "recall_interval": [
+                    0.203052,
+                    0.61381
+                  ]
+                },
+                "mention_linear": {
+                  "exact": 11,
+                  "tp": 8,
+                  "fp": 2,
+                  "fn": 10,
+                  "precision": 0.8,
+                  "recall": 0.444444,
+                  "false_alerts": 1,
+                  "failed_ids": [
+                    "transport13-006",
+                    "transport13-008",
+                    "transport13-009",
+                    "transport13-011",
+                    "transport13-012",
+                    "transport13-013",
+                    "transport13-015",
+                    "transport13-016",
+                    "f13-002",
+                    "f13-003",
+                    "f13-007"
+                  ],
+                  "precision_interval": [
+                    0.490162,
+                    0.943318
+                  ],
+                  "recall_interval": [
+                    0.245595,
+                    0.662836
+                  ],
+                  "lost_vs": {
+                    "linear": {},
+                    "structured": {
+                      "f13-003": [
+                        "L9"
+                      ]
+                    },
+                    "groups": {
+                      "f13-003": [
+                        "L9"
+                      ]
+                    }
+                  },
+                  "passes_on_sample": false
+                },
+                "structured": {
+                  "exact": 11,
+                  "tp": 7,
+                  "fp": 2,
+                  "fn": 11,
+                  "precision": 0.777778,
+                  "recall": 0.388889,
+                  "false_alerts": 1,
+                  "failed_ids": [
+                    "transport13-006",
+                    "transport13-008",
+                    "transport13-009",
+                    "transport13-011",
+                    "transport13-012",
+                    "transport13-013",
+                    "transport13-015",
+                    "transport13-016",
+                    "f13-001",
+                    "f13-002",
+                    "f13-007"
+                  ],
+                  "precision_interval": [
+                    0.452589,
+                    0.936775
+                  ],
+                  "recall_interval": [
+                    0.203052,
+                    0.61381
+                  ],
+                  "lost_vs": {
+                    "linear": {
+                      "f13-001": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    "mention_linear": {
+                      "f13-001": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    "groups": {}
+                  },
+                  "passes_on_sample": false
+                },
+                "groups": {
+                  "exact": 11,
+                  "tp": 7,
+                  "fp": 2,
+                  "fn": 11,
+                  "precision": 0.777778,
+                  "recall": 0.388889,
+                  "false_alerts": 1,
+                  "failed_ids": [
+                    "transport13-006",
+                    "transport13-008",
+                    "transport13-009",
+                    "transport13-011",
+                    "transport13-012",
+                    "transport13-013",
+                    "transport13-015",
+                    "transport13-016",
+                    "f13-001",
+                    "f13-002",
+                    "f13-007"
+                  ],
+                  "precision_interval": [
+                    0.452589,
+                    0.936775
+                  ],
+                  "recall_interval": [
+                    0.203052,
+                    0.61381
+                  ],
+                  "lost_vs": {
+                    "linear": {
+                      "f13-001": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    "mention_linear": {
+                      "f13-001": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    "structured": {}
+                  },
+                  "passes_on_sample": false
+                }
+              }
+            }
+          },
+          "other_interruption": {
+            "full": {
+              "cases": 2,
+              "positives": 2,
+              "publishers": 2,
+              "methods": {
+                "linear": {
+                  "exact": 1,
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 1,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "false_alerts": 0,
+                  "failed_ids": [
+                    "transport13-002"
+                  ],
+                  "precision_interval": [
+                    0.206549,
+                    1
+                  ],
+                  "recall_interval": [
+                    0.094531,
+                    0.905469
+                  ]
+                },
+                "mention_linear": {
+                  "exact": 1,
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 1,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "false_alerts": 0,
+                  "failed_ids": [
+                    "transport13-002"
+                  ],
+                  "precision_interval": [
+                    0.206549,
+                    1
+                  ],
+                  "recall_interval": [
+                    0.094531,
+                    0.905469
+                  ],
+                  "lost_vs": {
+                    "linear": {},
+                    "structured": {},
+                    "groups": {}
+                  },
+                  "passes_on_sample": true
+                },
+                "structured": {
+                  "exact": 1,
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 1,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "false_alerts": 0,
+                  "failed_ids": [
+                    "transport13-002"
+                  ],
+                  "precision_interval": [
+                    0.206549,
+                    1
+                  ],
+                  "recall_interval": [
+                    0.094531,
+                    0.905469
+                  ],
+                  "lost_vs": {
+                    "linear": {},
+                    "mention_linear": {},
+                    "groups": {}
+                  },
+                  "passes_on_sample": true
+                },
+                "groups": {
+                  "exact": 1,
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 1,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "false_alerts": 0,
+                  "failed_ids": [
+                    "transport13-002"
+                  ],
+                  "precision_interval": [
+                    0.206549,
+                    1
+                  ],
+                  "recall_interval": [
+                    0.094531,
+                    0.905469
+                  ],
+                  "lost_vs": {
+                    "linear": {},
+                    "mention_linear": {},
+                    "structured": {}
+                  },
+                  "passes_on_sample": true
+                }
+              }
+            },
+            "first_per_pattern": {
+              "cases": 2,
+              "positives": 2,
+              "publishers": 2,
+              "methods": {
+                "linear": {
+                  "exact": 1,
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 1,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "false_alerts": 0,
+                  "failed_ids": [
+                    "transport13-002"
+                  ],
+                  "precision_interval": [
+                    0.206549,
+                    1
+                  ],
+                  "recall_interval": [
+                    0.094531,
+                    0.905469
+                  ]
+                },
+                "mention_linear": {
+                  "exact": 1,
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 1,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "false_alerts": 0,
+                  "failed_ids": [
+                    "transport13-002"
+                  ],
+                  "precision_interval": [
+                    0.206549,
+                    1
+                  ],
+                  "recall_interval": [
+                    0.094531,
+                    0.905469
+                  ],
+                  "lost_vs": {
+                    "linear": {},
+                    "structured": {},
+                    "groups": {}
+                  },
+                  "passes_on_sample": true
+                },
+                "structured": {
+                  "exact": 1,
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 1,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "false_alerts": 0,
+                  "failed_ids": [
+                    "transport13-002"
+                  ],
+                  "precision_interval": [
+                    0.206549,
+                    1
+                  ],
+                  "recall_interval": [
+                    0.094531,
+                    0.905469
+                  ],
+                  "lost_vs": {
+                    "linear": {},
+                    "mention_linear": {},
+                    "groups": {}
+                  },
+                  "passes_on_sample": true
+                },
+                "groups": {
+                  "exact": 1,
+                  "tp": 1,
+                  "fp": 0,
+                  "fn": 1,
+                  "precision": 1.0,
+                  "recall": 0.5,
+                  "false_alerts": 0,
+                  "failed_ids": [
+                    "transport13-002"
+                  ],
+                  "precision_interval": [
+                    0.206549,
+                    1
+                  ],
+                  "recall_interval": [
+                    0.094531,
+                    0.905469
+                  ],
+                  "lost_vs": {
+                    "linear": {},
+                    "mention_linear": {},
+                    "structured": {}
+                  },
+                  "passes_on_sample": true
+                }
+              }
+            }
+          },
+          "facilities": {
+            "full": {
+              "cases": 7,
+              "positives": 4,
+              "publishers": 7,
+              "methods": {
+                "linear": {
+                  "exact": 3,
+                  "tp": 7,
+                  "fp": 7,
+                  "fn": 2,
+                  "precision": 0.5,
+                  "recall": 0.777778,
+                  "false_alerts": 1,
+                  "failed_ids": [
+                    "f13-001",
+                    "f13-002",
+                    "f13-003",
+                    "f13-007"
+                  ],
+                  "precision_interval": [
+                    0.267992,
+                    0.732008
+                  ],
+                  "recall_interval": [
+                    0.452589,
+                    0.936775
+                  ]
+                },
+                "mention_linear": {
+                  "exact": 4,
+                  "tp": 8,
+                  "fp": 2,
+                  "fn": 1,
+                  "precision": 0.8,
+                  "recall": 0.888889,
+                  "false_alerts": 1,
+                  "failed_ids": [
+                    "f13-002",
+                    "f13-003",
+                    "f13-007"
+                  ],
+                  "precision_interval": [
+                    0.490162,
+                    0.943318
+                  ],
+                  "recall_interval": [
+                    0.565,
+                    0.980109
+                  ],
+                  "lost_vs": {
+                    "linear": {},
+                    "structured": {
+                      "f13-003": [
+                        "L9"
+                      ]
+                    },
+                    "groups": {
+                      "f13-003": [
+                        "L9"
+                      ]
+                    }
+                  },
+                  "passes_on_sample": false
+                },
+                "structured": {
+                  "exact": 4,
+                  "tp": 7,
+                  "fp": 2,
+                  "fn": 2,
+                  "precision": 0.777778,
+                  "recall": 0.777778,
+                  "false_alerts": 1,
+                  "failed_ids": [
+                    "f13-001",
+                    "f13-002",
+                    "f13-007"
+                  ],
+                  "precision_interval": [
+                    0.452589,
+                    0.936775
+                  ],
+                  "recall_interval": [
+                    0.452589,
+                    0.936775
+                  ],
+                  "lost_vs": {
+                    "linear": {
+                      "f13-001": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    "mention_linear": {
+                      "f13-001": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    "groups": {}
+                  },
+                  "passes_on_sample": false
+                },
+                "groups": {
+                  "exact": 4,
+                  "tp": 7,
+                  "fp": 2,
+                  "fn": 2,
+                  "precision": 0.777778,
+                  "recall": 0.777778,
+                  "false_alerts": 1,
+                  "failed_ids": [
+                    "f13-001",
+                    "f13-002",
+                    "f13-007"
+                  ],
+                  "precision_interval": [
+                    0.452589,
+                    0.936775
+                  ],
+                  "recall_interval": [
+                    0.452589,
+                    0.936775
+                  ],
+                  "lost_vs": {
+                    "linear": {
+                      "f13-001": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    "mention_linear": {
+                      "f13-001": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    "structured": {}
+                  },
+                  "passes_on_sample": false
+                }
+              }
+            },
+            "first_per_pattern": {
+              "cases": 7,
+              "positives": 4,
+              "publishers": 7,
+              "methods": {
+                "linear": {
+                  "exact": 3,
+                  "tp": 7,
+                  "fp": 7,
+                  "fn": 2,
+                  "precision": 0.5,
+                  "recall": 0.777778,
+                  "false_alerts": 1,
+                  "failed_ids": [
+                    "f13-001",
+                    "f13-002",
+                    "f13-003",
+                    "f13-007"
+                  ],
+                  "precision_interval": [
+                    0.267992,
+                    0.732008
+                  ],
+                  "recall_interval": [
+                    0.452589,
+                    0.936775
+                  ]
+                },
+                "mention_linear": {
+                  "exact": 4,
+                  "tp": 8,
+                  "fp": 2,
+                  "fn": 1,
+                  "precision": 0.8,
+                  "recall": 0.888889,
+                  "false_alerts": 1,
+                  "failed_ids": [
+                    "f13-002",
+                    "f13-003",
+                    "f13-007"
+                  ],
+                  "precision_interval": [
+                    0.490162,
+                    0.943318
+                  ],
+                  "recall_interval": [
+                    0.565,
+                    0.980109
+                  ],
+                  "lost_vs": {
+                    "linear": {},
+                    "structured": {
+                      "f13-003": [
+                        "L9"
+                      ]
+                    },
+                    "groups": {
+                      "f13-003": [
+                        "L9"
+                      ]
+                    }
+                  },
+                  "passes_on_sample": false
+                },
+                "structured": {
+                  "exact": 4,
+                  "tp": 7,
+                  "fp": 2,
+                  "fn": 2,
+                  "precision": 0.777778,
+                  "recall": 0.777778,
+                  "false_alerts": 1,
+                  "failed_ids": [
+                    "f13-001",
+                    "f13-002",
+                    "f13-007"
+                  ],
+                  "precision_interval": [
+                    0.452589,
+                    0.936775
+                  ],
+                  "recall_interval": [
+                    0.452589,
+                    0.936775
+                  ],
+                  "lost_vs": {
+                    "linear": {
+                      "f13-001": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    "mention_linear": {
+                      "f13-001": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    "groups": {}
+                  },
+                  "passes_on_sample": false
+                },
+                "groups": {
+                  "exact": 4,
+                  "tp": 7,
+                  "fp": 2,
+                  "fn": 2,
+                  "precision": 0.777778,
+                  "recall": 0.777778,
+                  "false_alerts": 1,
+                  "failed_ids": [
+                    "f13-001",
+                    "f13-002",
+                    "f13-007"
+                  ],
+                  "precision_interval": [
+                    0.452589,
+                    0.936775
+                  ],
+                  "recall_interval": [
+                    0.452589,
+                    0.936775
+                  ],
+                  "lost_vs": {
+                    "linear": {
+                      "f13-001": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    "mention_linear": {
+                      "f13-001": [
+                        "1",
+                        "2"
+                      ]
+                    },
+                    "structured": {}
+                  },
+                  "passes_on_sample": false
+                }
+              }
+            }
+          }
+        },
+        "agencies": {
+          "Azienda Trasporti Milanesi (ATM)": {
+            "cases": 16,
+            "positives": 9,
+            "publishers": 1,
+            "methods": {
+              "linear": {
+                "exact": 4,
+                "tp": 0,
+                "fp": 8,
+                "fn": 10,
+                "precision": 0.0,
+                "recall": 0.0,
+                "false_alerts": 3,
+                "failed_ids": [
+                  "transport13-001",
+                  "transport13-002",
+                  "transport13-004",
+                  "transport13-006",
+                  "transport13-008",
+                  "transport13-009",
+                  "transport13-010",
+                  "transport13-011",
+                  "transport13-012",
+                  "transport13-013",
+                  "transport13-015",
+                  "transport13-016"
+                ],
+                "precision_interval": [
+                  0,
+                  0.324408
+                ],
+                "recall_interval": [
+                  0,
+                  0.277533
+                ]
+              },
+              "mention_linear": {
+                "exact": 7,
+                "tp": 0,
+                "fp": 0,
+                "fn": 10,
+                "precision": null,
+                "recall": 0.0,
+                "false_alerts": 0,
+                "failed_ids": [
+                  "transport13-002",
+                  "transport13-006",
+                  "transport13-008",
+                  "transport13-009",
+                  "transport13-011",
+                  "transport13-012",
+                  "transport13-013",
+                  "transport13-015",
+                  "transport13-016"
+                ],
+                "precision_interval": null,
+                "recall_interval": [
+                  0,
+                  0.277533
+                ],
+                "lost_vs": {
+                  "linear": {},
+                  "structured": {},
+                  "groups": {}
+                },
+                "passes_on_sample": false
+              },
+              "structured": {
+                "exact": 7,
+                "tp": 0,
+                "fp": 0,
+                "fn": 10,
+                "precision": null,
+                "recall": 0.0,
+                "false_alerts": 0,
+                "failed_ids": [
+                  "transport13-002",
+                  "transport13-006",
+                  "transport13-008",
+                  "transport13-009",
+                  "transport13-011",
+                  "transport13-012",
+                  "transport13-013",
+                  "transport13-015",
+                  "transport13-016"
+                ],
+                "precision_interval": null,
+                "recall_interval": [
+                  0,
+                  0.277533
+                ],
+                "lost_vs": {
+                  "linear": {},
+                  "mention_linear": {},
+                  "groups": {}
+                },
+                "passes_on_sample": false
+              },
+              "groups": {
+                "exact": 7,
+                "tp": 0,
+                "fp": 0,
+                "fn": 10,
+                "precision": null,
+                "recall": 0.0,
+                "false_alerts": 0,
+                "failed_ids": [
+                  "transport13-002",
+                  "transport13-006",
+                  "transport13-008",
+                  "transport13-009",
+                  "transport13-011",
+                  "transport13-012",
+                  "transport13-013",
+                  "transport13-015",
+                  "transport13-016"
+                ],
+                "precision_interval": null,
+                "recall_interval": [
+                  0,
+                  0.277533
+                ],
+                "lost_vs": {
+                  "linear": {},
+                  "mention_linear": {},
+                  "structured": {}
+                },
+                "passes_on_sample": false
+              }
+            }
+          },
+          "Henry County Health Center": {
+            "cases": 1,
+            "positives": 1,
+            "publishers": 1,
+            "methods": {
+              "linear": {
+                "exact": 1,
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "false_alerts": 0,
+                "failed_ids": [],
+                "precision_interval": [
+                  0.206549,
+                  1
+                ],
+                "recall_interval": [
+                  0.206549,
+                  1
+                ]
+              },
+              "mention_linear": {
+                "exact": 1,
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "false_alerts": 0,
+                "failed_ids": [],
+                "precision_interval": [
+                  0.206549,
+                  1
+                ],
+                "recall_interval": [
+                  0.206549,
+                  1
+                ],
+                "lost_vs": {
+                  "linear": {},
+                  "structured": {},
+                  "groups": {}
+                },
+                "passes_on_sample": true
+              },
+              "structured": {
+                "exact": 1,
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "false_alerts": 0,
+                "failed_ids": [],
+                "precision_interval": [
+                  0.206549,
+                  1
+                ],
+                "recall_interval": [
+                  0.206549,
+                  1
+                ],
+                "lost_vs": {
+                  "linear": {},
+                  "mention_linear": {},
+                  "groups": {}
+                },
+                "passes_on_sample": true
+              },
+              "groups": {
+                "exact": 1,
+                "tp": 1,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "false_alerts": 0,
+                "failed_ids": [],
+                "precision_interval": [
+                  0.206549,
+                  1
+                ],
+                "recall_interval": [
+                  0.206549,
+                  1
+                ],
+                "lost_vs": {
+                  "linear": {},
+                  "mention_linear": {},
+                  "structured": {}
+                },
+                "passes_on_sample": true
+              }
+            }
+          },
+          "Chelsea and Westminster Hospital NHS Foundation Trust": {
+            "cases": 1,
+            "positives": 1,
+            "publishers": 1,
+            "methods": {
+              "linear": {
+                "exact": 0,
+                "tp": 2,
+                "fp": 2,
+                "fn": 0,
+                "precision": 0.5,
+                "recall": 1.0,
+                "false_alerts": 0,
+                "failed_ids": [
+                  "f13-001"
+                ],
+                "precision_interval": [
+                  0.150039,
+                  0.849961
+                ],
+                "recall_interval": [
+                  0.34238,
+                  1
+                ]
+              },
+              "mention_linear": {
+                "exact": 1,
+                "tp": 2,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "false_alerts": 0,
+                "failed_ids": [],
+                "precision_interval": [
+                  0.34238,
+                  1
+                ],
+                "recall_interval": [
+                  0.34238,
+                  1
+                ],
+                "lost_vs": {
+                  "linear": {},
+                  "structured": {},
+                  "groups": {}
+                },
+                "passes_on_sample": true
+              },
+              "structured": {
+                "exact": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 2,
+                "precision": null,
+                "recall": 0.0,
+                "false_alerts": 0,
+                "failed_ids": [
+                  "f13-001"
+                ],
+                "precision_interval": null,
+                "recall_interval": [
+                  0,
+                  0.65762
+                ],
+                "lost_vs": {
+                  "linear": {
+                    "f13-001": [
+                      "1",
+                      "2"
+                    ]
+                  },
+                  "mention_linear": {
+                    "f13-001": [
+                      "1",
+                      "2"
+                    ]
+                  },
+                  "groups": {}
+                },
+                "passes_on_sample": false
+              },
+              "groups": {
+                "exact": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 2,
+                "precision": null,
+                "recall": 0.0,
+                "false_alerts": 0,
+                "failed_ids": [
+                  "f13-001"
+                ],
+                "precision_interval": null,
+                "recall_interval": [
+                  0,
+                  0.65762
+                ],
+                "lost_vs": {
+                  "linear": {
+                    "f13-001": [
+                      "1",
+                      "2"
+                    ]
+                  },
+                  "mention_linear": {
+                    "f13-001": [
+                      "1",
+                      "2"
+                    ]
+                  },
+                  "structured": {}
+                },
+                "passes_on_sample": false
+              }
+            }
+          },
+          "I-Shou University Office of General Affairs": {
+            "cases": 1,
+            "positives": 0,
+            "publishers": 1,
+            "methods": {
+              "linear": {
+                "exact": 0,
+                "tp": 0,
+                "fp": 2,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": null,
+                "false_alerts": 1,
+                "failed_ids": [
+                  "f13-002"
+                ],
+                "precision_interval": [
+                  0,
+                  0.65762
+                ],
+                "recall_interval": null
+              },
+              "mention_linear": {
+                "exact": 0,
+                "tp": 0,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": null,
+                "false_alerts": 1,
+                "failed_ids": [
+                  "f13-002"
+                ],
+                "precision_interval": [
+                  0,
+                  0.793451
+                ],
+                "recall_interval": null,
+                "lost_vs": {
+                  "linear": {},
+                  "structured": {},
+                  "groups": {}
+                },
+                "passes_on_sample": false
+              },
+              "structured": {
+                "exact": 0,
+                "tp": 0,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": null,
+                "false_alerts": 1,
+                "failed_ids": [
+                  "f13-002"
+                ],
+                "precision_interval": [
+                  0,
+                  0.793451
+                ],
+                "recall_interval": null,
+                "lost_vs": {
+                  "linear": {},
+                  "mention_linear": {},
+                  "groups": {}
+                },
+                "passes_on_sample": false
+              },
+              "groups": {
+                "exact": 0,
+                "tp": 0,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.0,
+                "recall": null,
+                "false_alerts": 1,
+                "failed_ids": [
+                  "f13-002"
+                ],
+                "precision_interval": [
+                  0,
+                  0.793451
+                ],
+                "recall_interval": null,
+                "lost_vs": {
+                  "linear": {},
+                  "mention_linear": {},
+                  "structured": {}
+                },
+                "passes_on_sample": false
+              }
+            }
+          },
+          "Hong Kong Polytechnic University College of Professional and Continuing Education": {
+            "cases": 1,
+            "positives": 1,
+            "publishers": 1,
+            "methods": {
+              "linear": {
+                "exact": 0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 2,
+                "precision": null,
+                "recall": 0.0,
+                "false_alerts": 0,
+                "failed_ids": [
+                  "f13-003"
+                ],
+                "precision_interval": null,
+                "recall_interval": [
+                  0,
+                  0.65762
+                ]
+              },
+              "mention_linear": {
+                "exact": 0,
+                "tp": 1,
+                "fp": 0,
+                "fn": 1,
+                "precision": 1.0,
+                "recall": 0.5,
+                "false_alerts": 0,
+                "failed_ids": [
+                  "f13-003"
+                ],
+                "precision_interval": [
+                  0.206549,
+                  1
+                ],
+                "recall_interval": [
+                  0.094531,
+                  0.905469
+                ],
+                "lost_vs": {
+                  "linear": {},
+                  "structured": {
+                    "f13-003": [
+                      "L9"
+                    ]
+                  },
+                  "groups": {
+                    "f13-003": [
+                      "L9"
+                    ]
+                  }
+                },
+                "passes_on_sample": true
+              },
+              "structured": {
+                "exact": 1,
+                "tp": 2,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "false_alerts": 0,
+                "failed_ids": [],
+                "precision_interval": [
+                  0.34238,
+                  1
+                ],
+                "recall_interval": [
+                  0.34238,
+                  1
+                ],
+                "lost_vs": {
+                  "linear": {},
+                  "mention_linear": {},
+                  "groups": {}
+                },
+                "passes_on_sample": true
+              },
+              "groups": {
+                "exact": 1,
+                "tp": 2,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "false_alerts": 0,
+                "failed_ids": [],
+                "precision_interval": [
+                  0.34238,
+                  1
+                ],
+                "recall_interval": [
+                  0.34238,
+                  1
+                ],
+                "lost_vs": {
+                  "linear": {},
+                  "mention_linear": {},
+                  "structured": {}
+                },
+                "passes_on_sample": true
+              }
+            }
+          },
+          "University of Lethbridge": {
+            "cases": 1,
+            "positives": 0,
+            "publishers": 1,
+            "methods": {
+              "linear": {
+                "exact": 1,
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "false_alerts": 0,
+                "failed_ids": [],
+                "precision_interval": null,
+                "recall_interval": null
+              },
+              "mention_linear": {
+                "exact": 1,
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "false_alerts": 0,
+                "failed_ids": [],
+                "precision_interval": null,
+                "recall_interval": null,
+                "lost_vs": {
+                  "linear": {},
+                  "structured": {},
+                  "groups": {}
+                },
+                "passes_on_sample": false
+              },
+              "structured": {
+                "exact": 1,
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "false_alerts": 0,
+                "failed_ids": [],
+                "precision_interval": null,
+                "recall_interval": null,
+                "lost_vs": {
+                  "linear": {},
+                  "mention_linear": {},
+                  "groups": {}
+                },
+                "passes_on_sample": false
+              },
+              "groups": {
+                "exact": 1,
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "false_alerts": 0,
+                "failed_ids": [],
+                "precision_interval": null,
+                "recall_interval": null,
+                "lost_vs": {
+                  "linear": {},
+                  "mention_linear": {},
+                  "structured": {}
+                },
+                "passes_on_sample": false
+              }
+            }
+          },
+          "University of Bath": {
+            "cases": 1,
+            "positives": 0,
+            "publishers": 1,
+            "methods": {
+              "linear": {
+                "exact": 1,
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "false_alerts": 0,
+                "failed_ids": [],
+                "precision_interval": null,
+                "recall_interval": null
+              },
+              "mention_linear": {
+                "exact": 1,
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "false_alerts": 0,
+                "failed_ids": [],
+                "precision_interval": null,
+                "recall_interval": null,
+                "lost_vs": {
+                  "linear": {},
+                  "structured": {},
+                  "groups": {}
+                },
+                "passes_on_sample": false
+              },
+              "structured": {
+                "exact": 1,
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "false_alerts": 0,
+                "failed_ids": [],
+                "precision_interval": null,
+                "recall_interval": null,
+                "lost_vs": {
+                  "linear": {},
+                  "mention_linear": {},
+                  "groups": {}
+                },
+                "passes_on_sample": false
+              },
+              "groups": {
+                "exact": 1,
+                "tp": 0,
+                "fp": 0,
+                "fn": 0,
+                "precision": null,
+                "recall": null,
+                "false_alerts": 0,
+                "failed_ids": [],
+                "precision_interval": null,
+                "recall_interval": null,
+                "lost_vs": {
+                  "linear": {},
+                  "mention_linear": {},
+                  "structured": {}
+                },
+                "passes_on_sample": false
+              }
+            }
+          },
+          "University of Leeds": {
+            "cases": 1,
+            "positives": 1,
+            "publishers": 1,
+            "methods": {
+              "linear": {
+                "exact": 1,
+                "tp": 3,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "false_alerts": 0,
+                "failed_ids": [],
+                "precision_interval": [
+                  0.438503,
+                  1
+                ],
+                "recall_interval": [
+                  0.438503,
+                  1
+                ]
+              },
+              "mention_linear": {
+                "exact": 1,
+                "tp": 3,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "false_alerts": 0,
+                "failed_ids": [],
+                "precision_interval": [
+                  0.438503,
+                  1
+                ],
+                "recall_interval": [
+                  0.438503,
+                  1
+                ],
+                "lost_vs": {
+                  "linear": {},
+                  "structured": {},
+                  "groups": {}
+                },
+                "passes_on_sample": true
+              },
+              "structured": {
+                "exact": 1,
+                "tp": 3,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "false_alerts": 0,
+                "failed_ids": [],
+                "precision_interval": [
+                  0.438503,
+                  1
+                ],
+                "recall_interval": [
+                  0.438503,
+                  1
+                ],
+                "lost_vs": {
+                  "linear": {},
+                  "mention_linear": {},
+                  "groups": {}
+                },
+                "passes_on_sample": true
+              },
+              "groups": {
+                "exact": 1,
+                "tp": 3,
+                "fp": 0,
+                "fn": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "false_alerts": 0,
+                "failed_ids": [],
+                "precision_interval": [
+                  0.438503,
+                  1
+                ],
+                "recall_interval": [
+                  0.438503,
+                  1
+                ],
+                "lost_vs": {
+                  "linear": {},
+                  "mention_linear": {},
+                  "structured": {}
+                },
+                "passes_on_sample": true
+              }
+            }
+          },
+          "Government of Goa, Public Works Department": {
+            "cases": 1,
+            "positives": 1,
+            "publishers": 1,
+            "methods": {
+              "linear": {
+                "exact": 0,
+                "tp": 2,
+                "fp": 3,
+                "fn": 0,
+                "precision": 0.4,
+                "recall": 1.0,
+                "false_alerts": 0,
+                "failed_ids": [
+                  "f13-007"
+                ],
+                "precision_interval": [
+                  0.117621,
+                  0.769276
+                ],
+                "recall_interval": [
+                  0.34238,
+                  1
+                ]
+              },
+              "mention_linear": {
+                "exact": 0,
+                "tp": 2,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.666667,
+                "recall": 1.0,
+                "false_alerts": 0,
+                "failed_ids": [
+                  "f13-007"
+                ],
+                "precision_interval": [
+                  0.20766,
+                  0.938508
+                ],
+                "recall_interval": [
+                  0.34238,
+                  1
+                ],
+                "lost_vs": {
+                  "linear": {},
+                  "structured": {},
+                  "groups": {}
+                },
+                "passes_on_sample": false
+              },
+              "structured": {
+                "exact": 0,
+                "tp": 2,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.666667,
+                "recall": 1.0,
+                "false_alerts": 0,
+                "failed_ids": [
+                  "f13-007"
+                ],
+                "precision_interval": [
+                  0.20766,
+                  0.938508
+                ],
+                "recall_interval": [
+                  0.34238,
+                  1
+                ],
+                "lost_vs": {
+                  "linear": {},
+                  "mention_linear": {},
+                  "groups": {}
+                },
+                "passes_on_sample": false
+              },
+              "groups": {
+                "exact": 0,
+                "tp": 2,
+                "fp": 1,
+                "fn": 0,
+                "precision": 0.666667,
+                "recall": 1.0,
+                "false_alerts": 0,
+                "failed_ids": [
+                  "f13-007"
+                ],
+                "precision_interval": [
+                  0.20766,
+                  0.938508
+                ],
+                "recall_interval": [
+                  0.34238,
+                  1
+                ],
+                "lost_vs": {
+                  "linear": {},
+                  "mention_linear": {},
+                  "structured": {}
+                },
+                "passes_on_sample": false
+              }
+            }
+          }
+        }
+      },
+      "details": [
+        {
+          "id": "transport13-001",
+          "agency": "Azienda Trasporti Milanesi (ATM)",
+          "station": "Sesto 1\u00b0 Maggio Fs M1",
+          "url": "https://isb.atm.it/accessibile",
+          "cohort": "transport",
+          "sha256": "1161f1dedc489e88305708f460a70e482c515c377d900197e64eae5da2df14a5",
+          "expected": [],
+          "template": "8c624d802b9cbf31171fd7c9302e76f061943aa65e234f649ce41dcfbd708288",
+          "linear": [
+            "P"
+          ],
+          "linear_scores": {
+            "P": 0.71786244
+          },
+          "mention_linear": [],
+          "mention_linear_scores": {
+            "P": 0.298809
+          },
+          "structured": [],
+          "structured_scores": {
+            "P": 0.28360664
+          },
+          "source_spans": {
+            "P": [
+              254,
+              255
+            ]
+          },
+          "groups": [],
+          "groups_scores": {
+            "P": 0.29762274
+          },
+          "group_spans": {
+            "P": [
+              254,
+              255
+            ]
+          }
+        },
+        {
+          "id": "transport13-002",
+          "agency": "Azienda Trasporti Milanesi (ATM)",
+          "station": "Inganni M1",
+          "url": "https://isb.atm.it/accessibile",
+          "cohort": "other_interruption",
+          "sha256": "8f5b2c90f877f8032ccea8e8f1dec6dd191a86fa2ff69c478171440e67b35a14",
+          "expected": [
+            "ME116"
+          ],
+          "template": "c518f651b256004e09f51e24909683ea11b3763d5129c2f3cc8251db1b3d29e2",
+          "linear": [],
+          "linear_scores": {},
+          "mention_linear": [],
+          "mention_linear_scores": {},
+          "structured": [],
+          "structured_scores": {},
+          "source_spans": {},
+          "groups": [],
+          "groups_scores": {},
+          "group_spans": {}
+        },
+        {
+          "id": "transport13-003",
+          "agency": "Azienda Trasporti Milanesi (ATM)",
+          "station": "Assago Milanofiori Forum M2",
+          "url": "https://isb.atm.it/accessibile",
+          "cohort": "transport",
+          "sha256": "15553619da095eddefd1e4816dd7b9974fa6f4810f5df87a0b5ab239dbdb81f1",
+          "expected": [],
+          "template": "0311b45de79e14d49abdad9b81cc3ab277a739dfd2bcd1c04ad059c751b7ad2b",
+          "linear": [],
+          "linear_scores": {},
+          "mention_linear": [],
+          "mention_linear_scores": {},
+          "structured": [],
+          "structured_scores": {},
+          "source_spans": {},
+          "groups": [],
+          "groups_scores": {},
+          "group_spans": {}
+        },
+        {
+          "id": "transport13-004",
+          "agency": "Azienda Trasporti Milanesi (ATM)",
+          "station": "Romolo M2",
+          "url": "https://isb.atm.it/accessibile",
+          "cohort": "transport",
+          "sha256": "90b6d9c6b6a3a98f678b7eebd9de6755595cc5a6580beb8efa5d19faa07b581d",
+          "expected": [],
+          "template": "5a241c4764caec3d581df68656f556eecd246d7a4b49f5b35d87d38dcdd3cfce",
+          "linear": [
+            "L"
+          ],
+          "linear_scores": {
+            "L": 0.71786244
+          },
+          "mention_linear": [],
+          "mention_linear_scores": {
+            "L": 0.49453289
+          },
+          "structured": [],
+          "structured_scores": {
+            "L": 0.38762268
+          },
+          "source_spans": {
+            "L": [
+              251,
+              252
+            ]
+          },
+          "groups": [],
+          "groups_scores": {
+            "L": 0.48891619
+          },
+          "group_spans": {
+            "L": [
+              251,
+              252
+            ]
+          }
+        },
+        {
+          "id": "transport13-005",
+          "agency": "Azienda Trasporti Milanesi (ATM)",
+          "station": "Porta Genova Fs M2",
+          "url": "https://isb.atm.it/accessibile",
+          "cohort": "transport",
+          "sha256": "7119aff419ce364b4b13fa83e4fc20707502a3203dbe635b19bd19ac50ceebaf",
+          "expected": [],
+          "template": "7f71fc510aab66f9b01759d4ec968cf7d470e5908fb3315ab97e787de17219a7",
+          "linear": [],
+          "linear_scores": {
+            "P": 0.3529551
+          },
+          "mention_linear": [],
+          "mention_linear_scores": {
+            "P": 0.29928791
+          },
+          "structured": [],
+          "structured_scores": {
+            "P": 0.24018636
+          },
+          "source_spans": {
+            "P": [
+              304,
+              305
+            ]
+          },
+          "groups": [],
+          "groups_scores": {
+            "P": 0.23441464
+          },
+          "group_spans": {
+            "P": [
+              304,
+              305
+            ]
+          }
+        },
+        {
+          "id": "transport13-006",
+          "agency": "Azienda Trasporti Milanesi (ATM)",
+          "station": "Cascina Gobba M2",
+          "url": "https://isb.atm.it/accessibile",
+          "cohort": "transport",
+          "sha256": "3adc86aba1303d74aaa6705fe6d719da6cc6e132d5bfb81a340bce1b9755ac96",
+          "expected": [
+            "MC037"
+          ],
+          "template": "54d0aebd35a9c41373525582b711aad6e44c329073869024a806c83439d8b44d",
+          "linear": [],
+          "linear_scores": {},
+          "mention_linear": [],
+          "mention_linear_scores": {},
+          "structured": [],
+          "structured_scores": {},
+          "source_spans": {},
+          "groups": [],
+          "groups_scores": {},
+          "group_spans": {}
+        },
+        {
+          "id": "transport13-007",
+          "agency": "Azienda Trasporti Milanesi (ATM)",
+          "station": "San Donato M3",
+          "url": "https://isb.atm.it/accessibile",
+          "cohort": "transport",
+          "sha256": "ed0d057bcdd25dfedbc6994feec9844ea866ea539080654403600489d5068b8c",
+          "expected": [],
+          "template": "b84c1f5afe5c750fa7fcacffec6ecff0daea497f9f56ad81015174a7214b6864",
+          "linear": [],
+          "linear_scores": {
+            "012": 0.20052648
+          },
+          "mention_linear": [],
+          "mention_linear_scores": {
+            "012": 0.27685108
+          },
+          "structured": [],
+          "structured_scores": {
+            "012": 0.24279663
+          },
+          "source_spans": {
+            "012": [
+              377,
+              380
+            ]
+          },
+          "groups": [],
+          "groups_scores": {
+            "012": 0.36595569
+          },
+          "group_spans": {
+            "012": [
+              377,
+              380
+            ]
+          }
+        },
+        {
+          "id": "transport13-008",
+          "agency": "Azienda Trasporti Milanesi (ATM)",
+          "station": "Missori M3",
+          "url": "https://isb.atm.it/accessibile",
+          "cohort": "transport",
+          "sha256": "9415a20d766098e3a1ebab8242724b2be1412636ab07006363214d354af93efb",
+          "expected": [
+            "035 ME"
+          ],
+          "template": "5564f5a4eb3250d4c849d4995539e6141a4cfcaee711cc3dcea5466d2d3cd002",
+          "linear": [
+            "P"
+          ],
+          "linear_scores": {
+            "P": 0.71786244,
+            "034": 0.20052648
+          },
+          "mention_linear": [],
+          "mention_linear_scores": {
+            "P": 0.43167217,
+            "034": 0.27685108
+          },
+          "structured": [],
+          "structured_scores": {
+            "P": 0.43007773,
+            "034": 0.24279663
+          },
+          "source_spans": {
+            "P": [
+              224,
+              225
+            ],
+            "034": [
+              357,
+              360
+            ]
+          },
+          "groups": [],
+          "groups_scores": {
+            "P": 0.45075918,
+            "034": 0.36595569
+          },
+          "group_spans": {
+            "P": [
+              224,
+              225
+            ],
+            "034": [
+              357,
+              360
+            ]
+          }
+        },
+        {
+          "id": "transport13-009",
+          "agency": "Azienda Trasporti Milanesi (ATM)",
+          "station": "Duomo M3",
+          "url": "https://isb.atm.it/accessibile",
+          "cohort": "transport",
+          "sha256": "4d35ac203249c0983a2893878faacff982eac40e75987e82f8cd64520bd6bbb3",
+          "expected": [
+            "037 DM"
+          ],
+          "template": "87b64ec33fd5f500b5e6287967d7d9b702ef8e86d1771627dadf055a4e2bb348",
+          "linear": [
+            "P"
+          ],
+          "linear_scores": {
+            "P": 0.71786244,
+            "036": 0.12885062,
+            "037": 0.01220905
+          },
+          "mention_linear": [],
+          "mention_linear_scores": {
+            "P": 0.22724696,
+            "036": 0.33592162,
+            "037": 0.07923979
+          },
+          "structured": [],
+          "structured_scores": {
+            "P": 0.12255714,
+            "036": 0.31830182,
+            "037": 0.01494108
+          },
+          "source_spans": {
+            "P": [
+              222,
+              223
+            ],
+            "036": [
+              365,
+              368
+            ],
+            "037": [
+              395,
+              398
+            ]
+          },
+          "groups": [],
+          "groups_scores": {
+            "P": 0.17523699,
+            "036": 0.45008014,
+            "037": 0.01281744
+          },
+          "group_spans": {
+            "P": [
+              222,
+              223
+            ],
+            "036": [
+              365,
+              368
+            ],
+            "037": [
+              395,
+              398
+            ]
+          }
+        },
+        {
+          "id": "transport13-010",
+          "agency": "Azienda Trasporti Milanesi (ATM)",
+          "station": "Ca' Granda M5",
+          "url": "https://isb.atm.it/accessibile",
+          "cohort": "transport",
+          "sha256": "3221657fe931a272559768dc44d26c0d93c1eabfb9fb0ddab29b56c80b0ece62",
+          "expected": [],
+          "template": "56c2341297cb696b848f8d8ce3064a33768b9313b791d4101b867b4bef4d5688",
+          "linear": [
+            "V"
+          ],
+          "linear_scores": {
+            "V": 0.71786244
+          },
+          "mention_linear": [],
+          "mention_linear_scores": {
+            "V": 0.27757552
+          },
+          "structured": [],
+          "structured_scores": {
+            "V": 0.26367578
+          },
+          "source_spans": {
+            "V": [
+              233,
+              234
+            ]
+          },
+          "groups": [],
+          "groups_scores": {
+            "V": 0.2780664
+          },
+          "group_spans": {
+            "V": [
+              233,
+              234
+            ]
+          }
+        },
+        {
+          "id": "transport13-011",
+          "agency": "Azienda Trasporti Milanesi (ATM)",
+          "station": "Monumentale M5",
+          "url": "https://isb.atm.it/accessibile",
+          "cohort": "transport",
+          "sha256": "ba84204c694225fc040fe5dcff850df6c184f5493cae4dba6249a2bc4aeb19e6",
+          "expected": [
+            "AE549"
+          ],
+          "template": "8c9af434060862ffce789443d2c90045d10c22defbcc1b02bb8d025a83946c03",
+          "linear": [
+            "P"
+          ],
+          "linear_scores": {
+            "P": 0.71786244
+          },
+          "mention_linear": [],
+          "mention_linear_scores": {
+            "P": 0.41146233
+          },
+          "structured": [],
+          "structured_scores": {
+            "P": 0.36422584
+          },
+          "source_spans": {
+            "P": [
+              225,
+              226
+            ]
+          },
+          "groups": [],
+          "groups_scores": {
+            "P": 0.36554436
+          },
+          "group_spans": {
+            "P": [
+              225,
+              226
+            ]
+          }
+        },
+        {
+          "id": "transport13-012",
+          "agency": "Azienda Trasporti Milanesi (ATM)",
+          "station": "Lotto M5",
+          "url": "https://isb.atm.it/accessibile",
+          "cohort": "transport",
+          "sha256": "ceaf8671c0341314b059ecf30b21629a21f4758489c5912f2caf18121317bf09",
+          "expected": [
+            "CA567"
+          ],
+          "template": "d065988d02ac1360da57c109fec6776f2bc1b267f1a4b0eb8d9c5744fef24440",
+          "linear": [
+            "P"
+          ],
+          "linear_scores": {
+            "P": 0.71786244
+          },
+          "mention_linear": [],
+          "mention_linear_scores": {
+            "P": 0.36272768
+          },
+          "structured": [],
+          "structured_scores": {
+            "P": 0.333054
+          },
+          "source_spans": {
+            "P": [
+              219,
+              220
+            ]
+          },
+          "groups": [],
+          "groups_scores": {
+            "P": 0.34274746
+          },
+          "group_spans": {
+            "P": [
+              219,
+              220
+            ]
+          }
+        },
+        {
+          "id": "transport13-013",
+          "agency": "Azienda Trasporti Milanesi (ATM)",
+          "station": "Loreto M2",
+          "url": "https://isb.atm.it/accessibile",
+          "cohort": "transport",
+          "sha256": "7cef1677a45f6b5e921a587672a8bfcc77116548c72b900d29610a010f1341ed",
+          "expected": [
+            "PM052"
+          ],
+          "template": "586d73223193a90136af7f7484ad6f6b410d099156f64f0059ab0a4f11c476e2",
+          "linear": [
+            "P"
+          ],
+          "linear_scores": {
+            "P": 0.71786244
+          },
+          "mention_linear": [],
+          "mention_linear_scores": {
+            "P": 0.33597836
+          },
+          "structured": [],
+          "structured_scores": {
+            "P": 0.30295741
+          },
+          "source_spans": {
+            "P": [
+              233,
+              234
+            ]
+          },
+          "groups": [],
+          "groups_scores": {
+            "P": 0.31177211
+          },
+          "group_spans": {
+            "P": [
+              233,
+              234
+            ]
+          }
+        },
+        {
+          "id": "transport13-014",
+          "agency": "Azienda Trasporti Milanesi (ATM)",
+          "station": "Bolivar M4",
+          "url": "https://isb.atm.it/accessibile",
+          "cohort": "transport",
+          "sha256": "f674653f5d425bab70de55ccc29c8889e10504edc6bd43221960eb68e0a09ba5",
+          "expected": [],
+          "template": "acdb93808a753c28c7c6921fef2ddf57725e2480ef8566c7aa63cf54da9d7888",
+          "linear": [],
+          "linear_scores": {},
+          "mention_linear": [],
+          "mention_linear_scores": {},
+          "structured": [],
+          "structured_scores": {},
+          "source_spans": {},
+          "groups": [],
+          "groups_scores": {},
+          "group_spans": {}
+        },
+        {
+          "id": "transport13-015",
+          "agency": "Azienda Trasporti Milanesi (ATM)",
+          "station": "S. Ambrogio M4",
+          "url": "https://isb.atm.it/accessibile",
+          "cohort": "transport",
+          "sha256": "527d96134a25c047daf39d49340e6b4a1d60145f454623814284b8152b768d3a",
+          "expected": [
+            "AE420",
+            "CA421"
+          ],
+          "template": "3dec1d0c197d02b5832a8d61d9466842e5f1dcea87c6b05be0084952030f5f1b",
+          "linear": [],
+          "linear_scores": {},
+          "mention_linear": [],
+          "mention_linear_scores": {},
+          "structured": [],
+          "structured_scores": {},
+          "source_spans": {},
+          "groups": [],
+          "groups_scores": {},
+          "group_spans": {}
+        },
+        {
+          "id": "transport13-016",
+          "agency": "Azienda Trasporti Milanesi (ATM)",
+          "station": "Santa Sofia M4",
+          "url": "https://isb.atm.it/accessibile",
+          "cohort": "transport",
+          "sha256": "c749cde03b09cca45ce91e64dc493c6e8da270a12b7f2f24eb33c90448cfea1f",
+          "expected": [
+            "BE431"
+          ],
+          "template": "13dec4b52040a39dfffa8cb089064118e78464f0f0c90a51b317532a2e314b14",
+          "linear": [],
+          "linear_scores": {},
+          "mention_linear": [],
+          "mention_linear_scores": {},
+          "structured": [],
+          "structured_scores": {},
+          "source_spans": {},
+          "groups": [],
+          "groups_scores": {},
+          "group_spans": {}
+        },
+        {
+          "id": "america13-001",
+          "agency": "Henry County Health Center",
+          "station": "Henry County Health Center, Mount Pleasant, Iowa",
+          "url": "https://www.greatriverhealth.org/documents/content/HCHC-HU-Fall-2016-final.pdf#page=3",
+          "cohort": "other_interruption",
+          "sha256": "6253a9ea1f02f61e232eee75907795e4f849547ed98387c438bec60bf4e2b7a5",
+          "expected": [
+            "D"
+          ],
+          "template": "2c8cfd0b7ec91a47c5d7545804ef3d66cf4c3bedbbb68914b62a50391965a13f",
+          "linear": [
+            "D"
+          ],
+          "linear_scores": {
+            "D": 0.94038252
+          },
+          "mention_linear": [
+            "D"
+          ],
+          "mention_linear_scores": {
+            "D": 0.98096923
+          },
+          "structured": [
+            "D"
+          ],
+          "structured_scores": {
+            "D": 0.97160241
+          },
+          "source_spans": {
+            "D": [
+              952,
+              953
+            ]
+          },
+          "groups": [
+            "D"
+          ],
+          "groups_scores": {
+            "D": 0.99334955
+          },
+          "group_spans": {
+            "D": [
+              952,
+              953
+            ]
+          }
+        },
+        {
+          "id": "f13-001",
+          "agency": "Chelsea and Westminster Hospital NHS Foundation Trust",
+          "station": "West Middlesex University Hospital",
+          "url": "https://www.chelwest.nhs.uk/about-us/news/news-archive-old/2025/west-middlesex-lift-refurbishment",
+          "cohort": "facilities",
+          "sha256": "d97c42d6770dac9baeb6a0ee9d35d6434d31906a8ad7844655f24e4a56353312",
+          "expected": [
+            "1",
+            "2"
+          ],
+          "template": "8a02342bcfca3cec16b7f5a7e35faab1b16f1cb7b1cda1d596b1302e9cf484b9",
+          "linear": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "linear_scores": {
+            "3": 0.79476139,
+            "4": 0.79476139,
+            "1": 0.98009655,
+            "2": 0.98009655
+          },
+          "mention_linear": [
+            "1",
+            "2"
+          ],
+          "mention_linear_scores": {
+            "3": 0.16610742,
+            "4": 0.16610742,
+            "1": 0.52409275,
+            "2": 0.52409275
+          },
+          "structured": [],
+          "structured_scores": {
+            "3": 0.17760597,
+            "4": 0.17760597,
+            "1": 0.33510753,
+            "2": 0.33510753
+          },
+          "source_spans": {
+            "3": [
+              863,
+              864
+            ],
+            "4": [
+              805,
+              806
+            ],
+            "1": [
+              1269,
+              1270
+            ],
+            "2": [
+              1275,
+              1276
+            ]
+          },
+          "groups": [],
+          "groups_scores": {
+            "3": 0.17819375,
+            "4": 0.17819375,
+            "1": 0.40789107,
+            "2": 0.40789107
+          },
+          "group_spans": {
+            "3": [
+              863,
+              864
+            ],
+            "4": [
+              805,
+              806
+            ],
+            "1": [
+              1269,
+              1270
+            ],
+            "2": [
+              1275,
+              1276
+            ]
+          }
+        },
+        {
+          "id": "f13-002",
+          "agency": "I-Shou University Office of General Affairs",
+          "station": "Science and Technology Building",
+          "url": "https://oga.isu.edu.tw/en-US/news/Construction%20notice%20for%20elevators%20in%20the%20science%20and%20technology%20building-RA7IH0eHHUKJ",
+          "cohort": "facilities",
+          "sha256": "1973da712344556f790eaf32974c73cb90d2dd9b0a92542d7974c13b83b0f3ad",
+          "expected": [],
+          "template": "2f1b29c3e690e2c812955b3687d84d4a9f9f0f6f580c01168789db8bf87f75b3",
+          "linear": [
+            "A",
+            "B"
+          ],
+          "linear_scores": {
+            "A": 0.8909437,
+            "B": 0.81284515
+          },
+          "mention_linear": [
+            "B"
+          ],
+          "mention_linear_scores": {
+            "A": 0.44725954,
+            "B": 0.62111592
+          },
+          "structured": [
+            "B"
+          ],
+          "structured_scores": {
+            "A": 0.46117994,
+            "B": 0.64126113
+          },
+          "source_spans": {
+            "A": [
+              207,
+              208
+            ],
+            "B": [
+              305,
+              306
+            ]
+          },
+          "groups": [
+            "B"
+          ],
+          "groups_scores": {
+            "A": 0.45927334,
+            "B": 0.64575883
+          },
+          "group_spans": {
+            "A": [
+              207,
+              208
+            ],
+            "B": [
+              305,
+              306
+            ]
+          }
+        },
+        {
+          "id": "f13-003",
+          "agency": "Hong Kong Polytechnic University College of Professional and Continuing Education",
+          "station": "West Kowloon Campus",
+          "url": "https://cfm.cpce-polyu.edu.hk/sc/announcements/suspension-of-lift-service-for-lift-no-l10-and-no-l12-at-lg-f-of-polyu-west-kowloon-campus",
+          "cohort": "facilities",
+          "sha256": "e1e9659746a4b04b8ef37bf6c34235081a189715813e0756e5a3e0ac355a30e6",
+          "expected": [
+            "L7",
+            "L9"
+          ],
+          "template": "ec82b149cd3cdc74bec02f17e406c910700cf5254cc76a8a69836c0a9f3bfebf",
+          "linear": [],
+          "linear_scores": {
+            "L10": 0.41784532,
+            "L7": 0.42204869,
+            "L12": 0.41784532
+          },
+          "mention_linear": [
+            "L7"
+          ],
+          "mention_linear_scores": {
+            "L10": 0.17230067,
+            "F": 0.03629602,
+            "L7": 0.52656595,
+            "L12": 0.17230067
+          },
+          "structured": [
+            "L7",
+            "L9"
+          ],
+          "structured_scores": {
+            "L10": 0.19689657,
+            "L12": 0.19689657,
+            "L7": 0.93931711,
+            "L9": 0.93931711
+          },
+          "source_spans": {
+            "L10": [
+              459,
+              462
+            ],
+            "L12": [
+              768,
+              771
+            ],
+            "L7": [
+              646,
+              648
+            ],
+            "L9": [
+              657,
+              659
+            ]
+          },
+          "groups": [
+            "L7",
+            "L9"
+          ],
+          "groups_scores": {
+            "L10": 0.21469204,
+            "L12": 0.21469204,
+            "L7": 0.95067421,
+            "L9": 0.95067421
+          },
+          "group_spans": {
+            "L10": [
+              459,
+              462
+            ],
+            "L12": [
+              768,
+              771
+            ],
+            "L7": [
+              646,
+              648
+            ],
+            "L9": [
+              657,
+              659
+            ]
+          }
+        },
+        {
+          "id": "f13-004",
+          "agency": "University of Lethbridge",
+          "station": "University Hall",
+          "url": "https://www.ulethbridge.ca/unews/article/switching-out/index.html",
+          "cohort": "facilities",
+          "sha256": "0ff3a6f277635002b8e89d336f84eceadeabf9f801abea76869b04fa3f09ec20",
+          "expected": [],
+          "template": "c1d52c4683c0dd321b156b4ce535b1186443f9e5d5ed0e9c75da5b3d847bbb41",
+          "linear": [],
+          "linear_scores": {},
+          "mention_linear": [],
+          "mention_linear_scores": {},
+          "structured": [],
+          "structured_scores": {},
+          "source_spans": {},
+          "groups": [],
+          "groups_scores": {},
+          "group_spans": {}
+        },
+        {
+          "id": "f13-005",
+          "agency": "University of Bath",
+          "station": "Wessex House",
+          "url": "https://www.bath.ac.uk/announcements/wessex-house-south-lift-replacement/",
+          "cohort": "facilities",
+          "sha256": "74261384bdfde5b317b5a26d10ba3d0dc54227de44440296cf191e42ac73cdf5",
+          "expected": [],
+          "template": "03aa91eb278ab44fc2d3873bab7fee17e645133c1020006b6578db3735bd9db8",
+          "linear": [],
+          "linear_scores": {},
+          "mention_linear": [],
+          "mention_linear_scores": {},
+          "structured": [],
+          "structured_scores": {},
+          "source_spans": {},
+          "groups": [],
+          "groups_scores": {},
+          "group_spans": {}
+        },
+        {
+          "id": "f13-006",
+          "agency": "University of Leeds",
+          "station": "EC Stoner Building",
+          "url": "https://estates.leeds.ac.uk/wp-content/uploads/2017/05/EC-Stoner-Lift-Notice.pdf",
+          "cohort": "facilities",
+          "sha256": "4cd93d5c41fdaccda33e8e72c8798eb11f60066cd876a01b274db2f259120e5e",
+          "expected": [
+            "181",
+            "46",
+            "48"
+          ],
+          "template": "1ce3dce1718b9b4a854ec232516cc3d95b3ca4212c304b74d945712f4921afab",
+          "linear": [
+            "181",
+            "46",
+            "48"
+          ],
+          "linear_scores": {
+            "48": 0.9338921,
+            "46": 0.97724464,
+            "181": 0.97724464
+          },
+          "mention_linear": [
+            "181",
+            "46",
+            "48"
+          ],
+          "mention_linear_scores": {
+            "48": 0.93807031,
+            "46": 0.9994343,
+            "181": 0.9994343
+          },
+          "structured": [
+            "181",
+            "46",
+            "48"
+          ],
+          "structured_scores": {
+            "48": 0.93536287,
+            "46": 0.99987529,
+            "181": 0.99987529
+          },
+          "source_spans": {
+            "48": [
+              1443,
+              1445
+            ],
+            "46": [
+              775,
+              777
+            ],
+            "181": [
+              782,
+              785
+            ]
+          },
+          "groups": [
+            "181",
+            "46",
+            "48"
+          ],
+          "groups_scores": {
+            "48": 0.95482614,
+            "46": 0.99974093,
+            "181": 0.99974093
+          },
+          "group_spans": {
+            "48": [
+              1443,
+              1445
+            ],
+            "46": [
+              775,
+              777
+            ],
+            "181": [
+              782,
+              785
+            ]
+          }
+        },
+        {
+          "id": "f13-007",
+          "agency": "Government of Goa, Public Works Department",
+          "station": "Junta House, Panaji",
+          "url": "https://www.goa.gov.in/wp-content/uploads/2017/11/JUNTA-HOUSE-TO-GET-NEW-LIFTS.pdf",
+          "cohort": "facilities",
+          "sha256": "7f9c4e008513837e10b226b93d63befeb6287a422b9ea9cdaf9b7ec336a36328",
+          "expected": [
+            "3",
+            "4"
+          ],
+          "template": "b647948bfba21a390f1f249a6efd406f8fa3cc96c71e93c60d5b05f8d2e427c8",
+          "linear": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "S"
+          ],
+          "linear_scores": {
+            "S": 0.60036398,
+            "1": 0.56794484,
+            "2": 0.56794484,
+            "3": 0.9470293,
+            "4": 0.9470293
+          },
+          "mention_linear": [
+            "3",
+            "4",
+            "S"
+          ],
+          "mention_linear_scores": {
+            "S": 0.67970362,
+            "1": 0.01520752,
+            "2": 0.01520752,
+            "3": 0.83858425,
+            "4": 0.83858425
+          },
+          "structured": [
+            "3",
+            "4",
+            "S"
+          ],
+          "structured_scores": {
+            "S": 0.70381386,
+            "1": 0.01345371,
+            "2": 0.01345371,
+            "3": 0.87233856,
+            "4": 0.87233856
+          },
+          "source_spans": {
+            "S": [
+              27,
+              28
+            ],
+            "1": [
+              309,
+              310
+            ],
+            "2": [
+              315,
+              316
+            ],
+            "3": [
+              381,
+              382
+            ],
+            "4": [
+              387,
+              388
+            ]
+          },
+          "groups": [
+            "3",
+            "4",
+            "S"
+          ],
+          "groups_scores": {
+            "S": 0.75646637,
+            "1": 0.01216512,
+            "2": 0.01216512,
+            "3": 0.92344355,
+            "4": 0.92344355
+          },
+          "group_spans": {
+            "S": [
+              27,
+              28
+            ],
+            "1": [
+              309,
+              310
+            ],
+            "2": [
+              315,
+              316
+            ],
+            "3": [
+              381,
+              382
+            ],
+            "4": [
+              387,
+              388
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "route_inclusive": {
+    "cases": 24,
+    "positives": 16,
+    "publishers": 9,
+    "methods": {
+      "linear": {
+        "exact": 7,
+        "tp": 8,
+        "fp": 15,
+        "fn": 20,
+        "precision": 0.347826,
+        "recall": 0.285714,
+        "false_alerts": 3,
+        "failed_ids": [
+          "transport13-001",
+          "transport13-002",
+          "transport13-004",
+          "transport13-005",
+          "transport13-006",
+          "transport13-008",
+          "transport13-009",
+          "transport13-010",
+          "transport13-011",
+          "transport13-012",
+          "transport13-013",
+          "transport13-015",
+          "transport13-016",
+          "f13-001",
+          "f13-002",
+          "f13-003",
+          "f13-007"
+        ],
+        "precision_interval": [
+          0.188113,
+          0.551097
+        ],
+        "recall_interval": [
+          0.15254,
+          0.470593
+        ]
+      },
+      "mention_linear": {
+        "exact": 10,
+        "tp": 9,
+        "fp": 2,
+        "fn": 19,
+        "precision": 0.818182,
+        "recall": 0.321429,
+        "false_alerts": 1,
+        "failed_ids": [
+          "transport13-002",
+          "transport13-004",
+          "transport13-005",
+          "transport13-006",
+          "transport13-008",
+          "transport13-009",
+          "transport13-011",
+          "transport13-012",
+          "transport13-013",
+          "transport13-015",
+          "transport13-016",
+          "f13-002",
+          "f13-003",
+          "f13-007"
+        ],
+        "precision_interval": [
+          0.523019,
+          0.948632
+        ],
+        "recall_interval": [
+          0.179332,
+          0.506612
+        ],
+        "lost_vs": {
+          "linear": {},
+          "structured": {
+            "f13-003": [
+              "L9"
+            ]
+          },
+          "groups": {
+            "f13-003": [
+              "L9"
+            ]
+          }
+        },
+        "passes_on_sample": false
+      },
+      "structured": {
+        "exact": 10,
+        "tp": 8,
+        "fp": 2,
+        "fn": 20,
+        "precision": 0.8,
+        "recall": 0.285714,
+        "false_alerts": 1,
+        "failed_ids": [
+          "transport13-002",
+          "transport13-004",
+          "transport13-005",
+          "transport13-006",
+          "transport13-008",
+          "transport13-009",
+          "transport13-011",
+          "transport13-012",
+          "transport13-013",
+          "transport13-015",
+          "transport13-016",
+          "f13-001",
+          "f13-002",
+          "f13-007"
+        ],
+        "precision_interval": [
+          0.490162,
+          0.943318
+        ],
+        "recall_interval": [
+          0.15254,
+          0.470593
+        ],
+        "lost_vs": {
+          "linear": {
+            "f13-001": [
+              "1",
+              "2"
+            ]
+          },
+          "mention_linear": {
+            "f13-001": [
+              "1",
+              "2"
+            ]
+          },
+          "groups": {}
+        },
+        "passes_on_sample": false
+      },
+      "groups": {
+        "exact": 10,
+        "tp": 8,
+        "fp": 2,
+        "fn": 20,
+        "precision": 0.8,
+        "recall": 0.285714,
+        "false_alerts": 1,
+        "failed_ids": [
+          "transport13-002",
+          "transport13-004",
+          "transport13-005",
+          "transport13-006",
+          "transport13-008",
+          "transport13-009",
+          "transport13-011",
+          "transport13-012",
+          "transport13-013",
+          "transport13-015",
+          "transport13-016",
+          "f13-001",
+          "f13-002",
+          "f13-007"
+        ],
+        "precision_interval": [
+          0.490162,
+          0.943318
+        ],
+        "recall_interval": [
+          0.15254,
+          0.470593
+        ],
+        "lost_vs": {
+          "linear": {
+            "f13-001": [
+              "1",
+              "2"
+            ]
+          },
+          "mention_linear": {
+            "f13-001": [
+              "1",
+              "2"
+            ]
+          },
+          "structured": {}
+        },
+        "passes_on_sample": false
+      }
+    }
+  }
+}
