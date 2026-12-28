@@ -157,6 +157,18 @@ class DeskTests(unittest.TestCase):
         self.assertNotIn(private, self.dump())
         self.search.assert_not_called()
 
+    def test_batch_never_treats_search_rank_or_elapsed_time_as_a_hold(self):
+        os.environ["DETOUR_PINECONE"] = "hybrid"
+        stream = self.desk.batch(include_ranks=True)
+        next(stream)
+        loop, elapsed = next(stream), next(stream)
+        self.assertEqual(loop["held"], ["m01", "m03"])
+        self.assertEqual(loop["suggestions"], ["m05"])
+        self.assertEqual(loop["hits"][0]["id"], "m05")
+        self.assertEqual(elapsed["held"], [])
+        self.assertEqual(elapsed["recheck"], ["m01", "m03"])
+        self.assertEqual(elapsed["hits"], [])
+
     def test_watchlist_replay_is_idempotent_and_resets_previous_per_station(self):
         first = list(self.desk.batch())
         self.assertEqual(first, list(desk.Desk(self.path).batch()))

@@ -38,7 +38,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send((ROOT/'web'/name).read_bytes(),mime)
         if path=='/api/cases': return self.send(CASES)
         if path=='/api/research':
-            return self.send({key: read(key+'.json') for key in ('results','incidence','retrieval')
+            return self.send({key: read(key+'.json') for key in ('results','incidence','retrieval','live','bm25')
                               if (DATA/(key+'.json')).is_file()})
         return self.send({'error':'Not found'},code=404)
 
@@ -75,7 +75,7 @@ def main():
         parser.error('Configure the private connector before running in Sprite mode.')
     if args.batch:
         verified=False
-        for report in desk.batch():
+        for report in desk.batch(include_ranks=args.sprite):
             print(json.dumps(report))
             if args.sprite and report['connector'] in ('empty','unavailable'):
                 parser.error('Stop for connector verification. No usable search result.')

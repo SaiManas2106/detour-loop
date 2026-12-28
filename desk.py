@@ -71,7 +71,7 @@ def review(connection, station, at, remote=True):
     notes=[r for r in DRAFTS if r['station']==station]
     hits,mode=search(connection,station,result) if remote else ([], 'local')
     annotated=engine.annotate(result,station,notes,hits)
-    holds=[line['id'] for line in annotated if line['action']!='unchanged']
+    holds=[line['id'] for line in annotated if line['action']=='hold']
     key=fingerprint([result,annotated])
     with connection:
         connection.execute("INSERT OR IGNORE INTO reviews VALUES(?,?,?,?,?)",
@@ -121,14 +121,19 @@ class Desk:
             state.update(step=step,events=history)
             return state
 
-    def batch(self):
+    def batch(self, include_ranks=False):
         """Replay a watchlist in order. Never mix live status into historical notices."""
         for station,case in engine.CASES.items():
             previous=None
             for i in range(len(case['times'])):
                 item=self.run(station,i)
-                yield dict(station=station,at=item['at'],previous=previous,status=item['status'],
-                           connector=item['connector'],version=item['version'],
-                           held=[l['id'] for l in item['drafts'] if l['action']!='unchanged'],
-                           references=sorted({(e['from'],e['to']) for e in item['conflicts']}))
+                report=dict(station=station,at=item['at'],previous=previous,status=item['status'],
+                            connector=item['connector'],version=item['version'],
+                            references=sorted({(e['from'],e['to']) for e in item['conflicts']}))
+                for field, action in [('held','hold'),('recheck','review'),('suggestions','candidate')]:
+                    report[field]=[line['id'] for line in item['drafts'] if line['action']==action]
+                if include_ranks:
+                    report['hits']=sorted((line['retrieval'] for line in item['drafts']
+                                           if line['retrieval']),key=lambda hit:hit['position'])
+                yield report
                 previous=item['status']

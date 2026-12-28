@@ -88,11 +88,15 @@ def inspect(rows, at):
     pairs={(r['from'],r['to']) for r in edges}
     loop=any((b,a) in pairs for a,b in pairs)
     # A proposed revision must be present in the current sources, never guessed.
-    updates=[r for r in active if re.search(r'\bshuttle\b',r.get('text') or '',re.I)]
+    # Quote a shared affirmative statement only. A single mention or a warning
+    # that there is no shuttle must never become replacement instructions.
+    updates=[r for r in active if re.search(r'(?:^|[.!?]\s+)a shuttle(?: bus)? is available\b',
+                                            r.get('text') or '',re.I)]
     change=None
     if edges: status='loop' if loop else 'conflict'
     elif unresolved or pending or not active: status='unknown'
-    elif len(updates)==len(active) and len({r['text'] for r in updates})==1:
+    elif (len(updates)==len(active)==2 and len({r['id'] for r in updates})==2
+          and len({r['lift'] for r in updates})==2 and len({r['text'] for r in updates})==1):
         status='updated'
         change=updates[0]['text'].strip()
     else: status='limited'
@@ -100,10 +104,13 @@ def inspect(rows, at):
     return dict(at=at, status=status, notices=visible, conflicts=edges, possible=pending,
                 links=refs, revision=change, unverified=alternatives)
 
+def places(text, station):
+    return {k for k,terms in ALIASES.get(station,{}).items()
+            if any(re.search(r'\b'+re.escape(word)+r'\b',text,re.I) for word in terms)}
+
 def match(text, station, lifts):
     direct={ref['to'] for ref in references(text)} & set(lifts)
-    aliases={k for k,terms in ALIASES.get(station,{}).items() if k in lifts and
-             any(re.search(r'\b'+re.escape(word)+r'\b',text,re.I) for word in terms)}
+    aliases=places(text,station) & set(lifts)
     return ('number' if direct else 'place' if aliases else None, sorted(direct or aliases))
 
 def annotate(result, station, lines, hits=()):
@@ -118,7 +125,10 @@ def annotate(result, station, lines, hits=()):
         if basis:
             imperative=re.search(r'\b(?:use|take|enter|exit|board|follow|via)\b',row['text'],re.I)
             warning=re.search(r'\b(?:avoid|do not|closed|unavailable|never|instead of)\b',row['text'],re.I)
-            unclear=(not imperative or warning or len(ids)>1 or not current.intersection(ids))
+            access=re.search(r'\b(?:lifts?|elevators?|entrance|step[ -]free|accessible exit)\b',
+                             row['text'],re.I)
+            unclear=(not imperative or warning or len(ids)>1 or not current.intersection(ids)
+                     or (basis=='place' and (not access or len(places(row['text'],station))!=1)))
             action='review' if unclear or result['status'] in ('unknown','updated') else 'hold'
         elif found and found['position']<=2: action='candidate'
         else: action='unchanged'

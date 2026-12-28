@@ -40,8 +40,8 @@ function draw(s){
  const change=s.status==='updated';
  if(right){
    body=sign(118,109,left,location(first),first.state)+sign(502,109,right,location(notices[1]),notices[1]?.state);
-   if(path(left,right)){body+=arrow(209,410,path(right,left)?82:114,'Use '+right,conflict(left,right));arcText.push(left+' to '+right)}
-   if(path(right,left)){body+=arrow(410,209,158,'Use '+left,conflict(right,left));arcText.push(right+' to '+left)}
+   if(path(left,right)){body+=arrow(209,410,path(right,left)?82:114,'Names '+right,conflict(left,right));arcText.push(left+' to '+right)}
+   if(path(right,left)){body+=arrow(410,209,158,'Names '+left,conflict(right,left));arcText.push(right+' to '+left)}
    if(!arcText.length)body+=`<text x="310" y="106" fill="#badfe2" font-size="17" font-weight="600">${change?'Advice revised':'No verified link'}</text>
     <text x="310" y="131" fill="#b9ced9" font-size="14">${change?'See source text':'Await evidence'}</text>`;
  }else body='<text x="310" y="110" font-size="18" fill="white">No linked lift in this observation</text>';
@@ -51,7 +51,7 @@ function draw(s){
  if(s.unverified.length)caption+='Other references to check independently: '+s.unverified.map(x=>'lift '+esc(x)).join(', ')+'. Availability is unknown.';
  else if(change)caption='The updated notices replace the circular directions. The shuttle is mentioned in both sources.';
  else if(uses)caption+='Both lifts are listed as unavailable. No replacement is supported by this pair.';
- else caption='Only information known at this point is shown. No lift is verified as working.';
+ else if(!s.possible.length)caption='Only information known at this point is shown. No lift is verified as working.';
  const danger=uses?'danger':change?'update':'';
  $('#map').innerHTML=`<div class="row"><h2>Lift references</h2><span class="tag ${danger}">${label[s.status]}</span></div>
  <svg role="img" aria-label="${esc(label[s.status]+'. '+notices.map(n=>'Lift '+n.lift+', '+stateText[n.state]).join('. ')+'. '+arcText.join(', '))}" viewBox="0 0 620 236" text-anchor="middle">
@@ -183,7 +183,14 @@ $('#reportTab').onclick=async()=>{
  view(true);
  const report=$('#report');
  try{
-  const {results:r,retrieval:d,incidence:f}=await (await fetch('/api/research')).json();
+  const {results:r,retrieval:d,incidence:f,live,bm25}=await (await fetch('/api/research')).json();
+  const rows={...d.methods}, names={id_only:'Lift number',id_alias:'Number + place names'};
+  for(const [mode,record,title] of [['bm25',bm25,'Plus Pinecone · text'],['hybrid',live,'Plus Pinecone · hybrid']]){
+    if(record?.corpus===d.corpus && record.methods.pinecone_top2_union.mode===mode){
+      rows[mode]=record.methods.pinecone_top2_union;
+      names[mode]=title;
+    }
+  }
   report.innerHTML=`<h1>What the evidence supports</h1>
    <p>The editor is checking words in archived notices. The agency may have shared other information. A warning here establishes neither physical failure nor harm to a passenger.</p>
    <h2>How often do the notices point back?</h2>
@@ -193,7 +200,8 @@ $('#reportTab').onclick=async()=>{
    ${metrics(r.metrics,{station:'Station-wide flag',number:'Literal number',number_as_of:'Number with time check',review:'Detour Loop · review candidates',strict:'Bounded conflicts only'})}
    <h2>Which draft sentences deserve a look?</h2>
    <p>${d.total} authored examples across five stations. ${d.expected} merit review, including ambiguous references. Entrance names helped, but this small example set shares vocabulary with the implementation. It measures no operational impact.</p>
-   ${metrics(d.methods,{id_only:'Lift number',id_alias:'Number + place names',pinecone_top2_union:'Plus Pinecone top two'})}
+   ${metrics(rows,names)}
+   <p>${rows.hybrid||rows.bm25?'Pinecone rows replay measurements from a private Fly Sprite on December 28, 2026. Each adds the top two results to the place and number check. No provider request runs on this tab.':'Only offline measurements are available.'}</p>
    <h2>Read the original records</h2>
    <p>Data provided by MassDOT. Select a notice on the review desk to see its text, identifier and historical dates. Export a review to inspect every decision in that observation.</p>
    <p><a href="https://performancedata.mbta.com/">LAMP data catalog</a> · <a href="https://github.com/mbta/lamp/blob/main/Data_Dictionary.md#lamp_rt_alerts">Archive fields</a> · <a href="https://www.opmidatablog.com/latest-posts/measuring-access">Agency methodology</a></p>`;
