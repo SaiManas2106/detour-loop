@@ -14,6 +14,7 @@ from tools import legacy_language
 DATA = ROOT / "data"
 RESULTS = DATA / "language-results.json"
 SAMPLES = {
+    "passenger-eval": "6a5f144ac280c7836f2d32eadcd2257e0d4758807d13d7e805f015cb0e4abde8",
     "english-final": "5e594d6c8c84026138da1910aaec28ca6f53f4a237ac2a89ab38763918145932",
     "english-dev": "1c507517e6ddc63a1aad4a478bb1c24e196382dda8e13249a3059d51ff6d298d",
     "external-dev": "55be014abd9cf608cd8d2b8caf8e85be4746cd68e49ef83c0d167e7e5f87a7d3",
