@@ -1,0 +1,113 @@
+[
+  {
+    "id": "copy-01",
+    "agency": "ProRail",
+    "station": "Rotterdam Blaak",
+    "url": "https://www.prorail.nl/nieuws/nieuwe-liften-station-rotterdam-blaak",
+    "group": "rail-infrastructure",
+    "template": "phased-platforms",
+    "expected": [],
+    "affected": [
+      "1",
+      "2"
+    ],
+    "by_location": [],
+    "sha256": "c51c45a66a1da7b60d46f27db1a959052fdce21ff62ddb6e3abae10084bb33c9"
+  },
+  {
+    "id": "copy-02",
+    "agency": "ProRail",
+    "station": "Rotterdam Blaak",
+    "url": "https://www.prorail.nl/nieuws/lift-1-op-station-rotterdam-blaak-klaar-nu-werkzaamheden-aan-lift-2",
+    "group": "rail-infrastructure",
+    "template": "return-track",
+    "expected": [],
+    "affected": [
+      "2"
+    ],
+    "by_location": [
+      "1"
+    ],
+    "sha256": "73cceaa9bb59d40199f959ba9fd9c0aaee97f76d14117228bff6484f24dd152c"
+  },
+  {
+    "id": "copy-03",
+    "agency": "New Delhi Times",
+    "station": "Haiderpur Badli Mor",
+    "url": "https://www.newdelhitimes.com/lift-no-02-at-haiderpur-badli-mor-metro-station-temporarily-unavailable/",
+    "group": "reported-transit",
+    "template": "advised-use",
+    "expected": [
+      "01"
+    ],
+    "affected": [
+      "02"
+    ],
+    "by_location": [],
+    "sha256": "317227fe98bc358da2b3237db0fde9ffad049e8f9a368c2efbcca6d93008f769"
+  },
+  {
+    "id": "copy-04",
+    "agency": "Twin-Line Hotel Yanbaru",
+    "station": "Okinawa",
+    "url": "https://twin-line-hotel-yanbaru.jp/post-1951/",
+    "group": "facility",
+    "template": "work-summary",
+    "expected": [
+      "1"
+    ],
+    "affected": [
+      "2"
+    ],
+    "by_location": [],
+    "sha256": "7c554c3fc99ac2c2d0fb55eb662c28cf3157f8056bddc04a3cac86f56d147edc"
+  },
+  {
+    "id": "copy-05",
+    "agency": "Sapporo Ryokkakai",
+    "station": "Midorigaoka",
+    "url": "https://ryokkakai.net/%E7%B7%91%E3%83%B6%E4%B8%98%E7%99%82%E8%82%B2%E5%9C%92%E3%82%A8%E3%83%AC%E3%83%99%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%AA%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%A2%E3%83%AB%E5%B7%A5%E4%BA%8B%E3%81%AB%E3%81%A4/",
+    "group": "facility",
+    "template": "rotating-renewal",
+    "expected": [
+      "1"
+    ],
+    "affected": [
+      "2"
+    ],
+    "by_location": [],
+    "sha256": "898dde56d1e74968ed845d4141a5af0b37aa3a0af476aed38d30c0c988312afc"
+  },
+  {
+    "id": "copy-06",
+    "agency": "Sapporo Ryokkakai",
+    "station": "Midorigaoka",
+    "url": "https://ryokkakai.net/%E7%B7%91%E3%83%B6%E4%B8%98%E7%99%82%E8%82%B2%E5%9C%92%E3%82%A8%E3%83%AC%E3%83%99%E3%83%BC%E3%82%BF%E3%83%BC%E3%83%AA%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%A2%E3%83%AB%E5%B7%A5%E4%BA%8B%E3%81%AB%E3%81%A4/",
+    "group": "facility",
+    "template": "rotating-renewal",
+    "expected": [
+      "2"
+    ],
+    "affected": [
+      "1"
+    ],
+    "by_location": [],
+    "sha256": "923d275edd30e5d927f2b26d0a3dc986f6da0ac2842759853a2543ed877d1f02"
+  },
+  {
+    "id": "copy-07",
+    "agency": "CPBC",
+    "station": "Hong Kong",
+    "url": "https://cpbc.org.hk/download/rundown/20221113.pdf#page=6",
+    "group": "facility",
+    "template": "floor-limits",
+    "expected": [
+      "1"
+    ],
+    "affected": [
+      "2"
+    ],
+    "by_location": [],
+    "sha256": "206f3c349b61834ffab3e2626ead3f26b90133d9b094c9392c51ffbf34ee48c9"
+  }
+]
