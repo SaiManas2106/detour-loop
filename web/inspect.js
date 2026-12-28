@@ -67,6 +67,28 @@
     }
   }
 
+  // A directory is a separate, optional source. Never feed it into the outage graph.
+  function readStation(text) {
+    const clean=text.replace(/\r\n?/g,'\n').replace(/^[ \n]+|[ \n]+$/g,'');
+    const tabs=clean.includes('\t');
+    const rows=clean ? clean.split(tabs?/\n/:/\n[ \t]*\n+/) : [];
+    const evidence=[], unresolved=new Set();
+    rows.forEach((line,i)=>{
+      const fields=line.split(tabs?'\t':'\n').map(v=>v.trim());
+      if (fields.length!==3||!fields.every(Boolean)) {unresolved.add(i+1);return;}
+      fields.slice(0,2).forEach((cell,j)=>{
+        const match=cell.match(rx.guideLift);
+        if (match) {
+          for (const raw of match[1].split(rx.guideSplit)) {
+            const code=raw.replace(/^([a-z]+)-/i,'$1').toUpperCase();
+            evidence.push({row:i+1,column:j+1,code,location:fields[2]});
+          }
+        } else if (!rx.guideOther.test(cell)) unresolved.add(i+1);
+      });
+    });
+    return {ids:[...new Set(evidence.map(e=>e.code))].sort(),evidence,unresolved:[...unresolved],rows:rows.length};
+  }
+
   function stateOf(row, at) {
     if (row.closed != null) return "withdrawn";
     const start = "impact_start" in row ? row.impact_start : row.start;
@@ -171,5 +193,5 @@
     return {at, status, notices, mentions, conflicts, possible, links, unverified, cycles, revision: null};
   }
 
-  globalThis.DetourAudit = Object.freeze({inspect, references, canonical, validId: id=>!/^[a-z]$/.test(id)&&new RegExp('^'+sourceRules.id+'$','i').test(id)});
+  globalThis.DetourAudit = Object.freeze({inspect, references, canonical, readStation, validId: id=>!/^[a-z]$/.test(id)&&new RegExp('^'+sourceRules.id+'$','i').test(id)});
 })();
