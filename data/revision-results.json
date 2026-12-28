@@ -1,0 +1,45 @@
+{
+  "census_sha256": "4b5f50211958e80ea5e251ec92ade349ae6adf173e2c78661198e241c6d037c5",
+  "alerts": 1804,
+  "excluded": {
+    "428613": "multiple versions at one timestamp",
+    "428614": "multiple versions at one timestamp",
+    "430256": "uncertain identity",
+    "430705": "uncertain identity"
+  },
+  "new_ids": 1791,
+  "all": {
+    "points": 16830,
+    "changed": 5466,
+    "quiet": 11364,
+    "clock": 133,
+    "expiry": 109,
+    "snapshot_errors": 0,
+    "future_errors": 0,
+    "explanation_errors": 0,
+    "appeared": 1804,
+    "window": 1823,
+    "withdrawal": 1794,
+    "state": 1936,
+    "wording": 37,
+    "metadata": 1686
+  },
+  "new": {
+    "points": 16678,
+    "changed": 5422,
+    "quiet": 11256,
+    "clock": 128,
+    "expiry": 104,
+    "snapshot_errors": 0,
+    "future_errors": 0,
+    "explanation_errors": 0,
+    "appeared": 1791,
+    "window": 1808,
+    "withdrawal": 1781,
+    "state": 1918,
+    "wording": 32,
+    "metadata": 1679
+  },
+  "clock_alerts": 111,
+  "failures": []
+}
