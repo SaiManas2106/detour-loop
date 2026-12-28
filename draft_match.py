@@ -251,7 +251,7 @@ _SPECIFIC = (
 _PARTS = re.compile(r"\s+and\s+(?=(?:where|what|how|who|which|when|getting (?:in|out)|the separate)\b)", re.I)
 
 
-def select(query, docs, hits):
+def pre_transfer(query, docs, hits):
     """Offer up to two supported leads. Retain the entire original list separately."""
     plain=' '.join(re.findall(r'[a-z]+|[0-9]+',query.lower()))
     for request,attribute in _SPECIFIC:
@@ -278,4 +278,69 @@ def select(query, docs, hits):
     # candidate lines containing the caution itself.
     if re.search(r"\b(?:clear|warning|caution)\b.*\bor\b",plain):
         chosen=[r for r in chosen if 'clear' in _terms(docs[r['id']]['text'])]
+    return chosen
+
+
+# Separate unsupported factual constraints from broader topical overlap.
+# A sentence about a place does not establish a measurement, service time,
+# accessibility capacity or relative position of a particular door.
+_FACT_GUARDS = [
+    (r"\b(?:at once|fit|hold|accommodate|room for|capacity|how many people)\b",
+     r"\b(?:capacity|room for|fit|hold|accommodate)\b"),
+    (r"\b(?:before|after|until|during) (?:the )?(?:last|first|final|late|early|evening|morning|night|peak)\b",
+     r"\b(?:hours?|am|pm|first train|last train|overnight|24 hours)\b"),
+    (r"\b(?:closest|nearest|shortest|furthest|which door|what door|distance|how close)\b",
+     r"\b(?:closest|nearest|shortest|furthest|door|metres?|feet|miles?)\b"),
+    (r"\b(?:phone number|e ?mail|call|opening|closing|staffed|contact number)\b",
+     r"\b(?:phone|e ?mail|call|opens?|closes?|staffed|contact)\b"),
+    (r"\b(?:refund|discount|pass valid|cash|coins?|contactless|tap|mobile wallet|apple pay|google pay)\b",
+     r"\b(?:refund|discount|pass valid|cash|coins?|contactless|tap|mobile wallet|apple pay|google pay)\b"),
+]
+_GUARDS = [(re.compile(need), re.compile(support, re.I)) for need, support in _FACT_GUARDS]
+_PARTITION = re.compile(
+    r"\s+and\s+(?=(?:which|where|how|what|who|the separate|the (?:note|instruction|payment)|one to)\b)"
+)
+
+
+def _paraphrase(text):
+    """Express editorial intent in the same vocabulary as the draft lines."""
+    text = re.sub(r"\b(?:boarding area|train platform)\b", "platform", text)
+    text = re.sub(r"\bavoids (?:the )?(?:steps|stairs)\b", "step free", text)
+    text = re.sub(r"\b(?:blocking access|no obstructions|free of obstructions)\b", "clear", text)
+    text = re.sub(r"\b(?:two sides|either side)\b", "both sides", text)
+    text = re.sub(r"\b(?:scheduling advice|time management|time planning)\b", "extra time", text)
+    if re.search(r"\b(?:how long to (?:allow|set aside|budget)|how much time (?:to |should .{1,15} )?(?:set aside|budget))\b", text):
+        if not re.search(r"\b(?:exact|minutes?|hours?|how many|cost)\b", text):
+            text = re.sub(r"\b(?:how long|when)\b", "extra time", text)
+            text = re.sub(r"\b(?:depart|leave)\b", "", text)
+    if re.search(r"\b(?:where|which way) (?:it|the train) (?:s |is )?(?:headed|going)\b", text):
+        text = re.sub(r"\b(?:getting on|boarding)\b", "", text) + " train destination"
+    # Which of two tasks applies to a particular ID? Don't require a draft to
+    # tell the reader to both board AND exit via that same lift.
+    if re.search(r"\b\d+\b", text):
+        text = re.sub(r"\b(?:getting on|boarding|entry) or (?:getting off|exiting|exit)\b", "", text)
+    if re.search(r"\bboth directions\b", text) and re.search(r"\b(?:parking|garage|car park)\b", text):
+        text = re.sub(r"\b(?:back )?into (?:the )?(?:station )?lobby\b", "", text)
+    return text
+
+
+def select(query, docs, hits):
+    """Pick inspection leads. Never suppress access to the underlying ranks."""
+    plain = " ".join(re.findall(r"[a-z]+|[0-9]+", query.lower()))
+    for need, support in _GUARDS:
+        if need.search(plain):
+            hits = [h for h in hits if support.search(docs[h["id"]]["text"])]
+    if not hits:
+        return []
+    normalized = _paraphrase(plain)
+    chosen = pre_transfer(normalized, docs, hits)
+    if len(chosen) == 2:
+        return chosen
+    # Try related parts separately. Test the requested detail on each part.
+    # Refuse to combine independent lines as proof of a connecting route.
+    parts = _PARTITION.split(normalized, maxsplit=1)
+    if len(parts) == 2 and not re.search(r"\b(?:between|direct|without|instead of)\b", normalized):
+        groups = [pre_transfer(part, docs, hits) for part in parts]
+        if all(groups) and groups[0][0]["id"] != groups[1][0]["id"]:
+            return [group[0] for group in groups]
     return chosen

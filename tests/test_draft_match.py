@@ -83,6 +83,16 @@ class DraftMatchTests(unittest.TestCase):
         self.assertEqual(choose('Which lobby is before the ticket gates?', *lines), [1])
         self.assertEqual(choose('Which lobby is after the ticket gates?', *lines), [0])
 
+    def test_fact_guards_and_combined_requests(self):
+        lines = ('Use the Oak entrance for step-free access.', 'The bay shuttle serves the Red Line.',
+                 'The customer service desk can help with fares.', 'Take the main lobby lift.')
+        for request in ('Is fare help available after the final train?',
+                        'Which door is nearest to the main lobby lift?',
+                        'Can the main lobby lift accommodate two scooters?'):
+            with self.subTest(request=request):
+                self.assertEqual(choose(request, *lines), [])
+        self.assertEqual(sorted(choose('Which line is affected and which entrance avoids stairs?', *lines)), [0, 1])
+
     def test_multipart_requests_and_unrelated_lookalikes(self):
         lines = ('Keep the street clear.', 'Board at Hill Street.', 'Exit onto Fern Street.')
         self.assertEqual(choose('Show the entry at Hill Street and the exit on Fern Street.',

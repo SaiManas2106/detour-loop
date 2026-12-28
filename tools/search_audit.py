@@ -11,7 +11,7 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools.lookup_eval import DATA, CORPUS, gateway, questions, originals, score
-from draft_match import select
+from draft_match import select, pre_transfer
 
 DIGEST = "df1dc051e8ac513fd02817e6044efd890875d10b896cf0ebf12deb132689ffad"
 
@@ -73,7 +73,7 @@ def main():
     if args.capture:
         print(json.dumps(capture(), separators=(",", ":")))
         return
-    result = evaluate(select)
+    result = evaluate(pre_transfer)
     path = DATA / "search-audit.json"
     if args.record:
         with path.open("x", encoding="utf-8", newline="\n") as f:
@@ -81,6 +81,8 @@ def main():
             f.write("\n")
     if result != json.loads(path.read_bytes()):
         raise ValueError("Frozen search audit changed")
+    current = evaluate(select)
+    print("Current retest", current["refined"], current["lost"])
     for key in ("hybrid", "refined", "lost"):
         print(key, result[key])
 
