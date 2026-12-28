@@ -1,0 +1,848 @@
+{
+  "inputs": {
+    "rail": "44b5dc60df63ada12b5e7a0910512cee950f7744e1c325aaf63438d5f67cbd6c",
+    "hk": "ccc40be4d2fed41a0d6e31cace5264e0e03953ff1160d4697af63a2c141b6270",
+    "na": "5c13657118db2dcb6bfdc743c9bba2b5cd8b23fa321eebbc85ecefdc238c5e45"
+  },
+  "runtime": {
+    "model": "llama3.2:3b",
+    "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "version": "0.40.22",
+    "quantization": "Q4_K_M",
+    "options": {
+      "temperature": 0,
+      "seed": 490,
+      "num_ctx": 2048,
+      "num_predict": 96
+    },
+    "prompt_sha256": "e6a94391761f22a31658227baca869a91ad2946ba83290a9c0014a3bd285f5cf"
+  },
+  "scores": {
+    "primary": {
+      "cases": 37,
+      "positive_cases": 3,
+      "failures": 0,
+      "metrics": {
+        "baseline": {
+          "exact": 34,
+          "tp": 3,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "false_alerts": 3,
+          "failed_ids": [
+            "notice-002",
+            "notice-005",
+            "notice-008"
+          ],
+          "precision_interval": [
+            0.187616,
+            0.812384
+          ],
+          "recall_interval": [
+            0.438503,
+            1
+          ],
+          "lost": {},
+          "gained": {},
+          "target_on_sample": false
+        },
+        "rules": {
+          "exact": 37,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts": 0,
+          "failed_ids": [],
+          "precision_interval": [
+            0.438503,
+            1
+          ],
+          "recall_interval": [
+            0.438503,
+            1
+          ],
+          "lost": {},
+          "gained": {},
+          "target_on_sample": true
+        },
+        "model": {
+          "exact": 34,
+          "tp": 3,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "false_alerts": 3,
+          "failed_ids": [
+            "notice-002",
+            "notice-005",
+            "notice-008"
+          ],
+          "valid_exact": 34,
+          "precision_interval": [
+            0.187616,
+            0.812384
+          ],
+          "recall_interval": [
+            0.438503,
+            1
+          ],
+          "lost": {},
+          "gained": {},
+          "target_on_sample": false
+        },
+        "combined": {
+          "exact": 37,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts": 0,
+          "failed_ids": [],
+          "precision_interval": [
+            0.438503,
+            1
+          ],
+          "recall_interval": [
+            0.438503,
+            1
+          ],
+          "lost": {},
+          "gained": {},
+          "target_on_sample": true
+        }
+      },
+      "calls": 7,
+      "bypassed": 30,
+      "candidates_missed": 0,
+      "call_failures": 0
+    }
+  },
+  "details": [
+    {
+      "id": "notice-001",
+      "agency": "Heydar Aliyev International Airport",
+      "station": "Baku Terminal 2 North, international transfer",
+      "url": "https://www.airport.az/en/guidelines-for-passengers/3.2.4/",
+      "sha256": "e640e3fc13bd7bd6f8ef59055db23fb1bf15c60cc215ab1cb29176e7d79c4cc0",
+      "expected": [
+        "2"
+      ],
+      "baseline": [
+        "2"
+      ],
+      "rules": [
+        "2"
+      ],
+      "model": [
+        "2"
+      ],
+      "combined": [
+        "2"
+      ],
+      "additions": {},
+      "spans": {
+        "2": [
+          14,
+          15
+        ]
+      },
+      "votes": {
+        "2": "USE"
+      },
+      "failure": false,
+      "ms": 914
+    },
+    {
+      "id": "notice-002",
+      "agency": "Network Rail",
+      "station": "Birmingham New Street",
+      "url": "https://www.networkrail.co.uk/rail-travel/our-stations/birmingham-new-street/",
+      "sha256": "d0d8d976797b8f01c407670d4bdfa7317080dd619e0cf025606c2be236bab9a9",
+      "expected": [],
+      "baseline": [
+        "21"
+      ],
+      "rules": [],
+      "model": [
+        "21"
+      ],
+      "combined": [],
+      "additions": {},
+      "spans": {
+        "21": [
+          5,
+          7
+        ]
+      },
+      "votes": {
+        "21": "USE"
+      },
+      "failure": false,
+      "ms": 853
+    },
+    {
+      "id": "notice-003",
+      "agency": "Heydar Aliyev International Airport",
+      "station": "Baku Terminal 1 to Terminal 2 North, international transfer",
+      "url": "https://www.airport.az/en/guidelines-for-passengers/3.2.2/",
+      "sha256": "05030dbfa8eed0fef86e2ca75b9bced56c981cc3734e2f2e157f8891cb97bf3d",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "notice-004",
+      "agency": "Toursud",
+      "station": "Paris Charles de Gaulle Terminal 1, group coaches",
+      "url": "https://coach-hire-paris.com/cdg-airport-terminal-1-group-coaches/",
+      "sha256": "90365ddae6cedec6dafa48800511134a76c42cce5dfd92eec3e77167ed23355c",
+      "expected": [
+        "D"
+      ],
+      "baseline": [
+        "D"
+      ],
+      "rules": [
+        "D"
+      ],
+      "model": [
+        "D"
+      ],
+      "combined": [
+        "D"
+      ],
+      "additions": {},
+      "spans": {
+        "D": [
+          57,
+          58
+        ]
+      },
+      "votes": {
+        "D": "USE"
+      },
+      "failure": false,
+      "ms": 1028
+    },
+    {
+      "id": "notice-005",
+      "agency": "National Rail",
+      "station": "Northallerton",
+      "url": "https://railmap.nationalrail.co.uk/backend/public/station/NTR",
+      "sha256": "fbb9b30ddcc8141ee93a572b8768edbc5cb8c7a3132e4bd700095c3d8a3f5703",
+      "expected": [],
+      "baseline": [
+        "1"
+      ],
+      "rules": [],
+      "model": [
+        "1"
+      ],
+      "combined": [],
+      "additions": {},
+      "spans": {
+        "1": [
+          30,
+          31
+        ]
+      },
+      "votes": {
+        "1": "USE"
+      },
+      "failure": false,
+      "ms": 913
+    },
+    {
+      "id": "notice-006",
+      "agency": "Magical Shuttle",
+      "station": "Paris Charles de Gaulle Terminal 1, shuttle bus",
+      "url": "https://magicalshuttle.co.uk/",
+      "sha256": "6d97205bca6fd655c948310895557fbbc1bf4ad12414462f439dd8af89d91886",
+      "expected": [
+        "C"
+      ],
+      "baseline": [
+        "C"
+      ],
+      "rules": [
+        "C"
+      ],
+      "model": [
+        "C"
+      ],
+      "combined": [
+        "C"
+      ],
+      "additions": {},
+      "spans": {
+        "C": [
+          15,
+          16
+        ]
+      },
+      "votes": {
+        "C": "USE"
+      },
+      "failure": false,
+      "ms": 892
+    },
+    {
+      "id": "notice-007",
+      "agency": "Network Rail",
+      "station": "Glasgow Central",
+      "url": "https://www.networkrail.co.uk/rail-travel/our-stations/glasgow-central/",
+      "sha256": "da5e0d4e0b59cfbaefaddbb5b5d671db8cf46dc37f6a2a535b0af56bfcee51b4",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "notice-008",
+      "agency": "National Rail",
+      "station": "Kidsgrove",
+      "url": "https://railmap.nationalrail.co.uk/backend/public/station/KDG",
+      "sha256": "8ba24f50cd134e52f0861a7ebbae89f9799a54198db1f094f23ffe0e6da11c96",
+      "expected": [],
+      "baseline": [
+        "3"
+      ],
+      "rules": [],
+      "model": [
+        "3"
+      ],
+      "combined": [],
+      "additions": {},
+      "spans": {
+        "3": [
+          30,
+          31
+        ]
+      },
+      "votes": {
+        "3": "USE"
+      },
+      "failure": false,
+      "ms": 849
+    },
+    {
+      "id": "notice-009",
+      "agency": "Hong Kong MTR",
+      "station": "Lam Tin Station",
+      "url": "https://www.mtr.com.hk/archive/en/services/disable_facilities.pdf#page=1",
+      "sha256": "3a0d99c34d798209430d91ee1172b227c316410f87a1672f05aab8a425bf965d",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "notice-010",
+      "agency": "Hong Kong MTR",
+      "station": "Kwai Fong Station",
+      "url": "https://www.mtr.com.hk/archive/en/services/disable_facilities.pdf#page=1",
+      "sha256": "51ded6862408c4702c902788366aa96f7c65ad096fe1354ba0a1a0be5b617251",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "notice-011",
+      "agency": "Hong Kong MTR",
+      "station": "Mei Foo Station (Tsuen Wan Line)",
+      "url": "https://www.mtr.com.hk/archive/en/services/disable_facilities.pdf#page=2",
+      "sha256": "4385b61074566785a6074c557bba7c9d1e6d692de33f004474cf1a3d22ab80dd",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "notice-012",
+      "agency": "Hong Kong MTR",
+      "station": "Chai Wan Station",
+      "url": "https://www.mtr.com.hk/archive/en/services/disable_facilities.pdf#page=2",
+      "sha256": "33bcb6c4086d1cced6e16e34e2db8c3cb473b07b612d5d7070ff5ca0574790dd",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "notice-013",
+      "agency": "Hong Kong MTR",
+      "station": "Central Station",
+      "url": "https://www.mtr.com.hk/archive/en/services/disable_facilities.pdf#page=2",
+      "sha256": "e1ebf89cb9562f7e0439bdec35f3e038ec2b8ae32e6627413ed45b52d5d5f131",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "notice-014",
+      "agency": "Hong Kong MTR",
+      "station": "Tai Wo Station",
+      "url": "https://www.mtr.com.hk/archive/en/services/disable_facilities.pdf#page=3",
+      "sha256": "543892e899da6494939d0377959ef490db8bdbca24a87c8ea1a58c402ec2c869",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "notice-015",
+      "agency": "Hong Kong MTR",
+      "station": "Sha Tin Station",
+      "url": "https://www.mtr.com.hk/archive/en/services/disable_facilities.pdf#page=3",
+      "sha256": "72768af1638e6379bc3f903daa8ad2eb6e4ff813da5f665eb15a72f4af868975",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "notice-016",
+      "agency": "Hong Kong MTR",
+      "station": "Shau Kei Wan Station",
+      "url": "https://www.mtr.com.hk/archive/en/services/disable_facilities.pdf#page=3",
+      "sha256": "9dac49af75e11a3ebe1d75257e9415fe9cd4a4b49a3226b16483e509448c47d8",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "notice-017",
+      "agency": "Hong Kong MTR",
+      "station": "Disneyland Resort",
+      "url": "https://www.mtr.com.hk/en/customer/services/lift_replacement.html",
+      "sha256": "3261c32466f03b98f332aecdcc2dcdb7cf04062d30e5f519528fe65561a19735",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "notice-018",
+      "agency": "Hong Kong MTR",
+      "station": "Yau Tong",
+      "url": "https://www.mtr.com.hk/en/customer/services/lift_replacement.html",
+      "sha256": "902eac21080684df03aa1b2b6651494c6a147492b1ab2933d36fd7582a292ba5",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "notice-019",
+      "agency": "Taiwan High Speed Rail",
+      "station": "Zuoying Station",
+      "url": "https://en.thsrc.com.tw/ArticleContent/184fe9f9-0888-4688-8ae8-e230aa0859fe",
+      "sha256": "dd91f0dc5186c74770e47d3459e1adff61f391b60d4c9ddea480b1461e871bc1",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "notice-020",
+      "agency": "Taiwan High Speed Rail",
+      "station": "Taipei Station",
+      "url": "https://en.thsrc.com.tw/ArticleContent/53e0c9ae-a9fe-4c57-bc99-12a1c86d7430",
+      "sha256": "ac68e59ecbe90dd75496300b0f284e8a1dae21bb38c4c39e16f47b6cfe889d36",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {
+        "6": [
+          31,
+          32
+        ]
+      },
+      "votes": {
+        "6": "OTHER"
+      },
+      "failure": false,
+      "ms": 1413
+    },
+    {
+      "id": "notice-021",
+      "agency": "Taiwan High Speed Rail",
+      "station": "Taichung Station",
+      "url": "https://en.thsrc.com.tw/ArticleContent/7b5b82be-a829-4093-91e0-51285c2df351",
+      "sha256": "7fd8623d72485caccdabc299d1fc313e679b9e6e51a5082917c53757a25c9126",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "notice-022",
+      "agency": "Taiwan High Speed Rail",
+      "station": "Taichung Station",
+      "url": "https://en.thsrc.com.tw/ArticleContent/97275c70-8b4c-478d-ab57-95f2ba4c2a6c",
+      "sha256": "0065d965e0176030af65c797d4ec1b65cdfb47949b0f5a50dbcf1c8a04f8c08a",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "notice-023",
+      "agency": "Taiwan High Speed Rail",
+      "station": "Chiayi Station",
+      "url": "https://en.thsrc.com.tw/ArticleContent/9e59c422-23fc-4132-ba7a-782d44344e03",
+      "sha256": "384d294bf816f187252eab4e1fecfcb1addf4897e22b79e97356e71ab1536cff",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "notice-024",
+      "agency": "Taiwan High Speed Rail",
+      "station": "Taichung Station",
+      "url": "https://en.thsrc.com.tw/ArticleContent/a8c8aab5-5709-41fb-8be4-462df78e6281",
+      "sha256": "a459cde179655847fb46bd8e2c9c08acc32e111ded0761c05804be2048c0373a",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "notice-025",
+      "agency": "Taiwan High Speed Rail",
+      "station": "Banqiao Station",
+      "url": "https://en.thsrc.com.tw/ArticleContent/a8f5d63a-15dc-460e-a17f-62e3403b1911",
+      "sha256": "2f90e3638e89dd0c3c5ae27c1b5a7ef938aa0b256a7951c4f57a59156763336f",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "notice-026",
+      "agency": "Taiwan High Speed Rail",
+      "station": "Chiayi Station",
+      "url": "https://en.thsrc.com.tw/ArticleContent/aabb3bd9-388e-45b3-9077-2a7067390f12",
+      "sha256": "a74dede808d1cd348b525229e0aaac510eb16f98da508df420620e5f5caa19c8",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "notice-027",
+      "agency": "Taiwan High Speed Rail",
+      "station": "Zuoying Station",
+      "url": "https://en.thsrc.com.tw/ArticleContent/c26ed1a2-5ecd-4060-a631-84ab81151948",
+      "sha256": "c86d3b8b212bdddbc0a983bba643502673eb2ab80e70e8c90e7dd49dc2415f68",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "notice-028",
+      "agency": "Taiwan High Speed Rail",
+      "station": "Tainan Station",
+      "url": "https://en.thsrc.com.tw/ArticleContent/c517911c-0689-4ab5-b74a-f8ce2b1c4838",
+      "sha256": "0c79d1e6ed3bcd0142da021b3eaa5d48f7c2abd1f562debc43313fbcc49ec705",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "notice-029",
+      "agency": "TTC",
+      "station": "Avenue Station",
+      "url": "https://www.ttc.ca/subway-stations/avenue-station",
+      "sha256": "a8f3f8c592d3f6311f494e12d5e346709bfd59fbcc7f2d2e399befe8565a53e1",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "notice-030",
+      "agency": "TTC",
+      "station": "Bathurst Station",
+      "url": "https://www.ttc.ca/subway-stations/bathurst-station",
+      "sha256": "14e98a708963d66b05dad5ee6d2f9e037be4dddc3e91ec5cf462d1c3ae532219",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "notice-031",
+      "agency": "TTC",
+      "station": "Bayview Station",
+      "url": "https://www.ttc.ca/subway-stations/bayview-station",
+      "sha256": "397666237c3d2fe389bb7e2cb058e30a996a5923aa419c57171e2760d88b7b79",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "notice-032",
+      "agency": "TTC",
+      "station": "Bloor-Yonge Station",
+      "url": "https://www.ttc.ca/subway-stations/bloor-yonge-station",
+      "sha256": "72e0e3ab458f8c2a7cba20d98aaf10a9c33d1eaa68aabce13828c672a0bcf091",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "notice-033",
+      "agency": "TTC",
+      "station": "Cedarvale Station",
+      "url": "https://www.ttc.ca/subway-stations/cedarvale-station",
+      "sha256": "c755f90f8c39ba0bcdbab28909963330b8c571b01468f22762cd42ebe52529fe",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "notice-034",
+      "agency": "TTC",
+      "station": "Don Mills Station",
+      "url": "https://www.ttc.ca/subway-stations/don-mills-station",
+      "sha256": "f90035b60eecff4993e4be92250271b2e165901b280582cb2293fb82b1656f65",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "notice-035",
+      "agency": "TTC",
+      "station": "Mount Dennis Station",
+      "url": "https://www.ttc.ca/subway-stations/mount-dennis-station",
+      "sha256": "2d04307f2c4684302a8e2152ad91ca95d4fb5dddb57675e4ec5aa5bb2659d257",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "notice-036",
+      "agency": "TTC",
+      "station": "Spadina Station",
+      "url": "https://www.ttc.ca/subway-stations/spadina-station",
+      "sha256": "f96da272b61c289fd3f9397874c53265fdb87b043688018c7c6e390eb95e4070",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "notice-037",
+      "agency": "TTC",
+      "station": "St George Station",
+      "url": "https://www.ttc.ca/subway-stations/st-george-station",
+      "sha256": "cbcceac8e003a462841e759d7c592502a0c11bf0883d95950acbf2d2293d9083",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    }
+  ]
+}

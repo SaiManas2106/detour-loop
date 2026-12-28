@@ -12,6 +12,7 @@ sys.path.insert(0, str(ROOT))
 from tools import local_study as first
 from tools.canada import ELEVENTH
 from tools.operator_check import extract, parity, DATA
+import focused_reader as focused
 import grounded_reader as reader
 import local_reader as local
 
@@ -20,11 +21,28 @@ if hashlib.sha256(FROZEN).hexdigest() != "b4ecaf3acf747f85b4302d814a96a66f121c4f
     raise ValueError("Check original candidate grammar")
 TWELFTH = {k: re.compile(v, re.I) for k, v in json.loads(FROZEN).items()}
 
+LATER = (ROOT / "tools/thirteenth_language.json").read_bytes().replace(b"\r\n", b"\n")
+if hashlib.sha256(LATER).hexdigest() != "2e9f8725a1b9df0bdb5c525b0a09e2d93f4c739e93685328a1527f0264b27d2b":
+    raise ValueError("Check highlighted comparison grammar")
+THIRTEENTH = {k: re.compile(v, re.I) for k, v in json.loads(LATER).items()}
+
 SOURCES = {
     "retest": first.LOCK,
     "confirm": {"confirm": "605416b92bf9eefc33894e4f035174bdfd956e1ea26c8f805d0524afd71bd064"},
     "extra": {"extra": "be0a1f71e8f0382d508f43c0034c4c0df154245e04b103279ab56b76484ebff2"},
 }
+FRESH = {
+    "final": {"final": "3162be7b4f09a46dcca2a1604e4ac715717d27a0ac750d0f9e7c6be3c11eb0c8"},
+    "transit": {"transit": "6e8adae1b82dd4697702fc35c56a3774b9019ae792b2b43656a87897865803ff"},
+}
+
+
+def prompt_hash(highlight):
+    if highlight:
+        return first.sha(json.dumps([focused.messages(""), focused.SCHEMA], sort_keys=True))
+    return first.sha(reader.PROMPT)
+
+
 # A map lists options for reaching a floor. Primary criterion requires a
 # passenger instruction. Recalculate with all four possible links as well.
 ALTERNATE = {"confirm9-005": ["C", "D", "G", "H"]}
@@ -33,7 +51,7 @@ METHODS = ("baseline", "rules", "model", "combined")
 
 def samples(group):
     seen = set()
-    for name, locks in SOURCES.items():
+    for name, locks in {**SOURCES, **FRESH}.items():
         rows = first.load(locks, ALTERNATE)
         for row in rows:
             key = re.sub(r"\W", "", row["text"].casefold())
@@ -61,28 +79,31 @@ def summarize(rows):
     return scores
 
 
-def record(row, i, group, votes=None):
+def record(row, i, group, highlight, votes=None):
     text = row["text"]
     baseline, _ = extract(text, ELEVENTH)
-    decision = reader.infer(text, TWELFTH) if votes is None else reader.decide(text, votes, TWELFTH)
+    if votes is None:
+        decision = focused.infer(text, THIRTEENTH) if highlight else reader.infer(text, TWELFTH)
+    else:
+        decision = reader.decide(text, votes, THIRTEENTH if highlight else TWELFTH)
     return dict(id=f"notice-{i:03d}" if group == "retest" else row["id"], agency=row["agency"],
                 station=row["station"], url=row["url"], sha256=first.sha(text),
                 expected=sorted(row["expected"]), baseline=baseline, **decision)
 
 
-def capture(group):
+def capture(group, highlight):
     rows = samples(group)
     runtime = local.identity()
-    runtime["prompt_sha256"] = first.sha(reader.PROMPT)
-    details = [record(row, i, group) for i, row in enumerate(rows, 1)]
-    return dict(inputs=SOURCES[group], runtime=runtime, scores=summarize(details), details=details)
+    runtime["prompt_sha256"] = prompt_hash(highlight)
+    details = [record(row, i, group, highlight) for i, row in enumerate(rows, 1)]
+    return dict(inputs={**SOURCES, **FRESH}[group], runtime=runtime, scores=summarize(details), details=details)
 
 
-def verify(group, report, inputs=False):
+def verify(group, report, inputs=False, highlight=False):
     rows = report["details"]
-    if (report["inputs"] != SOURCES[group] or report["runtime"]["digest"] != local.DIGEST
+    if (report["inputs"] != {**SOURCES, **FRESH}[group] or report["runtime"]["digest"] != local.DIGEST
             or report["runtime"]["options"] != local.OPTIONS
-            or report["runtime"]["prompt_sha256"] != first.sha(reader.PROMPT)
+            or report["runtime"]["prompt_sha256"] != prompt_hash(highlight)
             or len({r["sha256"] for r in rows}) != len(rows)
             or len({r["id"] for r in rows}) != len(rows)
             or not rows or report["scores"] != summarize(rows)):
@@ -106,32 +127,37 @@ def verify(group, report, inputs=False):
     if inputs:
         checks = []
         for i, (row, r) in enumerate(zip(samples(group), rows, strict=True), 1):
-            current = record(row, i, group, r["votes"])
+            current = record(row, i, group, highlight, r["votes"])
             if any(r[k] != v for k, v in current.items()):
                 raise ValueError("Changed source or prediction")
-            checks.append([row["text"], extract(row["text"], TWELFTH)[1]])
-        parity(checks, json.loads(FROZEN))
+            checks.append([row["text"], extract(row["text"], THIRTEENTH if highlight else TWELFTH)[1]])
+        parity(checks, json.loads(LATER if highlight else FROZEN))
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--capture", choices=SOURCES)
+    parser.add_argument("--capture", choices={**SOURCES, **FRESH})
+    parser.add_argument("--highlight", action="store_true", help="Run the later highlighted-ID comparison")
     parser.add_argument("--inputs", action="store_true")
     args = parser.parse_args()
     seen = set()
-    for group in [args.capture] if args.capture else SOURCES:
-        name = f"grounded-{group}.json"
+    groups = {**SOURCES, **FRESH} if args.highlight else SOURCES
+    if args.capture and args.capture not in groups:
+        parser.error("Use --highlight for new operators")
+    for group in [args.capture] if args.capture else groups:
+        prefix = "focused" if args.highlight else "grounded"
+        name = f"{prefix}-{group}.json"
         path = DATA / name
         if args.capture:
             path = first.INPUT / name
             if path.exists():
                 raise ValueError("Keep the first run")
-            report = capture(group)
+            report = capture(group, args.highlight)
             with path.open("x", encoding="utf-8", newline="\n") as f:
                 json.dump(report, f, indent=2)
                 f.write("\n")
         report = json.loads(path.read_bytes())
-        verify(group, report, args.inputs)
+        verify(group, report, args.inputs, args.highlight)
         for r in report["details"]:
             if r["sha256"] in seen:
                 raise ValueError("Duplicate passage")

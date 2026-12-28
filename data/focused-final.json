@@ -1,0 +1,230 @@
+{
+  "inputs": {
+    "final": "3162be7b4f09a46dcca2a1604e4ac715717d27a0ac750d0f9e7c6be3c11eb0c8"
+  },
+  "runtime": {
+    "model": "llama3.2:3b",
+    "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "version": "0.40.22",
+    "quantization": "Q4_K_M",
+    "options": {
+      "temperature": 0,
+      "seed": 490,
+      "num_ctx": 2048,
+      "num_predict": 96
+    },
+    "prompt_sha256": "e6a94391761f22a31658227baca869a91ad2946ba83290a9c0014a3bd285f5cf"
+  },
+  "scores": {
+    "primary": {
+      "cases": 5,
+      "positive_cases": 1,
+      "failures": 0,
+      "metrics": {
+        "baseline": {
+          "exact": 5,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts": 0,
+          "failed_ids": [],
+          "precision_interval": [
+            0.34238,
+            1
+          ],
+          "recall_interval": [
+            0.34238,
+            1
+          ],
+          "lost": {},
+          "gained": {},
+          "target_on_sample": true
+        },
+        "rules": {
+          "exact": 5,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts": 0,
+          "failed_ids": [],
+          "precision_interval": [
+            0.34238,
+            1
+          ],
+          "recall_interval": [
+            0.34238,
+            1
+          ],
+          "lost": {},
+          "gained": {},
+          "target_on_sample": true
+        },
+        "model": {
+          "exact": 5,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts": 0,
+          "failed_ids": [],
+          "valid_exact": 5,
+          "precision_interval": [
+            0.34238,
+            1
+          ],
+          "recall_interval": [
+            0.34238,
+            1
+          ],
+          "lost": {},
+          "gained": {},
+          "target_on_sample": true
+        },
+        "combined": {
+          "exact": 5,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts": 0,
+          "failed_ids": [],
+          "precision_interval": [
+            0.34238,
+            1
+          ],
+          "recall_interval": [
+            0.34238,
+            1
+          ],
+          "lost": {},
+          "gained": {},
+          "target_on_sample": true
+        }
+      },
+      "calls": 2,
+      "bypassed": 4,
+      "candidates_missed": 0,
+      "call_failures": 0
+    }
+  },
+  "details": [
+    {
+      "id": "o9f-01",
+      "agency": "Swiss Federal Railways (SBB)",
+      "station": "Bern",
+      "url": "https://www.sbb.ch/en/travel-information/stations/find-station/bern-station/bern-station-description.html",
+      "sha256": "82ed3a50fdab68c59fd9e2d1feaf2255de7609d95b3f5830533af2390844c0ba",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "o9f-02",
+      "agency": "Swiss Federal Railways (SBB)",
+      "station": "Bern",
+      "url": "https://www.sbb.ch/en/travel-information/stations/find-station/bern-station/bern-station-description.html",
+      "sha256": "3da36c2549a3f27f5679d96928c38227387882d34b2cb557262d56025527549b",
+      "expected": [
+        "2",
+        "3"
+      ],
+      "baseline": [
+        "2",
+        "3"
+      ],
+      "rules": [
+        "2",
+        "3"
+      ],
+      "model": [
+        "2",
+        "3"
+      ],
+      "combined": [
+        "2",
+        "3"
+      ],
+      "additions": {},
+      "spans": {
+        "2": [
+          5,
+          6
+        ],
+        "3": [
+          30,
+          31
+        ]
+      },
+      "votes": {
+        "2": "USE",
+        "3": "USE"
+      },
+      "failure": false,
+      "ms": 5495
+    },
+    {
+      "id": "o9f-03",
+      "agency": "Swiss Federal Railways (SBB)",
+      "station": "Bern",
+      "url": "https://www.sbb.ch/en/travel-information/stations/find-station/bern-station/bern-station-description.html",
+      "sha256": "67ea4f40c5eb3e7d800d70597fd43e4f3e7b493e3ad996cc54990275152bab3a",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "o9f-04",
+      "agency": "Swiss Federal Railways (SBB)",
+      "station": "Bern",
+      "url": "https://www.sbb.ch/en/travel-information/stations/find-station/bern-station/bern-station-description.html",
+      "sha256": "23d41a04ef8f0950639d07a87adacb3a392f63e4ec5b8c0da50aea6961d2465c",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    },
+    {
+      "id": "o9f-05",
+      "agency": "Swiss Federal Railways (SBB)",
+      "station": "Bern",
+      "url": "https://www.sbb.ch/en/travel-information/stations/find-station/bern-station/bern-station-description.html",
+      "sha256": "3182b6cb054246bfd659fd7acd8bdbe0e4db7f74fc6dba898c174868ef280940",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    }
+  ]
+}

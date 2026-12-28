@@ -1,0 +1,216 @@
+{
+  "inputs": {
+    "transit": "6e8adae1b82dd4697702fc35c56a3774b9019ae792b2b43656a87897865803ff"
+  },
+  "runtime": {
+    "model": "llama3.2:3b",
+    "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "version": "0.40.22",
+    "quantization": "Q4_K_M",
+    "options": {
+      "temperature": 0,
+      "seed": 490,
+      "num_ctx": 2048,
+      "num_predict": 96
+    },
+    "prompt_sha256": "e6a94391761f22a31658227baca869a91ad2946ba83290a9c0014a3bd285f5cf"
+  },
+  "scores": {
+    "primary": {
+      "cases": 3,
+      "positive_cases": 3,
+      "failures": 0,
+      "metrics": {
+        "baseline": {
+          "exact": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "false_alerts": 0,
+          "failed_ids": [
+            "transit9-003"
+          ],
+          "precision_interval": [
+            0.34238,
+            1
+          ],
+          "recall_interval": [
+            0.150039,
+            0.849961
+          ],
+          "lost": {},
+          "gained": {},
+          "target_on_sample": true
+        },
+        "rules": {
+          "exact": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "false_alerts": 0,
+          "failed_ids": [
+            "transit9-003"
+          ],
+          "precision_interval": [
+            0.34238,
+            1
+          ],
+          "recall_interval": [
+            0.150039,
+            0.849961
+          ],
+          "lost": {},
+          "gained": {},
+          "target_on_sample": true
+        },
+        "model": {
+          "exact": 0,
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "precision": null,
+          "recall": 0.0,
+          "false_alerts": 0,
+          "failed_ids": [
+            "transit9-001",
+            "transit9-002",
+            "transit9-003"
+          ],
+          "valid_exact": 0,
+          "precision_interval": null,
+          "recall_interval": [
+            0,
+            0.489891
+          ],
+          "lost": {
+            "transit9-001": [
+              "6"
+            ],
+            "transit9-002": [
+              "6"
+            ]
+          },
+          "gained": {},
+          "target_on_sample": false
+        },
+        "combined": {
+          "exact": 2,
+          "tp": 2,
+          "fp": 0,
+          "fn": 2,
+          "precision": 1.0,
+          "recall": 0.5,
+          "false_alerts": 0,
+          "failed_ids": [
+            "transit9-003"
+          ],
+          "precision_interval": [
+            0.34238,
+            1
+          ],
+          "recall_interval": [
+            0.150039,
+            0.849961
+          ],
+          "lost": {},
+          "gained": {},
+          "target_on_sample": true
+        }
+      },
+      "calls": 2,
+      "bypassed": 1,
+      "candidates_missed": 2,
+      "call_failures": 0
+    }
+  },
+  "details": [
+    {
+      "id": "transit9-001",
+      "agency": "Tokyu Bus",
+      "station": "Shibuya Mark City, airport limousine and highway bus stop",
+      "url": "https://www.tokyubus.co.jp/tourist/shibuyabusterminal/images/home/smc_guide_en.pdf#page=1",
+      "sha256": "df4a634326995625494f6a8429a946e03685c2e85ae5b5984e46392d4e891f70",
+      "expected": [
+        "6"
+      ],
+      "baseline": [
+        "6"
+      ],
+      "rules": [
+        "6"
+      ],
+      "model": [],
+      "combined": [
+        "6"
+      ],
+      "additions": {},
+      "spans": {
+        "6": [
+          88,
+          89
+        ]
+      },
+      "votes": {
+        "6": "OTHER"
+      },
+      "failure": false,
+      "ms": 8556
+    },
+    {
+      "id": "transit9-002",
+      "agency": "Osaka Metro",
+      "station": "Tamatsukuri",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/N/n19/",
+      "sha256": "599e5c9007e64f4ba15333c532954ce4f5cbe0ed3506dbc20b5c0f51aca89cc0",
+      "expected": [
+        "6"
+      ],
+      "baseline": [
+        "6"
+      ],
+      "rules": [
+        "6"
+      ],
+      "model": [],
+      "combined": [
+        "6"
+      ],
+      "additions": {},
+      "spans": {
+        "6": [
+          71,
+          72
+        ]
+      },
+      "votes": {
+        "6": "OTHER"
+      },
+      "failure": false,
+      "ms": 950
+    },
+    {
+      "id": "transit9-003",
+      "agency": "Osaka Metro",
+      "station": "Morinomiya",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/N/n20/",
+      "sha256": "a663b93c2377bda19533e7f4b4199c9ee9770f0fe505e611b21f3d44b355c3e6",
+      "expected": [
+        "F",
+        "G"
+      ],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    }
+  ]
+}

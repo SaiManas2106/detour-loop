@@ -1,0 +1,460 @@
+{
+  "inputs": {
+    "confirm": "605416b92bf9eefc33894e4f035174bdfd956e1ea26c8f805d0524afd71bd064"
+  },
+  "runtime": {
+    "model": "llama3.2:3b",
+    "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "version": "0.40.22",
+    "quantization": "Q4_K_M",
+    "options": {
+      "temperature": 0,
+      "seed": 490,
+      "num_ctx": 2048,
+      "num_predict": 96
+    },
+    "prompt_sha256": "e6a94391761f22a31658227baca869a91ad2946ba83290a9c0014a3bd285f5cf"
+  },
+  "scores": {
+    "primary": {
+      "cases": 6,
+      "positive_cases": 2,
+      "failures": 0,
+      "metrics": {
+        "baseline": {
+          "exact": 3,
+          "tp": 1,
+          "fp": 5,
+          "fn": 2,
+          "precision": 0.166667,
+          "recall": 0.333333,
+          "false_alerts": 2,
+          "failed_ids": [
+            "confirm9-002",
+            "confirm9-003",
+            "confirm9-005"
+          ],
+          "precision_interval": [
+            0.030053,
+            0.563503
+          ],
+          "recall_interval": [
+            0.061492,
+            0.79234
+          ],
+          "lost": {},
+          "gained": {},
+          "target_on_sample": false
+        },
+        "rules": {
+          "exact": 5,
+          "tp": 3,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.428571,
+          "recall": 1.0,
+          "false_alerts": 1,
+          "failed_ids": [
+            "confirm9-005"
+          ],
+          "precision_interval": [
+            0.15822,
+            0.749542
+          ],
+          "recall_interval": [
+            0.438503,
+            1
+          ],
+          "lost": {},
+          "gained": {
+            "confirm9-002": [
+              "5",
+              "9"
+            ]
+          },
+          "target_on_sample": false
+        },
+        "model": {
+          "exact": 6,
+          "tp": 3,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts": 0,
+          "failed_ids": [],
+          "valid_exact": 6,
+          "precision_interval": [
+            0.438503,
+            1
+          ],
+          "recall_interval": [
+            0.438503,
+            1
+          ],
+          "lost": {},
+          "gained": {
+            "confirm9-002": [
+              "5",
+              "9"
+            ]
+          },
+          "target_on_sample": true
+        },
+        "combined": {
+          "exact": 5,
+          "tp": 3,
+          "fp": 4,
+          "fn": 0,
+          "precision": 0.428571,
+          "recall": 1.0,
+          "false_alerts": 1,
+          "failed_ids": [
+            "confirm9-005"
+          ],
+          "precision_interval": [
+            0.15822,
+            0.749542
+          ],
+          "recall_interval": [
+            0.438503,
+            1
+          ],
+          "lost": {},
+          "gained": {
+            "confirm9-002": [
+              "5",
+              "9"
+            ]
+          },
+          "target_on_sample": false
+        }
+      },
+      "calls": 9,
+      "bypassed": 1,
+      "candidates_missed": 0,
+      "call_failures": 0
+    },
+    "alternative": {
+      "cases": 6,
+      "positive_cases": 3,
+      "failures": 0,
+      "metrics": {
+        "baseline": {
+          "exact": 4,
+          "tp": 5,
+          "fp": 1,
+          "fn": 2,
+          "precision": 0.833333,
+          "recall": 0.714286,
+          "false_alerts": 1,
+          "failed_ids": [
+            "confirm9-002",
+            "confirm9-003"
+          ],
+          "precision_interval": [
+            0.436497,
+            0.969947
+          ],
+          "recall_interval": [
+            0.358934,
+            0.917781
+          ],
+          "lost": {},
+          "gained": {},
+          "target_on_sample": false
+        },
+        "rules": {
+          "exact": 6,
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts": 0,
+          "failed_ids": [],
+          "precision_interval": [
+            0.64567,
+            1
+          ],
+          "recall_interval": [
+            0.64567,
+            1
+          ],
+          "lost": {},
+          "gained": {
+            "confirm9-002": [
+              "5",
+              "9"
+            ]
+          },
+          "target_on_sample": true
+        },
+        "model": {
+          "exact": 5,
+          "tp": 3,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.428571,
+          "false_alerts": 0,
+          "failed_ids": [
+            "confirm9-005"
+          ],
+          "valid_exact": 5,
+          "precision_interval": [
+            0.438503,
+            1
+          ],
+          "recall_interval": [
+            0.15822,
+            0.749542
+          ],
+          "lost": {
+            "confirm9-005": [
+              "C",
+              "D",
+              "G",
+              "H"
+            ]
+          },
+          "gained": {
+            "confirm9-002": [
+              "5",
+              "9"
+            ]
+          },
+          "target_on_sample": false
+        },
+        "combined": {
+          "exact": 6,
+          "tp": 7,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts": 0,
+          "failed_ids": [],
+          "precision_interval": [
+            0.64567,
+            1
+          ],
+          "recall_interval": [
+            0.64567,
+            1
+          ],
+          "lost": {},
+          "gained": {
+            "confirm9-002": [
+              "5",
+              "9"
+            ]
+          },
+          "target_on_sample": true
+        }
+      },
+      "calls": 9,
+      "bypassed": 1,
+      "candidates_missed": 0,
+      "call_failures": 0
+    }
+  },
+  "details": [
+    {
+      "id": "confirm9-001",
+      "agency": "NJ TRANSIT",
+      "station": "Pennsauken Transit Center",
+      "url": "https://www.njtransit.com/elevator-status",
+      "sha256": "d1a17f7236e6bf889f818e4d029d6ba8b4836b38ac66b61ad3b95b938b8cb322",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {
+        "1": [
+          66,
+          67
+        ]
+      },
+      "votes": {
+        "1": "OTHER"
+      },
+      "failure": false,
+      "ms": 893
+    },
+    {
+      "id": "confirm9-002",
+      "agency": "OK Mobility",
+      "station": "Milan Malpensa Airport Terminal 1",
+      "url": "https://media.okmobility.com/media/pdf/como_llegar/cm-malpensa.pdf#page=1",
+      "sha256": "b58cbac24fe566abd75debf270052a260427434b976ead0a5c1fb1d7c646bcef",
+      "expected": [
+        "5",
+        "9"
+      ],
+      "baseline": [],
+      "rules": [
+        "5",
+        "9"
+      ],
+      "model": [
+        "5",
+        "9"
+      ],
+      "combined": [
+        "5",
+        "9"
+      ],
+      "additions": {},
+      "spans": {
+        "5": [
+          62,
+          63
+        ],
+        "9": [
+          67,
+          68
+        ]
+      },
+      "votes": {
+        "5": "USE",
+        "9": "USE"
+      },
+      "failure": false,
+      "ms": 1690
+    },
+    {
+      "id": "confirm9-003",
+      "agency": "Chennai Metro Rail",
+      "station": "Vadapalani",
+      "url": "https://chennaimetrorail.org/station-information/vadapalani/",
+      "sha256": "b19ec44dbe5c0f9b7fcc4b3da319986fcdaa9eb6ddf0b6b3ca64a6ffc2a3827d",
+      "expected": [],
+      "baseline": [
+        "L"
+      ],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {
+        "L": [
+          8,
+          9
+        ]
+      },
+      "votes": {
+        "L": "OTHER"
+      },
+      "failure": false,
+      "ms": 786
+    },
+    {
+      "id": "confirm9-004",
+      "agency": "Singapore Airlines",
+      "station": "Mumbai Chhatrapati Shivaji International Airport",
+      "url": "https://www.singaporeair.com/images/Travel_Info/Lounge1/Partner_Lounges_Worldwide.pdf#page=5",
+      "sha256": "7e0a81015883a4463de9b8c99b0c74d9bb25558d891eda8a2183f15abf580542",
+      "expected": [
+        "4"
+      ],
+      "baseline": [
+        "4"
+      ],
+      "rules": [
+        "4"
+      ],
+      "model": [
+        "4"
+      ],
+      "combined": [
+        "4"
+      ],
+      "additions": {},
+      "spans": {
+        "4": [
+          53,
+          54
+        ]
+      },
+      "votes": {
+        "4": "USE"
+      },
+      "failure": false,
+      "ms": 809
+    },
+    {
+      "id": "confirm9-005",
+      "agency": "Mitsui Outlet Park KLIA Sepang free shuttle bus",
+      "station": "Kuala Lumpur International Airport Main Terminal Building",
+      "url": "https://mopklia.com.my/static/pdf/MOP_Shuttle_Bus_Schedule_100221.pdf#page=2",
+      "sha256": "d2068bbc67d5a912ab1b4bce4b889f59e4a4c13661f35349055334d71441f6b8",
+      "expected": [],
+      "baseline": [
+        "C",
+        "D",
+        "G",
+        "H"
+      ],
+      "rules": [
+        "C",
+        "D",
+        "G",
+        "H"
+      ],
+      "model": [],
+      "combined": [
+        "C",
+        "D",
+        "G",
+        "H"
+      ],
+      "additions": {},
+      "spans": {
+        "C": [
+          47,
+          48
+        ],
+        "D": [
+          49,
+          50
+        ],
+        "G": [
+          51,
+          52
+        ],
+        "H": [
+          53,
+          54
+        ]
+      },
+      "votes": {
+        "C": "OTHER",
+        "D": "OTHER",
+        "G": "OTHER",
+        "H": "OTHER"
+      },
+      "failure": false,
+      "ms": 2943
+    },
+    {
+      "id": "confirm9-006",
+      "agency": "Taoyuan Metro",
+      "station": "Linkou",
+      "url": "https://www.tymetro.com.tw/tymetro-new/en/_pages/travel-guide/A9&lang=en",
+      "sha256": "9093c24a8c2387536533ba30943dd7cace53b00f5363390c248b541711e7f129",
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "additions": {},
+      "spans": {},
+      "votes": {},
+      "failure": false,
+      "ms": 0
+    }
+  ]
+}
