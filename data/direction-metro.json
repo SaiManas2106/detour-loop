@@ -1,0 +1,153 @@
+{
+  "version": "ea80334",
+  "rows": [
+    {
+      "id": "amt-2020-02-05",
+      "agency": "AMT Genova",
+      "station": "Brignole",
+      "url": "https://www.amt.genova.it/amt/metropolitana-scale-mobili-stazione-metro-di-brignole/",
+      "published": "2020-02-05",
+      "template": "choice",
+      "group": "escalator",
+      "expected": [
+        "3",
+        "6"
+      ],
+      "affected": [],
+      "assisted": [],
+      "paths": [],
+      "sha256": "cf1ec266a783b911f7e9230a85ad2bb16f4fc1dc16e6f86b4743bdca4d9d6f22",
+      "normalized": "588690b8640d377e520a8d00427f98c369d3d988bd96445d48a2eb70edd4acc1"
+    },
+    {
+      "id": "amt-2021-02-05",
+      "agency": "AMT Genova",
+      "station": "Dinegro",
+      "url": "https://www.amt.genova.it/amt/metropolitana-interventi-ascensori-stazione-di-dinegro/",
+      "published": "2021-02-05",
+      "template": "direction",
+      "group": "operator-outage",
+      "expected": [
+        "1",
+        "3",
+        "4"
+      ],
+      "affected": [
+        "2"
+      ],
+      "assisted": [
+        "1",
+        "3"
+      ],
+      "paths": [
+        {
+          "line": 2,
+          "ids": [
+            "1"
+          ]
+        },
+        {
+          "line": 3,
+          "ids": [
+            "4",
+            "3"
+          ]
+        }
+      ],
+      "sha256": "42f86f80300a361e78c7a0937387d6bf68daf883b6808fb52fd82c70290c481a",
+      "normalized": "8ae8cb1a344641aa31f5cbdc3e7815359a4d618f9a5f766ba6a943c226e77a82"
+    },
+    {
+      "id": "amt-2021-04-21",
+      "agency": "AMT Genova",
+      "station": "Dinegro",
+      "url": "https://www.amt.genova.it/amt/metropolitana-interventi-ascensori-stazione-di-dinegro-2/",
+      "published": "2021-04-21",
+      "template": "direction",
+      "group": "operator-outage",
+      "expected": [
+        "2",
+        "3",
+        "4"
+      ],
+      "affected": [
+        "1"
+      ],
+      "assisted": [
+        "2",
+        "3"
+      ],
+      "paths": [
+        {
+          "line": 2,
+          "ids": [
+            "4",
+            "2"
+          ]
+        },
+        {
+          "line": 3,
+          "ids": [
+            "4",
+            "3"
+          ]
+        }
+      ],
+      "sha256": "ec5118f792c24aa3e40c147b681c39c8bfa8207f90867561fc7d3fc60689d36b",
+      "normalized": "b5d4a3eac4198aa16eed184bfd7fc7dd05fed4828c495665dbf597b202fb3e27"
+    },
+    {
+      "id": "amt-2022-05-27",
+      "agency": "AMT Genova",
+      "station": "Dinegro",
+      "url": "https://www.amt.genova.it/amt/interventi-ascensore-lato-mare-della-stazione-di-dinegro-stazione-regolarmente-aperta/",
+      "published": "2022-05-27",
+      "template": "list",
+      "group": "operator-outage",
+      "expected": [
+        "1",
+        "2",
+        "3"
+      ],
+      "affected": [],
+      "assisted": [],
+      "paths": [],
+      "sha256": "08305350051658b305d1c088a1c5b684ca37507b8289d8451f8d43c7ac954ca6",
+      "normalized": "154fd750bf68c36b55d5f5c78599615a213c4d790bb96f413dca46a121847c7a"
+    },
+    {
+      "id": "amt-2022-06-07",
+      "agency": "AMT Genova",
+      "station": "Dinegro",
+      "url": "https://www.amt.genova.it/amt/ascensore-della-stazione-metro-di-dinegro-ultimati-i-lavori-limpianto-riaprira-dopo-il-collaudo-stazione-regolarmente-aperta/",
+      "published": "2022-06-07",
+      "template": "list",
+      "group": "operator-outage",
+      "expected": [
+        "1",
+        "2",
+        "3"
+      ],
+      "affected": [],
+      "assisted": [],
+      "paths": [],
+      "sha256": "f661bb9f62798f6eb1a889cdcb2076723d600ca0f7399ec25bdb669b4a77f6e4",
+      "normalized": "5d37b12b307d88f498fa96a9365d9a2d0c8c04f16d3435c1bbbddaa83fd58eda"
+    },
+    {
+      "id": "amt-2023-10-26",
+      "agency": "AMT Genova",
+      "station": "Brignole",
+      "url": "https://www.amt.genova.it/amt/stazione-metro-di-brignole-temporanea-chiusura-dellaccesso-da-via-canevari/",
+      "published": "2023-10-26",
+      "template": "access",
+      "group": "entrance",
+      "expected": [],
+      "affected": [],
+      "assisted": [],
+      "paths": [],
+      "sha256": "196b2a011056e711bc8a8850d301546e0cf91c49d9908711f2691f11a196f198",
+      "normalized": "de76c2b0569fb5478bd298465065f6280d149cf307cb4f317f56d7a96b198f10"
+    }
+  ]
+}
