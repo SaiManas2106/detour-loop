@@ -93,7 +93,9 @@ def page():
     html=(folder/'index.html').read_text(encoding='utf-8')
     css=(folder/'desk.css').read_text(encoding='utf-8')
     code=(folder/'desk.js').read_text(encoding='utf-8')
-    mark=base64.b64encode((folder/'mark.svg').read_bytes()).decode('ascii')
+    # Normalize line endings before encoding the inline icon across platforms.
+    icon=(folder/'mark.svg').read_text(encoding='utf-8')
+    mark=base64.b64encode(icon.encode('utf-8')).decode('ascii')
     policy="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'"
     html=html.replace('<head>',f'<head><meta http-equiv="Content-Security-Policy" content="{policy}">')
     html=html.replace('Detour Loop · Accessibility desk','Detour Loop · Recorded Sprite replay')
