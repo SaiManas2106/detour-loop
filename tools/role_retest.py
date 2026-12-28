@@ -56,6 +56,14 @@ def confirmation(captures, record, known):
         print(x["agency"],x["kind"],p["current"]["ids"],q["current"]["ids"])
 
 
+def retained(label,row,field,version):
+    data = row[version][field]
+    if field == "descriptions":
+        return {1} if data and label["direction"] else set()
+    expected = label["expected" if field=="ids" else "mapLabels"]
+    return set(data) & set(expected)
+
+
 def repeat(captures, record_confirmation=False):
     original = audit.read("role-results")
     results = {}
@@ -72,12 +80,9 @@ def repeat(captures, record_confirmation=False):
         rows = [dict(x,current=y) for x,y in zip(original[name]["rows"],readings,strict=True)]
         for label,row in zip(labels,rows,strict=True):
             for field in ("ids","labels","descriptions"):
-                expected = set(label["expected" if field=="ids" else "mapLabels"])
+                after = retained(label,row,field,"current")
                 for version in ("before","first"):
-                    def correct(key):
-                        v = row[key][field]
-                        return ({1} if v and label["direction"] else set()) if field=="descriptions" else set(v)&expected
-                    if correct(version)-correct("current"):
+                    if retained(label,row,field,version)-after:
                         raise ValueError("Earlier correct evidence lost")
         scores = audit.summarize(labels,rows,VERSIONS)
         results[name] = dict(retest=readings,all=scores["all"]["current"],
