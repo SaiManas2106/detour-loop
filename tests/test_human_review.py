@@ -9,6 +9,28 @@ from tools import human_review as review
 
 
 class HumanReview(unittest.TestCase):
+    def test_solo_requires_completion_and_keeps_unsure_out_of_both_scores(self):
+        data = review.packet(whole=True)
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "scripted.json"
+            rows = [[c["id"], None] for c in data["cases"]]
+            def save(items):
+                path.write_text(json.dumps(dict(schema=data["schema"], batch=data["batch"], answers=items)))
+            save(rows[:-1])
+            with self.assertRaises(ValueError):
+                review.pilot(path, whole=True)
+            save(rows)
+            self.assertIsNone(review.pilot(path, whole=True)["reader_resolved_only"]["precision"])
+            next(r for r in rows if r[0] == "657362")[1] = []
+            save(rows)
+            scores = review.pilot(path, whole=True)
+            self.assertEqual(scores["unsure"], 56)
+            self.assertEqual(scores["previous_resolved_only"]["fp"], 1)
+            self.assertEqual(scores["reader_resolved_only"]["fp"], 0)
+            self.assertEqual(scores["reader_resolved_only"]["scored"], 1)
+            with self.assertRaises(ValueError):
+                review.pilot(path)
+
     def test_whole_only_public_text_no_source_and_separate_batch(self):
         data = review.packet(whole=True)
         self.assertEqual(len(data["cases"]), 57)
@@ -34,7 +56,9 @@ class HumanReview(unittest.TestCase):
             sheet.write_text(json.dumps(dict(form, confirmed=True)))
             with patch("language.references", return_value=[]) as reader:
                 report = review.compare(a, b, whole=True, adjudication=sheet)
-                reader.assert_called_once_with(example["text"], "")
+                self.assertEqual(reader.call_count, 2)
+                reader.assert_called_with(example["text"], "")
+                self.assertEqual(reader.call_args_list[0].args[:2], (example["text"], ""))
             self.assertEqual(report["total"], 57)
             self.assertEqual(report["reader_resolved_only"]["scored"], 1)
 

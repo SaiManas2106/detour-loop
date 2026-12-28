@@ -13,6 +13,8 @@ artifacts/
 *.pem
 private-reviews/
 detour-blind-*.json
+detour-whole-*.json
+whole-decisions.json
 detour-reader-*.json
 detour-simulation*.json
 decisions.json

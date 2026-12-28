@@ -2,7 +2,17 @@
 
 This is a protocol and an offline collection tool. No volunteer responses have been collected by building or testing it. It measures agreement on the wording of archived MassDOT / MBTA notices. It cannot verify which lifts worked, how passengers traveled or whether an editor saved time.
 
-## Before the review
+## Start with a solo pilot
+
+You can test the flow without recruiting anyone. Run `python -B tools/human_review.py build` and open **artifacts/Blind-whole.html**. Read all 57 notices without consulting predictions. Save progress during breaks. When finished, use **Download answers** and store the file under `private-reviews/` as `solo.json`. From the project root run this command.
+
+```sh
+python -B tools/human_review.py pilot --whole private-reviews/solo.json
+```
+
+The pilot requires a complete file and keeps **Unsure** separate. It reports both the previous and current reader against the same definite answers. Omit `--whole` for the separate 215-notice packet. Record the version and your prior exposure. As the builder you may have seen examples or scores. Call this a single-person development check and never enter it twice in a paired comparison. A pilot can reveal unclear instructions and practical problems even when independent review is unavailable.
+
+## Before an independent review
 
 1. Freeze the reader version, notice set and instructions. Run the following from the repository root with Python 3.10 or later.
 
@@ -57,7 +67,7 @@ python -B tools/human_review.py compare --whole whole-a.json whole-b.json --work
 python -B tools/human_review.py compare --whole whole-a.json whole-b.json --adjudication whole-decisions.json
 ```
 
-Only a confirmed `--adjudication` runs the current reader. It scores initial agreements plus definite adjudications. Report each packet separately, including scored coverage out of 215 or 57, remaining exclusions and exact set matches. Precision divides true positives by predicted notice–lift pairs. Recall divides true positives by human-labeled pairs. Undefined ratios appear as `null`. Treat this as a check of interpretation on known material. A separate unseen sample would be needed to estimate generalization. Keep individual responses private and apply the retention period agreed with volunteers.
+In paired mode, only a confirmed `--adjudication` scores the two versions. Both use the same initial agreements plus definite adjudications. Report each packet separately, including scored coverage out of 215 or 57, remaining exclusions and exact set matches. Precision divides true positives by predicted notice–lift pairs. Recall divides true positives by human-labeled pairs. Undefined ratios appear as `null`. Treat this as a check of interpretation on known material. A separate unseen sample would be needed to estimate generalization. Keep individual responses private and apply the retention period agreed with volunteers.
 
 ## Scripted checks
 

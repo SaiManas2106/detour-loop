@@ -92,16 +92,19 @@ def ratio(numerator, denominator):
     return numerator / denominator if denominator else None
 
 
-def score(cases, consensus):
+def score(cases, consensus, *, prior=False):
     # Keep reader logic out of both the build and initial comparison.
     sys.path.insert(0, str(ROOT))
     from language import references
+    from tools.language_eval import THIRD
     tp = fp = fn = exact = 0
     for case in cases:
         if case["id"] not in consensus:
             continue
         source = case["source"] or ""
-        predicted = {r["to"] for r in references(case["text"], source)} - {source}
+        refs = (references(case["text"], source, False, THIRD) if prior
+                else references(case["text"], source))
+        predicted = {r["to"] for r in refs} - {source}
         target = set(consensus[case["id"]])
         exact += predicted == target
         tp += len(predicted & target)
@@ -109,6 +112,20 @@ def score(cases, consensus):
         fn += len(target - predicted)
     return dict(scored=len(consensus), exact=exact, tp=tp, fp=fp, fn=fn,
                 precision=ratio(tp, tp + fp), recall=ratio(tp, tp + fn))
+
+
+def pilot(path, *, whole=False):
+    """Score only a completed single-person exercise. Always report uncertain answers."""
+    data = packet(whole)
+    sources = {c["id"]: c["source"] for c in data["cases"]}
+    responses = load_review(path, data, sources)
+    if responses.keys() != sources.keys():
+        raise ValueError("Finish the packet before seeing scores. Use Unsure where needed.")
+    decided = {k: v for k, v in responses.items() if v is not None}
+    return dict(study="Single reviewer pilot only", batch=data["batch"], total=len(sources),
+                unsure=len(sources)-len(decided), coverage=ratio(len(decided), len(sources)),
+                previous_resolved_only=score(data["cases"], decided, prior=True),
+                reader_resolved_only=score(data["cases"], decided))
 
 
 def compare(left, right, *, whole=False, worksheet=False, adjudication=None):
@@ -147,6 +164,7 @@ def compare(left, right, *, whole=False, worksheet=False, adjudication=None):
             raise ValueError("Keep every pending row, using null for unresolved decisions.")
         consensus.update({k: v for k, v in decisions.items() if v is not None})
         report["adjudicated"] = len(consensus) - len(agreed)
+        report["previous_resolved_only"] = score(data["cases"], consensus, prior=True)
         report["reader_resolved_only"] = score(data["cases"], consensus)
     report["unresolved"] = [k for k in sources if k not in consensus]
     report["needs_review"] = [dict(row, a=a[row["id"]], b=b[row["id"]]) for row in data["cases"]
@@ -158,6 +176,9 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__)
     commands = cli.add_subparsers(dest="command", required=True)
     commands.add_parser("build")
+    solo = commands.add_parser("pilot", help="Single-person development exercise only")
+    solo.add_argument("export", type=Path)
+    solo.add_argument("--whole", action="store_true")
     check = commands.add_parser("compare")
     check.add_argument("left", type=Path)
     check.add_argument("right", type=Path)
@@ -169,6 +190,8 @@ def main():
     try:
         if args.command == "build":
             build()
+        elif args.command == "pilot":
+            print(json.dumps(pilot(args.export, whole=args.whole), indent=2))
         else:
             result = compare(args.left, args.right, whole=args.whole, worksheet=args.worksheet,
                              adjudication=args.adjudication)
