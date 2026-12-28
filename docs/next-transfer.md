@@ -1,0 +1,17 @@
+# Next test outside the development material
+
+The [December 28 release](https://github.com/SaiManas2106/detour-loop/commit/70aa06e7ada58f3a3a05192b4751f8925d785f79) is the baseline. Its reader, selector and 22 example drafts are frozen. The 90 old search questions and earlier agency samples are regression tests. Record the first failures before correcting either component.
+
+## Lift instructions
+
+Test unused operators. Keep outages separate from wayfinding guides and government descriptions of contingency routes. For a notice or passage, count each distinct equipment ID explicitly offered as a passenger alternative or a step in the detour. Exclude ordinary routes explicitly displaced by the outage, staff-only access, maintenance, exits, addresses and landmarks. Include listed alternatives even if one is enough. Never infer an ID from directions alone. Keep numerical segments distinct, so 1-13 and 113 cannot collide. Score plain text without metadata. Record links and content digests without republishing sources.
+
+Use the [existing precision and recall rules](precision-plan.md). Report extra and missed links, exact sets, and prior correct links lost. Preserve the denominator for negative examples. These are small targeted samples labeled by AI. A whole new network with no numbered alternatives measures false alarms alone. The Perth material was seen during discovery and is a development stress test. Distinguish it from independent samples.
+
+## Finding relevant draft sentences
+
+Commission 30 new synthetic questions with independent labels, 18 answerable and 12 controls. SHA-256 of the LF-normalized input is `df1dc051e8ac513fd02817e6044efd890875d10b896cf0ebf12deb132689ffad`. Keep the answer key out of the Pinecone request. Preserve the rankings. Check for exact repeats against the 90 earlier prompts. Compare the raw first two lines and the frozen two-line selector on the same station-specific results. Count relevant lines, extras, misses, questions with at least one correct result and controls with spurious suggestions. Check individual links lost even when aggregate recall improves. Preserve full rankings in all cases. Questions about the same drafts test paraphrase transfer only.
+
+## Human evidence
+
+Only actual volunteer responses count. A bot reply or a visit cannot establish that a person completed an exercise. The six Boston notices measure reading agreement and usability, separately from operator transfer and search relevance. Keep all codes, usernames and individual answers out of the repository.

@@ -1,17 +1,20 @@
-# Next test outside the development material
+# Cross-agency check and search changes
 
-The [December 28 release](https://github.com/SaiManas2106/detour-loop/commit/70aa06e7ada58f3a3a05192b4751f8925d785f79) is the baseline. Its reader, selector and 22 example drafts are frozen. The 90 old search questions and earlier agency samples are regression tests. Record the first failures before correcting either component.
+Freeze the reader and comparator at [d4abe16](https://github.com/SaiManas2106/detour-loop/commit/d4abe166e891faa5602fda4541ce552472737315). No new agency predictions have been run. Boston and New York are already known. Source discovery has identified some potential examples, so record which records were used to design changes. Treat the first score from each previously unused source as the main finding.
 
-## Lift instructions
+## Reference detection
 
-Test unused operators. Keep outages separate from wayfinding guides and government descriptions of contingency routes. For a notice or passage, count each distinct equipment ID explicitly offered as a passenger alternative or a step in the detour. Exclude ordinary routes explicitly displaced by the outage, staff-only access, maintenance, exits, addresses and landmarks. Include listed alternatives even if one is enough. Never infer an ID from directions alone. Keep numerical segments distinct, so 1-13 and 113 cannot collide. Score plain text without metadata. Record links and content digests without republishing sources.
+- Include original English agency directions and controls, keeping the complete notice when available. Preserve source, scope and label provenance. Remove duplicate wording. Do not copy restricted feed contents into Git. If only a snippet can be used, report that distinction.
+- Only supply notice text and, where provided by the source, the affected lift ID. Compare unique other numbered lifts recommended for any passenger. Exclude outages, location references, unnumbered recommendations, non-lift numbers and directions requiring future restoration. Separate regular wayfinding from outage alternatives. If an agency has only controls it can measure false flags, never recall.
+- Before running each batch, fix its sample and AI-assisted labels. Where volume permits, keep an additional group of locations out of development until the next version is fixed. Include failures, earlier and current predictions, precision, recall and actual denominators. Do not count follow-up corrections on known text as independent. Check source spans, the browser implementation and every existing regression set.
+- Target at least 95% observed precision, no reduction in recall or loss of previously correct links on the same samples. Show uncertainty for small samples. No claim about operational safety or accuracy in a different population.
 
-Use the [existing precision and recall rules](precision-plan.md). Report extra and missed links, exact sets, and prior correct links lost. Preserve the denominator for negative examples. These are small targeted samples labeled by AI. A whole new network with no numbered alternatives measures false alarms alone. The Perth material was seen during discovery and is a development stress test. Distinguish it from independent samples.
+## Draft retrieval
 
-## Finding relevant draft sentences
+Retain the original hybrid rankings, including unsupported answers, on both collections of 20 questions. Revise the candidate selection for editor lookup using only query text, draft text and Pinecone results. No question IDs, station-specific overrides or labels. Do not alter the historic hold logic or make search responsible for clearance.
 
-Commission 30 new synthetic questions with independent labels, 18 answerable and 12 controls. SHA-256 of the LF-normalized input is `df1dc051e8ac513fd02817e6044efd890875d10b896cf0ebf12deb132689ffad`. Keep the answer key out of the Pinecone request. Preserve the rankings. Check for exact repeats against the 90 earlier prompts. Compare the raw first two lines and the frozen two-line selector on the same station-specific results. Count relevant lines, extras, misses, questions with at least one correct result and controls with spurious suggestions. Check individual links lost even when aggregate recall improves. Preserve full rankings in all cases. Questions about the same drafts test paraphrase transfer only.
+Evaluate on an additional 30 questions written independently from the drafts without access to rankings or filter logic. No tuning on this set before scoring. Run the new questions through the actual private Pinecone connector. Compare the raw first two lines and at most two refined suggestions on identical hits. Report the number of answerable questions with a relevant result, unsupported questions with any result and the exact number of correct, extra and missed lines. Seek fewer unsupported suggestions without losing a successful question or relevant line. These questions are synthetic, separate from transfer to a new agency.
 
-## Human evidence
+## Voluntary testing
 
-Only actual volunteer responses count. A bot reply or a visit cannot establish that a person completed an exercise. The six Boston notices measure reading agreement and usability, separately from operator transfer and search relevance. Keep all codes, usernames and individual answers out of the repository.
+A short public reading exercise measures interpretation and friction separately from the reader evaluation. It shows no software suggestions or reference answers. A response requires a voluntary private message. Do not publish individual replies, handles or response codes. A small convenience sample does not establish operational value.

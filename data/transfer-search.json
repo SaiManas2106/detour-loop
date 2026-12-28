@@ -1,0 +1,212 @@
+[
+  {
+    "id": "d01",
+    "station": "assembly",
+    "query": "People are worried about getting on the wrong train. Where should they look to see where it's headed?",
+    "expected": ["a02"],
+    "reason": "The destination check directs riders to the front of the train."
+  },
+  {
+    "id": "d02",
+    "station": "wonderland",
+    "query": "Which floor of the parking structure does the lift open onto?",
+    "expected": [],
+    "reason": "The garage instruction names a lift without specifying a floor."
+  },
+  {
+    "id": "d03",
+    "station": "chinatown",
+    "query": "I'm editing the exit panel. Pull both the way out at the other station downtown and the way off the Oak Grove platform.",
+    "expected": ["c01", "c03"],
+    "reason": "Downtown Crossing has the Franklin Street exit. The separate platform departure uses 891."
+  },
+  {
+    "id": "d04",
+    "station": "maverick",
+    "query": "For the header and first step, which subway line is affected and which entrance avoids stairs?",
+    "expected": ["m01", "m02"],
+    "reason": "The line is identified as Blue and the accessible entry is Lewis Courtyard."
+  },
+  {
+    "id": "d05",
+    "station": "quincy-adams",
+    "query": "How many minutes should we add to the normal journey estimate?",
+    "expected": [],
+    "reason": "The time advisory provides no quantity in minutes."
+  },
+  {
+    "id": "d06",
+    "station": "chinatown",
+    "query": "Someone wants to know the hours for the Essex Street elevator. Can we give an opening time?",
+    "expected": [],
+    "reason": "The boarding instruction locates the equipment without providing operating hours."
+  },
+  {
+    "id": "d07",
+    "station": "wonderland",
+    "query": "I have two arrows to label, one to the car park and one to the main lobby. Which lift goes with each arrow?",
+    "expected": ["w01", "w03"],
+    "reason": "The garage and lobby have distinct numbered directions. The unnamed destination of the spare option cannot be assigned to either arrow."
+  },
+  {
+    "id": "d08",
+    "station": "assembly",
+    "query": "For people coming in, separate the lift instructions for the two sides of the fare gates.",
+    "expected": ["a03", "a04"],
+    "reason": "One direction concerns the unpaid lobby for boarding and the other concerns entry via the paid lobby."
+  },
+  {
+    "id": "d09",
+    "station": "maverick",
+    "query": "Which bus routes stop outside the exit served by 965?",
+    "expected": [],
+    "reason": "The exit points to a busway. No bus routes are listed."
+  },
+  {
+    "id": "d10",
+    "station": "quincy-adams",
+    "query": "I need the parking directions in both directions, out to the cars and back into the station lobby.",
+    "expected": ["q01", "q03"],
+    "reason": "The first instruction goes to parking. The other goes from the garage lift to the lobby."
+  },
+  {
+    "id": "d11",
+    "station": "wonderland",
+    "query": "Can the alternate elevator accommodate two wheelchairs at once?",
+    "expected": [],
+    "reason": "The alternate equipment is listed without any capacity information."
+  },
+  {
+    "id": "d12",
+    "station": "maverick",
+    "query": "Which end of the boarding area leads to the courtyard elevator, and what part of the platform must stay unobstructed?",
+    "expected": ["m04", "m05"],
+    "reason": "The connection is at the east end and the safety reminder covers the platform edge."
+  },
+  {
+    "id": "d13",
+    "station": "chinatown",
+    "query": "Where will someone find lift 922, and is that instruction for getting on or getting off?",
+    "expected": ["c02"],
+    "reason": "The instruction gives both the street and the boarding purpose of 922."
+  },
+  {
+    "id": "d14",
+    "station": "assembly",
+    "query": "On the south end entry route, which floor should passengers select inside the lift?",
+    "expected": [],
+    "reason": "The lobby is named, but the floor selection is unspecified."
+  },
+  {
+    "id": "d15",
+    "station": "quincy-adams",
+    "query": "For the trip planning box, pull the scheduling advice and the payment option at the ticket kiosks.",
+    "expected": ["q02", "q04"],
+    "reason": "The draft advises allowing extra time and confirms card acceptance at the machines."
+  },
+  {
+    "id": "d16",
+    "station": "assembly",
+    "query": "A passenger is already on the platform and wants to get out. Which street name identifies the lift we recommend?",
+    "expected": ["a01"],
+    "reason": "The exit from the platform identifies the lift by Revolution Drive."
+  },
+  {
+    "id": "d17",
+    "station": "chinatown",
+    "query": "How often do the connecting trains run at the transfer point on the way home?",
+    "expected": [],
+    "reason": "The return transfer names a station without train frequencies."
+  },
+  {
+    "id": "d18",
+    "station": "maverick",
+    "query": "I'm answering two rider questions. Who can help with ticket prices, and which lift takes me out to the buses?",
+    "expected": ["m03", "m06"],
+    "reason": "The customer service desk offers fare help and elevator 965 leads out to the busway."
+  },
+  {
+    "id": "d19",
+    "station": "wonderland",
+    "query": "We're adding a note for the backup option. Which elevator is explicitly offered as the fallback?",
+    "expected": ["w02"],
+    "reason": "Only 702 is identified as an alternative."
+  },
+  {
+    "id": "d20",
+    "station": "quincy-adams",
+    "query": "Do the ticket machines let a rider tap a phone to pay?",
+    "expected": [],
+    "reason": "The payment note confirms card acceptance only. Mobile payment support is unknown."
+  },
+  {
+    "id": "d21",
+    "station": "chinatown",
+    "query": "The return journey needs a change of trains. What stop goes on that part of the map?",
+    "expected": ["c04"],
+    "reason": "The return instruction places the transfer at Tufts Medical Center."
+  },
+  {
+    "id": "d22",
+    "station": "assembly",
+    "query": "Which train car lines up with the lift to Revolution Drive?",
+    "expected": [],
+    "reason": "The platform exit and the destination check give no car alignment information."
+  },
+  {
+    "id": "d23",
+    "station": "wonderland",
+    "query": "Send me both items for the parking section, the way to get there by lift and the instruction about blocking access.",
+    "expected": ["w01", "w04"],
+    "reason": "Elevator 703 serves the garage and the garage entrance must stay clear."
+  },
+  {
+    "id": "d24",
+    "station": "maverick",
+    "query": "Can someone get help with their fare at the service desk after the last train?",
+    "expected": [],
+    "reason": "Fare assistance is listed without a schedule or a promise of late service."
+  },
+  {
+    "id": "d25",
+    "station": "quincy-adams",
+    "query": "If a passenger is working out when to leave, what advice can we give about how long to set aside?",
+    "expected": ["q02"],
+    "reason": "The trip advice is to budget extra time. This question asks for advice without requiring a number."
+  },
+  {
+    "id": "d26",
+    "station": "chinatown",
+    "query": "I need to match 891 to a platform on our diagram. What direction is that platform for?",
+    "expected": ["c03"],
+    "reason": "The departure using 891 explicitly names the Oak Grove platform."
+  },
+  {
+    "id": "d27",
+    "station": "wonderland",
+    "query": "Which door of the main lobby is closest to the elevator from the station?",
+    "expected": [],
+    "reason": "The main lobby direction gives no door location or proximity information."
+  },
+  {
+    "id": "d28",
+    "station": "assembly",
+    "query": "Which end do we tell people to enter from if they need the elevator for the paid side?",
+    "expected": ["a04"],
+    "reason": "The paid lobby entry direction gives the south end."
+  },
+  {
+    "id": "d29",
+    "station": "quincy-adams",
+    "query": "Can we tell drivers to pay for parking at the station fare machines?",
+    "expected": [],
+    "reason": "The garage routes and card acceptance note do not establish that the fare machines take parking payments."
+  },
+  {
+    "id": "d30",
+    "station": "maverick",
+    "query": "We're keeping a short safety reminder for riders waiting for a train. What needs to be kept free of obstructions?",
+    "expected": ["m04"],
+    "reason": "The request to keep the edge clear is the platform safety reminder."
+  }
+]
