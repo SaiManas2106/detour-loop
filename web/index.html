@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detour Loop · Accessibility desk</title>
+  <link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/desk.css">
+  <script defer src="/desk.js"></script>
+</head>
+<body>
+<a class="skip" href="#review">Skip to review</a>
+<header><div class="top bound">
+  <div class="brand"><img src="/mark.svg" width="36" height="36" alt="">Detour Loop</div>
+  <nav aria-label="Workspace"><button id="reviewTab" aria-current="page">Review desk</button><button id="reportTab">Evidence &amp; tests</button></nav>
+  <span class="mode" id="mode">Checking…</span>
+</div></header>
+<main class="bound" id="review" tabindex="-1">
+  <div id="fault" role="alert" hidden></div>
+  <section id="workspace">
+    <div class="lead">
+      <div><div class="upper" id="observation">Boston &nbsp;/&nbsp; Accessibility bulletin</div>
+        <div class="heading"><h1 id="station">Maverick</h1><span id="line" class="transit"></span></div>
+      </div>
+      <label class="picker"><span class="upper">Historical incident</span><select id="cases" aria-label="Historical incident"></select></label>
+    </div>
+    <section class="track" aria-label="Replay historical revisions">
+      <button id="play" class="primary" aria-label="Replay timeline"></button>
+      <div id="times" role="group" aria-label="Observed times in Boston"></div>
+      <div class="steps"><button id="prev" title="Previous observation" aria-label="Previous observation">←</button><button id="next" title="Next observation" aria-label="Next observation">→</button></div>
+    </section>
+    <div class="grid">
+      <div class="analysis">
+        <section id="map" aria-label="Advisory references"></section>
+        <section aria-labelledby="evidenceTitle" id="sources"><div class="row"><h2 id="evidenceTitle">Source notices</h2><span class="mini">MassDOT · LAMP</span></div><div id="evidence"></div></section>
+      </div>
+      <aside class="card" aria-label="Editorial actions">
+        <div class="upper flex"><span class="led"></span>Agent decision</div>
+        <div id="action" aria-live="polite" aria-atomic="true"></div>
+        <div class="rule"></div>
+        <div class="row"><h2>Bulletin draft</h2><button id="edit" class="link">Try your text</button></div>
+        <div class="mini" id="explain">Illustrative copy · Select a sentence for evidence.</div>
+        <form hidden id="scratch"><label for="draftInput">Check against this observation</label><textarea maxlength="1600" rows="4" id="draftInput" required></textarea><p class="mini">Use public text. No server storage or external search of your text. Export includes it.</p><button class="primary">Check draft</button></form>
+        <div id="drafts"></div>
+        <div id="agent"></div>
+        <div class="actions"><button id="check" class="primary">Mark reviewed</button><button id="save" class="plain">Export review</button></div>
+        <p id="ack" class="mini"></p>
+      </aside>
+    </div>
+    <div class="footnote" id="history"></div>
+  </section>
+  <section id="report" hidden></section>
+</main>
+<footer class="bound"><div><strong>Historical replay only.</strong> No live travel guidance or guarantee of availability. Decisions stay private.</div>
+<div>Data provided by <a href="https://performancedata.mbta.com/" target="_blank" rel="noopener">MassDOT via MBTA LAMP ↗</a>. Independent project.</div></footer>
+</body></html>
