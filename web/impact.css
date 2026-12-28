@@ -103,3 +103,36 @@
 #noticeResult mark.map{background:#ebdafa;color:#4f2d74}
 #noticeDraft{font-size:15px;margin-top:3px}
 @media(max-width:790px){.exitTop,.exitRows{grid-template-columns:minmax(0,1fr)}#exitProof{padding:16px}.exitTop select{max-width:100%}}
+
+#watchJump{margin:9px 16px 0 0;padding-left:0}
+#watchProof{background:white;border:1px solid var(--line);border-radius:16px;margin-top:22px;padding:22px;overflow-wrap:anywhere}
+#watchProof .upper{color:var(--teal)}
+#watchProof a{color:var(--blue);font-size:14px;text-underline-offset:3px}
+#watchProof p{color:var(--sub);margin:5px 0 0}
+#watchProof h2{margin:0}
+.watchTop,.watchRow,#watchCounts{display:flex;align-items:center;justify-content:space-between;gap:8px 18px;flex-wrap:wrap}
+.watchTop{margin-top:5px}
+.watchTop label{font-size:14px;font-weight:650;display:flex;align-items:center;gap:8px;cursor:pointer}
+.watchTop input{width:18px;height:18px;accent-color:var(--teal);margin:0}
+#watchCounts{background:#102e41;color:white;margin:16px 0 12px;padding:13px 18px;border-radius:10px}
+#watchCounts strong{font-size:18px}
+#watchCounts span{font-size:14px;color:#d4e5e9}
+#watchFlags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.watchFlag,.watchOff{background:#f1f5f6;border-radius:12px;padding:16px 18px}
+.watchRow strong{font-size:17px}
+.watchFlag.different{background:#fff5e7}
+.watchStates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0;padding:12px 0;border-block:1px solid #16304226}
+.watchStates small{display:block;color:#465964;font-size:13px}
+.watchReason{color:#134955}
+.different .watchReason{color:#873607}
+#watchProof article p,#watchProof details p{font-size:14px}
+.watchOff{align-content:center;border:1px dashed #a3b6c1;background:white}
+#watchGaps{margin-top:12px;padding:0 16px}
+#watchGaps[open]{padding-bottom:14px}
+#watchGaps summary:after{content:"+";font:20px var(--mono)}
+#watchGaps[open] summary:after{content:"−"}
+#watchGaps summary{padding:12px 0;display:flex;justify-content:space-between;align-items:center;gap:14px;cursor:pointer;font-size:15px;color:var(--blue);font-weight:650}
+#watchList .watchRow{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+#watchProof .watchNote{font-size:13px;margin-top:12px}
+#watchProof .watchNote a{font-size:inherit}
+@media(max-width:790px){#watchProof{padding:16px}#watchFlags{grid-template-columns:minmax(0,1fr)}.watchFlag,.watchOff,#watchCounts{padding:13px}.watchStates{gap:8px;font-size:14px}.watchRow strong{font-size:16px}.watchTop label{min-height:36px}}

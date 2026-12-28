@@ -52,6 +52,39 @@ function exitVerdict(c){
    };
    render();
  }
+ function showWatch(study){
+   const compare=$('#compareSnapshots');
+   const guide=r=>`<a href="https://www.dpp.cz${esc(r.path)}" target="_blank" rel="noopener noreferrer" aria-label="Open DPP guide for ${esc(r.station)} in a new tab">Station guide ↗</a>`;
+   const labels={listed:'In service',out:'Out of service',mixed:'Mixed entries'};
+   const state=(key,value)=>`<div><small>${key}</small><b>${labels[value]||'Unknown'}</b></div>`;
+   const action={
+     disagree:['Reports differ','Hold the instruction. Ask DPP which report applies before reusing this lift number.'],
+     unavailable:['Both reported an outage','Keep the reference on hold. Check for an update before reusing it.'],
+     incomplete:['Incomplete record','Check the full station guide and ask DPP for the missing information.']
+   };
+   const update=()=>{
+      const both=compare.checked;
+      const {flags,gaps,pages}=both?study.comparison:study.single;
+      $('#watchCounts').innerHTML=`<strong>${pages} of ${study.guides} guides to check</strong><span>${flags.length} status ${flags.length===1?'flag':'flags'} · ${gaps.length} guides with unmatched numbers</span>`;
+      $('#watchFlags').innerHTML=flags.slice().sort((a,b)=>Number(b.reason==='disagree')-Number(a.reason==='disagree')).map(r=>{
+        const [title,advice]=!both&&r.reason==='unavailable'?['Reported outage','Check for an update before reusing this reference.']:action[r.reason];
+        return `<article class="watchFlag ${r.reason==='disagree'?'different':''}">
+          <div class="watchRow"><strong>${esc(r.station)} · Lift ${esc(r.id)}</strong>${guide(r)}</div>
+          <div class="watchStates">${state('Direct capture',r.direct)}${both?state('Search index',r.indexed):''}</div>
+          <b class="watchReason">${title}</b><p>${r.matched?advice:'No exact match. Check the entire guide.'}</p>
+        </article>`;
+      }).join('')+(!both?`<div class="watchOff"><strong>One capture only</strong><p>Turn on the comparison to see whether another capture raises a question.</p></div>`:'');
+      $('#watchGaps summary').textContent='Inspect '+gaps.reduce((n,r)=>n+r.ids.length,0)+' unmatched lift numbers across '+gaps.length+' guides';
+      $('#watchList').innerHTML=gaps.map(r=>`<div class="watchRow"><div><strong>${esc(r.station)}</strong>
+        <p>In the guide only <b>${r.ids.map(esc).join(', ')}</b> · In the index ${r.inventory.map(esc).join(', ')||'none'}</p></div>${guide(r)}</div>`).join('');
+   };
+   compare.onchange=update;
+   $('#watchJump').onclick=()=>{
+      $('#watchHeading').focus({preventScroll:true});
+      $('#watchProof').scrollIntoView({block:'center'});
+   };
+   update();
+ }
  function show(studies,chosen){
    const {Boston:boston,"New York":ny}=studies.reader_retests;
    const data=studies.impact;
@@ -71,6 +104,7 @@ function exitVerdict(c){
      <div class="upper">Editorial workload · ${data.cases.length} stations</div>
      <h1 id="impactTitle" tabindex="-1">Which lines need a second look?</h1>
      <p>Compare the first review list against the same ${total} sample sentences. Then check exactly what each method missed.</p>
+     <button id="watchJump" class="link">Compare Prague reports →</button>
      <button id="exitJump" class="link">Check an omitted exit →</button>
      <button id="archiveJump" class="link">See a real example from Dortmund →</button></div>
      <label class="picker"><span class="upper">Review method</span><select id="queueMethod">${Object.entries(methods).map(([k,[v]])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
@@ -93,6 +127,21 @@ function exitVerdict(c){
     <ul id="queueLines"></ul>
     <button class="link" id="queueGo">Open this incident →</button>
    </section></div>
+   <section id="watchProof" aria-labelledby="watchHeading">
+    <div class="upper">Prague · DPP · historical records</div>
+    <div class="watchTop">
+     <h2 id="watchHeading" tabindex="-1">Which reports need a second check?</h2>
+     <label><input id="compareSnapshots" type="checkbox" checked> Compare both captures</label>
+    </div>
+    <p>Before reusing lift directions, compare two saved views of the same status page. The order of events is unknown.</p>
+    <div id="watchCounts" role="status" aria-atomic="true"></div>
+    <div id="watchFlags"></div>
+    <details id="watchGaps"><summary></summary>
+     <p>These numbers appear in station guides but have no matching lift row in the saved index. Verify their scope with DPP. Absence alone says nothing about service.</p>
+     <div id="watchList"></div>
+    </details>
+    <p class="watchNote">The <a href="https://www.dpp.cz/cestovani/bezbarierove-cestovani/stav-vytahu-a-plosin" target="_blank" rel="noopener noreferrer">operator index</a> and guides can change. Matching by station finds the status flags. The reader also finds lift numbers missing from the index. Verify current conditions before publishing.</p>
+   </section>
    <section id="exitProof" aria-labelledby="exitHeading">
     <div class="upper">Sapporo · March 2026 · historical bulletin</div>
     <div class="exitTop"><h2 id="exitHeading" tabindex="-1">Which exit did the draft leave out?</h2>
@@ -168,6 +217,7 @@ function exitVerdict(c){
       $('#exitProof').scrollIntoView({block:'center'});
    };
    compareCopy();
+   showWatch(studies.station_watch);
    showArchive(studies.archive_example);
    $('#queueStation').value=who.station;
    const update=()=>{
