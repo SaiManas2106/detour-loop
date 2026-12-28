@@ -7,6 +7,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+import layout_reader
 import group_reader
 import structured_reader
 import mention_model
@@ -23,7 +24,7 @@ def read(text, method):
         raise ValueError("Provide one nonempty notice up to 16,000 characters.")
     started = time.monotonic()
     evidence = {}
-    extractors = {"structured": structured_reader.contextualize, "groups": group_reader.contextualize,
+    extractors = {"layout": layout_reader.contextualize, "structured": structured_reader.contextualize, "groups": group_reader.contextualize,
                   "mention-llama": mentions, "mention-linear": mentions}
     if method in extractors:
         groups = list(extractors[method](text))
@@ -33,8 +34,9 @@ def read(text, method):
     else:
         for code, (start, end), _ in fit.events(text, EXPANDED):
             evidence.setdefault(code, []).append([start, end])
-    if method == "groups":
-        result = group_reader.predict(text, group_reader.load())
+    if method in ("layout", "groups"):
+        reader = layout_reader if method == "layout" else group_reader
+        result = reader.predict(text, reader.load())
         detail, failed = result["scores"], False
     elif method == "structured":
         result = structured_reader.predict(text, structured_reader.load())
@@ -68,7 +70,7 @@ def read(text, method):
                 offsets="Unicode code points, zero based, end exclusive",
                 elapsed_ms=round((time.monotonic() - started) * 1000),
                 review="Check the original notice. No output confirms a working lift or an accessible route.")
-    if method == "groups":
+    if method in ("layout", "groups"):
         report["source_forms"] = {key: text[a:b] for key, (a, b) in result["evidence"].items()}
         report["range_warning"] = "Read grouped labels in context. No individual members inferred."
     return report
@@ -76,7 +78,7 @@ def read(text, method):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=["linear", "llama", "mention-linear", "mention-llama", "structured", "groups"], required=True)
+    parser.add_argument("--model", choices=["linear", "llama", "mention-linear", "mention-llama", "structured", "groups", "layout"], required=True)
     args = parser.parse_args()
     try:
         text = sys.stdin.buffer.read(64004).decode("utf-8-sig")
