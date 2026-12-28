@@ -88,6 +88,8 @@ def main():
         ("group training", [*PYTHON, "tools/train_groups.py"]),
         ("agency comparison", [*PYTHON, "tools/agency_transfer.py"]),
         ("tables on new publishers", [*PYTHON, "tools/structured_transfer.py"]),
+        ("layout training", [*PYTHON, "tools/train_layout.py"]),
+        ("layout transfer", [*PYTHON, "tools/layout_transfer.py"]),
         ("group transfer", [*PYTHON, "tools/group_transfer.py"]),
         ("known outage regression", [*PYTHON, "tools/group_transfer.py", "--retest"]),
         ("outage development", [*PYTHON, "tools/outage_development.py"]),

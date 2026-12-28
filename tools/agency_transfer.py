@@ -33,7 +33,8 @@ def score(rows, methods):
         if key in LLAMA:
             m["failures"] = sum("FAILED" in (r["votes"] if key == "mention_llama"
                                             else r["prior"].values()) for r in rows)
-        baselines = {"groups": LINEAR, "structured": LINEAR[:2], "mention_linear": ("linear",),
+        baselines = {"layout": (*LINEAR, "groups"), "groups": LINEAR,
+                     "structured": LINEAR[:2], "mention_linear": ("linear",),
                      "mention_llama": ("llama",)}.get(key)
         if baselines:
             lost = {}
