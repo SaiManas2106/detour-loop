@@ -12,6 +12,11 @@ DATA = Path(__file__).resolve().parents[1]/"data"
 # This map is evaluation metadata only. The reader never sees it.
 FAMILIES = (
     ("DMRC","Delhi Metro","Delhi Metro Rail Corporation","Delhi Metro Rail Corporation Limited"),
+    ("Renfe","Renfe Viajeros","Renfe Cercanías"),
+    ("SNCF","SNCF Voyageurs","Société nationale des chemins de fer français"),
+    ("SEPTA","Southeastern Pennsylvania Transportation Authority"),
+    ("BART","Bay Area Rapid Transit","San Francisco Bay Area Rapid Transit District"),
+    ("ETS","Edmonton Transit Service","Edmonton Transit System"),
     ("MTA","NYCT","New York City Transit","MTA New York City Transit"),
     ("Sound Transit","Sound Transit (ST Live archive)"),
     ("MBTA","Massachusetts Bay Transportation Authority"),
@@ -149,6 +154,10 @@ def main():
     args=parser.parse_args()
     prior,rows=audit()
     if args.batch:
+        import sys
+        sys.path.insert(0,str(DATA.parent))
+        from tools import feed_audit
+        prior,_=feed_audit.audit()
         rows=screen_batch(prior,json.loads(args.batch.read_bytes()))
     for r in rows:
         print(r["id"],r["operator"],", ".join(r["review"]) or "check provenance manually")
