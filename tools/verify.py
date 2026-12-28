@@ -78,6 +78,7 @@ def main():
         ("real notices", [*PYTHON, "tools/agency_eval.py"]),
         ("real regressions", [*PYTHON, "tools/agency_eval.py", "--current"]),
         ("whole notices", [*PYTHON, "tools/full_notices.py"]),
+        ("cross-agency", [*PYTHON, "tools/cross_agency.py"]),
         ("editor exercise", [*PYTHON, "tools/editor_trial.py"]),
         ("blind review", [*PYTHON, "tools/human_review.py", "build"]),
         ("volunteer pilot", [*PYTHON, "tools/build_volunteer.py"]),
