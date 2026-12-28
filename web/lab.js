@@ -31,7 +31,8 @@ const examples=[
   ['A warning and an alternative',[['563','Do not use lift 564. Take lift 565 instead.'],['564','Take lift 563 to leave the platform.']]],
   ['EL codes and a warning',[['EL018','Take EL-071X or EL 022 to reach the concourse.'],['EL071X','Do not use EL018. Follow the signs to the ramp.'],['EL022','Use the shuttle outside the station.']]],
   ['Uncertain timing',[['612','To board, use lift 613.'],['613','To exit, take lift 612.','open']]],
-  ['An earlier mistake at the bell',[['EL51X','To use the temporary accessible entrance, ring the bell between lifts EL51Y and EL51Z.'],['EL51Y','A shuttle is available.'],['EL51Z','Use the shuttle outside.']]]
+  ['An earlier mistake at the bell',[['EL51X','To use the temporary accessible entrance, ring the bell between lifts EL51Y and EL51Z.'],['EL51Y','A shuttle is available.'],['EL51Z','Use the shuttle outside.']]],
+  ['Garage alternatives and an exit',[['S02','To exit, take the garage elevators (G1 or G2) to Exit B1.'],['G1','Use elevator S02 to reach the concourse.'],['B1','The platform ramp is on the other side.']]]
 ];
 let examplesById={},labOrigin,labInitial,studyData;
 const cleanNotice=n=>({lift:n.lift,text:(n.text||'').replace(/\r\n?/g,'\n'),state:n.state,
@@ -84,7 +85,7 @@ function resetLab(id){
   labOrigin=examplesById[id];
   $('#labCases').value=id;
   $('#labContext').textContent=(labOrigin.at?'Archive copy · '+stamp(labOrigin.at)+' Boston time':'Invented example')+
-      ' · Use English and lift IDs such as 402 or EL071X.';
+      ' · Use English and lift IDs such as 402, G1 or EL071X.';
   if(id==='demo4')$('#labContext').textContent='Test ride-048 · Two invented outages added. The lift IDs locate a bell. Select both under Review detected IDs to recreate the earlier error.';
   writeForms(labOrigin.notices);
   labInitial=readForms();

@@ -26,7 +26,9 @@
         end+=tail[0].length;
         group.push([tail[1],end-tail[1].length]);
       }
-      const left=text.slice(0,match.index), suffix=text.slice(end);
+      const left=text.slice(0,match.index);
+      const suffix=text.slice(match.index,end).includes('(')
+        ?text.slice(end).replace(rx.closeCode,' '):text.slice(end);
       const clause=left.split(rx.boundary).pop();
       let sentence=left.split(/[.!?;\n]/).pop()+text.slice(match.index,end)+suffix.split(/[.!?;\n]/)[0];
       if (!literal) {

@@ -8,6 +8,23 @@ from language import references
 
 
 class PassengerReaderTests(unittest.TestCase):
+    def test_equipment_letters_require_context_and_preserve_offsets(self):
+        for text,expected in [
+            ("To board, take garage elevators (G1 or G2) at Exit B1.",["G1","G2"]),
+            ("Go to elevator S02 then use lift A-3.",["S02","A3"]),
+            ("Lift (P1 or P2) is unavailable. Use the ramp.",[]),
+            ("Use the lift at exit D2 for bus R2.",[]),
+            ("Do not use elevator S1. Take elevator S01.",["S01"]),
+            ("Go to Gate A1 or B2. Board the 2 Line.",[]),
+            ("Take elevator G1 or G2, not the escalator.",["G1","G2"]),
+            ("Elevators G1 and G2 are both out of service.",[]),
+            ("Take lift P01 and follow signs to exit P1.",["P01"]),
+        ]:
+            with self.subTest(text=text):
+                refs=list(references(text))
+                self.assertEqual([x["to"] for x in refs],expected)
+                self.assertEqual([text[x["offset"]:x["offset"]+x["length"]].replace("-","") for x in refs],expected)
+
     def test_instruction_and_landmark_minimal_pairs(self):
         examples=[
             ("Use the lift marked 007 to go down.",["007"]),

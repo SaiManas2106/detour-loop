@@ -167,6 +167,13 @@ for (const [samples,study] of groups) {
   });
 }
 console.log('Reader parity',checked);
+for(const id of ['G1','G-2','S02','A17']) assert(globalThis.DetourAudit.validId(id));
+for(const id of ['G','G 1','Exit B1','Garage 2']) assert(!globalThis.DetourAudit.validId(id));
+const letters=check([notice('G1','Go to elevator S02 at Exit B1.'),
+ notice('S02','Use garage lifts (G1 or G2).'),notice('B1','Follow the ramp.')],'loop');
+assert.deepEqual(letters.unverified,['G2']);
+assert.equal(letters.conflicts.length,2);
+assert.deepEqual([...globalThis.DetourAudit.references('Elevator (S1) is unavailable.')],[]);
 const tagged=[notice('EL-101','Use EL 102X.'),notice('EL102X','Do not use EL-101.')];
 const auto=inspect(tagged,now);
 assert.equal(auto.status,'conflict');

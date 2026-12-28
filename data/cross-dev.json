@@ -1,0 +1,317 @@
+{
+  "batch": "dev",
+  "hashes": [
+    "244bbe1d8b48ad288de3a2eee55b0275045307a6bfdee4346220626a198cc253",
+    "913b440214700d1b19c3f12544063baea31a56dcc6df7473b5d5132d714d480c"
+  ],
+  "summary": {
+    "cases": 20,
+    "stations": 9,
+    "positives": 9,
+    "positive_stations": 2,
+    "lost": {},
+    "metrics": {
+      "baseline": {
+        "exact": 16,
+        "tp": 13,
+        "fp": 0,
+        "fn": 7,
+        "precision": 1.0,
+        "recall": 0.65,
+        "false_alerts": 0,
+        "failed_ids": [
+          "21221",
+          "22220",
+          "22529",
+          "23191"
+        ],
+        "precision_interval": [
+          0.771905,
+          1.0
+        ],
+        "recall_interval": [
+          0.432854,
+          0.818808
+        ]
+      },
+      "revised": {
+        "exact": 20,
+        "tp": 20,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_alerts": 0,
+        "failed_ids": [],
+        "precision_interval": [
+          0.838875,
+          1
+        ],
+        "recall_interval": [
+          0.838875,
+          1
+        ]
+      }
+    }
+  },
+  "details": [
+    {
+      "id": "17337",
+      "url": "https://stlive.net/alert/17337",
+      "station": "Kent",
+      "sha256": "e995e8a2cac2b1342e77911b88a3b4a504ee547869db960bc805e482d2035c20",
+      "expected": [
+        "1",
+        "2"
+      ],
+      "baseline": [
+        "1",
+        "2"
+      ],
+      "revised": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "17625",
+      "url": "https://stlive.net/alert/17625",
+      "station": "Shoreline North",
+      "sha256": "77e60ec564a75b7cb45267294b432faa52d52b0dd71b97dd2363ef57a0324cb5",
+      "expected": [
+        "1",
+        "2",
+        "3"
+      ],
+      "baseline": [
+        "1",
+        "2",
+        "3"
+      ],
+      "revised": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "18790",
+      "url": "https://stlive.net/alert/18790",
+      "station": "Kent",
+      "sha256": "9c909aab85d0065e9118f710a099792e452611cb878eaa5f52894031fe0125cb",
+      "expected": [
+        "1",
+        "2"
+      ],
+      "baseline": [
+        "1",
+        "2"
+      ],
+      "revised": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "20415",
+      "url": "https://stlive.net/alert/20415",
+      "station": "Kent",
+      "sha256": "6ae5c48a7b053e202e0970072d697f7fbbbc08152a03c494c0250c142c858baf",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "20577",
+      "url": "https://stlive.net/alert/20577",
+      "station": "Kent",
+      "sha256": "ae1aad304d6a32fb6ce47d7baad1965dc1fd6ab6e2dc71bd77769c56fdbf02a4",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "20861",
+      "url": "https://stlive.net/alert/20861",
+      "station": "Kent",
+      "sha256": "ce56369cd40e17e58d276f429a913db256630d6fd3a5fea267749a29c4660ea3",
+      "expected": [
+        "2"
+      ],
+      "baseline": [
+        "2"
+      ],
+      "revised": [
+        "2"
+      ]
+    },
+    {
+      "id": "21115",
+      "url": "https://stlive.net/alert/21115",
+      "station": "Mountlake Terrace",
+      "sha256": "99734edf8d5484d2523ff5e3d1f50f097a98bdcd4d4b66c228fcd5eaa4d6c128",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "21221",
+      "url": "https://stlive.net/alert/21221",
+      "station": "Shoreline North",
+      "sha256": "6db71e92e6d349206292cd7e2f01c8d7f149647deab119e28782f501c76b32e6",
+      "expected": [
+        "G1",
+        "G2"
+      ],
+      "baseline": [],
+      "revised": [
+        "G1",
+        "G2"
+      ]
+    },
+    {
+      "id": "21340",
+      "url": "https://stlive.net/alert/21340",
+      "station": "Kent Des Moines",
+      "sha256": "bbea34a1de053bf52a0219daf524743431434fd8930c9fc2dd9701e91dcc201f",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "22150",
+      "url": "https://stlive.net/alert/22150",
+      "station": "Lynnwood City Center",
+      "sha256": "248c09eee1f7e861e7f438b3b3f979926d278e3faf0cd4c68d1cfa1f086ec732",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "22220",
+      "url": "https://stlive.net/alert/22220",
+      "station": "Shoreline North",
+      "sha256": "b477838785b24905d5d59c041bddfdb1ed16ff7f07066410f40f337ac9d03141",
+      "expected": [
+        "2",
+        "3",
+        "S02"
+      ],
+      "baseline": [
+        "2",
+        "3"
+      ],
+      "revised": [
+        "2",
+        "3",
+        "S02"
+      ]
+    },
+    {
+      "id": "22529",
+      "url": "https://stlive.net/alert/22529",
+      "station": "Shoreline North",
+      "sha256": "675f584b7db0781fd7a48f126781403f29713296757c1facd71f8df564f56e0e",
+      "expected": [
+        "1",
+        "G1",
+        "G2"
+      ],
+      "baseline": [
+        "1"
+      ],
+      "revised": [
+        "1",
+        "G1",
+        "G2"
+      ]
+    },
+    {
+      "id": "22856",
+      "url": "https://stlive.net/alert/22856",
+      "station": "Shoreline North",
+      "sha256": "e7db443479103c6db955a80a83e91c43a9c2b86c73b54a3dd3ac5b7e3610f64d",
+      "expected": [
+        "2",
+        "3"
+      ],
+      "baseline": [
+        "2",
+        "3"
+      ],
+      "revised": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "22873",
+      "url": "https://stlive.net/alert/22873",
+      "station": "Judkins Park",
+      "sha256": "dffbd3cef9d59511e88f1a82567c1a07ed4e78a54e1151c44709a3ba25811a78",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "22883",
+      "url": "https://stlive.net/alert/22883",
+      "station": "Northgate",
+      "sha256": "7a9a07354544ce505eaaee7ce6b55171177a27438cb1d9ea6db53575f2942960",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "22983",
+      "url": "https://stlive.net/alert/22983",
+      "station": "Westlake",
+      "sha256": "87fa6487949de20add56c139fd683ba1a6ea78a9b02348ecb4e8e8967409a5e5",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "23150",
+      "url": "https://stlive.net/alert/23150",
+      "station": "SeaTac/Airport",
+      "sha256": "305b47ac254e31a839bc17e4f2727b313844ca4e0444037f7e1585a7249211f3",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "23191",
+      "url": "https://stlive.net/alert/23191",
+      "station": "Shoreline North",
+      "sha256": "532f0e4e70037f27d832face1f4e428f101e0059a666a20ee1b121ff785809cb",
+      "expected": [
+        "G1",
+        "G2"
+      ],
+      "baseline": [],
+      "revised": [
+        "G1",
+        "G2"
+      ]
+    },
+    {
+      "id": "23224",
+      "url": "https://stlive.net/alert/23224",
+      "station": "SeaTac/Airport",
+      "sha256": "a01ba43e8a2d660ffaada76b06be4e8e84fb88b023dc796cef7903b52cf607b4",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "23279",
+      "url": "https://stlive.net/alert/23279",
+      "station": "Shoreline North",
+      "sha256": "cf61fdec0da76da2b1efe1de107458c5ef61b83524ffd2362a79097e1c47dc0c",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    }
+  ]
+}

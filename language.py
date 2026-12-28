@@ -42,6 +42,10 @@ def references(text,source='',literal=False,rules=RX):
         left=text[:start]
         clause=rules['boundary'].split(left)[-1]
         suffix=text[end:]
+        # A parenthesized equipment list may be followed by an outage status.
+        # Keep the original token offsets even when ignoring its closing bracket.
+        if 'closeCode' in rules and '(' in text[start:end]:
+            suffix=rules['closeCode'].sub(" ",suffix,count=1)
         sentence=re.split(r'[.!?;\n]',left)[-1]+text[start:end]+re.split(r'[.!?;\n]',suffix)[0]
         # A fresh imperative can supersede an earlier description, but a
         # conditional reopening must still scope over the entire direction.

@@ -1,0 +1,104 @@
+{
+  "batch": "sydney",
+  "hashes": [
+    "4f58de75c3ebe0511fe53ee3d60bf8a7c6c62866c3998c9242fb3f5744dce886"
+  ],
+  "summary": {
+    "cases": 7,
+    "stations": 6,
+    "positives": 0,
+    "positive_stations": 0,
+    "lost": {},
+    "metrics": {
+      "baseline": {
+        "exact": 7,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "false_alerts": 0,
+        "failed_ids": [],
+        "precision_interval": null,
+        "recall_interval": null
+      },
+      "revised": {
+        "exact": 7,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "precision": null,
+        "recall": null,
+        "false_alerts": 0,
+        "failed_ids": [],
+        "precision_interval": null,
+        "recall_interval": null
+      }
+    }
+  },
+  "details": [
+    {
+      "id": "ems-83423",
+      "url": "https://transportnsw.info/alerts/details/ems-83423",
+      "station": "Lidcombe",
+      "sha256": "5274e9200d6a64b4e2aaeeda3c9fcbde9dd4b0f83fb2f9be523cbbd19113208a",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "ems-83799",
+      "url": "https://transportnsw.info/alerts/details/ems-83799",
+      "station": "Macquarie Fields",
+      "sha256": "55d3923823b337cfa20a853a6fa81018c8416fe2e8977cfdc4cf84c29acc5513",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "ems-84095",
+      "url": "https://transportnsw.info/alerts/details/ems-84095",
+      "station": "Panania",
+      "sha256": "c7e8fa0f1865310af0afa4b7d1a1c433d7dc04618d6af05d92ccad88f03ceb14",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "ems-83424",
+      "url": "https://transportnsw.info/alerts/details/ems-83424",
+      "station": "Lidcombe",
+      "sha256": "2a99b560a54d410835235f000c6270b6b5a20794271f4aa64a97f2d3e2e91d17",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "ems-83408",
+      "url": "https://transportnsw.info/alerts/details/ems-83408",
+      "station": "Glenfield",
+      "sha256": "7fd9a362858d1f33cb7228262a47c72f5c3935ccafc0b2ce334c96961ec54b8e",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "ems-83500",
+      "url": "https://transportnsw.info/alerts/details/ems-83500",
+      "station": "Granville",
+      "sha256": "a5ce0fbe165c2154a889312a46cab1e0fce1780781a78cbe7b4801e99a8b2538",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "ems-83536",
+      "url": "https://transportnsw.info/alerts/details/ems-83536",
+      "station": "Ashfield",
+      "sha256": "f8acb5822fea9abab9904bce880d87b403a8d2447b15a4f99bab89a8b759fa98",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    }
+  ]
+}
