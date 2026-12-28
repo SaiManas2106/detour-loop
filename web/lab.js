@@ -255,40 +255,58 @@ $('#addLab').onclick=()=>{
 };
 
 function evidenceView(studies){
-  const {language,forecast}=studies;
-  if(!language||!forecast)return '';
+  const {language,forecast,agency}=studies;
+  if(!language||!forecast||!agency)return '';
   const fresh=language['passenger-eval'];
-  const {tp,fp,fn,precision,recall,exact}=fresh.metrics.upgraded;
-  const percent=n=>(100*n).toFixed(1)+'%';
-  const bands=[['legacy','Original reader'],['literal','Literal ID search'],['upgraded','Previous release']];
-  const cards=[['Exact notices',exact+' / '+fresh.cases,'No extra or missing lift IDs.'],
+  const percent=n=>n==null?'—':(100*n).toFixed(1).replace(/\.0$/,'')+'%';
+  const full=agency['whole-first'],network=agency['network-first'],main=agency['agency-results'];
+  const {tp,fp,fn,precision,recall,exact}=main;
+  const cards=[['Exact matches',exact+' / '+main.cases,'No missing or extra IDs.'],
     ['Precision',percent(precision),fp+' extra links out of '+(tp+fp)+' flagged.'],
-    ['Recall',percent(recall),fn+' missed links out of '+(tp+fn)+' expected.']];
+    ['Recall',percent(recall),fn+' misses out of '+(tp+fn)+' expected.']];
+  const runs=[['215 advisories',main],['12 network notices',network],['57 full notices',full]];
+  function metricsTable(items){
+    return `<table><thead><tr><th>Sample</th><th>Found</th><th>Extra</th><th>Missed</th><th>Precision</th><th>Recall</th></tr></thead><tbody>
+      ${items.map(([name,m])=>`<tr><td>${name}</td><td>${m.tp}</td><td>${m.fp}</td><td>${m.fn}</td><td>${percent(m.precision)}</td><td>${percent(m.recall)}</td></tr>`).join('')}</tbody></table>`;
+  }
   const rows=['2025','2026'].flatMap(y=>['baseline','model'].map(key=>{
     const f=forecast[y],m=f[key];
     return `<tr><td>${y==='2025'?'2025':'Jan–Nov 2026'} · ${key==='model'?'Context':'Timing'}</td>
       <td>${m.auc.toFixed(3)}</td><td>${m.brier.toFixed(5)}</td><td>${m.found} / ${f.events}</td><td>${m.flagged}</td></tr>`;
   })).join('');
-  return `<div class="upper">Earlier blind test · English · Synthetic</div>
-  <h1>What did the earlier reader miss?</h1>
-  <p>Which other lifts does the notice tell riders to use? These are first results from the previous reader on 80 independently AI-written examples. The current reader has since used these for development. Labels have no agency or human validation.</p>
+  return `<div class="upper">Boston · First run on 215 real advisories</div>
+  <h1>Did we find the right lifts?</h1>
+  <p>We checked which other lifts each notice tells passengers to use. The reader found 171 of 173 recommendations, tying the previous version. Two independent AI reviews supplied the labels. Human review is pending.</p>
   <div class="scoreRow">${cards.map(([name,value,note])=>`<div><div class="upper">${name}</div><b>${value}</b><span>${note}</span></div>`).join('')}</div>
   <div class="findings">
-    <article><h2>Exact matches out of ${fresh.cases}</h2>
-      ${bands.map(([key,title])=>`<div class="band"><div class="row"><span>${title}</span><b>${fresh.metrics[key].exact}</b></div>
-        <div><svg height="8" width="100%" aria-hidden="true"><rect width="${percent(fresh.metrics[key].exact/fresh.cases)}" height="8" rx="4"/></svg></div></div>`).join('')}
-      <p>35 of 40 ordinary notices matched exactly, as did 28 of 40 harder cases. Our goals were 95% precision and 90% recall.</p>
+    <article id="firstScores"><h2>Did we reach 95% precision?</h2>
+      ${runs.map(([name,m])=>`<div class="band ${m.precision<.95?'below':'met'}"><div class="row"><span>${name}</span><b>${percent(m.precision)}</b></div>
+        <div><svg height="8" width="100%" aria-hidden="true"><rect width="${percent(m.precision)}" height="8" rx="4"/></svg></div></div>`).join('')}
+      <p>Two of three samples met the target on the first run. On the 12 network notices, we mistakenly flagged a closed lift as an alternative.</p>
     </article>
-    <article><div class="upper">Corrected example · ride-048</div><h2>The lifts are landmarks.</h2>
-      <p>A notice locates a bell between two lifts. The earlier reader flagged both as directions. The new reader leaves both out. Try selecting them to see why this distinction matters.</p>
+    <article><div class="upper">Try a synthetic example</div><h2>A landmark or a direction?</h2>
+      <p>A notice locates a bell between two lifts. An earlier reader treated both as directions. Select both in the editor to recreate those false alarms.</p>
       <button class="primary" data-example="demo4">Explore the correction →</button>
     </article>
   </div>
+  <details class="study" id="agencyStudy">
+    <summary>First results, corrected runs and repeated wording</summary>
+    <div class="studyBody">
+      <p><strong>First tests on real notices.</strong> Each row shows the version frozen before that sample was scored. The first test supplied a source ID. The next two used full text alone. Only two of 93 controls in the first test named another lift that a literal search could pick up.</p>
+      <div class="statbox">${metricsTable(runs)}</div>
+      <p>On 57 full notices, the earlier reader added two extra links. The new reader kept all 16 recommendations and removed both errors. The 95% interval for precision spans 80.6% to 100%. Both gains involved familiar wording.</p>
+      <p><strong>How much was new?</strong> Excluding notices that reused a sentence of 20 letters or more left 22. Both versions found all four recommendations without extras. An advantage on unfamiliar writing is still unproven.</p>
+      <p><strong>After corrections.</strong> These scores use the same notices that helped us fix the reader.</p>
+      <div class="statbox">${metricsTable([['215 advisories',agency['refined-results']],['12 network notices',agency['network-rerun']]])}</div>
+      <p>Historical data provided by MassDOT through MBTA LAMP and V3. Identifying a reference cannot establish whether a lift worked or whether anyone could complete a trip.</p>
+    </div>
+  </details>
   <details class="study" id="languageStudy">
-   <summary>Earlier tests and New York transfer</summary>
+   <summary>Earlier English challenges and New York transfer</summary>
    <div class="studyBody">
-    <p>Only each first score measures new wording. After seeing errors, we used those examples to improve the next reader. The samples differ in difficulty.</p>
+    <p>On 80 synthetic notices the earlier reader matched ${fresh.metrics.upgraded.exact} exactly, with ${percent(fresh.metrics.upgraded.precision)} precision and ${percent(fresh.metrics.upgraded.recall)} recall. We used those errors to revise the rules. The last column shows repeat tests on known wording.</p>
     <div class="statbox"><table><thead><tr><th>Exact messages</th><th>First run</th><th>Rerun</th></tr></thead><tbody>
+    <tr><td>Passenger challenge</td><td>${fresh.metrics.upgraded.exact} / ${fresh.cases}</td><td>${fresh.regression} / ${fresh.cases}</td></tr>
     ${[['english-test','First English challenge'],['english-final','Second English challenge'],['external-test','New York inventory']].map(([key,title])=>{
       const s=language[key];return `<tr><td>${title}</td><td>${s.first.exact} / ${s.cases}</td><td>${s.metrics.upgraded.exact} / ${s.cases}</td></tr>`;
     }).join('')}</tbody></table></div>

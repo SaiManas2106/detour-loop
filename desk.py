@@ -41,6 +41,16 @@ def public_studies():
             studies['language'][key]=dict(cases=sample['cases'],
                 first=totals(prior['metrics']['upgraded']),
                 metrics={k:totals(v) for k,v in sample['metrics'].items()})
+    if (DATA/'whole-first.json').is_file():
+        studies['agency']={}
+        for name in ('agency-results','refined-results','network-first','network-rerun','whole-first'):
+            data=read(name+'.json')
+            group=data['groups']['all'] if 'groups' in data else data['summary']
+            measures=group['metrics']['reader']
+            studies['agency'][name]=dict(cases=group['cases'],
+                **{k:measures[k] for k in ('exact','tp','fp','fn','precision','recall')})
+        synthetic=read('language-regression.json')['sets']['passenger-eval']
+        studies['language']['passenger-eval']['regression']=synthetic['metrics']['upgraded']['exact']
     if (DATA/'forecast.json').is_file():
         studies['forecast']=read('forecast.json')['splits']
     return studies

@@ -92,6 +92,10 @@ class PassengerReaderTests(unittest.TestCase):
         studies=desk.public_studies()
         self.assertNotIn("raw",studies["forecast"])
         evidence=json.dumps(studies["language"])
+        self.assertEqual(studies["agency"]["whole-first"]["cases"],57)
+        self.assertEqual(studies["agency"]["network-first"]["fp"],1)
+        for scores in studies["agency"].values():
+            self.assertEqual(set(scores),{"cases","exact","tp","fp","fn","precision","recall"})
         for field in ("details","references","failed_ids","expected"):
             self.assertNotIn('"'+field+'"',evidence)
         for key in ("external-test","external-dev","passenger-eval","english-final"):
