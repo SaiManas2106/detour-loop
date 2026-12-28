@@ -65,15 +65,34 @@ function exitVerdict(c){
  function showCopy(study){
    const select=$('#copyCase');
    const numbers=ids=>ids.length?'Lift '+ids.map(esc).join(', '):'No lift number';
-   const titles=['Haiderpur Badli Mor · Delhi','Midorigaoka · second phase','Midorigaoka · first phase'];
+   const archive=study.archive;
+   const examples=[...study.examples,...archive.examples];
+   const titles=['Haiderpur Badli Mor · Delhi','Midorigaoka · second phase','Midorigaoka · first phase',
+     ...archive.examples.map(r=>r.title+' · MBTA')];
+   const count=n=>n.toLocaleString('en-US');
+   $('#copyArchive').innerHTML=`
+     <div class="copyResults">
+       <div><small>Previously undecided</small><strong>${count(archive.before)}</strong></div>
+       <div><small>Outage IDs held</small><strong>${count(archive.flagged)} / ${count(archive.inserted)}</strong></div>
+       <div><small>Correct drafts flagged</small><strong>${count(archive.false_flags)} / ${count(archive.controls)}</strong></div>
+     </div>
+     <p class="mini">In a separate 2023–25 Boston test, we put the unavailable lift into each draft as the alternative. The earlier reader deferred ${count(archive.before)} of them. The revised reader held each for review. The test covered ${archive.bodies} distinct descriptions. Correct copies reused ${archive.matched_bodies} labeled descriptions. No human decisions or time savings were measured.</p>`;
    select.innerHTML=titles.map((title,i)=>`<option value="${i}">${esc(title)}</option>`).join('');
    const refresh=()=>{
-     const r=study.examples[+select.value];
-     $('#copySource').innerHTML=`<small>Source summary · ${+select.value?'Facility notice':'News report'}</small>
+     const r=examples[+select.value];
+     $('#copyOriginal').hidden=!!r.alert;
+     $('#copyArchive').hidden=!r.alert;
+     $('#copySource').innerHTML=r.alert?`<small>MassDOT · alert ${esc(r.alert)}</small>
+       <strong>${numbers(r.affected)} unavailable</strong>
+       <p>${esc(r.description)} ${r.expected.length?'It named '+numbers(r.expected).toLowerCase()+'.':''}</p>
+       <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">MBTA LAMP archive ↗</a>`:`<small>Source summary · ${+select.value?'Facility notice':'News report'}</small>
        <strong>${numbers(r.affected)} unavailable</strong><p>Readers were directed to ${numbers(r.expected).toLowerCase()}.</p>
        <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${+select.value?'Sapporo Ryokkakai':'New Delhi Times'} ↗</a>`;
-     $('#copyDraft').innerHTML=`<small>Proposed bulletin · invented</small><strong>${numbers(r.draft)}</strong>
+     $('#copyDraft').innerHTML=r.alert?`<small>Proposed bulletin · invented</small>
+       <strong>Use ${numbers(r.draft).toLowerCase()}.</strong><p>Does the notice recommend this lift?</p>`:`<small>Proposed bulletin · invented</small><strong>${numbers(r.draft)}</strong>
        <p>Does the draft preserve the recommended lift number?</p>`;
+     $('#copyButtons [data-decision="check"]').textContent=r.alert?'Flag the draft':'Flag a change';
+     $('#copyButtons [data-decision="same"]').textContent=r.alert?'ID supported':'Numbers match';
      $('#copyAnswer').textContent='';
      $('#copyAnswer').hidden=true;
      for(const btn of $('#copyButtons').querySelectorAll('button')){
@@ -81,9 +100,10 @@ function exitVerdict(c){
        btn.onclick=()=>{
          for(const b of $('#copyButtons').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===btn));
          const changed=r.result.status==='check';
-         const verdict=changed?'Flag the change.':'The numbers match.';
+         const verdict=changed?(r.alert?'Flag the draft.':'Flag the change.'):'The numbers match.';
          const label=btn.dataset.decision===(changed?'check':'same')?'Correct. ':'Take another look. ';
-         const why=!r.draft.length?'Missing from the draft — '+numbers(r.expected)+'. A number search has no proposed ID to check.':
+         const why=r.alert&&!r.expected.length?'Hold the draft for verification. It repeats the unavailable lift. Ask the operator to identify the lift in the main building.':
+             !r.draft.length?'Missing from the draft — '+numbers(r.expected)+'. A number search has no proposed ID to check.':
              changed&&r.literal?'The source directs readers to '+numbers(r.expected).toLowerCase()+'. A plain search would accept '+numbers(r.draft).toLowerCase()+' because the notice also names the unavailable lift.':
              'Check dates and other restrictions before reusing the wording.';
          const answer=$('#copyAnswer');
@@ -185,12 +205,13 @@ function exitVerdict(c){
      <button data-decision="check">Flag a change</button><button data-decision="same">Numbers match</button>
     </div>
     <div id="copyAnswer" role="status" hidden></div>
-    <div class="copyResults">
+    <div id="copyOriginal"><div class="copyResults">
      <div><small>Number search</small><strong>${studies.copy_demo.literal} / ${studies.copy_demo.total}</strong></div>
      <div><small>Previous reader</small><strong>${studies.copy_demo.original} / ${studies.copy_demo.total}</strong></div>
      <div><small>Revised · retest</small><strong>${studies.copy_demo.revised} / ${studies.copy_demo.total}</strong></div>
     </div>
-    <p class="mini">Correct list checks on four invented drafts per passage. Nine passages cover a reported metro disruption, facility notices and a timed restriction. The number search missed ${studies.copy_demo.missed} of ${studies.copy_demo.changes} changes. These are software results. Your answer stays here and is never recorded.</p>
+    <p class="mini">Correct list checks on four invented drafts per passage. Nine passages cover a reported metro disruption, facility notices and a timed restriction. The number search missed ${studies.copy_demo.missed} of ${studies.copy_demo.changes} changes. These are software results. Your answer stays here and is never recorded.</p></div>
+    <div id="copyArchive" hidden></div>
    </section>
    <section id="watchProof" aria-labelledby="watchHeading">
     <div class="upper">Prague · DPP · historical records</div>

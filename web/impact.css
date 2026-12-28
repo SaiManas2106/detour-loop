@@ -158,3 +158,9 @@
 .copyResults strong{display:block;font-size:22px;font-variant-numeric:tabular-nums}
 .copyResults>div:last-child strong{color:var(--teal)}
 @media(max-width:790px){#copyProof{padding:16px}.copyResults{gap:10px}.copyResults small{display:block;min-height:3em;font-size:12px}.copyResults strong{font-size:17px}#copyButtons button{padding:9px 10px;font-size:14px;flex:1}#copyProof .picker{min-width:0}}
+@media(max-width:600px){
+  #copyArchive .copyResults{grid-template-columns:1fr}
+  #copyArchive .copyResults>div{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  #copyArchive .copyResults small{min-height:0;font-size:13px}
+  #copyArchive .copyResults strong{font-size:16px;white-space:nowrap}
+}

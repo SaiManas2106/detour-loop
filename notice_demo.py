@@ -96,3 +96,28 @@ def copy_demo(labels, decisions):
     return dict(examples=examples, total=combined("current","total"), original=combined("first","correct"),
                 revised=combined("current","correct"), literal=combined("any_number","correct"),
                 changes=combined("current","changed"), missed=combined("any_number","missed"))
+
+
+def archive_demo(status,scale,paired):
+    """Saved readings for two copies. One draft changes the advice, one preserves it."""
+    examples = []
+    for phase,key,title,description,correct in (
+        ("initial","688784","Worcester · Union Station",
+         "The notice directed readers to a lift in the main building without giving its number.",False),
+        ("early","346133","Quincy Adams",
+         "The notice directed readers to the adjacent lift.",True)):
+        row = next(item for item in status[phase] if item["id"]==key)
+        draft = row["after"] if correct else row["affected"]
+        source = dict(model=row["after"],affected=[dict(id=i) for i in row["affected"]],
+                      conflicts=row["conflict"],update_spans=row["updated"])
+        examples.append(dict(title=title,alert=key,description=description,
+                             affected=row["affected"],expected=row["after"],draft=draft,
+                             result=status_reader.compare(source,draft),
+                             url="https://performancedata.mbta.com/",literal=True))
+    all_rows = scale["all"]
+    controls = paired["all"]
+    unchanged = controls["after"]["unchanged"]
+    return dict(examples=examples,inserted=all_rows["n"],before=all_rows["before"]["manual"],
+                flagged=all_rows["after"]["hold"],bodies=all_rows["distinct_bodies"],
+                controls=controls["n"],false_flags=unchanged.get("hold",0)+unchanged.get("check",0),
+                matched_bodies=paired["first_body"]["n"])

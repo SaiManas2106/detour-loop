@@ -64,10 +64,12 @@ def recorded_station_search():
 def public_studies():
     from archive_check import example
     from station_watch import overview
-    from notice_demo import fixtures, exit_examples, copy_demo
+    from notice_demo import fixtures, exit_examples, copy_demo, archive_demo
     studies={k:read(k+'.json') for k in STUDIES if (DATA/(k+'.json')).is_file()}
     studies["station_watch"]=overview(read("station-index.json")["stations"],read("station-retest.json"))
     studies["copy_demo"]=copy_demo(read("copy-sources.json"),read("copy-decisions.json"))
+    studies["copy_demo"]["archive"]=archive_demo(
+        read("swap-status.json"),read("swap-scale.json"),read("swap-paired.json"))
     studies["reader_examples"]=fixtures()
     places = read("role-retest.json")["location-holdout"]["retest"]
     source = next(s for x,s in zip(read("location-holdout.json"),places,strict=True) if x["id"]=="fresh22-7")
