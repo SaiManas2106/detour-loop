@@ -125,6 +125,7 @@ def main():
         ("direct warnings", [*PYTHON, "tools/warning_check.py"]),
         ("first operator and role checks", [*PYTHON, "tools/role_audit.py"]),
         ("revised exit directions", [*PYTHON, "tools/role_retest.py"]),
+        ("operator exposure", [*PYTHON, "tools/operator_gate.py"]),
         ("first copy readings", [*PYTHON, "tools/copy_first.py"]),
         ("fictional unit training", [*PYTHON, "tools/train_units.py"]),
         ("editorial decisions", [*PYTHON, "tools/copy_audit.py"]),
