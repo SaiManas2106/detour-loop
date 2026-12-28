@@ -73,6 +73,8 @@ def main():
         ("language second", [*PYTHON, "tools/language_eval.py", "--second"]),
         ("language third", [*PYTHON, "tools/language_eval.py", "--third"]),
         ("language regression", [*PYTHON, "tools/language_eval.py", "--current"]),
+        ("December sample", [*PYTHON, "tools/sample_recent.py"]),
+        ("real notices", [*PYTHON, "tools/agency_eval.py"]),
         ("editor exercise", [*PYTHON, "tools/editor_trial.py"]),
         ("replay", [*PYTHON, "tools/replay.py"]),
         ("confirm", [*PYTHON, "tools/confirm.py"]),

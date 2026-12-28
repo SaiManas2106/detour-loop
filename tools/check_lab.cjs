@@ -144,8 +144,10 @@ for (const name of ["holdout", "new_sample","confirmation"]) {
 // Compare evidence (including suppressed self-reference candidates) in native
 // string coordinates. Python indexes code points, JS indexes UTF-16 units.
 let checked=0;
-for (const [name,study] of Object.entries(data('language-regression').sets)) {
-  const samples=data(name);
+const groups=Object.entries(data('language-regression').sets).map(([name,study])=>[data(name),study]);
+const agency=[...data('real-boston'),...data('real-recent')];
+groups.push([agency,{cases:agency.length,details:data('agency-results').details}]);
+for (const [samples,study] of groups) {
   assert.equal(samples.length,study.cases);
   samples.forEach(({text,lift,id},i)=>{
     const saved=study.details[i];
