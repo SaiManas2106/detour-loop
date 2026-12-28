@@ -1,0 +1,35 @@
+{
+  "model_commit": "c31b2529aa1e9f9b17c2ce2ebecac25e4b39f8ee",
+  "files": {
+    "us": {
+      "rows": "c1eaabef9bef38a05a4248fe9abfbd57a0dfde8a293c87101c0c2546683611ef",
+      "blind": "9897dfd923c6030a49f965ba1079961e62ecf8c9e058ec4423b9afcecac017c8",
+      "second": "616ef9dc8bb0ee60c3f0c54499350e01015417721589a0572747274d0eb3317c",
+      "protocol": "a3b1f249e87da15d814e1ad4b495b4ac0e60057441b4f52fbcc2359181529711"
+    },
+    "world": {
+      "rows": "9ff62cfb59b0ac3d8d59ed37b61dc2eb579c529e18a45ab326e2f0a116969701",
+      "blind": "d7dd6a38a7cf5f5d69e158c03d79f3d9c3e1787093f976f900ff6eb40ca5f636",
+      "second": "1bb834345cd61cd3897ba26f60086b6977622261b438e6369e7447167bbd5bfc",
+      "protocol": "6f7418d6cb1f2a259b77e822499ac1c376e6aa9e4997600f3afafe4ee05d630b"
+    },
+    "secondary": {
+      "rows": "92bd64ee7c7ac5b0d08fb91197dc6b4166b9e16e2539ceb7140ec9d9eba1ef4b",
+      "blind": "58143ebd815b784e8518181cc77f9b9556eea2d03b0e7b974497723bd558f359",
+      "second": "ab3ddc5beb361ef6a981d74398d00ee1633a03a90cacda2da10db2267094549e",
+      "protocol": "ce7a738c52f7262d156277306af59d1e6029ac7e8e684ccf564877defba2b50b"
+    }
+  },
+  "resolved": {},
+  "transport": [
+    "secondary14-001",
+    "secondary14-002"
+  ],
+  "known_groups": [
+    "secondary"
+  ],
+  "scope": {
+    "world14-001": "Entrance closure",
+    "world14-002": "Zone closure"
+  }
+}
