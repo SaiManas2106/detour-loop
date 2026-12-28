@@ -1,7 +1,6 @@
 """Select fresh wording for the copy task. Data provided by MassDOT, via MBTA LAMP."""
 from collections import Counter
 import hashlib
-import json
 from pathlib import Path
 import re
 import sys
@@ -15,9 +14,9 @@ QUERY = """
 SELECT id, last_modified_timestamp, "header_text.translation.text" AS header,
        "description_text.translation.text" AS body,
        list(DISTINCT "informed_entity.facility_id") AS lifts
-FROM read_parquet(?)
-WHERE created_timestamp >= 1767225600 AND created_timestamp < 1796083200
-  AND last_modified_timestamp >= 1767225600 AND last_modified_timestamp < 1796083200
+FROM read_parquet($file)
+WHERE created_timestamp >= $start AND created_timestamp < $stop
+  AND last_modified_timestamp >= $start AND last_modified_timestamp < $stop
   AND effect_detail = 'ELEVATOR_CLOSURE'
   AND length(trim("description_text.translation.text")) > 0
 GROUP BY ALL
@@ -54,13 +53,28 @@ def shingles(letters):
     return {letters[i:i+7] for i in range(len(letters)-6)}
 
 
-def sample(archive, blocked=None):
+def sample(archive, blocked=None, *, phase="initial"):
     import duckdb
     from tools.sample_whole import join, key, repeats, sentence_key
     ids, bodies, ordered = exclusions(archive)
+    query = QUERY
+    windows = {"initial": (1767225600,1796083200), "confirmation": (1672531200,1767225600),
+               "early": (1546300800,1672531200)}
+    prior = [("initial","swap-labels"),("confirmation","swap-confirm")]
+    for earlier_phase,name in prior[:list(windows).index(phase)]:
+        earlier = update_readings.read(name)
+        original = sample(archive,earlier["blocked"],phase=earlier_phase)
+        for r,y in zip(original["rows"],earlier["rows"],strict=True):
+            if r["sha256"] != y["sha256"]:
+                raise ValueError("Earlier source mismatch")
+            ids.add(r["id"])
+            body = r["text"].split("\n\n",1)[1]
+            bodies.add(key(body))
+            ordered.add(sentence_key(body))
+    start,end=windows[phase]
     with duckdb.connect(":memory:", config={"autoload_known_extensions": False,
                                             "autoinstall_known_extensions": False}) as db:
-        raw = db.execute(QUERY, [str(archive.resolve())]).fetchall()
+        raw = db.execute(query,dict(file=str(archive.resolve()),start=start,stop=end)).fetchall()
     removed = sorted({str(r[0]) for r in raw} & ids) if blocked is None else blocked
     seen = set(removed)
     counts = Counter(nonempty=len(set(r[0] for r in raw)), prior=len(removed))
