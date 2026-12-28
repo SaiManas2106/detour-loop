@@ -1,0 +1,399 @@
+[
+  {
+    "id": "fresh-001",
+    "lift": "EL317",
+    "text": "The lift from the ticket hall to the market is out of service. Please use lift EL318 by the bakery.",
+    "expected": [
+      "EL318"
+    ],
+    "reason": "The bakery lift is the suggested substitute."
+  },
+  {
+    "id": "fresh-002",
+    "lift": "0084",
+    "text": "Elevator 0084 is down. For step-free access to the Green Line, take elevator 0082 at the far end of the concourse.",
+    "expected": [
+      "0082"
+    ],
+    "reason": "Riders are sent to the far end of the concourse."
+  },
+  {
+    "id": "fresh-003",
+    "lift": "EL56X",
+    "text": "Repairs to EL56X will continue overnight. There is no accessible route to the outbound platform until the work is finished.",
+    "expected": [],
+    "reason": "There is no available route."
+  },
+  {
+    "id": "fresh-004",
+    "lift": "142",
+    "text": "Going up to street level with a buggy? You can use the lifts by the post office, lift 139 or lift 140.",
+    "expected": [
+      "139",
+      "140"
+    ],
+    "reason": "Both post office lifts are offered for the same trip."
+  },
+  {
+    "id": "fresh-005",
+    "lift": "EL720",
+    "text": "For the ferry pier, follow the blue signs and ride elevator EL-728 down to the boardwalk.",
+    "expected": [
+      "EL728"
+    ],
+    "reason": "The directions to the pier include a ride in the boardwalk elevator."
+  },
+  {
+    "id": "fresh-006",
+    "lift": "6190",
+    "text": "Elevator 6190 has been taken out for inspection. Passengers needing assistance should meet a station attendant beside elevator 6188.",
+    "expected": [],
+    "reason": "The second elevator is a meeting point."
+  },
+  {
+    "id": "fresh-007",
+    "lift": "EL405",
+    "text": "While the south entrance lift is closed, use the ramp to the north entrance and then take lift EL 406 to the trains.",
+    "expected": [
+      "EL406"
+    ],
+    "reason": "The lift after the ramp is part of the advised route."
+  },
+  {
+    "id": "fresh-008",
+    "lift": "38",
+    "text": "Use Lift 42 for all platforms during today's shutdown of Lift 38.",
+    "expected": [
+      "42"
+    ],
+    "reason": "The instruction directs passengers to the replacement first."
+  },
+  {
+    "id": "fresh-009",
+    "lift": "EL260A",
+    "text": "No service at EL260A this morning. If stairs are a problem, we suggest taking EL260B from the taxi rank.",
+    "expected": [
+      "EL260B"
+    ],
+    "reason": "The taxi rank alternative is a recommendation."
+  },
+  {
+    "id": "fresh-010",
+    "lift": "90321",
+    "text": "The doors on elevator 90321 are sticking. Our crew will check elevator 90322 during the same visit.",
+    "expected": [],
+    "reason": "The repair plan for the other elevator gives no travel advice."
+  },
+  {
+    "id": "fresh-011",
+    "lift": "067",
+    "text": "To get to the bus interchange without steps, please go via lift 071 in the shopping arcade.",
+    "expected": [
+      "071"
+    ],
+    "reason": "The recommended route goes through the arcade lift."
+  },
+  {
+    "id": "fresh-012",
+    "lift": "EL51",
+    "text": "Elevator EL51 is closed for a cab upgrade. Another option for reaching the mezzanine is to take elevator EL53 near the library exit.",
+    "expected": [
+      "EL53"
+    ],
+    "reason": "Taking the library exit elevator is explicitly offered."
+  },
+  {
+    "id": "fresh-013",
+    "lift": "1220",
+    "text": "Access to Platform 3 from the car park has changed. Take lift 1219 to the footbridge, cross the tracks and use lift 1224 to go down.",
+    "expected": [
+      "1219",
+      "1224"
+    ],
+    "reason": "Both rides are needed to follow the diversion."
+  },
+  {
+    "id": "fresh-014",
+    "lift": "EL036",
+    "text": "Lift EL036 is expected back in service on Friday. Lift EL035 reopened yesterday after a safety check.",
+    "expected": [],
+    "reason": "The notice only reports service status."
+  },
+  {
+    "id": "fresh-015",
+    "lift": "EL802",
+    "text": "Need the uptown platform? Head to the other side of Main Street and take EL804 down one level.",
+    "expected": [
+      "EL804"
+    ],
+    "reason": "Uptown passengers are told which elevator to take."
+  },
+  {
+    "id": "fresh-016",
+    "lift": "505",
+    "text": "Lift 505 is being replaced. During the works, wheelchair users are advised to use lift 509, opposite the chemist.",
+    "expected": [
+      "509"
+    ],
+    "reason": "The works notice directs riders to the lift opposite the chemist."
+  },
+  {
+    "id": "fresh-017",
+    "lift": "EL278",
+    "text": "Street elevator EL278 is unavailable. For accessible entry, use either elevator EL281 on Pine Avenue or elevator EL282 on King Street.",
+    "expected": [
+      "EL281",
+      "EL282"
+    ],
+    "reason": "The notice offers a choice of two accessible entrances."
+  },
+  {
+    "id": "fresh-018",
+    "lift": "4460",
+    "text": "Lift 4460 is closed. Please do not use lift 4461 either, as both lifts share a faulty power supply.",
+    "expected": [],
+    "reason": "The second lift is also ruled out."
+  },
+  {
+    "id": "fresh-019",
+    "lift": "EL904",
+    "text": "For a step-free trip to the tram stop, catch the lift marked EL-905 outside the food hall.",
+    "expected": [
+      "EL905"
+    ],
+    "reason": "The instruction identifies the food hall lift by its sign."
+  },
+  {
+    "id": "fresh-020",
+    "lift": "27",
+    "text": "Passengers for arrivals should use the glass lift (No. 31) at the east end of the terminal.",
+    "expected": [
+      "31"
+    ],
+    "reason": "The numbered glass lift is the advised route to arrivals."
+  },
+  {
+    "id": "fresh-021",
+    "lift": "EL721B",
+    "text": "The station lift is out. You may take the passenger lift EL721C in the adjoining hotel lobby to reach the square.",
+    "expected": [
+      "EL721C"
+    ],
+    "reason": "The adjacent hotel lift is an optional alternative."
+  },
+  {
+    "id": "fresh-022",
+    "lift": "411",
+    "text": "Lift 411 will be closed this weekend. The shuttle will pick up outside the entrance marked Lift 412 every 20 minutes.",
+    "expected": [],
+    "reason": "The number marks a pickup location for the shuttle."
+  },
+  {
+    "id": "fresh-023",
+    "lift": "EL1190",
+    "text": "Street to concourse elevator out of order. Use EL1192 instead. It opens onto the same fare gates.",
+    "expected": [
+      "EL1192"
+    ],
+    "reason": "The replacement is named directly."
+  },
+  {
+    "id": "fresh-024",
+    "lift": "5802",
+    "text": "To avoid the stairs at the stadium exit, please make your way to Gate 6 and go up in lift 5806.",
+    "expected": [
+      "5806"
+    ],
+    "reason": "The directions specify the ride up at the gate."
+  },
+  {
+    "id": "fresh-025",
+    "lift": "EL248",
+    "text": "The old detour signs still say \u201cUse lift EL249\u201d. Please ignore those signs. The only step-free way out today is the ramp at the rear.",
+    "expected": [],
+    "reason": "The earlier lift instruction is expressly withdrawn."
+  },
+  {
+    "id": "fresh-026",
+    "lift": "360",
+    "text": "Elevator 360 is out of service. Elevator 362 connects the upper plaza to the ticket office but does not reach the platform.",
+    "expected": [],
+    "reason": "A description of what the other elevator serves does not recommend it."
+  },
+  {
+    "id": "fresh-027",
+    "lift": "EL811",
+    "text": "Do not use EL810 to reach the lower concourse. Take EL812 instead, then turn left at the newsstand.",
+    "expected": [
+      "EL812"
+    ],
+    "reason": "Only the second elevator is recommended."
+  },
+  {
+    "id": "fresh-028",
+    "lift": "0193",
+    "text": "Please use the courtesy phone next to lift 0194 and wait there for a member of staff.",
+    "expected": [],
+    "reason": "The instruction is to use the phone and wait."
+  },
+  {
+    "id": "fresh-029",
+    "lift": "EL87",
+    "text": "For the bus bays, use lift 87 in the coach terminal. The rail station's lift EL87 remains shut.",
+    "expected": [
+      "87"
+    ],
+    "reason": "The recommended terminal lift has a numeric code distinct from the closed rail lift."
+  },
+  {
+    "id": "fresh-030",
+    "lift": "4125",
+    "text": "Please use the pedestrian tunnel under the ring road. It passes the doors of lift 4126 before rising gently to street level.",
+    "expected": [],
+    "reason": "The tunnel is recommended and the doors are a landmark."
+  },
+  {
+    "id": "fresh-031",
+    "lift": "EL065",
+    "text": "Once the refurbishment is complete next month, riders will be able to use elevator EL066 again. A low-floor bus is running in the meantime.",
+    "expected": [],
+    "reason": "The elevator is mentioned only as a future possibility."
+  },
+  {
+    "id": "fresh-032",
+    "lift": "781",
+    "text": "If you need to avoid steps, you can get to the island platform by taking lift 784. For all other platforms, stay on this level.",
+    "expected": [
+      "784"
+    ],
+    "reason": "The conditional direction to the island platform includes a lift ride."
+  },
+  {
+    "id": "fresh-033",
+    "lift": "EL508",
+    "text": "Please use the QR code on the barrier at elevator EL509 for an audio description of the diversion.",
+    "expected": [],
+    "reason": "Riders are told to use a code on the barrier."
+  },
+  {
+    "id": "fresh-034",
+    "lift": "1170",
+    "text": "Walk past lift 1171 and use lift 1173 to reach the bridge. On the other side, come down in lift 1175.",
+    "expected": [
+      "1173",
+      "1175"
+    ],
+    "reason": "The first lift is passed and the next two are ridden."
+  },
+  {
+    "id": "fresh-035",
+    "lift": "EL419",
+    "text": "The alarm in lift EL419 is being repaired. Do not attempt to use this lift or the adjacent lift EL420 until the barriers come down.",
+    "expected": [],
+    "reason": "The warning applies to both lifts."
+  },
+  {
+    "id": "fresh-036",
+    "lift": "EL043B",
+    "text": "To reach the accessible exit, use elevator EL043A. The sign above the door may still show the old exit name. Do not take EL043C, which serves the garages only.",
+    "expected": [
+      "EL043A"
+    ],
+    "reason": "The accessible exit elevator is recommended and the garage elevator is excluded."
+  },
+  {
+    "id": "fresh-037",
+    "lift": "9482",
+    "text": "Can I use lift 9483 while lift 9482 is closed? No. The two lifts are inside the same work area.",
+    "expected": [],
+    "reason": "The answer rejects the suggestion in the question."
+  },
+  {
+    "id": "fresh-038",
+    "lift": "EL702",
+    "text": "The platform elevator is offline. Please use the temporary bus stop across from elevator EL703 for service to the next accessible station.",
+    "expected": [],
+    "reason": "The other elevator locates a bus stop."
+  },
+  {
+    "id": "fresh-039",
+    "lift": "0052",
+    "text": "To leave the station after the match, please use lift 0052 if it is open or take lift 0054 by the club shop.",
+    "expected": [
+      "0054"
+    ],
+    "reason": "Only the club shop lift is an alternative to the source itself."
+  },
+  {
+    "id": "fresh-040",
+    "lift": "EL340",
+    "text": "Lift EL340 remains closed. The engineer used lift EL342 to bring parts down to the platform this morning.",
+    "expected": [],
+    "reason": "The engineer's past trip is not advice for passengers."
+  },
+  {
+    "id": "fresh-041",
+    "lift": "92",
+    "text": "Avoid lift 93. For step-free access to the metro, take elevator EL 92 inside the municipal building.",
+    "expected": [
+      "EL92"
+    ],
+    "reason": "The advised metro elevator has a prefix and the other numeric lift is excluded."
+  },
+  {
+    "id": "fresh-042",
+    "lift": "EL110",
+    "text": "If you normally use elevator EL112 to get to the commuter rail tracks, allow an extra ten minutes for the longer walk to the shuttle.",
+    "expected": [],
+    "reason": "The elevator identifies a group of regular users."
+  },
+  {
+    "id": "fresh-043",
+    "lift": "EL592X",
+    "text": "The lift by the river is closed. For an accessible route to the street, use either lift EL-592Y or lift EL-592Z. Both exit onto the quay.",
+    "expected": [
+      "EL592Y",
+      "EL592Z"
+    ],
+    "reason": "Both suffixed identifiers refer to permitted alternatives."
+  },
+  {
+    "id": "fresh-044",
+    "lift": "3012",
+    "text": "Please take the footpath behind lift 3013, keeping the lift on your right. The path leads straight to the accessible entrance.",
+    "expected": [],
+    "reason": "Taking the footpath does not involve riding the lift."
+  },
+  {
+    "id": "fresh-045",
+    "lift": "EL0067",
+    "text": "Lift EL0069 is for staff only. Customers heading for the taxi stand should take the public lift, EL0068, one floor up.",
+    "expected": [
+      "EL0068"
+    ],
+    "reason": "Only the public lift is recommended to customers."
+  },
+  {
+    "id": "fresh-046",
+    "lift": "225",
+    "text": "Our earlier advice to take lift 226 no longer applies. Please ask at the booking office for assisted transport.",
+    "expected": [],
+    "reason": "The instruction to take the other lift is cancelled."
+  },
+  {
+    "id": "fresh-047",
+    "lift": "EL911",
+    "text": "Use the ramp beside EL912 to get to the passageway. From there you can take EL915 to the street or continue up the ramp.",
+    "expected": [
+      "EL915"
+    ],
+    "reason": "The street elevator is optional and the other elevator just identifies the ramp."
+  },
+  {
+    "id": "fresh-048",
+    "lift": "602",
+    "text": "The west hall is closed for maintenance. Use lift 602 for the car park. Lift 604 has a separate service notice posted on its doors.",
+    "expected": [],
+    "reason": "The sole recommendation repeats the source and the second lift is only mentioned."
+  }
+]

@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -13,11 +14,15 @@ from tools import legacy_language
 DATA = ROOT / "data"
 RESULTS = DATA / "language-results.json"
 SAMPLES = {
+    "english-final": "5e594d6c8c84026138da1910aaec28ca6f53f4a237ac2a89ab38763918145932",
     "english-dev": "1c507517e6ddc63a1aad4a478bb1c24e196382dda8e13249a3059d51ff6d298d",
     "external-dev": "55be014abd9cf608cd8d2b8caf8e85be4746cd68e49ef83c0d167e7e5f87a7d3",
     "english-test": "1e141de0353fe729aa1a942ac68bde3668e3ad6ec4afce03deae314382abaa3b",
     "external-test": "3e5cc5a9946ca567d6abd506710344f7fe86c85b5883b9709f197483997e234d",
 }
+ACTIVE = language.RX
+FIRST = {k:re.compile(v, re.I) for k,v in json.loads(
+    (ROOT / 'tools' / 'first_language.json').read_text(encoding="utf-8")).items()}
 METHODS = ("legacy", "literal", "upgraded")
 
 
@@ -40,8 +45,8 @@ def predict(row):
     detail = dict(id=row["id"], expected=sorted(expected - {own}))
     references = {
         "legacy": legacy_language.references(text),
-        "literal": language.references(text, source, literal=True),
-        "upgraded": list(language.references(text, source)),
+        "literal": language.references(text, source, literal=True, rules=ACTIVE),
+        "upgraded": list(language.references(text, source, rules=ACTIVE)),
     }
     for method, refs in references.items():
         found = set()
@@ -99,25 +104,29 @@ def evaluate(stem):
 
 
 def main():
+    global ACTIVE
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--record", action="store_true", help="Create the first record only if absent")
+    parser.add_argument("--current", action="store_true", help="Verify revised reader on all sets")
     args = parser.parse_args()
-    if args.record and RESULTS.exists():
+    path = DATA / "language-current.json" if args.current else RESULTS
+    ACTIVE = language.RX if args.current else FIRST
+    if args.record and path.exists():
         parser.error("The first run already exists. Omit --record to reproduce it.")
-    if not args.record and not RESULTS.is_file():
+    if not args.record and not path.is_file():
         parser.error("No results yet. Use --record after freezing the reader.")
-    report = {"sets": {stem: evaluate(stem) for stem in SAMPLES}}
+    report = {"sets": {stem: evaluate(stem) for stem in SAMPLES if args.current or stem != "english-final"}}
     output = (json.dumps(report, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
     if args.record:
-        with RESULTS.open("xb") as stream:
+        with path.open("xb") as stream:
             stream.write(output)
-    elif output != RESULTS.read_bytes().replace(b"\r\n", b"\n"):
+    elif output != path.read_bytes().replace(b"\r\n", b"\n"):
         raise SystemExit("Results differ from the first run. Inspect changes separately.")
     for stem, sample in report["sets"].items():
         print(stem, sample["cases"], "cases,", sample["links"], "expected links")
         for method, score in sample["metrics"].items():
             print(" ", method, score)
-    print("Recorded" if args.record else "Reproduced", "data/language-results.json")
+    print("Recorded" if args.record else "Reproduced", path.name)
 
 
 if __name__ == "__main__":

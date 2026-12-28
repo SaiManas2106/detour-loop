@@ -1,0 +1,14 @@
+{
+  "mention": "\\b(?:(?:(?:elevator|lift|elv|elev)s?\\.?\\s*(?:no\\.?\\s*)?#?\\s*)((?:el[\\s-]*)?\\d{2,5}[a-z]?)|(el[\\s-]*\\d{2,5}[a-z]?))\\b",
+  "next": "^\\s*(?:,\\s*(?:(?:and|or)\\s+)?|/|&|\\band\\b|\\bor\\b)\\s*(?:(?:elevator|lift|elv|elev)s?\\.?\\s*)?#?\\s*((?:el[\\s-]*)?\\d{2,5}[a-z]?)\\b",
+  "address": "^\\s*(?:st(?:reet)?|ave(?:nue)?|av|road|rd|blvd|boulevard|square|minutes?|hours?|ft|feet|am|pm)\\b",
+  "heading": "\\bto\\s+(exit|board|enter|transfer)(?:\\s+(?:the\\s+)?[\\w-]+(?:\\s+[\\w-]+){0,3}\\s+line)?\\s*[:,]",
+  "boundary": "[.!?;\\n]|(?:,|[–—]|\\band\\b|\\bbut\\b|\\bor\\b)\\s*(?=(?:instead\\s+)?(?:use|take|board|exit|enter|go|switch|proceed|follow|via)\\b)",
+  "forbid": "\\b(?:do\\s+not|don['’]t|cannot|can['’]t|must\\s+not|avoid|never|unable\\s+to|instead\\s+of|rather\\s+than|except|refrain\\s+from|stay\\s+(?:away|clear)|not\\s+(?:use|take|using|taking|via)|no\\s+(?:access|service)\\s+(?:to|via|through))\\b|\\bnot\\s+(?:the\\s+)?$",
+  "future": "\\b(?:once|until|after|when|if)\\b[^.!?;\\n]{0,115}\\b(?:re-?open\\w*|resum\\w*|restor\\w*|back\\s+in\\s+service|repairs?\\s+(?:are\\s+)?(?:complete|finished))\\b|\\b(?:might|may\\s+be\\s+able|could\\s+be|would\\s+be|plan\\s+to|planned|next\\s+week|tomorrow|proposed|under\\s+consideration|future|eventually)\\b",
+  "blocked": "^\\s*(?:(?:on|near|by|at|inside|outside)\\b[^.,;!?\\n]{1,60}?\\s+(?=(?:is|was|remains?)\\b))?(?:(?:is|are|has\\s+been|have\\s+been|remains?|will\\s+be|was|were|also|currently|temporarily|both|still|now|likewise|itself|also\\s+reported)\\s+)*(?:unavailable|out\\s+of\\s+(?:service|order)|closed|down(?!\\s+(?:to|from|towards?|into|a|the|one|two)\\b)|not\\s+(?:working|available|running|an?\\s+option|in\\s+service)|offline|shut|broken|inoperabl\\w*|restricted|reserved|under\\s+(?:repair|maintenance)|re-?opens?|back\\s+in\\s+service|for\\s+staff\\s+only)\\b",
+  "landmark": "\\b(?:opposite|past|alongside|behind|next\\s+to|in\\s+front\\s+of|away\\s+from|across\\s+from|beside|adjacent\\s+to|between|by\\s+the|near|beyond|replacing|repairing|maintenance\\s+on|outage\\s+(?:at|of)|closure\\s+of|checking|inspect(?:ing)?|working\\s+on|at\\s+the\\s+site\\s+of)\\s+(?:the\\s+)?$",
+  "description": "^\\s*(?:(?:also|only)\\s+)?(?:serves|connects|links|runs|faces|leads\\s+to|was\\s+installed|is\\s+located|is\\s+reserved|is\\s+for|has\\s+been\\s+reported|has\\s+a\\s+fault|is\\s+under|can\\s+be\\s+seen|is\\s+(?:beside|adjacent|near|next))\\b",
+  "imperative": "\\b(?:use|take|enter|exit|board|using|via|follow|ride|reach|switch|access|proceed|go|continue|transfer|change|try|choose|instead|toward|towards)\\b",
+  "id": "(?:el[ -]?\\d{2,5}[a-z]?|\\d{2,5})"
+}

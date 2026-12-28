@@ -10,3 +10,9 @@ The unit is the set of other elevator IDs explicitly offered to a rider in one p
 - Measure forecast quality separately on subsequent time periods. A forecast may help choose which source an editor should revisit first. It cannot certify restoration, harm or the status of physical equipment.
 
 All thresholds are project goals. No selection criterion from the competition is implied.
+
+## Second freeze
+
+The first reader missed the English targets. Keep the results from 751dda0 and the original grammar verbatim. Treat the 48 previously hidden English messages as regressions from now on. Improve separation of rider directions from maintenance, signs, proposals, revoked directions and meeting points. Preserve the distinction between a downward journey and an outage, as well as IDs with meaningful prefixes and suffixes.
+
+Before opening a fresh independent 48-message English set, freeze the revised grammar and original labels. Score the same measures. The first 24 are ordinary and the last 24 are deliberately difficult. Neither group measures real-world incidence. The new reader is for editorial triage only. Compare the same literal and numeric baselines and keep all disagreements.

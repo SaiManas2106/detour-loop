@@ -16,35 +16,36 @@ def canonical(raw,source=''):
         return 'EL'+name
     return name
 
-def candidates(text,source=''):
+def candidates(text,source='',rules=RX):
     end=0
-    for m in RX['mention'].finditer(text):
+    for m in rules['mention'].finditer(text):
         if m.start()<end: continue
         token=m[1] or m[2]
         group=[(token,m.end()-len(token))]
         end=m.end()
-        while tail:=RX['next'].match(text[end:]):
-            if RX['address'].match(text[end+tail.end():]): break
+        while tail:=rules['next'].match(text[end:]):
+            if rules['address'].match(text[end+tail.end():]): break
             end+=tail.end()
             group.append((tail[1],end-len(tail[1])))
         yield m.start(),end,group
 
-def references(text,source='',literal=False):
+def references(text,source='',literal=False,rules=RX):
     """Emit the original coordinate range even for normalized equipment IDs."""
     text=text or ''
-    for start,end,group in candidates(text,source):
+    for start,end,group in candidates(text,source,rules):
         left=text[:start]
-        clause=RX['boundary'].split(left)[-1]
+        clause=rules['boundary'].split(left)[-1]
         suffix=text[end:]
         sentence=re.split(r'[.!?;\n]',left)[-1]+text[start:end]+re.split(r'[.!?;\n]',suffix)[0]
         if not literal and (
-            RX['forbid'].search(clause) or RX['landmark'].search(clause)
-            or RX['blocked'].search(suffix) or RX['future'].search(sentence)
-            or (RX['description'].search(suffix) and not RX['imperative'].search(clause))
+            ('crew' in rules and (rules['crew'].search(clause) or rules['condition'].search(sentence)))
+            or rules['forbid'].search(clause) or rules['landmark'].search(clause)
+            or rules['blocked'].search(suffix) or rules['future'].search(sentence)
+            or (rules['description'].search(suffix) and not rules['imperative'].search(clause))
         ):
             continue
         use='access'
-        for part in RX['heading'].finditer(left):
+        for part in rules['heading'].finditer(left):
             use=part[1].lower()
         for raw,offset in group:
             code=canonical(raw,source)
