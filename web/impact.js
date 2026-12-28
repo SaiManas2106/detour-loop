@@ -1,4 +1,12 @@
 'use strict';
+function copyVerdict(c){
+ const hold=c.hold?' Hold for source verification regardless of the list.':'';
+ if(c.status==='manual')return 'Review manually. No direct replacement IDs were found.'+hold;
+ if(c.status==='same')return 'The lift IDs match.'+hold+' Check the rest of the wording.';
+ return [c.missing.length?'Missing from the draft — '+c.missing.map(esc).join(', ')+'.':'',
+         c.extra.length?'Absent from the recommended list — '+c.extra.map(esc).join(', ')+'.':''].filter(Boolean).join(' ')+hold;
+}
+
 function exitVerdict(c){
  if(c.status==='manual')return 'Review manually. No reliable list of recommended exits to compare.';
  if(c.status==='same')return 'Same exit numbers. Check the rest of the wording.';
@@ -52,6 +60,43 @@ function exitVerdict(c){
    };
    render();
  }
+ function showCopy(study){
+   const select=$('#copyCase');
+   const numbers=ids=>ids.length?'Lift '+ids.map(esc).join(', '):'No lift number';
+   const titles=['Haiderpur Badli Mor · Delhi','Midorigaoka · second phase','Midorigaoka · first phase'];
+   select.innerHTML=titles.map((title,i)=>`<option value="${i}">${esc(title)}</option>`).join('');
+   const refresh=()=>{
+     const r=study.examples[+select.value];
+     $('#copySource').innerHTML=`<small>Source summary · ${+select.value?'Facility notice':'News report'}</small>
+       <strong>${numbers(r.affected)} unavailable</strong><p>Readers were directed to ${numbers(r.expected).toLowerCase()}.</p>
+       <a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${+select.value?'Sapporo Ryokkakai':'New Delhi Times'} ↗</a>`;
+     $('#copyDraft').innerHTML=`<small>Proposed bulletin · invented</small><strong>${numbers(r.draft)}</strong>
+       <p>Does the draft preserve the recommended lift number?</p>`;
+     $('#copyAnswer').textContent='';
+     $('#copyAnswer').hidden=true;
+     for(const btn of $('#copyButtons').querySelectorAll('button')){
+       btn.setAttribute('aria-pressed','false');
+       btn.onclick=()=>{
+         for(const b of $('#copyButtons').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b===btn));
+         const changed=r.result.status==='check';
+         const verdict=changed?'Flag the change.':'The numbers match.';
+         const label=btn.dataset.decision===(changed?'check':'same')?'Correct. ':'Take another look. ';
+         const why=!r.draft.length?'Missing from the draft — '+numbers(r.expected)+'. A number search has no proposed ID to check.':
+             changed&&r.literal?'The source directs readers to '+numbers(r.expected).toLowerCase()+'. A plain search would accept '+numbers(r.draft).toLowerCase()+' because the notice also names the unavailable lift.':
+             'Check dates and other restrictions before reusing the wording.';
+         const answer=$('#copyAnswer');
+         answer.hidden=false;
+         answer.innerHTML=`<b>${label}${verdict}</b> ${why}`;
+       };
+     }
+   };
+   select.onchange=refresh;
+   $('#copyJump').onclick=()=>{
+      $('#copyHeading').focus({preventScroll:true});
+      $('#copyProof').scrollIntoView({block:'center'});
+   };
+   refresh();
+ }
  function showWatch(study){
    const compare=$('#compareSnapshots');
    const guide=r=>`<a href="https://www.dpp.cz${esc(r.path)}" target="_blank" rel="noopener noreferrer" aria-label="Open DPP guide for ${esc(r.station)} in a new tab">Station guide ↗</a>`;
@@ -104,6 +149,7 @@ function exitVerdict(c){
      <div class="upper">Editorial workload · ${data.cases.length} stations</div>
      <h1 id="impactTitle" tabindex="-1">Which lines need a second look?</h1>
      <p>Compare the first review list against the same ${total} sample sentences. Then check exactly what each method missed.</p>
+     <button id="copyJump" class="link">Try a draft check →</button>
      <button id="watchJump" class="link">Compare Prague reports →</button>
      <button id="exitJump" class="link">Check an omitted exit →</button>
      <button id="archiveJump" class="link">See a real example from Dortmund →</button></div>
@@ -127,6 +173,23 @@ function exitVerdict(c){
     <ul id="queueLines"></ul>
     <button class="link" id="queueGo">Open this incident →</button>
    </section></div>
+   <section id="copyProof" aria-labelledby="copyHeading">
+    <div class="upper">Try an editorial decision · historical sources</div>
+    <div class="exitTop"><h2 id="copyHeading" tabindex="-1">Would you flag this draft?</h2>
+      <label class="picker"><span class="upper">Source</span><select id="copyCase"></select></label>
+    </div>
+    <div class="exitRows"><div id="copySource"></div><div id="copyDraft"></div></div>
+    <div id="copyButtons" role="group" aria-label="Compare the lift numbers">
+     <button data-decision="check">Flag a change</button><button data-decision="same">Numbers match</button>
+    </div>
+    <div id="copyAnswer" role="status" hidden></div>
+    <div class="copyResults">
+     <div><small>Number search</small><strong>${studies.copy_demo.literal} / ${studies.copy_demo.total}</strong></div>
+     <div><small>Previous reader</small><strong>${studies.copy_demo.original} / ${studies.copy_demo.total}</strong></div>
+     <div><small>Revised · retest</small><strong>${studies.copy_demo.revised} / ${studies.copy_demo.total}</strong></div>
+    </div>
+    <p class="mini">Correct list checks on four invented drafts per passage. Nine passages cover a reported metro disruption, facility notices and a timed restriction. The number search missed ${studies.copy_demo.missed} of ${studies.copy_demo.changes} changes. These are software results. Your answer stays here and is never recorded.</p>
+   </section>
    <section id="watchProof" aria-labelledby="watchHeading">
     <div class="upper">Prague · DPP · historical records</div>
     <div class="watchTop">
@@ -217,6 +280,7 @@ function exitVerdict(c){
       $('#exitProof').scrollIntoView({block:'center'});
    };
    compareCopy();
+   showCopy(studies.copy_demo);
    showWatch(studies.station_watch);
    showArchive(studies.archive_example);
    $('#queueStation').value=who.station;
@@ -307,6 +371,8 @@ function exitVerdict(c){
       ${map.length?`<p><b>Map labels to verify</b> · ${map.map(esc).join(', ')}. These share the location named in the notice.</p>`:''}
       ${output.places?.length?`<p><b>Places in the directions</b> · ${output.places.map(x=>(x.kind==='exit'?'Exit ':'')+esc(x.key)).join(', ')}</p>`:''}
       ${output.update?'<p><b>Restoration wording found.</b> Check whether an update supersedes the earlier direction.</p>':''}
+      ${output.tracks?.length?`<p><b>Track references to verify</b> · ${output.tracks.map(x=>'Lift '+esc(x.id)+' and track '+esc(x.track)).join(', ')}. These are location clues only.</p>`:''}
+      ${output.copied?`<p class="exitFinding" id="liftFinding"><b>Lift ID check</b> · ${copyVerdict(output.copied)}</p>`:''}
       ${output.comparison?`<p class="exitFinding"><b>Exit check</b> · ${exitVerdict(output.comparison)}</p>`:''}
       ${warnings.length?`<p><b>Explicit warnings</b> · ${esc(warnings.join(', '))}</p>`:''}
       <p><b>${described?'Suggested IDs':'Suggested by the text'}</b> · ${esc(output.suggested.join(', ')||'None detected')}</p>
@@ -318,26 +384,32 @@ function exitVerdict(c){
        const entries=(studyData || await dataset('research')).reader_examples;
        const local=!recording && ['127.0.0.1','localhost'].includes(location.hostname);
        dest.innerHTML=`<div class="iReaderGrid"><div><label class="picker"><span class="upper">Invented example</span><select id="noticeChoice">${entries.map((e,i)=>`<option value="${i}">${esc(e.name)}</option>`).join('')}</select></label>
-       ${local?'<textarea id="noticeText" rows="3" maxlength="1600" aria-label="Standalone example text"></textarea><label class="mini">Compare exit numbers in a draft (optional)<textarea id="noticeDraft" rows="2" maxlength="1600" placeholder="Use the lifts near exits 2 and 9."></textarea></label><button class="primary" id="noticeRead">Check wording</button>':''}
+       ${local?'<textarea id="noticeText" rows="3" maxlength="1600" aria-label="Standalone example text"></textarea><label class="mini">Compare exit numbers in a draft (optional)<textarea id="noticeDraft" rows="2" maxlength="1600" placeholder="Use the lifts near exits 2 and 9."></textarea></label><label class="mini">Lift IDs copied into the draft (optional)<input id="liftDraft" maxlength="160" placeholder="02, 07 or none" autocomplete="off"></label><button class="primary" id="noticeRead">Check wording</button>':''}
        <p class="mini">${local?'Checked by the Python reader on this computer. Use public text. Nothing is saved.':'Saved local model readings. Run the Python desk on your computer to check new text.'}</p>
        </div><div id="noticeResult" role="status" aria-live="polite"></div></div>`;
        const choice=$('#noticeChoice');
        choice.onchange=()=>{
           ticket++;
           const entry=entries[+choice.value];
-          if(local){$('#noticeText').value=entry.text;$('#noticeDraft').value=''}
+          if(local){$('#noticeText').value=entry.text;$('#noticeDraft').value='';$('#liftDraft').value=''}
           draw(entry.text,entry.result);
        };
        choice.onchange();
        if(local){
-          $('#noticeDraft').oninput=$('#noticeText').oninput=()=>{ticket++;$('#noticeResult').textContent='Check the edited wording to see an updated reading.'};
+          $('#liftDraft').oninput=$('#noticeDraft').oninput=$('#noticeText').oninput=()=>{ticket++;$('#noticeResult').textContent='Check the edited wording to see an updated reading.'};
           $('#noticeRead').onclick=async()=>{
-             const text=$('#noticeText').value,draft=$('#noticeDraft').value, id=++ticket;
+             const text=$('#noticeText').value,draft=$('#noticeDraft').value,lifts=$('#liftDraft').value.trim(), id=++ticket;
              if(!text.trim()){$('#noticeResult').textContent='Enter one notice to check.';return}
              $('#noticeResult').textContent='Checking this notice…';
              try{
-                const r=await fetch('/api/notice',{method:'POST',headers:{'Content-Type':'application/json','X-Desk':'1'},body:JSON.stringify(draft.trim()?{text,draft}:{text})});
-                if(!r.ok)throw Error();
+                const request={text};
+                if(draft.trim())request.draft=draft;
+                if(lifts)request.lift_ids=lifts.toLowerCase()==='none'?'':lifts;
+                const r=await fetch('/api/notice',{method:'POST',headers:{'Content-Type':'application/json','X-Desk':'1'},body:JSON.stringify(request)});
+                if(!r.ok){
+                   if(r.status===400&&lifts&&ticket===id){$('#noticeResult').textContent='Enter simple lift IDs with digits, separated by commas, or type none.';return}
+                   throw Error();
+                }
                 const data=await r.json();
                 if(id===ticket)draw(text,data);
              }catch{if(id===ticket)$('#noticeResult').textContent='Check unavailable. Review this text manually.'}

@@ -67,3 +67,24 @@ def exit_examples(source):
                                                             update_spans=source["updates"]),
                                                        copy_reader.predict(text,_load())))
             for name,text in drafts]
+
+
+def copy_demo(labels, decisions):
+    """Three authored drafts scored against saved reader outputs, without original prose."""
+    items = {r["id"]:r for r in decisions["rows"] if r["cohort"]!="prior"}
+    index = {r["id"]:r for r in labels}
+    examples=[]
+    for key,variant in (("copy-03","substituted"),("copy-06","unchanged"),("copy-05","omitted")):
+        row=items[key]
+        source=index[key]
+        numbers=row["drafts"][variant]
+        examples.append(dict(station=source["station"], url=source["url"],
+                             affected=source["affected"], expected=source["expected"], draft=numbers,
+                             result=copy_reader.compare_ids(row["readings"]["current"],numbers),
+                             literal=not bool(set(numbers)-set(row["printed"]))))
+    groups=decisions["summary"]["by_group"]
+    def combined(method,k):
+        return sum(groups[group]["decisions"][method].get(k,0) for group in ("initial","later"))
+    return dict(examples=examples, total=combined("current","total"), original=combined("first","correct"),
+                revised=combined("current","correct"), literal=combined("any_number","correct"),
+                changes=combined("current","changed"), missed=combined("any_number","missed"))

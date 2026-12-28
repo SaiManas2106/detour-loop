@@ -136,3 +136,25 @@
 #watchProof .watchNote{font-size:13px;margin-top:12px}
 #watchProof .watchNote a{font-size:inherit}
 @media(max-width:790px){#watchProof{padding:16px}#watchFlags{grid-template-columns:minmax(0,1fr)}.watchFlag,.watchOff,#watchCounts{padding:13px}.watchStates{gap:8px;font-size:14px}.watchRow strong{font-size:16px}.watchTop label{min-height:36px}}
+#liftDraft{display:block;width:100%;margin:4px 0 12px;border:1px solid #9cadb2;border-radius:8px;font-size:15px;padding:10px 12px;color:var(--ink);background:white}
+#noticeResult mark.track{background:#e8e1ff;color:#4f2d74}
+#liftDraft:focus{outline:2px solid var(--teal);outline-offset:1px}
+#copyJump{margin:9px 16px 0 0;padding-left:0}
+#copyProof{background:white;border:1px solid var(--line);border-radius:16px;margin-top:22px;padding:22px;overflow-wrap:anywhere}
+#copyProof .upper{color:var(--teal)}
+#copyProof select{max-width:100%;width:100%}
+#copyProof p{margin:0;color:var(--sub)}
+#copyProof .exitRows>div{display:block}
+#copyProof .exitRows strong{display:block;font-size:21px;margin:6px 0}
+#copyProof a{display:inline-block;color:var(--blue);font-size:14px;margin-top:10px;text-underline-offset:3px}
+#copyProof #copyDraft{background:#fff5e7}
+#copyButtons{display:flex;gap:12px;flex-wrap:wrap}
+#copyButtons button{border:1px solid #37746e;border-radius:9px;color:#0c5d56;padding:9px 17px;font-size:15px}
+#copyButtons button:hover{background:#ebf7f5}
+#copyButtons button[aria-pressed=true]{color:white;background:#09655c}
+#copyAnswer{padding:12px 15px;border-left:3px solid #08675f;background:#edf6f5;margin-top:12px}
+.copyResults{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;border-top:1px solid var(--line);margin:18px 0 10px;padding-top:14px}
+.copyResults small{font-weight:600;color:var(--sub)}
+.copyResults strong{display:block;font-size:22px;font-variant-numeric:tabular-nums}
+.copyResults>div:last-child strong{color:var(--teal)}
+@media(max-width:790px){#copyProof{padding:16px}.copyResults{gap:10px}.copyResults small{display:block;min-height:3em;font-size:12px}.copyResults strong{font-size:17px}#copyButtons button{padding:9px 10px;font-size:14px;flex:1}#copyProof .picker{min-width:0}}
