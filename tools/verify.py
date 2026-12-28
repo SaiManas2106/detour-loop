@@ -86,6 +86,8 @@ def main():
         ("candidate classification", [*PYTHON, "tools/grounded_study.py"]),
         ("highlighted candidates", [*PYTHON, "tools/grounded_study.py", "--highlight"]),
         ("station route steps", [*PYTHON, "tools/route_study.py"]),
+        ("revised station routes", [*PYTHON, "tools/route_study.py", "--revised"]),
+        ("input overlap", [*PYTHON, "tools/step_overlap.py"]),
         ("known data and sensitivity", [*PYTHON, "tools/local_audit.py"]),
         ("masked directions", [*PYTHON, "tools/direction_study.py"]),
         ("operator transfer", [*PYTHON, "tools/operator_check.py"]),

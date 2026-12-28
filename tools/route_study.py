@@ -17,7 +17,10 @@ EARLY = (ROOT / "tools/fourteenth_language.json").read_bytes().replace(b"\r\n", 
 if hashlib.sha256(EARLY).hexdigest() != "3a345d6208fdd9213e37d297dbc2b7e9a17a511107d186a1933b084a3830d4f0":
     raise ValueError("Check prior step grammar")
 FOURTEENTH = {k: re.compile(v, re.I) for k, v in json.loads(EARLY).items()}
-NEW = {}
+NEW = {
+    "remaining": ("fd0d551cfd457b8d31ddebdba5bf89ec447bb869aaa4b636264845f6b1a98e68",
+                  "8e6026e19914c69be28dbe621ed4c5076d08cce89e51cef4a557917f76b6b7b4"),
+}
 LOCKS = {
     "metro": ("5d4e3c62c4dce871bb38baf07585ea3482eb957a0dc113d280f05e72b23bd1ed",
               "06376f65c094ec18c04e6fcc0d0a0b8f38c3dc0590d51d977a500925a165d1bc"),
@@ -119,9 +122,7 @@ if __name__ == "__main__":
     parser.add_argument("--inputs", action="store_true")
     args = parser.parse_args()
     seen = set()
-    groups = {**LOCKS, **NEW} if args.revised else LOCKS
-    if args.capture and args.capture not in groups:
-        parser.error("Use --revised on new stations")
+    groups = {**LOCKS, **NEW}
     for group in [args.capture] if args.capture else groups:
         name = "route" if args.revised else "steps"
         path = (first.INPUT if args.capture else DATA) / f"{name}-{group}.json"
