@@ -11,6 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 import pinecone_gateway as gateway
 from retrieval_guard import suggestions
+from draft_match import select
 
 QUERY_HASH='bb6f14341579ae728d89bceb4409ac49fded1436435ef49b28beb1a4b1638802'
 QUERIES=ROOT/'data/editor-queries.json'
@@ -99,9 +100,12 @@ def main():
             parser.error('Use 1–400 characters.')
         docs,_=gateway._corpus()
         found=gateway.search(query,args.lookup)
-        print('Candidates for inspection only. A result can be unrelated.')
-        for r in found[:2]:
-            print(r['id'],docs[r['id']]['text'],r['ranks'])
+        print('Candidates for inspection only. Verify each against its source.')
+        chosen=select(query,docs,found)
+        if not chosen:
+            print('No supported suggestion. Inspect the original drafts manually.')
+        for r in chosen:
+            print(r['id'],docs[r['id']]['text'],'Shared concepts',', '.join(r['evidence']))
         return
     rows,docs=questions(args.hard)
     if args.live:
