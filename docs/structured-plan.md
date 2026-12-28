@@ -1,0 +1,7 @@
+# A separate test of a local classifier for structured notices
+
+The first 71-passage transfer set exposed failures in tables, truncated codes and passive descriptions. Preserve that test and its original predictions. It is now development material for a **different version**. Do not edit the two first readers or their evaluation data. Do not use prior real passages as new training rows. Author general contrasts with fictional equipment.
+
+For the next test freeze the structured classifier before viewing any new texts, labels or publisher names. Reuse the [selection and scoring protocol](agency-transfer-plan.md). Evaluate the standalone structured classifier against both previously frozen linear readers on the **same new notices**. Count misses with no candidate. Require at least 95% precision, at least the recall of both linear baselines and no loss of a correct link from either. Report the first scores even if the target is missed. Test agencies must be new to the entire project. Separate transport elevator outages, other equipment interruptions and institutional notices. Show publisher and template concentration. Cases from a single publisher cannot establish performance in an industry.
+
+This second test is of a fitted model only. There is no new Llama prompt, ensemble or desk fallback. Provide the original Llama comparison separately for the 71-passage test. No execution of live travel decisions.
