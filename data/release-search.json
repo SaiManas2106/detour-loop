@@ -1,0 +1,220 @@
+[
+  {
+    "id": "z01",
+    "station": "assembly",
+    "query": "Which way out do we give people stepping off the train, and what should people waiting to get on check before boarding?",
+    "expected": [
+      "a01",
+      "a02"
+    ],
+    "reason": "The platform exit uses the Revolution Drive lift. The train's destination is the preboarding check."
+  },
+  {
+    "id": "z02",
+    "station": "quincy-adams",
+    "query": "Is there a parking discount for riders who use a transit card?",
+    "expected": [],
+    "reason": "There is no parking discount policy in the draft."
+  },
+  {
+    "id": "z03",
+    "station": "maverick",
+    "query": "The station name is already in the heading. Which line name and which customer assistance point do we mention in the body?",
+    "expected": [
+      "m02",
+      "m06"
+    ],
+    "reason": "The bulletin names the Blue Line and a customer service desk."
+  },
+  {
+    "id": "z04",
+    "station": "chinatown",
+    "query": "Can we confirm that the connection on the return leg is across the same platform?",
+    "expected": [],
+    "reason": "A transfer station is named, but the platform arrangement is absent."
+  },
+  {
+    "id": "z05",
+    "station": "wonderland",
+    "query": "For the directory, where does lift 701 take people?",
+    "expected": [
+      "w03"
+    ],
+    "reason": "The draft links 701 to the main lobby."
+  },
+  {
+    "id": "z06",
+    "station": "chinatown",
+    "query": "For riders travelling towards Oak Grove, which lift gets them off the platform and where should they change on their way back?",
+    "expected": [
+      "c03",
+      "c04"
+    ],
+    "reason": "The Oak Grove platform instruction names 891. The return transfer is at Tufts Medical Center."
+  },
+  {
+    "id": "z07",
+    "station": "assembly",
+    "query": "Is there a ramp beside the lift on the paid side?",
+    "expected": [],
+    "reason": "No ramp is described."
+  },
+  {
+    "id": "z08",
+    "station": "quincy-adams",
+    "query": "We're replacing the word garage with car park. Can you flag both lift instructions that need that edit?",
+    "expected": [
+      "q01",
+      "q03"
+    ],
+    "reason": "Both the numbered parking direction and the unnumbered lobby direction use garage."
+  },
+  {
+    "id": "z09",
+    "station": "maverick",
+    "query": "Do we have a walking route from the busway to the customer service desk?",
+    "expected": [],
+    "reason": "Neither the busway exit nor the fare assistance note gives a route between them."
+  },
+  {
+    "id": "z10",
+    "station": "wonderland",
+    "query": "I need the instruction for getting to the garage and the sentence we can use if we want to name a backup elevator.",
+    "expected": [
+      "w01",
+      "w02"
+    ],
+    "reason": "The parking direction uses 703 and the alternative listing names 702."
+  },
+  {
+    "id": "z11",
+    "station": "quincy-adams",
+    "query": "Which sentence tells people to leave a buffer, and which one names the lift that brings them into the lobby?",
+    "expected": [
+      "q02",
+      "q03"
+    ],
+    "reason": "The journey needs extra time and the garage lift is the route into the station lobby."
+  },
+  {
+    "id": "z12",
+    "station": "wonderland",
+    "query": "How many people are allowed in lift 701 at a time?",
+    "expected": [],
+    "reason": "The main lobby direction gives no capacity limit."
+  },
+  {
+    "id": "z13",
+    "station": "assembly",
+    "query": "I have the number 716 but lost the rest of that boarding instruction. Where does it send the reader?",
+    "expected": [
+      "a03"
+    ],
+    "reason": "The boarding direction for 716 goes to the unpaid lobby."
+  },
+  {
+    "id": "z14",
+    "station": "maverick",
+    "query": "Which direction mentions a specific elevator number, and what train line should I identify in the announcement?",
+    "expected": [
+      "m02",
+      "m03"
+    ],
+    "reason": "The only numbered elevator is the busway exit lift. The bulletin explicitly identifies the Blue Line."
+  },
+  {
+    "id": "z15",
+    "station": "chinatown",
+    "query": "Does the Franklin Street elevator have a call button that connects to station staff?",
+    "expected": [],
+    "reason": "The exit instruction supplies no information about an intercom or assistance."
+  },
+  {
+    "id": "z16",
+    "station": "assembly",
+    "query": "Do riders need to show a ticket to use the south entrance?",
+    "expected": [],
+    "reason": "The paid lobby is mentioned, but no ticket inspection requirement is given."
+  },
+  {
+    "id": "z17",
+    "station": "chinatown",
+    "query": "Can you find the street named for getting on the train and the platform named for getting off it?",
+    "expected": [
+      "c02",
+      "c03"
+    ],
+    "reason": "Essex Street is the boarding reference and Oak Grove is the platform named in the instruction to leave it."
+  },
+  {
+    "id": "z18",
+    "station": "wonderland",
+    "query": "Do we say whether vehicles enter and leave the garage through the same gate?",
+    "expected": [],
+    "reason": "The keep-clear warning does not identify a shared or separate gate."
+  },
+  {
+    "id": "z19",
+    "station": "quincy-adams",
+    "query": "Which sentence names the lift for the car park by number, and which one tells riders what the ticket kiosks take?",
+    "expected": [
+      "q01",
+      "q04"
+    ],
+    "reason": "The parking lift is numbered 807 and the fare machines take cards."
+  },
+  {
+    "id": "z20",
+    "station": "maverick",
+    "query": "For the courtyard signs, I need the entrance's full name and the end of the platform served by the lift.",
+    "expected": [
+      "m01",
+      "m05"
+    ],
+    "reason": "The entry direction names Lewis Courtyard and the connection is on the east end."
+  },
+  {
+    "id": "z21",
+    "station": "maverick",
+    "query": "If the courtyard entrance is locked, is there another step-free way in?",
+    "expected": [],
+    "reason": "Only one step-free entry is described. The other route is an exit."
+  },
+  {
+    "id": "z22",
+    "station": "wonderland",
+    "query": "Pull the lobby arrow text and the warning for drivers about the entrance.",
+    "expected": [
+      "w03",
+      "w04"
+    ],
+    "reason": "One line leads to the main lobby. The warning asks for the garage entrance to be kept clear."
+  },
+  {
+    "id": "z23",
+    "station": "quincy-adams",
+    "query": "Is there a place to validate a parking ticket in the lobby?",
+    "expected": [],
+    "reason": "The lobby direction and the fare machine payment note do not cover parking validation."
+  },
+  {
+    "id": "z24",
+    "station": "chinatown",
+    "query": "Which stop is named for the exit via a street lift and which stop is named for the return connection?",
+    "expected": [
+      "c01",
+      "c04"
+    ],
+    "reason": "Downtown Crossing is the exit location and Tufts Medical Center the return transfer."
+  },
+  {
+    "id": "z25",
+    "station": "assembly",
+    "query": "I need the lift directions that actually say where to enter and where to exit, leaving out the separate boarding step.",
+    "expected": [
+      "a01",
+      "a04"
+    ],
+    "reason": "The platform exit names Revolution Drive and the entrance is at the south end. The separate boarding instruction is excluded."
+  }
+]

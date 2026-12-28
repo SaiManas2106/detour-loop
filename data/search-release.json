@@ -1,0 +1,495 @@
+{
+  "hybrid": {
+    "questions": 25,
+    "answerable": 15,
+    "found": 15,
+    "controls": 10,
+    "unsupported": 10,
+    "correct": 22,
+    "extra": 28,
+    "missed": 6,
+    "precision": 0.44,
+    "recall": 0.785714,
+    "exact": 7
+  },
+  "refined": {
+    "questions": 25,
+    "answerable": 15,
+    "found": 11,
+    "controls": 10,
+    "unsupported": 4,
+    "correct": 19,
+    "extra": 5,
+    "missed": 9,
+    "precision": 0.791667,
+    "recall": 0.678571,
+    "exact": 15
+  },
+  "lost": {
+    "z01": [
+      "a02"
+    ],
+    "z03": [
+      "m02"
+    ],
+    "z08": [
+      "q01",
+      "q03"
+    ],
+    "z13": [
+      "a03"
+    ],
+    "z17": [
+      "c02"
+    ],
+    "z25": [
+      "a04"
+    ]
+  },
+  "results": [
+    {
+      "id": "z01",
+      "expected": [
+        "a01",
+        "a02"
+      ],
+      "hybrid": [
+        "a02",
+        "a03"
+      ],
+      "refined": [],
+      "evidence": []
+    },
+    {
+      "id": "z02",
+      "expected": [],
+      "hybrid": [
+        "q01",
+        "q02"
+      ],
+      "refined": [],
+      "evidence": []
+    },
+    {
+      "id": "z03",
+      "expected": [
+        "m02",
+        "m06"
+      ],
+      "hybrid": [
+        "m02",
+        "m06"
+      ],
+      "refined": [
+        "m06"
+      ],
+      "evidence": [
+        [
+          "help"
+        ]
+      ]
+    },
+    {
+      "id": "z04",
+      "expected": [],
+      "hybrid": [
+        "c03",
+        "c04"
+      ],
+      "refined": [],
+      "evidence": []
+    },
+    {
+      "id": "z05",
+      "expected": [
+        "w03"
+      ],
+      "hybrid": [
+        "w03",
+        "w04"
+      ],
+      "refined": [
+        "w03"
+      ],
+      "evidence": [
+        [
+          "701",
+          "lift"
+        ]
+      ]
+    },
+    {
+      "id": "z06",
+      "expected": [
+        "c03",
+        "c04"
+      ],
+      "hybrid": [
+        "c03",
+        "c02"
+      ],
+      "refined": [
+        "c03",
+        "c04"
+      ],
+      "evidence": [
+        [
+          "grove",
+          "lift",
+          "oak",
+          "platform"
+        ],
+        [
+          "return"
+        ]
+      ]
+    },
+    {
+      "id": "z07",
+      "expected": [],
+      "hybrid": [
+        "a04",
+        "a02"
+      ],
+      "refined": [
+        "a04"
+      ],
+      "evidence": [
+        [
+          "lift",
+          "paid"
+        ]
+      ]
+    },
+    {
+      "id": "z08",
+      "expected": [
+        "q01",
+        "q03"
+      ],
+      "hybrid": [
+        "q03",
+        "q01"
+      ],
+      "refined": [],
+      "evidence": []
+    },
+    {
+      "id": "z09",
+      "expected": [],
+      "hybrid": [
+        "m06",
+        "m03"
+      ],
+      "refined": [],
+      "evidence": []
+    },
+    {
+      "id": "z10",
+      "expected": [
+        "w01",
+        "w02"
+      ],
+      "hybrid": [
+        "w01",
+        "w04"
+      ],
+      "refined": [
+        "w01",
+        "w02"
+      ],
+      "evidence": [
+        [
+          "garage",
+          "lift"
+        ],
+        [
+          "alternative",
+          "lift"
+        ]
+      ]
+    },
+    {
+      "id": "z11",
+      "expected": [
+        "q02",
+        "q03"
+      ],
+      "hybrid": [
+        "q03",
+        "q02"
+      ],
+      "refined": [
+        "q03",
+        "q02"
+      ],
+      "evidence": [
+        [
+          "lift",
+          "lobby"
+        ],
+        [
+          "extra time"
+        ]
+      ]
+    },
+    {
+      "id": "z12",
+      "expected": [],
+      "hybrid": [
+        "w03",
+        "w02"
+      ],
+      "refined": [],
+      "evidence": []
+    },
+    {
+      "id": "z13",
+      "expected": [
+        "a03"
+      ],
+      "hybrid": [
+        "a03",
+        "a02"
+      ],
+      "refined": [],
+      "evidence": []
+    },
+    {
+      "id": "z14",
+      "expected": [
+        "m02",
+        "m03"
+      ],
+      "hybrid": [
+        "m02",
+        "m03"
+      ],
+      "refined": [
+        "m03",
+        "m02"
+      ],
+      "evidence": [
+        [
+          "lift",
+          "number"
+        ],
+        [
+          "line"
+        ]
+      ]
+    },
+    {
+      "id": "z15",
+      "expected": [],
+      "hybrid": [
+        "c01",
+        "c02"
+      ],
+      "refined": [],
+      "evidence": []
+    },
+    {
+      "id": "z16",
+      "expected": [],
+      "hybrid": [
+        "a04",
+        "a03"
+      ],
+      "refined": [
+        "a04"
+      ],
+      "evidence": [
+        [
+          "entrance",
+          "south"
+        ]
+      ]
+    },
+    {
+      "id": "z17",
+      "expected": [
+        "c02",
+        "c03"
+      ],
+      "hybrid": [
+        "c02",
+        "c01"
+      ],
+      "refined": [],
+      "evidence": []
+    },
+    {
+      "id": "z18",
+      "expected": [],
+      "hybrid": [
+        "w04",
+        "w01"
+      ],
+      "refined": [
+        "w04"
+      ],
+      "evidence": [
+        [
+          "entrance",
+          "garage"
+        ]
+      ]
+    },
+    {
+      "id": "z19",
+      "expected": [
+        "q01",
+        "q04"
+      ],
+      "hybrid": [
+        "q03",
+        "q01"
+      ],
+      "refined": [
+        "q01",
+        "q04"
+      ],
+      "evidence": [
+        [
+          "garage",
+          "lift",
+          "number"
+        ],
+        [
+          "fare",
+          "machine"
+        ]
+      ]
+    },
+    {
+      "id": "z20",
+      "expected": [
+        "m01",
+        "m05"
+      ],
+      "hybrid": [
+        "m05",
+        "m01"
+      ],
+      "refined": [
+        "m05",
+        "m01"
+      ],
+      "evidence": [
+        [
+          "courtyard",
+          "lift",
+          "platform"
+        ],
+        [
+          "courtyard",
+          "entrance"
+        ]
+      ]
+    },
+    {
+      "id": "z21",
+      "expected": [],
+      "hybrid": [
+        "m01",
+        "m05"
+      ],
+      "refined": [
+        "m01"
+      ],
+      "evidence": [
+        [
+          "accessible",
+          "courtyard",
+          "entrance"
+        ]
+      ]
+    },
+    {
+      "id": "z22",
+      "expected": [
+        "w03",
+        "w04"
+      ],
+      "hybrid": [
+        "w04",
+        "w03"
+      ],
+      "refined": [
+        "w04",
+        "w03"
+      ],
+      "evidence": [
+        [
+          "entrance",
+          "safety"
+        ],
+        [
+          "lobby"
+        ]
+      ]
+    },
+    {
+      "id": "z23",
+      "expected": [],
+      "hybrid": [
+        "q01",
+        "q03"
+      ],
+      "refined": [],
+      "evidence": []
+    },
+    {
+      "id": "z24",
+      "expected": [
+        "c01",
+        "c04"
+      ],
+      "hybrid": [
+        "c01",
+        "c02"
+      ],
+      "refined": [
+        "c01",
+        "c04"
+      ],
+      "evidence": [
+        [
+          "exit",
+          "lift",
+          "street"
+        ],
+        [
+          "return"
+        ]
+      ]
+    },
+    {
+      "id": "z25",
+      "expected": [
+        "a01",
+        "a04"
+      ],
+      "hybrid": [
+        "a01",
+        "a04"
+      ],
+      "refined": [
+        "a01",
+        "a03"
+      ],
+      "evidence": [
+        [
+          "exit",
+          "lift"
+        ],
+        [
+          "board",
+          "entrance",
+          "lift"
+        ]
+      ]
+    }
+  ]
+}

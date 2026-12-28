@@ -83,6 +83,7 @@ def main():
         ("operator retest", [*PYTHON, "tools/operator_check.py", "--current"]),
         ("signs first", [*PYTHON, "tools/sign_check.py"]),
         ("signs retest", [*PYTHON, "tools/sign_check.py", "--current"]),
+        ("search release", [*PYTHON, "tools/search_audit.py", "--release"]),
         ("search audit", [*PYTHON, "tools/search_audit.py"]),
         ("editor exercise", [*PYTHON, "tools/editor_trial.py"]),
         ("blind review", [*PYTHON, "tools/human_review.py", "build"]),
