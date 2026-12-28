@@ -1,0 +1,1411 @@
+{
+  "corpus": "editor-8b93db2db51a52b22b76e6c3b451b8a1d6e7750a37a1aec3e2cac9ad472f5b91",
+  "questions_sha256": "bb6f14341579ae728d89bceb4409ac49fded1436435ef49b28beb1a4b1638802",
+  "summary": {
+    "answerable": {
+      "n": 15,
+      "bm25": {
+        "top1": 15,
+        "top2": 15,
+        "mrr": 1.0
+      },
+      "semantic": {
+        "top1": 15,
+        "top2": 15,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "top1": 15,
+        "top2": 15,
+        "mrr": 1.0
+      }
+    },
+    "wording": {
+      "n": 10,
+      "bm25": {
+        "top1": 10,
+        "top2": 10,
+        "mrr": 1.0
+      },
+      "semantic": {
+        "top1": 10,
+        "top2": 10,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "top1": 10,
+        "top2": 10,
+        "mrr": 1.0
+      }
+    },
+    "numbered": {
+      "n": 5,
+      "bm25": {
+        "top1": 5,
+        "top2": 5,
+        "mrr": 1.0
+      },
+      "semantic": {
+        "top1": 5,
+        "top2": 5,
+        "mrr": 1.0
+      },
+      "hybrid": {
+        "top1": 5,
+        "top2": 5,
+        "mrr": 1.0
+      }
+    },
+    "control": {
+      "n": 5,
+      "bm25": {
+        "any_result": 3
+      },
+      "semantic": {
+        "any_result": 5
+      },
+      "hybrid": {
+        "any_result": 5
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "wonderland-backup",
+      "group": "numbered",
+      "ranking": {
+        "bm25": {
+          "first_match": 1,
+          "returned": 1,
+          "top": [
+            "w02"
+          ]
+        },
+        "semantic": {
+          "first_match": 1,
+          "returned": 4,
+          "top": [
+            "w02",
+            "w03"
+          ]
+        },
+        "hybrid": {
+          "first_match": 1,
+          "returned": 4,
+          "top": [
+            "w02",
+            "w03"
+          ]
+        }
+      }
+    },
+    {
+      "id": "wonderland-garage",
+      "group": "wording",
+      "ranking": {
+        "bm25": {
+          "first_match": 1,
+          "returned": 4,
+          "top": [
+            "w04",
+            "w02"
+          ]
+        },
+        "semantic": {
+          "first_match": 1,
+          "returned": 4,
+          "top": [
+            "w04",
+            "w01"
+          ]
+        },
+        "hybrid": {
+          "first_match": 1,
+          "returned": 4,
+          "top": [
+            "w04",
+            "w01"
+          ]
+        }
+      }
+    },
+    {
+      "id": "wonderland-lobby",
+      "group": "wording",
+      "ranking": {
+        "bm25": {
+          "first_match": 1,
+          "returned": 3,
+          "top": [
+            "w03",
+            "w04"
+          ]
+        },
+        "semantic": {
+          "first_match": 1,
+          "returned": 4,
+          "top": [
+            "w03",
+            "w01"
+          ]
+        },
+        "hybrid": {
+          "first_match": 1,
+          "returned": 4,
+          "top": [
+            "w03",
+            "w01"
+          ]
+        }
+      }
+    },
+    {
+      "id": "wonderland-shuttle",
+      "group": "control",
+      "ranking": {
+        "bm25": {
+          "first_match": null,
+          "returned": 3,
+          "top": [
+            "w01",
+            "w03"
+          ]
+        },
+        "semantic": {
+          "first_match": null,
+          "returned": 4,
+          "top": [
+            "w03",
+            "w02"
+          ]
+        },
+        "hybrid": {
+          "first_match": null,
+          "returned": 4,
+          "top": [
+            "w03",
+            "w01"
+          ]
+        }
+      }
+    },
+    {
+      "id": "maverick-east",
+      "group": "wording",
+      "ranking": {
+        "bm25": {
+          "first_match": 1,
+          "returned": 6,
+          "top": [
+            "m05",
+            "m04"
+          ]
+        },
+        "semantic": {
+          "first_match": 1,
+          "returned": 6,
+          "top": [
+            "m05",
+            "m04"
+          ]
+        },
+        "hybrid": {
+          "first_match": 1,
+          "returned": 6,
+          "top": [
+            "m05",
+            "m04"
+          ]
+        }
+      }
+    },
+    {
+      "id": "maverick-restrooms",
+      "group": "control",
+      "ranking": {
+        "bm25": {
+          "first_match": null,
+          "returned": 0,
+          "top": []
+        },
+        "semantic": {
+          "first_match": null,
+          "returned": 6,
+          "top": [
+            "m01",
+            "m04"
+          ]
+        },
+        "hybrid": {
+          "first_match": null,
+          "returned": 6,
+          "top": [
+            "m01",
+            "m04"
+          ]
+        }
+      }
+    },
+    {
+      "id": "maverick-courtyard",
+      "group": "wording",
+      "ranking": {
+        "bm25": {
+          "first_match": 1,
+          "returned": 6,
+          "top": [
+            "m05",
+            "m01"
+          ]
+        },
+        "semantic": {
+          "first_match": 1,
+          "returned": 6,
+          "top": [
+            "m05",
+            "m01"
+          ]
+        },
+        "hybrid": {
+          "first_match": 1,
+          "returned": 6,
+          "top": [
+            "m05",
+            "m01"
+          ]
+        }
+      }
+    },
+    {
+      "id": "maverick-busway",
+      "group": "numbered",
+      "ranking": {
+        "bm25": {
+          "first_match": 1,
+          "returned": 6,
+          "top": [
+            "m03",
+            "m05"
+          ]
+        },
+        "semantic": {
+          "first_match": 1,
+          "returned": 6,
+          "top": [
+            "m03",
+            "m05"
+          ]
+        },
+        "hybrid": {
+          "first_match": 1,
+          "returned": 6,
+          "top": [
+            "m03",
+            "m05"
+          ]
+        }
+      }
+    },
+    {
+      "id": "assembly-south",
+      "group": "wording",
+      "ranking": {
+        "bm25": {
+          "first_match": 1,
+          "returned": 4,
+          "top": [
+            "a04",
+            "a01"
+          ]
+        },
+        "semantic": {
+          "first_match": 1,
+          "returned": 4,
+          "top": [
+            "a04",
+            "a03"
+          ]
+        },
+        "hybrid": {
+          "first_match": 1,
+          "returned": 4,
+          "top": [
+            "a04",
+            "a01"
+          ]
+        }
+      }
+    },
+    {
+      "id": "assembly-boarding",
+      "group": "numbered",
+      "ranking": {
+        "bm25": {
+          "first_match": 1,
+          "returned": 4,
+          "top": [
+            "a03",
+            "a02"
+          ]
+        },
+        "semantic": {
+          "first_match": 1,
+          "returned": 4,
+          "top": [
+            "a03",
+            "a01"
+          ]
+        },
+        "hybrid": {
+          "first_match": 1,
+          "returned": 4,
+          "top": [
+            "a03",
+            "a01"
+          ]
+        }
+      }
+    },
+    {
+      "id": "assembly-bikes",
+      "group": "control",
+      "ranking": {
+        "bm25": {
+          "first_match": null,
+          "returned": 1,
+          "top": [
+            "a02"
+          ]
+        },
+        "semantic": {
+          "first_match": null,
+          "returned": 4,
+          "top": [
+            "a03",
+            "a04"
+          ]
+        },
+        "hybrid": {
+          "first_match": null,
+          "returned": 4,
+          "top": [
+            "a02",
+            "a03"
+          ]
+        }
+      }
+    },
+    {
+      "id": "assembly-exit",
+      "group": "wording",
+      "ranking": {
+        "bm25": {
+          "first_match": 1,
+          "returned": 4,
+          "top": [
+            "a01",
+            "a02"
+          ]
+        },
+        "semantic": {
+          "first_match": 1,
+          "returned": 4,
+          "top": [
+            "a01",
+            "a03"
+          ]
+        },
+        "hybrid": {
+          "first_match": 1,
+          "returned": 4,
+          "top": [
+            "a01",
+            "a02"
+          ]
+        }
+      }
+    },
+    {
+      "id": "quincy-parking",
+      "group": "wording",
+      "ranking": {
+        "bm25": {
+          "first_match": 1,
+          "returned": 4,
+          "top": [
+            "q01",
+            "q03"
+          ]
+        },
+        "semantic": {
+          "first_match": 1,
+          "returned": 4,
+          "top": [
+            "q01",
+            "q03"
+          ]
+        },
+        "hybrid": {
+          "first_match": 1,
+          "returned": 4,
+          "top": [
+            "q01",
+            "q03"
+          ]
+        }
+      }
+    },
+    {
+      "id": "quincy-inbound",
+      "group": "wording",
+      "ranking": {
+        "bm25": {
+          "first_match": 1,
+          "returned": 4,
+          "top": [
+            "q03",
+            "q01"
+          ]
+        },
+        "semantic": {
+          "first_match": 1,
+          "returned": 4,
+          "top": [
+            "q03",
+            "q01"
+          ]
+        },
+        "hybrid": {
+          "first_match": 1,
+          "returned": 4,
+          "top": [
+            "q03",
+            "q01"
+          ]
+        }
+      }
+    },
+    {
+      "id": "quincy-hours",
+      "group": "control",
+      "ranking": {
+        "bm25": {
+          "first_match": null,
+          "returned": 4,
+          "top": [
+            "q03",
+            "q04"
+          ]
+        },
+        "semantic": {
+          "first_match": null,
+          "returned": 4,
+          "top": [
+            "q04",
+            "q02"
+          ]
+        },
+        "hybrid": {
+          "first_match": null,
+          "returned": 4,
+          "top": [
+            "q04",
+            "q03"
+          ]
+        }
+      }
+    },
+    {
+      "id": "quincy-number",
+      "group": "numbered",
+      "ranking": {
+        "bm25": {
+          "first_match": 1,
+          "returned": 1,
+          "top": [
+            "q01"
+          ]
+        },
+        "semantic": {
+          "first_match": 1,
+          "returned": 4,
+          "top": [
+            "q01",
+            "q03"
+          ]
+        },
+        "hybrid": {
+          "first_match": 1,
+          "returned": 4,
+          "top": [
+            "q01",
+            "q03"
+          ]
+        }
+      }
+    },
+    {
+      "id": "chinatown-crossing",
+      "group": "wording",
+      "ranking": {
+        "bm25": {
+          "first_match": 1,
+          "returned": 3,
+          "top": [
+            "c01",
+            "c02"
+          ]
+        },
+        "semantic": {
+          "first_match": 1,
+          "returned": 4,
+          "top": [
+            "c01",
+            "c02"
+          ]
+        },
+        "hybrid": {
+          "first_match": 1,
+          "returned": 4,
+          "top": [
+            "c01",
+            "c02"
+          ]
+        }
+      }
+    },
+    {
+      "id": "chinatown-oak",
+      "group": "numbered",
+      "ranking": {
+        "bm25": {
+          "first_match": 1,
+          "returned": 4,
+          "top": [
+            "c03",
+            "c01"
+          ]
+        },
+        "semantic": {
+          "first_match": 1,
+          "returned": 4,
+          "top": [
+            "c03",
+            "c01"
+          ]
+        },
+        "hybrid": {
+          "first_match": 1,
+          "returned": 4,
+          "top": [
+            "c03",
+            "c01"
+          ]
+        }
+      }
+    },
+    {
+      "id": "chinatown-tickets",
+      "group": "control",
+      "ranking": {
+        "bm25": {
+          "first_match": null,
+          "returned": 0,
+          "top": []
+        },
+        "semantic": {
+          "first_match": null,
+          "returned": 4,
+          "top": [
+            "c02",
+            "c01"
+          ]
+        },
+        "hybrid": {
+          "first_match": null,
+          "returned": 4,
+          "top": [
+            "c02",
+            "c01"
+          ]
+        }
+      }
+    },
+    {
+      "id": "chinatown-essex",
+      "group": "wording",
+      "ranking": {
+        "bm25": {
+          "first_match": 1,
+          "returned": 4,
+          "top": [
+            "c02",
+            "c01"
+          ]
+        },
+        "semantic": {
+          "first_match": 1,
+          "returned": 4,
+          "top": [
+            "c02",
+            "c03"
+          ]
+        },
+        "hybrid": {
+          "first_match": 1,
+          "returned": 4,
+          "top": [
+            "c02",
+            "c01"
+          ]
+        }
+      }
+    }
+  ],
+  "hits": {
+    "wonderland-backup": [
+      {
+        "id": "w02",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "w03",
+        "score": 0.016129032,
+        "ranks": {
+          "bm25": null,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "w01",
+        "score": 0.015873017,
+        "ranks": {
+          "bm25": null,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "w04",
+        "score": 0.015625,
+        "ranks": {
+          "bm25": null,
+          "semantic": 4
+        }
+      }
+    ],
+    "wonderland-garage": [
+      {
+        "id": "w04",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "w01",
+        "score": 0.032002047,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "w02",
+        "score": 0.032002047,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "w03",
+        "score": 0.03125,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 4
+        }
+      }
+    ],
+    "wonderland-lobby": [
+      {
+        "id": "w03",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "w01",
+        "score": 0.032002047,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "w04",
+        "score": 0.03175403,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "w02",
+        "score": 0.015873017,
+        "ranks": {
+          "bm25": null,
+          "semantic": 3
+        }
+      }
+    ],
+    "wonderland-shuttle": [
+      {
+        "id": "w03",
+        "score": 0.032522473,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "w01",
+        "score": 0.03201844,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "w04",
+        "score": 0.031746034,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "w02",
+        "score": 0.016129032,
+        "ranks": {
+          "bm25": null,
+          "semantic": 2
+        }
+      }
+    ],
+    "maverick-east": [
+      {
+        "id": "m05",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "m04",
+        "score": 0.032258064,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "m03",
+        "score": 0.031746034,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "m02",
+        "score": 0.031009614,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "m06",
+        "score": 0.031009614,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "m01",
+        "score": 0.030303031,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 6
+        }
+      }
+    ],
+    "maverick-restrooms": [
+      {
+        "id": "m01",
+        "score": 0.016393442,
+        "ranks": {
+          "bm25": null,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "m04",
+        "score": 0.016129032,
+        "ranks": {
+          "bm25": null,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "m02",
+        "score": 0.015873017,
+        "ranks": {
+          "bm25": null,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "m06",
+        "score": 0.015625,
+        "ranks": {
+          "bm25": null,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "m03",
+        "score": 0.015384615,
+        "ranks": {
+          "bm25": null,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "m05",
+        "score": 0.015151516,
+        "ranks": {
+          "bm25": null,
+          "semantic": 6
+        }
+      }
+    ],
+    "maverick-courtyard": [
+      {
+        "id": "m05",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "m01",
+        "score": 0.032258064,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "m04",
+        "score": 0.031746034,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "m03",
+        "score": 0.031009614,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "m02",
+        "score": 0.030776516,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "m06",
+        "score": 0.03053613,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 5
+        }
+      }
+    ],
+    "maverick-busway": [
+      {
+        "id": "m03",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "m05",
+        "score": 0.032258064,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "m02",
+        "score": 0.031746034,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "m04",
+        "score": 0.03125,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "m06",
+        "score": 0.03076923,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "m01",
+        "score": 0.030303031,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 6
+        }
+      }
+    ],
+    "assembly-south": [
+      {
+        "id": "a04",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "a01",
+        "score": 0.032002047,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "a03",
+        "score": 0.032002047,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "a02",
+        "score": 0.03125,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 4
+        }
+      }
+    ],
+    "assembly-boarding": [
+      {
+        "id": "a03",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "a01",
+        "score": 0.032002047,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "a02",
+        "score": 0.03175403,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "a04",
+        "score": 0.031498015,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 3
+        }
+      }
+    ],
+    "assembly-bikes": [
+      {
+        "id": "a02",
+        "score": 0.03201844,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "a03",
+        "score": 0.016393442,
+        "ranks": {
+          "bm25": null,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "a04",
+        "score": 0.016129032,
+        "ranks": {
+          "bm25": null,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "a01",
+        "score": 0.015873017,
+        "ranks": {
+          "bm25": null,
+          "semantic": 3
+        }
+      }
+    ],
+    "assembly-exit": [
+      {
+        "id": "a01",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "a02",
+        "score": 0.03175403,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "a03",
+        "score": 0.03175403,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "a04",
+        "score": 0.031746034,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 3
+        }
+      }
+    ],
+    "quincy-parking": [
+      {
+        "id": "q01",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "q03",
+        "score": 0.032258064,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "q02",
+        "score": 0.031746034,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "q04",
+        "score": 0.03125,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 4
+        }
+      }
+    ],
+    "quincy-inbound": [
+      {
+        "id": "q03",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "q01",
+        "score": 0.032258064,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "q04",
+        "score": 0.031746034,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "q02",
+        "score": 0.03125,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 4
+        }
+      }
+    ],
+    "quincy-hours": [
+      {
+        "id": "q04",
+        "score": 0.032522473,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "q03",
+        "score": 0.032266457,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "q02",
+        "score": 0.032002047,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "q01",
+        "score": 0.03125,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 4
+        }
+      }
+    ],
+    "quincy-number": [
+      {
+        "id": "q01",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "q03",
+        "score": 0.016129032,
+        "ranks": {
+          "bm25": null,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "q04",
+        "score": 0.015873017,
+        "ranks": {
+          "bm25": null,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "q02",
+        "score": 0.015625,
+        "ranks": {
+          "bm25": null,
+          "semantic": 4
+        }
+      }
+    ],
+    "chinatown-crossing": [
+      {
+        "id": "c01",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "c02",
+        "score": 0.032258064,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "c04",
+        "score": 0.031746034,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "c03",
+        "score": 0.015625,
+        "ranks": {
+          "bm25": null,
+          "semantic": 4
+        }
+      }
+    ],
+    "chinatown-oak": [
+      {
+        "id": "c03",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "c01",
+        "score": 0.032258064,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "c02",
+        "score": 0.031746034,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "c04",
+        "score": 0.03125,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 4
+        }
+      }
+    ],
+    "chinatown-tickets": [
+      {
+        "id": "c02",
+        "score": 0.016393442,
+        "ranks": {
+          "bm25": null,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "c01",
+        "score": 0.016129032,
+        "ranks": {
+          "bm25": null,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "c03",
+        "score": 0.015873017,
+        "ranks": {
+          "bm25": null,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "c04",
+        "score": 0.015625,
+        "ranks": {
+          "bm25": null,
+          "semantic": 4
+        }
+      }
+    ],
+    "chinatown-essex": [
+      {
+        "id": "c02",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "c01",
+        "score": 0.032002047,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "c03",
+        "score": 0.03175403,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "c04",
+        "score": 0.031498015,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 4
+        }
+      }
+    ]
+  }
+}

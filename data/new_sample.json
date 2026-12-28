@@ -1,0 +1,2153 @@
+[
+  {
+    "id": "Y25-01",
+    "at": 1736275730,
+    "rows": [
+      {
+        "id": "621156",
+        "modified": 1736275096,
+        "lift": "932",
+        "header": "Airport Elevator 932 (Bowdoin platform to paid pedestrian bridge) unavailable due to maintenance",
+        "text": "To access the Wonderland platform or Airport busway from the Bowdoin platform, use Airport Elevator 955 located in the unpaid section of the Bremen St lobby. To access the Bowdoin platform or Bremen St lobby from the Wonderland platform, use Airport Elevator 956 located in the unpaid section of the busway lobby.",
+        "start": 1736275080,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "621156",
+        "modified": 1736275721,
+        "lift": "932",
+        "header": "Airport Elevator 932 (Bowdoin platform to paid pedestrian bridge) unavailable due to maintenance",
+        "text": "To exit the station, exit the train at Maverick and switch there to a Wonderland train. Then exit the Wonderland train at Airport. For service to Bowdoin - board a Wonderland train to Wood Island then switch there to a Bowdoin train.",
+        "start": 1736275080,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "621157",
+        "modified": 1736275097,
+        "lift": "955",
+        "header": "Airport Elevator 955 (Bremen Street lobby to unpaid pedestrian bridge) unavailable due to maintenance",
+        "text": "To access the Wonderland platform or Airport busway from the Bremen St lobby, use Airport Elevator 932 located on the Bowdoin platform. To access the Bowdoin platform or Bremen St lobby from the busway lobby, use Airport Elevator 931 located on the Wonderland platform. See station personnel or use a station call box to gain entry at the faregate.",
+        "start": 1736275080,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "621157",
+        "modified": 1736275730,
+        "lift": "955",
+        "header": "Airport Elevator 955 (Bremen Street lobby to unpaid pedestrian bridge) unavailable due to maintenance",
+        "text": "To exit the station, exit the train at Maverick and switch there to a Wonderland train. Then exit the Wonderland train at Airport. For service to Bowdoin - board a Wonderland train to Wood Island then switch there to a Bowdoin train.",
+        "start": 1736275080,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [],
+    "reason": "Airport revisions now describe train transfers at Maverick and Wood Island."
+  },
+  {
+    "id": "Y25-02",
+    "at": 1736700437,
+    "rows": [
+      {
+        "id": "621966",
+        "modified": 1736700435,
+        "lift": "731",
+        "header": "North Station Elevator 731 (Passageway to Causeway Street) unavailable due to maintenance",
+        "text": "To exit, use North Station Elevator 912 located in the lobby to access the corner of Haverhill St and Causeway St. To board, cross Causeway St, and at the corner of Haverhill St and Causeway St, use North Station Elevator 912 to access the lobby.",
+        "start": 1736700420,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "621967",
+        "modified": 1736700437,
+        "lift": "732",
+        "header": "North Station Elevator 732 (Passageway to Commuter Rail, TD Garden) unavailable due to maintenance",
+        "text": "To exit, travel down the passageway and use North Station Elevator 731 to access Causeway St. To board, exit the main TD Garden entrance to Causeway St. At Causeway St, turn left and use North Station Elevator 731 to access the passageway.",
+        "start": 1736700420,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [
+      [
+        "732",
+        "731"
+      ]
+    ],
+    "reason": "The passageway instructions name 731. The reverse notice directs readers to 912."
+  },
+  {
+    "id": "Y25-03",
+    "at": 1736761097,
+    "rows": [
+      {
+        "id": "620548",
+        "modified": 1735849024,
+        "lift": "908",
+        "header": "Haymarket Elevator 908 (Green Line lobby to busway, Sudbury Street, New Chardon Street) unavailable from Mon Jan 13 through Tue Jan 14 due to maintenance",
+        "text": "To exit the Green Line, take Haymarket Elevator 906 to the Orange Line underpass, then proceed to Haymarket Elevator 905 to access the Forest Hills platform. At the Forest Hills platform, use Haymarket Elevator 904 for access the Congress St lobby. To board the Green Line, travel to the intersection of New Sudbury St and Congress St, and turn left on Congress St. Proceed on Congress St to the Congress St lobby and use Haymarket Elevator 903 to access the Oak Groves platform. At the Oak Grove platform, proceed to the end of platform and take Haymarket Elevator 907 to the Orange Line underpass, then proceed to the end of the hallway and use Haymarket Elevator 906 to access the Green Line platform. To board or exit the Orange Line, use Elevators 903 (Oak Grove platform) or 904 (Forest Hills platform) to access the Congress St lobby.",
+        "start": 1736755200,
+        "end": 1736927940,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "620548",
+        "modified": 1736226017,
+        "lift": "908",
+        "header": "Haymarket Elevator 908 (Green Line lobby to busway, Sudbury Street, New Chardon Street) unavailable from Mon Jan 13 through Tue Jan 14 due to maintenance",
+        "text": "To exit the Green Line, take Haymarket Elevator 906 to the Orange Line underpass, then proceed to Haymarket Elevator 905 to access the Forest Hills platform. At the Forest Hills platform, use Haymarket Elevator 904 for access the Congress St lobby. To board the Green Line, travel to the intersection of New Sudbury St and Congress St, and turn left on Congress St. Proceed on Congress St to the Congress St lobby and use Haymarket Elevator 903 to access the Oak Groves platform. At the Oak Grove platform, proceed to the end of platform and take Haymarket Elevator 907 to the Orange Line underpass, then proceed to the end of the hallway and use Haymarket Elevator 906 to access the Green Line platform. To board or exit the Orange Line, use Elevators 903 (Oak Grove platform) or 904 (Forest Hills platform) to access the Congress St lobby.",
+        "start": 1736755200,
+        "end": 1736927940,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "620548",
+        "modified": 1736236818,
+        "lift": "908",
+        "header": "Haymarket Elevator 908 (Green Line lobby to busway, Sudbury Street, New Chardon Street) unavailable from Mon Jan 13 through Tue Jan 14 due to maintenance",
+        "text": "To exit the Green Line, take Haymarket Elevator 906 to the Orange Line underpass, then proceed to Haymarket Elevator 905 to access the Forest Hills platform. At the Forest Hills platform, use Haymarket Elevator 904 for access the Congress St lobby. To board the Green Line, travel to the intersection of New Sudbury St and Congress St, and turn left on Congress St. Proceed on Congress St to the Congress St lobby and use Haymarket Elevator 903 to access the Oak Groves platform. At the Oak Grove platform, proceed to the end of platform and take Haymarket Elevator 907 to the Orange Line underpass, then proceed to the end of the hallway and use Haymarket Elevator 906 to access the Green Line platform. To board or exit the Orange Line, use Elevators 903 (Oak Grove platform) or 904 (Forest Hills platform) to access the Congress St lobby.",
+        "start": 1736755200,
+        "end": 1736927940,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "620548",
+        "modified": 1736236877,
+        "lift": "908",
+        "header": "Haymarket Elevator 908 (Green Line lobby to busway, Sudbury Street, New Chardon Street) unavailable from Mon Jan 13 through Tue Jan 14 due to maintenance",
+        "text": "To exit the Green Line, take Haymarket Elevator 906 to the Orange Line underpass, then proceed to Haymarket Elevator 905 to access the Forest Hills platform. At the Forest Hills platform, use Haymarket Elevator 904 for access the Congress St lobby. To board the Green Line, travel to the intersection of New Sudbury St and Congress St, and turn left on Congress St. Proceed on Congress St to the Congress St lobby and use Haymarket Elevator 903 to access the Oak Groves platform. At the Oak Grove platform, proceed to the end of platform and take Haymarket Elevator 907 to the Orange Line underpass, then proceed to the end of the hallway and use Haymarket Elevator 906 to access the Green Line platform. To board or exit the Orange Line, use Elevators 903 (Oak Grove platform) or 904 (Forest Hills platform) to access the Congress St lobby.",
+        "start": 1736755200,
+        "end": 1736927940,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "620548",
+        "modified": 1736312418,
+        "lift": "908",
+        "header": "Haymarket Elevator 908 (Green Line lobby to busway, Sudbury Street, New Chardon Street) unavailable from Mon Jan 13 through Tue Jan 14 due to maintenance",
+        "text": "To exit the Green Line, take Haymarket Elevator 906 to the Orange Line underpass, then proceed to Haymarket Elevator 905 to access the Forest Hills platform. At the Forest Hills platform, use Haymarket Elevator 904 for access the Congress St lobby. To board the Green Line, travel to the intersection of New Sudbury St and Congress St, and turn left on Congress St. Proceed on Congress St to the Congress St lobby and use Haymarket Elevator 903 to access the Oak Groves platform. At the Oak Grove platform, proceed to the end of platform and take Haymarket Elevator 907 to the Orange Line underpass, then proceed to the end of the hallway and use Haymarket Elevator 906 to access the Green Line platform. To board or exit the Orange Line, use Elevators 903 (Oak Grove platform) or 904 (Forest Hills platform) to access the Congress St lobby.",
+        "start": 1736755200,
+        "end": 1736927940,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "620548",
+        "modified": 1736658019,
+        "lift": "908",
+        "header": "Haymarket Elevator 908 (Green Line lobby to busway, Sudbury Street, New Chardon Street) unavailable from Mon Jan 13 through Tue Jan 14 due to maintenance",
+        "text": "To exit the Green Line, take Haymarket Elevator 906 to the Orange Line underpass, then proceed to Haymarket Elevator 905 to access the Forest Hills platform. At the Forest Hills platform, use Haymarket Elevator 904 for access the Congress St lobby. To board the Green Line, travel to the intersection of New Sudbury St and Congress St, and turn left on Congress St. Proceed on Congress St to the Congress St lobby and use Haymarket Elevator 903 to access the Oak Groves platform. At the Oak Grove platform, proceed to the end of platform and take Haymarket Elevator 907 to the Orange Line underpass, then proceed to the end of the hallway and use Haymarket Elevator 906 to access the Green Line platform. To board or exit the Orange Line, use Elevators 903 (Oak Grove platform) or 904 (Forest Hills platform) to access the Congress St lobby.",
+        "start": 1736755200,
+        "end": 1736927940,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "620548",
+        "modified": 1736744419,
+        "lift": "908",
+        "header": "Haymarket Elevator 908 (Green Line lobby to busway, Sudbury Street, New Chardon Street) unavailable from Mon Jan 13 through Tue Jan 14 due to maintenance",
+        "text": "To exit the Green Line, take Haymarket Elevator 906 to the Orange Line underpass, then proceed to Haymarket Elevator 905 to access the Forest Hills platform. At the Forest Hills platform, use Haymarket Elevator 904 for access the Congress St lobby. To board the Green Line, travel to the intersection of New Sudbury St and Congress St, and turn left on Congress St. Proceed on Congress St to the Congress St lobby and use Haymarket Elevator 903 to access the Oak Groves platform. At the Oak Grove platform, proceed to the end of platform and take Haymarket Elevator 907 to the Orange Line underpass, then proceed to the end of the hallway and use Haymarket Elevator 906 to access the Green Line platform. To board or exit the Orange Line, use Elevators 903 (Oak Grove platform) or 904 (Forest Hills platform) to access the Congress St lobby.",
+        "start": 1736755200,
+        "end": 1736927940,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "620548",
+        "modified": 1736753416,
+        "lift": "908",
+        "header": "Haymarket Elevator 908 (Green Line lobby to busway, Sudbury Street, New Chardon Street) unavailable from Mon Jan 13 through Tue Jan 14 due to maintenance",
+        "text": "To exit the Green Line, take Haymarket Elevator 906 to the Orange Line underpass, then proceed to Haymarket Elevator 905 to access the Forest Hills platform. At the Forest Hills platform, use Haymarket Elevator 904 for access the Congress St lobby. To board the Green Line, travel to the intersection of New Sudbury St and Congress St, and turn left on Congress St. Proceed on Congress St to the Congress St lobby and use Haymarket Elevator 903 to access the Oak Groves platform. At the Oak Grove platform, proceed to the end of platform and take Haymarket Elevator 907 to the Orange Line underpass, then proceed to the end of the hallway and use Haymarket Elevator 906 to access the Green Line platform. To board or exit the Orange Line, use Elevators 903 (Oak Grove platform) or 904 (Forest Hills platform) to access the Congress St lobby.",
+        "start": 1736755200,
+        "end": 1736927940,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "620548",
+        "modified": 1736755217,
+        "lift": "908",
+        "header": "Haymarket Elevator 908 (Green Line lobby to busway, Sudbury Street, New Chardon Street) unavailable from Mon Jan 13 through Tue Jan 14 due to maintenance",
+        "text": "To exit the Green Line, take Haymarket Elevator 906 to the Orange Line underpass, then proceed to Haymarket Elevator 905 to access the Forest Hills platform. At the Forest Hills platform, use Haymarket Elevator 904 for access the Congress St lobby. To board the Green Line, travel to the intersection of New Sudbury St and Congress St, and turn left on Congress St. Proceed on Congress St to the Congress St lobby and use Haymarket Elevator 903 to access the Oak Groves platform. At the Oak Grove platform, proceed to the end of platform and take Haymarket Elevator 907 to the Orange Line underpass, then proceed to the end of the hallway and use Haymarket Elevator 906 to access the Green Line platform. To board or exit the Orange Line, use Elevators 903 (Oak Grove platform) or 904 (Forest Hills platform) to access the Congress St lobby.",
+        "start": 1736755200,
+        "end": 1736927940,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "620548",
+        "modified": 1736755277,
+        "lift": "908",
+        "header": "Haymarket Elevator 908 (Green Line lobby to busway, Sudbury Street, New Chardon Street) unavailable from Mon Jan 13 through Tue Jan 14 due to maintenance",
+        "text": "To exit the Green Line, take Haymarket Elevator 906 to the Orange Line underpass, then proceed to Haymarket Elevator 905 to access the Forest Hills platform. At the Forest Hills platform, use Haymarket Elevator 904 for access the Congress St lobby. To board the Green Line, travel to the intersection of New Sudbury St and Congress St, and turn left on Congress St. Proceed on Congress St to the Congress St lobby and use Haymarket Elevator 903 to access the Oak Groves platform. At the Oak Grove platform, proceed to the end of platform and take Haymarket Elevator 907 to the Orange Line underpass, then proceed to the end of the hallway and use Haymarket Elevator 906 to access the Green Line platform. To board or exit the Orange Line, use Elevators 903 (Oak Grove platform) or 904 (Forest Hills platform) to access the Congress St lobby.",
+        "start": 1736755200,
+        "end": 1736927940,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "622016",
+        "modified": 1736761097,
+        "lift": "905",
+        "header": "Haymarket Elevator 905 (Underpass to Forest Hills platform) unavailable due to maintenance",
+        "text": "To board or exit, use Haymarket Elevator 904 to travel between the Forest Hills platform and the Congress St. lobby. To transfer to the Green Line, take Haymarket Elevator 904 to the Congress St lobby, then use Haymarket Elevator 903 to access the Oak Grove platform. At the Oak Grove platform, proceed to the end of platform and take Haymarket Elevator 907 to the Orange Line underpass, then proceed to the end of the hallway and use Haymarket Elevator 906 to access the Green Line platform.",
+        "start": 1736761080,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [
+      [
+        "908",
+        "905"
+      ]
+    ],
+    "reason": "The Green Line exit sequence needs 905 after 906."
+  },
+  {
+    "id": "Y25-04",
+    "at": 1737573017,
+    "rows": [
+      {
+        "id": "623645",
+        "modified": 1737573017,
+        "lift": "951",
+        "header": "Charles/MGH Elevator 951 (Ashmont/Braintree platform to lobby) unavailable due to maintenance",
+        "text": "To exit, exit the train at Park Street onto the center platform, then take to an Alewife-bound train to Charles/MGH and use Charles/MGH Elevator 952. To board, take an Alewife-bound train to Kendall/MIT, then transfer to an Ashmont or Braintree-bound train. See station personnel or use a station call box at Kendall/MIT to gain entry at the faregate.",
+        "start": 1737573000,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "623646",
+        "modified": 1737573016,
+        "lift": "952",
+        "header": "Charles/MGH Elevator 952 (Alewife platform to lobby) unavailable due to maintenance",
+        "text": "To exit, exit the train at Kendall/MIT, then take an Ashmont/Braintree-bound train to Charles/MGH and use Charles/MGH Elevator 951. See station personnel or use a station call box at Kendall/MIT to gain entry at the faregate. To board, take an Ashmont or Braintree-bound train to Park Street, exit onto the center platform, and transfer to an Alewife-bound train.",
+        "start": 1737573000,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [
+      [
+        "951",
+        "952"
+      ],
+      [
+        "952",
+        "951"
+      ]
+    ],
+    "reason": "Each exit sequence returns to Charles/MGH for the opposing elevator."
+  },
+  {
+    "id": "Y25-05",
+    "at": 1738841641,
+    "rows": [
+      {
+        "id": "626028",
+        "modified": 1738835356,
+        "lift": "840",
+        "header": "Sullivan Square Elevator 840 (Center platform to lobby) unavailable due to maintenance",
+        "text": "To exit when traveling on a Forest Hills-bound train, exit onto the center platform and wait for an Oak Grove train to arrive. When the train arrives, cross through the train over to the opposite platform and use Sullivan Elevator 881. To exit the train when traveling on an Oak Grove-bound train, exit the right side of the train onto the Oak Grove platform and use Sullivan Elevator 881. To board a Forest Hills-bound train, use Sullivan Elevator 881 to access the Oak Grove platform, then wait for an Oak Grove-bound train to arrive. When the train arrives, cross through the train over to the center platform.",
+        "start": 1738835340,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "626028",
+        "modified": 1738841641,
+        "lift": "840",
+        "header": "Sullivan Square Elevator 840 (Center platform to lobby) unavailable due to maintenance",
+        "text": "To exit when traveling on a Forest Hills-bound train, exit onto the center platform and wait for an Oak Grove train to arrive. When the train arrives, cross through the train over to the opposite platform and use Sullivan Elevator 881. To exit the train when traveling on an Oak Grove-bound train, exit the right side of the train onto the Oak Grove platform and use Sullivan Elevator 881. To board a Forest Hills-bound train, use Sullivan Elevator 881 to access the Oak Grove platform, then wait for an Oak Grove-bound train to arrive. When the train arrives, cross through the train over to the center platform.",
+        "start": null,
+        "end": null,
+        "closed": 1738841641,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "626030",
+        "modified": 1738837279,
+        "lift": "881",
+        "header": "Sullivan Square Elevator 881 (Oak Grove platform to lobby) unavailable",
+        "text": "To exit, exit the left side of the train onto the center platform and use Sullivan Elevator 840. To board, use Sullivan Elevator 840 to access the center platform.",
+        "start": 1738837260,
+        "end": 1738844500,
+        "closed": null,
+        "certainty": "ESTIMATED"
+      }
+    ],
+    "expected": [],
+    "reason": "The 840 notice is withdrawn at this instant. Its earlier text no longer applies."
+  },
+  {
+    "id": "Y25-06",
+    "at": 1740249205,
+    "rows": [
+      {
+        "id": "628947",
+        "modified": 1740249204,
+        "lift": "923",
+        "header": "Aquarium Elevator 923 (Bowdoin platform to Atlantic Avenue lobby) unavailable due to maintenance",
+        "text": "To exit, use Aquarium Elevator 914 located at the opposite end of the platform to access the State St lobby. To board, cross the Rose Kennedy Greenway, then continue west along State St to the Aquarium State St entrance and use Aquarium Elevator 915.",
+        "start": 1740249180,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "628948",
+        "modified": 1740249205,
+        "lift": "924",
+        "header": "Aquarium Elevator 924 (Wonderland platform to Atlantic Avenue lobby) unavailable due to maintenance",
+        "text": "To exit, use Aquarium Elevator 913 located at the opposite end of the platform to access the State St lobby. To board, cross the Rose Kennedy Greenway, then continue west along State St to the Aquarium State St entrance and use Aquarium Elevator 915.",
+        "start": 1740249180,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [],
+    "reason": "Both Aquarium instructions mention 915, with 914 or 913 for exit."
+  },
+  {
+    "id": "Y25-07",
+    "at": 1740340348,
+    "rows": [
+      {
+        "id": "628895",
+        "modified": 1740249206,
+        "lift": "756",
+        "header": "Kendall/MIT Elevator 756 (Ashmont/Braintree platform to Main Street) unavailable due to maintenance",
+        "text": "Please use nearby Kendall/MIT Elevator 757.",
+        "start": 1740249180,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "628895",
+        "modified": 1740340348,
+        "lift": "756",
+        "header": "Kendall/MIT Elevator 756 (Ashmont/Braintree platform to Main Street) unavailable due to maintenance",
+        "text": "Please use nearby Kendall/MIT Elevator 757.",
+        "start": null,
+        "end": null,
+        "closed": 1740340348,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "628917",
+        "modified": 1740249205,
+        "lift": "866",
+        "header": "Kendall/MIT Elevator 866 (Alewife platform to Main Street) unavailable due to maintenance",
+        "text": "To exit, exit the train at Harvard, then take an Ashmont or Braintree-bound train to Kendall/MIT and use Kendall/MIT Elevator 756 or 757 to access Main St. To board, cross Main St and use Kendall/MIT Elevator 756 or 757 to access the Ashmont/Braintree platform. Take an Ashmont or Braintree-bound train to Charles/MGH, then transfer to an Alewife-bound train.",
+        "start": 1740249180,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [],
+    "reason": "The 866 notice offers 756 or 757. The 756 notice has just closed."
+  },
+  {
+    "id": "Y25-08",
+    "at": 1741235496,
+    "rows": [
+      {
+        "id": "630798",
+        "modified": 1741228276,
+        "lift": "982",
+        "header": "Porter Elevator 982 (Lobby to Somerville Avenue & Mass Avenue) unavailable due to maintenance",
+        "text": "To exit, use Elevator 985 located nearby. To board, use the Elevator 985 located on Somerville Ave.",
+        "start": 1741228260,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "630798",
+        "modified": 1741235427,
+        "lift": "982",
+        "header": "Porter Elevator 982 (Lobby to Somerville Avenue & Mass Avenue) unavailable due to maintenance",
+        "text": "A shuttle bus will be available to transport riders between Harvard and Davis. To exit, exit the train at Harvard and find station personnel or use a station call box to request the shuttle bus to Davis. To board, find station personnel or use a station call box at Davis to request the shuttle bus to Harvard. ",
+        "start": 1741228260,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "630801",
+        "modified": 1741229656,
+        "lift": "985",
+        "header": "Porter Elevator 985 (Lobby to Somerville Avenue) unavailable due to maintenance",
+        "text": "To exit, use Elevator 982 located near the escalators and stairs. To board, use the Elevator 982 located on Somerville Ave.",
+        "start": 1741229640,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "630801",
+        "modified": 1741235496,
+        "lift": "985",
+        "header": "Porter Elevator 985 (Lobby to Somerville Avenue) unavailable due to maintenance",
+        "text": "A shuttle bus will be available to transport riders between Harvard and Davis. To exit, exit the train at Harvard and find station personnel or use a station call box to request the shuttle bus to Davis. To board, find station personnel or use a station call box at Davis to request the shuttle bus to Harvard. ",
+        "start": 1741229640,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [],
+    "reason": "Both Porter descriptions replace earlier reciprocal directions with shuttle text."
+  },
+  {
+    "id": "Y25-09",
+    "at": 1741453056,
+    "rows": [
+      {
+        "id": "631266",
+        "modified": 1741445806,
+        "lift": "714",
+        "header": "Orient Heights Elevator 714 (Wonderland platform to paid pedestrian bridge) unavailable",
+        "text": "To access the Bowdoin platform or Bennington St busway from the Wonderland platform, use Orient Heights Elevator 715 located in the Saratoga St busway. To access the Wonderland platform or Saratoga St busway from the Bowdoin platform, use Orient Heights Elevator 713 located in the Bennington St busway.",
+        "start": 1741445760,
+        "end": 1741453056,
+        "closed": null,
+        "certainty": "ESTIMATED"
+      },
+      {
+        "id": "631271",
+        "modified": 1741447815,
+        "lift": "715",
+        "header": "Orient Heights Elevator 715 (Saratoga Street Busway to unpaid pedestrian bridge) unavailable due to maintenance",
+        "text": "To access the Bowdoin platform or Bennington St busway from the Saratoga St busway, use Orient Heights Elevator 714 located in the paid section of the Wonderland platform. To access the Wonderland platform or Saratoga St busway from the Bennington St busway, use Orient Heights Elevator 712 located in the paid section of the Bowdoin platform. See station personnel or use a station call box to gain entry at the faregate.",
+        "start": 1741447800,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [],
+    "reason": "The 714 end is exactly the observation instant. The opposite instruction alone is insufficient."
+  },
+  {
+    "id": "Y25-10",
+    "at": 1743450016,
+    "rows": [
+      {
+        "id": "635047",
+        "modified": 1743447556,
+        "lift": "701",
+        "header": "Wonderland Elevator 701 (Main lobby to garage) unavailable due to maintenance",
+        "text": "Please use nearby Wonderland Elevators 702 or 703.",
+        "start": 1743447540,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "635058",
+        "modified": 1743450016,
+        "lift": "709",
+        "header": "Wonderland Elevator 709 (North Shore Road Busway to pedestrian plaza) unavailable due to maintenance",
+        "text": "To access the pedestrian plaza from the North Shore Rd entrance, enter the lobby and use Wonderland Garage Elevators 701, 702 or 703. Exit the elevator at level 2, turn right and proceed to the pedestrian plaza. To access North Shore Rd from the pedestrian plaza, travel up the ramp to Wonderland garage--level 2 and use Wonderland Elevators 701, 702 or 703. Exit the elevator at ground level, turn right and proceed to the main lobby entrance.",
+        "start": 1743450000,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [
+      [
+        "709",
+        "701"
+      ]
+    ],
+    "reason": "The garage list includes 701 as one of three options."
+  },
+  {
+    "id": "Y25-11",
+    "at": 1743977775,
+    "rows": [
+      {
+        "id": "636350",
+        "modified": 1743974656,
+        "lift": "905",
+        "header": "Haymarket Elevator 905 (Underpass to Forest Hills platform) unavailable due to maintenance",
+        "text": "To board or exit, use Haymarket Elevator 904 to travel between the Forest Hills platform and the Congress St. lobby. To transfer to the Green Line, take Haymarket Elevator 904 to the Congress St lobby, then use Haymarket Elevator 903 to access the Oak Grove platform. At the Oak Grove platform, proceed to the end of platform and take Haymarket Elevator 907 to the Orange Line underpass, then proceed to the end of the hallway and use Haymarket Elevator 906 to access the Green Line platform.",
+        "start": 1743974640,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "636354",
+        "modified": 1743977775,
+        "lift": "904",
+        "header": "Haymarket Elevator 904 (Forest Hills platform to Congress Street lobby) unavailable due to maintenance",
+        "text": "To exit, take Haymarket Elevator 905 to the Orange Line underpass, then proceed to the end of the hallway and use Haymarket Elevator 906 to access the Green Line platform. At the Green Line platform, turn right and proceed to the lobby and use Haymarket Elevator 908 to access the busway. To board the Orange Line, take Haymarket Elevator 903 to the Oak Grove platform, then proceed to the end of the platform and use Haymarket Elevator 907 to access the Orange Line underpass. At the underpass, use Haymarket Elevator 905 to access the Forest Hills platform.",
+        "start": 1743977760,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [
+      [
+        "904",
+        "905"
+      ],
+      [
+        "905",
+        "904"
+      ]
+    ],
+    "reason": "The 905 advice uses 904 for the lobby. The reverse advice needs 905 at the underpass."
+  },
+  {
+    "id": "Y25-12",
+    "at": 1744048035,
+    "rows": [
+      {
+        "id": "636289",
+        "modified": 1743938836,
+        "lift": "728",
+        "header": "Ruggles Elevator 728 (Lobby to lower busway center platform) unavailable due to maintenance",
+        "text": "Please find station personnel or use a station call box or for assistance navigating between the lobby and lower busway.",
+        "start": 1743938820,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "636450",
+        "modified": 1744048035,
+        "lift": "850",
+        "header": "Ruggles Elevator 850 (Orange Line platform to upper lobby) unavailable due to maintenance",
+        "text": "A shuttle bus will be available to transport customers between Ruggles and Jackson Square. To exit, exit the train at Jackson Square and find station personnel or use a station call box to request the shuttle bus to Ruggles. To board, find station personnel or use a station call box at Ruggles to request the shuttle bus to Jackson Square, or Roxbury Crossing, upon request. Alternatively, customers may also use Bus Route 22 for transportation between Ruggles, Jackson Square and Roxbury Crossing.",
+        "start": 1744048020,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [],
+    "reason": "The notices describe requesting assistance, a shuttle and a bus route."
+  },
+  {
+    "id": "Y25-13",
+    "at": 1745116036,
+    "rows": [
+      {
+        "id": "638995",
+        "modified": 1745097736,
+        "lift": "982",
+        "header": "Porter Elevator 982 (Lobby to Somerville Avenue & Mass Avenue) unavailable due to maintenance",
+        "text": "To exit, use Elevator 985 located nearby. To board, use the Elevator 985 located on Somerville Ave.",
+        "start": 1745097720,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "639028",
+        "modified": 1745116036,
+        "lift": "985",
+        "header": "Porter Elevator 985 (Lobby to Somerville Avenue) unavailable due to maintenance",
+        "text": "To exit, use Elevator 982 located near the escalators and stairs. To board, use the Elevator 982 located on Somerville Ave.",
+        "start": 1745116020,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [
+      [
+        "982",
+        "985"
+      ],
+      [
+        "985",
+        "982"
+      ]
+    ],
+    "reason": "Both boarding and exit instructions direct readers to the opposing Somerville Avenue lift."
+  },
+  {
+    "id": "Y25-14",
+    "at": 1746088937,
+    "rows": [
+      {
+        "id": "640888",
+        "modified": 1746088936,
+        "lift": "718",
+        "header": "Assembly Elevator 718 (Revolution Drive to unpaid lobby) unavailable due to maintenance",
+        "text": "To exit, proceed to the north end of the platform and use Assembly Elevator 717, then use Assembly Elevator 716 to access Foley St. To board, travel to the Foley St entrance and use Assembly Elevator 716, then use Assembly Elevator 717 to access the platform.",
+        "start": 1746088920,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "640889",
+        "modified": 1746088937,
+        "lift": "719",
+        "header": "Assembly Elevator 719 (Platform to Revolution Drive paid lobby) unavailable due to maintenance",
+        "text": "To exit, proceed to the north end of the platform and use Assembly Elevator 717, then use Assembly Elevator 716 to access Foley St. To board, travel to the Foley St entrance and use Assembly Elevator 716, then use Assembly Elevator 717 to access the platform.",
+        "start": 1746088920,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [],
+    "reason": "These two notices describe the same 717 and 716 sequence. Neither points to the other."
+  },
+  {
+    "id": "Y25-15",
+    "at": 1746365235,
+    "rows": [
+      {
+        "id": "640330",
+        "modified": 1745857336,
+        "lift": "901",
+        "header": "South Station Elevator 901 (Ashmont/Braintree platform to Silver Line drop-off platform and lobby) unavailable on Tue May 6 due to maintenance",
+        "text": "To exit the Red Line, use nearby South Station Elevator 918. To exit the Silver Line, take South Station Elevator 927 to the Alewife platform, then take South Station Elevator 919 to the Airport/Design Center/Chelsea platform. At the Silver Line platform, use South Station Elevator 918 to access the lobby. To board the Red Line, use South Station Elevator 918 located on the opposide side of the lobby.",
+        "start": 1746514800,
+        "end": 1746601140,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "640330",
+        "modified": 1745899216,
+        "lift": "901",
+        "header": "South Station Elevator 901 (Ashmont/Braintree platform to Silver Line drop-off platform and lobby) unavailable on Tue May 6 due to maintenance",
+        "text": "To exit the Red Line, use nearby South Station Elevator 918. To exit the Silver Line, take South Station Elevator 927 to the Alewife platform, then take South Station Elevator 919 to the Airport/Design Center/Chelsea platform. At the Silver Line platform, use South Station Elevator 918 to access the lobby. To board the Red Line, use South Station Elevator 918 located on the opposide side of the lobby.",
+        "start": 1746514800,
+        "end": 1746601140,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "640330",
+        "modified": 1745910016,
+        "lift": "901",
+        "header": "South Station Elevator 901 (Ashmont/Braintree platform to Silver Line drop-off platform and lobby) unavailable on Tue May 6 due to maintenance",
+        "text": "To exit the Red Line, use nearby South Station Elevator 918. To exit the Silver Line, take South Station Elevator 927 to the Alewife platform, then take South Station Elevator 919 to the Airport/Design Center/Chelsea platform. At the Silver Line platform, use South Station Elevator 918 to access the lobby. To board the Red Line, use South Station Elevator 918 located on the opposide side of the lobby.",
+        "start": 1746514800,
+        "end": 1746601140,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "640330",
+        "modified": 1745985616,
+        "lift": "901",
+        "header": "South Station Elevator 901 (Ashmont/Braintree platform to Silver Line drop-off platform and lobby) unavailable on Tue May 6 due to maintenance",
+        "text": "To exit the Red Line, use nearby South Station Elevator 918. To exit the Silver Line, take South Station Elevator 927 to the Alewife platform, then take South Station Elevator 919 to the Airport/Design Center/Chelsea platform. At the Silver Line platform, use South Station Elevator 918 to access the lobby. To board the Red Line, use South Station Elevator 918 located on the opposide side of the lobby.",
+        "start": 1746514800,
+        "end": 1746601140,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "640330",
+        "modified": 1745996416,
+        "lift": "901",
+        "header": "South Station Elevator 901 (Ashmont/Braintree platform to Silver Line drop-off platform and lobby) unavailable on Tue May 6 due to maintenance",
+        "text": "To exit the Red Line, use nearby South Station Elevator 918. To exit the Silver Line, take South Station Elevator 927 to the Alewife platform, then take South Station Elevator 919 to the Airport/Design Center/Chelsea platform. At the Silver Line platform, use South Station Elevator 918 to access the lobby. To board the Red Line, use South Station Elevator 918 located on the opposide side of the lobby.",
+        "start": 1746514800,
+        "end": 1746601140,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "640330",
+        "modified": 1746072017,
+        "lift": "901",
+        "header": "South Station Elevator 901 (Ashmont/Braintree platform to Silver Line drop-off platform and lobby) unavailable on Tue May 6 due to maintenance",
+        "text": "To exit the Red Line, use nearby South Station Elevator 918. To exit the Silver Line, take South Station Elevator 927 to the Alewife platform, then take South Station Elevator 919 to the Airport/Design Center/Chelsea platform. At the Silver Line platform, use South Station Elevator 918 to access the lobby. To board the Red Line, use South Station Elevator 918 located on the opposide side of the lobby.",
+        "start": 1746514800,
+        "end": 1746601140,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "640330",
+        "modified": 1746082816,
+        "lift": "901",
+        "header": "South Station Elevator 901 (Ashmont/Braintree platform to Silver Line drop-off platform and lobby) unavailable on Tue May 6 due to maintenance",
+        "text": "To exit the Red Line, use nearby South Station Elevator 918. To exit the Silver Line, take South Station Elevator 927 to the Alewife platform, then take South Station Elevator 919 to the Airport/Design Center/Chelsea platform. At the Silver Line platform, use South Station Elevator 918 to access the lobby. To board the Red Line, use South Station Elevator 918 located on the opposide side of the lobby.",
+        "start": 1746514800,
+        "end": 1746601140,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "640330",
+        "modified": 1746158416,
+        "lift": "901",
+        "header": "South Station Elevator 901 (Ashmont/Braintree platform to Silver Line drop-off platform and lobby) unavailable on Tue May 6 due to maintenance",
+        "text": "To exit the Red Line, use nearby South Station Elevator 918. To exit the Silver Line, take South Station Elevator 927 to the Alewife platform, then take South Station Elevator 919 to the Airport/Design Center/Chelsea platform. At the Silver Line platform, use South Station Elevator 918 to access the lobby. To board the Red Line, use South Station Elevator 918 located on the opposide side of the lobby.",
+        "start": 1746514800,
+        "end": 1746601140,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "640330",
+        "modified": 1746169216,
+        "lift": "901",
+        "header": "South Station Elevator 901 (Ashmont/Braintree platform to Silver Line drop-off platform and lobby) unavailable on Tue May 6 due to maintenance",
+        "text": "To exit the Red Line, use nearby South Station Elevator 918. To exit the Silver Line, take South Station Elevator 927 to the Alewife platform, then take South Station Elevator 919 to the Airport/Design Center/Chelsea platform. At the Silver Line platform, use South Station Elevator 918 to access the lobby. To board the Red Line, use South Station Elevator 918 located on the opposide side of the lobby.",
+        "start": 1746514800,
+        "end": 1746601140,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "640330",
+        "modified": 1746244816,
+        "lift": "901",
+        "header": "South Station Elevator 901 (Ashmont/Braintree platform to Silver Line drop-off platform and lobby) unavailable on Tue May 6 due to maintenance",
+        "text": "To exit the Red Line, use nearby South Station Elevator 918. To exit the Silver Line, take South Station Elevator 927 to the Alewife platform, then take South Station Elevator 919 to the Airport/Design Center/Chelsea platform. At the Silver Line platform, use South Station Elevator 918 to access the lobby. To board the Red Line, use South Station Elevator 918 located on the opposide side of the lobby.",
+        "start": 1746514800,
+        "end": 1746601140,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "640330",
+        "modified": 1746255616,
+        "lift": "901",
+        "header": "South Station Elevator 901 (Ashmont/Braintree platform to Silver Line drop-off platform and lobby) unavailable on Tue May 6 due to maintenance",
+        "text": "To exit the Red Line, use nearby South Station Elevator 918. To exit the Silver Line, take South Station Elevator 927 to the Alewife platform, then take South Station Elevator 919 to the Airport/Design Center/Chelsea platform. At the Silver Line platform, use South Station Elevator 918 to access the lobby. To board the Red Line, use South Station Elevator 918 located on the opposide side of the lobby.",
+        "start": 1746514800,
+        "end": 1746601140,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "640330",
+        "modified": 1746331216,
+        "lift": "901",
+        "header": "South Station Elevator 901 (Ashmont/Braintree platform to Silver Line drop-off platform and lobby) unavailable on Tue May 6 due to maintenance",
+        "text": "To exit the Red Line, use nearby South Station Elevator 918. To exit the Silver Line, take South Station Elevator 927 to the Alewife platform, then take South Station Elevator 919 to the Airport/Design Center/Chelsea platform. At the Silver Line platform, use South Station Elevator 918 to access the lobby. To board the Red Line, use South Station Elevator 918 located on the opposide side of the lobby.",
+        "start": 1746514800,
+        "end": 1746601140,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "640330",
+        "modified": 1746342015,
+        "lift": "901",
+        "header": "South Station Elevator 901 (Ashmont/Braintree platform to Silver Line drop-off platform and lobby) unavailable on Tue May 6 due to maintenance",
+        "text": "To exit the Red Line, use nearby South Station Elevator 918. To exit the Silver Line, take South Station Elevator 927 to the Alewife platform, then take South Station Elevator 919 to the Airport/Design Center/Chelsea platform. At the Silver Line platform, use South Station Elevator 918 to access the lobby. To board the Red Line, use South Station Elevator 918 located on the opposide side of the lobby.",
+        "start": 1746514800,
+        "end": 1746601140,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "641596",
+        "modified": 1746365235,
+        "lift": "918",
+        "header": "South Station Elevator 918 (Ashmont/Braintree platform to Airport/Design Center/Chelsea platform and lobby) unavailable due to maintenance",
+        "text": "To exit the Red Line, use nearby South Station Elevator 901. To board the Red Line, use South Station Elevator 901 located on the opposide side of the lobby. To board the Silver Line, take Elevator 901 to the Silver Line drop-off platform, then take South Station Elevator 927 to the Alewife platform. At the Alewife platform, use nearby South Station Elevator 919 to access the Airport/Design Center/Chelsea platform.",
+        "start": 1746365220,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [],
+    "reason": "The 901 closure period has yet to begin despite the reciprocal text."
+  },
+  {
+    "id": "Y25-16",
+    "at": 1746445620,
+    "rows": [
+      {
+        "id": "641743",
+        "modified": 1746445587,
+        "lift": "805",
+        "header": "Quincy Adams Elevator 805 (Lobby to platform) unavailable due to maintenance",
+        "text": "Please use the nearby Quincy Adams Elevator 736.",
+        "start": 1746445560,
+        "end": 1746452842,
+        "closed": null,
+        "certainty": "ESTIMATED"
+      },
+      {
+        "id": "641744",
+        "modified": 1746445607,
+        "lift": "736",
+        "header": "Quincy Adams Elevator 736 (Lobby to platform) unavailable due to maintenance",
+        "text": "Please use the nearby Quincy Adams Elevator 805.",
+        "start": 1746445620,
+        "end": 1746452842,
+        "closed": null,
+        "certainty": "ESTIMATED"
+      }
+    ],
+    "expected": [
+      [
+        "736",
+        "805"
+      ],
+      [
+        "805",
+        "736"
+      ]
+    ],
+    "reason": "Both bounded notices recommend the opposing elevator at the start of the second window."
+  },
+  {
+    "id": "Y25-17",
+    "at": 1746833415,
+    "rows": [
+      {
+        "id": "642901",
+        "modified": 1746831016,
+        "lift": "731",
+        "header": "North Station Elevator 731 (Passageway to Causeway Street) unavailable due to maintenance",
+        "text": "To exit, use North Station Elevator 912 located in the lobby to access the corner of Haverhill St and Causeway St. To board, cross Causeway St, and at the corner of Haverhill St and Causeway St, use North Station Elevator 912 to access the lobby.",
+        "start": 1746831000,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "642911",
+        "modified": 1746833415,
+        "lift": "909",
+        "header": "North Station Elevator 909 (Orange Line, Green Line lobby to Valenti Way) unavailable due to maintenance",
+        "text": "To exit, travel along the Green Line platform to the main lobby and use North Station Elevator 912 located on the unpaid side of the faregates. Alternatively, from the main lobby, proceeed up the passageway (to TD Garden) and use North Station Elevator 731. To board, travel north along Haverhill St towards Causeway St and use North Station Elevator 912 located at the corner of Haverhill St and Causeway St.",
+        "start": 1746833400,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [
+      [
+        "909",
+        "731"
+      ]
+    ],
+    "reason": "The optional passageway exit via 731 qualifies even alongside 912."
+  },
+  {
+    "id": "Y25-18",
+    "at": 1747508355,
+    "rows": [
+      {
+        "id": "643098",
+        "modified": 1746983836,
+        "lift": "967",
+        "header": "State Elevator 967 (Oak Grove platform to Forest Hills, Wonderland platforms) unavailable due to maintenance",
+        "text": "Please use nearby State Street Elevator 802.",
+        "start": 1746983820,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "644449",
+        "modified": 1747508355,
+        "lift": "802",
+        "header": "State Elevator 802 (Oak Grove platform to Forest Hills, Wonderland platforms) unavailable due to maintenance",
+        "text": "Please use nearby State Elevator 967.",
+        "start": 1747508340,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [
+      [
+        "802",
+        "967"
+      ],
+      [
+        "967",
+        "802"
+      ]
+    ],
+    "reason": "Each names the other. The 967 notice is over a day old and still open-ended."
+  },
+  {
+    "id": "Y25-19",
+    "at": 1748001060,
+    "rows": [
+      {
+        "id": "645731",
+        "modified": 1747997041,
+        "lift": "812",
+        "header": "Park Street Elevator 812 (Green Line underpass to Government Center & North platform) unavailable due to maintenance",
+        "text": "To access the westbound platform (to Copley) from the northbound platform (to Government Center), proceed to the Winter St concourse and take Park Street Elevator 808 to the Red Line center platform, then use Park Street Elevator 979. To access the northbound platform (to Government Center) from the westbound platform (to Copley), proceed to the end of the platform towards the faregates and take Park Street Elevator 979 to the Red Line center platform. At the Red Line platform, proceed to the end of the platform and use Park Street Elevator 808 to access Winter St concourse and Green Line northbound platform.",
+        "start": 1747996980,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "645748",
+        "modified": 1748001060,
+        "lift": "979",
+        "header": "Park Street Elevator 979 (Red Line center platform to Copley & West platform) unavailable due to maintenance",
+        "text": "To exit, use Park Street Elevator 808 located at the end of the Red Line center platform to access the Winter St concourse. At the Winter St concourse, use Park Street Elevator 804 to access Tremont St. To board the Red Line, use Park Street Elevator 804 located at the corner of Tremont St and Winter St to access the Winter St concourse. At the Winter St concourse, use Park Street Elevator 808 to access the Red Line center platform.",
+        "start": 1748001000,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [
+      [
+        "812",
+        "979"
+      ]
+    ],
+    "reason": "The transfer requires 979 and 808. The 979 advice uses 808 and 804."
+  },
+  {
+    "id": "Y25-20",
+    "at": 1749316201,
+    "rows": [
+      {
+        "id": "648612",
+        "modified": 1749315992,
+        "lift": "714",
+        "header": "Orient Heights Elevator 714 (Wonderland platform to paid pedestrian bridge) unavailable due to maintenance",
+        "text": "To access the Bowdoin platform or Bennington St busway from the Wonderland platform, use Orient Heights Elevator 715 located in the Saratoga St busway. To access the Wonderland platform or Saratoga St busway from the Bowdoin platform, use Orient Heights Elevator 713 located in the Bennington St busway.",
+        "start": 1749315960,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "648612",
+        "modified": 1749316021,
+        "lift": "714",
+        "header": "Orient Heights Elevator 714 (Wonderland platform to paid pedestrian bridge) unavailable due to maintenance",
+        "text": "To access the Bowdoin platform or Bennington St busway from the Wonderland platform, use Orient Heights Elevator 715 located in the Saratoga St busway. To access the Wonderland platform or Saratoga St busway from the Bowdoin platform, use Orient Heights Elevator 713 located in the Bennington St busway.",
+        "start": 1749315960,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "648616",
+        "modified": 1749316201,
+        "lift": "715",
+        "header": "Orient Heights Elevator 715 (Saratoga Street Busway to unpaid pedestrian bridge) unavailable due to maintenance",
+        "text": "To access the Bowdoin platform or Bennington St busway from the Saratoga St busway, use Orient Heights Elevator 714 located in the paid section of the Wonderland platform. To access the Wonderland platform or Saratoga St busway from the Bennington St busway, use Orient Heights Elevator 712 located in the paid section of the Bowdoin platform. See station personnel or use a station call box to gain entry at the faregate.",
+        "start": 1749316140,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [
+      [
+        "714",
+        "715"
+      ],
+      [
+        "715",
+        "714"
+      ]
+    ],
+    "reason": "One traversal in each notice requires the other elevator. Other traversals use 712 or 713."
+  },
+  {
+    "id": "Y25-21",
+    "at": 1750381020,
+    "rows": [
+      {
+        "id": "650403",
+        "modified": 1750155961,
+        "lift": "823",
+        "header": "Park Street Elevator 823 (Green Line underpass to Copley & West platform) unavailable due to maintenance",
+        "text": "To access the westbound platform (to Copley) from the northbound platform (to Government Center), proceed to the Winter St concourse and take Park Street Elevator 808 to the Red Line center platform, then use Park Street Elevator 979. To access the northbound platform (to Government Center) from the westbound platform (to Copley), proceed to the end of the platform and take Park Street Elevator 979 to the Red Line center platform. At the Red Line platform, proceed to the end of the platform and use Park Street Elevator 808 to access Winter St concourse and Green Line northbound platform.",
+        "start": 1750155900,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "651041",
+        "modified": 1750381020,
+        "lift": "808",
+        "header": "Park Street Elevator 808 (Red Line center platform to Government Center & North platform, Winter Street Concourse) unavailable due to maintenance",
+        "text": "To exit, use Park Street Elevator 979 located on the Red Line center platform to access the Green Line westbound platform. At the Green Line platform, exit through the faregates and use Park Street Elevator 978 to access the Boston Common. To board the Red Line, use Park Street Elevator 978 located on the Boston Common to access the Green Line westbound lobby. At the lobby, enter throught the faregates, turn left, and use Park Street Elevator 979 to access the Red Line center platform.",
+        "start": 1750380960,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [
+      [
+        "823",
+        "808"
+      ]
+    ],
+    "reason": "The older open 823 notice names 808 for a platform transfer."
+  },
+  {
+    "id": "Y25-22",
+    "at": 1750575600,
+    "rows": [
+      {
+        "id": "650797",
+        "modified": 1750281173,
+        "lift": "899",
+        "header": "North Quincy Elevator 899 (Platform to northern lobby) unavailable from Tue Jul 15 through Wed Jul 16 due to maintenance",
+        "text": "At the street level, travel across the parking lot to the south lobby/busway. At the main lobby, use North Quincy Elevator 900 to reach the platform.",
+        "start": 1752562800,
+        "end": 1752735540,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "650798",
+        "modified": 1750281226,
+        "lift": "900",
+        "header": "North Quincy Elevator 900 (Platform to main lobby, busway) unavailable from Sun Jun 22 through Mon Jun 23 due to maintenance",
+        "text": "If exiting, use North Quincy Elevator 899 to the lobby and North Quincy Elevator 897 (lobby to Hancock Street). If boarding, travel across the parking lot to the north lobby.",
+        "start": 1750575600,
+        "end": 1750748340,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "650798",
+        "modified": 1750478403,
+        "lift": "900",
+        "header": "North Quincy Elevator 900 (Platform to main lobby, busway) unavailable from Sun Jun 22 through Mon Jun 23 due to maintenance",
+        "text": "If exiting, use North Quincy Elevator 899 to the lobby and North Quincy Elevator 897 (lobby to Hancock Street). If boarding, travel across the parking lot to the north lobby.",
+        "start": 1750575600,
+        "end": 1750748340,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "650798",
+        "modified": 1750564803,
+        "lift": "900",
+        "header": "North Quincy Elevator 900 (Platform to main lobby, busway) unavailable from Sun Jun 22 through Mon Jun 23 due to maintenance",
+        "text": "If exiting, use North Quincy Elevator 899 to the lobby and North Quincy Elevator 897 (lobby to Hancock Street). If boarding, travel across the parking lot to the north lobby.",
+        "start": 1750575600,
+        "end": 1750748340,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "650798",
+        "modified": 1750573802,
+        "lift": "900",
+        "header": "North Quincy Elevator 900 (Platform to main lobby, busway) unavailable from Sun Jun 22 through Mon Jun 23 due to maintenance",
+        "text": "If exiting, use North Quincy Elevator 899 to the lobby and North Quincy Elevator 897 (lobby to Hancock Street). If boarding, travel across the parking lot to the north lobby.",
+        "start": 1750575600,
+        "end": 1750748340,
+        "closed": null,
+        "certainty": "KNOWN"
+      }
+    ],
+    "expected": [],
+    "reason": "The 900 window opens now. The 899 notice describes a later closure."
+  },
+  {
+    "id": "Y25-23",
+    "at": 1750895371,
+    "rows": [
+      {
+        "id": "652379",
+        "modified": 1750895371,
+        "lift": "726",
+        "header": "Boston Landing Elevator 726 (Platform to Arthur Street pedestrian bridge) unavailable due to maintenance",
+        "text": "",
+        "start": 1750895340,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "652380",
+        "modified": 1750895371,
+        "lift": "727",
+        "header": "Boston Landing Elevator 727 (Platform to Everett Street) unavailable due to maintenance",
+        "text": "",
+        "start": 1750895340,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [],
+    "reason": "Neither Boston Landing description supplies an instruction."
+  },
+  {
+    "id": "Y25-24",
+    "at": 1752491161,
+    "rows": [
+      {
+        "id": "655304",
+        "modified": 1752490802,
+        "lift": "974",
+        "header": "State Elevator 974 (Bowdoin platform to Congress Street, 60 State Street) unavailable due to maintenance",
+        "text": "To exit, travel down the nearby ramp to the Orange Line Oak Grove platform, turn left, then use State Elevator 967 or 802 to access the Wonderland platform. Continue along the Wonderland platform to the 53 State St lobby and use State Elevator 975 to access the street. To board, cross State St, then proceed to the station entrance at 53 State St and use State Elevator 975 to access the Wonderland platform. At the Wonderland platform, turn left and proceed to the end of the platform (follow signs for Orange Line and Government Center/Bowdoin) and use State Elevator 967 or 802 to access the Orange Line Oak Grove platform. At the Oak Grove platform, turn right and travel up the nearby ramp to the Blue Line Bowdoin platform.",
+        "start": 1752490740,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "655307",
+        "modified": 1752491161,
+        "lift": "967",
+        "header": "State Elevator 967 (Oak Grove platform to Forest Hills, Wonderland platforms) unavailable due to maintenance",
+        "text": "Please use nearby State Street Elevator 802.",
+        "start": 1752491100,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [
+      [
+        "974",
+        "967"
+      ]
+    ],
+    "reason": "The alternative list names 967 or 802. The 967 instructions name 802."
+  },
+  {
+    "id": "Y25-25",
+    "at": 1752594123,
+    "rows": [
+      {
+        "id": "655502",
+        "modified": 1752586902,
+        "lift": "887",
+        "header": "Beachmont Elevator 887 (Wonderland platform to lobby) unavailable",
+        "text": "To exit, exit the train at Revere Beach, then take a Bowdoin-bound train to Beachmont and use Beachmont Elevator 886. To board, use Beachmont Elevator 886 to access the Bowdoin platform. Take a Bowdoin-bound train to Suffolk Downs, then transfer to a Wonderland-bound train.",
+        "start": 1752586860,
+        "end": 1752594922,
+        "closed": null,
+        "certainty": "ESTIMATED"
+      },
+      {
+        "id": "655503",
+        "modified": 1752586915,
+        "lift": "886",
+        "header": "Beachmont Elevator 886 (Bowdoin platform to lobby) unavailable",
+        "text": "To exit, exit the train at Suffolk Downs, then take a Wonderland-bound train to Beachmont and use Beachmont Elevator 887. To board, use Beachmont Elevator 887 to access the Wonderland platform. Take a Wonderland-bound train to Revere Beach, then transfer to a Bowdoin-bound train.",
+        "start": 1752586860,
+        "end": 1752594123,
+        "closed": null,
+        "certainty": "ESTIMATED"
+      }
+    ],
+    "expected": [],
+    "reason": "The explicit end for 886 has just been reached. The 887 notice remains in its window."
+  },
+  {
+    "id": "Y25-26",
+    "at": 1752655502,
+    "rows": [
+      {
+        "id": "655731",
+        "modified": 1752655501,
+        "lift": "886",
+        "header": "Beachmont Elevator 886 (Bowdoin platform to lobby) unavailable due to maintenance",
+        "text": "To exit, exit the train at Suffolk Downs, then take a Wonderland-bound train to Beachmont and use Beachmont Elevator 887. To board, use Beachmont Elevator 887 to access the Wonderland platform. Take a Wonderland-bound train to Revere Beach, then transfer to a Bowdoin-bound train.",
+        "start": 1752655440,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "655732",
+        "modified": 1752655502,
+        "lift": "887",
+        "header": "Beachmont Elevator 887 (Wonderland platform to lobby) unavailable due to maintenance",
+        "text": "To exit, exit the train at Revere Beach, then take a Bowdoin-bound train to Beachmont and use Beachmont Elevator 886. To board, use Beachmont Elevator 886 to access the Bowdoin platform. Take a Bowdoin-bound train to Suffolk Downs, then transfer to a Wonderland-bound train.",
+        "start": 1752655440,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [
+      [
+        "886",
+        "887"
+      ],
+      [
+        "887",
+        "886"
+      ]
+    ],
+    "reason": "Each Beachmont notice uses the other elevator after a train reversal."
+  },
+  {
+    "id": "Y25-27",
+    "at": 1753815421,
+    "rows": [
+      {
+        "id": "657975",
+        "modified": 1753814702,
+        "lift": "764",
+        "header": "Lechmere Elevator 764 (Platform to O'Brien Highway lobby) unavailable due to maintenance",
+        "text": "To exit, use Lechmere Elevator 762 or Elevator 763 located at the opposite end of the platform to access North First St. To board, travel to the North First St entrance and use Lechmere Elevator 762 or Elevator 763.",
+        "start": 1753814640,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "657979",
+        "modified": 1753815421,
+        "lift": "762",
+        "header": "Lechmere Elevator 762 (Platform to North First Street lobby) unavailable due to maintenance",
+        "text": "Please use nearby Lechmere Elevator 763.",
+        "start": 1753815360,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [
+      [
+        "764",
+        "762"
+      ]
+    ],
+    "reason": "The 764 directions list 762 or 763. The opposing directions only name 763."
+  },
+  {
+    "id": "Y25-28",
+    "at": 1755428913,
+    "rows": [
+      {
+        "id": "661243",
+        "modified": 1755428432,
+        "lift": "921",
+        "header": "Prudential Elevator 921 (Lechmere platform to lobby) unavailable due to maintenance",
+        "text": "To exit, exit the train at Copley, then cross Boylston St to the westbound platform. Take a Heath Street-bound train to Prudential and use Prudential Elevator 920. See station personnel at the Copley westbound lobby to gain entry at the faregate. To board, use Prudential Elevator 920 to access the Heath Street platform. Take a Heath Street-bound train to Northeastern, then proceed to the Lechmere platform and transfer to a Lechmere-bound train.",
+        "start": 1755428400,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "661243",
+        "modified": 1755428461,
+        "lift": "921",
+        "header": "Prudential Elevator 921 (Lechmere platform to lobby) unavailable due to maintenance",
+        "text": "To exit, exit the train at Copley, then cross Boylston St to the westbound platform. Take a Heath Street-bound train to Prudential and use Prudential Elevator 920. See station personnel at the Copley westbound lobby to gain entry at the faregate. To board, use Prudential Elevator 920 to access the Heath Street platform. Take a Heath Street-bound train to Northeastern, then proceed to the Lechmere platform and transfer to a Lechmere-bound train.",
+        "start": 1755428400,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "661245",
+        "modified": 1755428913,
+        "lift": "920",
+        "header": "Prudential Elevator 920 (Heath Street platform to lobby) unavailable due to maintenance",
+        "text": "To exit, exit the train at Northeastern and proceed to the Lechmere platform, then take a Lechmere-bound train to Prudential and use Prudential Elevator 921. To board, use Prudential Elevator 921 to access the Lechmere platform. Take a Lechmere-bound train to Copley, then cross Boylston St to the westbound platform and transfer to a Heath Street-bound train. See station personnel at the Copley westbound lobby to gain entry at the faregate.",
+        "start": 1755428880,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [
+      [
+        "920",
+        "921"
+      ],
+      [
+        "921",
+        "920"
+      ]
+    ],
+    "reason": "Both platform directions rely on the opposing elevator at Prudential."
+  },
+  {
+    "id": "Y25-29",
+    "at": 1756284780,
+    "rows": [
+      {
+        "id": "662836",
+        "modified": 1756284660,
+        "lift": "921",
+        "header": "Prudential Elevator 921 (Lechmere platform to lobby) unavailable due to maintenance",
+        "text": "To exit, exit the train at Copley, then cross Boylston St to the westbound platform. Take a Heath Street-bound train to Prudential and use Prudential Elevator 920. See station personnel at the Copley westbound lobby to gain entry at the faregate. To board, use Prudential Elevator 920 to access the Heath Street platform. Take a Heath Street-bound train to Northeastern, then proceed to the Lechmere platform and transfer to a Lechmere-bound train.",
+        "start": 1756284600,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "662837",
+        "modified": 1756284780,
+        "lift": "917",
+        "header": "Prudential Elevator 917 (Lobby to Huntington Avenue) unavailable due to maintenance",
+        "text": "To exit, exit the train at Northeastern and proceed to the Route 39 (Back Bay) bus stop at 360 Huntington Ave and take a Route 39 bus to Belvidere St and Huntington Ave (Prudential Center). To board, travel to the Route 39 (Forest Hills) bus stop at Huntington Ave and Belvidere St, and take a Route 39 bus to Huntington Ave and Opera Pl. Proceed to the Northeastern eastbound platform and transfer to an eastbound train.",
+        "start": 1756284720,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [],
+    "reason": "One description names 920. The other gives Route 39 instructions."
+  },
+  {
+    "id": "Y25-30",
+    "at": 1756589192,
+    "rows": [
+      {
+        "id": "663493",
+        "modified": 1756584180,
+        "lift": "861",
+        "header": "Central Elevator 861 (Ashmont/Braintree platform to Massachusetts Avenue) unavailable due to maintenance",
+        "text": "To exit, exit the train at Harvard, then proceed to the Route 1 bus stop at Mass Ave and Holyoke St, and take a Route 1 (Nubian) bus to Mass Ave and Pearl St (Central). Alternatively, exit the train at Kendall/MIT and take an Alewife-bound train to Central, and use Central Elevator 860. To board, cross Mass Ave and use Central Elevator 860 to access the Alewife platform. Take an Alewife-bound train to Harvard and transfer to an Ashmont or Braintree-bound train.",
+        "start": 1756584120,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "663493",
+        "modified": 1756589192,
+        "lift": "861",
+        "header": "Central Elevator 861 (Ashmont/Braintree platform to Massachusetts Avenue) unavailable due to maintenance",
+        "text": "To exit, exit the train at Harvard, then proceed to the Route 1 bus stop at Mass Ave and Holyoke St, and take a Route 1 (Nubian) bus to Mass Ave and Pearl St (Central). Alternatively, exit the train at Kendall/MIT and take an Alewife-bound train to Central, and use Central Elevator 860. To board, cross Mass Ave and use Central Elevator 860 to access the Alewife platform. Take an Alewife-bound train to Harvard and transfer to an Ashmont or Braintree-bound train.",
+        "start": null,
+        "end": null,
+        "closed": 1756589192,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "663498",
+        "modified": 1756585712,
+        "lift": "860",
+        "header": "Central Elevator 860 (Alewife platform to Massachusetts Avenue) unavailable",
+        "text": "To exit, exit the train at Harvard, then take an Ashmont or Braintree-bound train to Central and use Central Elevator 861. To board, cross Mass Ave to the Route 1 bus stop at Mass Ave and Prospect St, and take a Route 1 (Harvard) bus to Harvard to access the Red Line.",
+        "start": 1756585680,
+        "end": 1756592962,
+        "closed": null,
+        "certainty": "ESTIMATED"
+      }
+    ],
+    "expected": [],
+    "reason": "The 861 notice closes at the observation instant. Earlier directions are superseded."
+  },
+  {
+    "id": "Y25-31",
+    "at": 1756932091,
+    "rows": [
+      {
+        "id": "663187",
+        "modified": 1756419566,
+        "lift": "842",
+        "header": "Forest Hills Elevator 842 (Orange Line platform to main upper lobby) unavailable due to maintenance",
+        "text": "To exit, use Forest Hills Elevator 724 located at the opposite end of the platform to access the Southwest Corridor Park lobby. To board, use the Washington St exit, turn right and proceed to the intersection of Washington St and Arborway. Cross Arborway, turn right, then continue to the Southwest Corridor Park entrance and use Forest Hills Elevator 724.",
+        "start": 1756419540,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "664055",
+        "modified": 1756932091,
+        "lift": "843",
+        "header": "Forest Hills Elevator 843 (Lower busway to upper lobby) unavailable due to maintenance",
+        "text": "To exit, use the Arborway exit, turn right and travel across the plaza towards Hyde Park Ave. At Hyde Park Ave, turn right onto the pathway that leads to the Lower Busway. To board, exit the busway, turn left onto Hyde Park Ave and travel up the ramp towards Arborway. At Arborway, turn left and proceed across the plaza to the station entrance. Please find station personnel or use a station call box or for assistance navigating between the lobby and lower busway.",
+        "start": 1756932060,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [],
+    "reason": "The 842 notice names 724. The 843 description concerns a walking path and assistance."
+  },
+  {
+    "id": "Y25-32",
+    "at": 1757190892,
+    "rows": [
+      {
+        "id": "662788",
+        "modified": 1756244838,
+        "lift": "907",
+        "header": "Haymarket Elevator 907 (Underpass to Oak Grove platform) unavailable due to maintenance. Please see a station official  or use a station call box for a shuttle bus between Haymarket and North Station. ",
+        "text": "",
+        "start": 1756244820,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "662788",
+        "modified": 1756849621,
+        "lift": "907",
+        "header": "Haymarket Elevator 907 (Underpass to Oak Grove platform) unavailable due to maintenance. Please see a station official  or use a station call box for a shuttle bus between Haymarket and North Station. ",
+        "text": "",
+        "start": 1756244820,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "663802",
+        "modified": 1756829461,
+        "lift": "903",
+        "header": "Haymarket Elevator 903 (Oak Grove platform to Congress Street lobby) unavailable due to maintenance",
+        "text": "To exit, take Haymarket Elevator 907 to the Orange Line underpass, then proceed to the end of the hallway and use Haymarket Elevator 906 to access the Green Line platform. At the Green Line platform, turn right and proceed to the lobby and use Haymarket Elevator 908 to access the busway. To board the Orange Line, take Haymarket Elevator 904 to the Forest Hills platform, then proceed to the end of the platform and use Haymarket Elevator 905 to access the Orange Line underpass. At the underpass, use Haymarket Elevator 907 to access the Oak Grove platform.",
+        "start": 1756829400,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "663802",
+        "modified": 1757190892,
+        "lift": "903",
+        "header": "Haymarket Elevator 903 (Oak Grove platform to Congress Street lobby) unavailable due to maintenance",
+        "text": "Please see a station official or use a station call box for a shuttle bus between Haymarket and North Station.",
+        "start": 1756829400,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [],
+    "reason": "A Haymarket shuttle revision replaces the 903 notice directing readers to 907."
+  },
+  {
+    "id": "Y25-33",
+    "at": 1759342351,
+    "rows": [
+      {
+        "id": "661030",
+        "modified": 1755287074,
+        "lift": "808",
+        "header": "Park Street Elevator 808 (Red Line center platform to Government Center & North platform, Winter Street Concourse) unavailable from Mon Aug 25 through Sun Oct 5",
+        "text": "The elevator will be closed for major equipment upgrades that will significantly improve the long-term reliability of this elevator.\r\n\nTo exit: from the Red Line Center platform, take Park Street Elevator 979 to the Green Line Copley & West platform. Exit faregates. Take Elevator 978 to the Boston Common. \r\n\nTo Red Line: from street level, take Park Street Elevator 978 on the Boston Common to the Green Line Copley & West lobby. Enter faregates. Turn left. Take Elevator 979 to the Red Line center platform. \\n\\n\r\n\nTo Red Line: from Winter St Concourse, go to the end of the Green Line Gov Ctr & North platform. Use Elevator 812. Turn left. Take Elevator 823 to the Copley & West platform. Go to the east end of the platform. Take Elevator 979 to the Red Line center platform.\r\n",
+        "start": 1756105200,
+        "end": 1759733940,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "661030",
+        "modified": 1755576007,
+        "lift": "808",
+        "header": "Park Street Elevator 808 (Red Line center platform to Government Center & North platform, Winter Street Concourse) unavailable from Mon Aug 25 through Sun Oct 5",
+        "text": "The elevator will be closed for major equipment upgrades that will significantly improve the long-term reliability of this elevator.\r\n\nTo exit: from the Red Line Center platform, take Park Street Elevator 979 to the Green Line Copley & West platform. Exit faregates. Take Elevator 978 to the Boston Common. \r\n\nTo Red Line: from street level, take Park Street Elevator 978 on the Boston Common to the Green Line Copley & West lobby. Enter faregates. Turn left. Take Elevator 979 to the Red Line center platform. \\n\\n\r\n\nTo Red Line: from Winter St Concourse, go to the end of the Green Line Gov Ctr & North platform. Use Elevator 812. Turn left. Take Elevator 823 to the Copley & West platform. Go to the east end of the platform. Take Elevator 979 to the Red Line center platform.\r\n",
+        "start": 1756105200,
+        "end": 1759733940,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "661030",
+        "modified": 1756008004,
+        "lift": "808",
+        "header": "Park Street Elevator 808 (Red Line center platform to Government Center & North platform, Winter Street Concourse) unavailable from Mon Aug 25 through Sun Oct 5",
+        "text": "The elevator will be closed for major equipment upgrades that will significantly improve the long-term reliability of this elevator.\r\n\nTo exit: from the Red Line Center platform, take Park Street Elevator 979 to the Green Line Copley & West platform. Exit faregates. Take Elevator 978 to the Boston Common. \r\n\nTo Red Line: from street level, take Park Street Elevator 978 on the Boston Common to the Green Line Copley & West lobby. Enter faregates. Turn left. Take Elevator 979 to the Red Line center platform. \\n\\n\r\n\nTo Red Line: from Winter St Concourse, go to the end of the Green Line Gov Ctr & North platform. Use Elevator 812. Turn left. Take Elevator 823 to the Copley & West platform. Go to the east end of the platform. Take Elevator 979 to the Red Line center platform.\r\n",
+        "start": 1756105200,
+        "end": 1759733940,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "661030",
+        "modified": 1756094400,
+        "lift": "808",
+        "header": "Park Street Elevator 808 (Red Line center platform to Government Center & North platform, Winter Street Concourse) unavailable from Mon Aug 25 through Sun Oct 5",
+        "text": "The elevator will be closed for major equipment upgrades that will significantly improve the long-term reliability of this elevator.\r\n\nTo exit: from the Red Line Center platform, take Park Street Elevator 979 to the Green Line Copley & West platform. Exit faregates. Take Elevator 978 to the Boston Common. \r\n\nTo Red Line: from street level, take Park Street Elevator 978 on the Boston Common to the Green Line Copley & West lobby. Enter faregates. Turn left. Take Elevator 979 to the Red Line center platform. \\n\\n\r\n\nTo Red Line: from Winter St Concourse, go to the end of the Green Line Gov Ctr & North platform. Use Elevator 812. Turn left. Take Elevator 823 to the Copley & West platform. Go to the east end of the platform. Take Elevator 979 to the Red Line center platform.\r\n",
+        "start": 1756105200,
+        "end": 1759733940,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "661030",
+        "modified": 1756103400,
+        "lift": "808",
+        "header": "Park Street Elevator 808 (Red Line center platform to Government Center & North platform, Winter Street Concourse) unavailable from Mon Aug 25 through Sun Oct 5",
+        "text": "The elevator will be closed for major equipment upgrades that will significantly improve the long-term reliability of this elevator.\r\n\nTo exit: from the Red Line Center platform, take Park Street Elevator 979 to the Green Line Copley & West platform. Exit faregates. Take Elevator 978 to the Boston Common. \r\n\nTo Red Line: from street level, take Park Street Elevator 978 on the Boston Common to the Green Line Copley & West lobby. Enter faregates. Turn left. Take Elevator 979 to the Red Line center platform. \\n\\n\r\n\nTo Red Line: from Winter St Concourse, go to the end of the Green Line Gov Ctr & North platform. Use Elevator 812. Turn left. Take Elevator 823 to the Copley & West platform. Go to the east end of the platform. Take Elevator 979 to the Red Line center platform.\r\n",
+        "start": 1756105200,
+        "end": 1759733940,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "661030",
+        "modified": 1756324208,
+        "lift": "808",
+        "header": "Park Street Elevator 808 (Red Line center platform to Government Center & North platform, Winter Street Concourse) unavailable through Sun Oct 5",
+        "text": "The elevator will be closed for major equipment upgrades that will significantly improve the long-term reliability of this elevator.\r\n\nTo exit: from the Red Line Center platform, take Park Street Elevator 979 to the Green Line Copley & West platform. Exit faregates. Take Elevator 978 to the Boston Common. \r\n\nTo Red Line: from street level, take Park Street Elevator 978 on the Boston Common to the Green Line Copley & West lobby. Enter faregates. Turn left. Take Elevator 979 to the Red Line center platform. \\n\\n\r\n\nTo Red Line: from Winter St Concourse, go to the end of the Green Line Gov Ctr & North platform. Use Elevator 812. Turn left. Take Elevator 823 to the Copley & West platform. Go to the east end of the platform. Take Elevator 979 to the Red Line center platform.\r\n",
+        "start": 1756105200,
+        "end": 1759733940,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "661030",
+        "modified": 1759129201,
+        "lift": "808",
+        "header": "Park Street Elevator 808 (Red Line center platform to Government Center & North platform, Winter Street Concourse) unavailable through Sun Oct 5",
+        "text": "The elevator will be closed for major equipment upgrades that will significantly improve the long-term reliability of this elevator.\r\n\nTo exit: from the Red Line Center platform, take Park Street Elevator 979 to the Green Line Copley & West platform. Exit faregates. Take Elevator 978 to the Boston Common. \r\n\nTo Red Line: from street level, take Park Street Elevator 978 on the Boston Common to the Green Line Copley & West lobby. Enter faregates. Turn left. Take Elevator 979 to the Red Line center platform. \\n\\n\r\n\nTo Red Line: from Winter St Concourse, go to the end of the Green Line Gov Ctr & North platform. Use Elevator 812. Turn left. Take Elevator 823 to the Copley & West platform. Go to the east end of the platform. Take Elevator 979 to the Red Line center platform.\r\n",
+        "start": 1756105200,
+        "end": 1759733940,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "669432",
+        "modified": 1759342351,
+        "lift": "979",
+        "header": "Park Street Elevator 979 (Red Line center platform to Copley & West platform) unavailable due to maintenance",
+        "text": "To exit, use Park Street Elevator 808 located at the end of the Red Line center platform to access the Winter St concourse. At the Winter St concourse, use Park Street Elevator 804 to access Tremont St. To board the Red Line, use Park Street Elevator 804 located at the corner of Tremont St and Winter St to access the Winter St concourse. At the Winter St concourse, use Park Street Elevator 808 to access the Red Line center platform.",
+        "start": 1759342320,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [
+      [
+        "808",
+        "979"
+      ],
+      [
+        "979",
+        "808"
+      ]
+    ],
+    "reason": "The closure preamble describes the source lift. Subsequent directions still require 979, and the other advice names 808."
+  },
+  {
+    "id": "Y25-34",
+    "at": 1759411231,
+    "rows": [
+      {
+        "id": "668053",
+        "modified": 1758727699,
+        "lift": "731",
+        "header": "North Station Elevator 731 (Passageway to Causeway Street) unavailable from Tue Oct 28 through Thu Oct 30 due to maintenance",
+        "text": "To exit, use North Station Elevator 912 located in the lobby to access the corner of Haverhill St and Causeway St. To board, cross Causeway St, and at the corner of Haverhill St and Causeway St, use North Station Elevator 912 to access the lobby.",
+        "start": 1761634800,
+        "end": 1761893940,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "669601",
+        "modified": 1759411231,
+        "lift": "909",
+        "header": "North Station Elevator 909 (Orange Line, Green Line lobby to Valenti Way) unavailable due to maintenance",
+        "text": "To exit, travel along the Green Line platform to the main lobby and use North Station Elevator 912 located on the unpaid side of the faregates. Alternatively, from the main lobby, proceeed up the passageway (to TD Garden) and use North Station Elevator 731. To board, travel north along Haverhill St towards Causeway St and use North Station Elevator 912 located at the corner of Haverhill St and Causeway St.",
+        "start": 1759411200,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [],
+    "reason": "The optional 731 route appears in the 909 notice before the 731 closure starts."
+  },
+  {
+    "id": "Y25-35",
+    "at": 1760007722,
+    "rows": [
+      {
+        "id": "670975",
+        "modified": 1760006885,
+        "lift": "860",
+        "header": "Central Elevator 860 (Alewife platform to Massachusetts Avenue) unavailable due to maintenance",
+        "text": "To exit, exit the train at Harvard, then take an Ashmont or Braintree-bound train to Central and use Central Elevator 861. To board, cross Mass Ave to the Route 1 bus stop at Mass Ave and Prospect St, and take a Route 1 (Harvard) bus to Harvard to access the Red Line.",
+        "start": 1760006820,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "670977",
+        "modified": 1760007722,
+        "lift": "861",
+        "header": "Central Elevator 861 (Ashmont/Braintree platform to Massachusetts Avenue) unavailable due to maintenance",
+        "text": "To exit, exit the train at Harvard, then proceed to the Route 1 bus stop at Mass Ave and Holyoke St, and take a Route 1 (Nubian) bus to Mass Ave and Pearl St (Central). Alternatively, exit the train at Kendall/MIT and take an Alewife-bound train to Central, and use Central Elevator 860. To board, cross Mass Ave and use Central Elevator 860 to access the Alewife platform. Take an Alewife-bound train to Harvard and transfer to an Ashmont or Braintree-bound train.",
+        "start": 1760007660,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [
+      [
+        "860",
+        "861"
+      ],
+      [
+        "861",
+        "860"
+      ]
+    ],
+    "reason": "The 860 exit uses 861. The 861 alternative exit and boarding instructions name 860."
+  },
+  {
+    "id": "Y25-36",
+    "at": 1760452561,
+    "rows": [
+      {
+        "id": "670523",
+        "modified": 1759840251,
+        "lift": "808",
+        "header": "Park Street Elevator 808 (Red Line center platform to Government Center & North platform, Winter Street Concourse) unavailable due to maintenance",
+        "text": "To exit, use Park Street Elevator 979 located on the Red Line center platform to access the Green Line westbound platform. At the Green Line platform, exit through the faregates and use Park Street Elevator 978 to access the Boston Common. To board the Red Line, use Park Street Elevator 978 located on the Boston Common to access the Green Line westbound lobby. At the lobby, enter throught the faregates, turn left, and use Park Street Elevator 979 to access the Red Line center platform.",
+        "start": 1759840200,
+        "end": 1759847483,
+        "closed": null,
+        "certainty": "ESTIMATED"
+      },
+      {
+        "id": "670523",
+        "modified": 1759840324,
+        "lift": "808",
+        "header": "Park Street Elevator 808 (Red Line center platform to Government Center & North platform, Winter Street Concourse) unavailable due to maintenance",
+        "text": "To exit, use Park Street Elevator 979 located on the Red Line center platform to access the Green Line westbound platform. At the Green Line platform, exit through the faregates and use Park Street Elevator 978 to access the Boston Common. To board the Red Line, use Park Street Elevator 978 located on the Boston Common to access the Green Line westbound lobby. At the lobby, enter throught the faregates, turn left, and use Park Street Elevator 979 to access the Red Line center platform.",
+        "start": 1759840200,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "670523",
+        "modified": 1759840566,
+        "lift": "808",
+        "header": "Park Street Elevator 808 (Red Line center platform to Government Center & North platform, Winter Street Concourse) unavailable due to maintenance",
+        "text": "To exit, use Park Street Elevator 979 located on the Red Line center platform to access the Green Line westbound platform. At the Green Line platform, exit through the faregates and use Park Street Elevator 978 to access the Boston Common. To board the Red Line, use Park Street Elevator 978 located on the Boston Common to access the Green Line westbound lobby. At the lobby, enter throught the faregates, turn left, and use Park Street Elevator 979 to access the Red Line center platform.",
+        "start": 1759840200,
+        "end": 1760079540,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "670523",
+        "modified": 1759906802,
+        "lift": "808",
+        "header": "Park Street Elevator 808 (Red Line center platform to Government Center & North platform, Winter Street Concourse) unavailable due to maintenance",
+        "text": "To exit, use Park Street Elevator 979 located on the Red Line center platform to access the Green Line westbound platform. At the Green Line platform, exit through the faregates and use Park Street Elevator 978 to access the Boston Common. To board the Red Line, use Park Street Elevator 978 located on the Boston Common to access the Green Line westbound lobby. At the lobby, enter throught the faregates, turn left, and use Park Street Elevator 979 to access the Red Line center platform.",
+        "start": 1759840200,
+        "end": 1760079540,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "670523",
+        "modified": 1759993202,
+        "lift": "808",
+        "header": "Park Street Elevator 808 (Red Line center platform to Government Center & North platform, Winter Street Concourse) unavailable due to maintenance",
+        "text": "To exit, use Park Street Elevator 979 located on the Red Line center platform to access the Green Line westbound platform. At the Green Line platform, exit through the faregates and use Park Street Elevator 978 to access the Boston Common. To board the Red Line, use Park Street Elevator 978 located on the Boston Common to access the Green Line westbound lobby. At the lobby, enter throught the faregates, turn left, and use Park Street Elevator 979 to access the Red Line center platform.",
+        "start": 1759840200,
+        "end": 1760079540,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "670523",
+        "modified": 1760018833,
+        "lift": "808",
+        "header": "Park Street Elevator 808 (Red Line center platform to Government Center & North platform, Winter Street Concourse) unavailable due to maintenance",
+        "text": "To exit, use Park Street Elevator 979 located on the Red Line center platform to access the Green Line westbound platform. At the Green Line platform, exit through the faregates and use Park Street Elevator 978 to access the Boston Common. To board the Red Line, use Park Street Elevator 978 located on the Boston Common to access the Green Line westbound lobby. At the lobby, enter throught the faregates, turn left, and use Park Street Elevator 979 to access the Red Line center platform.",
+        "start": 1759840200,
+        "end": 1760165940,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "670523",
+        "modified": 1760018958,
+        "lift": "808",
+        "header": "Park Street Elevator 808 (Red Line center platform to Government Center & North platform, Winter Street Concourse) unavailable due to maintenance",
+        "text": "To exit, use Park Street Elevator 979 located on the Red Line center platform to access the Green Line westbound platform. At the Green Line platform, exit through the faregates and use Park Street Elevator 978 to access the Boston Common. To board the Red Line, use Park Street Elevator 978 located on the Boston Common to access the Green Line westbound lobby. At the lobby, enter throught the faregates, turn left, and use Park Street Elevator 979 to access the Red Line center platform.",
+        "start": 1759840200,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "670523",
+        "modified": 1760445001,
+        "lift": "808",
+        "header": "Park Street Elevator 808 (Red Line center platform to Government Center & North platform, Winter Street Concourse) unavailable due to maintenance",
+        "text": "To exit, use Park Street Elevator 979 located on the Red Line center platform to access the Green Line westbound platform. At the Green Line platform, exit through the faregates and use Park Street Elevator 978 to access the Boston Common. To board the Red Line, use Park Street Elevator 978 located on the Boston Common to access the Green Line westbound lobby. At the lobby, enter throught the faregates, turn left, and use Park Street Elevator 979 to access the Red Line center platform.",
+        "start": 1759840200,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "672047",
+        "modified": 1760452561,
+        "lift": "823",
+        "header": "Park Street Elevator 823 (Green Line underpass to Copley & West platform) unavailable due to maintenance",
+        "text": "To access the westbound platform (to Copley) from the northbound platform (to Government Center), proceed to the Winter St concourse and take Park Street Elevator 808 to the Red Line center platform, then use Park Street Elevator 979. To access the northbound platform (to Government Center) from the westbound platform (to Copley), proceed to the end of the platform and take Park Street Elevator 979 to the Red Line center platform. At the Red Line platform, proceed to the end of the platform and use Park Street Elevator 808 to access Winter St concourse and Green Line northbound platform.",
+        "start": 1760452500,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [
+      [
+        "823",
+        "808"
+      ]
+    ],
+    "reason": "The platform transfer instructions require 808. The opposing notice names 979 and 978."
+  },
+  {
+    "id": "Y25-37",
+    "at": 1762875603,
+    "rows": [
+      {
+        "id": "678448",
+        "modified": 1762875602,
+        "lift": "929",
+        "header": "Lynn Elevator 929 (Street to parking garage) unavailable due to maintenance",
+        "text": "Please nearby Lynn Elevator 930.",
+        "start": 1762875540,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "678449",
+        "modified": 1762875603,
+        "lift": "930",
+        "header": "Lynn Elevator 930 (Street to parking garage) unavailable due to maintenance",
+        "text": "Please nearby Lynn Elevator 929.",
+        "start": 1762875540,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [
+      [
+        "929",
+        "930"
+      ],
+      [
+        "930",
+        "929"
+      ]
+    ],
+    "reason": "Ambiguous shorthand. Each asks for a nearby lift by number with the verb omitted. Both merit review."
+  },
+  {
+    "id": "Y25-38",
+    "at": 1764076052,
+    "rows": [
+      {
+        "id": "681069",
+        "modified": 1764040440,
+        "lift": "703",
+        "header": "Wonderland Elevator 703 (Main lobby to garage) unavailable due to maintenance",
+        "text": "Please use nearby Wonderland Elevators 701 or 702.",
+        "start": 1764040380,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "681096",
+        "modified": 1764075481,
+        "lift": "701",
+        "header": "Wonderland Elevator 701 (Main lobby to garage) unavailable due to maintenance",
+        "text": "Please use nearby Wonderland Elevators 702 or 703.",
+        "start": 1764075420,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "681096",
+        "modified": 1764076052,
+        "lift": "701",
+        "header": "Wonderland Elevator 701 (Main lobby to garage) unavailable due to maintenance",
+        "text": "Please use nearby Wonderland Elevators 702 or 703.",
+        "start": null,
+        "end": null,
+        "closed": 1764076052,
+        "certainty": "KNOWN"
+      }
+    ],
+    "expected": [],
+    "reason": "The 701 notice has closed. The 703 instructions still mention 701 and 702."
+  },
+  {
+    "id": "Y25-39",
+    "at": 1764536641,
+    "rows": [
+      {
+        "id": "681774",
+        "modified": 1764536461,
+        "lift": "990",
+        "header": "Lansdowne Elevator 990 (Street to Track 5 (South Station platform) and bridge) unavailable due to maintenance",
+        "text": "",
+        "start": 1764536400,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "681775",
+        "modified": 1764536641,
+        "lift": "992",
+        "header": "Lansdowne Elevator 992 (Track 7 (outbound platform) to west side of bridge) unavailable due to maintenance",
+        "text": "",
+        "start": 1764536580,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [],
+    "reason": "The Lansdowne descriptions contain no numbered directions."
+  },
+  {
+    "id": "Y25-40",
+    "at": 1765896421,
+    "rows": [
+      {
+        "id": "684567",
+        "modified": 1765895340,
+        "lift": "927",
+        "header": "South Station Elevator 927 (Alewife platform to Silver Line Drop-off platform) unavailable due to maintenance",
+        "text": "To exit the Red Line, take nearby South Station Elevator 919 to the Airport/Design Center/Chelsea platform, then use South Station Elevator 918 to access the lobby. To board the Red Line, take South Station Elevator 918 to the Airport/Design Center/Chelsea platform, then use South Station Elevator 919 to access the Alewife platform.",
+        "start": 1765895280,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "684572",
+        "modified": 1765896421,
+        "lift": "901",
+        "header": "South Station Elevator 901 (Ashmont/Braintree platform to Silver Line drop-off platform and lobby) unavailable due to maintenance",
+        "text": "To exit the Red Line, use nearby South Station Elevator 918. To exit the Silver Line, take South Station Elevator 927 to the Alewife platform, then take South Station Elevator 919 to the Airport/Design Center/Chelsea platform. At the Silver Line platform, use South Station Elevator 918 to access the lobby. To board the Red Line, use South Station Elevator 918 located on the opposide side of the lobby.",
+        "start": 1765896360,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [
+      [
+        "901",
+        "927"
+      ]
+    ],
+    "reason": "Only the Silver Line exit sequence in the 901 notice relies on 927."
+  },
+  {
+    "id": "Y25-41",
+    "at": 1765946585,
+    "rows": [
+      {
+        "id": "682703",
+        "modified": 1764953859,
+        "lift": "983",
+        "header": "Porter Elevator 983 (Red Line platforms to lobby) unavailable from Mon Dec 15 through Fri Dec 19 due to maintenance",
+        "text": "Please use nearby Porter Elevator 987 to access the Red Line platforms or lobby.",
+        "start": 1765785600,
+        "end": 1766217540,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "682703",
+        "modified": 1765256404,
+        "lift": "983",
+        "header": "Porter Elevator 983 (Red Line platforms to lobby) unavailable from Mon Dec 15 through Fri Dec 19 due to maintenance",
+        "text": "Please use nearby Porter Elevator 987 to access the Red Line platforms or lobby.",
+        "start": 1765785600,
+        "end": 1766217540,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "682703",
+        "modified": 1765526403,
+        "lift": "983",
+        "header": "Porter Elevator 983 (Red Line platforms to lobby) unavailable from Mon Dec 15 through Fri Dec 19 due to maintenance",
+        "text": "Please use nearby Porter Elevator 987 to access the Red Line platforms or lobby.",
+        "start": 1765785600,
+        "end": 1766217540,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "682703",
+        "modified": 1765688402,
+        "lift": "983",
+        "header": "Porter Elevator 983 (Red Line platforms to lobby) unavailable from Mon Dec 15 through Fri Dec 19 due to maintenance",
+        "text": "Please use nearby Porter Elevator 987 to access the Red Line platforms or lobby.",
+        "start": 1765785600,
+        "end": 1766217540,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "682703",
+        "modified": 1765774801,
+        "lift": "983",
+        "header": "Porter Elevator 983 (Red Line platforms to lobby) unavailable from Mon Dec 15 through Fri Dec 19 due to maintenance",
+        "text": "Please use nearby Porter Elevator 987 to access the Red Line platforms or lobby.",
+        "start": 1765785600,
+        "end": 1766217540,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "682703",
+        "modified": 1765783802,
+        "lift": "983",
+        "header": "Porter Elevator 983 (Red Line platforms to lobby) unavailable from Mon Dec 15 through Fri Dec 19 due to maintenance",
+        "text": "Please use nearby Porter Elevator 987 to access the Red Line platforms or lobby.",
+        "start": 1765785600,
+        "end": 1766217540,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "682703",
+        "modified": 1765946585,
+        "lift": "983",
+        "header": "Porter Elevator 983 (Red Line platforms to lobby) unavailable from Mon Dec 15 through Fri Dec 19 due to maintenance",
+        "text": "Please note that Porter Elevator 987 is currently out of service. A shuttle bus is staged at Davis to accommodate passengers traveling to and from the Red Line platforms or lobby.",
+        "start": 1765785600,
+        "end": 1766217540,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "684720",
+        "modified": 1765939381,
+        "lift": "987",
+        "header": "Porter Elevator 987 (Red Line platforms to lobby) unavailable due to maintenance",
+        "text": "Please use nearby Porter Elevator 983 to access the Red Line platforms or lobby.",
+        "start": 1765939320,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [
+      [
+        "987",
+        "983"
+      ]
+    ],
+    "reason": "The latest 983 notice warns that 987 is out of service and offers a shuttle. Only the 987 notice still recommends 983."
+  },
+  {
+    "id": "Y25-42",
+    "at": 1766918402,
+    "rows": [
+      {
+        "id": "685664",
+        "modified": 1766431359,
+        "lift": "880",
+        "header": "Andrew Elevator 880 (Alewife platform to lobby) unavailable on Wed Jan 7 due to maintenance",
+        "text": "To exit, exit the train at Broadway, then take an Ashmont or Braintree-bound train to Andrew and use Andrew Elevator 879. To board, use Andrew Elevator 879 to access the Ashmont/Braintree platform. Take an Ashmont or Braintree-bound train to JFK/UMass, transfer to an Alewife-bound train.",
+        "start": 1767772800,
+        "end": 1767859140,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "685664",
+        "modified": 1766466004,
+        "lift": "880",
+        "header": "Andrew Elevator 880 (Alewife platform to lobby) unavailable on Wed Jan 7 due to maintenance",
+        "text": "To exit, exit the train at Broadway, then take an Ashmont or Braintree-bound train to Andrew and use Andrew Elevator 879. To board, use Andrew Elevator 879 to access the Ashmont/Braintree platform. Take an Ashmont or Braintree-bound train to JFK/UMass, transfer to an Alewife-bound train.",
+        "start": 1767772800,
+        "end": 1767859140,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "685664",
+        "modified": 1766476801,
+        "lift": "880",
+        "header": "Andrew Elevator 880 (Alewife platform to lobby) unavailable on Wed Jan 7 due to maintenance",
+        "text": "To exit, exit the train at Broadway, then take an Ashmont or Braintree-bound train to Andrew and use Andrew Elevator 879. To board, use Andrew Elevator 879 to access the Ashmont/Braintree platform. Take an Ashmont or Braintree-bound train to JFK/UMass, transfer to an Alewife-bound train.",
+        "start": 1767772800,
+        "end": 1767859140,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "685664",
+        "modified": 1766552404,
+        "lift": "880",
+        "header": "Andrew Elevator 880 (Alewife platform to lobby) unavailable on Wed Jan 7 due to maintenance",
+        "text": "To exit, exit the train at Broadway, then take an Ashmont or Braintree-bound train to Andrew and use Andrew Elevator 879. To board, use Andrew Elevator 879 to access the Ashmont/Braintree platform. Take an Ashmont or Braintree-bound train to JFK/UMass, transfer to an Alewife-bound train.",
+        "start": 1767772800,
+        "end": 1767859140,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "685664",
+        "modified": 1766563202,
+        "lift": "880",
+        "header": "Andrew Elevator 880 (Alewife platform to lobby) unavailable on Wed Jan 7 due to maintenance",
+        "text": "To exit, exit the train at Broadway, then take an Ashmont or Braintree-bound train to Andrew and use Andrew Elevator 879. To board, use Andrew Elevator 879 to access the Ashmont/Braintree platform. Take an Ashmont or Braintree-bound train to JFK/UMass, transfer to an Alewife-bound train.",
+        "start": 1767772800,
+        "end": 1767859140,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "685664",
+        "modified": 1766638803,
+        "lift": "880",
+        "header": "Andrew Elevator 880 (Alewife platform to lobby) unavailable on Wed Jan 7 due to maintenance",
+        "text": "To exit, exit the train at Broadway, then take an Ashmont or Braintree-bound train to Andrew and use Andrew Elevator 879. To board, use Andrew Elevator 879 to access the Ashmont/Braintree platform. Take an Ashmont or Braintree-bound train to JFK/UMass, transfer to an Alewife-bound train.",
+        "start": 1767772800,
+        "end": 1767859140,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "685664",
+        "modified": 1766649601,
+        "lift": "880",
+        "header": "Andrew Elevator 880 (Alewife platform to lobby) unavailable on Wed Jan 7 due to maintenance",
+        "text": "To exit, exit the train at Broadway, then take an Ashmont or Braintree-bound train to Andrew and use Andrew Elevator 879. To board, use Andrew Elevator 879 to access the Ashmont/Braintree platform. Take an Ashmont or Braintree-bound train to JFK/UMass, transfer to an Alewife-bound train.",
+        "start": 1767772800,
+        "end": 1767859140,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "685664",
+        "modified": 1766725203,
+        "lift": "880",
+        "header": "Andrew Elevator 880 (Alewife platform to lobby) unavailable on Wed Jan 7 due to maintenance",
+        "text": "To exit, exit the train at Broadway, then take an Ashmont or Braintree-bound train to Andrew and use Andrew Elevator 879. To board, use Andrew Elevator 879 to access the Ashmont/Braintree platform. Take an Ashmont or Braintree-bound train to JFK/UMass, transfer to an Alewife-bound train.",
+        "start": 1767772800,
+        "end": 1767859140,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "685664",
+        "modified": 1766736001,
+        "lift": "880",
+        "header": "Andrew Elevator 880 (Alewife platform to lobby) unavailable on Wed Jan 7 due to maintenance",
+        "text": "To exit, exit the train at Broadway, then take an Ashmont or Braintree-bound train to Andrew and use Andrew Elevator 879. To board, use Andrew Elevator 879 to access the Ashmont/Braintree platform. Take an Ashmont or Braintree-bound train to JFK/UMass, transfer to an Alewife-bound train.",
+        "start": 1767772800,
+        "end": 1767859140,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "685664",
+        "modified": 1766811601,
+        "lift": "880",
+        "header": "Andrew Elevator 880 (Alewife platform to lobby) unavailable on Wed Jan 7 due to maintenance",
+        "text": "To exit, exit the train at Broadway, then take an Ashmont or Braintree-bound train to Andrew and use Andrew Elevator 879. To board, use Andrew Elevator 879 to access the Ashmont/Braintree platform. Take an Ashmont or Braintree-bound train to JFK/UMass, transfer to an Alewife-bound train.",
+        "start": 1767772800,
+        "end": 1767859140,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "685664",
+        "modified": 1766822401,
+        "lift": "880",
+        "header": "Andrew Elevator 880 (Alewife platform to lobby) unavailable on Wed Jan 7 due to maintenance",
+        "text": "To exit, exit the train at Broadway, then take an Ashmont or Braintree-bound train to Andrew and use Andrew Elevator 879. To board, use Andrew Elevator 879 to access the Ashmont/Braintree platform. Take an Ashmont or Braintree-bound train to JFK/UMass, transfer to an Alewife-bound train.",
+        "start": 1767772800,
+        "end": 1767859140,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "685664",
+        "modified": 1766898003,
+        "lift": "880",
+        "header": "Andrew Elevator 880 (Alewife platform to lobby) unavailable on Wed Jan 7 due to maintenance",
+        "text": "To exit, exit the train at Broadway, then take an Ashmont or Braintree-bound train to Andrew and use Andrew Elevator 879. To board, use Andrew Elevator 879 to access the Ashmont/Braintree platform. Take an Ashmont or Braintree-bound train to JFK/UMass, transfer to an Alewife-bound train.",
+        "start": 1767772800,
+        "end": 1767859140,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "685664",
+        "modified": 1766908800,
+        "lift": "880",
+        "header": "Andrew Elevator 880 (Alewife platform to lobby) unavailable on Wed Jan 7 due to maintenance",
+        "text": "To exit, exit the train at Broadway, then take an Ashmont or Braintree-bound train to Andrew and use Andrew Elevator 879. To board, use Andrew Elevator 879 to access the Ashmont/Braintree platform. Take an Ashmont or Braintree-bound train to JFK/UMass, transfer to an Alewife-bound train.",
+        "start": 1767772800,
+        "end": 1767859140,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "686412",
+        "modified": 1766918402,
+        "lift": "879",
+        "header": "Andrew Elevator 879 (Ashmont/Braintree platform to lobby) unavailable due to maintenance",
+        "text": "To exit, exit the train at JFK/UMass, then take an Alewife-bound train to Andrew and use Andrew Elevator 880. To board, use Andrew Elevator 880 to access the Alewife platform. Take an Alewife-bound train to Broadway, transfer to an Ashmont/Braintree-bound train.",
+        "start": 1766918340,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [],
+    "reason": "The 880 closure starts in January 2026. A prior publication alone does not establish overlap."
+  }
+]
