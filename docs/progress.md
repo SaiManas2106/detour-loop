@@ -1,0 +1,47 @@
+# Follow the changes
+
+The project starts with a plan and a hypothesis. Each version below records a decision that changed because of evidence. The links point to the measured runs. No fine-tuning, selection or prompt adjustments on an already scored example can count as a new first result.
+
+| Milestone | Evidence | What changed |
+|---|---|---|
+| Initial [editorial problem](plan.md) | Five archived incidents, one version at a time | An editor can hold affected bulletin sentences and reopen them when notices change. |
+| [Archive transfer](new-sample.md) | 33 expected links found, two expired targets retained | The engine excludes elapsed targets. Open-ended notices remain uncertain. |
+| [Second archive test](confirm-results.md) | 24 of 25, no extras | A heading-only instruction was missed. The fallback reads the heading when the body is blank. |
+| [Connector](search-quality.md) | Hybrid search ranked 8 of 10 difficult answers first versus 7 for text search | The connector still suggested answers on unsupported questions. Search only proposes a review. |
+| [English challenges](language.md) | First runs matched 32/48, 35/48 and 63/80 exact ID sets | Each set was written independently. The difference across sets is not a controlled growth estimate. |
+| [Same 80 messages](language.md) | The numeric reader matched 30, literal matching 32 and contextual rules 63 | Precision 78.1%, recall 90.9%. Editors can correct an extraction without changing the source. |
+| [Private integration](verification.md) | Twenty decisions and version digests reproduced using a live Sprites connector | The historical review is independently runnable offline. |
+| [Human evaluation](editor-trial.md) | Two balanced forms, no participants yet | Measure the cost of checking suggestions and whether they improve decisions. |
+
+## Publication history
+
+The first 26 commits were created locally. Before the first public push, GitHub noreply metadata replaced the private email. All 26 file trees, commit messages, author and committer names, dates, and ordering were checked against the originals. The IDs below connect early evaluation notes to their public commits. Subsequent commits use public IDs directly.
+
+| Original short ID | Public commit |
+|---|---|
+| `840b9f3` | [`6c4ae38`](https://github.com/SaiManas2106/detour-loop/commit/6c4ae38482a7c060bd566f212f56974056af8102) |
+| `f60b87e` | [`75d15c3`](https://github.com/SaiManas2106/detour-loop/commit/75d15c31d598288dfc4b73710c752a489680ae6e) |
+| `ec387b8` | [`2364591`](https://github.com/SaiManas2106/detour-loop/commit/23645917bcb3367c69f52f901cf187f135da4eda) |
+| `ff4e4a5` | [`27c6177`](https://github.com/SaiManas2106/detour-loop/commit/27c6177f6f3b9da682756d5442c17a0c0aaef818) |
+| `1a59f76` | [`7766e74`](https://github.com/SaiManas2106/detour-loop/commit/7766e74d8c2a593c43c6c472441a3f0dbcd71889) |
+| `d15e724` | [`c3d7135`](https://github.com/SaiManas2106/detour-loop/commit/c3d71357b8adbcc7f41c256e9b4d5b7b72606fd7) |
+| `1aab671` | [`0efe0c9`](https://github.com/SaiManas2106/detour-loop/commit/0efe0c9ad67ddd0c955ca2d5fec405e39f9146bc) |
+| `ce72c6e` | [`24a0d86`](https://github.com/SaiManas2106/detour-loop/commit/24a0d86ad8fe7350edb2ce25c677e7ad4a4178e6) |
+| `15fe3c1` | [`5c93617`](https://github.com/SaiManas2106/detour-loop/commit/5c936177ac9e3fa24ff15b19421eead7c523dced) |
+| `b9713a0` | [`2c1db96`](https://github.com/SaiManas2106/detour-loop/commit/2c1db96c07e5d9b70a7123d9cfb834cd4f30a6b8) |
+| `3840ad2` | [`07f1800`](https://github.com/SaiManas2106/detour-loop/commit/07f180033f9ee753752ad60fa3766ba55fa40a92) |
+| `9a98b2b` | [`109f2ea`](https://github.com/SaiManas2106/detour-loop/commit/109f2eaf7596ff90e4386029811f1e7e33548d25) |
+| `7d8afe5` | [`8b13e5c`](https://github.com/SaiManas2106/detour-loop/commit/8b13e5ce61f6ce444f32835cbffbc94681aa6002) |
+| `3dc45d9` | [`a36e7b7`](https://github.com/SaiManas2106/detour-loop/commit/a36e7b7200611ffb5ab9f5cefa60730a839364c0) |
+| `a0eaed4` | [`d042f30`](https://github.com/SaiManas2106/detour-loop/commit/d042f30c4b4bad851f85825997f327d40bd219d7) |
+| `c76e513` | [`aeb6176`](https://github.com/SaiManas2106/detour-loop/commit/aeb61760928e939dfd4d9f11c98d08b5cf447e74) |
+| `c5f1283` | [`cbd2921`](https://github.com/SaiManas2106/detour-loop/commit/cbd2921456ffe0d3efdb702d402398f3a3e1e580) |
+| `aecf564` | [`5e803f9`](https://github.com/SaiManas2106/detour-loop/commit/5e803f91628f6e111954578db984ab2efd0f0092) |
+| `751dda0` | [`34e067c`](https://github.com/SaiManas2106/detour-loop/commit/34e067ccc17dd340713588f1ce2f57264cfa468d) |
+| `c8d8a92` | [`b9ba745`](https://github.com/SaiManas2106/detour-loop/commit/b9ba745068fa07edb5a470b2d1301a55532fa0b0) |
+| `6cea080` | [`d0ea9ca`](https://github.com/SaiManas2106/detour-loop/commit/d0ea9caf22ac1ffcbd5a01231d9584b55dd14d56) |
+| `61593ce` | [`b950c9c`](https://github.com/SaiManas2106/detour-loop/commit/b950c9ccfcecbc1437a463a53a2c98a2c484254b) |
+| `f49e712` | [`08b6ff6`](https://github.com/SaiManas2106/detour-loop/commit/08b6ff6345f0b5db4ff86c38cde1b6f6aa163ba0) |
+| `d284132` | [`2720629`](https://github.com/SaiManas2106/detour-loop/commit/2720629ff18686a4f66c597733484e88c718246f) |
+| `18978eb` | [`98a6f88`](https://github.com/SaiManas2106/detour-loop/commit/98a6f88da09f8f64e10357e433f665aa5cb1ad28) |
+| `5b5a165` | [`e9e2389`](https://github.com/SaiManas2106/detour-loop/commit/e9e2389a0a8291d571e4c7c5f75e8ec8a13ad41f) |

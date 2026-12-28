@@ -8,6 +8,8 @@ Detour Loop is a single-editor review agent. It checks active English elevator i
 
 [See the review desk](docs/review-desk.png) · [Read the 59-second walkthrough](docs/walkthrough.md) · [Inspect the frozen measurements](docs/language.md) · [Verify the private integration](docs/verification.md)
 
+[Follow the development milestones and commit history](docs/progress.md) · [See the next precision test plan](docs/precision-plan.md)
+
 ## Try to break the loop
 
 Run `python -B tools/verify.py` from the repository root. Open `artifacts/Detour-Loop.html` in a browser. No sign-in or cloud configuration is required. The review desk shows recorded Sprite decisions. **Test notices** lets you change a copy and run a new check in your browser.
