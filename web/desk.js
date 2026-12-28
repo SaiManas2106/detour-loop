@@ -115,6 +115,37 @@ function draftView(d){
  if(hit)why+=' Search rank '+hit.position+'.'+(r?' Text '+(r.bm25??'unranked')+' · Semantic '+(r.semantic??'unranked')+'.':'');
  return `<details class="${d.action}"><summary><small>${action}${d.basis?' / '+(d.basis==='place'?'Place name':'Lift ID'):''}</small>${esc(d.text)}</summary><div class="mini">${esc(why)}</div></details>`;
 }
+function explainUpdate(s){
+ const box=$('#sourceChange');
+ box.hidden=!s.step;
+ box.replaceChildren();
+ if(!s.step)return;
+ const changes=s.source_changes;
+ const status={active:'in its stated window',elapsed:'estimate expired',withdrawn:'notice withdrawn',
+               scheduled:'scheduled',unknown:'timing uncertain',open:'no end time'};
+ const reasons={appeared:'new notice',missing:'missing from this snapshot',metadata:'publication time changed',
+                ambiguous:'multiple versions need review',wording:'wording changed',window:'time window changed',
+                identity:'lift ID changed',withdrawal:'notice withdrawn'};
+ const count=changes.length;
+ const expired=count && changes.every(c=>c.fields.length===1 && c.fields[0]==='state' && c.state==='elapsed');
+ const title=!count?'No source changes':expired?(count===1?'Estimate expired':'Estimates expired')+' · no new notice':
+   changes.every(c=>c.fields.includes('appeared'))?'New notice for lift '+changes.map(c=>c.lift).join(', '):
+   changes.every(c=>c.state==='withdrawn')?'Notices withdrawn':
+   changes.every(c=>c.fields.includes('wording'))?'The published wording changed':'What changed?';
+ if(!count){box.textContent=title;return}
+ const items=changes.map(c=>{
+    const row=s.notices.find(r=>String(r.id)===c.id);
+    const labels=c.fields.filter(k=>k!=='state').map(k=>reasons[k]);
+    if(c.fields.includes('state') && !c.fields.includes('withdrawal')){
+      const end=row?.impact_end??row?.end;
+      labels.push(status[c.state]+(c.state==='elapsed' && end?' at '+time(end):''));
+    }
+    return '<li><b>'+esc(c.lift?'Lift '+c.lift:'Source')+'</b> · #'+esc(c.id)+' — '+esc(labels.join(', '))+'</li>';
+ }).join('');
+ const since=stamp(cases[s.station].times[s.step-1]);
+ box.innerHTML='<details><summary>'+esc(title)+'</summary><p>Since '+esc(since)+' in Boston</p><ul>'+items+'</ul>'+
+   (expired?'<p>Check for a fresh notice before reusing the detour. The estimates cannot confirm restoration.</p>':'')+'</details>';
+}
 function render(s){
  const data=cases[s.station],mode=$('#mode');
  $('#observation').textContent='Boston  /  '+day(s.at)+'  /  '+time(s.at)+' local';
@@ -127,6 +158,7 @@ function render(s){
   mode.className='mode off';
  }
  topStory(s);
+ explainUpdate(s);
  draw(s);
  const items=proofCards(s);
  $('#proof').innerHTML=items+`<button id="copyToLab" class="link">Test an edited copy →</button>`;

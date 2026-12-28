@@ -1,0 +1,7 @@
+# After a source changes, does the reader keep an old recommendation?
+
+Freeze the [standalone notice reader](https://github.com/SaiManas2106/detour-loop/commit/959fa20) and scoring plan before reviewing text. Take all 32 wording transitions from the [2022 time audit](revision-audit.md) on the 26 alert IDs absent from earlier published examples. Include both published versions of every transition, once each by alert and publication timestamp. Include header-only edits and shared language. Use the description, falling back to the heading only if the description is blank. Keep the affected ID as metadata for evaluation only.
+
+Before predicting, read the versions and lock the distinct other elevator IDs explicitly directed for use. Warnings, the affected lift itself, locations, and stairs or escalator numbers do not qualify. Evaluate (version, ID) precision and recall plus the exact list after a change. Compare with copying the prior reference labels forward, a simple lift-number baseline and the existing English desk. Report changed targets separately. Retain all errors. If the older version appears in multiple comparisons, score it only once for individual extraction. Check exact normalized text overlap with earlier Boston evaluation files and count repeated wording.
+
+This is a new revision task at an already studied operator. Labeling is AI-assisted and visible to the evaluator before prediction. The result is not an independent human review and cannot establish cross-operator precision.

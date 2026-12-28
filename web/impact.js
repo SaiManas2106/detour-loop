@@ -23,6 +23,7 @@
    const byId=new Map(studies.bulletins.map(line=>[line.id,line]));
    const total=data.methods.all.lines;
    const score=studies['confirmation-results'].metrics;
+   const changes=studies.timing;
    const run=studies.workload;
    const count=run?.counts;
    const who=data.cases.find(c=>c.station===chosen)||data.cases[0];
@@ -61,7 +62,14 @@
     <article><span class="upper">Pinecone searches</span><strong>${data.connector.connected} fresh calls</strong>
     <p>Of ${data.observations} checks, ${data.connector.cached} reused a ranking and ${data.connector.idle} had no active query. The revised shortlist uses the same saved ranks.</p><span class="mini">Private Fly Sprite · recorded run</span></article>
    </div>
+   <section class="iTiming" aria-labelledby="timingHeading">
+    <div><h3 id="timingHeading">Why check again when nobody posts an update?</h3>
+    <p>In the 2022 Boston archive, ${changes.expiry} estimates expired and ${changes.clock-changes.expiry} scheduled windows began without a new publication. Watch what happens at Maverick when the estimates expire.</p>
+    <p class="mini">Separate 2026 example · no confirmation of restored service</p></div>
+    <button class="primary" id="expiryExample">See the 08:00 check →</button>
+   </section>
    <details class="iMethod"><summary>How to interpret these numbers</summary>
+   <p>In a separate 2022 timing audit we compared the app with an independent SQL query at ${fmt(changes.points)} instants for 1,804 alert IDs. The state and source version agreed at every check, including when later revisions were withheld. Four ambiguous IDs were excluded. The audit checks timing only.</p>
    <p>Five historical situations, 22 invented lines. A positive means an editor should inspect that sentence. Search results alone never authorize a hold. The original top two occupied slots already covered by place or lift matches at Maverick and Assembly.</p>
    <p>The standalone multilingual reader is a separate test. Its first readings on 36 operator outage passages found 22 correct IDs and two extra, all positives at one operator. This leaves transfer to other operators uncertain.</p>
    ${count?`<p>In six paired runs, median engine time went from ${elapsed(run.full_ms)} s to ${elapsed(run.cached_ms)} s on one laptop. Only text parsing was reused. The time windows and conflicts were always checked again. This excludes loading the archive, human work and network activity.</p>`:''}
@@ -92,6 +100,16 @@
      }).join('');
    };
    for(const id of ['#queueMethod','#strictReview','#queueStation']) $(id).onchange=update;
+   $('#expiryExample').onclick=async()=>{
+      station='maverick';
+      view('workspace');editing(false);
+      await load(2);
+      const note=$('#sourceChange details');
+      if(!note || current?.station!=='maverick' || current.step!==2)return;
+      note.open=true;
+      note.querySelector('summary').focus({preventScroll:true});
+      note.scrollIntoView({block:'center'});
+   };
    $('#queueGo').onclick=async()=>{
       station=$('#queueStation').value;
       view('workspace');editing(false);

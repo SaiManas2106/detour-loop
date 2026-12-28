@@ -10,6 +10,7 @@ from pathlib import Path
 from threading import Lock
 
 import engine
+import revisions
 from review_value import additional
 import pinecone_gateway as gateway
 
@@ -64,6 +65,7 @@ def public_studies():
     from notice_demo import fixtures
     studies={k:read(k+'.json') for k in STUDIES if (DATA/(k+'.json')).is_file()}
     studies["reader_examples"]=fixtures()
+    studies["timing"]=read("revision-results.json")["all"]
     if (DATA/'wide-test-scores.json').is_file():
         studies['wide'] = recorded_station_search()
     if (DATA/'lookup-final.json').is_file():
@@ -199,9 +201,12 @@ class Desk:
         times=engine.CASES[station]['times']
         with LOCK, closing(self.connect()) as db:
             history=[]
+            last_notices=[]
             for i,at in enumerate(times[:step+1]):
                 # Local checks on every earlier event; use connector for the selected observation.
                 state=review(db,station,at,remote=i==step,reader=self.reader)
+                state['source_changes']=revisions.explain(last_notices, state['notices'])
+                last_notices=state['notices']
                 history.append(dict(at=at,title=state['title'],status=state['status']))
             if decision is not None:
                 if decision.get('version')!=state['version'] or type(decision.get('checked')) is not bool:

@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import desk
 import engine
+import revisions
 from review_value import additional
 from tools import retrieve
 
@@ -85,6 +86,8 @@ def observations(trace):
                          checked=False,recorded=True,recordedOn='2026-12-28')
             # Preserve the recorded action set and version. Report later policy separately.
             state["additional_review"] = additional(state, annotated)
+            prior=results[station][-1]['notices'] if i else []
+            state['source_changes']=revisions.explain(prior, state['notices'])
             results[station].append(state)
     return results
 

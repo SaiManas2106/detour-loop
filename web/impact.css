@@ -54,3 +54,13 @@
 #noticeResult mark.warning,#noticeResult mark.affected{background:#ffd6b9;color:#80300f}
 #noticeResult .original{white-space:pre-wrap;line-height:1.9;margin:12px 0}
 @media(max-width:740px){.iReaderGrid{grid-template-columns:1fr;gap:12px}.iReaderGrid select{max-width:100%;width:100%}}
+#sourceChange{font-size:13px;border-left:3px solid #377f76;background:#eef6f4;border-radius:4px 8px 8px 4px;margin-top:12px;padding:10px 12px;color:#294952}
+#sourceChange summary{font-weight:650;color:#10594f}
+#sourceChange ul{padding-left:17px;margin:6px 0 0}
+#sourceChange li+li{margin-top:5px}
+#sourceChange p{margin:6px 0 0}
+.iTiming{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:18px 22px;background:#e6f4f1;border-radius:12px;margin:14px 0}
+.iTiming h3{margin:0;font-size:17px;color:#114d45}
+.iTiming p{margin:4px 0 0;max-width:84ch;color:#274651}
+.iTiming button{flex:none;padding:10px 14px}
+@media(max-width:790px){.iTiming{align-items:flex-start;flex-direction:column;gap:10px;padding:17px}}
