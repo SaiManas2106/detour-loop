@@ -13,11 +13,15 @@
 
 7. Select **Explore the correction** to see the bell example from the [final blind study](language.md). Both mistaken links are now filtered. The editor can recreate both flags and export the comparison. Two extra outages in this illustration are synthetic.
 
+The [real-notice studies](agency-evaluation.md) check recommendations separately from timed conflicts. Compare [the 12-notice failure](network-study.md) and [the follow-up on 57 announcements](whole-study.md). No direct evidence of better performance remains in the subgroup without repeated sentences.
+
 ## What ran where
 
-On December 28 we copied the updated runtime at `d284132` to the same private Sprite. It refit the experimental forecast from grouped counts, rebuilt the replay and ran the five watches against the Pinecone connector with an unused SQLite path. All 20 returned version digests, action lists, references and connector states matched the [original sanitized run](../data/sprite-trace.json). That includes 11 fresh searches, three cached results and six idle observations. No provider credential or private endpoint is needed for offline review.
+On December 28 we copied the updated runtime at [68d1743](https://github.com/SaiManas2106/detour-loop/commit/68d1743e5dc7b19026ff239beeddd2a73f131eca) to the same private Sprite. It refit the experimental forecast from grouped counts, rebuilt the replay and ran the five watches against the Pinecone connector with an unused SQLite path. All 20 returned version digests, action lists, references and connector states matched the [original sanitized run](../data/sprite-trace.json). That includes 11 fresh searches, three cached results and six idle observations. No provider credential or private endpoint is needed for offline review.
 
-The laptop and Sprite HTML files had identical SHA-256 values of `05d852eaf65763447e0d7a542b93613ba95628af91e390dbd3bc8488d0c148a8`. This verifies the reconstructed demo and the historical scenarios. It does not imply the external service will always return the same ranking. The Sprite returned to suspended status after testing.
+The laptop and Sprite HTML files had identical SHA-256 values of `5bd152de515e750e165aa14309113ae6f7b3ce53cf865854746ac17fa5f5bfd4`. This verifies the reconstructed demo and the historical scenarios. It does not imply the external service will always return the same ranking. The Sprite returned to suspended status after testing.
+
+The first live attempt stopped on an unusable result. A station verification reported an unavailable connector or invalid response. Two diagnostic reads succeeded with a longer timeout. The unmodified runtime then passed all five known draft checks and the complete 20-observation batch on a fresh database. The cause was unresolved. The count of 11 fresh searches applies only to the successful batch.
 
 | Component | Evidence | Limits |
 |---|---|---|
@@ -54,8 +58,8 @@ python -B tools/replay.py
 node tools/browser.cjs
 ```
 
-Run `python -B tools/verify.py` to include the [additional archive evaluation](confirm-results.md) and [40 editor questions](search-quality.md). With optional DuckDB all 96 Python tests passed. All three [language runs](language.md) and four [forecast slices](forecast.md) reproduced. Without it, one archive test skips. Node checks independently review 98 selected Boston pairs and verify browser/Python parity on 269 language records. The browser test requires Playwright for Node and Chromium. Run the replay builder first for the portable checks. All 74 additional examples loaded with the expected number of marked references in the offline phone layout. A second [archive scan](incidence.md) produced identical counts and records on the same input. No external user test or agency validation took place.
+Run `python -B tools/verify.py` to include the [additional archive evaluation](confirm-results.md) and [40 editor questions](search-quality.md). With optional DuckDB all 111 Python tests passed. The saved [language studies](language.md), [agency tests](agency-evaluation.md) and four [forecast slices](forecast.md) reproduced. Without it, one archive test skips. Node checks independently review 98 selected Boston pairs and verify browser/Python parity on 553 language records. The browser test requires Playwright for Node and Chromium. Run the replay builder first for the portable checks. All 74 additional examples loaded with the expected number of marked references in the offline phone layout. Both [blind forms](human-review.md) passed offline export and resume checks, including invalid or mismatched files. The [timed exercise](editor-trial.md) passed both scripted forms. A second [archive scan](incidence.md) produced identical counts and records on the same input. No external user test or agency validation took place.
 
-One subsequent private gateway probe returned a transient connection or response error. The next check returned five known matches and refused index listing. That result confirms the tested policy, without establishing uptime. Offline replay does not depend on continued availability.
+An earlier private gateway probe returned a transient connection or response error. The next check returned five known matches and refused index listing. That result confirms the tested policy, without establishing uptime. Offline replay does not depend on continued availability.
 
 Data provided by **MassDOT** via [MBTA LAMP](https://performancedata.mbta.com/). Independent project. Historical examples only. No travel or equipment guarantees.

@@ -13,6 +13,25 @@ The project starts with a plan and a hypothesis. Each version below records a de
 | [Private integration](verification.md) | Twenty decisions and version digests reproduced using a live Sprites connector | The historical review is independently runnable offline. |
 | [Human evaluation](editor-trial.md) | Two balanced forms, no participants yet | Measure the cost of checking suggestions and whether they improve decisions. |
 
+## What changed when we tested real notices
+
+[GitHub history](https://github.com/SaiManas2106/detour-loop/commits/main/) · [Plan frozen before testing](precision-plan.md) · [Evidence screen](evidence.png)
+
+| Version | First result or retest | Decision |
+|---|---|---|
+| [5513d91](https://github.com/SaiManas2106/detour-loop/commit/5513d91e35fd253e9217674f15586c9557f0207a) | Retest on the same 80 authored messages. Correct links rose from 50 to 55 and extras fell from 14 to zero. | Freeze before reading the new agency sample. |
+| [73d1ab0](https://github.com/SaiManas2106/detour-loop/commit/73d1ab03b24a48b6cd968e4301fb8e32974e8f69) | [215 real advisories](agency-evaluation.md), 171/173 with no extras. Both versions tied. | Fix two missed steps in multi-lift trips. |
+| [d0d7d46](https://github.com/SaiManas2106/detour-loop/commit/d0d7d46c0f3e6a1b88d31fd866d9b4d9fab87694) | The same 215 now match, including both missed steps. | Remove the source ID for the next test. |
+| [adc28eb](https://github.com/SaiManas2106/detour-loop/commit/adc28eb8aae8ee6a783968dc858c65e186a78b76) | [12 network notices](network-study.md), 11/11 plus one closed elevator. Precision fell short at 91.67%. | Preserve this error. Investigate a location phrase that separates an ID from its status. |
+| [188f6e8](https://github.com/SaiManas2106/detour-loop/commit/188f6e8b2b4aac8d6c4b4b1b4feb82ef6fea693e) | Rerun on the same 12 removes the extra link and keeps every correct suggestion. | Freeze again before scoring 57 whole notices. |
+| [5aa8f50](https://github.com/SaiManas2106/detour-loop/commit/5aa8f502b12c1af66db9c9d47d69d9991ae73b2d) | [57 full notices](whole-study.md), precision rose from 88.89% to 100% at 100% recall, with 16 positive links. | Keep the 22-notice wording audit visible. Both versions tied when repeated sentences were excluded. |
+| [68d1743](https://github.com/SaiManas2106/detour-loop/commit/68d1743e5dc7b19026ff239beeddd2a73f131eca) | Three first runs in the desk. Browser and Python checks cover 553 records. | Show which cases are now familiar and why the 95% target remains uncertain. |
+| [3e7963e](https://github.com/SaiManas2106/detour-loop/commit/3e7963e74c1c5bb8bf209b4a2bcfbf04c1a6b968) | [Separate blind review packets](human-review.md) and paired scoring against the same answers. No human sessions yet. | A solo dry run is possible. Independent label validation and editor effort are separate questions. |
+
+## Verify the history
+
+From a trusted full clone, run `python -B tools/check_history.py`. This [optional check](../tools/check_history.py) retrieves the original Python reader and rule file from each of four fixed commits into an isolated temporary directory. It compares all 284 baseline predictions and all 284 first-test predictions with the stored results. It requires local Git history. For a source ZIP, run `python -B tools/verify.py` instead to reproduce the measurements from the included rule snapshots.
+
 ## Publication history
 
 The first 26 commits were created locally. Before the first public push, GitHub noreply metadata replaced the private email. All 26 file trees, commit messages, author and committer names, dates, and ordering were checked against the originals. The IDs below connect early evaluation notes to their public commits. Subsequent commits use public IDs directly.

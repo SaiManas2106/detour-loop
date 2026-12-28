@@ -2,6 +2,10 @@
 
 On the [80 notices held out for the third reader](../data/passenger-eval.json), the third reader found **50 of 55** recommended lifts, added **14** extra links and matched **63 of 80** notices exactly. It met the [90% recall goal](language-plan.md) at **90.9%** and missed the **95% precision goal** at **78.1%**. Seven of the 34 notices without a named alternative triggered a suggestion. An editor needs to check both the highlighted text and the rest of the notice.
 
+## After the third reader was scored
+
+The revised rules recognize more warning, landmark and staff-only language. They match 80/80 of these known examples with all 55 recommendations and zero extras. The [fourth-run report](../data/language-regression.json) and `python -B tools/language_eval.py --current` protect these corrections. See the [subsequent real-notice evaluation](agency-evaluation.md) and [wording overlap analysis](whole-study.md) for evidence beyond these examples.
+
 ## What counted
 
 Each notice contributes one link per distinct other lift explicitly offered to a passenger. Count intermediate steps and alternatives. Exclude the source lift, repeats, warnings, landmarks and routes contingent on reopening. Comparison ignores case and separators in equipment codes while preserving meaningful prefixes, suffixes and leading zeros. Evidence points to the original spelling.
@@ -71,4 +75,4 @@ python -B tools/confirm.py
 python -B -m unittest tests.test_replay.ReplayTests.test_exact_record_replays_without_gateway
 ```
 
-The first three commands verify sample hashes, evidence spans and exact saved reports in order — [round 1](../data/language-results.json), [round 2](../data/language-current.json) and [third reader](../data/language-passenger.json). Each report lists failed IDs and all predictions in `sets` under the sample name. To reproduce a half, select the corresponding IDs in `details` and call [`metrics(rows, "upgraded")`](../tools/language_eval.py). The Node check compares targets, purposes and spans on all 269 records, converting Python code points to JavaScript UTF-16 units. Agreement checks implementation consistency only.
+The first three commands verify sample hashes, evidence spans and exact saved reports in order — [round 1](../data/language-results.json), [round 2](../data/language-current.json) and [third reader](../data/language-passenger.json). Each report lists failed IDs and all predictions in `sets` under the sample name. To reproduce a half, select the corresponding IDs in `details` and call [`metrics(rows, "upgraded")`](../tools/language_eval.py). The Node check compares targets, purposes and spans on the 269 language records and 284 additional real notices, converting Python code points to JavaScript UTF-16 units. Agreement checks implementation consistency only.

@@ -10,7 +10,9 @@ The [Fly.io rules](https://fly.io/hackmas/) call for a personal agent built duri
 
 **Verified privately.** Work began within the event window. The [recorded run](verification.md) processed 20 observations on a private Sprite. The agent made 11 fresh searches through the Pinecone connector, reused three results and skipped six observations. [Pinecone’s announcement under Updates](https://ke.linkedin.com/company/pinecone-io) identifies use of its connector as a condition for its AirPods Pro 3 prize. No further selection criteria were visible there. Check daily announcements again before release.
 
-**Pending approval.** The [official form](https://docs.google.com/forms/d/e/1FAIpQLSfyfa0GMCBakU0rt54H54aFKYaVroS7R0yL96fNtbItREuRxg/viewform) requires a public GitHub repository, public demo URL and public post URL. Include a short demo and tag @flydotio on X, Bluesky, LinkedIn or Reddit. Supply entrant details, agent name, connector and a one- or two-sentence description. Verify all three links signed out. Submit by January 1 at 11:59 pm Pacific, equivalent to January 2 at 08:59 CET. Keep the demo available through the January 4–7 announcement period. The form leaves the required hosting duration unspecified.
+**Public code.** The [source and version history](https://github.com/SaiManas2106/detour-loop) are public. The [progress record](progress.md) links the first measurements, corrections and limitations.
+
+**Pending approval for the demo, post and entry.** The [official form](https://docs.google.com/forms/d/e/1FAIpQLSfyfa0GMCBakU0rt54H54aFKYaVroS7R0yL96fNtbItREuRxg/viewform) requires a public GitHub repository, public demo URL and public post URL. Include a short demo and tag @flydotio on X, Bluesky, LinkedIn or Reddit. Supply entrant details, agent name, connector and a one- or two-sentence description. Verify all three links signed out. Submit by January 1 at 11:59 pm Pacific, equivalent to January 2 at 08:59 CET. Keep the demo available through the January 4–7 announcement period. The form leaves the required hosting duration unspecified.
 
 ## What other builders are showing
 
@@ -41,6 +43,6 @@ None of these pages establishes global novelty or what an operator does internal
 2. Load an independently labeled archive pair and explain any disagreement. Preserve the first result before tuning. The [evaluation protocol](round-two-plan.md) separates historical transfer from draft search. AI-assisted labels and repeated station language limit generalization.
 3. Check the private ranking comparison on unfamiliar prompts, including controls with no relevant draft. The [original benchmark](retrieval.md) tied place-name rules at 10 of 12. The [new test](search-quality.md) found a one-question first-place gain on ten harder paraphrases, alongside irrelevant suggestions for every unsupported question. Search rank alone cannot justify a hold.
 
-All 74 editable archive examples have passed the browser checks. The [2023 results](confirm-results.md) preserve the first missed instruction and the subsequent regression. The original public materials, live URLs and form still need a signed-out check after approval.
+All 74 editable archive examples have passed the browser checks. The [2023 results](confirm-results.md) preserve the first missed instruction and the subsequent regression. Check the public demo and post signed out and recheck the form after approval.
 
 Data provided by **MassDOT** through [MBTA LAMP](https://performancedata.mbta.com/). This independent historical analysis makes no claim of passenger impact, agency adoption or guaranteed access.

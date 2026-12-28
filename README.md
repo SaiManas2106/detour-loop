@@ -6,9 +6,21 @@ Detour Loop is a single-editor review agent. It checks active English elevator i
 
 **Historical analysis only.** Data provided by **MassDOT** through [MBTA LAMP](https://performancedata.mbta.com/). Independent project. No agency endorsement, travel guidance, physical access or service guarantee. See the [data agreement](https://cdn.mbta.com/sites/default/files/2023-08/mbta-massdot-develop-license-agreement.pdf).
 
-[See the review desk](docs/review-desk.png) · [Read the 59-second walkthrough](docs/walkthrough.md) · [Inspect the frozen measurements](docs/language.md) · [Verify the private integration](docs/verification.md)
+[See the review desk](docs/review-desk.png) · [Read the 59-second walkthrough](docs/walkthrough.md) · [Inspect first-run results](docs/agency-evaluation.md) · [Verify the private integration](docs/verification.md)
 
-[Follow the development milestones and commit history](docs/progress.md) · [See the next precision test plan](docs/precision-plan.md)
+[Follow the development milestones and commit history](docs/progress.md) · [Read the prespecified test plan](docs/precision-plan.md) · [Run a private human review](docs/human-review.md)
+
+## Can the reader distinguish a direction from a warning?
+
+A closed lift can appear in the same sentence as the alternative. We measure whether the rules identify the lift a passenger is directed to use. Each distinct recommendation within a notice counts once. These numbers concern text extraction. Conflict timing, retrieval of draft sentences and changes in service are different questions.
+
+| First run on previously unscored MBTA notices | Correct links | Extra | Missed | Precision | Recall | Previous release on the same notices |
+|---|---:|---:|---:|---:|---:|---|
+| [215 advisories with source IDs](docs/agency-evaluation.md) | 171 | 0 | 2 | 100% | 98.84% | Tied |
+| [12 network notices without source IDs](docs/network-study.md) | 11 | 1 | 0 | 91.67% | 100% | Tied, below the 95% target |
+| [57 full announcements without source IDs](docs/whole-study.md) | 16 | 0 | 0 | 100% | 100% | 88.89% precision at the same recall |
+
+Each sample tested the reader frozen at that point. Corrections on the first two samples now recover both misses and remove the extra link. Those reruns use known examples. **The final gain involved familiar wording.** When we excluded repeated sentences of 20 letters or more, only 22 of 57 notices remained. Both versions found the same four links with no errors. AI-assisted labels await human review. Further tests on a different writing style are needed.
 
 ## Try to break the loop
 
@@ -26,9 +38,11 @@ Open **Evidence & tests** and select **Explore the correction**. The first messa
 
 Open **Review detected IDs** and select both links to recreate the previous error. Two flags appear while the original notice remains intact. Use **Export comparison** to save both readings and the exact edits locally. Changing a notice, time window or lift ID clears the manual decisions. The editor can restore recognized but suppressed IDs. If a number was missed entirely, the editor needs to inspect the source and edit a copy. Nothing publishes, updates the matcher or changes the historical record.
 
-[See the earlier manual correction](docs/correction.png) · [See the previous evidence screen](docs/evidence.png)
+[See the recreated false alarm](docs/correction.png) · [See first results and limitations](docs/evidence.png)
 
 ## Test usefulness with a reviewer
+
+Start with `artifacts/Blind-whole.html` for a 57-notice pilot, or use `artifacts/Blind-review.html` for 215 advisories. Both work offline with progress exports and no predictions. The [review guide](docs/human-review.md) explains how to score a solo pilot or collect two independent readings and resolve disagreements before scoring both versions. Keep individual responses private.
 
 The verifier also builds `artifacts/Editor-check.html`. This [private exercise](docs/editor-trial.md) compares 8 unaided readings with 8 readings assisted by the frozen rules. A second form reverses which notices have suggestions. It measures the narrow task of locating other recommended lifts. We have no human performance results.
 
@@ -64,7 +78,7 @@ Run `python app.py --batch` to process 20 historical observations across five wa
 
 | Study | Finding | Limit |
 |---|---|---|
-| [80 previously held-out messages](docs/language.md) | The third reader matched 63 messages exactly. After inspecting those errors the new version matched all 80 in regression. The old reader matched 30 and literal matching matched 32. It found 50 of 55 recommendations and added 14. | Independent AI-authored examples. Precision 78.1% missed our 95% target. Recall 90.9% met our 90% target. |
+| [80 previously held-out messages](docs/language.md) | The third reader matched 63 messages exactly, found 50 of 55 recommendations and added 14. After correction the revised reader matched 80/80, found 55/55 and added none on the same set. | Independent AI-authored examples. Precision 78.1% missed our 95% target. Recall 90.9% met our 90% target. |
 | [New York inventory](docs/external-sample.md) | All 33 links in 51 held-out records were identified. A format-aware literal check tied. | Equipment alternatives from the New York MTA stored locally. Possibly stale. No guarantee of accuracy, completeness or timeliness. No endorsement or travel guidance. |
 | [60-minute forecast](docs/forecast.md) | Of 1,721 eligible alerts in January–November 2026, 23 changed wording. The context model ranked changes better than timing alone but flagged only three changes at the fixed threshold. | Experimental. Probability error was higher than timing alone. Never used to hold or release text or predict lift restoration. |
 | [2025 challenge](docs/new-sample.md) | Found 33 of 33 labeled references plus two expired targets. A time-aware number search added one extra. | Corrected expiry handling subsequently matched all 42 pairs. |
@@ -83,14 +97,14 @@ The archive study is retrospective. The running agent only reads the latest revi
 python -B tools/verify.py
 ```
 
-The evaluators reproduce all three language measurements and refit the forecast from grouped counts. To score a local snapshot with the experimental model see [the forecast instructions](docs/forecast.md). Tests mock the external gateway. The DuckDB-specific check skips when that optional package is unavailable. For browser tests, install Playwright for Node and Chromium, then run `node tools/browser.cjs`. Set `CHROME_PATH` to an installed Chrome executable if needed. The test starts its own loopback server and temporary SQLite database.
+The evaluators check the frozen language studies and real-notice results and refit the forecast from grouped counts. To score a local snapshot with the experimental model see [the forecast instructions](docs/forecast.md). Tests mock the external gateway. The DuckDB-specific check skips when that optional package is unavailable. For browser tests, install Playwright for Node and Chromium, then run `node tools/browser.cjs`. Set `CHROME_PATH` to an installed Chrome executable if needed. The test starts its own loopback server and temporary SQLite database.
 
 To render a 59-second captioned walkthrough, run `node tools/film.cjs` with the same browser prerequisites and FFmpeg on the path or Python's `imageio-ffmpeg` package. This writes `artifacts/Detour-Loop.mp4`. The film uses the local desk and labels the private test results separately.
 
 ## Implementation
 
 - [Engine](engine.py) selects time-visible revisions, identifies directed references and keeps possible overlaps separate. It detects cycles involving multiple lifts. It cannot infer arbitrary routes or distinguish every wording of a negation.
-- [Browser checker](web/inspect.js) runs independently of the server on up to six edited notices. Its synthetic time windows represent editor-selected states. [Node checks](tools/check_lab.cjs) compare it against the three archived test sets. Both use the [same grammar](data/language.json). They agreed on the extracted IDs, purpose and original evidence spans across 269 language examples after accounting for UTF-16 offsets. Agreement does not validate accuracy.
+- [Browser checker](web/inspect.js) runs independently of the server on up to six edited notices. Its synthetic time windows represent editor-selected states. [Node checks](tools/check_lab.cjs) compare it against the three archived test sets. Both use the [same grammar](data/language.json). They agreed on the extracted IDs, purpose and original evidence spans across 553 language examples after accounting for UTF-16 offsets. Agreement does not validate accuracy.
 - [Desk](desk.py) maintains reviews, version-specific acknowledgments and search evidence. [Gateway adapter](pinecone_gateway.py) ranks example sentences through the Fly Sprites 2 Pinecone connector. Search rank never establishes a closure. The query contains active public headings only. Example drafts are versioned separately from source notices.
 - [Web app](app.py) serves a private desk with no external assets. The local mode is usable offline. Use the [connector guide](docs/connector.md) for private setup and the [verification record](docs/verification.md) for the actual test status.
 - [Original plan](docs/plan.md) records the scope and evaluation split. Wonderland was added to development after the broader scan revealed a third option. It is excluded from the reserved evaluation.
