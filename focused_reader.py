@@ -43,9 +43,9 @@ def highlight(text, target, grammar=RX):
     return clean
 
 
-def classify(text):
+def classify(text, thread=messages):
     answer = local._api("/api/chat", dict(model=local.MODEL, stream=False, keep_alive="3m",
-                        options=local.OPTIONS, format=SCHEMA, messages=messages(text)))
+                        options=local.OPTIONS, format=SCHEMA, messages=thread(text)))
     try:
         if (answer["done"] is not True or answer["done_reason"] != "stop" or answer["model"] != local.MODEL
                 or not 0 < answer["prompt_eval_count"] < local.OPTIONS["num_ctx"] - local.OPTIONS["num_predict"]):
