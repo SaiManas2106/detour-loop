@@ -71,12 +71,19 @@ def main():
     parser.add_argument('--state',default=ROOT/'.state'/'desk.sqlite')
     args=parser.parse_args()
     desk=Desk(args.state)
+    if args.sprite and os.getenv('DETOUR_PINECONE') not in ('hybrid','bm25'):
+        parser.error('Configure the private connector before running in Sprite mode.')
     if args.batch:
-        for report in desk.batch(): print(json.dumps(report))
+        verified=False
+        for report in desk.batch():
+            print(json.dumps(report))
+            if args.sprite and report['connector'] in ('empty','unavailable'):
+                parser.error('Stop for connector verification. No usable search result.')
+            verified |= report['connector']=='connected'
+        if args.sprite and not verified:
+            parser.error('No fresh search was observed. Use verify for a live test.')
         return
     address='0.0.0.0' if args.sprite else '127.0.0.1'
-    if args.sprite and not os.getenv('DETOUR_PINECONE'):
-        parser.error('Configure the private connector before running in Sprite mode.')
     with ThreadingHTTPServer((address,args.port),Handler) as server:
         server.desk=desk
         print(f'Detour Loop running at http://{address}:{server.server_port}',flush=True)

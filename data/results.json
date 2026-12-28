@@ -1,0 +1,907 @@
+{
+  "sample_sha256": "3ac3aafbe0c0408a37eedacf45c5df73f3bca1a6ad21a5e78fc6668f8e28146d",
+  "unit": "Unique directed lift reference per case that merits an editor's review",
+  "cases": 24,
+  "positives": 13,
+  "expected_edges": 19,
+  "confirmed_edges": 0,
+  "possible_edges": 19,
+  "metrics": {
+    "station": {
+      "tp": 18,
+      "fp": 24,
+      "fn": 1,
+      "case_matches": 8,
+      "precision": 0.428571,
+      "recall": 0.947368
+    },
+    "number": {
+      "tp": 19,
+      "fp": 4,
+      "fn": 0,
+      "case_matches": 22,
+      "precision": 0.826087,
+      "recall": 1.0
+    },
+    "number_as_of": {
+      "tp": 19,
+      "fp": 0,
+      "fn": 0,
+      "case_matches": 24,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "review": {
+      "tp": 19,
+      "fp": 0,
+      "fn": 0,
+      "case_matches": 24,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "strict": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 19,
+      "case_matches": 11,
+      "precision": null,
+      "recall": 0.0
+    }
+  },
+  "mismatches": {
+    "station": [
+      {
+        "name": "01 haymarket",
+        "extra": [
+          [
+            "906",
+            "907"
+          ]
+        ],
+        "missed": []
+      },
+      {
+        "name": "02 state",
+        "extra": [],
+        "missed": [
+          [
+            "803",
+            "892"
+          ]
+        ]
+      },
+      {
+        "name": "03 beachmont",
+        "extra": [
+          [
+            "886",
+            "887"
+          ],
+          [
+            "887",
+            "886"
+          ]
+        ],
+        "missed": []
+      },
+      {
+        "name": "04 wonderland",
+        "extra": [
+          [
+            "703",
+            "708"
+          ]
+        ],
+        "missed": []
+      },
+      {
+        "name": "05 south-station",
+        "extra": [
+          [
+            "901",
+            "926"
+          ],
+          [
+            "926",
+            "901"
+          ]
+        ],
+        "missed": []
+      },
+      {
+        "name": "08 davis",
+        "extra": [
+          [
+            "816",
+            "817"
+          ],
+          [
+            "817",
+            "816"
+          ]
+        ],
+        "missed": []
+      },
+      {
+        "name": "09 savin-hill",
+        "extra": [
+          [
+            "946",
+            "947"
+          ],
+          [
+            "947",
+            "946"
+          ]
+        ],
+        "missed": []
+      },
+      {
+        "name": "10 wonderland",
+        "extra": [
+          [
+            "710",
+            "711"
+          ]
+        ],
+        "missed": []
+      },
+      {
+        "name": "13 north-station",
+        "extra": [
+          [
+            "731",
+            "909"
+          ]
+        ],
+        "missed": []
+      },
+      {
+        "name": "14 oak-grove",
+        "extra": [
+          [
+            "743",
+            "746"
+          ],
+          [
+            "746",
+            "743"
+          ]
+        ],
+        "missed": []
+      },
+      {
+        "name": "16 fields-corner",
+        "extra": [
+          [
+            "957",
+            "958"
+          ],
+          [
+            "958",
+            "957"
+          ]
+        ],
+        "missed": []
+      },
+      {
+        "name": "17 downtown-crossing",
+        "extra": [
+          [
+            "870",
+            "892"
+          ],
+          [
+            "892",
+            "870"
+          ]
+        ],
+        "missed": []
+      },
+      {
+        "name": "18 shawmut",
+        "extra": [
+          [
+            "953",
+            "954"
+          ],
+          [
+            "954",
+            "953"
+          ]
+        ],
+        "missed": []
+      },
+      {
+        "name": "19 south-station",
+        "extra": [
+          [
+            "919",
+            "918"
+          ]
+        ],
+        "missed": []
+      },
+      {
+        "name": "20 kenmore",
+        "extra": [
+          [
+            "972",
+            "948"
+          ]
+        ],
+        "missed": []
+      },
+      {
+        "name": "21 wood-island",
+        "extra": [
+          [
+            "889",
+            "890"
+          ],
+          [
+            "890",
+            "889"
+          ]
+        ],
+        "missed": []
+      }
+    ],
+    "number": [
+      {
+        "name": "22 north-station",
+        "extra": [
+          [
+            "910",
+            "911"
+          ],
+          [
+            "911",
+            "910"
+          ]
+        ],
+        "missed": []
+      },
+      {
+        "name": "23 revere-beach",
+        "extra": [
+          [
+            "884",
+            "885"
+          ],
+          [
+            "885",
+            "884"
+          ]
+        ],
+        "missed": []
+      }
+    ],
+    "number_as_of": [],
+    "review": [],
+    "strict": [
+      {
+        "name": "01 haymarket",
+        "extra": [],
+        "missed": [
+          [
+            "907",
+            "906"
+          ]
+        ]
+      },
+      {
+        "name": "02 state",
+        "extra": [],
+        "missed": [
+          [
+            "803",
+            "892"
+          ]
+        ]
+      },
+      {
+        "name": "04 wonderland",
+        "extra": [],
+        "missed": [
+          [
+            "708",
+            "703"
+          ]
+        ]
+      },
+      {
+        "name": "06 sullivan-square",
+        "extra": [],
+        "missed": [
+          [
+            "840",
+            "881"
+          ],
+          [
+            "881",
+            "840"
+          ]
+        ]
+      },
+      {
+        "name": "07 downtown-crossing",
+        "extra": [],
+        "missed": [
+          [
+            "998",
+            "999"
+          ],
+          [
+            "999",
+            "998"
+          ]
+        ]
+      },
+      {
+        "name": "10 wonderland",
+        "extra": [],
+        "missed": [
+          [
+            "711",
+            "710"
+          ]
+        ]
+      },
+      {
+        "name": "11 south-station",
+        "extra": [],
+        "missed": [
+          [
+            "926",
+            "949"
+          ],
+          [
+            "949",
+            "926"
+          ]
+        ]
+      },
+      {
+        "name": "12 courthouse",
+        "extra": [],
+        "missed": [
+          [
+            "937",
+            "938"
+          ],
+          [
+            "938",
+            "937"
+          ]
+        ]
+      },
+      {
+        "name": "13 north-station",
+        "extra": [],
+        "missed": [
+          [
+            "909",
+            "731"
+          ]
+        ]
+      },
+      {
+        "name": "15 alewife",
+        "extra": [],
+        "missed": [
+          [
+            "814",
+            "815"
+          ],
+          [
+            "815",
+            "814"
+          ]
+        ]
+      },
+      {
+        "name": "19 south-station",
+        "extra": [],
+        "missed": [
+          [
+            "918",
+            "919"
+          ]
+        ]
+      },
+      {
+        "name": "20 kenmore",
+        "extra": [],
+        "missed": [
+          [
+            "948",
+            "972"
+          ]
+        ]
+      },
+      {
+        "name": "24 medford-tufts",
+        "extra": [],
+        "missed": [
+          [
+            "770",
+            "772"
+          ],
+          [
+            "772",
+            "770"
+          ]
+        ]
+      }
+    ]
+  },
+  "details": [
+    {
+      "name": "01 haymarket",
+      "at": 1705007716,
+      "alert_ids": [
+        "547469",
+        "547520"
+      ],
+      "expected": [
+        [
+          "907",
+          "906"
+        ]
+      ],
+      "confirmed": [],
+      "possible": [
+        [
+          "907",
+          "906"
+        ]
+      ],
+      "status": "unknown"
+    },
+    {
+      "name": "02 state",
+      "at": 1705486275,
+      "alert_ids": [
+        "548250",
+        "548532"
+      ],
+      "expected": [
+        [
+          "803",
+          "892"
+        ]
+      ],
+      "confirmed": [],
+      "possible": [
+        [
+          "803",
+          "892"
+        ]
+      ],
+      "status": "unknown"
+    },
+    {
+      "name": "03 beachmont",
+      "at": 1705623088,
+      "alert_ids": [
+        "540318",
+        "549029"
+      ],
+      "expected": [],
+      "confirmed": [],
+      "possible": [],
+      "status": "unknown"
+    },
+    {
+      "name": "04 wonderland",
+      "at": 1705660395,
+      "alert_ids": [
+        "549060",
+        "549061"
+      ],
+      "expected": [
+        [
+          "708",
+          "703"
+        ]
+      ],
+      "confirmed": [],
+      "possible": [
+        [
+          "708",
+          "703"
+        ]
+      ],
+      "status": "unknown"
+    },
+    {
+      "name": "05 south-station",
+      "at": 1705870276,
+      "alert_ids": [
+        "549452",
+        "549477"
+      ],
+      "expected": [],
+      "confirmed": [],
+      "possible": [],
+      "status": "unknown"
+    },
+    {
+      "name": "06 sullivan-square",
+      "at": 1706882236,
+      "alert_ids": [
+        "551652",
+        "551660"
+      ],
+      "expected": [
+        [
+          "840",
+          "881"
+        ],
+        [
+          "881",
+          "840"
+        ]
+      ],
+      "confirmed": [],
+      "possible": [
+        [
+          "840",
+          "881"
+        ],
+        [
+          "881",
+          "840"
+        ]
+      ],
+      "status": "unknown"
+    },
+    {
+      "name": "07 downtown-crossing",
+      "at": 1709262676,
+      "alert_ids": [
+        "556439",
+        "556440"
+      ],
+      "expected": [
+        [
+          "998",
+          "999"
+        ],
+        [
+          "999",
+          "998"
+        ]
+      ],
+      "confirmed": [],
+      "possible": [
+        [
+          "998",
+          "999"
+        ],
+        [
+          "999",
+          "998"
+        ]
+      ],
+      "status": "unknown"
+    },
+    {
+      "name": "08 davis",
+      "at": 1709837148,
+      "alert_ids": [
+        "557608",
+        "557609"
+      ],
+      "expected": [],
+      "confirmed": [],
+      "possible": [],
+      "status": "limited"
+    },
+    {
+      "name": "09 savin-hill",
+      "at": 1710672795,
+      "alert_ids": [
+        "559432",
+        "559433"
+      ],
+      "expected": [],
+      "confirmed": [],
+      "possible": [],
+      "status": "unknown"
+    },
+    {
+      "name": "10 wonderland",
+      "at": 1712239395,
+      "alert_ids": [
+        "563038",
+        "563039"
+      ],
+      "expected": [
+        [
+          "711",
+          "710"
+        ]
+      ],
+      "confirmed": [],
+      "possible": [
+        [
+          "711",
+          "710"
+        ]
+      ],
+      "status": "unknown"
+    },
+    {
+      "name": "11 south-station",
+      "at": 1712429359,
+      "alert_ids": [
+        "563498",
+        "563517"
+      ],
+      "expected": [
+        [
+          "926",
+          "949"
+        ],
+        [
+          "949",
+          "926"
+        ]
+      ],
+      "confirmed": [],
+      "possible": [
+        [
+          "926",
+          "949"
+        ],
+        [
+          "949",
+          "926"
+        ]
+      ],
+      "status": "unknown"
+    },
+    {
+      "name": "12 courthouse",
+      "at": 1713692717,
+      "alert_ids": [
+        "565957",
+        "565958"
+      ],
+      "expected": [
+        [
+          "937",
+          "938"
+        ],
+        [
+          "938",
+          "937"
+        ]
+      ],
+      "confirmed": [],
+      "possible": [
+        [
+          "937",
+          "938"
+        ],
+        [
+          "938",
+          "937"
+        ]
+      ],
+      "status": "unknown"
+    },
+    {
+      "name": "13 north-station",
+      "at": 1716480076,
+      "alert_ids": [
+        "572771",
+        "572776"
+      ],
+      "expected": [
+        [
+          "909",
+          "731"
+        ]
+      ],
+      "confirmed": [],
+      "possible": [
+        [
+          "909",
+          "731"
+        ]
+      ],
+      "status": "unknown"
+    },
+    {
+      "name": "14 oak-grove",
+      "at": 1716758333,
+      "alert_ids": [
+        "573383",
+        "573384"
+      ],
+      "expected": [],
+      "confirmed": [],
+      "possible": [],
+      "status": "unknown"
+    },
+    {
+      "name": "15 alewife",
+      "at": 1717273395,
+      "alert_ids": [
+        "574674",
+        "574675"
+      ],
+      "expected": [
+        [
+          "814",
+          "815"
+        ],
+        [
+          "815",
+          "814"
+        ]
+      ],
+      "confirmed": [],
+      "possible": [
+        [
+          "814",
+          "815"
+        ],
+        [
+          "815",
+          "814"
+        ]
+      ],
+      "status": "unknown"
+    },
+    {
+      "name": "16 fields-corner",
+      "at": 1717709541,
+      "alert_ids": [
+        "575798",
+        "575821"
+      ],
+      "expected": [],
+      "confirmed": [],
+      "possible": [],
+      "status": "unknown"
+    },
+    {
+      "name": "17 downtown-crossing",
+      "at": 1720198875,
+      "alert_ids": [
+        "581550",
+        "581562"
+      ],
+      "expected": [],
+      "confirmed": [],
+      "possible": [],
+      "status": "unknown"
+    },
+    {
+      "name": "18 shawmut",
+      "at": 1721498003,
+      "alert_ids": [
+        "584356",
+        "584363"
+      ],
+      "expected": [],
+      "confirmed": [],
+      "possible": [],
+      "status": "unknown"
+    },
+    {
+      "name": "19 south-station",
+      "at": 1723800136,
+      "alert_ids": [
+        "589423",
+        "589429"
+      ],
+      "expected": [
+        [
+          "918",
+          "919"
+        ]
+      ],
+      "confirmed": [],
+      "possible": [
+        [
+          "918",
+          "919"
+        ]
+      ],
+      "status": "unknown"
+    },
+    {
+      "name": "20 kenmore",
+      "at": 1725398296,
+      "alert_ids": [
+        "592570",
+        "592616"
+      ],
+      "expected": [
+        [
+          "948",
+          "972"
+        ]
+      ],
+      "confirmed": [],
+      "possible": [
+        [
+          "948",
+          "972"
+        ]
+      ],
+      "status": "unknown"
+    },
+    {
+      "name": "21 wood-island",
+      "at": 1725632597,
+      "alert_ids": [
+        "593284",
+        "593285"
+      ],
+      "expected": [],
+      "confirmed": [],
+      "possible": [],
+      "status": "unknown"
+    },
+    {
+      "name": "22 north-station",
+      "at": 1728402675,
+      "alert_ids": [
+        "600790",
+        "600805"
+      ],
+      "expected": [],
+      "confirmed": [],
+      "possible": [],
+      "status": "unknown"
+    },
+    {
+      "name": "23 revere-beach",
+      "at": 1732033422,
+      "alert_ids": [
+        "609656",
+        "612236"
+      ],
+      "expected": [],
+      "confirmed": [],
+      "possible": [],
+      "status": "limited"
+    },
+    {
+      "name": "24 medford-tufts",
+      "at": 1734769276,
+      "alert_ids": [
+        "618894",
+        "618895"
+      ],
+      "expected": [
+        [
+          "770",
+          "772"
+        ],
+        [
+          "772",
+          "770"
+        ]
+      ],
+      "confirmed": [],
+      "possible": [
+        [
+          "770",
+          "772"
+        ],
+        [
+          "772",
+          "770"
+        ]
+      ],
+      "status": "unknown"
+    }
+  ]
+}

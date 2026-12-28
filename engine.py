@@ -21,14 +21,17 @@ SINGLE = re.compile(r'\b(?:elevator|lift|elv|elev)s?\.?\s*#?\s*(\d{2,5})\b',re.I
 REF = re.compile(r'\b(?:elevator|lift|elv|elev)s?\.?\s*#?\s*(\d{2,5}\b(?:\s*(?:,|/|&|\band\b|\bor\b)\s*(?:and\s+|or\s+)?#?\d{2,5}\b)*)',re.I)
 HEADING = re.compile(r'\bto\s+(exit|board|enter|transfer)\s*[:,]',re.I)
 NEGATE = re.compile(r"(?:do not|don.t|cannot|can.t|must not|avoid|never|unable to)\b[^.!?;]{0,65}$",re.I)
-NEGATIVE = re.compile(r'^\s*(?:(?:is|remains|will be|was|also|temporarily)\s+)*(?:unavailable|out of service|closed|down|not working)\b',re.I)
+NEGATIVE = re.compile(r'^\s*(?:(?:is|remains|will be|was|also|currently|temporarily)\s+)*(?:unavailable|out of service|closed|down|not working)\b',re.I)
+EXCLUDED = re.compile(r'\b(?:instead of|rather than|not|except)\s+(?:the\s+)?$',re.I)
 
 def references(text):
     """Yield directed references and their exact evidence spans, preserving alternatives."""
     text = text or ''
     for m in REF.finditer(text):
         left=text[:m.start()]
-        if NEGATE.search(left) or NEGATIVE.search(text[m.end():]):
+        # A new imperative can reverse an earlier prohibition within one sentence.
+        clause=re.split(r',\s*(?=(?:instead\s+)?(?:use|take|board|exit|enter)\b)',left,flags=re.I)[-1]
+        if NEGATE.search(clause) or EXCLUDED.search(clause) or NEGATIVE.search(text[m.end():]):
             continue
         purpose='access'
         for part in HEADING.finditer(left):
@@ -93,25 +96,30 @@ def inspect(rows, at):
         status='updated'
         change=updates[0]['text'].strip()
     else: status='limited'
-    alternatives=sorted({a['to'] for a in refs} - {row['lift'] for row in visible})
+    alternatives=sorted({a['to'] for a in refs} - {row['lift'] for row in active})
     return dict(at=at, status=status, notices=visible, conflicts=edges, possible=pending,
                 links=refs, revision=change, unverified=alternatives)
 
 def match(text, station, lifts):
-    direct=set(re.findall(r'\b\d{2,5}\b', text)) & set(lifts)
+    direct={ref['to'] for ref in references(text)} & set(lifts)
     aliases={k for k,terms in ALIASES.get(station,{}).items() if k in lifts and
              any(re.search(r'\b'+re.escape(word)+r'\b',text,re.I) for word in terms)}
     return ('number' if direct else 'place' if aliases else None, sorted(direct or aliases))
 
 def annotate(result, station, lines, hits=()):
     """Rank possible affected notes. Search hits alone cannot block or release a draft."""
-    lifts={n['lift'] for n in result['notices'] if n['state'] in ('active','open','unknown','elapsed')}
+    lifts={n['lift'] for n in result['notices'] if n['state']!='scheduled'}
+    current={n['lift'] for n in result['notices'] if n['state']=='active'}
     hits={hit['id']:{**hit,'position':i+1} for i,hit in enumerate(hits)}
     clipped=[]
     for row in lines:
         basis,ids=match(row['text'],station,lifts)
         found=hits.get(row['id'])
-        if basis: action='review' if result['status'] in ('unknown','updated') else 'hold'
+        if basis:
+            imperative=re.search(r'\b(?:use|take|enter|exit|board|follow|via)\b',row['text'],re.I)
+            warning=re.search(r'\b(?:avoid|do not|closed|unavailable|never|instead of)\b',row['text'],re.I)
+            unclear=(not imperative or warning or len(ids)>1 or not current.intersection(ids))
+            action='review' if unclear or result['status'] in ('unknown','updated') else 'hold'
         elif found and found['position']<=2: action='candidate'
         else: action='unchanged'
         clipped.append({**row,'action':action,'matched':ids,'basis':basis,'retrieval':found})
