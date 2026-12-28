@@ -10,10 +10,15 @@ class OperatorTransferTests(unittest.TestCase):
         self.assertNotEqual(canonical("07-14"), canonical("0714"))
         self.assertEqual(canonical("EL-14"), "EL14")
         self.assertEqual(canonical("G-9"), "G9")
+        self.assertEqual(canonical("07A", "B"), "07A")
+        self.assertEqual(canonical("07A", "EL01X"), "EL07A")
 
     def test_original_spans_and_browser_agree(self):
         cases = [
             ("Use elevator Z to reach the lobby.", ["Z"]),
+            ("Lift 221, elevator 3A.", ["221"]),
+            ("Use elevator 1A or 7B. Avoid gate 1A.", ["1A", "7B"]),
+            ("Use elevator A to reach bus 3B.", ["A"]),
             ("Take lifts A or C.", ["A", "C"]),
             ("▶ Take lift 08 - 16, then lift 4-03.", ["08-16", "4-03"]),
             ("Ride lift J, but do not use lift X.", ["J"]),

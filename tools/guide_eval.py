@@ -15,6 +15,8 @@ from tools.cross_agency import summary
 from tools.operator_check import extract, DATA, RX
 from tools.guide_source import read_guide
 
+PROSE = {k: re.compile(v, re.I) for k, v in json.loads(
+    (ROOT / "tools/guide_prose.json").read_bytes()).items()}
 FIRST = {k: re.compile(v, re.I) for k, v in json.loads(
     (ROOT / "tools/guide_first.json").read_bytes()).items()}
 SOURCE = ROOT / "artifacts/dec28-agencyC"
@@ -47,7 +49,7 @@ def evaluate(part, pdf, current=False):
     results, parity = [], []
     for r in rows:
         result = read_station(r["text"], RX if current else FIRST)
-        baseline, _ = extract(r["text"], RX)
+        baseline, _ = extract(r["text"], PROSE)
         parity.append([r["text"], result])
         results.append(dict(id=r["id"], station=digest(r["station"]),
                             sha256=digest(" ".join(r["text"].lower().split())),

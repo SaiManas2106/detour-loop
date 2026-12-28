@@ -9,7 +9,7 @@
   function canonical(raw, source='') {
     if (rx.segmented.test(raw)) return String(raw).replace(/\s/g,'');
     const name=String(raw).replace(/[\s-]/g,'').toUpperCase();
-    if (/^\d.*[A-Z]$/.test(name)) return /^EL/i.test(source) ? 'EL'+name : '';
+    if (/^\d.*[A-Z]$/.test(name)) return /^EL/i.test(source) ? 'EL'+name : (rx.localSuffix.test(name) ? name : '');
     return name;
   }
 
@@ -61,6 +61,8 @@
       let use='access';
       for (const part of left.matchAll(rx.heading)) use=part[1].toLowerCase();
       for (const [raw,offset] of group) {
+        if (!literal && rx.localSuffix.test(raw) && !/^EL/i.test(source)
+            && !rx.imperative.test(clause) && !rx.purpose.test(suffix)) continue;
         const to=canonical(raw,source);
         if (to) yield {to,use,offset,length:raw.length};
       }

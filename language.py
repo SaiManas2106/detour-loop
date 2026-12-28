@@ -6,7 +6,7 @@ import re
 RULES=json.loads((Path(__file__).parent/'data/language.json').read_text(encoding='utf-8'))
 RX={k:re.compile(v,re.I) for k,v in RULES.items()}
 
-def canonical(raw,source=''):
+def canonical(raw,source='',rules=RX):
     # A hyphen between numeric segments is part of the asset name.
     if RX['segmented'].fullmatch(raw):
         return re.sub(r'\s','',raw)
@@ -15,7 +15,7 @@ def canonical(raw,source=''):
         # A local suffix belongs to the agency's EL family only when the
         # source equipment itself establishes this convention.
         if not source.upper().startswith('EL'):
-            return ''
+            return name if 'localSuffix' in rules and rules['localSuffix'].fullmatch(name) else ''
         return 'EL'+name
     return name
 
@@ -111,6 +111,12 @@ def references(text,source='',literal=False,rules=RX):
         for part in rules['heading'].finditer(left):
             use=part[1].lower()
         for raw,offset in group:
-            code=canonical(raw,source)
+            # Outside an established EL family a suffix can also denote a
+            # route. A bare equipment list alone is too weak to link it.
+            if (not literal and 'localSuffix' in rules and rules['localSuffix'].fullmatch(raw)
+                    and not source.upper().startswith('EL')
+                    and not (rules['imperative'].search(clause) or rules['purpose'].search(suffix))):
+                continue
+            code=canonical(raw,source,rules)
             if code:
                 yield {'to':code,'use':use,'offset':offset,'length':len(raw)}
