@@ -1,0 +1,603 @@
+{
+  "corpus": "editor-8b93db2db51a52b22b76e6c3b451b8a1d6e7750a37a1aec3e2cac9ad472f5b91",
+  "observations": 20,
+  "connector": {
+    "connected": 11,
+    "idle": 6,
+    "cached": 3
+  },
+  "changes": [
+    {
+      "station": "maverick",
+      "step": 1,
+      "id": "m05",
+      "rank": 3,
+      "reason": "Both leading results already match. Check which lift this description means."
+    },
+    {
+      "station": "assembly",
+      "step": 1,
+      "id": "a04",
+      "rank": 3,
+      "reason": "Both leading results already match. Check which lift this description means."
+    }
+  ],
+  "expected": 12,
+  "ambiguous": [
+    "a04",
+    "m05",
+    "q03"
+  ],
+  "cases": [
+    {
+      "station": "maverick",
+      "name": "Maverick",
+      "at": 1770372300,
+      "version": "f1539f041d5827d28e42",
+      "expected": [
+        "m01",
+        "m03",
+        "m05"
+      ],
+      "methods": {
+        "all": [
+          "m01",
+          "m02",
+          "m03",
+          "m04",
+          "m05",
+          "m06"
+        ],
+        "number": [
+          "m03"
+        ],
+        "place": [
+          "m01",
+          "m03"
+        ],
+        "previous": [
+          "m01",
+          "m03"
+        ],
+        "three": [
+          "m01",
+          "m03",
+          "m05"
+        ],
+        "words": [
+          "m01",
+          "m03",
+          "m05"
+        ],
+        "simple": [
+          "m01",
+          "m03",
+          "m05"
+        ],
+        "revised": [
+          "m01",
+          "m03",
+          "m05"
+        ]
+      },
+      "ranks": {
+        "m01": 2,
+        "m02": 5,
+        "m03": 1,
+        "m04": 4,
+        "m05": 3,
+        "m06": 6
+      },
+      "holds": [
+        "m01",
+        "m03"
+      ]
+    },
+    {
+      "station": "wonderland",
+      "name": "Wonderland",
+      "at": 1769251500,
+      "version": "8161fd24d2b051e4b84c",
+      "expected": [
+        "w01",
+        "w03"
+      ],
+      "methods": {
+        "all": [
+          "w01",
+          "w02",
+          "w03",
+          "w04"
+        ],
+        "number": [
+          "w01",
+          "w03"
+        ],
+        "place": [
+          "w01",
+          "w03"
+        ],
+        "previous": [
+          "w01",
+          "w03"
+        ],
+        "three": [
+          "w01",
+          "w02",
+          "w03"
+        ],
+        "words": [
+          "w01",
+          "w02",
+          "w03"
+        ],
+        "simple": [
+          "w01",
+          "w03"
+        ],
+        "revised": [
+          "w01",
+          "w03"
+        ]
+      },
+      "ranks": {
+        "w01": 2,
+        "w02": 3,
+        "w03": 1,
+        "w04": 4
+      },
+      "holds": [
+        "w01",
+        "w03"
+      ]
+    },
+    {
+      "station": "assembly",
+      "name": "Assembly",
+      "at": 1772299800,
+      "version": "fdc5a4d2252b5a696a60",
+      "expected": [
+        "a01",
+        "a03",
+        "a04"
+      ],
+      "methods": {
+        "all": [
+          "a01",
+          "a02",
+          "a03",
+          "a04"
+        ],
+        "number": [
+          "a03"
+        ],
+        "place": [
+          "a01",
+          "a03"
+        ],
+        "previous": [
+          "a01",
+          "a03"
+        ],
+        "three": [
+          "a01",
+          "a03",
+          "a04"
+        ],
+        "words": [
+          "a01",
+          "a03",
+          "a04"
+        ],
+        "simple": [
+          "a01",
+          "a03",
+          "a04"
+        ],
+        "revised": [
+          "a01",
+          "a03",
+          "a04"
+        ]
+      },
+      "ranks": {
+        "a01": 2,
+        "a02": 4,
+        "a03": 1,
+        "a04": 3
+      },
+      "holds": [
+        "a01",
+        "a03"
+      ]
+    },
+    {
+      "station": "quincy-adams",
+      "name": "Quincy Adams",
+      "at": 1773751200,
+      "version": "175a9707a4d4dac8e211",
+      "expected": [
+        "q01",
+        "q03"
+      ],
+      "methods": {
+        "all": [
+          "q01",
+          "q02",
+          "q03",
+          "q04"
+        ],
+        "number": [
+          "q01"
+        ],
+        "place": [
+          "q01",
+          "q03"
+        ],
+        "previous": [
+          "q01",
+          "q03"
+        ],
+        "three": [
+          "q01",
+          "q02",
+          "q03"
+        ],
+        "words": [
+          "q01",
+          "q03"
+        ],
+        "simple": [
+          "q01",
+          "q03"
+        ],
+        "revised": [
+          "q01",
+          "q03"
+        ]
+      },
+      "ranks": {
+        "q01": 1,
+        "q02": 3,
+        "q03": 2,
+        "q04": 4
+      },
+      "holds": [
+        "q01"
+      ]
+    },
+    {
+      "station": "chinatown",
+      "name": "Chinatown",
+      "at": 1760521800,
+      "version": "371d70c4c967e9671b62",
+      "expected": [
+        "c01",
+        "c03"
+      ],
+      "methods": {
+        "all": [
+          "c01",
+          "c02",
+          "c03",
+          "c04"
+        ],
+        "number": [
+          "c03"
+        ],
+        "place": [
+          "c01",
+          "c03"
+        ],
+        "previous": [
+          "c01",
+          "c03"
+        ],
+        "three": [
+          "c01",
+          "c02",
+          "c03"
+        ],
+        "words": [
+          "c01",
+          "c02",
+          "c03"
+        ],
+        "simple": [
+          "c01",
+          "c03"
+        ],
+        "revised": [
+          "c01",
+          "c03"
+        ]
+      },
+      "ranks": {
+        "c01": 2,
+        "c02": 3,
+        "c03": 1,
+        "c04": 4
+      },
+      "holds": [
+        "c01",
+        "c03"
+      ]
+    }
+  ],
+  "methods": {
+    "all": {
+      "lines": 22,
+      "original": {
+        "status": "measured",
+        "tp": 12,
+        "fp": 10,
+        "fn": 0,
+        "tn": 0,
+        "precision": 0.5455,
+        "recall": 1.0,
+        "false_positives": [
+          "a02",
+          "c02",
+          "c04",
+          "m02",
+          "m04",
+          "m06",
+          "q02",
+          "q04",
+          "w02",
+          "w04"
+        ],
+        "misses": []
+      },
+      "strict": {
+        "status": "measured",
+        "tp": 9,
+        "fp": 13,
+        "fn": 0,
+        "tn": 0,
+        "precision": 0.4091,
+        "recall": 1.0,
+        "false_positives": [
+          "a02",
+          "a04",
+          "c02",
+          "c04",
+          "m02",
+          "m04",
+          "m05",
+          "m06",
+          "q02",
+          "q03",
+          "q04",
+          "w02",
+          "w04"
+        ],
+        "misses": []
+      }
+    },
+    "number": {
+      "lines": 6,
+      "original": {
+        "status": "measured",
+        "tp": 6,
+        "fp": 0,
+        "fn": 6,
+        "tn": 10,
+        "precision": 1.0,
+        "recall": 0.5,
+        "false_positives": [],
+        "misses": [
+          "a01",
+          "a04",
+          "c01",
+          "m01",
+          "m05",
+          "q03"
+        ]
+      },
+      "strict": {
+        "status": "measured",
+        "tp": 6,
+        "fp": 0,
+        "fn": 3,
+        "tn": 13,
+        "precision": 1.0,
+        "recall": 0.6667,
+        "false_positives": [],
+        "misses": [
+          "a01",
+          "c01",
+          "m01"
+        ]
+      }
+    },
+    "place": {
+      "lines": 10,
+      "original": {
+        "status": "measured",
+        "tp": 10,
+        "fp": 0,
+        "fn": 2,
+        "tn": 10,
+        "precision": 1.0,
+        "recall": 0.8333,
+        "false_positives": [],
+        "misses": [
+          "a04",
+          "m05"
+        ]
+      },
+      "strict": {
+        "status": "measured",
+        "tp": 9,
+        "fp": 1,
+        "fn": 0,
+        "tn": 12,
+        "precision": 0.9,
+        "recall": 1.0,
+        "false_positives": [
+          "q03"
+        ],
+        "misses": []
+      }
+    },
+    "previous": {
+      "lines": 10,
+      "original": {
+        "status": "measured",
+        "tp": 10,
+        "fp": 0,
+        "fn": 2,
+        "tn": 10,
+        "precision": 1.0,
+        "recall": 0.8333,
+        "false_positives": [],
+        "misses": [
+          "a04",
+          "m05"
+        ]
+      },
+      "strict": {
+        "status": "measured",
+        "tp": 9,
+        "fp": 1,
+        "fn": 0,
+        "tn": 12,
+        "precision": 0.9,
+        "recall": 1.0,
+        "false_positives": [
+          "q03"
+        ],
+        "misses": []
+      }
+    },
+    "three": {
+      "lines": 15,
+      "original": {
+        "status": "measured",
+        "tp": 12,
+        "fp": 3,
+        "fn": 0,
+        "tn": 7,
+        "precision": 0.8,
+        "recall": 1.0,
+        "false_positives": [
+          "c02",
+          "q02",
+          "w02"
+        ],
+        "misses": []
+      },
+      "strict": {
+        "status": "measured",
+        "tp": 9,
+        "fp": 6,
+        "fn": 0,
+        "tn": 7,
+        "precision": 0.6,
+        "recall": 1.0,
+        "false_positives": [
+          "a04",
+          "c02",
+          "m05",
+          "q02",
+          "q03",
+          "w02"
+        ],
+        "misses": []
+      }
+    },
+    "words": {
+      "lines": 14,
+      "original": {
+        "status": "measured",
+        "tp": 12,
+        "fp": 2,
+        "fn": 0,
+        "tn": 8,
+        "precision": 0.8571,
+        "recall": 1.0,
+        "false_positives": [
+          "c02",
+          "w02"
+        ],
+        "misses": []
+      },
+      "strict": {
+        "status": "measured",
+        "tp": 9,
+        "fp": 5,
+        "fn": 0,
+        "tn": 8,
+        "precision": 0.6429,
+        "recall": 1.0,
+        "false_positives": [
+          "a04",
+          "c02",
+          "m05",
+          "q03",
+          "w02"
+        ],
+        "misses": []
+      }
+    },
+    "simple": {
+      "lines": 12,
+      "original": {
+        "status": "measured",
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "tn": 10,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positives": [],
+        "misses": []
+      },
+      "strict": {
+        "status": "measured",
+        "tp": 9,
+        "fp": 3,
+        "fn": 0,
+        "tn": 10,
+        "precision": 0.75,
+        "recall": 1.0,
+        "false_positives": [
+          "a04",
+          "m05",
+          "q03"
+        ],
+        "misses": []
+      }
+    },
+    "revised": {
+      "lines": 12,
+      "original": {
+        "status": "measured",
+        "tp": 12,
+        "fp": 0,
+        "fn": 0,
+        "tn": 10,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_positives": [],
+        "misses": []
+      },
+      "strict": {
+        "status": "measured",
+        "tp": 9,
+        "fp": 3,
+        "fn": 0,
+        "tn": 10,
+        "precision": 0.75,
+        "recall": 1.0,
+        "false_positives": [
+          "a04",
+          "m05",
+          "q03"
+        ],
+        "misses": []
+      }
+    }
+  }
+}

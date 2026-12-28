@@ -1,0 +1,34 @@
+# How many draft sentences need a closer look?
+
+An editor sees two separate problems. A draft can mention the wrong lift without giving its number. A search can also retrieve a perfectly unrelated sentence. The useful question is how much text the editor sees **and** what the shortlist misses. [Study plan](impact-plan.md) · [Line-level results](../data/impact.json) · [Original labels](retrieval.md)
+
+## Two descriptions disappeared
+
+At Maverick an outage notice for 965 was followed by another for 966. The recorded Pinecone search moved the courtyard description from second to third place. At Assembly the paid-lobby description moved the same way. In both cases two lines already flagged by number or place occupied the first two positions.
+
+The new shortlist keeps the original queue and looks one step further when both top slots duplicate stronger matches and there is a bounded conflict. It can add one ranked sentence mentioning a lift or elevator without a detected equipment ID. The local reader checks for any ID mention, even in a warning. A low recommendation score cannot erase a competing lift ID. This is a question for the editor. It cannot change a hold, approve a draft, modify a historical observation or cause a connector request.
+
+| Selection across five second observations | Shown | Relevant | Extra | Missed |
+|---|---:|---:|---:|---:|
+| Read every sentence | 22 | 12 | 10 | 0 |
+| Number alone | 6 | 6 | 0 | 6 |
+| Number or curated place | 10 | 10 | 0 | 2 |
+| Same plus original Pinecone top two | 10 | 10 | 0 | 2 |
+| Same places and numbers plus top three | 15 | 12 | 3 | 0 |
+| Places and numbers plus any lift word | 14 | 12 | 2 | 0 |
+| Places and numbers plus lift words in digit-free lines | 12 | 12 | 0 | 0 |
+| Revised shortlist from recorded ranks | 12 | 12 | 0 | 0 |
+
+**10 fewer lines in the initial queue** compared with checking all 22. **Two more** than the original 10, both ambiguous. The simple digit rule tied the revision. It cannot distinguish an equipment number from a platform number. The five stations and 22 fictional sentences were visible during development. These results demonstrate the workflow on known examples. They establish neither an independent ML gain nor a percentage of human time saved.
+
+**Challenge the labels.** Three lines are debatable. If an editor requires explicit evidence and treats all three as irrelevant, the shortlist contains nine relevant and three extra lines. The original top two plus aliases already found all nine and had one extra. The desk keeps suggestions separate from holds. The search comparison uses the [stored hybrid results](../data/sprite-trace.json) from a private Sprite. Only two of 20 observations received new suggestions in offline replay.
+
+## New false-alarm checks
+
+The [frozen map reader](https://github.com/SaiManas2106/detour-loop/commit/7f3b1e9) returned no candidate IDs in four previously unused German passages. The [moBiel Jahnplatz advisory](https://www.mobiel.de/aktuelles/newsarchiv/newsarchiv-2021/aufzug-am-jahnplatz-vor-mcdonalds-wird-saniert/) directs readers across the road near an address. Three complete [BOGESTRA disruption entries](https://www.bogestra.de/fahrplan-mobilitaet/aufzugsstoerungen) contain service numbers, including U35. These were reviewed with source text visible and [labels fixed before running the model](../data/controls18.json). They contain no explicit alternate elevator IDs, so precision and recall are undefined. These checks are separate from the [91.7% operator result](transit-results.md). No human validation. Public pages can change.
+
+## Reproduce
+
+Run `python -B tools/impact.py`. The command verifies the recorded state and recomputes every candidate and classification count. The optional `--controls artifacts/controls18.json` verifies local text captures against the public digests and repeats the four German predictions. Original passages are excluded from the public package. All conclusions apply to historical text only.
+
+Data provided by **MassDOT** through [MBTA LAMP](https://performancedata.mbta.com/). Independent analysis. No live service or passenger outcome claims.
