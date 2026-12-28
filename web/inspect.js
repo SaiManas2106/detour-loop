@@ -28,6 +28,8 @@
       const left=text.slice(0,match.index), suffix=text.slice(end);
       const clause=left.split(rx.boundary).pop();
       const sentence=left.split(/[.!?;\n]/).pop()+text.slice(match.index,end)+suffix.split(/[.!?;\n]/)[0];
+      if (!literal && ((!rx.intent.test(clause) && !rx.purpose.test(suffix)) ||
+        (rx.passive.test(suffix) && !rx.imperative.test(clause)))) continue;
       if (!literal && (rx.crew.test(clause) || rx.condition.test(sentence) ||
         rx.forbid.test(clause) || rx.landmark.test(clause) ||
         rx.blocked.test(suffix) || rx.future.test(sentence) ||

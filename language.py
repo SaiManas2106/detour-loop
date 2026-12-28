@@ -37,6 +37,12 @@ def references(text,source='',literal=False,rules=RX):
         clause=rules['boundary'].split(left)[-1]
         suffix=text[end:]
         sentence=re.split(r'[.!?;\n]',left)[-1]+text[start:end]+re.split(r'[.!?;\n]',suffix)[0]
+        # A mention is not a rider instruction without a direction or purpose.
+        # Terse stand-alone lists remain supported for station signs.
+        if not literal and 'intent' in rules:
+            intended=rules['intent'].search(clause) or rules['purpose'].search(suffix)
+            if not intended or (rules['passive'].search(suffix) and not rules['imperative'].search(clause)):
+                continue
         if not literal and (
             ('crew' in rules and (rules['crew'].search(clause) or rules['condition'].search(sentence)))
             or rules['forbid'].search(clause) or rules['landmark'].search(clause)

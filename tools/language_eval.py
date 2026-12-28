@@ -23,6 +23,8 @@ SAMPLES = {
 ACTIVE = language.RX
 FIRST = {k:re.compile(v, re.I) for k,v in json.loads(
     (ROOT / 'tools' / 'first_language.json').read_text(encoding="utf-8")).items()}
+SECOND = {k:re.compile(v, re.I) for k,v in json.loads(
+    (ROOT / 'tools' / 'second_language.json').read_text(encoding="utf-8")).items()}
 METHODS = ("legacy", "literal", "upgraded")
 
 
@@ -107,15 +109,18 @@ def main():
     global ACTIVE
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--record", action="store_true", help="Create the first record only if absent")
-    parser.add_argument("--current", action="store_true", help="Verify revised reader on all sets")
+    version = parser.add_mutually_exclusive_group()
+    version.add_argument("--second", action="store_true", help="Reproduce second frozen reader")
+    version.add_argument("--current", action="store_true", help="Verify the passenger direction reader")
     args = parser.parse_args()
-    path = DATA / "language-current.json" if args.current else RESULTS
-    ACTIVE = language.RX if args.current else FIRST
+    path = DATA / "language-passenger.json" if args.current else (
+        DATA / "language-current.json" if args.second else RESULTS)
+    ACTIVE = language.RX if args.current else SECOND if args.second else FIRST
     if args.record and path.exists():
         parser.error("The first run already exists. Omit --record to reproduce it.")
     if not args.record and not path.is_file():
         parser.error("No results yet. Use --record after freezing the reader.")
-    report = {"sets": {stem: evaluate(stem) for stem in SAMPLES if args.current or stem != "english-final"}}
+    report = {"sets": {stem: evaluate(stem) for stem in SAMPLES if args.current or (stem != "passenger-eval" and (args.second or stem != "english-final"))}}
     output = (json.dumps(report, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
     if args.record:
         with path.open("xb") as stream:

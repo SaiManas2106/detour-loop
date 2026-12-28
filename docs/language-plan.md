@@ -16,3 +16,9 @@ All thresholds are project goals. No selection criterion from the competition is
 The first reader missed the English targets. Keep the results from 751dda0 and the original grammar verbatim. Treat the 48 previously hidden English messages as regressions from now on. Improve separation of rider directions from maintenance, signs, proposals, revoked directions and meeting points. Preserve the distinction between a downward journey and an outage, as well as IDs with meaningful prefixes and suffixes.
 
 Before opening a fresh independent 48-message English set, freeze the revised grammar and original labels. Score the same measures. The first 24 are ordinary and the last 24 are deliberately difficult. Neither group measures real-world incidence. The new reader is for editorial triage only. Compare the same literal and numeric baselines and keep all disagreements.
+
+## Final evaluation protocol
+
+The second freeze recovered 30 of 33 references but added ten, again below the precision target. Preserve those results. Treat the second 48 as development material. The next reader requires a passenger direction, a destination or a compact sign. It also checks for past tense, speculation and staff-only actions. A list of suppressed IDs lets the editor audit the decision.
+
+Freeze this reader once, before access to the separately authored final 80 notices. Evaluate the original numeric reader, format-aware literal match and revised reader. Include ordinary and difficult halves. End iteration here regardless of the result. These challenges come from independent AI authoring passes, without a human reference standard. Returned links are suggestions for a reviewer.
