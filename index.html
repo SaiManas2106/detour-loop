@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Six transit notices · Detour Loop</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#102d40;background:#f2f6f5;font:16px/1.53 system-ui,-apple-system,sans-serif;--muted:#476272;--ink:#102d40;--teal:#006b61;--edge:#d6e0e1}
+body,h1,p,fieldset{margin:0}
+header{background:#fff;border-bottom:1px solid var(--edge)}
+header div{max-width:970px;margin:auto;padding:17px 24px;display:flex;align-items:center;gap:10px;font-size:19px;font-weight:780;letter-spacing:-.7px}
+header span{margin-left:auto;font-size:13px;font-weight:500;letter-spacing:0;color:var(--muted)}
+main,footer{max-width:732px;padding:0 20px;margin:36px auto 0}
+section{padding:clamp(20px,4vw,36px);background:white;border:1px solid var(--edge);border-radius:20px;box-shadow:0 9px 24px #102d4008}
+h1{font-size:clamp(27px,4.8vw,40px);max-width:24ch;line-height:1.13;letter-spacing:-.046em}
+p{margin-top:14px;color:var(--muted)}
+strong{color:var(--ink)}.tag{display:block;color:var(--teal);font-size:12px;letter-spacing:1.7px;text-transform:uppercase;font-weight:750;margin:0 0 15px}
+.task{font-size:clamp(24px,3vw,30px);max-width:100%}
+.actions,.choices{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:16px}
+.actions{justify-content:space-between;margin-top:24px}
+button,input{font:inherit}
+button{color:var(--ink);border:1px solid #b5c8ca;border-radius:10px;background:#fff;cursor:pointer;font-size:16px;font-weight:620;padding:11px 16px;min-height:48px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #aa5112;outline-offset:3px}
+button:not(:disabled):hover{background:#ecf4f3}
+button[aria-pressed=true]{color:var(--teal);border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);background:#e2f4ef}
+button[aria-pressed=true]::before{content:'✓ ';font-weight:bold}
+button.main{background:var(--teal);color:white;border-color:transparent;padding-inline:24px}
+button.main:hover:not(:disabled){background:#02594f}
+button:disabled{opacity:.5;cursor:default}
+.small,.small p,footer{font-size:14px;color:var(--muted)}
+details{margin-top:18px;border-top:1px solid var(--edge);padding-top:15px}
+summary{cursor:pointer;font-weight:600}
+label{display:flex;align-items:flex-start;gap:10px;margin-top:20px}
+input[type=checkbox]{width:21px;height:21px;flex-shrink:0;accent-color:var(--teal);margin:2px 0}
+blockquote{border-left:4px solid #16766c;padding:15px 19px;background:#eff6f5;border-radius:0 10px 10px 0;margin:20px 0;white-space:pre-line;font-size:17px}
+progress{accent-color:var(--teal);width:100%;height:8px;display:block;margin-bottom:20px}
+h1:focus{outline:none}
+output{display:block;background:var(--ink);color:white;font:650 clamp(20px,5vw,32px)/1.6 ui-monospace,monospace;text-align:center;border-radius:12px;padding:14px;margin:22px 0;user-select:all;letter-spacing:.04em}
+footer{padding-bottom:30px;text-align:center;margin-top:19px}
+@media(max-width:520px){header div{padding:12px 16px}main{padding:0 12px;margin-top:15px}section{border-radius:15px;padding:18px}button{padding:10px 12px}.choices{gap:7px}blockquote{font-size:16px;margin:14px 0;padding:13px}.actions{margin-top:20px}footer{font-size:12px}header span{font-size:12px}}
+</style>
+</head>
+<body>
+<header><div><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#e95729" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"><path d="M11 26A11 11 0 0 1 11 5h9l-4-4m4 4-4 4M21 6a11 11 0 0 1 0 21h-9l4-4m-4 4 4 4M11 12l10 8"/></svg>Detour Loop<span>Volunteer test · 18+</span></div></header>
+<main>
+<noscript>This exercise requires JavaScript. No answers are sent or stored by the page.</noscript>
+<section id="intro">
+<span class="tag">6 notices · English · Untimed</span>
+<h1>Which elevator would you use?</h1>
+<p>When a lift closes, an editor needs to know which other lifts a notice tells people to use. Help us check how people read six real, archived Boston transit notices.</p>
+<p><strong>Select every recommended lift number, including alternatives and intermediate steps.</strong> Ignore closed lifts, street numbers and track numbers. If the directions name no alternative lift by number, choose “None”.</p>
+<p class="small">This unpaid test runs in your browser. No sign-in or download. Your answers stay in this tab unless you choose to share a short code. You can stop at any time.</p>
+<details class="small"><summary>Privacy and what happens next</summary><p>The page sends no answers and uses no analytics or cookies. GitHub Pages may log web requests, including IP addresses. Closing or refreshing clears your answers.</p><p>If you choose to send the code privately to the tester post’s author via Reddit, your username is visible there. The code represents your six selections. Only grouped findings may be shared for this independent project. To withdraw before aggregation, message the author in the same chat. Please include no personal or travel details.</p></details>
+<label><input id="adult" type="checkbox"><span>I am 18 or older and want to try this voluntary test.</span></label>
+<div class="actions"><button id="begin" class="main" disabled>Start reading →</button></div>
+</section>
+<section hidden id="task">
+<div id="position" class="tag"></div><progress id="progress" max="6" aria-label="Notice number"></progress>
+<h1 class="task" tabindex="-1">Which lift numbers are recommended?</h1>
+<blockquote id="notice"></blockquote>
+<p class="small" id="hint">Select all that apply. Include any route described. Ignore lifts that are closed.</p>
+<div role="group" aria-describedby="hint" aria-label="Alternatives" id="options" class="choices"></div>
+<div class="actions"><button id="back">← Back</button><button class="main" id="next" disabled>Next →</button></div>
+</section>
+<section hidden id="finish">
+<span class="tag">All six reviewed</span>
+<h1 tabindex="-1">Thank you for reading.</h1>
+<p>Your six answers are encoded below. <strong>Nothing has been submitted.</strong></p>
+<output id="code" aria-label="Private answer code"></output>
+<p>To contribute, copy the code and send it in a <strong>private Reddit chat to the author of the invitation</strong>. Please keep answers out of public comments so other readers can try independently.</p>
+<p class="small">Sharing is optional. Your Reddit username will be visible. Only grouped results may be shared. No personal details, please.</p>
+<div class="actions"><button id="review">Review answers</button><button class="main" id="copy">Copy code</button></div>
+<p role="status" id="copied"></p>
+</section>
+</main>
+<footer>Historical examples only · No live travel guidance<br>Data provided by MassDOT via MBTA LAMP · Independent project</footer>
+<script id="examples" type="application/json">[{"text":"Beverly Elevator 994 (Parking garage to platform walkway) unavailable due to maintenance\n\nPlease use nearby Beverly Elevator 995.","choices":["994","995"]},{"text":"Maverick Elevator 965 (Platform to Maverick Square, busway) unavailable due to maintenance\n\nTo exit, exit at Wood Island and use a call box or see station personnel to request a shuttle bus to Maverick. To board, use a call box or see station personnel for a shuttle bus to Wood Island. ","choices":["965"]},{"text":"Winchester Center Elevator 748 (Track 1 (outbound platform) to Waterfield St, parking) unavailable for platform repair work. The ramp and the North elevator off Main St. will still be open.\n\nPlease use nearby Winchester Center Elevator 749.","choices":["1","748","749"]},{"text":"Worcester Elevator 782 (parking lot to pedestrian bridge) will be unavailable from Thursday, Oct 9th at 7:30AM until Friday, Oct 10th at 7:30AM for testing. Passengers may use the elevators located at 2 Washington Sq. for ADA access to the platform.","choices":["2","782"]},{"text":"Oak Grove Elevator 800 (Busway, Commuter Rail, parking lot to lobby) unavailable due to maintenance\n\nTo exit, upon exiting the faregates, turn left and proceed to Oak Grove Elevator 745 to access the busway and parking lot. To board, proceed to the station entrance located near the busway and use Oak Grove Elevator 745 to access the lobby. Alternatively, customers may utilize the Oak Grove Elevator 744 (Lobby to Washington St) located at the station entrance on Washington St.","choices":["744","745","800"]},{"text":"Route 128 Elevator 52 (Lobby to South Station platform) is currently unavailable. \n\nThe elevator at Route 128 Station connecting the inbound platform to the lobby is out of service. Please see station personnel for assistance.","choices":["52","128"]}]</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const packet=JSON.parse(el('examples').textContent);
+const answers=Array(packet.length).fill(null);
+let current=0;
+function show(id){
+ for(const section of document.querySelectorAll('main section'))section.hidden=section.id!==id;
+ if(id!=='intro')el(id).querySelector('h1').focus({preventScroll:true});
+ window.scrollTo(0,0);
+}
+el('adult').checked=false;
+el('adult').onchange=()=>{el('begin').disabled=!el('adult').checked};
+el('begin').onclick=()=>{if(el('adult').checked)openItem(0)};
+function refresh(){
+ const answer=answers[current];
+ for(const button of el('options').children){
+  const value=Number(button.dataset.value);
+  const selected=value<=0?value===answer:answer>0&&(answer&value)!==0;
+  button.setAttribute('aria-pressed',String(selected));
+ }
+ el('next').disabled=answer===null;
+}
+function openItem(i){
+ current=i;
+ const item=packet[i];
+ el('position').textContent='Notice '+(i+1)+' of '+packet.length;
+ el('progress').value=i+1;
+ el('notice').textContent=item.text;
+ el('options').replaceChildren();
+ const choices=item.choices.map((number,j)=>[1<<j,number]);
+ for(const [key,name] of [...choices,[0,'None'],[-1,'Unsure']]){
+  const button=document.createElement('button');
+  button.textContent=name;button.setAttribute('aria-label',name);button.dataset.value=String(key);
+  button.onclick=()=>{
+   const value=answers[current];
+   answers[current]=key<=0?key:((value>0?value:0)^key)||null;
+   refresh();
+  };
+  el('options').append(button);
+ }
+ el('next').textContent=i===packet.length-1?'Finish →':'Next →';
+ refresh();show('task');
+}
+el('back').onclick=()=>current?openItem(current-1):show('intro');
+el('next').onclick=()=>{
+ if(answers[current]===null)return;
+ if(current<packet.length-1)return openItem(current+1);
+ const check=answers.reduce((v,n,i)=>v+(i+1)*(n<0?9:n),0)%10;
+ el('code').textContent='DL1-'+answers.map(n=>n<0?'?':n).join('')+'-'+check;
+ el('copied').textContent='';show('finish');
+};
+el('review').onclick=()=>openItem(0);
+el('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText(el('code').textContent);el('copied').textContent='Copied. Only share privately.'}
+ catch{const range=document.createRange();range.selectNodeContents(el('code'));const selection=getSelection();selection.removeAllRanges();selection.addRange(range);el('copied').textContent='Code selected. Use your device’s copy command.'}
+};
+</script>
+</body></html>
