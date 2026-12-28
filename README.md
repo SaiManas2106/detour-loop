@@ -26,6 +26,10 @@ Open **Review detected IDs** and uncheck both links. Two flags disappear while t
 
 [See the corrected reading](docs/correction.png) · [See the evidence screen](docs/evidence.png)
 
+## Test usefulness with a reviewer
+
+The verifier also builds `artifacts/Editor-check.html`. This [private exercise](docs/editor-trial.md) compares 8 unaided readings with 8 readings assisted by the frozen rules. A second form reverses which notices have suggestions. It measures the narrow task of locating other recommended lifts. We have no human performance results.
+
 ## Replay the private Sprite run
 
 Run `python tools/replay.py` from this folder, then open `artifacts/Detour-Loop.html` in a browser. This self-contained file recreates all 20 recorded observations. It verifies the evidence against the saved decision digests and works offline. A private Fly Sprite used the Pinecone connector for 11 fresh searches, reused three saved results and skipped six observations without an eligible heading. [See the verification record](docs/verification.md).

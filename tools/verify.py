@@ -72,6 +72,7 @@ def main():
         ("language first", [*PYTHON, "tools/language_eval.py"]),
         ("language second", [*PYTHON, "tools/language_eval.py", "--second"]),
         ("language shipping", [*PYTHON, "tools/language_eval.py", "--current"]),
+        ("editor exercise", [*PYTHON, "tools/editor_trial.py"]),
         ("replay", [*PYTHON, "tools/replay.py"]),
         ("confirm", [*PYTHON, "tools/confirm.py"]),
     ]

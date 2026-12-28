@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Detour Loop · Private reader check</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f6;color:#122b3b;font:16px/1.55 "Segoe UI",system-ui,sans-serif}
+main,header,footer{max-width:740px;width:92%;margin:auto}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:27px 0;font-weight:700;font-size:23px;letter-spacing:-.05em}header b{color:#c54724}header span,.k{font:600 12px/1.5 Consolas,monospace;text-transform:uppercase;letter-spacing:.07em;color:#425b69}
+main{border:1px solid #d5e0e2;border-radius:20px;box-shadow:0 10px 24px #132f4010;background:white;padding:clamp(18px,4vw,36px)}
+h1,h2{letter-spacing:-.042em;line-height:1.13;margin:12px 0}h1{font-size:clamp(28px,5vw,39px)}h2{font-size:22px}
+p{margin:12px 0;color:#435969}button,input{font:inherit;min-height:45px;padding:10px 16px;border:1px solid #bdcbcf;background:white;border-radius:9px;color:inherit}
+input{display:block;width:100%;margin:7px 0;font:18px Consolas,monospace}button{cursor:pointer;font-size:15px;font-weight:600}
+button:hover{background:#e8f3fa}.go{background:#112e40;color:white;border-color:#112e40}.go:hover{background:#25475c}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #128795;outline-offset:3px}
+footer,.note{font-size:14px;color:#51646f}footer{margin:20px auto}aside{background:#e9f4f3;padding:14px 18px;border-radius:12px;margin:18px 0;color:#15524b}
+blockquote{font-size:clamp(18px,3vw,23px);line-height:1.46;background:#102b3e;color:white;padding:22px;border-radius:14px;margin:20px 0}
+blockquote .k{display:block;color:#ffaf8a;margin-bottom:9px}progress{width:100%;height:9px;accent-color:#057b72}
+#warning{color:#a73516;margin:6px 0}dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}dl div{padding:14px;border:1px solid #c9dade;border-radius:12px}dt{font-weight:600}dd{margin:0;font-size:14px}dd b{font-size:26px;display:block}
+details{border-top:1px solid #d4dfe3;padding:13px 0}summary{cursor:pointer;font-weight:600}label{font-weight:600}
+@media(max-width:480px){.actions button{width:100%}header{padding:18px 0;gap:0}blockquote{padding:16px}dl{grid-template-columns:1fr}}
+</style></head>
+<body><header><div><b>↻</b> Detour Loop</div><span>Private reader check</span></header>
+<main id="panel" tabindex="-1">
+<div class="k">16 invented notices · Offline</div>
+<h1>Which lifts are riders told to use?</h1>
+<p>Read one notice at a time. Enter every <strong>other</strong> lift the notice recommends, including alternatives. Ignore the source lift, warnings, landmarks and anything that requires a future reopening.</p>
+<aside>“Use lift 042. Avoid EL-78. Exit beside lift 55.”<br>Answer <strong>042</strong> only. Keep leading zeros and any letters.</aside>
+<p>Eight notices have editable suggestions. Eight start without assistance. Check every answer. A suggestion can be wrong or incomplete.</p>
+<p class="note">Select the assigned form once. Each notice is timed from display to answer. Rest between notices. Closing this tab discards your work. We ask for no names and send nothing. Results stay here unless you choose to download them.</p>
+<div class="actions"><button class="go" data-version="A">Begin form A →</button><button class="go" data-version="B">Begin form B →</button></div>
+</main><footer>Research exercise only · Synthetic text and unvalidated reference labels · No travel guidance</footer>
+<script>
+'use strict';
+const cases=__NOTICES__, panel=document.getElementById('panel'), records=[];
+let form,started,paused=false,active=false;
+const pick=s=>document.querySelector(s);
+document.addEventListener('visibilitychange',()=>{if(active&&document.hidden)paused=true});
+const display=content=>{panel.innerHTML=content;window.scrollTo(0,0);panel.focus({preventScroll:true})};
+const names=a=>a.length?a.join(', '):'None';
+const safe=s=>s.replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const same=(a,b)=>a.join(',')===b.join(',');
+function show(){
+ const index=records.length, row=cases[index], aided=row.assistA===(form==='A');
+ const prompt=aided?'Check the suggested IDs and correct any mistakes.':'Enter the IDs without assistance.';
+ display(`<div class="row k"><span>Form ${form} · Notice ${index+1} of 16</span><span>${aided?'Reader suggestions':'Unassisted'}</span></div>
+ <progress aria-label="Notices completed" value="${index}" max="16"></progress>
+ <h2>Which other lifts are recommended?</h2>
+ <blockquote><span class="k">Source lift ${row.source}</span>${safe(row.text)}</blockquote>
+ <p>${prompt}${aided&&!row.proposed.length?' The reader found no IDs.':''}</p>
+ <label for="answer">Recommended lift IDs</label>
+ <input id="answer" maxlength="96" value="${aided?row.proposed.join(', '):''}" placeholder="For example, 042, EL81X" autocomplete="off" spellcheck="false">
+ <div class="note">Separate IDs with commas. Keep letters and leading zeros.</div><div role="alert" id="warning"></div>
+ <div class="actions"><button class="go" id="submit">Confirm IDs</button><button id="empty">No other lift</button><button id="unsure">Unsure</button></div>`);
+ const answer=pick('#answer');
+ function submit(kind){
+  if(!active)return;
+  const ids=kind==='ids'?answer.value.split(',').map(s=>s.trim().toUpperCase().replace(/^EL[ -](?=\d)/,'EL')):[];
+  if(ids.some(v=>!(/^(?:EL\d{2,5}[A-Z]?|\d{2,5})$/.test(v))||v===row.source)){
+   pick('#warning').textContent='Use another lift ID or choose No other lift. Separate IDs with commas.';answer.focus();return;
+  }
+  active=false;
+  const selected=[...new Set(ids)].sort(),sure=kind!=='unsure';
+  records.push({id:row.id,aided,hard:row.hard,answer:sure?selected:null,expected:row.expected,
+    proposed:row.proposed,exact:sure&&same(selected,row.expected),interrupted:paused,
+    elapsedMs:Math.round(performance.now()-started)});
+  if(records.length===cases.length){finish();return}
+  display(`<div class="k">Form ${form} · ${records.length} of 16 answered</div>
+  <h2>Ready for the next notice?</h2><p>The timer is paused. Your results appear at the end.</p>
+  <button id="next" class="go">Show next notice →</button>`);
+  pick('#next').onclick=show;
+ }
+ pick('#submit').onclick=()=>submit('ids');pick('#empty').onclick=()=>submit('none');
+ pick('#unsure').onclick=()=>submit('unsure');answer.onkeydown=e=>{if(e.key==='Enter')submit('ids')};
+ paused=false;started=performance.now();active=true;
+}
+function summarize(aided){
+ const rows=records.filter(r=>r.aided===aided);
+ const times=rows.filter(r=>!r.interrupted).map(r=>r.elapsedMs).sort((a,b)=>a-b);
+ const i=Math.floor(times.length/2);
+ return {aided,n:rows.length,exact:rows.filter(r=>r.exact).length,unsure:rows.filter(r=>r.answer===null).length,
+  interrupted:rows.length-times.length,medianSeconds:times.length?+((times[i]+times[Math.ceil(times.length/2)-1])/2000).toFixed(2):null};
+}
+function finish(){
+ const totals=[false,true].map(summarize);
+ display(`<div class="k">Form ${form} · One practice session</div>
+ <h1>Review your decisions.</h1>
+ <dl>${totals.map(t=>`<div><dt>${t.aided?'With suggestions':'Unassisted'}</dt>
+ <dd><b>${t.exact} / 8 exact</b>Median ${t.medianSeconds===null?'unavailable':t.medianSeconds+' s'}<br>${t.unsure} unsure · ${t.interrupted} interrupted</dd></div>`).join('')}</dl>
+ <p>These are different notices. One session cannot establish a benefit. Unsure counts as a non-match. Time excludes notices interrupted by a hidden tab.</p>
+ <button class="go" id="download">Download anonymous JSON</button>
+ <p class="note">Contains case IDs, suggestions, responses, labels and timings. No names or timestamps.</p>
+ <h2>Check every reference</h2>${records.map((r,i)=>`<details><summary>${i+1} · ${r.aided?'Assisted':'Unassisted'} · ${r.exact?'Matches':'Review'}</summary>
+ <p>${safe(cases[i].text)}</p>Source lift ${cases[i].source}<br>Your answer · ${r.answer?names(r.answer):'Unsure'}<br>
+ Reference · ${names(r.expected)}${r.aided?'<br>Suggestion · '+names(r.proposed):''}</details>`).join('')}`);
+ pick('#download').onclick=()=>{
+  const data={exercise:'detour-reader-1',scope:'Synthetic reading exercise. Unverified labels.',form,totals,records};
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+  link.download='detour-reader-'+form+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+ };
+}
+document.querySelectorAll('[data-version]').forEach(b=>b.onclick=()=>{form=b.dataset.version;show()});
+</script></body></html>
