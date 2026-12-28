@@ -1,0 +1,43 @@
+{
+  "model_commit": "bc6f89a669804f8f47484216c7a63cb334a11057",
+  "files": {
+    "second": {
+      "rows": "bad699d0214a3516c164c26bd58c5565321220adc9d8144b8bff2650963fe9ec",
+      "blind": "9a820cf48b317cdbbadd992fb2a5c7fe2eb4424e945d6e6a550c1074f679bb95",
+      "second": "f100a892af520c8e429340d5d17459a6ab468721579ce1b7019b317b1c7d6d73",
+      "protocol": "e0fcd3a8284052e38d04095d43870f1e106ff09c75254389b836b3ab977c1ef5"
+    },
+    "asia": {
+      "rows": "23ef50329c63df26a1ca1446f180cf5cffa4060609e7cd0abbea94d015de27da",
+      "blind": "120f3bd8541ac4be74be1087c65c7e9b8fadc053ac07a7799996e84dca7b6983",
+      "second": "066dff6e00e4868d213e6a8c5da036b684d4302576834c2e7eae00896fb53e76",
+      "protocol": "2e5558686b425e4ff1c67ff41bc8a71b8bd69e594be89c16ebb21a1f7810f385"
+    }
+  },
+  "resolved": {},
+  "language": {
+    "second": "de",
+    "asia": "ja"
+  },
+  "development": [],
+  "other": {
+    "second16-001": "escalator",
+    "second16-002": "escalator",
+    "second16-003": "escalator"
+  },
+  "municipal": [
+    "asia16-001"
+  ],
+  "self_references": [],
+  "assets": {},
+  "indexed": [
+    "second16-001",
+    "second16-002",
+    "second16-003",
+    "second16-004",
+    "second16-005",
+    "second16-006",
+    "second16-007"
+  ],
+  "basis": "Show the city transport works notice separately and with the other lift interruptions. The letters identify equipment on a detour map. Keep escalator failures separate."
+}
