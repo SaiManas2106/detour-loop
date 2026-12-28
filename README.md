@@ -18,6 +18,8 @@ Run `python -B tools/replay.py` and open `artifacts/Detour-Loop.html`. Choose **
 
 ## What happened outside Boston?
 
+**[New local model test](docs/local-results.md)** · On 54 reserved Osaka Metro routes the desk found all 11 named lift references with zero false alarms. The previous reader tied it. The on-device Llama classifier found the same 11 but added 10 incorrect IDs. All positive routes came from just three stations. On a separate set of 63 already examined passages, the reader improved from 60% precision and 60% recall to 83.33% precision and 100% recall under the stricter interpretation of a disputed shuttle map. Keep an editor in the loop. The desk runs without Llama.
+
 On 20 previously unscored Sound Transit alerts, the revised reader found all 20 recommended lift IDs and added one extra. **Precision rose from 73.33% to 95.24% and recall from 55% to 100%** against the original version on those same alerts. All the positive examples came from three familiar stations. On a separate first test at 11 unfamiliar station groups, precision was **88.24%** with 100% recall. Both samples were small, deliberately selected and labeled by AI. [Compare the first runs, errors and known reruns](docs/cross-agency.md).
 
 [Atlanta and London](docs/operator-results.md) exposed two false flags from ride counts and two missed single-letter IDs. On 32 new synthetic signs after repairs, precision was 86.96% and recall 100%. The remaining three false flags are fixed on the known rerun.
