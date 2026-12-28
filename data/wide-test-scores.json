@@ -1,0 +1,1745 @@
+{
+  "sha256": "d62d69b3f7f2743ef891c142cf2fd067ce4b13f70d77f35aa7901ec9ba6bcfb1",
+  "stations": {
+    "canal": {
+      "raw": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 5,
+        "controls": 3,
+        "unsupported": 3,
+        "correct": 7,
+        "extra": 9,
+        "missed": 0,
+        "precision": 0.4375,
+        "recall": 1.0,
+        "exact": 2
+      },
+      "previous": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 2,
+        "controls": 3,
+        "unsupported": 0,
+        "correct": 2,
+        "extra": 0,
+        "missed": 5,
+        "precision": 1.0,
+        "recall": 0.285714,
+        "exact": 4
+      },
+      "selected": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 3,
+        "controls": 3,
+        "unsupported": 0,
+        "correct": 4,
+        "extra": 0,
+        "missed": 3,
+        "precision": 1.0,
+        "recall": 0.571429,
+        "exact": 5
+      },
+      "bm25": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 5,
+        "controls": 3,
+        "unsupported": 3,
+        "correct": 6,
+        "extra": 10,
+        "missed": 1,
+        "precision": 0.375,
+        "recall": 0.857143,
+        "exact": 1
+      },
+      "local_previous": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 2,
+        "controls": 3,
+        "unsupported": 0,
+        "correct": 2,
+        "extra": 0,
+        "missed": 5,
+        "precision": 1.0,
+        "recall": 0.285714,
+        "exact": 4
+      },
+      "local_selected": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 3,
+        "controls": 3,
+        "unsupported": 0,
+        "correct": 4,
+        "extra": 0,
+        "missed": 3,
+        "precision": 1.0,
+        "recall": 0.571429,
+        "exact": 5
+      }
+    },
+    "glen": {
+      "raw": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 5,
+        "controls": 3,
+        "unsupported": 3,
+        "correct": 6,
+        "extra": 10,
+        "missed": 1,
+        "precision": 0.375,
+        "recall": 0.857143,
+        "exact": 1
+      },
+      "previous": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 3,
+        "controls": 3,
+        "unsupported": 1,
+        "correct": 3,
+        "extra": 2,
+        "missed": 4,
+        "precision": 0.6,
+        "recall": 0.428571,
+        "exact": 3
+      },
+      "selected": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 4,
+        "controls": 3,
+        "unsupported": 1,
+        "correct": 4,
+        "extra": 1,
+        "missed": 3,
+        "precision": 0.8,
+        "recall": 0.571429,
+        "exact": 5
+      },
+      "bm25": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 5,
+        "controls": 3,
+        "unsupported": 3,
+        "correct": 6,
+        "extra": 10,
+        "missed": 1,
+        "precision": 0.375,
+        "recall": 0.857143,
+        "exact": 1
+      },
+      "local_previous": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 3,
+        "controls": 3,
+        "unsupported": 1,
+        "correct": 3,
+        "extra": 2,
+        "missed": 4,
+        "precision": 0.6,
+        "recall": 0.428571,
+        "exact": 3
+      },
+      "local_selected": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 4,
+        "controls": 3,
+        "unsupported": 1,
+        "correct": 4,
+        "extra": 1,
+        "missed": 3,
+        "precision": 0.8,
+        "recall": 0.571429,
+        "exact": 5
+      }
+    },
+    "orchard": {
+      "raw": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 5,
+        "controls": 3,
+        "unsupported": 3,
+        "correct": 6,
+        "extra": 10,
+        "missed": 1,
+        "precision": 0.375,
+        "recall": 0.857143,
+        "exact": 1
+      },
+      "previous": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 2,
+        "controls": 3,
+        "unsupported": 0,
+        "correct": 2,
+        "extra": 0,
+        "missed": 5,
+        "precision": 1.0,
+        "recall": 0.285714,
+        "exact": 4
+      },
+      "selected": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 5,
+        "controls": 3,
+        "unsupported": 2,
+        "correct": 6,
+        "extra": 2,
+        "missed": 1,
+        "precision": 0.75,
+        "recall": 0.857143,
+        "exact": 5
+      },
+      "bm25": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 4,
+        "controls": 3,
+        "unsupported": 3,
+        "correct": 5,
+        "extra": 11,
+        "missed": 2,
+        "precision": 0.3125,
+        "recall": 0.714286,
+        "exact": 1
+      },
+      "local_previous": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 2,
+        "controls": 3,
+        "unsupported": 0,
+        "correct": 2,
+        "extra": 0,
+        "missed": 5,
+        "precision": 1.0,
+        "recall": 0.285714,
+        "exact": 4
+      },
+      "local_selected": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 5,
+        "controls": 3,
+        "unsupported": 1,
+        "correct": 6,
+        "extra": 1,
+        "missed": 1,
+        "precision": 0.857143,
+        "recall": 0.857143,
+        "exact": 6
+      }
+    },
+    "pier": {
+      "raw": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 5,
+        "controls": 3,
+        "unsupported": 3,
+        "correct": 6,
+        "extra": 10,
+        "missed": 1,
+        "precision": 0.375,
+        "recall": 0.857143,
+        "exact": 1
+      },
+      "previous": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 3,
+        "controls": 3,
+        "unsupported": 0,
+        "correct": 3,
+        "extra": 0,
+        "missed": 4,
+        "precision": 1.0,
+        "recall": 0.428571,
+        "exact": 5
+      },
+      "selected": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 3,
+        "controls": 3,
+        "unsupported": 1,
+        "correct": 3,
+        "extra": 1,
+        "missed": 4,
+        "precision": 0.75,
+        "recall": 0.428571,
+        "exact": 4
+      },
+      "bm25": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 5,
+        "controls": 3,
+        "unsupported": 3,
+        "correct": 5,
+        "extra": 11,
+        "missed": 2,
+        "precision": 0.3125,
+        "recall": 0.714286,
+        "exact": 0
+      },
+      "local_previous": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 3,
+        "controls": 3,
+        "unsupported": 0,
+        "correct": 3,
+        "extra": 0,
+        "missed": 4,
+        "precision": 1.0,
+        "recall": 0.428571,
+        "exact": 5
+      },
+      "local_selected": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 3,
+        "controls": 3,
+        "unsupported": 1,
+        "correct": 3,
+        "extra": 1,
+        "missed": 4,
+        "precision": 0.75,
+        "recall": 0.428571,
+        "exact": 4
+      }
+    },
+    "summit": {
+      "raw": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 5,
+        "controls": 3,
+        "unsupported": 3,
+        "correct": 7,
+        "extra": 9,
+        "missed": 0,
+        "precision": 0.4375,
+        "recall": 1.0,
+        "exact": 2
+      },
+      "previous": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 0,
+        "controls": 3,
+        "unsupported": 0,
+        "correct": 0,
+        "extra": 1,
+        "missed": 7,
+        "precision": 0.0,
+        "recall": 0.0,
+        "exact": 3
+      },
+      "selected": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 3,
+        "controls": 3,
+        "unsupported": 0,
+        "correct": 3,
+        "extra": 1,
+        "missed": 4,
+        "precision": 0.75,
+        "recall": 0.428571,
+        "exact": 4
+      },
+      "bm25": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 5,
+        "controls": 3,
+        "unsupported": 3,
+        "correct": 7,
+        "extra": 9,
+        "missed": 0,
+        "precision": 0.4375,
+        "recall": 1.0,
+        "exact": 2
+      },
+      "local_previous": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 0,
+        "controls": 3,
+        "unsupported": 0,
+        "correct": 0,
+        "extra": 1,
+        "missed": 7,
+        "precision": 0.0,
+        "recall": 0.0,
+        "exact": 3
+      },
+      "local_selected": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 3,
+        "controls": 3,
+        "unsupported": 0,
+        "correct": 3,
+        "extra": 1,
+        "missed": 4,
+        "precision": 0.75,
+        "recall": 0.428571,
+        "exact": 4
+      }
+    }
+  },
+  "summary": {
+    "raw": {
+      "questions": 40,
+      "answerable": 25,
+      "found": 25,
+      "controls": 15,
+      "unsupported": 15,
+      "correct": 32,
+      "extra": 48,
+      "missed": 3,
+      "precision": 0.4,
+      "recall": 0.914286,
+      "exact": 7
+    },
+    "previous": {
+      "questions": 40,
+      "answerable": 25,
+      "found": 10,
+      "controls": 15,
+      "unsupported": 1,
+      "correct": 10,
+      "extra": 3,
+      "missed": 25,
+      "precision": 0.769231,
+      "recall": 0.285714,
+      "exact": 19
+    },
+    "selected": {
+      "questions": 40,
+      "answerable": 25,
+      "found": 18,
+      "controls": 15,
+      "unsupported": 4,
+      "correct": 20,
+      "extra": 5,
+      "missed": 15,
+      "precision": 0.8,
+      "recall": 0.571429,
+      "exact": 23
+    },
+    "bm25": {
+      "questions": 40,
+      "answerable": 25,
+      "found": 24,
+      "controls": 15,
+      "unsupported": 15,
+      "correct": 29,
+      "extra": 51,
+      "missed": 6,
+      "precision": 0.3625,
+      "recall": 0.828571,
+      "exact": 5
+    },
+    "local_previous": {
+      "questions": 40,
+      "answerable": 25,
+      "found": 10,
+      "controls": 15,
+      "unsupported": 1,
+      "correct": 10,
+      "extra": 3,
+      "missed": 25,
+      "precision": 0.769231,
+      "recall": 0.285714,
+      "exact": 19
+    },
+    "local_selected": {
+      "questions": 40,
+      "answerable": 25,
+      "found": 18,
+      "controls": 15,
+      "unsupported": 3,
+      "correct": 20,
+      "extra": 4,
+      "missed": 15,
+      "precision": 0.833333,
+      "recall": 0.571429,
+      "exact": 24
+    },
+    "vs_previous": {
+      "lost": {
+        "glenQ06": [
+          "glen08"
+        ],
+        "pierQ06": [
+          "pier11"
+        ]
+      },
+      "added": {
+        "glenQ03": [
+          "glen11"
+        ],
+        "glenQ08": [
+          "glen06"
+        ],
+        "summitQ02": [
+          "summit01"
+        ],
+        "summitQ03": [
+          "summit08"
+        ],
+        "summitQ07": [
+          "summit12"
+        ],
+        "pierQ04": [
+          "pier01"
+        ],
+        "canalQ03": [
+          "canal02"
+        ],
+        "canalQ04": [
+          "canal09"
+        ],
+        "orchardQ01": [
+          "orchard08",
+          "orchard09"
+        ],
+        "orchardQ02": [
+          "orchard12"
+        ],
+        "orchardQ06": [
+          "orchard01"
+        ]
+      }
+    },
+    "vs_raw": {
+      "lost": {
+        "glenQ03": [
+          "glen10"
+        ],
+        "glenQ06": [
+          "glen08"
+        ],
+        "summitQ02": [
+          "summit02"
+        ],
+        "summitQ03": [
+          "summit07"
+        ],
+        "summitQ04": [
+          "summit06"
+        ],
+        "summitQ06": [
+          "summit05"
+        ],
+        "pierQ02": [
+          "pier05"
+        ],
+        "pierQ06": [
+          "pier11"
+        ],
+        "pierQ07": [
+          "pier07"
+        ],
+        "canalQ02": [
+          "canal08"
+        ],
+        "canalQ04": [
+          "canal10"
+        ],
+        "canalQ07": [
+          "canal12"
+        ],
+        "orchardQ07": [
+          "orchard11"
+        ]
+      },
+      "added": {
+        "orchardQ01": [
+          "orchard08"
+        ]
+      }
+    },
+    "vs_local_previous": {
+      "lost": {
+        "glenQ06": [
+          "glen08"
+        ],
+        "pierQ06": [
+          "pier11"
+        ]
+      },
+      "added": {
+        "glenQ03": [
+          "glen11"
+        ],
+        "glenQ08": [
+          "glen06"
+        ],
+        "summitQ02": [
+          "summit01"
+        ],
+        "summitQ03": [
+          "summit08"
+        ],
+        "summitQ07": [
+          "summit12"
+        ],
+        "pierQ04": [
+          "pier01"
+        ],
+        "canalQ03": [
+          "canal02"
+        ],
+        "canalQ04": [
+          "canal09"
+        ],
+        "orchardQ01": [
+          "orchard08",
+          "orchard09"
+        ],
+        "orchardQ02": [
+          "orchard12"
+        ],
+        "orchardQ06": [
+          "orchard01"
+        ]
+      }
+    },
+    "vs_bm25": {
+      "lost": {
+        "glenQ03": [
+          "glen10"
+        ],
+        "glenQ06": [
+          "glen08"
+        ],
+        "summitQ02": [
+          "summit02"
+        ],
+        "summitQ03": [
+          "summit07"
+        ],
+        "summitQ04": [
+          "summit06"
+        ],
+        "summitQ06": [
+          "summit05"
+        ],
+        "pierQ02": [
+          "pier05"
+        ],
+        "pierQ06": [
+          "pier11"
+        ],
+        "canalQ02": [
+          "canal08"
+        ],
+        "canalQ04": [
+          "canal10"
+        ],
+        "canalQ07": [
+          "canal12"
+        ],
+        "orchardQ07": [
+          "orchard11"
+        ]
+      },
+      "added": {
+        "canalQ04": [
+          "canal09"
+        ],
+        "orchardQ01": [
+          "orchard09"
+        ],
+        "orchardQ02": [
+          "orchard12"
+        ]
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "glenQ01",
+      "station": "glen",
+      "expected": [
+        "glen02"
+      ],
+      "raw": [
+        "glen02",
+        "glen01"
+      ],
+      "previous": [
+        "glen02"
+      ],
+      "selected": [
+        "glen02"
+      ],
+      "evidence": [
+        [
+          "exit",
+          "lane",
+          "tannery"
+        ]
+      ],
+      "bm25": [
+        "glen02",
+        "glen01"
+      ],
+      "local_previous": [
+        "glen02"
+      ],
+      "local_selected": [
+        "glen02"
+      ]
+    },
+    {
+      "id": "glenQ02",
+      "station": "glen",
+      "expected": [],
+      "raw": [
+        "glen03",
+        "glen04"
+      ],
+      "previous": [],
+      "selected": [],
+      "evidence": [],
+      "bm25": [
+        "glen03",
+        "glen04"
+      ],
+      "local_previous": [],
+      "local_selected": []
+    },
+    {
+      "id": "glenQ03",
+      "station": "glen",
+      "expected": [
+        "glen10",
+        "glen11"
+      ],
+      "raw": [
+        "glen11",
+        "glen10"
+      ],
+      "previous": [],
+      "selected": [
+        "glen11"
+      ],
+      "evidence": [
+        [
+          "coach",
+          "lobby",
+          "replacement"
+        ]
+      ],
+      "bm25": [
+        "glen11",
+        "glen10"
+      ],
+      "local_previous": [],
+      "local_selected": [
+        "glen11"
+      ]
+    },
+    {
+      "id": "glenQ04",
+      "station": "glen",
+      "expected": [
+        "glen05"
+      ],
+      "raw": [
+        "glen05",
+        "glen07"
+      ],
+      "previous": [
+        "glen05",
+        "glen01"
+      ],
+      "selected": [
+        "glen05"
+      ],
+      "evidence": [
+        [
+          "board",
+          "ramp"
+        ]
+      ],
+      "bm25": [
+        "glen05",
+        "glen07"
+      ],
+      "local_previous": [
+        "glen05",
+        "glen01"
+      ],
+      "local_selected": [
+        "glen05"
+      ]
+    },
+    {
+      "id": "glenQ05",
+      "station": "glen",
+      "expected": [],
+      "raw": [
+        "glen07",
+        "glen02"
+      ],
+      "previous": [
+        "glen07"
+      ],
+      "selected": [
+        "glen07"
+      ],
+      "evidence": [
+        [
+          "card",
+          "florist",
+          "machine"
+        ]
+      ],
+      "bm25": [
+        "glen07",
+        "glen05"
+      ],
+      "local_previous": [
+        "glen07"
+      ],
+      "local_selected": [
+        "glen07"
+      ]
+    },
+    {
+      "id": "glenQ06",
+      "station": "glen",
+      "expected": [
+        "glen08",
+        "glen09"
+      ],
+      "raw": [
+        "glen08",
+        "glen04"
+      ],
+      "previous": [
+        "glen08"
+      ],
+      "selected": [],
+      "evidence": [],
+      "bm25": [
+        "glen08",
+        "glen02"
+      ],
+      "local_previous": [
+        "glen08"
+      ],
+      "local_selected": []
+    },
+    {
+      "id": "glenQ07",
+      "station": "glen",
+      "expected": [],
+      "raw": [
+        "glen12",
+        "glen05"
+      ],
+      "previous": [],
+      "selected": [],
+      "evidence": [],
+      "bm25": [
+        "glen12",
+        "glen02"
+      ],
+      "local_previous": [],
+      "local_selected": []
+    },
+    {
+      "id": "glenQ08",
+      "station": "glen",
+      "expected": [
+        "glen06"
+      ],
+      "raw": [
+        "glen06",
+        "glen10"
+      ],
+      "previous": [],
+      "selected": [
+        "glen06"
+      ],
+      "evidence": [
+        [
+          "close",
+          "window"
+        ]
+      ],
+      "bm25": [
+        "glen06",
+        "glen11"
+      ],
+      "local_previous": [],
+      "local_selected": [
+        "glen06"
+      ]
+    },
+    {
+      "id": "summitQ01",
+      "station": "summit",
+      "expected": [],
+      "raw": [
+        "summit09",
+        "summit10"
+      ],
+      "previous": [],
+      "selected": [],
+      "evidence": [],
+      "bm25": [
+        "summit09",
+        "summit10"
+      ],
+      "local_previous": [],
+      "local_selected": []
+    },
+    {
+      "id": "summitQ02",
+      "station": "summit",
+      "expected": [
+        "summit01",
+        "summit02"
+      ],
+      "raw": [
+        "summit01",
+        "summit02"
+      ],
+      "previous": [],
+      "selected": [
+        "summit01"
+      ],
+      "evidence": [
+        [
+          "entrance",
+          "road",
+          "upper"
+        ]
+      ],
+      "bm25": [
+        "summit01",
+        "summit02"
+      ],
+      "local_previous": [],
+      "local_selected": [
+        "summit01"
+      ]
+    },
+    {
+      "id": "summitQ03",
+      "station": "summit",
+      "expected": [
+        "summit07",
+        "summit08"
+      ],
+      "raw": [
+        "summit08",
+        "summit07"
+      ],
+      "previous": [],
+      "selected": [
+        "summit08"
+      ],
+      "evidence": [
+        [
+          "passes",
+          "saturday"
+        ]
+      ],
+      "bm25": [
+        "summit07",
+        "summit08"
+      ],
+      "local_previous": [],
+      "local_selected": [
+        "summit08"
+      ]
+    },
+    {
+      "id": "summitQ04",
+      "station": "summit",
+      "expected": [
+        "summit06"
+      ],
+      "raw": [
+        "summit06",
+        "summit03"
+      ],
+      "previous": [],
+      "selected": [],
+      "evidence": [],
+      "bm25": [
+        "summit06",
+        "summit03"
+      ],
+      "local_previous": [],
+      "local_selected": []
+    },
+    {
+      "id": "summitQ05",
+      "station": "summit",
+      "expected": [],
+      "raw": [
+        "summit08",
+        "summit04"
+      ],
+      "previous": [],
+      "selected": [],
+      "evidence": [],
+      "bm25": [
+        "summit06",
+        "summit08"
+      ],
+      "local_previous": [],
+      "local_selected": []
+    },
+    {
+      "id": "summitQ06",
+      "station": "summit",
+      "expected": [
+        "summit05"
+      ],
+      "raw": [
+        "summit04",
+        "summit05"
+      ],
+      "previous": [
+        "summit04"
+      ],
+      "selected": [
+        "summit04"
+      ],
+      "evidence": [
+        [
+          "4",
+          "lobby",
+          "lower",
+          "platform"
+        ]
+      ],
+      "bm25": [
+        "summit04",
+        "summit05"
+      ],
+      "local_previous": [
+        "summit04"
+      ],
+      "local_selected": [
+        "summit04"
+      ]
+    },
+    {
+      "id": "summitQ07",
+      "station": "summit",
+      "expected": [
+        "summit12"
+      ],
+      "raw": [
+        "summit12",
+        "summit11"
+      ],
+      "previous": [],
+      "selected": [
+        "summit12"
+      ],
+      "evidence": [
+        [
+          "bus",
+          "day"
+        ]
+      ],
+      "bm25": [
+        "summit06",
+        "summit12"
+      ],
+      "local_previous": [],
+      "local_selected": [
+        "summit12"
+      ]
+    },
+    {
+      "id": "summitQ08",
+      "station": "summit",
+      "expected": [],
+      "raw": [
+        "summit03",
+        "summit02"
+      ],
+      "previous": [],
+      "selected": [],
+      "evidence": [],
+      "bm25": [
+        "summit06",
+        "summit03"
+      ],
+      "local_previous": [],
+      "local_selected": []
+    },
+    {
+      "id": "pierQ01",
+      "station": "pier",
+      "expected": [
+        "pier04"
+      ],
+      "raw": [
+        "pier04",
+        "pier03"
+      ],
+      "previous": [
+        "pier04"
+      ],
+      "selected": [
+        "pier04"
+      ],
+      "evidence": [
+        [
+          "2",
+          "berth",
+          "lift"
+        ]
+      ],
+      "bm25": [
+        "pier04",
+        "pier03"
+      ],
+      "local_previous": [
+        "pier04"
+      ],
+      "local_selected": [
+        "pier04"
+      ]
+    },
+    {
+      "id": "pierQ02",
+      "station": "pier",
+      "expected": [
+        "pier05",
+        "pier06"
+      ],
+      "raw": [
+        "pier05",
+        "pier04"
+      ],
+      "previous": [],
+      "selected": [],
+      "evidence": [],
+      "bm25": [
+        "pier04",
+        "pier05"
+      ],
+      "local_previous": [],
+      "local_selected": []
+    },
+    {
+      "id": "pierQ03",
+      "station": "pier",
+      "expected": [],
+      "raw": [
+        "pier12",
+        "pier11"
+      ],
+      "previous": [],
+      "selected": [],
+      "evidence": [],
+      "bm25": [
+        "pier12",
+        "pier11"
+      ],
+      "local_previous": [],
+      "local_selected": []
+    },
+    {
+      "id": "pierQ04",
+      "station": "pier",
+      "expected": [
+        "pier01"
+      ],
+      "raw": [
+        "pier01",
+        "pier02"
+      ],
+      "previous": [],
+      "selected": [
+        "pier01"
+      ],
+      "evidence": [
+        [
+          "gate",
+          "marina",
+          "wednesday"
+        ]
+      ],
+      "bm25": [
+        "pier01",
+        "pier06"
+      ],
+      "local_previous": [],
+      "local_selected": [
+        "pier01"
+      ]
+    },
+    {
+      "id": "pierQ05",
+      "station": "pier",
+      "expected": [],
+      "raw": [
+        "pier04",
+        "pier03"
+      ],
+      "previous": [],
+      "selected": [],
+      "evidence": [],
+      "bm25": [
+        "pier03",
+        "pier04"
+      ],
+      "local_previous": [],
+      "local_selected": []
+    },
+    {
+      "id": "pierQ06",
+      "station": "pier",
+      "expected": [
+        "pier11"
+      ],
+      "raw": [
+        "pier11",
+        "pier12"
+      ],
+      "previous": [
+        "pier11"
+      ],
+      "selected": [],
+      "evidence": [],
+      "bm25": [
+        "pier11",
+        "pier12"
+      ],
+      "local_previous": [
+        "pier11"
+      ],
+      "local_selected": []
+    },
+    {
+      "id": "pierQ07",
+      "station": "pier",
+      "expected": [
+        "pier07",
+        "pier08"
+      ],
+      "raw": [
+        "pier08",
+        "pier07"
+      ],
+      "previous": [
+        "pier08"
+      ],
+      "selected": [
+        "pier08"
+      ],
+      "evidence": [
+        [
+          "departure",
+          "island",
+          "last",
+          "west"
+        ]
+      ],
+      "bm25": [
+        "pier08",
+        "pier10"
+      ],
+      "local_previous": [
+        "pier08"
+      ],
+      "local_selected": [
+        "pier08"
+      ]
+    },
+    {
+      "id": "pierQ08",
+      "station": "pier",
+      "expected": [],
+      "raw": [
+        "pier10",
+        "pier08"
+      ],
+      "previous": [],
+      "selected": [
+        "pier10"
+      ],
+      "evidence": [
+        [
+          "bus",
+          "island",
+          "road",
+          "west"
+        ]
+      ],
+      "bm25": [
+        "pier10",
+        "pier08"
+      ],
+      "local_previous": [],
+      "local_selected": [
+        "pier10"
+      ]
+    },
+    {
+      "id": "canalQ01",
+      "station": "canal",
+      "expected": [],
+      "raw": [
+        "canal01",
+        "canal02"
+      ],
+      "previous": [],
+      "selected": [],
+      "evidence": [],
+      "bm25": [
+        "canal01",
+        "canal06"
+      ],
+      "local_previous": [],
+      "local_selected": []
+    },
+    {
+      "id": "canalQ02",
+      "station": "canal",
+      "expected": [
+        "canal08"
+      ],
+      "raw": [
+        "canal08",
+        "canal02"
+      ],
+      "previous": [],
+      "selected": [],
+      "evidence": [],
+      "bm25": [
+        "canal08",
+        "canal02"
+      ],
+      "local_previous": [],
+      "local_selected": []
+    },
+    {
+      "id": "canalQ03",
+      "station": "canal",
+      "expected": [
+        "canal02",
+        "canal03"
+      ],
+      "raw": [
+        "canal02",
+        "canal03"
+      ],
+      "previous": [
+        "canal03"
+      ],
+      "selected": [
+        "canal02",
+        "canal03"
+      ],
+      "evidence": [
+        [
+          "accessible",
+          "entrance",
+          "lane",
+          "lock"
+        ],
+        [
+          "door",
+          "exit",
+          "lane",
+          "lock"
+        ]
+      ],
+      "bm25": [
+        "canal03",
+        "canal02"
+      ],
+      "local_previous": [
+        "canal03"
+      ],
+      "local_selected": [
+        "canal03",
+        "canal02"
+      ]
+    },
+    {
+      "id": "canalQ04",
+      "station": "canal",
+      "expected": [
+        "canal09",
+        "canal10"
+      ],
+      "raw": [
+        "canal10",
+        "canal09"
+      ],
+      "previous": [],
+      "selected": [
+        "canal09"
+      ],
+      "evidence": [
+        [
+          "bus",
+          "crossing"
+        ]
+      ],
+      "bm25": [
+        "canal10",
+        "canal11"
+      ],
+      "local_previous": [],
+      "local_selected": [
+        "canal09"
+      ]
+    },
+    {
+      "id": "canalQ05",
+      "station": "canal",
+      "expected": [
+        "canal06"
+      ],
+      "raw": [
+        "canal06",
+        "canal12"
+      ],
+      "previous": [
+        "canal06"
+      ],
+      "selected": [
+        "canal06"
+      ],
+      "evidence": [
+        [
+          "eastbound",
+          "follow",
+          "lift"
+        ]
+      ],
+      "bm25": [
+        "canal06",
+        "canal08"
+      ],
+      "local_previous": [
+        "canal06"
+      ],
+      "local_selected": [
+        "canal06"
+      ]
+    },
+    {
+      "id": "canalQ06",
+      "station": "canal",
+      "expected": [],
+      "raw": [
+        "canal07",
+        "canal08"
+      ],
+      "previous": [],
+      "selected": [],
+      "evidence": [],
+      "bm25": [
+        "canal07",
+        "canal01"
+      ],
+      "local_previous": [],
+      "local_selected": []
+    },
+    {
+      "id": "canalQ07",
+      "station": "canal",
+      "expected": [
+        "canal12"
+      ],
+      "raw": [
+        "canal12",
+        "canal02"
+      ],
+      "previous": [],
+      "selected": [],
+      "evidence": [],
+      "bm25": [
+        "canal02",
+        "canal12"
+      ],
+      "local_previous": [],
+      "local_selected": []
+    },
+    {
+      "id": "canalQ08",
+      "station": "canal",
+      "expected": [],
+      "raw": [
+        "canal11",
+        "canal04"
+      ],
+      "previous": [],
+      "selected": [],
+      "evidence": [],
+      "bm25": [
+        "canal11",
+        "canal04"
+      ],
+      "local_previous": [],
+      "local_selected": []
+    },
+    {
+      "id": "orchardQ01",
+      "station": "orchard",
+      "expected": [
+        "orchard08",
+        "orchard09"
+      ],
+      "raw": [
+        "orchard07",
+        "orchard09"
+      ],
+      "previous": [],
+      "selected": [
+        "orchard08",
+        "orchard09"
+      ],
+      "evidence": [
+        [
+          "bus",
+          "local",
+          "vouchers"
+        ],
+        [
+          "bus",
+          "express"
+        ]
+      ],
+      "bm25": [
+        "orchard07",
+        "orchard08"
+      ],
+      "local_previous": [],
+      "local_selected": [
+        "orchard08",
+        "orchard09"
+      ]
+    },
+    {
+      "id": "orchardQ02",
+      "station": "orchard",
+      "expected": [
+        "orchard12"
+      ],
+      "raw": [
+        "orchard12",
+        "orchard05"
+      ],
+      "previous": [],
+      "selected": [
+        "orchard12"
+      ],
+      "evidence": [
+        [
+          "wheelchair"
+        ]
+      ],
+      "bm25": [
+        "orchard09",
+        "orchard05"
+      ],
+      "local_previous": [],
+      "local_selected": [
+        "orchard12"
+      ]
+    },
+    {
+      "id": "orchardQ03",
+      "station": "orchard",
+      "expected": [],
+      "raw": [
+        "orchard09",
+        "orchard03"
+      ],
+      "previous": [],
+      "selected": [
+        "orchard12"
+      ],
+      "evidence": [
+        [
+          "wheelchair"
+        ]
+      ],
+      "bm25": [
+        "orchard04",
+        "orchard03"
+      ],
+      "local_previous": [],
+      "local_selected": [
+        "orchard12"
+      ]
+    },
+    {
+      "id": "orchardQ04",
+      "station": "orchard",
+      "expected": [
+        "orchard04"
+      ],
+      "raw": [
+        "orchard04",
+        "orchard06"
+      ],
+      "previous": [
+        "orchard04"
+      ],
+      "selected": [
+        "orchard04"
+      ],
+      "evidence": [
+        [
+          "lift",
+          "northbound"
+        ]
+      ],
+      "bm25": [
+        "orchard04",
+        "orchard06"
+      ],
+      "local_previous": [
+        "orchard04"
+      ],
+      "local_selected": [
+        "orchard04"
+      ]
+    },
+    {
+      "id": "orchardQ05",
+      "station": "orchard",
+      "expected": [],
+      "raw": [
+        "orchard07",
+        "orchard09"
+      ],
+      "previous": [],
+      "selected": [
+        "orchard07"
+      ],
+      "evidence": [
+        [
+          "dispatcher",
+          "train"
+        ]
+      ],
+      "bm25": [
+        "orchard09",
+        "orchard04"
+      ],
+      "local_previous": [],
+      "local_selected": []
+    },
+    {
+      "id": "orchardQ06",
+      "station": "orchard",
+      "expected": [
+        "orchard01"
+      ],
+      "raw": [
+        "orchard01",
+        "orchard02"
+      ],
+      "previous": [],
+      "selected": [
+        "orchard01"
+      ],
+      "evidence": [
+        [
+          "accessible",
+          "fare",
+          "lobby",
+          "pear",
+          "walk"
+        ]
+      ],
+      "bm25": [
+        "orchard01",
+        "orchard02"
+      ],
+      "local_previous": [],
+      "local_selected": [
+        "orchard01"
+      ]
+    },
+    {
+      "id": "orchardQ07",
+      "station": "orchard",
+      "expected": [
+        "orchard10",
+        "orchard11"
+      ],
+      "raw": [
+        "orchard10",
+        "orchard11"
+      ],
+      "previous": [
+        "orchard10"
+      ],
+      "selected": [
+        "orchard10"
+      ],
+      "evidence": [
+        [
+          "bus",
+          "meadow",
+          "park"
+        ]
+      ],
+      "bm25": [
+        "orchard10",
+        "orchard11"
+      ],
+      "local_previous": [
+        "orchard10"
+      ],
+      "local_selected": [
+        "orchard10"
+      ]
+    },
+    {
+      "id": "orchardQ08",
+      "station": "orchard",
+      "expected": [],
+      "raw": [
+        "orchard11",
+        "orchard10"
+      ],
+      "previous": [],
+      "selected": [],
+      "evidence": [],
+      "bm25": [
+        "orchard11",
+        "orchard10"
+      ],
+      "local_previous": [],
+      "local_selected": []
+    }
+  ]
+}

@@ -1,0 +1,3926 @@
+{
+  "corpus": "wide-v1-f0de6f079872ff433f56a9106e3969b7eb59e4d8797adb9f36b5fdd386096752",
+  "inputs_sha256": "0b97514b51f384846c2e9784e7431a7184e05759b2f6c309db49456ac423a42d",
+  "hits": {
+    "glenQ01": [
+      {
+        "id": "glen02",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "glen01",
+        "score": 0.032002047,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "glen06",
+        "score": 0.032002047,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "glen04",
+        "score": 0.030776516,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "glen11",
+        "score": 0.030090498,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "glen10",
+        "score": 0.030076887,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "glen09",
+        "score": 0.029877368,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "glen05",
+        "score": 0.029709507,
+        "ranks": {
+          "bm25": 11,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "glen08",
+        "score": 0.02900988,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 11
+        }
+      },
+      {
+        "id": "glen03",
+        "score": 0.028594771,
+        "ranks": {
+          "bm25": 12,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "glen07",
+        "score": 0.028571429,
+        "ranks": {
+          "bm25": 10,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "glen12",
+        "score": 0.028381642,
+        "ranks": {
+          "bm25": 9,
+          "semantic": 12
+        }
+      }
+    ],
+    "glenQ02": [
+      {
+        "id": "glen03",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "glen04",
+        "score": 0.032258064,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "glen08",
+        "score": 0.031009614,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "glen02",
+        "score": 0.030776516,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "glen09",
+        "score": 0.030365769,
+        "ranks": {
+          "bm25": 9,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "glen11",
+        "score": 0.030309988,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "glen10",
+        "score": 0.029761905,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 12
+        }
+      },
+      {
+        "id": "glen01",
+        "score": 0.029418128,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "glen12",
+        "score": 0.029411765,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "glen06",
+        "score": 0.029040404,
+        "ranks": {
+          "bm25": 12,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "glen07",
+        "score": 0.028571429,
+        "ranks": {
+          "bm25": 10,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "glen05",
+        "score": 0.028169014,
+        "ranks": {
+          "bm25": 11,
+          "semantic": 11
+        }
+      }
+    ],
+    "glenQ03": [
+      {
+        "id": "glen11",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "glen10",
+        "score": 0.032258064,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "glen03",
+        "score": 0.03102453,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "glen04",
+        "score": 0.031009614,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "glen02",
+        "score": 0.030550374,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "glen09",
+        "score": 0.030309988,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "glen07",
+        "score": 0.03015873,
+        "ranks": {
+          "bm25": 10,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "glen01",
+        "score": 0.029857397,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "glen12",
+        "score": 0.028985508,
+        "ranks": {
+          "bm25": 9,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "glen08",
+        "score": 0.02879039,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 11
+        }
+      },
+      {
+        "id": "glen06",
+        "score": 0.028174603,
+        "ranks": {
+          "bm25": 12,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "glen05",
+        "score": 0.027973397,
+        "ranks": {
+          "bm25": 11,
+          "semantic": 12
+        }
+      }
+    ],
+    "glenQ04": [
+      {
+        "id": "glen05",
+        "score": 0.032522473,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "glen07",
+        "score": 0.032266457,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "glen10",
+        "score": 0.031513646,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "glen02",
+        "score": 0.031498015,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "glen01",
+        "score": 0.031009614,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "glen03",
+        "score": 0.029857397,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "glen11",
+        "score": 0.029857397,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "glen08",
+        "score": 0.02900988,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 11
+        }
+      },
+      {
+        "id": "glen06",
+        "score": 0.014925373,
+        "ranks": {
+          "bm25": null,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "glen04",
+        "score": 0.014492754,
+        "ranks": {
+          "bm25": null,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "glen12",
+        "score": 0.014285714,
+        "ranks": {
+          "bm25": null,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "glen09",
+        "score": 0.013888889,
+        "ranks": {
+          "bm25": null,
+          "semantic": 12
+        }
+      }
+    ],
+    "glenQ05": [
+      {
+        "id": "glen07",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "glen02",
+        "score": 0.032002047,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "glen04",
+        "score": 0.030550374,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "glen06",
+        "score": 0.030330881,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "glen12",
+        "score": 0.030309988,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "glen05",
+        "score": 0.030017922,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 12
+        }
+      },
+      {
+        "id": "glen01",
+        "score": 0.029957524,
+        "ranks": {
+          "bm25": 11,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "glen10",
+        "score": 0.029877368,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "glen09",
+        "score": 0.029857397,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "glen11",
+        "score": 0.029437229,
+        "ranks": {
+          "bm25": 10,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "glen08",
+        "score": 0.02857726,
+        "ranks": {
+          "bm25": 9,
+          "semantic": 11
+        }
+      },
+      {
+        "id": "glen03",
+        "score": 0.028174603,
+        "ranks": {
+          "bm25": 12,
+          "semantic": 10
+        }
+      }
+    ],
+    "glenQ06": [
+      {
+        "id": "glen08",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "glen04",
+        "score": 0.030798389,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "glen11",
+        "score": 0.030776516,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "glen02",
+        "score": 0.030621786,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "glen10",
+        "score": 0.03053613,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "glen09",
+        "score": 0.030365769,
+        "ranks": {
+          "bm25": 9,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "glen03",
+        "score": 0.030330881,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "glen06",
+        "score": 0.030017922,
+        "ranks": {
+          "bm25": 12,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "glen07",
+        "score": 0.02967033,
+        "ranks": {
+          "bm25": 10,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "glen12",
+        "score": 0.028991597,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "glen01",
+        "score": 0.028814262,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 12
+        }
+      },
+      {
+        "id": "glen05",
+        "score": 0.028169014,
+        "ranks": {
+          "bm25": 11,
+          "semantic": 11
+        }
+      }
+    ],
+    "glenQ07": [
+      {
+        "id": "glen12",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "glen05",
+        "score": 0.032258064,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "glen11",
+        "score": 0.031009614,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "glen04",
+        "score": 0.030798389,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "glen07",
+        "score": 0.030798389,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "glen01",
+        "score": 0.030303031,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "glen02",
+        "score": 0.029709507,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 11
+        }
+      },
+      {
+        "id": "glen03",
+        "score": 0.029469123,
+        "ranks": {
+          "bm25": 11,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "glen09",
+        "score": 0.029411765,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "glen06",
+        "score": 0.028778467,
+        "ranks": {
+          "bm25": 10,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "glen10",
+        "score": 0.028778467,
+        "ranks": {
+          "bm25": 9,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "glen08",
+        "score": 0.013888889,
+        "ranks": {
+          "bm25": null,
+          "semantic": 12
+        }
+      }
+    ],
+    "glenQ08": [
+      {
+        "id": "glen06",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "glen10",
+        "score": 0.031746034,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "glen03",
+        "score": 0.03125,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "glen11",
+        "score": 0.031054405,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "glen05",
+        "score": 0.03053613,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "glen12",
+        "score": 0.030414747,
+        "ranks": {
+          "bm25": 10,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "glen07",
+        "score": 0.030309988,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "glen02",
+        "score": 0.029411765,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "glen08",
+        "score": 0.029040404,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 12
+        }
+      },
+      {
+        "id": "glen01",
+        "score": 0.028985508,
+        "ranks": {
+          "bm25": 9,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "glen09",
+        "score": 0.028174603,
+        "ranks": {
+          "bm25": 12,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "glen04",
+        "score": 0.028169014,
+        "ranks": {
+          "bm25": 11,
+          "semantic": 11
+        }
+      }
+    ],
+    "summitQ01": [
+      {
+        "id": "summit09",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "summit10",
+        "score": 0.032258064,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "summit11",
+        "score": 0.031498015,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "summit12",
+        "score": 0.031498015,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "summit01",
+        "score": 0.03053613,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "summit03",
+        "score": 0.029850746,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "summit08",
+        "score": 0.029273504,
+        "ranks": {
+          "bm25": 12,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "summit06",
+        "score": 0.029236022,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 11
+        }
+      },
+      {
+        "id": "summit02",
+        "score": 0.029198635,
+        "ranks": {
+          "bm25": 9,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "summit04",
+        "score": 0.028991597,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "summit07",
+        "score": 0.028778467,
+        "ranks": {
+          "bm25": 10,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "summit05",
+        "score": 0.027973397,
+        "ranks": {
+          "bm25": 11,
+          "semantic": 12
+        }
+      }
+    ],
+    "summitQ02": [
+      {
+        "id": "summit01",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "summit02",
+        "score": 0.032258064,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "summit05",
+        "score": 0.03102453,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "summit04",
+        "score": 0.030550374,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "summit06",
+        "score": 0.030550374,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "summit03",
+        "score": 0.030090498,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "summit11",
+        "score": 0.029957524,
+        "ranks": {
+          "bm25": 11,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "summit12",
+        "score": 0.029877368,
+        "ranks": {
+          "bm25": 9,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "summit10",
+        "score": 0.029236022,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 11
+        }
+      },
+      {
+        "id": "summit07",
+        "score": 0.028991597,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "summit08",
+        "score": 0.028381642,
+        "ranks": {
+          "bm25": 12,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "summit09",
+        "score": 0.028174603,
+        "ranks": {
+          "bm25": 10,
+          "semantic": 12
+        }
+      }
+    ],
+    "summitQ03": [
+      {
+        "id": "summit08",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "summit07",
+        "score": 0.032258064,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "summit12",
+        "score": 0.031498015,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "summit04",
+        "score": 0.030776516,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "summit03",
+        "score": 0.03053613,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "summit05",
+        "score": 0.030090498,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "summit10",
+        "score": 0.029418128,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "summit02",
+        "score": 0.028594771,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 12
+        }
+      },
+      {
+        "id": "summit11",
+        "score": 0.015873017,
+        "ranks": {
+          "bm25": null,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "summit09",
+        "score": 0.014925373,
+        "ranks": {
+          "bm25": null,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "summit01",
+        "score": 0.014285714,
+        "ranks": {
+          "bm25": null,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "summit06",
+        "score": 0.014084507,
+        "ranks": {
+          "bm25": null,
+          "semantic": 11
+        }
+      }
+    ],
+    "summitQ04": [
+      {
+        "id": "summit06",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "summit03",
+        "score": 0.031513646,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "summit10",
+        "score": 0.030798389,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "summit02",
+        "score": 0.029877368,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "summit04",
+        "score": 0.029513888,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 12
+        }
+      },
+      {
+        "id": "summit07",
+        "score": 0.029437229,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "summit12",
+        "score": 0.016129032,
+        "ranks": {
+          "bm25": null,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "summit05",
+        "score": 0.015873017,
+        "ranks": {
+          "bm25": null,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "summit11",
+        "score": 0.015625,
+        "ranks": {
+          "bm25": null,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "summit08",
+        "score": 0.015151516,
+        "ranks": {
+          "bm25": null,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "summit01",
+        "score": 0.014705882,
+        "ranks": {
+          "bm25": null,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "summit09",
+        "score": 0.014084507,
+        "ranks": {
+          "bm25": null,
+          "semantic": 11
+        }
+      }
+    ],
+    "summitQ05": [
+      {
+        "id": "summit08",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "summit04",
+        "score": 0.031746034,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "summit05",
+        "score": 0.030776516,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "summit07",
+        "score": 0.030776516,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "summit06",
+        "score": 0.030621786,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "summit11",
+        "score": 0.030414747,
+        "ranks": {
+          "bm25": 10,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "summit12",
+        "score": 0.030090498,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "summit01",
+        "score": 0.02967033,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "summit09",
+        "score": 0.029198635,
+        "ranks": {
+          "bm25": 9,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "summit03",
+        "score": 0.02900988,
+        "ranks": {
+          "bm25": 11,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "summit02",
+        "score": 0.028814262,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 12
+        }
+      },
+      {
+        "id": "summit10",
+        "score": 0.027973397,
+        "ranks": {
+          "bm25": 12,
+          "semantic": 11
+        }
+      }
+    ],
+    "summitQ06": [
+      {
+        "id": "summit04",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "summit05",
+        "score": 0.032258064,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "summit03",
+        "score": 0.031498015,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "summit07",
+        "score": 0.031498015,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "summit11",
+        "score": 0.02967033,
+        "ranks": {
+          "bm25": 10,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "summit01",
+        "score": 0.02964427,
+        "ranks": {
+          "bm25": 9,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "summit10",
+        "score": 0.029469123,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 11
+        }
+      },
+      {
+        "id": "summit02",
+        "score": 0.029437229,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "summit12",
+        "score": 0.029418128,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "summit06",
+        "score": 0.028814262,
+        "ranks": {
+          "bm25": 12,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "summit08",
+        "score": 0.02879039,
+        "ranks": {
+          "bm25": 11,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "summit09",
+        "score": 0.028594771,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 12
+        }
+      }
+    ],
+    "summitQ07": [
+      {
+        "id": "summit12",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "summit11",
+        "score": 0.032258064,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "summit09",
+        "score": 0.031498015,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "summit01",
+        "score": 0.03076923,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "summit06",
+        "score": 0.030550374,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "summit08",
+        "score": 0.029761905,
+        "ranks": {
+          "bm25": 12,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "summit02",
+        "score": 0.02964427,
+        "ranks": {
+          "bm25": 9,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "summit03",
+        "score": 0.02964427,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "summit10",
+        "score": 0.029631255,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "summit04",
+        "score": 0.028991597,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "summit07",
+        "score": 0.028174603,
+        "ranks": {
+          "bm25": 10,
+          "semantic": 12
+        }
+      },
+      {
+        "id": "summit05",
+        "score": 0.028169014,
+        "ranks": {
+          "bm25": 11,
+          "semantic": 11
+        }
+      }
+    ],
+    "summitQ08": [
+      {
+        "id": "summit03",
+        "score": 0.032522473,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "summit02",
+        "score": 0.03175403,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "summit10",
+        "score": 0.031746034,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "summit07",
+        "score": 0.031009614,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "summit06",
+        "score": 0.030679157,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "summit12",
+        "score": 0.029857397,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "summit01",
+        "score": 0.02964427,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "summit04",
+        "score": 0.029631255,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "summit11",
+        "score": 0.029469123,
+        "ranks": {
+          "bm25": 11,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "summit09",
+        "score": 0.029211087,
+        "ranks": {
+          "bm25": 10,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "summit05",
+        "score": 0.02857726,
+        "ranks": {
+          "bm25": 9,
+          "semantic": 11
+        }
+      },
+      {
+        "id": "summit08",
+        "score": 0.027777778,
+        "ranks": {
+          "bm25": 12,
+          "semantic": 12
+        }
+      }
+    ],
+    "pierQ01": [
+      {
+        "id": "pier04",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "pier03",
+        "score": 0.032258064,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "pier02",
+        "score": 0.03102453,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "pier07",
+        "score": 0.030578898,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "pier01",
+        "score": 0.030309988,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "pier09",
+        "score": 0.030117754,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "pier11",
+        "score": 0.029857397,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "pier10",
+        "score": 0.02900988,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 11
+        }
+      },
+      {
+        "id": "pier06",
+        "score": 0.015625,
+        "ranks": {
+          "bm25": null,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "pier05",
+        "score": 0.015384615,
+        "ranks": {
+          "bm25": null,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "pier08",
+        "score": 0.014285714,
+        "ranks": {
+          "bm25": null,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "pier12",
+        "score": 0.013888889,
+        "ranks": {
+          "bm25": null,
+          "semantic": 12
+        }
+      }
+    ],
+    "pierQ02": [
+      {
+        "id": "pier05",
+        "score": 0.032522473,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "pier04",
+        "score": 0.032266457,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "pier12",
+        "score": 0.031009614,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "pier06",
+        "score": 0.030834915,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "pier02",
+        "score": 0.030578898,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "pier09",
+        "score": 0.029877368,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "pier11",
+        "score": 0.029437229,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "pier01",
+        "score": 0.029236022,
+        "ranks": {
+          "bm25": 11,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "pier08",
+        "score": 0.029211087,
+        "ranks": {
+          "bm25": 10,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "pier10",
+        "score": 0.02900988,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 11
+        }
+      },
+      {
+        "id": "pier07",
+        "score": 0.028381642,
+        "ranks": {
+          "bm25": 9,
+          "semantic": 12
+        }
+      },
+      {
+        "id": "pier03",
+        "score": 0.015625,
+        "ranks": {
+          "bm25": null,
+          "semantic": 4
+        }
+      }
+    ],
+    "pierQ03": [
+      {
+        "id": "pier12",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "pier11",
+        "score": 0.032258064,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "pier10",
+        "score": 0.031498015,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "pier01",
+        "score": 0.03053613,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "pier02",
+        "score": 0.03015873,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "pier06",
+        "score": 0.030117754,
+        "ranks": {
+          "bm25": 9,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "pier05",
+        "score": 0.02967033,
+        "ranks": {
+          "bm25": 10,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "pier07",
+        "score": 0.029418128,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "pier04",
+        "score": 0.029411765,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "pier09",
+        "score": 0.029236022,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 11
+        }
+      },
+      {
+        "id": "pier08",
+        "score": 0.027973397,
+        "ranks": {
+          "bm25": 11,
+          "semantic": 12
+        }
+      },
+      {
+        "id": "pier03",
+        "score": 0.014925373,
+        "ranks": {
+          "bm25": null,
+          "semantic": 7
+        }
+      }
+    ],
+    "pierQ04": [
+      {
+        "id": "pier01",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "pier02",
+        "score": 0.032002047,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "pier09",
+        "score": 0.031054405,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "pier06",
+        "score": 0.03102453,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "pier03",
+        "score": 0.031009614,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "pier07",
+        "score": 0.029910713,
+        "ranks": {
+          "bm25": 10,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "pier08",
+        "score": 0.02967033,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "pier05",
+        "score": 0.029418128,
+        "ranks": {
+          "bm25": 9,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "pier11",
+        "score": 0.029236022,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 11
+        }
+      },
+      {
+        "id": "pier10",
+        "score": 0.029198635,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "pier12",
+        "score": 0.02879039,
+        "ranks": {
+          "bm25": 11,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "pier04",
+        "score": 0.027777778,
+        "ranks": {
+          "bm25": 12,
+          "semantic": 12
+        }
+      }
+    ],
+    "pierQ05": [
+      {
+        "id": "pier04",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "pier03",
+        "score": 0.032002047,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "pier12",
+        "score": 0.031257633,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "pier10",
+        "score": 0.030550374,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "pier09",
+        "score": 0.02967033,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "pier06",
+        "score": 0.02964427,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "pier02",
+        "score": 0.029411765,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "pier08",
+        "score": 0.028814262,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 12
+        }
+      },
+      {
+        "id": "pier05",
+        "score": 0.016129032,
+        "ranks": {
+          "bm25": null,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "pier01",
+        "score": 0.015625,
+        "ranks": {
+          "bm25": null,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "pier11",
+        "score": 0.015151516,
+        "ranks": {
+          "bm25": null,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "pier07",
+        "score": 0.014084507,
+        "ranks": {
+          "bm25": null,
+          "semantic": 11
+        }
+      }
+    ],
+    "pierQ06": [
+      {
+        "id": "pier11",
+        "score": 0.032522473,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "pier12",
+        "score": 0.032522473,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "pier10",
+        "score": 0.031746034,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "pier06",
+        "score": 0.030776516,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "pier02",
+        "score": 0.030330881,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "pier08",
+        "score": 0.030309988,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "pier07",
+        "score": 0.029857397,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "pier03",
+        "score": 0.029469123,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 11
+        }
+      },
+      {
+        "id": "pier09",
+        "score": 0.02900988,
+        "ranks": {
+          "bm25": 11,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "pier04",
+        "score": 0.028985508,
+        "ranks": {
+          "bm25": 9,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "pier01",
+        "score": 0.028571429,
+        "ranks": {
+          "bm25": 10,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "pier05",
+        "score": 0.027777778,
+        "ranks": {
+          "bm25": 12,
+          "semantic": 12
+        }
+      }
+    ],
+    "pierQ07": [
+      {
+        "id": "pier08",
+        "score": 0.032522473,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "pier07",
+        "score": 0.032266457,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "pier10",
+        "score": 0.032002047,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "pier02",
+        "score": 0.030550374,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "pier01",
+        "score": 0.030330881,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "pier11",
+        "score": 0.030309988,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "pier03",
+        "score": 0.029877368,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "pier04",
+        "score": 0.029437229,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "pier06",
+        "score": 0.029437229,
+        "ranks": {
+          "bm25": 10,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "pier09",
+        "score": 0.029198635,
+        "ranks": {
+          "bm25": 9,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "pier05",
+        "score": 0.027973397,
+        "ranks": {
+          "bm25": 11,
+          "semantic": 12
+        }
+      },
+      {
+        "id": "pier12",
+        "score": 0.027973397,
+        "ranks": {
+          "bm25": 12,
+          "semantic": 11
+        }
+      }
+    ],
+    "pierQ08": [
+      {
+        "id": "pier10",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "pier08",
+        "score": 0.032258064,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "pier07",
+        "score": 0.031746034,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "pier05",
+        "score": 0.030303031,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "pier12",
+        "score": 0.029910713,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "pier11",
+        "score": 0.029877368,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "pier03",
+        "score": 0.029850746,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "pier06",
+        "score": 0.029513888,
+        "ranks": {
+          "bm25": 12,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "pier01",
+        "score": 0.029469123,
+        "ranks": {
+          "bm25": 11,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "pier04",
+        "score": 0.028991597,
+        "ranks": {
+          "bm25": 10,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "pier09",
+        "score": 0.028594771,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 12
+        }
+      },
+      {
+        "id": "pier02",
+        "score": 0.02857726,
+        "ranks": {
+          "bm25": 9,
+          "semantic": 11
+        }
+      }
+    ],
+    "canalQ01": [
+      {
+        "id": "canal01",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "canal02",
+        "score": 0.032258064,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "canal11",
+        "score": 0.030578898,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "canal04",
+        "score": 0.030303031,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "canal08",
+        "score": 0.03015873,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "canal12",
+        "score": 0.030117754,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "canal03",
+        "score": 0.029877368,
+        "ranks": {
+          "bm25": 9,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "canal09",
+        "score": 0.029709507,
+        "ranks": {
+          "bm25": 11,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "canal06",
+        "score": 0.029273504,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 12
+        }
+      },
+      {
+        "id": "canal05",
+        "score": 0.02900988,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 11
+        }
+      },
+      {
+        "id": "canal07",
+        "score": 0.028991597,
+        "ranks": {
+          "bm25": 10,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "canal10",
+        "score": 0.028814262,
+        "ranks": {
+          "bm25": 12,
+          "semantic": 7
+        }
+      }
+    ],
+    "canalQ02": [
+      {
+        "id": "canal08",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "canal02",
+        "score": 0.031054405,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "canal06",
+        "score": 0.03076923,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "canal03",
+        "score": 0.029857397,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "canal10",
+        "score": 0.029761905,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 12
+        }
+      },
+      {
+        "id": "canal05",
+        "score": 0.029709507,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 11
+        }
+      },
+      {
+        "id": "canal07",
+        "score": 0.016129032,
+        "ranks": {
+          "bm25": null,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "canal12",
+        "score": 0.015873017,
+        "ranks": {
+          "bm25": null,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "canal11",
+        "score": 0.015625,
+        "ranks": {
+          "bm25": null,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "canal04",
+        "score": 0.015151516,
+        "ranks": {
+          "bm25": null,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "canal01",
+        "score": 0.014492754,
+        "ranks": {
+          "bm25": null,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "canal09",
+        "score": 0.014285714,
+        "ranks": {
+          "bm25": null,
+          "semantic": 10
+        }
+      }
+    ],
+    "canalQ03": [
+      {
+        "id": "canal02",
+        "score": 0.032522473,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "canal03",
+        "score": 0.032522473,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "canal06",
+        "score": 0.031257633,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "canal04",
+        "score": 0.03125,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "canal01",
+        "score": 0.03102453,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "canal05",
+        "score": 0.03053613,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "canal11",
+        "score": 0.029418128,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "canal07",
+        "score": 0.029198635,
+        "ranks": {
+          "bm25": 9,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "canal12",
+        "score": 0.028991597,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "canal08",
+        "score": 0.028814262,
+        "ranks": {
+          "bm25": 12,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "canal09",
+        "score": 0.028174603,
+        "ranks": {
+          "bm25": 10,
+          "semantic": 12
+        }
+      },
+      {
+        "id": "canal10",
+        "score": 0.028169014,
+        "ranks": {
+          "bm25": 11,
+          "semantic": 11
+        }
+      }
+    ],
+    "canalQ04": [
+      {
+        "id": "canal10",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "canal09",
+        "score": 0.032002047,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "canal11",
+        "score": 0.032002047,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "canal12",
+        "score": 0.030776516,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "canal06",
+        "score": 0.030309988,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "canal05",
+        "score": 0.030117754,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "canal03",
+        "score": 0.030090498,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "canal07",
+        "score": 0.029857397,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "canal08",
+        "score": 0.02900988,
+        "ranks": {
+          "bm25": 11,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "canal02",
+        "score": 0.028381642,
+        "ranks": {
+          "bm25": 9,
+          "semantic": 12
+        }
+      },
+      {
+        "id": "canal04",
+        "score": 0.028370222,
+        "ranks": {
+          "bm25": 10,
+          "semantic": 11
+        }
+      },
+      {
+        "id": "canal01",
+        "score": 0.014285714,
+        "ranks": {
+          "bm25": null,
+          "semantic": 10
+        }
+      }
+    ],
+    "canalQ05": [
+      {
+        "id": "canal06",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "canal12",
+        "score": 0.031257633,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "canal08",
+        "score": 0.030798389,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "canal05",
+        "score": 0.030776516,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "canal10",
+        "score": 0.030213539,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 11
+        }
+      },
+      {
+        "id": "canal01",
+        "score": 0.030117754,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "canal02",
+        "score": 0.030076887,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "canal04",
+        "score": 0.030017922,
+        "ranks": {
+          "bm25": 12,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "canal07",
+        "score": 0.02967033,
+        "ranks": {
+          "bm25": 10,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "canal03",
+        "score": 0.029411765,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "canal11",
+        "score": 0.028778467,
+        "ranks": {
+          "bm25": 9,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "canal09",
+        "score": 0.027973397,
+        "ranks": {
+          "bm25": 11,
+          "semantic": 12
+        }
+      }
+    ],
+    "canalQ06": [
+      {
+        "id": "canal07",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "canal08",
+        "score": 0.032002047,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "canal01",
+        "score": 0.031280547,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "canal12",
+        "score": 0.031257633,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "canal04",
+        "score": 0.03125,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "canal06",
+        "score": 0.029877368,
+        "ranks": {
+          "bm25": 9,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "canal11",
+        "score": 0.029850746,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "canal03",
+        "score": 0.029198635,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "canal05",
+        "score": 0.029040404,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 12
+        }
+      },
+      {
+        "id": "canal10",
+        "score": 0.028594771,
+        "ranks": {
+          "bm25": 12,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "canal02",
+        "score": 0.028370222,
+        "ranks": {
+          "bm25": 11,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "canal09",
+        "score": 0.028370222,
+        "ranks": {
+          "bm25": 10,
+          "semantic": 11
+        }
+      }
+    ],
+    "canalQ07": [
+      {
+        "id": "canal12",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "canal02",
+        "score": 0.031280547,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "canal11",
+        "score": 0.03125,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "canal06",
+        "score": 0.03102453,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "canal09",
+        "score": 0.030834915,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "canal05",
+        "score": 0.03015873,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "canal03",
+        "score": 0.030090498,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "canal10",
+        "score": 0.02967033,
+        "ranks": {
+          "bm25": 10,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "canal07",
+        "score": 0.02900988,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 11
+        }
+      },
+      {
+        "id": "canal08",
+        "score": 0.02857726,
+        "ranks": {
+          "bm25": 11,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "canal04",
+        "score": 0.028381642,
+        "ranks": {
+          "bm25": 9,
+          "semantic": 12
+        }
+      },
+      {
+        "id": "canal01",
+        "score": 0.014925373,
+        "ranks": {
+          "bm25": null,
+          "semantic": 7
+        }
+      }
+    ],
+    "canalQ08": [
+      {
+        "id": "canal11",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "canal04",
+        "score": 0.032002047,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "canal08",
+        "score": 0.032002047,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "canal05",
+        "score": 0.03125,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "canal06",
+        "score": 0.03053613,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "canal09",
+        "score": 0.02967033,
+        "ranks": {
+          "bm25": 10,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "canal02",
+        "score": 0.029437229,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "canal07",
+        "score": 0.029198635,
+        "ranks": {
+          "bm25": 9,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "canal03",
+        "score": 0.02900988,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 11
+        }
+      },
+      {
+        "id": "canal10",
+        "score": 0.02900988,
+        "ranks": {
+          "bm25": 11,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "canal12",
+        "score": 0.028594771,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 12
+        }
+      },
+      {
+        "id": "canal01",
+        "score": 0.014492754,
+        "ranks": {
+          "bm25": null,
+          "semantic": 9
+        }
+      }
+    ],
+    "orchardQ01": [
+      {
+        "id": "orchard07",
+        "score": 0.032266457,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "orchard09",
+        "score": 0.032266457,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "orchard08",
+        "score": 0.032258064,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "orchard06",
+        "score": 0.03053613,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "orchard11",
+        "score": 0.030309988,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "orchard05",
+        "score": 0.029910713,
+        "ranks": {
+          "bm25": 10,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "orchard10",
+        "score": 0.029910713,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "orchard01",
+        "score": 0.02964427,
+        "ranks": {
+          "bm25": 9,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "orchard03",
+        "score": 0.028814262,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 12
+        }
+      },
+      {
+        "id": "orchard02",
+        "score": 0.02879039,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 11
+        }
+      },
+      {
+        "id": "orchard12",
+        "score": 0.02879039,
+        "ranks": {
+          "bm25": 11,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "orchard04",
+        "score": 0.028381642,
+        "ranks": {
+          "bm25": 12,
+          "semantic": 9
+        }
+      }
+    ],
+    "orchardQ02": [
+      {
+        "id": "orchard12",
+        "score": 0.03201844,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "orchard05",
+        "score": 0.031513646,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "orchard01",
+        "score": 0.031280547,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "orchard09",
+        "score": 0.030886196,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "orchard04",
+        "score": 0.030798389,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "orchard08",
+        "score": 0.030117754,
+        "ranks": {
+          "bm25": 9,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "orchard07",
+        "score": 0.029761905,
+        "ranks": {
+          "bm25": 12,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "orchard11",
+        "score": 0.02967033,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "orchard06",
+        "score": 0.029437229,
+        "ranks": {
+          "bm25": 10,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "orchard02",
+        "score": 0.029411765,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "orchard10",
+        "score": 0.02900988,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 11
+        }
+      },
+      {
+        "id": "orchard03",
+        "score": 0.027973397,
+        "ranks": {
+          "bm25": 11,
+          "semantic": 12
+        }
+      }
+    ],
+    "orchardQ03": [
+      {
+        "id": "orchard09",
+        "score": 0.032002047,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "orchard03",
+        "score": 0.031318817,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "orchard02",
+        "score": 0.031257633,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "orchard05",
+        "score": 0.030330881,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "orchard04",
+        "score": 0.030213539,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 11
+        }
+      },
+      {
+        "id": "orchard01",
+        "score": 0.030090498,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "orchard07",
+        "score": 0.02964427,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "orchard06",
+        "score": 0.028814262,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 12
+        }
+      },
+      {
+        "id": "orchard12",
+        "score": 0.016393442,
+        "ranks": {
+          "bm25": null,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "orchard08",
+        "score": 0.015625,
+        "ranks": {
+          "bm25": null,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "orchard10",
+        "score": 0.015151516,
+        "ranks": {
+          "bm25": null,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "orchard11",
+        "score": 0.014285714,
+        "ranks": {
+          "bm25": null,
+          "semantic": 10
+        }
+      }
+    ],
+    "orchardQ04": [
+      {
+        "id": "orchard04",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "orchard06",
+        "score": 0.030621786,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "orchard10",
+        "score": 0.030578898,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "orchard02",
+        "score": 0.030550374,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "orchard01",
+        "score": 0.03053613,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "orchard05",
+        "score": 0.030414747,
+        "ranks": {
+          "bm25": 10,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "orchard03",
+        "score": 0.030365769,
+        "ranks": {
+          "bm25": 9,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "orchard11",
+        "score": 0.030076887,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "orchard12",
+        "score": 0.029513888,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 12
+        }
+      },
+      {
+        "id": "orchard07",
+        "score": 0.029469123,
+        "ranks": {
+          "bm25": 11,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "orchard08",
+        "score": 0.028991597,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "orchard09",
+        "score": 0.014084507,
+        "ranks": {
+          "bm25": null,
+          "semantic": 11
+        }
+      }
+    ],
+    "orchardQ05": [
+      {
+        "id": "orchard07",
+        "score": 0.032522473,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "orchard09",
+        "score": 0.032266457,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "orchard06",
+        "score": 0.03125,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "orchard04",
+        "score": 0.030578898,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "orchard05",
+        "score": 0.030303031,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "orchard08",
+        "score": 0.030213539,
+        "ranks": {
+          "bm25": 11,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "orchard03",
+        "score": 0.029877368,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "orchard01",
+        "score": 0.029850746,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "orchard12",
+        "score": 0.029273504,
+        "ranks": {
+          "bm25": 12,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "orchard10",
+        "score": 0.02879039,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 11
+        }
+      },
+      {
+        "id": "orchard11",
+        "score": 0.028778467,
+        "ranks": {
+          "bm25": 9,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "orchard02",
+        "score": 0.028174603,
+        "ranks": {
+          "bm25": 10,
+          "semantic": 12
+        }
+      }
+    ],
+    "orchardQ06": [
+      {
+        "id": "orchard01",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "orchard02",
+        "score": 0.032258064,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "orchard12",
+        "score": 0.031498015,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "orchard09",
+        "score": 0.03015873,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "orchard06",
+        "score": 0.030090498,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "orchard11",
+        "score": 0.030090498,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "orchard05",
+        "score": 0.029910713,
+        "ranks": {
+          "bm25": 10,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "orchard03",
+        "score": 0.029418128,
+        "ranks": {
+          "bm25": 9,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "orchard10",
+        "score": 0.029236022,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 11
+        }
+      },
+      {
+        "id": "orchard07",
+        "score": 0.029040404,
+        "ranks": {
+          "bm25": 12,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "orchard08",
+        "score": 0.028814262,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 12
+        }
+      },
+      {
+        "id": "orchard04",
+        "score": 0.02857726,
+        "ranks": {
+          "bm25": 11,
+          "semantic": 9
+        }
+      }
+    ],
+    "orchardQ07": [
+      {
+        "id": "orchard10",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "orchard11",
+        "score": 0.032258064,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "orchard06",
+        "score": 0.031746034,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "orchard08",
+        "score": 0.030776516,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "orchard07",
+        "score": 0.030330881,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "orchard02",
+        "score": 0.030309988,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "orchard01",
+        "score": 0.02967033,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 10
+        }
+      },
+      {
+        "id": "orchard03",
+        "score": 0.029236022,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 11
+        }
+      },
+      {
+        "id": "orchard04",
+        "score": 0.029211087,
+        "ranks": {
+          "bm25": 10,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "orchard05",
+        "score": 0.02857726,
+        "ranks": {
+          "bm25": 11,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "orchard12",
+        "score": 0.028381642,
+        "ranks": {
+          "bm25": 9,
+          "semantic": 12
+        }
+      },
+      {
+        "id": "orchard09",
+        "score": 0.014705882,
+        "ranks": {
+          "bm25": null,
+          "semantic": 8
+        }
+      }
+    ],
+    "orchardQ08": [
+      {
+        "id": "orchard11",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        }
+      },
+      {
+        "id": "orchard10",
+        "score": 0.032258064,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 2
+        }
+      },
+      {
+        "id": "orchard09",
+        "score": 0.031746034,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 3
+        }
+      },
+      {
+        "id": "orchard07",
+        "score": 0.031009614,
+        "ranks": {
+          "bm25": 5,
+          "semantic": 4
+        }
+      },
+      {
+        "id": "orchard08",
+        "score": 0.030550374,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 7
+        }
+      },
+      {
+        "id": "orchard06",
+        "score": 0.03053613,
+        "ranks": {
+          "bm25": 6,
+          "semantic": 5
+        }
+      },
+      {
+        "id": "orchard04",
+        "score": 0.029198635,
+        "ranks": {
+          "bm25": 8,
+          "semantic": 9
+        }
+      },
+      {
+        "id": "orchard05",
+        "score": 0.029040404,
+        "ranks": {
+          "bm25": 12,
+          "semantic": 6
+        }
+      },
+      {
+        "id": "orchard02",
+        "score": 0.028991597,
+        "ranks": {
+          "bm25": 10,
+          "semantic": 8
+        }
+      },
+      {
+        "id": "orchard12",
+        "score": 0.028814262,
+        "ranks": {
+          "bm25": 7,
+          "semantic": 12
+        }
+      },
+      {
+        "id": "orchard01",
+        "score": 0.02857726,
+        "ranks": {
+          "bm25": 9,
+          "semantic": 11
+        }
+      },
+      {
+        "id": "orchard03",
+        "score": 0.028370222,
+        "ranks": {
+          "bm25": 11,
+          "semantic": 10
+        }
+      }
+    ]
+  }
+}

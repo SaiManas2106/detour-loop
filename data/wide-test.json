@@ -1,0 +1,646 @@
+{
+  "docs": [
+    {
+      "id": "glen01",
+      "station": "glen",
+      "text": "Enter from Tannery Lane using the ramp beside the clock shop."
+    },
+    {
+      "id": "glen02",
+      "station": "glen",
+      "text": "For a step-free exit to Tannery Lane, take lift G4 and turn right past the florist."
+    },
+    {
+      "id": "glen03",
+      "station": "glen",
+      "text": "Lift G3 between the ticket hall and platform 1 is closed for inspection."
+    },
+    {
+      "id": "glen04",
+      "station": "glen",
+      "text": "Use lift G6 at the far end of platform 2 for the footbridge."
+    },
+    {
+      "id": "glen05",
+      "station": "glen",
+      "text": "An attendant at the footbridge can bring a portable boarding ramp."
+    },
+    {
+      "id": "glen06",
+      "station": "glen",
+      "text": "The Tannery Lane ticket window closes at 18:30 on weekdays."
+    },
+    {
+      "id": "glen07",
+      "station": "glen",
+      "text": "You can still load cash onto a fare card at the machines beside the florist."
+    },
+    {
+      "id": "glen08",
+      "station": "glen",
+      "text": "Route 27 to Birch End boards at bay D on Market Row."
+    },
+    {
+      "id": "glen09",
+      "station": "glen",
+      "text": "From 21:00, the last three Route 27 departures use the library stop instead."
+    },
+    {
+      "id": "glen10",
+      "station": "glen",
+      "text": "Show a valid rail ticket to the driver to ride the replacement coach at no extra charge."
+    },
+    {
+      "id": "glen11",
+      "station": "glen",
+      "text": "Follow the blue floor markers from the ticket hall to the replacement coach on Mill Street."
+    },
+    {
+      "id": "glen12",
+      "station": "glen",
+      "text": "The staffed bicycle store under the footbridge opens at 06:15."
+    },
+    {
+      "id": "summit01",
+      "station": "summit",
+      "text": "The upper entrance on Lookout Road is open only for passengers leaving the station."
+    },
+    {
+      "id": "summit02",
+      "station": "summit",
+      "text": "For entry from Lookout Road, follow the signed path downhill to the Pine Court doors."
+    },
+    {
+      "id": "summit03",
+      "station": "summit",
+      "text": "Lift S1 at Pine Court takes passengers to the lower concourse."
+    },
+    {
+      "id": "summit04",
+      "station": "summit",
+      "text": "The lower concourse lift to platform 4 is out of service until Friday morning."
+    },
+    {
+      "id": "summit05",
+      "station": "summit",
+      "text": "For platform 4, cross the lower concourse and take the covered ramp beside the bakery."
+    },
+    {
+      "id": "summit06",
+      "station": "summit",
+      "text": "There is a help button on the bakery wall for passengers needing an escort."
+    },
+    {
+      "id": "summit07",
+      "station": "summit",
+      "text": "The ticket office has moved from Pine Court to the east end of platform 3."
+    },
+    {
+      "id": "summit08",
+      "station": "summit",
+      "text": "The east ticket office sells group passes until 16:00 each Saturday."
+    },
+    {
+      "id": "summit09",
+      "station": "summit",
+      "text": "The first weekday shuttle leaves the ski museum at 05:40."
+    },
+    {
+      "id": "summit10",
+      "station": "summit",
+      "text": "Shuttles returning to the ski museum depart from stop F opposite Pine Court."
+    },
+    {
+      "id": "summit11",
+      "station": "summit",
+      "text": "Fold large pushchairs before boarding the shuttle."
+    },
+    {
+      "id": "summit12",
+      "station": "summit",
+      "text": "Day passes cover the shuttle only after the driver has scanned the barcode."
+    },
+    {
+      "id": "pier01",
+      "station": "pier",
+      "text": "Until noon on Wednesday, the marina gate admits passengers but cannot be used to leave."
+    },
+    {
+      "id": "pier02",
+      "station": "pier",
+      "text": "For the marina exit, take the south passage to Anchor Square and use the crossing."
+    },
+    {
+      "id": "pier03",
+      "station": "pier",
+      "text": "Lift P7 near berth 2 is reserved for freight."
+    },
+    {
+      "id": "pier04",
+      "station": "pier",
+      "text": "Passengers with luggage can ride lift P8 from berth 2 to the station balcony."
+    },
+    {
+      "id": "pier05",
+      "station": "pier",
+      "text": "The balcony ticket kiosk accepts contactless payments only."
+    },
+    {
+      "id": "pier06",
+      "station": "pier",
+      "text": "For cash fares, visit the booth at the north end of Anchor Square."
+    },
+    {
+      "id": "pier07",
+      "station": "pier",
+      "text": "The last ferry to West Island leaves berth 5 at 23:10."
+    },
+    {
+      "id": "pier08",
+      "station": "pier",
+      "text": "The last rail departure for West Island leaves platform 5 at 23:25."
+    },
+    {
+      "id": "pier09",
+      "station": "pier",
+      "text": "Request a boarding plate from the crew at the gangway before joining the ferry queue."
+    },
+    {
+      "id": "pier10",
+      "station": "pier",
+      "text": "The bus to West Island stops outside the customs building while the pier road is resurfaced."
+    },
+    {
+      "id": "pier11",
+      "station": "pier",
+      "text": "The airport bus has moved to the far side of the customs building near the red postbox."
+    },
+    {
+      "id": "pier12",
+      "station": "pier",
+      "text": "Small pets must stay in a closed carrier on the airport bus."
+    },
+    {
+      "id": "canal01",
+      "station": "canal",
+      "text": "Barge Street entrance B is closed because of a damaged water main."
+    },
+    {
+      "id": "canal02",
+      "station": "canal",
+      "text": "Use entrance D on Lock Lane to reach the concourse without stairs."
+    },
+    {
+      "id": "canal03",
+      "station": "canal",
+      "text": "The exit to Lock Lane is through door E by the newspaper stand."
+    },
+    {
+      "id": "canal04",
+      "station": "canal",
+      "text": "The ticket gates beside door E are set for outbound travel only."
+    },
+    {
+      "id": "canal05",
+      "station": "canal",
+      "text": "Lift C2 connects the concourse to the westbound tracks."
+    },
+    {
+      "id": "canal06",
+      "station": "canal",
+      "text": "For eastbound services, follow the yellow handrail to lift C5."
+    },
+    {
+      "id": "canal07",
+      "station": "canal",
+      "text": "The service counter beside lift C5 can exchange damaged travel cards."
+    },
+    {
+      "id": "canal08",
+      "station": "canal",
+      "text": "To add money to a working travel card, use the machine facing lift C2."
+    },
+    {
+      "id": "canal09",
+      "station": "canal",
+      "text": "The canal crossing bus runs every 15 minutes until 19:00."
+    },
+    {
+      "id": "canal10",
+      "station": "canal",
+      "text": "After 19:00, the crossing bus operates twice an hour until midnight."
+    },
+    {
+      "id": "canal11",
+      "station": "canal",
+      "text": "At weekends the crossing bus boards outside the old pumping station."
+    },
+    {
+      "id": "canal12",
+      "station": "canal",
+      "text": "If the footbridge alarm sounds, wait behind the white line until a steward waves you across."
+    },
+    {
+      "id": "orchard01",
+      "station": "orchard",
+      "text": "For the step-free route from Pear Walk to the ticket hall, take lift O6 beside the fountain."
+    },
+    {
+      "id": "orchard02",
+      "station": "orchard",
+      "text": "Travelers leaving for Pear Walk should use the ramp past the garden center."
+    },
+    {
+      "id": "orchard03",
+      "station": "orchard",
+      "text": "The fountain escalator is stopped for maintenance until 10:00."
+    },
+    {
+      "id": "orchard04",
+      "station": "orchard",
+      "text": "Lift O9 to the northbound platform is working again after a power fault."
+    },
+    {
+      "id": "orchard05",
+      "station": "orchard",
+      "text": "The southbound platform lift remains closed pending a safety check."
+    },
+    {
+      "id": "orchard06",
+      "station": "orchard",
+      "text": "For southbound trains, go to platform 1 and ask the dispatcher to open the level crossing."
+    },
+    {
+      "id": "orchard07",
+      "station": "orchard",
+      "text": "The dispatcher on platform 1 also issues temporary travel vouchers for canceled trains."
+    },
+    {
+      "id": "orchard08",
+      "station": "orchard",
+      "text": "Vouchers are valid on local buses until the end of the service day."
+    },
+    {
+      "id": "orchard09",
+      "station": "orchard",
+      "text": "Express buses require a separate ticket even if you have a travel voucher."
+    },
+    {
+      "id": "orchard10",
+      "station": "orchard",
+      "text": "The local bus to Meadow Park boards beside the garden center."
+    },
+    {
+      "id": "orchard11",
+      "station": "orchard",
+      "text": "The Meadow Park express leaves from stand 8 behind the garden center."
+    },
+    {
+      "id": "orchard12",
+      "station": "orchard",
+      "text": "The information desk loans wheelchairs from 07:00 to 20:00."
+    }
+  ],
+  "questions": [
+    {
+      "id": "glenQ01",
+      "station": "glen",
+      "query": "What should the exit panel tell someone heading to Tannery Lane who can't use steps?",
+      "expected": [
+        "glen02"
+      ],
+      "reason": "Only the outbound direction specifies a lift and a turn toward that street."
+    },
+    {
+      "id": "glenQ02",
+      "station": "glen",
+      "query": "When is the inspection of G3 due to finish?",
+      "expected": [],
+      "reason": "The closure has no completion time."
+    },
+    {
+      "id": "glenQ03",
+      "station": "glen",
+      "query": "I need both parts of the replacement coach advice. How do riders get to it from the hall, and how do they avoid paying again?",
+      "expected": [
+        "glen10",
+        "glen11"
+      ],
+      "reason": "One sentence gives the walking route and another explains proof of payment."
+    },
+    {
+      "id": "glenQ04",
+      "station": "glen",
+      "query": "Who can supply a ramp to help someone get onto a train, and where should they ask?",
+      "expected": [
+        "glen05"
+      ],
+      "reason": "The portable ramp is available from the attendant on the bridge."
+    },
+    {
+      "id": "glenQ05",
+      "station": "glen",
+      "query": "Can I use a bank card at the machines by the florist?",
+      "expected": [],
+      "reason": "Cash loading is specified, but acceptance of bank cards is unknown."
+    },
+    {
+      "id": "glenQ06",
+      "station": "glen",
+      "query": "Where does the bus to Birch End normally pick up, and what changes for its final runs?",
+      "expected": [
+        "glen08",
+        "glen09"
+      ],
+      "reason": "The normal bay and late change are given separately."
+    },
+    {
+      "id": "glenQ07",
+      "station": "glen",
+      "query": "How many bikes can the storage room under the bridge take?",
+      "expected": [],
+      "reason": "Only the store's location and opening time are given."
+    },
+    {
+      "id": "glenQ08",
+      "station": "glen",
+      "query": "When does the ticket window close on a weekday?",
+      "expected": [
+        "glen06"
+      ],
+      "reason": "The ticket window has a weekday closing time."
+    },
+    {
+      "id": "summitQ01",
+      "station": "summit",
+      "query": "What time does the last shuttle get back to the ski museum on Sundays?",
+      "expected": [],
+      "reason": "No Sunday arrival time or last service is listed."
+    },
+    {
+      "id": "summitQ02",
+      "station": "summit",
+      "query": "Which restriction applies to the upper entrance, and where should people on that road go to enter instead?",
+      "expected": [
+        "summit01",
+        "summit02"
+      ],
+      "reason": "The exit-only restriction and the path to the alternative entry are separate."
+    },
+    {
+      "id": "summitQ03",
+      "station": "summit",
+      "query": "Where do we send groups to buy passes in person and when do Saturday sales of those passes end?",
+      "expected": [
+        "summit07",
+        "summit08"
+      ],
+      "reason": "The relocation gives the exact office location and the sales notice gives the cutoff."
+    },
+    {
+      "id": "summitQ04",
+      "station": "summit",
+      "query": "How can a rider request somebody to walk with them?",
+      "expected": [
+        "summit06"
+      ],
+      "reason": "The help button is specifically for requesting an escort."
+    },
+    {
+      "id": "summitQ05",
+      "station": "summit",
+      "query": "What's the price of a group pass for four people?",
+      "expected": [],
+      "reason": "The office and sales hours supply no price."
+    },
+    {
+      "id": "summitQ06",
+      "station": "summit",
+      "query": "Which step-free route should we print from the lower concourse to platform 4?",
+      "expected": [
+        "summit05"
+      ],
+      "reason": "The covered ramp is the specified route from the concourse."
+    },
+    {
+      "id": "summitQ07",
+      "station": "summit",
+      "query": "What does a day pass holder have to do to use it on the shuttle?",
+      "expected": [
+        "summit12"
+      ],
+      "reason": "Coverage is conditional on a driver scanning the barcode."
+    },
+    {
+      "id": "summitQ08",
+      "station": "summit",
+      "query": "Is there a weight limit on the lift from Pine Court?",
+      "expected": [],
+      "reason": "A destination is given for that lift, with no load rating."
+    },
+    {
+      "id": "pierQ01",
+      "station": "pier",
+      "query": "Which lift should we recommend to travelers with suitcases going up from berth 2?",
+      "expected": [
+        "pier04"
+      ],
+      "reason": "The passenger lift connects this berth with the balcony."
+    },
+    {
+      "id": "pierQ02",
+      "station": "pier",
+      "query": "Where can a rider pay with notes or coins, and which payment method does the balcony kiosk allow?",
+      "expected": [
+        "pier05",
+        "pier06"
+      ],
+      "reason": "Cash payment and the kiosk rule appear in separate lines."
+    },
+    {
+      "id": "pierQ03",
+      "station": "pier",
+      "query": "How much extra does it cost to take a small dog on the airport bus?",
+      "expected": [],
+      "reason": "A carrier rule gives no pet charge."
+    },
+    {
+      "id": "pierQ04",
+      "station": "pier",
+      "query": "For the Wednesday closure box, when does the marina gate restriction end?",
+      "expected": [
+        "pier01"
+      ],
+      "reason": "The gate notice supplies both the day and cutoff."
+    },
+    {
+      "id": "pierQ05",
+      "station": "pier",
+      "query": "Is P8 wide enough for a double stroller?",
+      "expected": [],
+      "reason": "No cabin dimensions or stroller policy are provided."
+    },
+    {
+      "id": "pierQ06",
+      "station": "pier",
+      "query": "Please pull the pickup instructions for the bus to the airport.",
+      "expected": [
+        "pier11"
+      ],
+      "reason": "The airport route has a particular boarding point near the postbox."
+    },
+    {
+      "id": "pierQ07",
+      "station": "pier",
+      "query": "What is the final departure time by boat and the final departure time by train to West Island?",
+      "expected": [
+        "pier07",
+        "pier08"
+      ],
+      "reason": "The boat and rail cutoff times appear in two different lines."
+    },
+    {
+      "id": "pierQ08",
+      "station": "pier",
+      "query": "Does a rail ticket also cover the bus to West Island while the road is being repaired?",
+      "expected": [],
+      "reason": "The temporary bus stop notice gives no rail ticket validity rule."
+    },
+    {
+      "id": "canalQ01",
+      "station": "canal",
+      "query": "Do we have a date for reopening the Barge Street entrance?",
+      "expected": [],
+      "reason": "The cause of closure is supplied without a reopening date."
+    },
+    {
+      "id": "canalQ02",
+      "station": "canal",
+      "query": "Which machine should someone use to put more credit on an undamaged card?",
+      "expected": [
+        "canal08"
+      ],
+      "reason": "The top-up machine is located by a specific lift."
+    },
+    {
+      "id": "canalQ03",
+      "station": "canal",
+      "query": "Which entrance do we give for step-free arrival from Lock Lane, and which door do we name for the exit back onto that street?",
+      "expected": [
+        "canal02",
+        "canal03"
+      ],
+      "reason": "The street entrance and the exit to the same street use different doors."
+    },
+    {
+      "id": "canalQ04",
+      "station": "canal",
+      "query": "During the evening changeover, how often does the crossing bus run before and after the switch?",
+      "expected": [
+        "canal09",
+        "canal10"
+      ],
+      "reason": "Two service intervals apply on the two sides of the evening cutoff."
+    },
+    {
+      "id": "canalQ05",
+      "station": "canal",
+      "query": "Which color should a person taking an eastbound train follow to the elevator?",
+      "expected": [
+        "canal06"
+      ],
+      "reason": "The handrail color is stated with the eastbound lift."
+    },
+    {
+      "id": "canalQ06",
+      "station": "canal",
+      "query": "Will the service counter replace a damaged travel card free of charge?",
+      "expected": [],
+      "reason": "An exchange service is offered without a fee policy."
+    },
+    {
+      "id": "canalQ07",
+      "station": "canal",
+      "query": "What should walkers do if they hear the warning signal on the bridge?",
+      "expected": [
+        "canal12"
+      ],
+      "reason": "Only the alarm response gives the waiting position and permission to cross."
+    },
+    {
+      "id": "canalQ08",
+      "station": "canal",
+      "query": "Are the weekend departures from the pumping station accessible to wheelchairs?",
+      "expected": [],
+      "reason": "The boarding location is known, but bus accessibility is unspecified."
+    },
+    {
+      "id": "orchardQ01",
+      "station": "orchard",
+      "query": "I need one line each on the local bus and express bus rules for travel vouchers. Which journeys do they cover?",
+      "expected": [
+        "orchard08",
+        "orchard09"
+      ],
+      "reason": "The local service accepts vouchers within its time limit and the express has a separate ticket rule."
+    },
+    {
+      "id": "orchardQ02",
+      "station": "orchard",
+      "query": "When can a passenger borrow a wheelchair from the station?",
+      "expected": [
+        "orchard12"
+      ],
+      "reason": "The loan service supplies a daily time window."
+    },
+    {
+      "id": "orchardQ03",
+      "station": "orchard",
+      "query": "Is a deposit required for a borrowed wheelchair?",
+      "expected": [],
+      "reason": "Loan hours do not establish whether a deposit is required."
+    },
+    {
+      "id": "orchardQ04",
+      "station": "orchard",
+      "query": "What caused the interruption to the elevator serving northbound passengers?",
+      "expected": [
+        "orchard04"
+      ],
+      "reason": "The restoration notice specifies the cause of the earlier fault."
+    },
+    {
+      "id": "orchardQ05",
+      "station": "orchard",
+      "query": "Does the dispatcher issue a voucher if a train is delayed by half an hour?",
+      "expected": [],
+      "reason": "Canceled trains are covered, but delays are not discussed."
+    },
+    {
+      "id": "orchardQ06",
+      "station": "orchard",
+      "query": "How do passengers get from Pear Walk into the ticket hall without using the stairs?",
+      "expected": [
+        "orchard01"
+      ],
+      "reason": "The incoming route leads from the street to the hall by lift."
+    },
+    {
+      "id": "orchardQ07",
+      "station": "orchard",
+      "query": "Where do people wait for each of the two bus services to Meadow Park?",
+      "expected": [
+        "orchard10",
+        "orchard11"
+      ],
+      "reason": "The express and local boarding places are given separately."
+    },
+    {
+      "id": "orchardQ08",
+      "station": "orchard",
+      "query": "How many minutes does the express save on the way to Meadow Park?",
+      "expected": [],
+      "reason": "Neither bus journey time is supplied."
+    }
+  ]
+}

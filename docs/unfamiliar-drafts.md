@@ -30,3 +30,24 @@ The [new selector](../station_search.py) weights distinctive shared terms within
 The [32 development cases](../data/wide-dev-scores.json) had 28 relevant links. Pinecone's first two results found 25 with 39 extras. The earlier selector found 17 with two extras. The revised method found 28 with zero extras after inspecting these examples. Local BM25 plus the same revised method also found all 28. No evidence of a hybrid advantage on this split.
 
 We also tried the new method on the older 145 known questions about 22 much shorter drafts. It found 85 of 125 links with 27 extras, compared with 115 and five extras for the prior selector. Keep the existing selector on the original collection. Expose the new method as a separate experiment for richer collections. No hidden switching based on a question's reference answer. Freeze this choice and both implementations before opening the reserved split.
+
+## First run on five reserved stations
+
+The [frozen method](https://github.com/SaiManas2106/detour-loop/commit/4a81abed5653fbf00d62ad07e62e1cf82a813ab4) saw none of the five stations, 60 drafts or 40 questions during development. The [saved responses](../data/wide-test-hits.json) contain all twelve candidates at the station for every question. The [scoring record](../data/wide-test-scores.json) retains every relevant link gained and lost. Two AI authors wrote separate splits, including their own labels. This is a document transfer test with synthetic material, with no passenger or agency validation.
+
+| Ranking and selection | Correct | Extra | Missed | Precision | Recall | Unsupported questions flagged |
+|---|---:|---:|---:|---:|---:|---:|
+| BM25 first two | 29 | 51 | 6 | 36.25% | 82.86% | 15/15 |
+| BM25, earlier filter | 10 | 3 | 25 | 76.92% | 28.57% | 1/15 |
+| BM25, station filter | 20 | 4 | 15 | 83.33% | 57.14% | 3/15 |
+| Pinecone hybrid first two | 32 | 48 | 3 | 40% | 91.43% | 15/15 |
+| Pinecone, earlier filter | 10 | 3 | 25 | 76.92% | 28.57% | 1/15 |
+| Pinecone, station filter | 20 | 5 | 15 | 80% | 57.14% | 4/15 |
+
+Pinecone found three more relevant lines than local BM25 in the first two positions. After filtering the two methods tied on recall, with one fewer extra from BM25. The station filter recovered twelve correct links the previous filter missed but lost two of its correct links, `glen08` and `pier11`. It dropped thirteen of the raw top two's correct links and gained one. Only 18 of 25 answerable queries kept at least one relevant line. By station it found 4/7 at Glen, 3/7 at Summit, 3/7 at Pier, 4/7 at Canal and 6/7 at Orchard. It recommended one closed lift when a usable route was requested. Keep the underlying ranking visible. A returned line is never a route recommendation.
+
+Run `python -B tools/wide_eval.py` for the offline comparison. Local BM25 uses case-folded word tokens, k1 of 1.2 and b of 0.75. Both methods always rank all twelve, including zero lexical scores, before applying identical selectors. The permanent first-run record does not change with later fixes.
+
+## Follow-up plan
+
+Test one further revision on 45 separately authored new questions over the same nine stations. Each station has two single-line requests, one two-line request and two unsupported controls. Preserve the earlier recordings. Compare all selectors on exactly the same new responses, count losses and false leads, and distinguish questions about familiar documents from the harder document transfer test above. The new questions are withheld from development until the revision is committed.
