@@ -33,6 +33,9 @@ def summarize(rows, methods=("baseline", "model", "combined")):
                failures=sum(r["failure"] for r in rows), metrics={})
     for key in methods:
         scores = metrics(rows, key)
+        if key == "model":
+            # A failed call on a negative control is not a successful reading.
+            scores["valid_exact"] = sum(not r["failure"] and set(r[key]) == set(r["expected"]) for r in rows)
         for rate, error in (("precision", "fp"), ("recall", "fn")):
             scores[rate + "_interval"] = interval(scores["tp"], scores["tp"] + scores[error])
         for diff, first, second in (("lost", "baseline", key), ("gained", key, "baseline")):
@@ -74,6 +77,26 @@ def groups(rows):
     for row in rows:
         by_operator[row["agency"]].append(row)
     return {k: summarize(v) for k, v in sorted(by_operator.items())}
+
+
+def public_copy(report):
+    """Retain every false ID as one distinct opaque token per row.
+
+    Small models can emit arbitrary pieces of the source such as phone
+    numbers. Keep only the identities used in the other scored columns.
+    """
+    clean = []
+    for r in report["details"]:
+        safe = set(r["expected"] + r["combined"] + r["baseline"])
+        ids = sorted(code if code in safe else f"UNSUPPORTED{i}"
+                     for i, code in enumerate(r["model"], 1))
+        clean.append(dict(r, model=ids))
+    public = dict(report, details=clean, groups=groups(clean), overall=summarize(clean))
+    for k in ("baseline", "model", "combined"):
+        for field in ("tp", "fp", "fn", "exact", "precision", "recall", "false_alerts"):
+            if public["overall"]["metrics"][k][field] != report["overall"]["metrics"][k][field]:
+                raise ValueError("Redaction changed scores")
+    return public
 
 
 def verify(report):
@@ -130,7 +153,7 @@ def main():
         path = INPUT / "local-first.json"
         if path.exists():
             raise ValueError("First results already recorded")
-        report = run()
+        report = public_copy(run())
         with path.open("x", encoding="utf-8", newline="\n") as f:
             json.dump(report, f, indent=2)
             f.write("\n")
