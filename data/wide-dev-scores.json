@@ -1,0 +1,1466 @@
+{
+  "sha256": "d5429a3c9c98bbb56c55cdb48fab8991270ac3b4d3b77f842de7e76f12f7436f",
+  "stations": {
+    "elm": {
+      "raw": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 5,
+        "controls": 3,
+        "unsupported": 3,
+        "correct": 5,
+        "extra": 11,
+        "missed": 2,
+        "precision": 0.3125,
+        "recall": 0.714286,
+        "exact": 0
+      },
+      "previous": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 2,
+        "controls": 3,
+        "unsupported": 1,
+        "correct": 3,
+        "extra": 1,
+        "missed": 4,
+        "precision": 0.75,
+        "recall": 0.428571,
+        "exact": 4
+      },
+      "selected": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 5,
+        "controls": 3,
+        "unsupported": 0,
+        "correct": 7,
+        "extra": 0,
+        "missed": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact": 8
+      },
+      "bm25": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 5,
+        "controls": 3,
+        "unsupported": 3,
+        "correct": 5,
+        "extra": 11,
+        "missed": 2,
+        "precision": 0.3125,
+        "recall": 0.714286,
+        "exact": 0
+      },
+      "local_previous": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 1,
+        "controls": 3,
+        "unsupported": 1,
+        "correct": 2,
+        "extra": 2,
+        "missed": 5,
+        "precision": 0.5,
+        "recall": 0.285714,
+        "exact": 3
+      },
+      "local_selected": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 5,
+        "controls": 3,
+        "unsupported": 0,
+        "correct": 7,
+        "extra": 0,
+        "missed": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact": 8
+      }
+    },
+    "forge": {
+      "raw": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 5,
+        "controls": 3,
+        "unsupported": 3,
+        "correct": 7,
+        "extra": 9,
+        "missed": 0,
+        "precision": 0.4375,
+        "recall": 1.0,
+        "exact": 2
+      },
+      "previous": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 4,
+        "controls": 3,
+        "unsupported": 0,
+        "correct": 5,
+        "extra": 0,
+        "missed": 2,
+        "precision": 1.0,
+        "recall": 0.714286,
+        "exact": 7
+      },
+      "selected": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 5,
+        "controls": 3,
+        "unsupported": 0,
+        "correct": 7,
+        "extra": 0,
+        "missed": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact": 8
+      },
+      "bm25": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 5,
+        "controls": 3,
+        "unsupported": 3,
+        "correct": 6,
+        "extra": 10,
+        "missed": 1,
+        "precision": 0.375,
+        "recall": 0.857143,
+        "exact": 1
+      },
+      "local_previous": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 4,
+        "controls": 3,
+        "unsupported": 0,
+        "correct": 5,
+        "extra": 0,
+        "missed": 2,
+        "precision": 1.0,
+        "recall": 0.714286,
+        "exact": 7
+      },
+      "local_selected": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 5,
+        "controls": 3,
+        "unsupported": 0,
+        "correct": 7,
+        "extra": 0,
+        "missed": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact": 8
+      }
+    },
+    "larch": {
+      "raw": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 5,
+        "controls": 3,
+        "unsupported": 3,
+        "correct": 7,
+        "extra": 9,
+        "missed": 0,
+        "precision": 0.4375,
+        "recall": 1.0,
+        "exact": 2
+      },
+      "previous": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 3,
+        "controls": 3,
+        "unsupported": 0,
+        "correct": 4,
+        "extra": 0,
+        "missed": 3,
+        "precision": 1.0,
+        "recall": 0.571429,
+        "exact": 6
+      },
+      "selected": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 5,
+        "controls": 3,
+        "unsupported": 0,
+        "correct": 7,
+        "extra": 0,
+        "missed": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact": 8
+      },
+      "bm25": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 4,
+        "controls": 3,
+        "unsupported": 3,
+        "correct": 5,
+        "extra": 11,
+        "missed": 2,
+        "precision": 0.3125,
+        "recall": 0.714286,
+        "exact": 1
+      },
+      "local_previous": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 3,
+        "controls": 3,
+        "unsupported": 0,
+        "correct": 4,
+        "extra": 0,
+        "missed": 3,
+        "precision": 1.0,
+        "recall": 0.571429,
+        "exact": 6
+      },
+      "local_selected": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 5,
+        "controls": 3,
+        "unsupported": 0,
+        "correct": 7,
+        "extra": 0,
+        "missed": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact": 8
+      }
+    },
+    "marsh": {
+      "raw": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 5,
+        "controls": 3,
+        "unsupported": 3,
+        "correct": 6,
+        "extra": 10,
+        "missed": 1,
+        "precision": 0.375,
+        "recall": 0.857143,
+        "exact": 1
+      },
+      "previous": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 4,
+        "controls": 3,
+        "unsupported": 0,
+        "correct": 5,
+        "extra": 1,
+        "missed": 2,
+        "precision": 0.833333,
+        "recall": 0.714286,
+        "exact": 6
+      },
+      "selected": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 5,
+        "controls": 3,
+        "unsupported": 0,
+        "correct": 7,
+        "extra": 0,
+        "missed": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact": 8
+      },
+      "bm25": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 5,
+        "controls": 3,
+        "unsupported": 3,
+        "correct": 7,
+        "extra": 9,
+        "missed": 0,
+        "precision": 0.4375,
+        "recall": 1.0,
+        "exact": 2
+      },
+      "local_previous": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 4,
+        "controls": 3,
+        "unsupported": 0,
+        "correct": 5,
+        "extra": 1,
+        "missed": 2,
+        "precision": 0.833333,
+        "recall": 0.714286,
+        "exact": 6
+      },
+      "local_selected": {
+        "questions": 8,
+        "answerable": 5,
+        "found": 5,
+        "controls": 3,
+        "unsupported": 0,
+        "correct": 7,
+        "extra": 0,
+        "missed": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "exact": 8
+      }
+    }
+  },
+  "summary": {
+    "raw": {
+      "questions": 32,
+      "answerable": 20,
+      "found": 20,
+      "controls": 12,
+      "unsupported": 12,
+      "correct": 25,
+      "extra": 39,
+      "missed": 3,
+      "precision": 0.390625,
+      "recall": 0.892857,
+      "exact": 5
+    },
+    "previous": {
+      "questions": 32,
+      "answerable": 20,
+      "found": 13,
+      "controls": 12,
+      "unsupported": 1,
+      "correct": 17,
+      "extra": 2,
+      "missed": 11,
+      "precision": 0.894737,
+      "recall": 0.607143,
+      "exact": 23
+    },
+    "selected": {
+      "questions": 32,
+      "answerable": 20,
+      "found": 20,
+      "controls": 12,
+      "unsupported": 0,
+      "correct": 28,
+      "extra": 0,
+      "missed": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact": 32
+    },
+    "bm25": {
+      "questions": 32,
+      "answerable": 20,
+      "found": 19,
+      "controls": 12,
+      "unsupported": 12,
+      "correct": 23,
+      "extra": 41,
+      "missed": 5,
+      "precision": 0.359375,
+      "recall": 0.821429,
+      "exact": 4
+    },
+    "local_previous": {
+      "questions": 32,
+      "answerable": 20,
+      "found": 12,
+      "controls": 12,
+      "unsupported": 1,
+      "correct": 16,
+      "extra": 3,
+      "missed": 12,
+      "precision": 0.842105,
+      "recall": 0.571429,
+      "exact": 22
+    },
+    "local_selected": {
+      "questions": 32,
+      "answerable": 20,
+      "found": 20,
+      "controls": 12,
+      "unsupported": 0,
+      "correct": 28,
+      "extra": 0,
+      "missed": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact": 32
+    },
+    "vs_previous": {
+      "lost": {},
+      "added": {
+        "elmQ03": [
+          "elm06",
+          "elm08"
+        ],
+        "elmQ04": [
+          "elm05"
+        ],
+        "elmQ08": [
+          "elm10"
+        ],
+        "larchQ02": [
+          "larch01"
+        ],
+        "larchQ03": [
+          "larch08",
+          "larch09"
+        ],
+        "forgeQ01": [
+          "forge01",
+          "forge03"
+        ],
+        "marshQ03": [
+          "marsh08"
+        ],
+        "marshQ04": [
+          "marsh10"
+        ]
+      }
+    },
+    "vs_raw": {
+      "lost": {},
+      "added": {
+        "elmQ03": [
+          "elm06"
+        ],
+        "elmQ06": [
+          "elm11"
+        ],
+        "marshQ07": [
+          "marsh03"
+        ]
+      }
+    },
+    "vs_local_previous": {
+      "lost": {},
+      "added": {
+        "elmQ01": [
+          "elm01"
+        ],
+        "elmQ03": [
+          "elm06",
+          "elm08"
+        ],
+        "elmQ04": [
+          "elm05"
+        ],
+        "elmQ08": [
+          "elm10"
+        ],
+        "larchQ02": [
+          "larch01"
+        ],
+        "larchQ03": [
+          "larch08",
+          "larch09"
+        ],
+        "forgeQ01": [
+          "forge01",
+          "forge03"
+        ],
+        "marshQ03": [
+          "marsh08"
+        ],
+        "marshQ04": [
+          "marsh10"
+        ]
+      }
+    },
+    "vs_bm25": {
+      "lost": {},
+      "added": {
+        "elmQ03": [
+          "elm06"
+        ],
+        "elmQ06": [
+          "elm11"
+        ],
+        "larchQ03": [
+          "larch09"
+        ],
+        "larchQ05": [
+          "larch11"
+        ],
+        "forgeQ08": [
+          "forge09"
+        ]
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "elmQ01",
+      "station": "elm",
+      "expected": [
+        "elm01"
+      ],
+      "raw": [
+        "elm01",
+        "elm02"
+      ],
+      "previous": [
+        "elm01"
+      ],
+      "selected": [
+        "elm01"
+      ],
+      "evidence": [
+        [
+          "accessible",
+          "brook",
+          "entrance",
+          "lane",
+          "lift"
+        ]
+      ],
+      "bm25": [
+        "elm02",
+        "elm01"
+      ],
+      "local_previous": [
+        "elm02"
+      ],
+      "local_selected": [
+        "elm01"
+      ]
+    },
+    {
+      "id": "elmQ02",
+      "station": "elm",
+      "expected": [],
+      "raw": [
+        "elm07",
+        "elm10"
+      ],
+      "previous": [
+        "elm07"
+      ],
+      "selected": [],
+      "evidence": [],
+      "bm25": [
+        "elm07",
+        "elm10"
+      ],
+      "local_previous": [
+        "elm07"
+      ],
+      "local_selected": []
+    },
+    {
+      "id": "elmQ03",
+      "station": "elm",
+      "expected": [
+        "elm06",
+        "elm08"
+      ],
+      "raw": [
+        "elm08",
+        "elm10"
+      ],
+      "previous": [],
+      "selected": [
+        "elm08",
+        "elm06"
+      ],
+      "evidence": [
+        [
+          "bus",
+          "free"
+        ],
+        [
+          "board",
+          "bus"
+        ]
+      ],
+      "bm25": [
+        "elm08",
+        "elm10"
+      ],
+      "local_previous": [],
+      "local_selected": [
+        "elm08",
+        "elm06"
+      ]
+    },
+    {
+      "id": "elmQ04",
+      "station": "elm",
+      "expected": [
+        "elm05"
+      ],
+      "raw": [
+        "elm05",
+        "elm09"
+      ],
+      "previous": [],
+      "selected": [
+        "elm05"
+      ],
+      "evidence": [
+        [
+          "gate",
+          "staff",
+          "transfer"
+        ]
+      ],
+      "bm25": [
+        "elm05",
+        "elm10"
+      ],
+      "local_previous": [],
+      "local_selected": [
+        "elm05"
+      ]
+    },
+    {
+      "id": "elmQ05",
+      "station": "elm",
+      "expected": [],
+      "raw": [
+        "elm03",
+        "elm04"
+      ],
+      "previous": [],
+      "selected": [],
+      "evidence": [],
+      "bm25": [
+        "elm03",
+        "elm11"
+      ],
+      "local_previous": [],
+      "local_selected": []
+    },
+    {
+      "id": "elmQ06",
+      "station": "elm",
+      "expected": [
+        "elm03",
+        "elm11"
+      ],
+      "raw": [
+        "elm03",
+        "elm04"
+      ],
+      "previous": [
+        "elm03",
+        "elm11"
+      ],
+      "selected": [
+        "elm03",
+        "elm11"
+      ],
+      "evidence": [
+        [
+          "arch",
+          "close",
+          "entrance",
+          "friday",
+          "market"
+        ],
+        [
+          "arch",
+          "market",
+          "open",
+          "window"
+        ]
+      ],
+      "bm25": [
+        "elm04",
+        "elm03"
+      ],
+      "local_previous": [
+        "elm03",
+        "elm11"
+      ],
+      "local_selected": [
+        "elm03",
+        "elm11"
+      ]
+    },
+    {
+      "id": "elmQ07",
+      "station": "elm",
+      "expected": [],
+      "raw": [
+        "elm01",
+        "elm02"
+      ],
+      "previous": [],
+      "selected": [],
+      "evidence": [],
+      "bm25": [
+        "elm04",
+        "elm01"
+      ],
+      "local_previous": [],
+      "local_selected": []
+    },
+    {
+      "id": "elmQ08",
+      "station": "elm",
+      "expected": [
+        "elm10"
+      ],
+      "raw": [
+        "elm10",
+        "elm07"
+      ],
+      "previous": [],
+      "selected": [
+        "elm10"
+      ],
+      "evidence": [
+        [
+          "bus",
+          "stop",
+          "walk"
+        ]
+      ],
+      "bm25": [
+        "elm10",
+        "elm07"
+      ],
+      "local_previous": [],
+      "local_selected": [
+        "elm10"
+      ]
+    },
+    {
+      "id": "larchQ01",
+      "station": "larch",
+      "expected": [],
+      "raw": [
+        "larch07",
+        "larch04"
+      ],
+      "previous": [],
+      "selected": [],
+      "evidence": [],
+      "bm25": [
+        "larch07",
+        "larch06"
+      ],
+      "local_previous": [],
+      "local_selected": []
+    },
+    {
+      "id": "larchQ02",
+      "station": "larch",
+      "expected": [
+        "larch01"
+      ],
+      "raw": [
+        "larch01",
+        "larch02"
+      ],
+      "previous": [],
+      "selected": [
+        "larch01"
+      ],
+      "evidence": [
+        [
+          "northbound",
+          "oak",
+          "ramp",
+          "terrace"
+        ]
+      ],
+      "bm25": [
+        "larch01",
+        "larch06"
+      ],
+      "local_previous": [],
+      "local_selected": [
+        "larch01"
+      ]
+    },
+    {
+      "id": "larchQ03",
+      "station": "larch",
+      "expected": [
+        "larch08",
+        "larch09"
+      ],
+      "raw": [
+        "larch08",
+        "larch09"
+      ],
+      "previous": [],
+      "selected": [
+        "larch08",
+        "larch09"
+      ],
+      "evidence": [
+        [
+          "44",
+          "stop"
+        ],
+        [
+          "44"
+        ]
+      ],
+      "bm25": [
+        "larch08",
+        "larch02"
+      ],
+      "local_previous": [],
+      "local_selected": [
+        "larch08",
+        "larch09"
+      ]
+    },
+    {
+      "id": "larchQ04",
+      "station": "larch",
+      "expected": [],
+      "raw": [
+        "larch03",
+        "larch11"
+      ],
+      "previous": [],
+      "selected": [],
+      "evidence": [],
+      "bm25": [
+        "larch03",
+        "larch12"
+      ],
+      "local_previous": [],
+      "local_selected": []
+    },
+    {
+      "id": "larchQ05",
+      "station": "larch",
+      "expected": [
+        "larch11"
+      ],
+      "raw": [
+        "larch11",
+        "larch12"
+      ],
+      "previous": [
+        "larch11"
+      ],
+      "selected": [
+        "larch11"
+      ],
+      "evidence": [
+        [
+          "board",
+          "help",
+          "ramp",
+          "wheelchair"
+        ]
+      ],
+      "bm25": [
+        "larch12",
+        "larch01"
+      ],
+      "local_previous": [
+        "larch11"
+      ],
+      "local_selected": [
+        "larch11"
+      ]
+    },
+    {
+      "id": "larchQ06",
+      "station": "larch",
+      "expected": [],
+      "raw": [
+        "larch09",
+        "larch10"
+      ],
+      "previous": [],
+      "selected": [],
+      "evidence": [],
+      "bm25": [
+        "larch10",
+        "larch09"
+      ],
+      "local_previous": [],
+      "local_selected": []
+    },
+    {
+      "id": "larchQ07",
+      "station": "larch",
+      "expected": [
+        "larch04",
+        "larch05"
+      ],
+      "raw": [
+        "larch05",
+        "larch04"
+      ],
+      "previous": [
+        "larch04",
+        "larch05"
+      ],
+      "selected": [
+        "larch05",
+        "larch04"
+      ],
+      "evidence": [
+        [
+          "gate",
+          "open",
+          "wide"
+        ],
+        [
+          "8",
+          "entrance"
+        ]
+      ],
+      "bm25": [
+        "larch05",
+        "larch04"
+      ],
+      "local_previous": [
+        "larch04",
+        "larch05"
+      ],
+      "local_selected": [
+        "larch05",
+        "larch04"
+      ]
+    },
+    {
+      "id": "larchQ08",
+      "station": "larch",
+      "expected": [
+        "larch02"
+      ],
+      "raw": [
+        "larch02",
+        "larch01"
+      ],
+      "previous": [
+        "larch02"
+      ],
+      "selected": [
+        "larch02"
+      ],
+      "evidence": [
+        [
+          "exit",
+          "lift",
+          "oak",
+          "platform",
+          "southbound",
+          "terrace"
+        ]
+      ],
+      "bm25": [
+        "larch02",
+        "larch01"
+      ],
+      "local_previous": [
+        "larch02"
+      ],
+      "local_selected": [
+        "larch02"
+      ]
+    },
+    {
+      "id": "forgeQ01",
+      "station": "forge",
+      "expected": [
+        "forge01",
+        "forge03"
+      ],
+      "raw": [
+        "forge01",
+        "forge03"
+      ],
+      "previous": [],
+      "selected": [
+        "forge01",
+        "forge03"
+      ],
+      "evidence": [
+        [
+          "canal",
+          "fare",
+          "lift",
+          "lobby",
+          "road"
+        ],
+        [
+          "4",
+          "fare",
+          "lift",
+          "lobby",
+          "platform"
+        ]
+      ],
+      "bm25": [
+        "forge01",
+        "forge03"
+      ],
+      "local_previous": [],
+      "local_selected": [
+        "forge01",
+        "forge03"
+      ]
+    },
+    {
+      "id": "forgeQ02",
+      "station": "forge",
+      "expected": [
+        "forge05"
+      ],
+      "raw": [
+        "forge05",
+        "forge12"
+      ],
+      "previous": [
+        "forge05"
+      ],
+      "selected": [
+        "forge05"
+      ],
+      "evidence": [
+        [
+          "print",
+          "timetable"
+        ]
+      ],
+      "bm25": [
+        "forge05",
+        "forge10"
+      ],
+      "local_previous": [
+        "forge05"
+      ],
+      "local_selected": [
+        "forge05"
+      ]
+    },
+    {
+      "id": "forgeQ03",
+      "station": "forge",
+      "expected": [],
+      "raw": [
+        "forge10",
+        "forge08"
+      ],
+      "previous": [],
+      "selected": [],
+      "evidence": [],
+      "bm25": [
+        "forge10",
+        "forge08"
+      ],
+      "local_previous": [],
+      "local_selected": []
+    },
+    {
+      "id": "forgeQ04",
+      "station": "forge",
+      "expected": [
+        "forge12"
+      ],
+      "raw": [
+        "forge12",
+        "forge09"
+      ],
+      "previous": [
+        "forge12"
+      ],
+      "selected": [
+        "forge12"
+      ],
+      "evidence": [
+        [
+          "broken",
+          "lift",
+          "report"
+        ]
+      ],
+      "bm25": [
+        "forge12",
+        "forge07"
+      ],
+      "local_previous": [
+        "forge12"
+      ],
+      "local_selected": [
+        "forge12"
+      ]
+    },
+    {
+      "id": "forgeQ05",
+      "station": "forge",
+      "expected": [],
+      "raw": [
+        "forge04",
+        "forge07"
+      ],
+      "previous": [],
+      "selected": [],
+      "evidence": [],
+      "bm25": [
+        "forge04",
+        "forge01"
+      ],
+      "local_previous": [],
+      "local_selected": []
+    },
+    {
+      "id": "forgeQ06",
+      "station": "forge",
+      "expected": [],
+      "raw": [
+        "forge02",
+        "forge01"
+      ],
+      "previous": [],
+      "selected": [],
+      "evidence": [],
+      "bm25": [
+        "forge02",
+        "forge01"
+      ],
+      "local_previous": [],
+      "local_selected": []
+    },
+    {
+      "id": "forgeQ07",
+      "station": "forge",
+      "expected": [
+        "forge10"
+      ],
+      "raw": [
+        "forge10",
+        "forge08"
+      ],
+      "previous": [
+        "forge10"
+      ],
+      "selected": [
+        "forge10"
+      ],
+      "evidence": [
+        [
+          "adult",
+          "bus",
+          "ferry",
+          "free"
+        ]
+      ],
+      "bm25": [
+        "forge10",
+        "forge09"
+      ],
+      "local_previous": [
+        "forge10"
+      ],
+      "local_selected": [
+        "forge10"
+      ]
+    },
+    {
+      "id": "forgeQ08",
+      "station": "forge",
+      "expected": [
+        "forge08",
+        "forge09"
+      ],
+      "raw": [
+        "forge08",
+        "forge09"
+      ],
+      "previous": [
+        "forge08",
+        "forge09"
+      ],
+      "selected": [
+        "forge08",
+        "forge09"
+      ],
+      "evidence": [
+        [
+          "bus",
+          "ferry",
+          "first",
+          "terminal"
+        ],
+        [
+          "bus",
+          "ferry",
+          "pier",
+          "return"
+        ]
+      ],
+      "bm25": [
+        "forge08",
+        "forge10"
+      ],
+      "local_previous": [
+        "forge08",
+        "forge09"
+      ],
+      "local_selected": [
+        "forge08",
+        "forge09"
+      ]
+    },
+    {
+      "id": "marshQ01",
+      "station": "marsh",
+      "expected": [
+        "marsh01"
+      ],
+      "raw": [
+        "marsh01",
+        "marsh03"
+      ],
+      "previous": [
+        "marsh01"
+      ],
+      "selected": [
+        "marsh01"
+      ],
+      "evidence": [
+        [
+          "accessible",
+          "entrance",
+          "paid"
+        ]
+      ],
+      "bm25": [
+        "marsh01",
+        "marsh03"
+      ],
+      "local_previous": [
+        "marsh01"
+      ],
+      "local_selected": [
+        "marsh01"
+      ]
+    },
+    {
+      "id": "marshQ02",
+      "station": "marsh",
+      "expected": [],
+      "raw": [
+        "marsh09",
+        "marsh10"
+      ],
+      "previous": [],
+      "selected": [],
+      "evidence": [],
+      "bm25": [
+        "marsh09",
+        "marsh10"
+      ],
+      "local_previous": [],
+      "local_selected": []
+    },
+    {
+      "id": "marshQ03",
+      "station": "marsh",
+      "expected": [
+        "marsh08"
+      ],
+      "raw": [
+        "marsh08",
+        "marsh01"
+      ],
+      "previous": [],
+      "selected": [
+        "marsh08"
+      ],
+      "evidence": [
+        [
+          "bus",
+          "fare",
+          "price"
+        ]
+      ],
+      "bm25": [
+        "marsh08",
+        "marsh11"
+      ],
+      "local_previous": [],
+      "local_selected": [
+        "marsh08"
+      ]
+    },
+    {
+      "id": "marshQ04",
+      "station": "marsh",
+      "expected": [
+        "marsh09",
+        "marsh10"
+      ],
+      "raw": [
+        "marsh09",
+        "marsh10"
+      ],
+      "previous": [
+        "marsh09",
+        "marsh11"
+      ],
+      "selected": [
+        "marsh09",
+        "marsh10"
+      ],
+      "evidence": [
+        [
+          "18",
+          "parade",
+          "skip",
+          "stop"
+        ],
+        [
+          "18",
+          "board",
+          "parade",
+          "stop"
+        ]
+      ],
+      "bm25": [
+        "marsh09",
+        "marsh10"
+      ],
+      "local_previous": [
+        "marsh09",
+        "marsh11"
+      ],
+      "local_selected": [
+        "marsh09",
+        "marsh10"
+      ]
+    },
+    {
+      "id": "marshQ05",
+      "station": "marsh",
+      "expected": [],
+      "raw": [
+        "marsh12",
+        "marsh05"
+      ],
+      "previous": [],
+      "selected": [],
+      "evidence": [],
+      "bm25": [
+        "marsh12",
+        "marsh05"
+      ],
+      "local_previous": [],
+      "local_selected": []
+    },
+    {
+      "id": "marshQ06",
+      "station": "marsh",
+      "expected": [
+        "marsh06"
+      ],
+      "raw": [
+        "marsh06",
+        "marsh07"
+      ],
+      "previous": [
+        "marsh06"
+      ],
+      "selected": [
+        "marsh06"
+      ],
+      "evidence": [
+        [
+          "broken",
+          "card",
+          "fare"
+        ]
+      ],
+      "bm25": [
+        "marsh06",
+        "marsh07"
+      ],
+      "local_previous": [
+        "marsh06"
+      ],
+      "local_selected": [
+        "marsh06"
+      ]
+    },
+    {
+      "id": "marshQ07",
+      "station": "marsh",
+      "expected": [
+        "marsh02",
+        "marsh03"
+      ],
+      "raw": [
+        "marsh02",
+        "marsh01"
+      ],
+      "previous": [
+        "marsh03",
+        "marsh02"
+      ],
+      "selected": [
+        "marsh03",
+        "marsh02"
+      ],
+      "evidence": [
+        [
+          "garage",
+          "lift",
+          "riverside"
+        ],
+        [
+          "beacon",
+          "lift",
+          "street"
+        ]
+      ],
+      "bm25": [
+        "marsh02",
+        "marsh03"
+      ],
+      "local_previous": [
+        "marsh03",
+        "marsh02"
+      ],
+      "local_selected": [
+        "marsh03",
+        "marsh02"
+      ]
+    },
+    {
+      "id": "marshQ08",
+      "station": "marsh",
+      "expected": [],
+      "raw": [
+        "marsh06",
+        "marsh05"
+      ],
+      "previous": [],
+      "selected": [],
+      "evidence": [],
+      "bm25": [
+        "marsh06",
+        "marsh09"
+      ],
+      "local_previous": [],
+      "local_selected": []
+    }
+  ]
+}
