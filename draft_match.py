@@ -114,7 +114,7 @@ def _terms(text, *, query=False):
     return terms
 
 
-def select(query, docs, hits):
+def _complete(query, docs, hits):
     """Return at most two lines, with shared terms rather than inferred answers."""
     asked = _terms(query, query=True)
     required = asked - _CONTEXT
@@ -144,3 +144,96 @@ def select(query, docs, hits):
         return []
     best = max(options, key=lambda group: sum(len(shared) for _, shared in group))
     return [{'id': key, 'evidence': sorted(shared)} for key, shared in best]
+
+
+# If a question asks for an absent attribute, similar place names are misleading.
+# Retain a way for editors to inspect raw hits separately. No auto-clearance.
+_DETAIL = re.compile(
+    r"\b(?:how (?:many|much (?!time)|far|wide|tall|long|late|often)|(?:what|which) (?:side|floor|level|day|date|time)|"
+    r"when|weekends?|hours?|overnight|capacity|fees?|rates?|width|height|clearance|weight|"
+    r"reopen\w*|resum\w*|restor\w*|currently|operation\w*|out of service|breaks? down|"
+    r"closed|broken|outage|blank|delay\w*|status|schedule\w*|duration|distance|"
+    r"polic\w*|allowed|available|bicycles?|bikes?|pets?|luggage|restrooms?|toilets?|wi ?fi|"
+    r"cash|coins?|phone|contact|refunds?|restrictions?|lost|shuttle|replacement bus)\b")
+_VIEW = re.compile(r'\b(?:both|each|every|all|and|or|which (?:lines|directions|instructions|lifts|elevators))\b')
+_EXTRA = {'numbered':'number', 'numbers':'number', 'warning':'safety', 'warnings':'safety',
+          'timing':'extra time', 'sign':'destination', 'steps':'accessible',
+          'home':'return','streets':'street','transferring':'transfer'}
+_PLACE = {'lobby','platform','garage','street','busway','courtyard','entrance','drive'}
+_ATTRIBUTES = {'unpaid','paid','cash','debit','credit','card','bike','stroller',
+               'outside','inside','weekdays','stairs','hours','pets','toilet'}
+
+
+def select(query, docs, hits):
+    """Match complete requests first, then project editorial queries onto draft concepts."""
+    plain=' '.join(re.findall(r'[a-z]+|[0-9]+',query.lower()))
+    if re.search(r'\b(?:which|what) side\b',plain) and 'both' not in plain:
+        return []
+    exact=_complete(query,docs,hits)
+    if exact:
+        return exact
+    if _DETAIL.search(plain):
+        return []
+
+    asked=_terms(query,query=True)
+    by_id={r['id']:_terms(docs[r['id']]['text']) for r in hits}
+    known=set().union(*by_id.values())
+    if not known:
+        return []
+    concepts={_EXTRA.get(term,term) for term in asked}
+    if re.search(r'\b(?:avoid|without) (?:the )?(?:stairs|steps)\b',plain):
+        concepts.difference_update({'stairs','stroller'})
+        concepts.add('accessible')
+    if re.search(r'\b(?:time to allow|how much time|plan ahead|allowance)\b',plain):
+        concepts.discard('price')
+        concepts.add('extra time')
+    if 'street' in plain and 'street' in known:
+        concepts.add('street')
+    if 'price' in concepts or (concepts & _ATTRIBUTES)-known:
+        return []
+    if 'payment' in concepts and (concepts & _PLACE):
+        return []
+    if 'machine' in concepts and 'lobby' in concepts:
+        return []
+    if 'number' in concepts and re.search(r'\b(?:instead of|without|rather than) (?:an? )?(?:lift |elevator )?number',plain):
+        concepts.discard('number')
+        by_id={k:v for k,v in by_id.items() if 'number' not in v}
+    if 'destination' in concepts and 'lift' in concepts:
+        for terms in by_id.values():
+            if 'lift' in terms and terms & _PLACE:
+                terms.add('destination')
+    if 'lift' in concepts and re.search(r'\b(?:without|no|doesn t|not)\b.*\b(?:saying|destination|where|specifying)\b',plain):
+        by_id={k:v for k,v in by_id.items() if not (v & _PLACE)}
+
+    # Require explicit tags for known subjects. An editorial request may use
+    # a lot of prose which will never occur in the short candidate itself.
+    required=(concepts & known)-{'access','trip','end','side','sides','route'}
+    if 'destination' in concepts and 'lift' in concepts:
+        required.add('destination')
+    required.update(t for t in concepts if t.isdigit())
+    if 'number' in concepts and 'lift' in concepts:
+        required.add('number')
+    if not required or required=={'number'}:
+        return []
+    if re.search(r'\b(?:between|direct|from .* to)\b',plain) and not re.search(r'\bboth\b',plain):
+        plural=False
+    else:
+        plural=bool(_VIEW.search(plain))
+    digits={t for t in required if t.isdigit()}
+    anchored=[(k,v & required) for k,v in by_id.items() if v & required and digits<=v]
+    single=[(pair,) for pair in anchored if required<=pair[1]]
+    options=single[:]
+    if plural:
+        for a,b in combinations(anchored,2):
+            if required<=a[1]|b[1] and (a[1]==b[1] or (a[1]-b[1] and b[1]-a[1])):
+                # Do not combine independent facts about two different locations.
+                if 'street' in required and ('street' not in a[1] or 'street' not in b[1]):
+                    continue
+                names=required-(_ALIASES.keys()|_PLACE|{'extra time','number','street'})
+                if names and not (a[1]&names and b[1]&names):
+                    continue
+                options.append((a,b))
+    if not options:
+        return []
+    best=max(options,key=lambda pairs:sum(len(terms) for _,terms in pairs))
+    return [dict(id=k,evidence=sorted(tags)) for k,tags in best]

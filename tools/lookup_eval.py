@@ -12,27 +12,29 @@ sys.path.insert(0,str(ROOT))
 import pinecone_gateway as gateway
 from tools.editor_search import CORPUS, questions, ranking
 from draft_match import select
+from tools.strict_filter import select as strict
 
 DATA=ROOT/"data"
 DIGEST="e15f7fb6bd783dcf6eeeee2e6381f7fca8a95d7ec6526d50b0ec63454899fe72"
+FINAL="b357042429fda4a0e4ab1621c0a9330dc75a6461deaee631f97cbbea16730766"
 
 
-def originals():
-    raw=(DATA/"fresh-search.json").read_bytes().replace(b"\r\n",b"\n")
-    if hashlib.sha256(raw).hexdigest()!=DIGEST:
+def originals(final=False):
+    raw=(DATA/("final-search.json" if final else "fresh-search.json")).read_bytes().replace(b"\r\n",b"\n")
+    if hashlib.sha256(raw).hexdigest()!=(FINAL if final else DIGEST):
         raise ValueError("Frozen search prompts changed")
     rows=json.loads(raw)
-    if len(rows)!=30 or len({r["id"] for r in rows})!=30:
+    if len(rows)!=(20 if final else 30) or len({r["id"] for r in rows})!=len(rows):
         raise ValueError("Missing or repeated question")
     return rows
 
 
-def capture():
+def capture(final=False):
     """Only public synthetic prompts are authorized, no incoming user text."""
     if os.getenv("DETOUR_PINECONE")!="hybrid" or gateway._corpus()[1]!=CORPUS:
         raise ValueError("Needs the private hybrid connector and original bulletin set")
     # Keep search inputs completely separate from relevance judgments.
-    queries=[(q["id"],q["query"],q["station"]) for q in originals()]
+    queries=[(q["id"],q["query"],q["station"]) for q in originals(final)]
     hits={}
     for key,query,station in queries:
         try:
@@ -42,7 +44,7 @@ def capture():
                 raise
             time.sleep(1)
             hits[key]=gateway.search(query,station)
-    return dict(corpus=CORPUS,questions_sha256=DIGEST,hits=hits)
+    return dict(corpus=CORPUS,questions_sha256=FINAL if final else DIGEST,hits=hits)
 
 
 def counts(results,method):
@@ -85,7 +87,7 @@ def score(rows,docs,hits,selector=select):
                 lost={k:v for k,v in lost.items() if v},results=results)
 
 
-def evaluate(selector=select):
+def evaluate(selector=select,final=False):
     docs,tag=gateway._corpus()
     if tag!=CORPUS:
         raise ValueError("Check bulletin collection")
@@ -97,20 +99,28 @@ def evaluate(selector=select):
     if live["corpus"]!=tag or live["questions_sha256"]!=DIGEST:
         raise ValueError("Search snapshot mismatch")
     report["fresh-search"]=score(originals(),docs,live["hits"],selector)
+    if final:
+        final_hits=json.loads((DATA/"final-hits.json").read_bytes())
+        if final_hits["corpus"]!=tag or final_hits["questions_sha256"]!=FINAL:
+            raise ValueError("Final snapshot mismatch")
+        report["final-search"]=score(originals(True),docs,final_hits["hits"],selector)
     return report
 
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--final",action="store_true",help="Include the second independent challenge")
     mode=parser.add_mutually_exclusive_group()
     mode.add_argument("--capture",action="store_true")
     mode.add_argument("--record",action="store_true")
     args=parser.parse_args()
     if args.capture:
-        print(json.dumps(capture(),separators=(",",":")))
+        print(json.dumps(capture(args.final),separators=(",",":")))
         return
-    report=evaluate()
-    path=DATA/"lookup-results.json"
+    if evaluate(strict)!=json.loads((DATA/"lookup-results.json").read_bytes()):
+        raise SystemExit("The first filter study changed")
+    report=evaluate(final=args.final)
+    path=DATA/("lookup-final.json" if args.final else "lookup-revised.json")
     if args.record:
         with path.open("x",encoding="utf-8",newline="\n") as f:
             json.dump(report,f,indent=2)
@@ -119,7 +129,7 @@ def main():
         raise SystemExit("Lookup selection differs from the frozen report")
     for title,group in report.items():
         print(title,{k:v for k,v in group.items() if k!="results"})
-    print("Reproduced 70 queries from stored Pinecone rankings.")
+    print("Reproduced",sum(g["hybrid"]["questions"] for g in report.values()),"queries from stored Pinecone rankings.")
 
 
 if __name__=="__main__":

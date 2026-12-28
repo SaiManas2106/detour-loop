@@ -86,10 +86,13 @@ def score(rows,docs,hits,hard=False):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--hard',action='store_true',help='Use the second, paraphrased challenge')
+    parser.add_argument('--inspect',action='store_true',help='Show every raw Pinecone hit after suggestions')
     mode=parser.add_mutually_exclusive_group()
     mode.add_argument('--live',action='store_true',help='Run the frozen synthetic prompts through a private Sprite')
     mode.add_argument('--lookup',choices=gateway.STATIONS,help='Search a station using a public query on standard input')
     args=parser.parse_args()
+    if args.inspect and not args.lookup:
+        parser.error('--inspect requires --lookup')
     if args.live or args.lookup:
         if os.getenv('DETOUR_PINECONE')!='hybrid':
             parser.error('Requires a configured private Sprite in hybrid mode.')
@@ -106,6 +109,10 @@ def main():
             print('No supported suggestion. Inspect the original drafts manually.')
         for r in chosen:
             print(r['id'],docs[r['id']]['text'],'Shared concepts',', '.join(r['evidence']))
+        if args.inspect:
+            print('Original station ranking for manual inspection. Entries can be unrelated.')
+            for rank,r in enumerate(found,1):
+                print(rank,r['id'],docs[r['id']]['text'])
         return
     rows,docs=questions(args.hard)
     if args.live:

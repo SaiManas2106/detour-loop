@@ -82,6 +82,7 @@ def main():
         ("editor exercise", [*PYTHON, "tools/editor_trial.py"]),
         ("blind review", [*PYTHON, "tools/human_review.py", "build"]),
         ("volunteer pilot", [*PYTHON, "tools/build_volunteer.py"]),
+        ("Pinecone selector", [*PYTHON, "tools/lookup_eval.py"]),
         ("replay", [*PYTHON, "tools/replay.py"]),
         ("confirm", [*PYTHON, "tools/confirm.py"]),
     ]
