@@ -13,6 +13,10 @@ The project starts with a plan and a hypothesis. Each version below records a de
 | [Private integration](verification.md) | Twenty decisions and version digests reproduced using a live Sprites connector | The historical review is independently runnable offline. |
 | [Human evaluation](editor-trial.md) | Two balanced forms, no participants yet | Measure the cost of checking suggestions and whether they improve decisions. |
 
+## Search across unfamiliar drafts
+
+We [locked the comparison](https://github.com/SaiManas2106/detour-loop/commit/1c7c9a58c677852d6f594ffe5f0e417a464181ea) before scoring. The [station filter](https://github.com/SaiManas2106/detour-loop/commit/4a81abed5653fbf00d62ad07e62e1cf82a813ab4) increased recall from 28.57% to 57.14% on five new stations. A [further revision](https://github.com/SaiManas2106/detour-loop/commit/cbee83f717cc2f4f3c5628010ef0cb9b3c5644ce) fixed the known examples. On [45 new prompts](unfamiliar-drafts.md#follow-up-result-and-release-decision), it lost precision against the station filter. The [desk](https://github.com/SaiManas2106/detour-loop/commit/95dfd5700cfc16e313c20e85188ce130277ec430) now shows unfiltered results first. Inspect the [recorded error](station-search.png), then [edit a local copy](draft-trial.png).
+
 ## What changed when we tested real notices
 
 [GitHub history](https://github.com/SaiManas2106/detour-loop/commits/main/) · [Plan frozen before testing](precision-plan.md) · [Evidence screen](evidence.png)

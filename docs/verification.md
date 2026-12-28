@@ -60,6 +60,14 @@ The [operator checks](operator-results.md) used local sources. The PDF replay on
 
 **What would falsify the value claim?** A cold test on unseen bulletins could find that a simple time-aware lookup gets editors to the same decision with less work. Before suggesting operational use, compare the number of unrelated sentences inspected, missed instructions, incorrect holds and reviews reopened after a revision. Freeze labels and keep all versions from a single incident together. Report ambiguous and expired cases separately.
 
+## Larger search trial and recovery check
+
+The [December 28 search update](https://github.com/SaiManas2106/detour-loop/commit/95dfd5700cfc16e313c20e85188ce130277ec430) added [117 recorded searches](unfamiliar-drafts.md) across nine fictional stations. The combined replay has 262 questions. Chrome checked that the top two results from the offline word search matched Python on all 117 new examples, confirmed that changed drafts clear when switching questions and rendered pasted markup as text. The standalone replay made no HTTP requests during the browser checks. These automated checks do not measure human outcomes.
+
+One private batch stopped when a search yielded no usable result. The cause was not captured. A subsequent probe retrieved all five expected drafts and received HTTP 403 when listing indexes. The original 20 decisions matched on a fresh database. After [adding bounded recovery](https://github.com/SaiManas2106/detour-loop/commit/f23470b31b9e6d150f674c6624013783d636b00d), we confirmed the exact search-only policy and reran all 20 observations on another unused database. All 20 decision versions and all 20 action comparisons matched the [original record](../data/sprite-trace.json), including 11 connected, three cached and six idle observations. Fault injection separately verified the one-retry boundary. We have no evidence a retry was needed on the final run.
+
+The final laptop and private Sprite HTML builds had the same SHA-256, `dcb8640e8b338ca563bebf049b4ba6a7dc209477c42d2cc2fa0b2b110b7a52d6`. The two additional draft batches did not change the original actions in this run.
+
 ## Reproduce the local checks
 
 ```sh
@@ -70,7 +78,7 @@ python -B tools/replay.py
 node tools/browser.cjs
 ```
 
-Run `python -B tools/verify.py` to include the [additional archive evaluation](confirm-results.md) and [145 editor questions](search-quality.md). With optional DuckDB all 135 Python tests passed. The saved [language studies](language.md), [agency tests](agency-evaluation.md) and four [forecast slices](forecast.md) reproduced. Without it, one archive test skips. Node checks independently review 98 selected Boston pairs and verify browser/Python parity on 553 language records. The browser test requires Playwright for Node and Chromium. Run the replay builder first for the portable checks. All 74 additional examples loaded with the expected number of marked references in the offline phone layout. Both [blind forms](human-review.md) passed offline export and resume checks, including invalid or mismatched files. The [timed exercise](editor-trial.md) passed both scripted forms. A second [archive scan](incidence.md) produced identical counts and records on the same input. No external user test or agency validation took place.
+Run `python -B tools/verify.py` to include the [additional archive evaluation](confirm-results.md) and [145 earlier](search-quality.md) plus [117 later](unfamiliar-drafts.md) editor questions. With optional DuckDB all 152 Python tests passed. The saved [language studies](language.md), [agency tests](agency-evaluation.md) and four [forecast slices](forecast.md) reproduced. Without it, one archive test skips. Node checks independently review 98 selected Boston pairs and verify browser/Python parity on 553 language records. The browser test requires Playwright for Node and Chromium. Run the replay builder first for the portable checks. All 74 additional examples loaded with the expected number of marked references in the offline phone layout. Both [blind forms](human-review.md) passed offline export and resume checks, including invalid or mismatched files. The [timed exercise](editor-trial.md) passed both scripted forms. A second [archive scan](incidence.md) produced identical counts and records on the same input. No external user test or agency validation took place.
 
 An earlier private gateway probe returned a transient connection or response error. The next check returned five known matches and refused index listing. That result confirms the tested policy, without establishing uptime. Offline replay does not depend on continued availability.
 

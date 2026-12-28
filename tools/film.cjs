@@ -1,6 +1,7 @@
-// From the repo root run node tools/film.cjs. Requires Playwright for Node,
-// Chromium and ffmpeg on PATH, or Python imageio-ffmpeg. Set CHROME_PATH
-// and FFMPEG to override the executables. No cloud requests or real reviews.
+// From the repo root run node tools/film.cjs. Add --search for the 21-second
+// supplement. Requires Playwright for Node, Chromium and ffmpeg on PATH, or
+// Python imageio-ffmpeg. Set CHROME_PATH and FFMPEG to override executables.
+// No cloud requests or real reviews.
 'use strict';
 const {chromium}=require('playwright');
 const {execFileSync,spawn}=require('node:child_process');
@@ -8,7 +9,8 @@ const fs=require('node:fs'),path=require('node:path'),os=require('node:os');
 const assert=require('node:assert/strict');
 const python=process.env.PYTHON||'python';
 const temp=fs.mkdtempSync(path.join(os.tmpdir(),'detour-film-'));
-const output=path.resolve('artifacts','Detour-Loop.mp4');
+const searchFilm=process.argv.includes('--search');
+const output=path.resolve('artifacts',searchFilm?'Detour-Loop-search.mp4':'Detour-Loop.mp4');
 const trace=require('../data/sprite-trace.json'), study=require('../data/confirmation-results.json');
 const mark=fs.readFileSync('web/mark.svg').toString('base64');
 const modes=['connected','cached','idle'];
@@ -126,13 +128,13 @@ async function film(){
     const shot=async(duration,label,title,text,visual,tag,repeat=false)=>{
       if(!repeat)scene++;
       const n=scene, num=String(n).padStart(2,'0');
-      const kind=n<8?'Local desk replay':n<10?'Local simulation':n===10?'Private Sprite run':n===11?'Retrospective study':'Local replay after fix';
+      const kind=searchFilm?(n===4?'Offline word search':'Pinecone replay'):n<8?'Local desk replay':n<10?'Local simulation':n===10?'Private Sprite run':n===11?'Retrospective study':'Local replay after fix';
       await card.setContent(`<!doctype html><meta charset="utf-8"><style>${style}</style>
         <header><div class="logo"><img src="data:image/svg+xml;base64,${mark}">Detour Loop</div>
-        <div class="meta">${kind}<b>${num} / 12</b></div></header>
+        <div class="meta">${kind}<b>${num} / ${searchFilm?"04":"12"}</b></div></header>
         <div class="row"><div class="story"><div class="label">${label}</div><h1>${n===1?title.replace('. ','.<br>'):title}</h1><p>${text}</p></div>
         <div class="stage">${visual}<div class="tag">${tag.replace(/data\/[-\w]+\.json/,'<code>$&</code>')}</div></div></div>
-        <footer><span><strong>${n===8||n===9?'Invented example':'Historical review only'}</strong> &nbsp;·&nbsp; No live travel guidance</span><span>Archive data provided by <strong>MassDOT</strong> via MBTA LAMP</span></footer>`);
+        <footer><span><strong>${searchFilm||n===8||n===9?'Invented example':'Historical review only'}</strong> &nbsp;·&nbsp; No live travel guidance</span><span>${searchFilm?'Search study · <strong>117 questions</strong> · AI labels':'Archive data provided by <strong>MassDOT</strong> via MBTA LAMP'}</span></footer>`);
       await card.evaluate(()=>Promise.all(Array.from(document.images,img=>img.decode())));
       assert.ok(await card.evaluate(()=>['.story','.stage','.stage img','footer'].every(s=>
         [...document.querySelectorAll(s)].every(el=>{
@@ -143,6 +145,39 @@ async function film(){
       await card.screenshot({path:path.join(temp,file)});
       records.push({duration,file,label,title,text,tag});
     };
+    if(searchFilm){
+      await desk.locator('#reportTab').click();
+      await desk.locator('#searchStudy>summary').click();
+      await desk.locator('#wideCaseJump').click();
+      const visual=async selector=>{
+        const element=desk.locator(selector);
+        const data=await element.screenshot({caret:'hide',animations:'disabled'});
+        return '<img class="white" src="data:image/png;base64,'+data.toString('base64')+'">';
+      };
+      assert.equal(await desk.locator('#wideQuery').inputValue(),'summitQ06');
+      assert.match(await desk.innerText('#widePrompt li:first-child'),/out of service/);
+      await shot(5,'Summit · Fictional example','Which line would you print?',
+        'The first match names the right platform. It also says the lift is closed.',
+        await visual('#widePrompt'),'Recorded search · first two results');
+      assert.match(await desk.innerText('.wideRerun'),/covered ramp/);
+      await shot(5,'After a correction','Read the closure first.',
+        'Our first filter chose the closed lift. On a rerun, the revised filter keeps the ramp.',
+        await visual('#wideComparison'),'Known example · corrected after testing');
+      await desk.selectOption('#wideSplit','follow');
+      assert.match(await desk.innerText('#wideScores'),/34 \/ 36 found/);
+      assert.match(await desk.innerText('#wideScores'),/19 \/ 36 found/);
+      await shot(6,'45 new questions','Keep the full list.',
+        'The first two results contained 34 of 36 relevant lines. Filtering kept only 19.',
+        await visual('#wideScores'),'Familiar drafts · all 12 results stay visible');
+      await desk.locator('#wideCaseJump').click();
+      await desk.locator('#trialJump').click();
+      await desk.fill('#trialQuery','Covered ramp beside the bakery');
+      assert.match(await desk.innerText('#trialResults li:first-child'),/covered ramp/);
+      await shot(5,'Try your own wording','Change the question.',
+        'Type “covered ramp beside the bakery”. The local search shows why the line moved up.',
+        await visual('#trialResults'),'Offline word matching · no publishing action');
+      assert.equal(scene,4);
+    }else{
     assert.match(await desk.innerText('#action'),/Hold/);
     await shot(5,'Maverick · Boston · Feb 6, 2026','Two notices. One circular detour.',
       'Would you publish this step-free detour? Each notice points to the other unavailable lift.',
@@ -225,10 +260,11 @@ async function film(){
     assert.match(await desk.innerText('#suppressed'),/756 → 757/);
     await closing(await clip('#suppressed','#suppressed',true),'Test notices · Review detected IDs',true);
     assert.equal(scene,12);
+    }
     assert.deepEqual(errors,[]);
   }finally{await browser.close()}
   const duration=records.reduce((a,r)=>a+r.duration,0);
-  assert.equal(duration,59);
+  assert.equal(duration,searchFilm?21:59);
   fs.writeFileSync(path.join(temp,'captions.json'),JSON.stringify(records,null,2));
   const sequence=records.map(r=>"file '"+r.file+"'\nduration "+r.duration).join('\n')+"\nfile '"+records.at(-1).file+"'\n";
   fs.writeFileSync(path.join(temp,'timing.txt'),sequence);

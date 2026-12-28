@@ -24,7 +24,11 @@ On 20 previously unscored Sound Transit alerts, the revised reader found all 20 
 
 **A separate directory test** reserved 174 Delhi Metro stations. The directory reader extracted 264/269 equipment IDs with zero extras, up from 257/269 using the earlier prose rules. It recovered 12 and lost five. The directory cannot verify availability.
 
-The [145-question Pinecone study](docs/search-quality.md) checks which draft sentences to inspect. On the last 25 unseen questions the shortlist found 19/28 relevant lines. The raw top two found 22/28. **Evidence & tests** shows all original results and highlights labeled lines missing from the shortlist. Search alone cannot put a sentence on hold.
+The [original Pinecone test](docs/search-quality.md) asked 145 questions about 22 drafts. We then added [108 fictional drafts at nine new stations](docs/unfamiliar-drafts.md). On 45 fresh questions, the first two results contained **34 of 36 relevant lines** and 56 extras. The revised filter kept 19 correct lines and nine extras. The desk now shows the raw results first. Search cannot approve a route or change a hold.
+
+**Try it in under a minute.** Under **Evidence & tests → Pinecone search**, select **Inspect the closed lift at Summit**. The first result directs your attention to an outage. Compare it with the ramp instruction, then choose **Try your own wording** and type `covered ramp beside the bakery`. The [offline experiment](docs/draft-trial.png) uses local word matching. The [saved searches](docs/station-search.png) show actual connector rankings.
+
+The [Canadian checks](docs/canada.md) found zero false flags in seven official passages. These contained no numbered alternatives. A separate third-party archive example has two alternative elevator IDs and lacks direct agency verification.
 
 [Try the voluntary six-notice pilot](https://saimanas2106.github.io/detour-loop/) · [How responses are handled](docs/volunteer.md). This separate exercise uses historical Boston examples and requires no login. Human results are pending.
 

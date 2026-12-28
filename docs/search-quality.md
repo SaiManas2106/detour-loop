@@ -81,3 +81,7 @@ The [revision](https://github.com/SaiManas2106/detour-loop/commit/ebb36a22c8d26f
 **Decision.** Show all original hits and highlight omitted relevant lines on labeled examples. Never represent a shortlist as an answer. Try the first question of the last group in **Evidence & tests**. Two expected lines are missing from the shortlist. The references come from the offline evaluation, unavailable for arbitrary live questions.
 
 Run `python -B tools/search_audit.py` and `python -B tools/search_audit.py --release` for the [30-question record](../data/search-audit.json) and [25-question record](../data/search-release.json). To compare the previous selector on the same last group, run `python -B -c "from tools.search_audit import evaluate, pre_transfer; print(evaluate(pre_transfer,True)['refined'])"`. No new provider requests are needed.
+
+## Document transfer
+
+The [new station study](unfamiliar-drafts.md) changes the drafts as well as the questions. Its 117 additional recorded searches include two independent first runs and disclose a loss in precision. The comparison stays separate from the 145 earlier questions.

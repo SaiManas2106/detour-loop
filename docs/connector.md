@@ -6,10 +6,20 @@ The connector ranks an editor's own draft sentences for review. A sentence may s
 
 ## What goes through the gateway
 
-- The only seed input is [the example drafts](../data/bulletins.json). Every row must contain exactly a unique `id`, a supported `station` and `text`. No agency revisions, future answers, editor decisions or evaluation labels belong in this file. Keep the text public and reviewable. The module limits the example to 64 rows and 1,500 characters per row.
+- The original five-station seed input is [the example drafts](../data/bulletins.json). Every row must contain exactly a unique `id`, a supported `station` and `text`. No agency revisions, future answers, editor decisions or evaluation labels belong in this file. Keep the text public and reviewable. The module limits the example to 64 rows and 1,500 characters per row.
 - A query should be constructed from the current public record and reviewed facility names. Never pass private text, credentials, whole histories or user-supplied URLs. The module sends the query, station and a version tag derived from the exact drafts. Restricting the time available to the query builder is the caller's responsibility.
 - The [Fly connector](https://fly.io/sprites/ecosystem/) injects the Pinecone key outside the Sprite. The module uses [connector discovery](https://docs.fly.io/sprites/sprites-2/connectors) and accepts one connected Sprites 2 Pinecone gateway on `sprite.internal`. There is no provider key setting or direct-host fallback. Each returned hit must match a local draft, including station, version and text. Only IDs, scores and optional ranks leave the adapter.
 - With `DETOUR_PINECONE` unset the adapter is disabled. Choose `bm25` for full-text search alone or `hybrid` for [integrated embeddings](https://docs.pinecone.io/guides/search/integrated-embedding) and [reciprocal rank fusion](https://docs.pinecone.io/guides/search/reciprocal-rank-fusion). Hybrid uses the hosted `llama-text-embed-v2` model at 512 dimensions. Its score measures rank order. A null individual rank means the clause did not return that sentence in its window.
+
+## Nine additional fictional stations
+
+For a separate [transfer study](unfamiliar-drafts.md), the existing private Sprite received 48 and 60 fictional drafts from two pinned batches. The 108 IDs are disjoint from the original 22. Only the exact document upsert path was temporarily added alongside search. The gateway confirmed both counts. We read back the original search-only policy before the 32 development, 40 held-out and 45 follow-up searches. No second index or namespace was required. The extra rows have separate source digests and station filters. A shared index can still affect keyword statistics.
+
+The public files include AI reference answers for offline scoring. To reproduce the label-free inputs locally, run `python -B tools/wide_capture.py prepare` and `python -B tools/followup.py --prepare`. The capture programs use only the generated input copies in `artifacts/`. The upsert payload contains draft ID, source, station and text. Search sends question text and filters. Later replay on the Sprite also uses public reference labels for display and offline verification. No labels, volunteer responses or editor input go to Pinecone.
+
+Use `python -B tools/wide_eval.py` and `python -B tools/followup.py` to verify the recorded results without remote access. The review UI has no upload action. The editable search trial matches words locally in a temporary copy.
+
+The desk retries a read-only search once if the connection drops within its first second. It waits 200 milliseconds and uses the same station and source filters. HTTP errors, malformed replies, timeouts, empty results and write operations do not trigger this retry. A failed search leaves manual review available. The private batch check stops on empty or unavailable results.
 
 ## Before any cloud use
 
