@@ -1,0 +1,1128 @@
+{
+  "guides": {
+    "nemocnice-motol": {
+      "sha256": "0cb6a24de24a2634556d775d4cac3fd6ef9ad2c672db21cab4ef0e4499e9180c",
+      "literal": [
+        "486"
+      ],
+      "grouped": [
+        "486",
+        "487"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "486",
+            "487"
+          ]
+        },
+        {
+          "section": "th",
+          "ids": [
+            "486",
+            "487"
+          ]
+        }
+      ],
+      "shape": "h32,th2"
+    },
+    "petriny": {
+      "sha256": "3edfe6088e3c35fcb483836c56b4681ac0126912eedd4cef1ef072f104d0be65",
+      "literal": [
+        "475",
+        "476"
+      ],
+      "grouped": [
+        "475",
+        "476",
+        "477"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "475"
+          ]
+        },
+        {
+          "section": "th",
+          "ids": [
+            "475"
+          ]
+        },
+        {
+          "section": "h3",
+          "ids": [
+            "476",
+            "477"
+          ]
+        },
+        {
+          "section": "th",
+          "ids": [
+            "476"
+          ]
+        },
+        {
+          "section": "th",
+          "ids": [
+            "477"
+          ]
+        }
+      ],
+      "shape": "h31,th1,h32,th1,th1"
+    },
+    "nadrazi-veleslavin": {
+      "sha256": "d5de53f022e04ea446be9f53c280931badd2ec55ee5590b4752f5677283e1110",
+      "literal": [
+        "471"
+      ],
+      "grouped": [
+        "471"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "471"
+          ]
+        },
+        {
+          "section": "th",
+          "ids": [
+            "471"
+          ]
+        }
+      ],
+      "shape": "h31,th1"
+    },
+    "borislavka": {
+      "sha256": "d80d225c68a6b574f18b55c148a3cac307614cdca5803fd4d9d830139e9dc961",
+      "literal": [
+        "456",
+        "457",
+        "458",
+        "459",
+        "460"
+      ],
+      "grouped": [
+        "456",
+        "457",
+        "458",
+        "459",
+        "460"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "458"
+          ]
+        },
+        {
+          "section": "th",
+          "ids": [
+            "458"
+          ]
+        },
+        {
+          "section": "h3",
+          "ids": [
+            "459"
+          ]
+        },
+        {
+          "section": "th",
+          "ids": [
+            "459"
+          ]
+        },
+        {
+          "section": "h3",
+          "ids": [
+            "460"
+          ]
+        },
+        {
+          "section": "th",
+          "ids": [
+            "460"
+          ]
+        },
+        {
+          "section": "h3",
+          "ids": [
+            "456",
+            "457"
+          ]
+        },
+        {
+          "section": "th",
+          "ids": [
+            "456"
+          ]
+        },
+        {
+          "section": "th",
+          "ids": [
+            "457"
+          ]
+        }
+      ],
+      "shape": "h31,th1,h31,th1,h31,th1,h32,th1,th1"
+    },
+    "dejvicka": {
+      "sha256": "1fc72115fc417d46d703255c80b52e9c7774fe7f7018df8b2e8aea57906c3da6",
+      "literal": [
+        "052",
+        "053",
+        "055"
+      ],
+      "grouped": [
+        "052",
+        "053",
+        "055"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "055"
+          ]
+        },
+        {
+          "section": "h3",
+          "ids": [
+            "053"
+          ]
+        },
+        {
+          "section": "h3",
+          "ids": [
+            "052"
+          ]
+        }
+      ],
+      "shape": "h31,h31,h31"
+    },
+    "mustek-A-b": {
+      "sha256": "2c99fbd11b14ed0cb95630ca511adf72f44040b0cef7b24a43b9242852e9ceb3",
+      "literal": [
+        "425",
+        "426",
+        "427"
+      ],
+      "grouped": [
+        "425",
+        "426",
+        "427"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "425",
+            "426"
+          ]
+        },
+        {
+          "section": "th",
+          "ids": [
+            "425",
+            "426"
+          ]
+        },
+        {
+          "section": "h3",
+          "ids": [
+            "427"
+          ]
+        },
+        {
+          "section": "th",
+          "ids": [
+            "427"
+          ]
+        }
+      ],
+      "shape": "h32,th2,h31,th1"
+    },
+    "muzeum-A-c": {
+      "sha256": "621cb55446ef7833868747a5d86e1c98ba6758f2f66c3fd69801eb357de22aa0",
+      "literal": [
+        "025",
+        "289"
+      ],
+      "grouped": [
+        "025",
+        "289",
+        "290"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "289",
+            "290"
+          ]
+        },
+        {
+          "section": "h3",
+          "ids": [
+            "025"
+          ]
+        }
+      ],
+      "shape": "h32,h31"
+    },
+    "jiriho-z-podebrad": {
+      "sha256": "fcf3a0017bf6d82c64c0438485cfe54f6f24a1bb7eb140bf46806ab39127deea",
+      "literal": [
+        "1503",
+        "1505"
+      ],
+      "grouped": [
+        "1503",
+        "1504",
+        "1505",
+        "1506"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "1503",
+            "1504"
+          ]
+        },
+        {
+          "section": "h3",
+          "ids": [
+            "1505",
+            "1506"
+          ]
+        }
+      ],
+      "shape": "h32,h32"
+    },
+    "Strasnicka": {
+      "sha256": "f66a6dd85e1b7cb9eb7aeae44d30cfe5aa718fa110d3bba7e6e073833910ae64",
+      "literal": [],
+      "grouped": [],
+      "sections": [],
+      "shape": "no-match"
+    },
+    "Skalka": {
+      "sha256": "4fa2f270e48bdd3890a842a7c07ab2fcf398f250efea954b30c88b89686ef015",
+      "literal": [
+        "165"
+      ],
+      "grouped": [
+        "165"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "165"
+          ]
+        }
+      ],
+      "shape": "h31"
+    },
+    "Depo-Hostivar": {
+      "sha256": "f95ad2d3341bd84f4dc54a8019762976d6e9bf48202dad69484e4357e4703313",
+      "literal": [],
+      "grouped": [],
+      "sections": [],
+      "shape": "no-match"
+    },
+    "Zlicin": {
+      "sha256": "a4f2edcad8abf47ca111aa5ba57686d350754f61c549d2f6cba208525be6aaf4",
+      "literal": [
+        "377"
+      ],
+      "grouped": [
+        "377"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "377"
+          ]
+        }
+      ],
+      "shape": "h31"
+    },
+    "Stodulky": {
+      "sha256": "9a4c5978f8b9e8e38623c27e796056462ac3d0b5615004681565a217f54fe0e9",
+      "literal": [
+        "375"
+      ],
+      "grouped": [
+        "375"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "375"
+          ]
+        }
+      ],
+      "shape": "h31"
+    },
+    "Luka": {
+      "sha256": "7126d0da1f0c74c942a3361853630a4ba50308ed9746bfea1074356553056b51",
+      "literal": [
+        "373"
+      ],
+      "grouped": [
+        "373"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "373"
+          ]
+        }
+      ],
+      "shape": "h31"
+    },
+    "Luziny": {
+      "sha256": "2a00f708a4d86a8e371f4668ab986d56ed26e7a4cbac5c07ccbe9301a0e465b3",
+      "literal": [
+        "371"
+      ],
+      "grouped": [
+        "371"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "371"
+          ]
+        }
+      ],
+      "shape": "h31"
+    },
+    "Hurka": {
+      "sha256": "9090b9fe736056563fb580f029b836969dd51119e0adfa036c0aaf77acd6b47d",
+      "literal": [
+        "369"
+      ],
+      "grouped": [
+        "369"
+      ],
+      "sections": [
+        {
+          "section": "th",
+          "ids": [
+            "369"
+          ]
+        }
+      ],
+      "shape": "th1"
+    },
+    "Nove-Butovice": {
+      "sha256": "4723bda9bf8021cd8b300c48de3d283c4ea1dee1a11f688508f5d96b5b1c7719",
+      "literal": [],
+      "grouped": [],
+      "sections": [],
+      "shape": "no-match"
+    },
+    "radlicka": {
+      "sha256": "46a50c51eb4a091ac5759076afd5b35e047bf57008f267353ff1a8e5c55b4d16",
+      "literal": [
+        "369"
+      ],
+      "grouped": [
+        "369"
+      ],
+      "sections": [
+        {
+          "section": "th",
+          "ids": [
+            "369"
+          ]
+        }
+      ],
+      "shape": "th1"
+    },
+    "Smichovske-nadrazi": {
+      "sha256": "ddb58b775d368ecac2ecac3d0a69d92486e881027dafc3101593168974c7e37e",
+      "literal": [],
+      "grouped": [],
+      "sections": [],
+      "shape": "no-match"
+    },
+    "Andel": {
+      "sha256": "94cd16e7a80dca1e18658803f65002c4b2983cf31b316206633661fff2219090",
+      "literal": [
+        "492",
+        "493",
+        "494",
+        "495"
+      ],
+      "grouped": [
+        "492",
+        "493",
+        "494",
+        "495"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "492",
+            "493"
+          ]
+        },
+        {
+          "section": "h3",
+          "ids": [
+            "494",
+            "495"
+          ]
+        }
+      ],
+      "shape": "h32,h32"
+    },
+    "karlovo-namesti": {
+      "sha256": "bbffd537df7ce8c6dc67c60a9885b3b0870a84140388f9cdb8eb482aaf847cd1",
+      "literal": [
+        "496",
+        "498"
+      ],
+      "grouped": [
+        "496",
+        "497",
+        "498",
+        "499"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "496",
+            "497"
+          ]
+        },
+        {
+          "section": "h3",
+          "ids": [
+            "498",
+            "499"
+          ]
+        }
+      ],
+      "shape": "h32,h32"
+    },
+    "Narodni-trida": {
+      "sha256": "c18cd110afb87858ee546838ac693c71d5be011f779b4a8ae24b133cc894b702",
+      "literal": [],
+      "grouped": [],
+      "sections": [],
+      "shape": "no-match"
+    },
+    "Florenc-b-c": {
+      "sha256": "99d361aadd6ad9ea9676560ee140f93b28eb52c6c1f6c76afecb3fc6fd45f381",
+      "literal": [
+        "346",
+        "347",
+        "404",
+        "405"
+      ],
+      "grouped": [
+        "346",
+        "347",
+        "404",
+        "405"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "346"
+          ]
+        },
+        {
+          "section": "h3",
+          "ids": [
+            "347"
+          ]
+        },
+        {
+          "section": "h3",
+          "ids": [
+            "405"
+          ]
+        },
+        {
+          "section": "h3",
+          "ids": [
+            "404"
+          ]
+        }
+      ],
+      "shape": "h31,h31,h31,h31"
+    },
+    "Palmovka": {
+      "sha256": "8263e39199d68a370d79aa69887da4bc9a2c7f1ae0683a96092319a7cd4bd90b",
+      "literal": [],
+      "grouped": [],
+      "sections": [],
+      "shape": "no-match"
+    },
+    "Vysocanska": {
+      "sha256": "c6a7ca89cae4036cf88850a70347543756ee7546f25ae08f71d2e8e201ac91d4",
+      "literal": [
+        "133",
+        "151",
+        "154"
+      ],
+      "grouped": [
+        "133",
+        "151",
+        "154"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "133"
+          ]
+        },
+        {
+          "section": "h3",
+          "ids": [
+            "151"
+          ]
+        },
+        {
+          "section": "h3",
+          "ids": [
+            "154"
+          ]
+        }
+      ],
+      "shape": "h31,h31,h31"
+    },
+    "Kolbenova": {
+      "sha256": "a11f1c123de7209bafafe14f2f307fe0bfc230e0c038c9eee55a02a8ab54405e",
+      "literal": [
+        "050"
+      ],
+      "grouped": [
+        "050"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "050"
+          ]
+        }
+      ],
+      "shape": "h31"
+    },
+    "Hloubetin": {
+      "sha256": "44da73fed125fb7c239b991fff75a6d00824f8226cb49496282aac16600a6e15",
+      "literal": [
+        "157"
+      ],
+      "grouped": [
+        "157"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "157"
+          ]
+        }
+      ],
+      "shape": "h31"
+    },
+    "Rajska-zahrada": {
+      "sha256": "458ca2492fa29b649985b4c3557dbe565fe1de14ea4f1b3cb504e8ca9271f1dd",
+      "literal": [],
+      "grouped": [],
+      "sections": [],
+      "shape": "no-match"
+    },
+    "Cerny-most": {
+      "sha256": "58f5c57e3dbf3fb868185058fa154462c21f68691caed006991341e5f8de43a5",
+      "literal": [
+        "160",
+        "161"
+      ],
+      "grouped": [
+        "160",
+        "161"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "160"
+          ]
+        },
+        {
+          "section": "h3",
+          "ids": [
+            "161"
+          ]
+        }
+      ],
+      "shape": "h31,h31"
+    },
+    "Letnany": {
+      "sha256": "681c68a5323d73cde850dada3fd9b8b5e1d5ea9a55b5f1eca0e3921bd455143c",
+      "literal": [
+        "438",
+        "439",
+        "440",
+        "441",
+        "442"
+      ],
+      "grouped": [
+        "438",
+        "439",
+        "440",
+        "441",
+        "442"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "438"
+          ]
+        },
+        {
+          "section": "h3",
+          "ids": [
+            "439"
+          ]
+        },
+        {
+          "section": "h3",
+          "ids": [
+            "440"
+          ]
+        },
+        {
+          "section": "h3",
+          "ids": [
+            "441"
+          ]
+        },
+        {
+          "section": "h3",
+          "ids": [
+            "442"
+          ]
+        }
+      ],
+      "shape": "h31,h31,h31,h31,h31"
+    },
+    "prosek": {
+      "sha256": "602ee7ca2a1f08f015ef5bd7f8096a351b77d091b0fbf30e269518dde71ba69c",
+      "literal": [
+        "420",
+        "421",
+        "422",
+        "423",
+        "424"
+      ],
+      "grouped": [
+        "420",
+        "421",
+        "422",
+        "423",
+        "424"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "420"
+          ]
+        },
+        {
+          "section": "h3",
+          "ids": [
+            "421"
+          ]
+        },
+        {
+          "section": "h3",
+          "ids": [
+            "422"
+          ]
+        },
+        {
+          "section": "h3",
+          "ids": [
+            "423"
+          ]
+        },
+        {
+          "section": "h3",
+          "ids": [
+            "424"
+          ]
+        }
+      ],
+      "shape": "h31,h31,h31,h31,h31"
+    },
+    "strizkov": {
+      "sha256": "2bcf69a3c967983ae598e24ba6faa98373e355c456b1dbd6f995deed947b3ee7",
+      "literal": [
+        "411",
+        "412",
+        "413",
+        "415"
+      ],
+      "grouped": [
+        "411",
+        "412",
+        "413",
+        "415"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "411"
+          ]
+        },
+        {
+          "section": "h3",
+          "ids": [
+            "412"
+          ]
+        },
+        {
+          "section": "h3",
+          "ids": [
+            "413"
+          ]
+        },
+        {
+          "section": "h3",
+          "ids": [
+            "415"
+          ]
+        }
+      ],
+      "shape": "h31,h31,h31,h31"
+    },
+    "ladvi": {
+      "sha256": "d318313479b2b4dbc38709889638e8da72779f1c2235c1f47595bfc21f5c2943",
+      "literal": [
+        "217"
+      ],
+      "grouped": [
+        "217"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "217"
+          ]
+        }
+      ],
+      "shape": "h31"
+    },
+    "Kobylisy": {
+      "sha256": "e7a2b0fd887d9a4c7a2e1771b9b67ec638a96622e441e75e5ef6a4edaf21e4fc",
+      "literal": [
+        "027"
+      ],
+      "grouped": [
+        "027"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "027"
+          ]
+        }
+      ],
+      "shape": "h31"
+    },
+    "Nadrazi-Holesovice": {
+      "sha256": "65c6c460e69217e23ed4d2b830ec62fc3c51e93622f9ca5a9b2e6cff73a6a43c",
+      "literal": [
+        "363"
+      ],
+      "grouped": [
+        "363"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "363"
+          ]
+        }
+      ],
+      "shape": "h31"
+    },
+    "Vltavska": {
+      "sha256": "c72cc28621d7bd321247b51dbb14d7675385407764f56441f3d32ec2e0e7a8d7",
+      "literal": [
+        "399",
+        "400"
+      ],
+      "grouped": [
+        "399",
+        "400"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "399"
+          ]
+        },
+        {
+          "section": "h3",
+          "ids": [
+            "400"
+          ]
+        }
+      ],
+      "shape": "h31,h31"
+    },
+    "Hlavni-nadrazi": {
+      "sha256": "1f8a29524caee63ddd0608b480dc783ff9b83c82456ce463eea4d77481e69314",
+      "literal": [
+        "352",
+        "353"
+      ],
+      "grouped": [
+        "352",
+        "353"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "352"
+          ]
+        },
+        {
+          "section": "h3",
+          "ids": [
+            "353"
+          ]
+        }
+      ],
+      "shape": "h31,h31"
+    },
+    "I-P-Pavlova": {
+      "sha256": "b588bcdd350308ea1210fa215f75e9467aff1ff61e8383b272cbea37e1b6a525",
+      "literal": [
+        "443",
+        "444"
+      ],
+      "grouped": [
+        "443",
+        "444"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "443"
+          ]
+        },
+        {
+          "section": "th",
+          "ids": [
+            "443"
+          ]
+        },
+        {
+          "section": "h3",
+          "ids": [
+            "444"
+          ]
+        },
+        {
+          "section": "th",
+          "ids": [
+            "444"
+          ]
+        }
+      ],
+      "shape": "h31,th1,h31,th1"
+    },
+    "Vysehrad": {
+      "sha256": "ff650bbd2c40ea92a0bceb247924378dc9ba87a858f41b422c272137f951454c",
+      "literal": [],
+      "grouped": [],
+      "sections": [],
+      "shape": "no-match"
+    },
+    "Pankrac": {
+      "sha256": "2d9ecaa7e65cf952ce501223a6a912abc810b724b6ee415c1e32075112b3a705",
+      "literal": [
+        "012"
+      ],
+      "grouped": [
+        "012"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "012"
+          ]
+        }
+      ],
+      "shape": "h31"
+    },
+    "Budejovicka": {
+      "sha256": "c7cc38b4505f8604af3abc92ad43e4d42da7dea764d1a3b310b08d5813e2a953",
+      "literal": [
+        "398"
+      ],
+      "grouped": [
+        "398"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "398"
+          ]
+        }
+      ],
+      "shape": "h31"
+    },
+    "Roztyly": {
+      "sha256": "52499e2486431948a7666d0419d9307ee8e27aae355efa86932733899f061c01",
+      "literal": [
+        "295"
+      ],
+      "grouped": [
+        "295"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "295"
+          ]
+        },
+        {
+          "section": "th",
+          "ids": [
+            "295"
+          ]
+        }
+      ],
+      "shape": "h31,th1"
+    },
+    "Chodov": {
+      "sha256": "ab53b8faa3eb64de6b1374848e7d997d3b9b227a5f8355132ab2ec1e9e27b62f",
+      "literal": [
+        "048",
+        "132",
+        "403"
+      ],
+      "grouped": [
+        "048",
+        "132",
+        "403"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "403"
+          ]
+        },
+        {
+          "section": "h3",
+          "ids": [
+            "132"
+          ]
+        },
+        {
+          "section": "h3",
+          "ids": [
+            "048"
+          ]
+        }
+      ],
+      "shape": "h31,h31,h31"
+    },
+    "Opatov": {
+      "sha256": "4d9df8236142b67d5709e534475ff9358601acb49722dbbb7d920fae07913e1c",
+      "literal": [
+        "402"
+      ],
+      "grouped": [
+        "402"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "402"
+          ]
+        }
+      ],
+      "shape": "h31"
+    },
+    "Haje": {
+      "sha256": "6411cc5fa2fac68864b5cacfa12c8b5b13449c7d10c7276a282e84d9aa1fc6af",
+      "literal": [
+        "416"
+      ],
+      "grouped": [
+        "416"
+      ],
+      "sections": [
+        {
+          "section": "h3",
+          "ids": [
+            "416"
+          ]
+        },
+        {
+          "section": "th",
+          "ids": [
+            "416"
+          ]
+        }
+      ],
+      "shape": "h31,th1"
+    }
+  },
+  "controls": [
+    {
+      "sha256": "173d8eb1b746c341ca9549d94782d5db8cfc0459dcf8b66bd90e0fcfba365356",
+      "outage": "012",
+      "expected": [],
+      "predicted": []
+    },
+    {
+      "sha256": "f2cbf85eb9d041359974517dc817599a1bf5a4e5c0bacc81a2be120610721c21",
+      "outage": "398",
+      "expected": [],
+      "predicted": []
+    }
+  ]
+}
