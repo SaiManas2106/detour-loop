@@ -7,6 +7,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+import map_reader
 import bulletin_reader
 import transit_reader
 import layout_reader
@@ -26,7 +27,7 @@ def read(text, method):
         raise ValueError("Provide one nonempty notice up to 16,000 characters.")
     started = time.monotonic()
     evidence = {}
-    extractors = {"bulletin": bulletin_reader.contextualize, "transit": transit_reader.contextualize, "layout": layout_reader.contextualize,
+    extractors = {"map": map_reader.contextualize, "bulletin": bulletin_reader.contextualize, "transit": transit_reader.contextualize, "layout": layout_reader.contextualize,
                   "structured": structured_reader.contextualize, "groups": group_reader.contextualize,
                   "mention-llama": mentions, "mention-linear": mentions}
     if method in extractors:
@@ -37,8 +38,8 @@ def read(text, method):
     else:
         for code, (start, end), _ in fit.events(text, EXPANDED):
             evidence.setdefault(code, []).append([start, end])
-    if method in ("bulletin", "transit", "layout", "groups"):
-        reader = {"bulletin": bulletin_reader, "transit": transit_reader,
+    if method in ("map", "bulletin", "transit", "layout", "groups"):
+        reader = {"map": map_reader, "bulletin": bulletin_reader, "transit": transit_reader,
                   "layout": layout_reader, "groups": group_reader}[method]
         result = reader.predict(text, reader.load())
         detail, failed = result["scores"], False
@@ -74,10 +75,13 @@ def read(text, method):
                 offsets="Unicode code points, zero based, end exclusive",
                 elapsed_ms=round((time.monotonic() - started) * 1000),
                 review="Check the original notice. No output confirms a working lift or an accessible route.")
-    if method in ("bulletin", "transit", "layout", "groups"):
+    if method in ("map", "bulletin", "transit", "layout", "groups"):
         report["source_forms"] = {key: text[a:b] for key, (a, b) in result["evidence"].items()}
         report["range_warning"] = "Read grouped labels in context. No individual members inferred."
-    if method == "bulletin":
+    if method == "map":
+        report["mention_groups"] = [dict(ids=[k for k, _, _ in m.codes], spans=[[a, b] for _, a, b in m.codes])
+                                    for m in groups]
+    if method in ("map", "bulletin"):
         report["conflicts"] = result["conflicts"]
         if result["conflicts"]:
             report["review"] = ("Hold for review. The same ID appears in an affected field and a recommendation. "
@@ -87,7 +91,7 @@ def read(text, method):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=["linear", "llama", "mention-linear", "mention-llama", "structured", "groups", "layout", "transit", "bulletin"], required=True)
+    parser.add_argument("--model", choices=["linear", "llama", "mention-linear", "mention-llama", "structured", "groups", "layout", "transit", "bulletin", "map"], required=True)
     args = parser.parse_args()
     try:
         text = sys.stdin.buffer.read(64004).decode("utf-8-sig")

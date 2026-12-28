@@ -1,0 +1,11 @@
+{
+  "training_sha256": "2af7a42d8c564d7dfedf4c59d4ac3cde8849210a89a0e9ccf1f0a951ef934f22",
+  "examples": 68,
+  "threshold": 0.5,
+  "weights": {
+    "map:request": 2.48281404,
+    "map:ride": 4.38760346,
+    "map:schedule": -0.56145081,
+    "map:work": -6.11432397
+  }
+}

@@ -46,9 +46,13 @@ def logit(m, weights):
 
 
 def predict(text, weights):
+    return classify(text, weights, contextualize, extra)
+
+
+def classify(text, weights, extract, encode):
     scores, evidence, affected = {}, {}, {}
-    for m in contextualize(text):
-        f = extra(text, m)
+    for m in extract(text):
+        f = encode(text, m)
         adjustment = sum(weights.get(k, 0) * v for k, v in f.items())
         p = round(base.prob(logit(m, weights) + adjustment), 8)
         for key, a, b in m.codes:
