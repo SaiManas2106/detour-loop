@@ -89,8 +89,8 @@ def track_leads(text):
     return leads
 
 
-def predict(text, weights):
-    data = previous.base.predict(text, weights, decide=decide, extract=extract)
+def predict(text, weights, *, role=decide):
+    data = previous.base.predict(text, weights, decide=role, extract=extract)
     current = data["description_spans"]
     ids = {span[0] for span in data["evidence"].values()}
     data["description_spans"] = sorted(current+list(previous.additional(text,current,ids)))
