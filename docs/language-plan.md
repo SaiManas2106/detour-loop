@@ -1,0 +1,12 @@
+# Testing unfamiliar wording and equipment identifiers
+
+Recorded before inspecting the language test sets. The reference baseline is the Python reader in a0eaed4. Preserve all first scores, including failures.
+
+The unit is the set of other elevator IDs explicitly offered to a rider in one piece of advice. Ignore the source lift itself. Include required and optional instructions, exclude warnings, descriptions and fallback suggestions that depend on a future reopening. Use uppercase IDs and ignore spaces or a dash between an equipment prefix and its digits for comparison. Never strip a meaningful prefix, suffix or leading zeros. Preserve exact original offsets for display.
+
+- Compare the original numeric reader, a basic literal identifier search and the upgraded reader. Count exact messages, true, extra and missed links, precision, recall and false alerts on negative controls. Publish every disagreement.
+- Develop using only the labeled development examples, the Boston regressions, and public documentation. Freeze the upgraded reader before opening any test prompts or labels. Use an independently written challenge in English. If enough real data can be obtained, evaluate a separate held-out set of external agency instructions. State how an agency's data were sampled and whether the source is a bulletin or a static alternative. Do not invent simultaneous outages.
+- Target at least 90% link recall and 95% precision on each new set. A set without positives cannot demonstrate recall. No adaptation on test rows counts as unseen success. Keep the 98 Boston pairs and recorded Sprite decisions reproducible or disclose any changes. Verify agreement between browser and Python for every tested instruction.
+- Measure forecast quality separately on subsequent time periods. A forecast may help choose which source an editor should revisit first. It cannot certify restoration, harm or the status of physical equipment.
+
+All thresholds are project goals. No selection criterion from the competition is implied.
