@@ -20,7 +20,7 @@ function proofCards(s){
   if(!findings.length)return '';
   return '<div class="excerpts">'+findings.map(e=>{
     const n=s.notices.find(n=>n.id===e.source);
-    return `<article><div class="upper">#${esc(n.id)} · ${esc(e.use)} ${e.field==='header'?'· heading':''}${s.possible.includes(e)?' · uncertain':''}</div>
+    return `<article><div class="upper">#${esc(n.id)} · ${esc(e.use)} ${e.manual?'· manual ':''}${e.field==='header'?'· heading':''}${s.possible.includes(e)?' · uncertain':''}</div>
             <p>${excerpt(n,e)}</p></article>`;
   }).join('')+'</div>';
 }
@@ -29,7 +29,9 @@ const labStates={active:'Within window',open:'End unknown',elapsed:'Window ended
 const examples=[
   ['Three lifts in a loop',[['401','To board, take lift 402.'],['402','Use lift 403 or lift 404.'],['403','To exit, use elevator 401.']]],
   ['A warning and an alternative',[['563','Do not use lift 564. Take lift 565 instead.'],['564','Take lift 563 to leave the platform.']]],
-  ['Uncertain timing',[['612','To board, use lift 613.'],['613','To exit, take lift 612.','open']]]
+  ['EL codes and a warning',[['EL018','Take EL-071X or EL 022 to reach the concourse.'],['EL071X','Do not use EL018. Follow the signs to the ramp.'],['EL022','Use the shuttle outside the station.']]],
+  ['Uncertain timing',[['612','To board, use lift 613.'],['613','To exit, take lift 612.','open']]],
+  ['A false alarm at the bell',[['EL51X','To use the temporary accessible entrance, ring the bell between lifts EL51Y and EL51Z.'],['EL51Y','A shuttle is available.'],['EL51Z','Use the shuttle outside.']]]
 ];
 let examplesById={},labOrigin,labInitial,studyData;
 const cleanNotice=n=>({lift:n.lift,text:(n.text||'').replace(/\r\n?/g,'\n'),state:n.state,
@@ -78,10 +80,12 @@ async function openLab(copy,caseId){
 $('#labTab').onclick=()=>openLab();
 $('#jumpReview').onclick=()=>$('#labOutcome').focus();
 function resetLab(id){
+  choices.clear();lastInput='';$('#readback').innerHTML='';
   labOrigin=examplesById[id];
   $('#labCases').value=id;
   $('#labContext').textContent=(labOrigin.at?'Archive copy · '+stamp(labOrigin.at)+' Boston time':'Invented example')+
-      ' · Use English and 2–5 digit lift IDs.';
+      ' · Use English and lift IDs such as 402 or EL071X.';
+  if(id==='demo4')$('#labContext').textContent='Test ride-048 · Two invented outages added. The lift IDs locate a bell. Uncheck both in Review detected IDs.';
   writeForms(labOrigin.notices);
   labInitial=readForms();
   recalculate();
@@ -89,7 +93,7 @@ function resetLab(id){
 function writeForms(rows){
   $('#labForms').innerHTML=rows.map((n,i)=>`<fieldset class="labRow">
     <legend>Notice ${i+1} · ${esc(n.id)}</legend>
-    <div class="row"><label>Lift ID<input class="liftInput" inputmode="numeric" maxlength="5" autocomplete="off" value="${esc(n.lift)}"></label>
+    <div class="row"><label>Lift ID<input class="liftInput" inputmode="text" maxlength="10" autocomplete="off" value="${esc(n.lift)}"></label>
     <label>Time window<select class="windowInput">${Object.entries(labStates).map(([v,name])=>option(v,name)).join('')}</select></label>
     ${rows.length>1?`<button class="link removeNotice" data-row="${i}" aria-label="Remove notice ${i+1}">Remove</button>`:''}</div>
     ${n.header?`<details><summary class="more mini">Original heading</summary><p class="mini">${esc(n.header)}</p></details>`:''}
@@ -115,24 +119,93 @@ function readForms(){
     useHeading:el.dataset.heading==='yes'
   }));
 }
-function runEdits(rows){
+function runEdits(rows,decisions){
   // Relative windows encode the selected states. Never assert simulated clock times as archive data.
   return audit(rows.map(n=>({id:n.id,lift:n.lift,modified:0,start:n.state==='unknown'?null:n.state==='scheduled'?20:0,
     end:n.state==='elapsed'?10:n.state==='open'?null:30,closed:n.state==='withdrawn'?10:null,
-    header:n.useHeading?n.text:'',text:n.useHeading?'':n.text})),10);
+    header:n.useHeading?n.text:'',text:n.useHeading?'':n.text})),10,decisions);
+}
+// Manual decisions are scoped to one exact form. Changing even a time window
+// invalidates every decision. The automatic audit and source text stay intact.
+let lastInput='', choices=new Map();
+function inspectMentions(initial,result) {
+  const panel=$('#readback');
+  const open=$('#suppressed')?.open;
+  if(!initial.mentions.length){panel.innerHTML='';return}
+  const ignored=initial.mentions.filter(m=>!m.accepted).length;
+  const count=choices.size;
+  const items=initial.mentions.map((m,i)=>{
+    const row=result.notices.find(n=>n.id===m.source);
+    const on=choices.get(m.key)??m.accepted;
+    const caption=choices.has(m.key)?(on?'Included manually':'Excluded manually'):(m.accepted?'Included by reader':'Left out by reader');
+    return `<label class="mention">
+       <input type="checkbox" data-mention="${i}" ${on?'checked':''}>
+       <span><strong>${esc(edgeKey(m))}</strong> · ${caption}
+       <span class="quote">${excerpt(row,m)}</span></span></label>`;
+  }).join('');
+  panel.innerHTML=`<details id="suppressed" ${open||labOrigin===examplesById.demo4?'open':''}>
+    <summary class="more">Review detected IDs · ${initial.mentions.length} found${ignored?' · '+ignored+' left out':''}</summary>
+    <p>Check only directions meant for passengers. A change here applies to this simulation until you edit a notice.</p>
+    ${items}
+    ${count?'<button class="link" id="revert">Restore automatic reading</button>':''}
+    </details>`;
+  panel.onchange=e=>{
+    const i=e.target.dataset.mention;
+    if(i===undefined)return;
+    const m=initial.mentions[i];
+    if(e.target.checked===m.accepted)choices.delete(m.key);
+    else choices.set(m.key,e.target.checked);
+    recalculate();
+    panel.querySelector(`[data-mention="${i}"]`)?.focus({preventScroll:true});
+  };
+  if(count)$('#revert').onclick=()=>{choices.clear();recalculate();$('#suppressed summary').focus()};
 }
 function recalculate(){
   const rows=readForms();
-  const ids=rows.map(n=>n.lift);
-  const invalid=ids.some(id=>!/^\d{2,5}$/.test(id))||unique(ids).length!==ids.length;
+  const key=JSON.stringify(rows);
+  if(lastInput!==key){choices.clear();lastInput=key}
+  const ids=rows.map(n=>DetourAudit.canonical(n.lift,n.lift));
+  const invalid=rows.some(n=>!DetourAudit.validId(n.lift))||unique(ids).length!==ids.length;
+  const demo=!choices.size&&labOrigin===examplesById.demo0&&rows.length===3&&
+    rows.every((r,i)=>r.lift===labInitial[i].lift&&r.state==='active')&&
+    rows.slice(0,2).every((r,i)=>r.text===labInitial[i].text)&&
+    [labInitial[2].text,negation].includes(rows[2].text);
+  $('#challenge').hidden=!demo;
+  if(demo){
+    const changed=rows[2].text===negation;
+    $('#breakCycle').textContent=changed?'Restore the loop ↺':'Try the edit →';
+    $('#challenge strong').textContent=changed?'Loop broken. Two conflicts remain.':'Break the loop with one edit';
+    $('#challenge span').textContent=changed?'A warning no longer sends riders back to lift 401.':'Change the third instruction to “Do not use elevator 401.”';
+  }
   $('#changes').innerHTML=$('#quotes').innerHTML=$('#reference').innerHTML='';
+  $('#labDownload').hidden=true;
+  $('#saveComparison').onclick=null;
   if(invalid){
+    $('#readback').innerHTML='';
     $('#jumpReview').textContent='Check the lift IDs ↓';
-    $('#verdict').innerHTML='<h2>Check the lift IDs</h2><p>Give every lift a different two to five digit number. The previous finding has been cleared.</p>';
+    $('#verdict').innerHTML='<h2>Check the lift IDs</h2><p>Use a different ID for each lift, such as 402 or EL071X. The previous finding has been cleared.</p>';
     return;
   }
-  const edited=JSON.stringify(rows)!==JSON.stringify(labInitial);
-  const result=runEdits(rows),initial=runEdits(labInitial);
+  const edited=key!==JSON.stringify(labInitial);
+  const auto=runEdits(rows);
+  const result=choices.size?runEdits(rows,choices):auto,initial=edited?runEdits(labInitial):auto;
+  inspectMentions(auto,result);
+  if(choices.size||edited){
+    $('#labDownload').hidden=false;
+    const summarize=review=>({
+      status:review.status,cycles:review.cycles,conflicts:review.conflicts,
+      possible:review.possible,unverified:review.unverified,links:review.links
+    });
+    $('#saveComparison').onclick=()=>downloadJSON('detour-simulation.json',{
+      scope:'Private editorial simulation only. No live status or route guarantee. Windows are simulated.',
+      origin:labOrigin.name,archiveAt:labOrigin.at??null,
+      attribution:labOrigin.at?'Data provided by MassDOT through MBTA LAMP. Edits are personal.':'Invented notices',
+      offsets:'UTF-16 code units within each text field. For a heading edit, read text instead of the original header.',
+      initial:labInitial,initialFinding:summarize(initial),inputs:rows,automatic:summarize(auto),
+      corrections:auto.mentions.filter(m=>choices.has(m.key)).map(({key,...m})=>({...m,reviewerIncluded:choices.get(key)})),
+      reviewed:summarize(result)
+    });
+  }
   const direct=unique(result.conflicts.map(edgeKey));
   const pending=unique(result.possible.map(edgeKey));
   const warning=result.cycles.length?'Circular advice':direct.length?'Conflicting instruction':pending.length?'Timing unresolved':result.status==='unknown'?'Insufficient evidence':'No conflict found';
@@ -141,14 +214,14 @@ function recalculate(){
   const graph=result.cycles.length?result.cycles.map(p=>[...p,p[0]].join(' → ')):direct.length?direct:pending;
   const marks=graph.slice(0,4).map(p=>`<div class="route">${esc(p)}</div>`).join('');
   const other=result.unverified.filter(k=>!result.notices.some(n=>n.lift===k&&n.state==='open'));
-  $('#verdict').innerHTML=`<div class="diagnosis ${direct.length?'issue':''}"><div class="upper">${edited?'Edited copy':'Starting copy'}</div>
+  $('#verdict').innerHTML=`<div class="diagnosis ${direct.length?'issue':''}"><div class="upper">${choices.size?'Manual review · '+choices.size+' changed':edited?'Edited copy':'Starting copy'}</div>
    <h2>${warning}</h2>${marks}${graph.length>4?`<p>+ ${graph.length-4} more</p>`:''}
    <p>${direct.length} bounded · ${pending.length} to verify</p></div>
    <p>${advice}</p>${other.length?`<p class="mini">Unverified mentions · ${other.map(k=>'lift '+esc(k)).join(', ')}</p>`:''}`;
   const format=s=>unique(s.conflicts.map(e=>edgeKey(e)+' · bounded').concat(s.possible.map(e=>edgeKey(e)+' · uncertain')));
   const before=format(initial),after=format(result);
   const dropped=before.filter(x=>!after.includes(x)),added=after.filter(x=>!before.includes(x));
-  if(edited){
+  if(edited||choices.size){
     $('#changes').innerHTML=`<h3>Changes since loading</h3>
       ${dropped.map(p=>`<div class="delta">Removed · ${esc(p)}</div>`).join('')}
       ${added.map(p=>`<div class="delta added">Added · ${esc(p)}</div>`).join('')}
@@ -158,6 +231,12 @@ function recalculate(){
   if(citations)$('#quotes').innerHTML='<h3>Why it was flagged</h3>'+citations;
   if(labOrigin.reference)$('#reference').innerHTML=`<details><summary class="more">Original case label</summary><p class="mini">${esc(labOrigin.reference)} Applies to the unedited example only.</p></details>`;
 }
+const negation='Do not use elevator 401.';
+$('#breakCycle').onclick=()=>{
+  const field=document.querySelectorAll('#labForms textarea')[2];
+  field.value=field.value===negation?labInitial[2].text:negation;
+  recalculate();
+};
 $('#resetLab').onclick=()=>resetLab($('#labCases').value);
 $('#labForms').oninput=recalculate;
 $('#labForms').onchange=recalculate;
@@ -175,6 +254,58 @@ $('#addLab').onclick=()=>{
   writeForms(rows);recalculate();$('#labForms .labRow:last-child input').focus();
 };
 
+function evidenceView(studies){
+  const {language,forecast}=studies;
+  if(!language||!forecast)return '';
+  const fresh=language['passenger-eval'];
+  const {tp,fp,fn,precision,recall,exact}=fresh.metrics.upgraded;
+  const percent=n=>(100*n).toFixed(1)+'%';
+  const bands=[['legacy','Original reader'],['literal','Literal ID search'],['upgraded','Revised reader']];
+  const cards=[['Exact notices',exact+' / '+fresh.cases,'No extra or missing lift IDs.'],
+    ['Precision',percent(precision),fp+' extra links out of '+(tp+fp)+' flagged.'],
+    ['Recall',percent(recall),fn+' missed links out of '+(tp+fn)+' expected.']];
+  const rows=['2025','2026'].flatMap(y=>['baseline','model'].map(key=>{
+    const f=forecast[y],m=f[key];
+    return `<tr><td>${y==='2025'?'2025':'Jan–Nov 2026'} · ${key==='model'?'Context':'Timing'}</td>
+      <td>${m.auc.toFixed(3)}</td><td>${m.brier.toFixed(5)}</td><td>${m.found} / ${f.events}</td><td>${m.flagged}</td></tr>`;
+  })).join('');
+  return `<div class="upper">Final blind test · English · Synthetic</div>
+  <h1>How well does it read new notices?</h1>
+  <p>Which other lifts does the notice tell riders to use? We froze the reader before checking 80 new examples written in an independent AI pass. Labels have no agency or human validation.</p>
+  <div class="scoreRow">${cards.map(([name,value,note])=>`<div><div class="upper">${name}</div><b>${value}</b><span>${note}</span></div>`).join('')}</div>
+  <div class="findings">
+    <article><h2>Exact matches out of ${fresh.cases}</h2>
+      ${bands.map(([key,title])=>`<div class="band"><div class="row"><span>${title}</span><b>${fresh.metrics[key].exact}</b></div>
+        <div><svg height="8" width="100%" aria-hidden="true"><rect width="${percent(fresh.metrics[key].exact/fresh.cases)}" height="8" rx="4"/></svg></div></div>`).join('')}
+      <p>35 of 40 ordinary notices matched exactly, as did 28 of 40 harder cases. Our goals were 95% precision and 90% recall.</p>
+    </article>
+    <article><div class="upper">Try a mistake · ride-048</div><h2>The lifts are landmarks.</h2>
+      <p>A notice locates a bell between two lifts. The reader flags both as directions. In the simulation we added two outage notices. Uncheck the two links to see how a reviewer can correct the mistake.</p>
+      <button class="primary" data-example="demo4">Inspect this false alarm →</button>
+    </article>
+  </div>
+  <details class="study" id="languageStudy">
+   <summary>Earlier tests and New York transfer</summary>
+   <div class="studyBody">
+    <p>Only each first score measures new wording. After seeing errors, we used those examples to improve the next reader. The samples differ in difficulty.</p>
+    <div class="statbox"><table><thead><tr><th>Exact messages</th><th>First run</th><th>Rerun</th></tr></thead><tbody>
+    ${[['english-test','First English challenge'],['english-final','Second English challenge'],['external-test','New York inventory']].map(([key,title])=>{
+      const s=language[key];return `<tr><td>${title}</td><td>${s.first.exact} / ${s.cases}</td><td>${s.metrics.upgraded.exact} / ${s.cases}</td></tr>`;
+    }).join('')}</tbody></table></div>
+    <p>All 33 ID links in the New York sample were also found by literal matching. This checks unfamiliar equipment formats. It does not show simultaneous outages or an advantage over that baseline.</p>
+    <p>Historical equipment alternatives obtained from the <a href="https://www.mta.info/developers/display-elevators-NYCT">New York MTA</a> and stored locally. Possibly stale. No guarantee of accuracy, completeness or timeliness. No endorsement or travel guidance.</p>
+   </div>
+  </details>
+  <details class="study" id="forecastStudy">
+   <summary>Can we predict a wording change within an hour?</summary>
+   <div class="studyBody">
+    <p>Only ${forecast['2026'].events} of ${forecast['2026'].n.toLocaleString('en-US')} eligible alerts changed in January–November 2026. A logistic model trained through 2023 ranked revisions better when it included language and nearby alerts, but its probabilities were less accurate than timing alone.</p>
+    <div class="statbox"><table><thead><tr><th>Period and model</th><th>AUC ↑</th><th>Brier ↓</th><th>Caught</th><th>Queued</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p>Higher AUC means better ranking. Lower Brier scores mean smaller probability errors. At the 5% threshold with a minimum history check, the context model caught only 3 of 23 changes in 2026. Only 405 alerts were eligible in 2025, and just four changed.</p>
+    <p><strong>Experimental only.</strong> The desk makes no decision from a forecast. A revision concerns the published text. It cannot tell us when a lift will work again.</p>
+   </div>
+  </details>`;
+}
 function studyView(d){
   const first=d.transfer,check=d['confirmation-results'];
   if(!first||!check)return '';
@@ -182,14 +313,15 @@ function studyView(d){
     n25:first.metrics.number_as_of,a25:first.metrics.review,regression:d['transfer-retest'].metrics.review,
     n23:check.metrics.number_as_of,a23:check.metrics.review
   };
-  return `<h2>How did it handle unseen notices?</h2>
+  return `<details class="study" id="archiveStudy"><summary>Boston archive tests and two past mistakes</summary><div class="studyBody">
   <p>An independent AI review pass labeled timed instructions before each first run. The same agency can reuse its language across years. Neither sample represents a field trial.</p>
   ${metrics(measures,{n25:'2025 · time-aware number search',a25:'2025 · initial agent',regression:'2025 · after expiry fix',n23:'2023 · time-aware number search',a23:'2023 · revised agent, first run'})}
   <p>The initial agent kept two expired references. After correction it matched all 42 pairs on a rerun. On 32 new pairs from 2023 it missed one instruction found only in a heading. The current version reads that heading when the description is empty.</p>
   <div class="examples"><button class="plain" data-example="Y25-09">Inspect an expired notice →</button><button class="plain" data-example="Y23-24">Inspect a heading-only case →</button></div>
-  <h2>What did the search return?</h2>
+  </div></details>
+  <details class="study" id="searchStudy"><summary>Pinecone search · Compare 40 recorded questions</summary><div class="studyBody">
   <p>The private Sprite searched 22 invented lines for 40 new questions. Text and hybrid search both ranked a relevant line first on 15 of 15 straightforward questions. On harder paraphrases, hybrid found 8 of 10 first and full text found 7. Hybrid still returned something for every unsupported question. A high rank cannot establish an answer.</p>
-  <div id="searchBox" class="statbox"><label class="picker"><span class="upper">Recorded Pinecone query</span><select id="searchCases"></select></label><div id="searchProof"></div></div>`;
+  <div id="searchBox" class="statbox"><label class="picker"><span class="upper">Recorded Pinecone query</span><select id="searchCases"></select></label><div id="searchProof"></div></div></div></details>`;
 }
 function enableStudies(d){
   const select=$('#searchCases');

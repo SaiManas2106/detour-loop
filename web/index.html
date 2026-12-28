@@ -13,21 +13,32 @@
 <header><div class="top bound">
   <div class="brand"><img src="/mark.svg" width="36" height="36" alt="">Detour Loop</div>
   <nav aria-label="Workspace"><button id="reviewTab" aria-current="page">Review desk</button><button id="labTab">Test notices</button><button id="reportTab">Evidence &amp; tests</button></nav>
-  <span class="mode" id="mode">Checking…</span>
+  <div class="topEnd"><span class="mode" id="mode">Checking…</span><button id="help" class="plain" aria-haspopup="dialog"><span aria-hidden="true">?</span> Quick tour</button></div>
 </div></header>
+<dialog id="guide" aria-labelledby="guideHead">
+  <form method="dialog"><div class="row"><span class="upper">How Detour Loop works</span><button aria-label="Close guide" class="dismiss">×</button></div></form>
+  <h2 id="guideHead">Check a detour before you share it.</h2>
+  <p>Imagine you're preparing a bulletin for people who need step-free access. An elevator closes. The recommended alternative has an outage notice of its own.</p>
+  <ol><li><b>Follow the arrows.</b> Each arrow means one notice recommends the other lift. Open the source to check the original wording.</li>
+      <li><b>Step through time.</b> See which sentences to hold and why an expired estimate doesn't prove a lift works.</li>
+      <li><b>Challenge the result.</b> Change a direction to a warning in Test notices. Compare the links before and after.</li></ol>
+  <div class="guideActions"><button id="tourStart" class="primary">Play Maverick</button><button id="tourTry" class="plain">Try my own edit</button></div>
+  <p class="mini">Historical records from MassDOT. Sample bulletin text is invented. This tool cannot verify a route or publish a notice.</p>
+</dialog>
 <main class="bound" id="review" tabindex="-1">
   <div id="fault" role="alert" hidden></div>
   <section id="workspace">
-    <div class="lead">
-      <div><div class="upper" id="observation">Boston &nbsp;/&nbsp; Accessibility bulletin</div>
-        <div class="heading"><h1 id="station">Maverick</h1><span id="line" class="transit"></span></div>
+    <div class="lead deskHead">
+      <div><div class="eyebrow"><span id="line" class="transit"></span><strong id="station">Maverick</strong><span id="observation"></span></div>
+        <h1 id="headline" tabindex="-1">Check the detour.</h1>
+        <p id="summary">Check alternative directions before reusing them in an accessibility bulletin.</p>
       </div>
-      <label class="picker"><span class="upper">Historical incident</span><select id="cases" aria-label="Historical incident"></select></label>
+      <label class="picker casePicker"><span class="upper">Historical incident</span><select id="cases" aria-label="Historical incident"></select></label>
     </div>
     <section class="track" aria-label="Replay historical revisions">
       <button id="play" class="primary" aria-label="Replay timeline"></button>
       <div id="times" role="group" aria-label="Observed times in Boston"></div>
-      <div class="steps"><button id="prev" title="Previous observation" aria-label="Previous observation">←</button><button id="next" title="Next observation" aria-label="Next observation">→</button></div>
+      <div class="steps"><button id="prev" title="Previous observation" aria-label="Previous observation">←</button><button id="next" title="Next observation" aria-label="Next observation">Next →</button></div>
     </section>
     <div class="grid">
       <div class="analysis">
@@ -36,18 +47,20 @@
         <section aria-labelledby="evidenceTitle" id="sources"><div class="row"><h2 id="evidenceTitle">Source notices</h2><span class="mini">MassDOT · LAMP</span></div><div id="evidence"></div></section>
       </div>
       <aside class="card" aria-label="Editorial actions">
-        <div class="upper flex"><span class="led"></span>Agent decision</div>
+        <div class="row decisionHeader"><div class="upper flex"><span class="led"></span>Editor’s next step</div><span id="attention"></span></div>
         <div id="action" aria-live="polite" aria-atomic="true"></div>
         <div class="rule"></div>
         <div class="row"><h2>Bulletin draft</h2><button id="edit" class="link">Try your text</button></div>
-        <div class="mini" id="explain">Illustrative copy · Select a sentence for evidence.</div>
+        <div class="mini" id="explain">Sample text · Select a sentence for evidence.</div>
         <form hidden id="scratch"><label for="draftInput">Check against this observation</label><textarea maxlength="1600" rows="4" id="draftInput" required></textarea><p class="mini">Use public text. No server storage or external search of your text. Export includes it.</p><button class="primary">Check draft</button></form>
         <div id="drafts"></div>
+        <button id="showOther" aria-controls="drafts" class="link" hidden></button>
         <div id="agent"></div>
         <div class="actions"><button id="check" class="primary">Mark reviewed</button><button id="save" class="plain">Export review</button></div>
         <p id="ack" class="mini"></p>
       </aside>
     </div>
+    <section id="followup" class="followup"></section>
     <div class="footnote" id="history"></div>
   </section>
   <section id="lab" hidden>
@@ -55,7 +68,8 @@
       <div><div class="upper">Private simulation · In this browser</div><h1>Test the notices</h1></div>
       <label class="picker"><span class="upper">Starting point</span><select id="labCases" aria-label="Starting point"></select></label>
     </div>
-    <p class="lab-intro">Edit the directions, change a time window or add a third lift. Checks run as you type. Your edits stay on this device.</p>
+    <p class="lab-intro">Edit any instruction or change a time window. Your browser checks the result as you type. Edits stay in this tab unless you export them.</p>
+    <div id="challenge"><div><strong>Break the loop with one edit</strong><span>Change the third instruction to “Do not use elevator 401.”</span></div><button id="breakCycle" class="primary">Try the edit →</button></div>
     <div class="grid">
       <section>
         <div class="row"><h2>Outage notices</h2><button id="resetLab" class="link">Reset example</button></div>
@@ -68,10 +82,15 @@
         <div class="upper">Review after edits</div>
         <div id="verdict" aria-live="polite" aria-atomic="true"></div>
         <div id="changes"></div>
+        <div id="readback"></div>
         <div id="quotes"></div>
         <div id="reference"></div>
+        <div id="labDownload" hidden>
+          <button id="saveComparison" class="plain">Export comparison</button>
+          <p class="mini">The JSON includes your text, automatic findings and manual corrections.</p>
+        </div>
         <div class="rule"></div>
-        <p class="mini">English numbered lift instructions only. A missing match cannot establish access. This simulation uses local rules. It never queries Pinecone or publishes edits.</p>
+        <p class="mini">English instructions with numbered or EL-prefixed lifts only. A missing match cannot establish access. This simulation uses local rules. It never queries Pinecone or publishes edits.</p>
       </aside>
     </div>
   </section>

@@ -54,7 +54,7 @@ def summary(task, output):
         rows = [line for line in output.splitlines() if " disagreements " in line]
         if rows:
             return ", ".join(f"{key} disagreements {len(json.loads(details))}"
-                             for key, details in (line.split(" disagreements ", 1) for line in rows))
+                             for key, details in (line.split(" disagreements ", 1) for line in rows)) + " | " + output.strip().splitlines()[-1]
     lines = output.strip().splitlines()
     return lines[-1][:180] if lines else "Completed"
 
@@ -68,6 +68,10 @@ def main():
         ("tests", [*PYTHON, "-m", "unittest", "discover", "-s", "tests"]),
         ("evaluate", [*PYTHON, "tools/evaluate.py"]),
         ("retrieve", [*PYTHON, "tools/retrieve.py"]),
+        ("forecast", [*PYTHON, "tools/forecast.py"]),
+        ("language first", [*PYTHON, "tools/language_eval.py"]),
+        ("language second", [*PYTHON, "tools/language_eval.py", "--second"]),
+        ("language shipping", [*PYTHON, "tools/language_eval.py", "--current"]),
         ("replay", [*PYTHON, "tools/replay.py"]),
         ("confirm", [*PYTHON, "tools/confirm.py"]),
     ]

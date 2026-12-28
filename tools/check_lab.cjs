@@ -141,3 +141,30 @@ for (const name of ["holdout", "new_sample","confirmation"]) {
   console.log(name + " disagreements", JSON.stringify(differences));
   assert.deepEqual(differences, [], 'Archived decisions changed. Inspect the disagreements before release.');
 }
+// Compare evidence (including suppressed self-reference candidates) in native
+// string coordinates. Python indexes code points, JS indexes UTF-16 units.
+let checked=0;
+for (const [name,study] of Object.entries(data('language-passenger').sets)) {
+  const samples=data(name);
+  assert.equal(samples.length,study.cases);
+  samples.forEach(({text,lift,id},i)=>{
+    const saved=study.details[i];
+    assert.equal(id,saved.id);
+    const refs=[...globalThis.DetourAudit.references(text,lift)];
+    const points=[...text];
+    const expected=saved.references.map(ref=>({...ref,
+       offset:points.slice(0,ref.offset).join('').length,
+       length:points.slice(ref.offset,ref.offset+ref.length).join('').length}));
+    assert.deepEqual(refs,expected,id);
+    checked++;
+  });
+}
+console.log('Reader parity',checked);
+const tagged=[notice('EL-101','Use EL 102X.'),notice('EL102X','Do not use EL-101.')];
+const auto=inspect(tagged,now);
+assert.equal(auto.status,'conflict');
+assert.equal(auto.mentions.length,2);
+assert.equal(auto.conflicts[0].to,'EL102X');
+const change=new Map([[auto.mentions.find(m=>!m.accepted).key,true]]);
+assert.equal(inspect(tagged,now,change).status,'loop');
+assert.equal(inspect(tagged,now).status,'conflict');

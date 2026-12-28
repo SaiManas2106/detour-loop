@@ -25,7 +25,25 @@ STUDIES=('results','incidence','retrieval','live','bm25','south-station','new_sa
          'editor-queries','editor-challenge','search-transfer','search-challenge','bulletins')
 
 def public_studies():
-    return {k:read(k+'.json') for k in STUDIES if (DATA/(k+'.json')).is_file()}
+    studies={k:read(k+'.json') for k in STUDIES if (DATA/(k+'.json')).is_file()}
+    # Only aggregate evaluation data belong in the desk. Keep held-out
+    # directions and individual answers out of the editable examples.
+    if (DATA/'language-passenger.json').is_file():
+        final=read('language-passenger.json')['sets']
+        first=read('language-results.json')['sets']
+        second=read('language-current.json')['sets']
+        studies['language']={}
+        for key in ('passenger-eval','english-test','english-final','external-test'):
+            sample=final[key]
+            prior=first.get(key,second.get(key,sample))
+            def totals(row):
+                return {k:v for k,v in row.items() if k!='failed_ids'}
+            studies['language'][key]=dict(cases=sample['cases'],
+                first=totals(prior['metrics']['upgraded']),
+                metrics={k:totals(v) for k,v in sample['metrics'].items()})
+    if (DATA/'forecast.json').is_file():
+        studies['forecast']=read('forecast.json')['splits']
+    return studies
 LOCK = Lock()
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS reviews (

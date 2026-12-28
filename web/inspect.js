@@ -107,22 +107,26 @@
     return cycles;
   }
 
-  function inspect(rows, at) {
+  function inspect(rows, at, decisions=new Map()) {
     const notices = snapshot(rows, at);
     const active = notices.filter(row => row.state === "active");
     const open = notices.filter(row => row.state === "open");
     const candidates = [...active, ...open];
-    const links = [], conflicts = [], possible = [];
+    const links = [], conflicts = [], possible = [], mentions = [];
     for (const row of candidates) {
       const headingOnly = !(row.text ?? "").trim();
       const wording = headingOnly ? (row.header ?? "") : row.text;
-      for (const ref of references(wording,row.lift)) {
-        if (headingOnly) {
-          if (!/\b(?:use|take|follow|via)\b[^.!?;]*$/i.test(wording.slice(0, ref.offset))) continue;
-          ref.field = "header";
-        }
+      const selected=new Set([...references(wording,row.lift)].map(r=>r.offset));
+      for (const ref of references(wording,row.lift,true)) {
         if (ref.to === row.lift) continue;
+        if (headingOnly) ref.field = "header";
         const link = {...ref, from: row.lift, source: row.id};
+        const key=JSON.stringify([row.id,ref.offset,ref.to]);
+        const accepted=selected.has(ref.offset) &&
+          (!headingOnly || /\b(?:use|take|follow|via)\b[^.!?;]*$/i.test(wording.slice(0,ref.offset)));
+        mentions.push({...link,key,accepted});
+        if (!(decisions.get(key)??accepted)) continue;
+        if (!accepted) link.manual=true;
         links.push(link);
         for (const other of candidates) {
           if (other.lift !== ref.to || String(other.id) === String(row.id)) continue;
@@ -140,7 +144,7 @@
     if (cycles.length) status = "loop";
     else if (conflicts.length) status = "conflict";
     else if (!active.length || uncertain) status = "unknown";
-    return {at, status, notices, conflicts, possible, links, unverified, cycles, revision: null};
+    return {at, status, notices, mentions, conflicts, possible, links, unverified, cycles, revision: null};
   }
 
   globalThis.DetourAudit = Object.freeze({inspect, references, canonical, validId: id=>new RegExp('^'+sourceRules.id+'$','i').test(id)});
