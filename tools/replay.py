@@ -101,7 +101,7 @@ def page():
     html=html.replace('Historical incident','Recorded Sprite run')
     html=html.replace('/mark.svg','data:image/svg+xml;base64,'+mark)
     html=html.replace('<link rel="stylesheet" href="/desk.css">',f'<style>{css}</style>')
-    scripts=''
+    scripts='<script>globalThis.DetourRules='+json.dumps(desk.read('language.json')).replace('<',r'\u003c')+';</script>'
     for name in ('inspect.js','desk.js','lab.js'):
         html=html.replace(f'<script defer src="/{name}"></script>','')
         scripts+='<script>'+(folder/name).read_text(encoding='utf-8')+'</script>'

@@ -36,7 +36,10 @@ class Handler(BaseHTTPRequestHandler):
         path=urlsplit(self.path).path
         if path in ASSETS:
             name,mime=ASSETS[path]
-            return self.send((ROOT/'web'/name).read_bytes(),mime)
+            body=(ROOT/'web'/name).read_bytes()
+            if name=='inspect.js':
+                body=b'globalThis.DetourRules='+(ROOT/'data/language.json').read_bytes()+b';\n'+body
+            return self.send(body,mime)
         if path=='/api/cases': return self.send(CASES)
         if path=='/api/research':
             return self.send(public_studies())

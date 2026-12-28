@@ -2,34 +2,40 @@
 (() => {
   "use strict";
 
-  const heading = /\bto\s+(exit|board|enter|transfer)(?:\s+(?:the\s+)?[\w-]+(?:\s+[\w-]+){0,3}\s+line)?\s*[:,]/gi;
-  const lift = String.raw`\b(?:elevator|lift|elv|elev)s?\.?\s*`;
-  const number = String.raw`(?:#\s*)?\d{2,5}\b`;
-  const separator = String.raw`\s*(?:,|/|&|\band\b|\bor\b)\s*(?:(?:and|or)\s+)?`;
-  const mentions = new RegExp(lift + number + "(?:" + separator + "(?:" + lift + ")?" + number + ")*", "gi");
+  // The desk, portable replay and server compile the same published grammar.
+  const sourceRules = globalThis.DetourRules || require('../data/language.json');
+  const rx = Object.fromEntries(Object.entries(sourceRules).map(([k,v]) =>
+    [k,new RegExp(v, k === 'mention' || k === 'heading' ? 'gi' : 'i')]));
+  function canonical(raw, source='') {
+    const name=String(raw).replace(/[\s-]/g,'').toUpperCase();
+    if (/^\d.*[A-Z]$/.test(name)) return /^EL/i.test(source) ? 'EL'+name : '';
+    return name;
+  }
 
-  // A fresh imperative can change the instruction in the middle of a sentence.
-  const boundary = /[.!?;]|(?:,|[–—]|\band\b|\bbut\b)\s*(?=(?:instead\s+)?(?:use|take|board|exit|enter|go)\b)/i;
-  const prohibition = /\b(?:do\s+not|don['’]t|cannot|can['’]t|must\s+not|avoid|never|unable\s+to|instead\s+of|rather\s+than|except)\b/i;
-  const exclusion = /\bnot\s+(?:(?:use|take|using|taking)\s+)?(?:the\s+)?$/i;
-  const unavailable = /^\s*(?:(?:is|are|remains?|will\s+be|was|were|also|currently|temporarily|both|still)\s+)*(?:unavailable|out\s+of\s+service|closed|down|not\s+(?:working|available)|out\s+of\s+order)\b/i;
-
-  function* references(text) {
-    let use = "access";
-    const headings = text.matchAll(heading);
-    let next = headings.next();
-    for (const match of text.matchAll(mentions)) {
-      while (!next.done && next.value.index < match.index) {
-        use = next.value[1].toLowerCase();
-        next = headings.next();
+  function* references(text, source='', literal=false) {
+    let end=0;
+    for (const match of text.matchAll(rx.mention)) {
+      if (match.index < end) continue;
+      const token=match[1]||match[2];
+      end=match.index+match[0].length;
+      const group=[[token,end-token.length]];
+      let tail;
+      while ((tail=text.slice(end).match(rx.next))) {
+        if (rx.address.test(text.slice(end+tail[0].length))) break;
+        end+=tail[0].length;
+        group.push([tail[1],end-tail[1].length]);
       }
-      const clause = text.slice(0, match.index).split(boundary).pop();
-      if (prohibition.test(clause) || exclusion.test(clause) ||
-          unavailable.test(text.slice(match.index + match[0].length))) continue;
-
-      // String.slice and JS match indexes both count UTF-16 code units.
-      for (const item of match[0].matchAll(/\d{2,5}/g)) {
-        yield {to: item[0], use, offset: match.index + item.index, length: item[0].length};
+      const left=text.slice(0,match.index), suffix=text.slice(end);
+      const clause=left.split(rx.boundary).pop();
+      const sentence=left.split(/[.!?;\n]/).pop()+text.slice(match.index,end)+suffix.split(/[.!?;\n]/)[0];
+      if (!literal && (rx.forbid.test(clause) || rx.landmark.test(clause) ||
+        rx.blocked.test(suffix) || rx.future.test(sentence) ||
+        (rx.description.test(suffix) && !rx.imperative.test(clause)))) continue;
+      let use='access';
+      for (const part of left.matchAll(rx.heading)) use=part[1].toLowerCase();
+      for (const [raw,offset] of group) {
+        const to=canonical(raw,source);
+        if (to) yield {to,use,offset,length:raw.length};
       }
     }
   }
@@ -62,7 +68,7 @@
     for (const row of rows) {
       const id = String(row.id);
       if (!latest.has(id) || row.modified !== latest.get(id)) continue;
-      const copy = {...row, lift: String(row.lift)};
+      const copy = {...row, lift: canonical(row.lift,row.lift)};
       if (copy.closed > at) copy.closed = null;
       copy.state = stateOf(copy, at);
       visible.push(copy);
@@ -107,7 +113,7 @@
     for (const row of candidates) {
       const headingOnly = !(row.text ?? "").trim();
       const wording = headingOnly ? (row.header ?? "") : row.text;
-      for (const ref of references(wording)) {
+      for (const ref of references(wording,row.lift)) {
         if (headingOnly) {
           if (!/\b(?:use|take|follow|via)\b[^.!?;]*$/i.test(wording.slice(0, ref.offset))) continue;
           ref.field = "header";
@@ -134,5 +140,5 @@
     return {at, status, notices, conflicts, possible, links, unverified, cycles, revision: null};
   }
 
-  globalThis.DetourAudit = Object.freeze({inspect});
+  globalThis.DetourAudit = Object.freeze({inspect, references, canonical, validId: id=>new RegExp('^'+sourceRules.id+'$','i').test(id)});
 })();
