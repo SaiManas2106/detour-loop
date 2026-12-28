@@ -1,0 +1,185 @@
+[
+  {
+    "id": "exercise-1",
+    "text": "Hall B elevators 41 and 42 serving the lower platform are inaccessible.",
+    "expected": []
+  },
+  {
+    "id": "exercise-2",
+    "text": "Lift 17 to the lobby is unavailable due to a safety check.",
+    "expected": []
+  },
+  {
+    "id": "exercise-3",
+    "text": "The library elevator 18 will be shut down during renovation.",
+    "expected": []
+  },
+  {
+    "id": "exercise-4",
+    "text": "Lift 9 between levels 1 and 2 is out of service today.",
+    "expected": []
+  },
+  {
+    "id": "exercise-5",
+    "text": "Parking garage elevator 66 remains closed until further notice.",
+    "expected": []
+  },
+  {
+    "id": "exercise-6",
+    "text": "Lift 07, between the hall and the ticket office",
+    "expected": []
+  },
+  {
+    "id": "exercise-7",
+    "text": "Elevator 45 | Service suspended",
+    "expected": []
+  },
+  {
+    "id": "exercise-8",
+    "text": "Elevator 05 inspection work",
+    "expected": []
+  },
+  {
+    "id": "exercise-9",
+    "text": "The improvement works on lift 39 will begin on Tuesday.",
+    "expected": []
+  },
+  {
+    "id": "exercise-10",
+    "text": "The usual transfer would be via lift 51. It is currently unavailable.",
+    "expected": []
+  },
+  {
+    "id": "exercise-11",
+    "text": "Lift 44 has been taken offline. A mechanic will inspect lift 45.",
+    "expected": []
+  },
+  {
+    "id": "exercise-12",
+    "text": "Please wait beside elevator 14 for the access shuttle.",
+    "expected": []
+  },
+  {
+    "id": "exercise-13",
+    "text": "Entrance 12 Elevator",
+    "expected": []
+  },
+  {
+    "id": "exercise-14",
+    "text": "Lift No P 21 | Mezzanine | Closed",
+    "expected": []
+  },
+  {
+    "id": "exercise-15",
+    "text": "Lift 04 is out of service. Please use lift 03 in the other wing.",
+    "expected": [
+      "03"
+    ]
+  },
+  {
+    "id": "exercise-16",
+    "text": "Elevators 61 and 62 are undergoing repairs. Use lifts 63 or 64 instead.",
+    "expected": [
+      "63",
+      "64"
+    ]
+  },
+  {
+    "id": "exercise-17",
+    "text": "Use elevator 1 near the ticket windows while elevator 4 is out of order.",
+    "expected": [
+      "1"
+    ]
+  },
+  {
+    "id": "exercise-18",
+    "text": "While elevator 10 is offline, please take elevator 12 for access to all floors.",
+    "expected": [
+      "12"
+    ]
+  },
+  {
+    "id": "exercise-19",
+    "text": "Travel through the concourse to lift P4 and go up to the landing.",
+    "expected": [
+      "P4"
+    ]
+  },
+  {
+    "id": "exercise-20",
+    "text": "Please proceed to elevator 3 in the north wing.",
+    "expected": [
+      "3"
+    ]
+  },
+  {
+    "id": "exercise-21",
+    "text": "Lift 5 is not accessible. Please use the adjacent elevator 6.",
+    "expected": [
+      "6"
+    ]
+  },
+  {
+    "id": "exercise-22",
+    "text": "During this closure, elevators 2 and 3 can be used to reach street level.",
+    "expected": [
+      "2",
+      "3"
+    ]
+  },
+  {
+    "id": "exercise-23",
+    "text": "To reach the central platform, please use the station footbridge and then lift 36.",
+    "expected": [
+      "36"
+    ]
+  },
+  {
+    "id": "exercise-24",
+    "text": "For accessible entry, use lift A or the east entrance.",
+    "expected": [
+      "A"
+    ]
+  },
+  {
+    "id": "exercise-25",
+    "text": "Other working elevators include elevator 1 and elevator 4. Please use either of them.",
+    "expected": [
+      "1",
+      "4"
+    ]
+  },
+  {
+    "id": "exercise-26",
+    "text": "Take the stairs or elevator 5 for access during the works.",
+    "expected": [
+      "5"
+    ]
+  },
+  {
+    "id": "exercise-27",
+    "text": "Level 2\nH Elevator\nGate",
+    "expected": [
+      "H"
+    ]
+  },
+  {
+    "id": "exercise-28",
+    "text": "Platform 8\nJ Lift\nConcourse",
+    "expected": [
+      "J"
+    ]
+  },
+  {
+    "id": "exercise-29",
+    "text": "Hall\ne Elevator\nGround level",
+    "expected": [
+      "E"
+    ]
+  },
+  {
+    "id": "exercise-30",
+    "text": "Entrance 9 Elevator\nLift D is closed.",
+    "expected": []
+  }
+]
