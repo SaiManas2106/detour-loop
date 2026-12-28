@@ -1,0 +1,959 @@
+{
+  "url": "https://www.dpp.cz/cestovani/bezbarierove-cestovani/stav-vytahu-a-plosin",
+  "direct_sha256": "ad2217c7fdc5738178364b27b1f54e0f47d1835e6fd9fdf5251dcb2123d8541b",
+  "indexed_text_sha256": "7ceb010c42101ccfa88b339cae875193e31b3f9a3b4d442457c933d951180d18",
+  "direct_saved_utc": "2026-12-28T21:34:43Z",
+  "event_times_known": false,
+  "listings": 48,
+  "equipment_rows": 100,
+  "stations": [
+    {
+      "name": "Nemocnice Motol do centra",
+      "slug": "nemocnice-motol",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-a/nemocnice-motol",
+      "also": [],
+      "development": true,
+      "assets": [
+        {
+          "id": "487",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "486",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "Pet\u0159iny",
+      "slug": "petriny",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-a/petriny",
+      "also": [],
+      "development": true,
+      "assets": [
+        {
+          "id": "475",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "476",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "477",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "N\u00e1dra\u017e\u00ed Veleslav\u00edn",
+      "slug": "nadrazi-veleslavin",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-a/nadrazi-veleslavin",
+      "also": [],
+      "development": true,
+      "assets": [
+        {
+          "id": "471",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "Bo\u0159islavka",
+      "slug": "borislavka",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-a/borislavka",
+      "also": [],
+      "development": false,
+      "assets": [
+        {
+          "id": "456",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "457",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "458",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "459",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "Dejvick\u00e1",
+      "slug": "dejvicka",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-a/dejvicka",
+      "also": [],
+      "development": false,
+      "assets": [
+        {
+          "id": "052",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "053",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "055",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "M\u016fstek A+B",
+      "slug": "mustek-A-b",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-a/mustek-A-b",
+      "also": [
+        "/cestovani/bezbarierove-cestovani/metro/trasa-b/mustek-A-b"
+      ],
+      "development": true,
+      "assets": [
+        {
+          "id": "425",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "426",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "427",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "Muzeum A",
+      "slug": "muzeum-A-c",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-a/muzeum-A-c",
+      "also": [
+        "/cestovani/bezbarierove-cestovani/metro/trasa-c/muzeum-A-c"
+      ],
+      "development": false,
+      "assets": [
+        {
+          "id": "289",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "290",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "025",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "Ji\u0159\u00edho z Pod\u011bbrad",
+      "slug": "jiriho-z-podebrad",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-a/jiriho-z-podebrad",
+      "also": [],
+      "development": false,
+      "assets": [
+        {
+          "id": "1503",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "1504",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "1505",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "1506",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "Stra\u0161nick\u00e1",
+      "slug": "Strasnicka",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-a/Strasnicka",
+      "also": [],
+      "development": true,
+      "assets": [
+        {
+          "id": "341",
+          "type": "platform",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "Skalka",
+      "slug": "Skalka",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-a/Skalka",
+      "also": [],
+      "development": false,
+      "assets": [
+        {
+          "id": "165",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "Depo Hostiva\u0159",
+      "slug": "Depo-Hostivar",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-a/Depo-Hostivar",
+      "also": [],
+      "development": true,
+      "assets": []
+    },
+    {
+      "name": "Zli\u010d\u00edn",
+      "slug": "Zlicin",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-b/Zlicin",
+      "also": [],
+      "development": false,
+      "assets": [
+        {
+          "id": "377",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "Stod\u016flky",
+      "slug": "Stodulky",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-b/Stodulky",
+      "also": [],
+      "development": false,
+      "assets": [
+        {
+          "id": "375",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "Luka",
+      "slug": "Luka",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-b/Luka",
+      "also": [],
+      "development": false,
+      "assets": [
+        {
+          "id": "373",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "Lu\u017einy",
+      "slug": "Luziny",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-b/Luziny",
+      "also": [],
+      "development": false,
+      "assets": [
+        {
+          "id": "371",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "H\u016frka",
+      "slug": "Hurka",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-b/Hurka",
+      "also": [],
+      "development": false,
+      "assets": [
+        {
+          "id": "369",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "Nov\u00e9 Butovice",
+      "slug": "Nove-Butovice",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-b/Nove-Butovice",
+      "also": [],
+      "development": false,
+      "assets": [
+        {
+          "id": "345",
+          "type": "platform",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "Radlick\u00e1",
+      "slug": "radlicka",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-b/radlicka",
+      "also": [],
+      "development": false,
+      "assets": [
+        {
+          "id": "417",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "417",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "Sm\u00edchovsk\u00e9 n\u00e1dra\u017e\u00ed",
+      "slug": "Smichovske-nadrazi",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-b/Smichovske-nadrazi",
+      "also": [],
+      "development": false,
+      "assets": [
+        {
+          "id": "333",
+          "type": "platform",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "334",
+          "type": "platform",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "And\u011bl",
+      "slug": "Andel",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-b/Andel",
+      "also": [],
+      "development": false,
+      "assets": [
+        {
+          "id": "492",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "493",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "494",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "495",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "Karlovo n\u00e1m\u011bst\u00ed",
+      "slug": "karlovo-namesti",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-b/karlovo-namesti",
+      "also": [],
+      "development": false,
+      "assets": [
+        {
+          "id": "496",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "497",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "498",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "499",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "N\u00e1rodn\u00ed t\u0159\u00edda",
+      "slug": "Narodni-trida",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-b/Narodni-trida",
+      "also": [],
+      "development": false,
+      "assets": [
+        {
+          "id": "488",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "489",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "490",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "491",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "Florenc B",
+      "slug": "Florenc-b-c",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-b/Florenc-b-c",
+      "also": [
+        "/cestovani/bezbarierove-cestovani/metro/trasa-c/Florenc-b-c"
+      ],
+      "development": false,
+      "assets": [
+        {
+          "id": "404",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "405",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "346",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "347",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "Palmovka",
+      "slug": "Palmovka",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-b/Palmovka",
+      "also": [],
+      "development": false,
+      "assets": [
+        {
+          "id": "328",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "330",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "Vyso\u010dansk\u00e1",
+      "slug": "Vysocanska",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-b/Vysocanska",
+      "also": [],
+      "development": false,
+      "assets": [
+        {
+          "id": "133",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "151",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "154",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "Kolbenova",
+      "slug": "Kolbenova",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-b/Kolbenova",
+      "also": [],
+      "development": false,
+      "assets": [
+        {
+          "id": "050",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "Hloub\u011bt\u00edn",
+      "slug": "Hloubetin",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-b/Hloubetin",
+      "also": [],
+      "development": false,
+      "assets": [
+        {
+          "id": "157",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "Rajsk\u00e1 zahrada",
+      "slug": "Rajska-zahrada",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-b/Rajska-zahrada",
+      "also": [],
+      "development": false,
+      "assets": []
+    },
+    {
+      "name": "\u010cern\u00fd most do centra",
+      "slug": "Cerny-most",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-b/Cerny-most",
+      "also": [],
+      "development": false,
+      "assets": [
+        {
+          "id": "160",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "161",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "Let\u0148any",
+      "slug": "Letnany",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-c/Letnany",
+      "also": [],
+      "development": false,
+      "assets": [
+        {
+          "id": "438",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "439",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "440",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "441",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "442",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "Prosek (1. kol sm\u011br Let\u0148any)",
+      "slug": "prosek",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-c/prosek",
+      "also": [],
+      "development": false,
+      "assets": [
+        {
+          "id": "421",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "420",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "St\u0159\u00ed\u017ekov (1. kol sm\u011br Let\u0148any)",
+      "slug": "strizkov",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-c/strizkov",
+      "also": [],
+      "development": false,
+      "assets": [
+        {
+          "id": "412",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "413",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "411",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "415",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "L\u00e1dv\u00ed",
+      "slug": "ladvi",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-c/ladvi",
+      "also": [],
+      "development": true,
+      "assets": [
+        {
+          "id": "217",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "Kobylisy",
+      "slug": "Kobylisy",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-c/Kobylisy",
+      "also": [],
+      "development": false,
+      "assets": [
+        {
+          "id": "027",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "N\u00e1dra\u017e\u00ed Hole\u0161ovice I",
+      "slug": "Nadrazi-Holesovice",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-c/Nadrazi-Holesovice",
+      "also": [],
+      "development": false,
+      "assets": [
+        {
+          "id": "363",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "148",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "Vltavsk\u00e1",
+      "slug": "Vltavska",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-c/Vltavska",
+      "also": [],
+      "development": false,
+      "assets": [
+        {
+          "id": "399",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "400",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "Hlavn\u00ed n\u00e1dra\u017e\u00ed (1. kol sm\u011br Let\u0148any)",
+      "slug": "Hlavni-nadrazi",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-c/Hlavni-nadrazi",
+      "also": [],
+      "development": false,
+      "assets": [
+        {
+          "id": "353",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "352",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "I. P. Pavlova",
+      "slug": "I-P-Pavlova",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-c/I-P-Pavlova",
+      "also": [],
+      "development": false,
+      "assets": [
+        {
+          "id": "443",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "444",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "Vy\u0161ehrad",
+      "slug": "Vysehrad",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-c/Vysehrad",
+      "also": [],
+      "development": false,
+      "assets": []
+    },
+    {
+      "name": "Pankr\u00e1c",
+      "slug": "Pankrac",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-c/Pankrac",
+      "also": [],
+      "development": true,
+      "assets": [
+        {
+          "id": "012",
+          "type": "lift",
+          "direct": "out",
+          "indexed": "out"
+        }
+      ]
+    },
+    {
+      "name": "Bud\u011bjovick\u00e1",
+      "slug": "Budejovicka",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-c/Budejovicka",
+      "also": [],
+      "development": true,
+      "assets": [
+        {
+          "id": "398",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "out"
+        }
+      ]
+    },
+    {
+      "name": "Roztyly",
+      "slug": "Roztyly",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-c/Roztyly",
+      "also": [],
+      "development": false,
+      "assets": [
+        {
+          "id": "295",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "Chodov",
+      "slug": "Chodov",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-c/Chodov",
+      "also": [],
+      "development": false,
+      "assets": [
+        {
+          "id": "048",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "132",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "403",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "Opatov",
+      "slug": "Opatov",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-c/Opatov",
+      "also": [],
+      "development": false,
+      "assets": [
+        {
+          "id": "401",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        },
+        {
+          "id": "402",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    },
+    {
+      "name": "H\u00e1je",
+      "slug": "Haje",
+      "path": "/cestovani/bezbarierove-cestovani/metro/trasa-c/Haje",
+      "also": [],
+      "development": false,
+      "assets": [
+        {
+          "id": "416",
+          "type": "lift",
+          "direct": "listed",
+          "indexed": "listed"
+        }
+      ]
+    }
+  ]
+}
