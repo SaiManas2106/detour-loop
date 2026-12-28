@@ -18,6 +18,8 @@ SIXTH={k:re.compile(v,re.I) for k,v in json.loads(
 SEVENTH={k:re.compile(v,re.I) for k,v in json.loads(
     (ROOT/"tools"/"seventh_language.json").read_bytes()).items()}
 LOCKS={
+    "confirm":("23e8cf3a6d40c44964f2ea3a0d6b760d2c99035be71ac6919c410ba3fd01e5ce",
+               "8da29ef1f0535f3782ba2d9b68132bb3023eeda781b238de58eecf687818177b"),
     "dev":("244bbe1d8b48ad288de3a2eee55b0275045307a6bfdee4346220626a198cc253",
            "913b440214700d1b19c3f12544063baea31a56dcc6df7473b5d5132d714d480c"),
     "test":("3b2593180612819963e421abf5d52ecc4e0b10548cb4c002d6ca2474cf8b8448",
@@ -114,7 +116,7 @@ def main():
     args=parser.parse_args()
     prior=[]
     found=0
-    for label in ("dev","sydney","test","rerun"):
+    for label in ("dev","sydney","test","rerun","confirm"):
         part="test" if label=="rerun" else label
         grammar=SEVENTH if label=="test" else RX
         path=DATA/f"cross-{label}.json"
@@ -132,11 +134,13 @@ def main():
         verify(doc,prior)
         if args.inputs and evaluate(part,grammar)!=doc:
             raise ValueError("Stored results differ from the original snapshot")
-        if part=="dev":
+        if label=="dev":
             prior=doc["details"]
+        if label=="rerun":
+            prior=prior+doc["details"]
         found+=1
         print(label,json.dumps(doc["summary"]))
-    if not args.record and found!=4:
+    if not args.record and found!=5:
         raise ValueError("Missing reports")
     print("Verified",found,"agency batches", "with source rerun" if args.inputs else "from stored predictions")
 

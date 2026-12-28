@@ -25,3 +25,18 @@ All first scores remain fixed. Any subsequent retest is a known sample. Reserve 
 The initial selection sampled historical index pages 1–32, then every fourth page from 34 to 162. Out of 3,250 entries before deduplication, 526 candidate notices were considered. Selection favored distinct directions and challenging controls. Each group had only two principal stations with positive recommendations. This was an enriched challenge, not a random sample. Two AI label passes agreed on every set. The hashes in each report cover the headline and body joined with LF, with HTML entities decoded and surrounding whitespace removed.
 
 Run `python -B tools/cross_agency.py` to verify stored totals and disjointness. Only the local study copy holds the source texts for replay with `--inputs`. The public repository provides links, hashes, expected IDs and predictions. It does not redistribute the archived notices.
+
+## Confirmation on previously unsampled pages
+
+The [step-boundary correction](https://github.com/SaiManas2106/detour-loop/commit/cc2f357) removed both false alarms in the [known rerun](../data/cross-rerun.json). The next comparison ran the frozen fix on [20 different archived alerts](../data/cross-confirm.json). Both AI label readings agreed. The existing reader and revised rules received only the same unaltered text.
+
+| Reader | Correct | Extra | Missed | Exact alerts | Precision | Recall |
+|---|---:|---:|---:|---:|---:|---:|
+| Original release | 11 | 4 | 9 | 11/20 | 73.33% | 55% |
+| Corrected release, first use on this sample | 20 | 1 | 0 | 19/20 | 95.24% | 100% |
+
+One control [14389](https://stlive.net/alert/14389) still triggered a false recommendation. An equipment description interrupted its status. The 95% Wilson intervals are 77.33–99.15% precision and 83.89–100% recall, before accounting for clustering. The sample meets the point target and preserves every earlier correct link. A second extra flag would put precision below 95%.
+
+The 97 previously skipped index pages between 33 and 161 contained 4,850 entries before deduplication. The reviewer selected distinct directions and hard controls. The 20 records have no matching alert ID, case-folded full text or nonempty description after whitespace normalization with either previous sample. All were verified against individual archive pages. Eight notices include recommendations. Twelve principal stations are represented, five new to this study. **All positives come from three previously sampled stations, including 17 of 20 recommendations at Shoreline North.** The new data test unfamiliar notices at a different operator from Boston. They cannot establish 95% precision at unseen stations. Treat these small, purposively selected samples separately.
+
+To inspect the failure, compare the [held-out station result](../data/cross-test.json) with the [new-page result](../data/cross-confirm.json). No human validation has taken place. The code review and volunteer beta have separate objectives.
