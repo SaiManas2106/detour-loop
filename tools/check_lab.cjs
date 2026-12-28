@@ -144,7 +144,7 @@ for (const name of ["holdout", "new_sample","confirmation"]) {
 // Compare evidence (including suppressed self-reference candidates) in native
 // string coordinates. Python indexes code points, JS indexes UTF-16 units.
 let checked=0;
-for (const [name,study] of Object.entries(data('language-passenger').sets)) {
+for (const [name,study] of Object.entries(data('language-regression').sets)) {
   const samples=data(name);
   assert.equal(samples.length,study.cases);
   samples.forEach(({text,lift,id},i)=>{

@@ -20,13 +20,13 @@ Run `python -B tools/verify.py` from the repository root. Open `artifacts/Detour
 
 [See the editable example](docs/test-notices.png).
 
-## Correct a real mistake in the test
+## Revisit a mistake the reader learned to avoid
 
-Open **Evidence & tests** and select **Inspect this false alarm**. The first message locates a bell between two lifts. In the final blind evaluation the reader treated both as directions. This simulation adds two invented outages so you can see why that matters.
+Open **Evidence & tests** and select **Explore the correction**. The first message locates a bell between two lifts. In a previous blind evaluation the reader treated both as directions. The revised version leaves both out. This simulation adds two invented outages so you can see why that matters.
 
-Open **Review detected IDs** and uncheck both links. Two flags disappear while the original notice remains intact. Use **Export comparison** to save both readings and the exact edits locally. Changing a notice, time window or lift ID clears the manual decisions. The editor can restore recognized but suppressed IDs. If a number was missed entirely, the editor needs to inspect the source and edit a copy. Nothing publishes, updates the matcher or changes the historical record.
+Open **Review detected IDs** and select both links to recreate the previous error. Two flags appear while the original notice remains intact. Use **Export comparison** to save both readings and the exact edits locally. Changing a notice, time window or lift ID clears the manual decisions. The editor can restore recognized but suppressed IDs. If a number was missed entirely, the editor needs to inspect the source and edit a copy. Nothing publishes, updates the matcher or changes the historical record.
 
-[See the corrected reading](docs/correction.png) · [See the evidence screen](docs/evidence.png)
+[See the earlier manual correction](docs/correction.png) · [See the previous evidence screen](docs/evidence.png)
 
 ## Test usefulness with a reviewer
 
@@ -64,7 +64,7 @@ Run `python app.py --batch` to process 20 historical observations across five wa
 
 | Study | Finding | Limit |
 |---|---|---|
-| [80 new English messages](docs/language.md) | The rule-based reader matched 63 messages exactly. The old reader matched 30 and literal matching matched 32. It found 50 of 55 recommendations and added 14. | Independent AI-authored examples. Precision 78.1% missed our 95% target. Recall 90.9% met our 90% target. |
+| [80 previously held-out messages](docs/language.md) | The third reader matched 63 messages exactly. After inspecting those errors the new version matched all 80 in regression. The old reader matched 30 and literal matching matched 32. It found 50 of 55 recommendations and added 14. | Independent AI-authored examples. Precision 78.1% missed our 95% target. Recall 90.9% met our 90% target. |
 | [New York inventory](docs/external-sample.md) | All 33 links in 51 held-out records were identified. A format-aware literal check tied. | Equipment alternatives from the New York MTA stored locally. Possibly stale. No guarantee of accuracy, completeness or timeliness. No endorsement or travel guidance. |
 | [60-minute forecast](docs/forecast.md) | Of 1,721 eligible alerts in January–November 2026, 23 changed wording. The context model ranked changes better than timing alone but flagged only three changes at the fixed threshold. | Experimental. Probability error was higher than timing alone. Never used to hold or release text or predict lift restoration. |
 | [2025 challenge](docs/new-sample.md) | Found 33 of 33 labeled references plus two expired targets. A time-aware number search added one extra. | Corrected expiry handling subsequently matched all 42 pairs. |

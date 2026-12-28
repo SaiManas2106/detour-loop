@@ -8,6 +8,35 @@ from language import references
 
 
 class PassengerReaderTests(unittest.TestCase):
+    def test_instruction_and_landmark_minimal_pairs(self):
+        examples=[
+            ("Use the lift marked 007 to go down.",["007"]),
+            ("Go left at lift 007 for the stairs.",[]),
+            ("The lift by exit 7 is closed. Take lift 8.",["8"]),
+            ("Lift 5 and lift 6 are both out today.",[]),
+            ("Take elevator 4, number 7 bus to the airport.",["4"]),
+            ("Use elevator 86 by the square while the other one is locked.",["86"]),
+            ("Take elevator 91 instead of lift 92.",["91"]),
+            ("Instead of using lift 91, which is awaiting a part, take lift 92.",["92"]),
+            ("Take lift 92 after repairs are complete.",[]),
+            ("Use lift 09; leave lift 08 for the maintenance crew.",["09"]),
+        ]
+        for text,expected in examples:
+            with self.subTest(text=text):
+                self.assertEqual([r["to"] for r in references(text)],expected)
+
+    def test_no_lost_previously_found_targets(self):
+        before=desk.read("language-passenger.json")["sets"]
+        after=desk.read("language-regression.json")["sets"]
+        for name, old in before.items():
+            now=after[name]
+            self.assertEqual(now["sample_sha256"],old["sample_sha256"])
+            self.assertEqual(now["cases"],old["cases"])
+            for a,b in zip(old["details"],now["details"],strict=True):
+                self.assertEqual((a["id"],a["expected"]),(b["id"],b["expected"]))
+                self.assertLessEqual(set(a["upgraded"]) & set(a["expected"]),set(b["upgraded"]),a["id"])
+        self.assertEqual(after["passenger-eval"]["metrics"]["upgraded"]["exact"],80)
+
     def test_exact_unicode_evidence(self):
         wording = "🛗 To exit, take EL-005X or EL 502. Do not use EL-503."
         refs = list(references(wording, "EL-004"))

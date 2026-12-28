@@ -1,0 +1,5652 @@
+{
+  "sets": {
+    "passenger-eval": {
+      "sample_sha256": "6a5f144ac280c7836f2d32eadcd2257e0d4758807d13d7e805f015cb0e4abde8",
+      "cases": 80,
+      "positives": 46,
+      "negatives": 34,
+      "links": 55,
+      "metrics": {
+        "legacy": {
+          "exact": 30,
+          "tp": 29,
+          "fp": 31,
+          "fn": 26,
+          "precision": 0.483333,
+          "recall": 0.527273,
+          "false_alerts": 21,
+          "failed_ids": [
+            "ride-003",
+            "ride-004",
+            "ride-005",
+            "ride-009",
+            "ride-010",
+            "ride-014",
+            "ride-015",
+            "ride-016",
+            "ride-019",
+            "ride-020",
+            "ride-021",
+            "ride-023",
+            "ride-025",
+            "ride-026",
+            "ride-028",
+            "ride-029",
+            "ride-032",
+            "ride-033",
+            "ride-034",
+            "ride-038",
+            "ride-039",
+            "ride-040",
+            "ride-043",
+            "ride-045",
+            "ride-046",
+            "ride-047",
+            "ride-049",
+            "ride-050",
+            "ride-051",
+            "ride-052",
+            "ride-055",
+            "ride-056",
+            "ride-057",
+            "ride-058",
+            "ride-059",
+            "ride-060",
+            "ride-063",
+            "ride-064",
+            "ride-065",
+            "ride-067",
+            "ride-068",
+            "ride-069",
+            "ride-070",
+            "ride-072",
+            "ride-073",
+            "ride-076",
+            "ride-077",
+            "ride-078",
+            "ride-079",
+            "ride-080"
+          ]
+        },
+        "literal": {
+          "exact": 34,
+          "tp": 55,
+          "fp": 51,
+          "fn": 0,
+          "precision": 0.518868,
+          "recall": 1.0,
+          "false_alerts": 33,
+          "failed_ids": [
+            "ride-005",
+            "ride-007",
+            "ride-009",
+            "ride-012",
+            "ride-014",
+            "ride-017",
+            "ride-019",
+            "ride-021",
+            "ride-024",
+            "ride-026",
+            "ride-029",
+            "ride-031",
+            "ride-033",
+            "ride-036",
+            "ride-038",
+            "ride-040",
+            "ride-041",
+            "ride-042",
+            "ride-043",
+            "ride-045",
+            "ride-046",
+            "ride-047",
+            "ride-048",
+            "ride-049",
+            "ride-051",
+            "ride-052",
+            "ride-053",
+            "ride-055",
+            "ride-057",
+            "ride-058",
+            "ride-059",
+            "ride-060",
+            "ride-061",
+            "ride-063",
+            "ride-064",
+            "ride-065",
+            "ride-066",
+            "ride-068",
+            "ride-070",
+            "ride-072",
+            "ride-073",
+            "ride-074",
+            "ride-075",
+            "ride-076",
+            "ride-078",
+            "ride-080"
+          ]
+        },
+        "upgraded": {
+          "exact": 80,
+          "tp": 55,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts": 0,
+          "failed_ids": []
+        }
+      },
+      "details": [
+        {
+          "id": "ride-001",
+          "expected": [
+            "309"
+          ],
+          "legacy": [
+            "309"
+          ],
+          "literal": [
+            "309"
+          ],
+          "upgraded": [
+            "309"
+          ],
+          "references": [
+            {
+              "to": "309",
+              "use": "access",
+              "offset": 59,
+              "length": 3
+            }
+          ]
+        },
+        {
+          "id": "ride-002",
+          "expected": [],
+          "legacy": [],
+          "literal": [],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "ride-003",
+          "expected": [
+            "0027"
+          ],
+          "legacy": [],
+          "literal": [
+            "0027"
+          ],
+          "upgraded": [
+            "0027"
+          ],
+          "references": [
+            {
+              "to": "0027",
+              "use": "access",
+              "offset": 76,
+              "length": 4
+            }
+          ]
+        },
+        {
+          "id": "ride-004",
+          "expected": [
+            "EL492"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL492"
+          ],
+          "upgraded": [
+            "EL492"
+          ],
+          "references": [
+            {
+              "to": "EL492",
+              "use": "access",
+              "offset": 42,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "ride-005",
+          "expected": [],
+          "legacy": [
+            "906"
+          ],
+          "literal": [
+            "906"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "ride-006",
+          "expected": [
+            "88"
+          ],
+          "legacy": [
+            "88"
+          ],
+          "literal": [
+            "88"
+          ],
+          "upgraded": [
+            "88"
+          ],
+          "references": [
+            {
+              "to": "88",
+              "use": "access",
+              "offset": 43,
+              "length": 2
+            }
+          ]
+        },
+        {
+          "id": "ride-007",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL581C"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "ride-008",
+          "expected": [
+            "16003",
+            "16004"
+          ],
+          "legacy": [
+            "16003",
+            "16004"
+          ],
+          "literal": [
+            "16003",
+            "16004"
+          ],
+          "upgraded": [
+            "16003",
+            "16004"
+          ],
+          "references": [
+            {
+              "to": "16003",
+              "use": "access",
+              "offset": 41,
+              "length": 5
+            },
+            {
+              "to": "16004",
+              "use": "access",
+              "offset": 59,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "ride-009",
+          "expected": [],
+          "legacy": [
+            "432"
+          ],
+          "literal": [
+            "432"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "ride-010",
+          "expected": [
+            "EL231"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL231"
+          ],
+          "upgraded": [
+            "EL231"
+          ],
+          "references": [
+            {
+              "to": "EL231",
+              "use": "access",
+              "offset": 46,
+              "length": 6
+            }
+          ]
+        },
+        {
+          "id": "ride-011",
+          "expected": [
+            "1320"
+          ],
+          "legacy": [
+            "1320"
+          ],
+          "literal": [
+            "1320"
+          ],
+          "upgraded": [
+            "1320"
+          ],
+          "references": [
+            {
+              "to": "1320",
+              "use": "access",
+              "offset": 36,
+              "length": 4
+            }
+          ]
+        },
+        {
+          "id": "ride-012",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL67"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "ride-013",
+          "expected": [
+            "754"
+          ],
+          "legacy": [
+            "754"
+          ],
+          "literal": [
+            "754"
+          ],
+          "upgraded": [
+            "754"
+          ],
+          "references": [
+            {
+              "to": "754",
+              "use": "access",
+              "offset": 55,
+              "length": 3
+            }
+          ]
+        },
+        {
+          "id": "ride-014",
+          "expected": [],
+          "legacy": [
+            "045"
+          ],
+          "literal": [
+            "045"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "ride-015",
+          "expected": [
+            "EL82S"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL82S"
+          ],
+          "upgraded": [
+            "EL82S"
+          ],
+          "references": [
+            {
+              "to": "EL82S",
+              "use": "access",
+              "offset": 32,
+              "length": 6
+            }
+          ]
+        },
+        {
+          "id": "ride-016",
+          "expected": [
+            "6722"
+          ],
+          "legacy": [],
+          "literal": [
+            "6722"
+          ],
+          "upgraded": [
+            "6722"
+          ],
+          "references": [
+            {
+              "to": "6722",
+              "use": "access",
+              "offset": 62,
+              "length": 4
+            }
+          ]
+        },
+        {
+          "id": "ride-017",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL209"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "ride-018",
+          "expected": [
+            "992"
+          ],
+          "legacy": [
+            "992"
+          ],
+          "literal": [
+            "992"
+          ],
+          "upgraded": [
+            "992"
+          ],
+          "references": [
+            {
+              "to": "992",
+              "use": "access",
+              "offset": 68,
+              "length": 3
+            }
+          ]
+        },
+        {
+          "id": "ride-019",
+          "expected": [],
+          "legacy": [
+            "3251"
+          ],
+          "literal": [
+            "3251"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "ride-020",
+          "expected": [
+            "EL020",
+            "EL021"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL020",
+            "EL021"
+          ],
+          "upgraded": [
+            "EL020",
+            "EL021"
+          ],
+          "references": [
+            {
+              "to": "EL020",
+              "use": "access",
+              "offset": 31,
+              "length": 5
+            },
+            {
+              "to": "EL021",
+              "use": "access",
+              "offset": 63,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "ride-021",
+          "expected": [],
+          "legacy": [
+            "1012"
+          ],
+          "literal": [
+            "1012"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "ride-022",
+          "expected": [
+            "54"
+          ],
+          "legacy": [
+            "54"
+          ],
+          "literal": [
+            "54"
+          ],
+          "upgraded": [
+            "54"
+          ],
+          "references": [
+            {
+              "to": "54",
+              "use": "access",
+              "offset": 55,
+              "length": 2
+            }
+          ]
+        },
+        {
+          "id": "ride-023",
+          "expected": [
+            "EL732"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL732"
+          ],
+          "upgraded": [
+            "EL732"
+          ],
+          "references": [
+            {
+              "to": "EL732",
+              "use": "access",
+              "offset": 69,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "ride-024",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "289"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "ride-025",
+          "expected": [
+            "EL104B",
+            "EL104C"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL104B",
+            "EL104C"
+          ],
+          "upgraded": [
+            "EL104B",
+            "EL104C"
+          ],
+          "references": [
+            {
+              "to": "EL104B",
+              "use": "access",
+              "offset": 11,
+              "length": 6
+            },
+            {
+              "to": "EL104C",
+              "use": "access",
+              "offset": 21,
+              "length": 6
+            }
+          ]
+        },
+        {
+          "id": "ride-026",
+          "expected": [],
+          "legacy": [
+            "70002"
+          ],
+          "literal": [
+            "70002"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "ride-027",
+          "expected": [
+            "95"
+          ],
+          "legacy": [
+            "95"
+          ],
+          "literal": [
+            "95"
+          ],
+          "upgraded": [
+            "95"
+          ],
+          "references": [
+            {
+              "to": "95",
+              "use": "access",
+              "offset": 69,
+              "length": 2
+            }
+          ]
+        },
+        {
+          "id": "ride-028",
+          "expected": [
+            "EL607"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL607"
+          ],
+          "upgraded": [
+            "EL607"
+          ],
+          "references": [
+            {
+              "to": "EL607",
+              "use": "access",
+              "offset": 73,
+              "length": 6
+            }
+          ]
+        },
+        {
+          "id": "ride-029",
+          "expected": [],
+          "legacy": [
+            "174"
+          ],
+          "literal": [
+            "174"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "ride-030",
+          "expected": [
+            "4193"
+          ],
+          "legacy": [
+            "4193"
+          ],
+          "literal": [
+            "4193"
+          ],
+          "upgraded": [
+            "4193"
+          ],
+          "references": [
+            {
+              "to": "4193",
+              "use": "access",
+              "offset": 47,
+              "length": 4
+            }
+          ]
+        },
+        {
+          "id": "ride-031",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL89"
+          ],
+          "upgraded": [],
+          "references": [
+            {
+              "to": "EL88",
+              "use": "access",
+              "offset": 0,
+              "length": 4
+            }
+          ]
+        },
+        {
+          "id": "ride-032",
+          "expected": [
+            "0509"
+          ],
+          "legacy": [],
+          "literal": [
+            "0509"
+          ],
+          "upgraded": [
+            "0509"
+          ],
+          "references": [
+            {
+              "to": "0509",
+              "use": "access",
+              "offset": 86,
+              "length": 4
+            }
+          ]
+        },
+        {
+          "id": "ride-033",
+          "expected": [],
+          "legacy": [
+            "2841"
+          ],
+          "literal": [
+            "2841"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "ride-034",
+          "expected": [
+            "EL358"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL358"
+          ],
+          "upgraded": [
+            "EL358"
+          ],
+          "references": [
+            {
+              "to": "EL358",
+              "use": "access",
+              "offset": 60,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "ride-035",
+          "expected": [
+            "637"
+          ],
+          "legacy": [
+            "637"
+          ],
+          "literal": [
+            "637"
+          ],
+          "upgraded": [
+            "637"
+          ],
+          "references": [
+            {
+              "to": "637",
+              "use": "access",
+              "offset": 56,
+              "length": 3
+            }
+          ]
+        },
+        {
+          "id": "ride-036",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL976"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "ride-037",
+          "expected": [
+            "38"
+          ],
+          "legacy": [
+            "38"
+          ],
+          "literal": [
+            "38"
+          ],
+          "upgraded": [
+            "38"
+          ],
+          "references": [
+            {
+              "to": "38",
+              "use": "access",
+              "offset": 34,
+              "length": 2
+            }
+          ]
+        },
+        {
+          "id": "ride-038",
+          "expected": [],
+          "legacy": [
+            "873"
+          ],
+          "literal": [
+            "873"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "ride-039",
+          "expected": [
+            "EL450"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL450"
+          ],
+          "upgraded": [
+            "EL450"
+          ],
+          "references": [
+            {
+              "to": "EL450",
+              "use": "access",
+              "offset": 34,
+              "length": 6
+            }
+          ]
+        },
+        {
+          "id": "ride-040",
+          "expected": [],
+          "legacy": [
+            "3107"
+          ],
+          "literal": [
+            "3107"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "ride-041",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL761"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "ride-042",
+          "expected": [
+            "242"
+          ],
+          "legacy": [
+            "242"
+          ],
+          "literal": [
+            "241",
+            "242"
+          ],
+          "upgraded": [
+            "242"
+          ],
+          "references": [
+            {
+              "to": "242",
+              "use": "access",
+              "offset": 51,
+              "length": 3
+            }
+          ]
+        },
+        {
+          "id": "ride-043",
+          "expected": [],
+          "legacy": [
+            "6303"
+          ],
+          "literal": [
+            "6303"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "ride-044",
+          "expected": [
+            "93"
+          ],
+          "legacy": [
+            "93"
+          ],
+          "literal": [
+            "93"
+          ],
+          "upgraded": [
+            "93"
+          ],
+          "references": [
+            {
+              "to": "93",
+              "use": "access",
+              "offset": 48,
+              "length": 2
+            }
+          ]
+        },
+        {
+          "id": "ride-045",
+          "expected": [
+            "826",
+            "828"
+          ],
+          "legacy": [
+            "826",
+            "827",
+            "828"
+          ],
+          "literal": [
+            "826",
+            "827",
+            "828"
+          ],
+          "upgraded": [
+            "826",
+            "828"
+          ],
+          "references": [
+            {
+              "to": "826",
+              "use": "access",
+              "offset": 53,
+              "length": 3
+            },
+            {
+              "to": "828",
+              "use": "access",
+              "offset": 97,
+              "length": 3
+            }
+          ]
+        },
+        {
+          "id": "ride-046",
+          "expected": [],
+          "legacy": [
+            "102"
+          ],
+          "literal": [
+            "102"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "ride-047",
+          "expected": [
+            "1112"
+          ],
+          "legacy": [
+            "1111",
+            "1112"
+          ],
+          "literal": [
+            "1111",
+            "1112"
+          ],
+          "upgraded": [
+            "1112"
+          ],
+          "references": [
+            {
+              "to": "1112",
+              "use": "access",
+              "offset": 62,
+              "length": 4
+            }
+          ]
+        },
+        {
+          "id": "ride-048",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL51Y",
+            "EL51Z"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "ride-049",
+          "expected": [
+            "EL514"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL514",
+            "EL515"
+          ],
+          "upgraded": [
+            "EL514"
+          ],
+          "references": [
+            {
+              "to": "EL514",
+              "use": "access",
+              "offset": 58,
+              "length": 6
+            }
+          ]
+        },
+        {
+          "id": "ride-050",
+          "expected": [
+            "EL709"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL709"
+          ],
+          "upgraded": [
+            "EL709"
+          ],
+          "references": [
+            {
+              "to": "709",
+              "use": "access",
+              "offset": 38,
+              "length": 3
+            },
+            {
+              "to": "EL709",
+              "use": "access",
+              "offset": 54,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "ride-051",
+          "expected": [],
+          "legacy": [
+            "050"
+          ],
+          "literal": [
+            "050"
+          ],
+          "upgraded": [],
+          "references": [
+            {
+              "to": "049",
+              "use": "access",
+              "offset": 32,
+              "length": 3
+            }
+          ]
+        },
+        {
+          "id": "ride-052",
+          "expected": [
+            "3322"
+          ],
+          "legacy": [
+            "3321",
+            "3322"
+          ],
+          "literal": [
+            "3321",
+            "3322"
+          ],
+          "upgraded": [
+            "3322"
+          ],
+          "references": [
+            {
+              "to": "3322",
+              "use": "access",
+              "offset": 100,
+              "length": 4
+            }
+          ]
+        },
+        {
+          "id": "ride-053",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL66",
+            "EL67"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "ride-054",
+          "expected": [
+            "0079",
+            "0080"
+          ],
+          "legacy": [
+            "0079",
+            "0080"
+          ],
+          "literal": [
+            "0079",
+            "0080"
+          ],
+          "upgraded": [
+            "0079",
+            "0080"
+          ],
+          "references": [
+            {
+              "to": "0079",
+              "use": "access",
+              "offset": 35,
+              "length": 4
+            },
+            {
+              "to": "0080",
+              "use": "access",
+              "offset": 93,
+              "length": 4
+            }
+          ]
+        },
+        {
+          "id": "ride-055",
+          "expected": [],
+          "legacy": [
+            "274"
+          ],
+          "literal": [
+            "274"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "ride-056",
+          "expected": [
+            "EL180B"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL180B"
+          ],
+          "upgraded": [
+            "EL180B"
+          ],
+          "references": [
+            {
+              "to": "EL180B",
+              "use": "access",
+              "offset": 82,
+              "length": 6
+            }
+          ]
+        },
+        {
+          "id": "ride-057",
+          "expected": [
+            "9008"
+          ],
+          "legacy": [
+            "9007",
+            "9008"
+          ],
+          "literal": [
+            "9007",
+            "9008"
+          ],
+          "upgraded": [
+            "9008"
+          ],
+          "references": [
+            {
+              "to": "9008",
+              "use": "access",
+              "offset": 85,
+              "length": 4
+            }
+          ]
+        },
+        {
+          "id": "ride-058",
+          "expected": [],
+          "legacy": [
+            "163"
+          ],
+          "literal": [
+            "163"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "ride-059",
+          "expected": [
+            "EL701"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL701",
+            "EL702"
+          ],
+          "upgraded": [
+            "EL701"
+          ],
+          "references": [
+            {
+              "to": "EL701",
+              "use": "access",
+              "offset": 39,
+              "length": 6
+            }
+          ]
+        },
+        {
+          "id": "ride-060",
+          "expected": [
+            "85"
+          ],
+          "legacy": [
+            "84",
+            "85"
+          ],
+          "literal": [
+            "84",
+            "85"
+          ],
+          "upgraded": [
+            "85"
+          ],
+          "references": [
+            {
+              "to": "85",
+              "use": "access",
+              "offset": 28,
+              "length": 2
+            }
+          ]
+        },
+        {
+          "id": "ride-061",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL433"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "ride-062",
+          "expected": [
+            "10151"
+          ],
+          "legacy": [
+            "10151"
+          ],
+          "literal": [
+            "10151"
+          ],
+          "upgraded": [
+            "10151"
+          ],
+          "references": [
+            {
+              "to": "10150",
+              "use": "access",
+              "offset": 9,
+              "length": 5
+            },
+            {
+              "to": "10151",
+              "use": "access",
+              "offset": 106,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "ride-063",
+          "expected": [],
+          "legacy": [
+            "3842"
+          ],
+          "literal": [
+            "3842"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "ride-064",
+          "expected": [
+            "EL915"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL915",
+            "EL916"
+          ],
+          "upgraded": [
+            "EL915"
+          ],
+          "references": [
+            {
+              "to": "EL915",
+              "use": "access",
+              "offset": 16,
+              "length": 6
+            }
+          ]
+        },
+        {
+          "id": "ride-065",
+          "expected": [
+            "061",
+            "062"
+          ],
+          "legacy": [
+            "061",
+            "062",
+            "063"
+          ],
+          "literal": [
+            "061",
+            "062",
+            "063"
+          ],
+          "upgraded": [
+            "061",
+            "062"
+          ],
+          "references": [
+            {
+              "to": "061",
+              "use": "access",
+              "offset": 9,
+              "length": 3
+            },
+            {
+              "to": "062",
+              "use": "access",
+              "offset": 33,
+              "length": 3
+            }
+          ]
+        },
+        {
+          "id": "ride-066",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL309"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "ride-067",
+          "expected": [
+            "EL701"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL701"
+          ],
+          "upgraded": [
+            "EL701"
+          ],
+          "references": [
+            {
+              "to": "EL701",
+              "use": "access",
+              "offset": 76,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "ride-068",
+          "expected": [],
+          "legacy": [
+            "4481"
+          ],
+          "literal": [
+            "4481"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "ride-069",
+          "expected": [
+            "EL57B",
+            "EL57C"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL57B",
+            "EL57C"
+          ],
+          "upgraded": [
+            "EL57B",
+            "EL57C"
+          ],
+          "references": [
+            {
+              "to": "EL57B",
+              "use": "access",
+              "offset": 39,
+              "length": 5
+            },
+            {
+              "to": "EL57C",
+              "use": "access",
+              "offset": 81,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "ride-070",
+          "expected": [],
+          "legacy": [
+            "778",
+            "779"
+          ],
+          "literal": [
+            "778",
+            "779"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "ride-071",
+          "expected": [
+            "3029"
+          ],
+          "legacy": [
+            "3029"
+          ],
+          "literal": [
+            "3029"
+          ],
+          "upgraded": [
+            "3029"
+          ],
+          "references": [
+            {
+              "to": "3029",
+              "use": "access",
+              "offset": 86,
+              "length": 4
+            }
+          ]
+        },
+        {
+          "id": "ride-072",
+          "expected": [
+            "EL822"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL821",
+            "EL822"
+          ],
+          "upgraded": [
+            "EL822"
+          ],
+          "references": [
+            {
+              "to": "EL822",
+              "use": "access",
+              "offset": 57,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "ride-073",
+          "expected": [],
+          "legacy": [
+            "097",
+            "098"
+          ],
+          "literal": [
+            "097",
+            "098"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "ride-074",
+          "expected": [
+            "613"
+          ],
+          "legacy": [
+            "613"
+          ],
+          "literal": [
+            "612",
+            "613"
+          ],
+          "upgraded": [
+            "613"
+          ],
+          "references": [
+            {
+              "to": "613",
+              "use": "access",
+              "offset": 63,
+              "length": 3
+            }
+          ]
+        },
+        {
+          "id": "ride-075",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL247"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "ride-076",
+          "expected": [
+            "9141",
+            "9143"
+          ],
+          "legacy": [
+            "9141",
+            "9142"
+          ],
+          "literal": [
+            "9141",
+            "9142",
+            "9143"
+          ],
+          "upgraded": [
+            "9141",
+            "9143"
+          ],
+          "references": [
+            {
+              "to": "9141",
+              "use": "access",
+              "offset": 14,
+              "length": 4
+            },
+            {
+              "to": "9143",
+              "use": "access",
+              "offset": 102,
+              "length": 4
+            }
+          ]
+        },
+        {
+          "id": "ride-077",
+          "expected": [
+            "23",
+            "EL23"
+          ],
+          "legacy": [
+            "23"
+          ],
+          "literal": [
+            "23",
+            "EL23"
+          ],
+          "upgraded": [
+            "23",
+            "EL23"
+          ],
+          "references": [
+            {
+              "to": "EL23",
+              "use": "access",
+              "offset": 35,
+              "length": 5
+            },
+            {
+              "to": "23",
+              "use": "access",
+              "offset": 109,
+              "length": 2
+            }
+          ]
+        },
+        {
+          "id": "ride-078",
+          "expected": [],
+          "legacy": [
+            "557",
+            "558"
+          ],
+          "literal": [
+            "557",
+            "558"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "ride-079",
+          "expected": [
+            "EL010"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL010"
+          ],
+          "upgraded": [
+            "EL010"
+          ],
+          "references": [
+            {
+              "to": "EL010",
+              "use": "access",
+              "offset": 35,
+              "length": 6
+            },
+            {
+              "to": "EL010",
+              "use": "access",
+              "offset": 79,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "ride-080",
+          "expected": [],
+          "legacy": [
+            "3502"
+          ],
+          "literal": [
+            "3502"
+          ],
+          "upgraded": [],
+          "references": []
+        }
+      ]
+    },
+    "english-final": {
+      "sample_sha256": "5e594d6c8c84026138da1910aaec28ca6f53f4a237ac2a89ab38763918145932",
+      "cases": 48,
+      "positives": 28,
+      "negatives": 20,
+      "links": 33,
+      "metrics": {
+        "legacy": {
+          "exact": 19,
+          "tp": 13,
+          "fp": 11,
+          "fn": 20,
+          "precision": 0.541667,
+          "recall": 0.393939,
+          "false_alerts": 10,
+          "failed_ids": [
+            "fresh-001",
+            "fresh-005",
+            "fresh-006",
+            "fresh-007",
+            "fresh-009",
+            "fresh-010",
+            "fresh-012",
+            "fresh-015",
+            "fresh-017",
+            "fresh-019",
+            "fresh-020",
+            "fresh-021",
+            "fresh-022",
+            "fresh-023",
+            "fresh-026",
+            "fresh-027",
+            "fresh-028",
+            "fresh-030",
+            "fresh-032",
+            "fresh-034",
+            "fresh-036",
+            "fresh-037",
+            "fresh-041",
+            "fresh-043",
+            "fresh-044",
+            "fresh-045",
+            "fresh-046",
+            "fresh-047",
+            "fresh-048"
+          ]
+        },
+        "literal": {
+          "exact": 23,
+          "tp": 33,
+          "fp": 25,
+          "fn": 0,
+          "precision": 0.568966,
+          "recall": 1.0,
+          "false_alerts": 19,
+          "failed_ids": [
+            "fresh-006",
+            "fresh-010",
+            "fresh-014",
+            "fresh-018",
+            "fresh-022",
+            "fresh-025",
+            "fresh-026",
+            "fresh-027",
+            "fresh-028",
+            "fresh-030",
+            "fresh-031",
+            "fresh-033",
+            "fresh-034",
+            "fresh-035",
+            "fresh-036",
+            "fresh-037",
+            "fresh-038",
+            "fresh-040",
+            "fresh-041",
+            "fresh-042",
+            "fresh-044",
+            "fresh-045",
+            "fresh-046",
+            "fresh-047",
+            "fresh-048"
+          ]
+        },
+        "upgraded": {
+          "exact": 48,
+          "tp": 33,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts": 0,
+          "failed_ids": []
+        }
+      },
+      "details": [
+        {
+          "id": "fresh-001",
+          "expected": [
+            "EL318"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL318"
+          ],
+          "upgraded": [
+            "EL318"
+          ],
+          "references": [
+            {
+              "to": "EL318",
+              "use": "access",
+              "offset": 79,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "fresh-002",
+          "expected": [
+            "0082"
+          ],
+          "legacy": [
+            "0082"
+          ],
+          "literal": [
+            "0082"
+          ],
+          "upgraded": [
+            "0082"
+          ],
+          "references": [
+            {
+              "to": "0082",
+              "use": "access",
+              "offset": 77,
+              "length": 4
+            }
+          ]
+        },
+        {
+          "id": "fresh-003",
+          "expected": [],
+          "legacy": [],
+          "literal": [],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "fresh-004",
+          "expected": [
+            "139",
+            "140"
+          ],
+          "legacy": [
+            "139",
+            "140"
+          ],
+          "literal": [
+            "139",
+            "140"
+          ],
+          "upgraded": [
+            "139",
+            "140"
+          ],
+          "references": [
+            {
+              "to": "139",
+              "use": "access",
+              "offset": 86,
+              "length": 3
+            },
+            {
+              "to": "140",
+              "use": "access",
+              "offset": 98,
+              "length": 3
+            }
+          ]
+        },
+        {
+          "id": "fresh-005",
+          "expected": [
+            "EL728"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL728"
+          ],
+          "upgraded": [
+            "EL728"
+          ],
+          "references": [
+            {
+              "to": "EL728",
+              "use": "access",
+              "offset": 60,
+              "length": 6
+            }
+          ]
+        },
+        {
+          "id": "fresh-006",
+          "expected": [],
+          "legacy": [
+            "6188"
+          ],
+          "literal": [
+            "6188"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "fresh-007",
+          "expected": [
+            "EL406"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL406"
+          ],
+          "upgraded": [
+            "EL406"
+          ],
+          "references": [
+            {
+              "to": "EL406",
+              "use": "access",
+              "offset": 95,
+              "length": 6
+            }
+          ]
+        },
+        {
+          "id": "fresh-008",
+          "expected": [
+            "42"
+          ],
+          "legacy": [
+            "42"
+          ],
+          "literal": [
+            "42"
+          ],
+          "upgraded": [
+            "42"
+          ],
+          "references": [
+            {
+              "to": "42",
+              "use": "access",
+              "offset": 9,
+              "length": 2
+            },
+            {
+              "to": "38",
+              "use": "access",
+              "offset": 62,
+              "length": 2
+            }
+          ]
+        },
+        {
+          "id": "fresh-009",
+          "expected": [
+            "EL260B"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL260B"
+          ],
+          "upgraded": [
+            "EL260B"
+          ],
+          "references": [
+            {
+              "to": "EL260B",
+              "use": "access",
+              "offset": 78,
+              "length": 6
+            }
+          ]
+        },
+        {
+          "id": "fresh-010",
+          "expected": [],
+          "legacy": [
+            "90322"
+          ],
+          "literal": [
+            "90322"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "fresh-011",
+          "expected": [
+            "071"
+          ],
+          "legacy": [
+            "071"
+          ],
+          "literal": [
+            "071"
+          ],
+          "upgraded": [
+            "071"
+          ],
+          "references": [
+            {
+              "to": "071",
+              "use": "access",
+              "offset": 64,
+              "length": 3
+            }
+          ]
+        },
+        {
+          "id": "fresh-012",
+          "expected": [
+            "EL53"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL53"
+          ],
+          "upgraded": [
+            "EL53"
+          ],
+          "references": [
+            {
+              "to": "EL53",
+              "use": "access",
+              "offset": 105,
+              "length": 4
+            }
+          ]
+        },
+        {
+          "id": "fresh-013",
+          "expected": [
+            "1219",
+            "1224"
+          ],
+          "legacy": [
+            "1219",
+            "1224"
+          ],
+          "literal": [
+            "1219",
+            "1224"
+          ],
+          "upgraded": [
+            "1219",
+            "1224"
+          ],
+          "references": [
+            {
+              "to": "1219",
+              "use": "access",
+              "offset": 62,
+              "length": 4
+            },
+            {
+              "to": "1224",
+              "use": "access",
+              "offset": 116,
+              "length": 4
+            }
+          ]
+        },
+        {
+          "id": "fresh-014",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL035"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "fresh-015",
+          "expected": [
+            "EL804"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL804"
+          ],
+          "upgraded": [
+            "EL804"
+          ],
+          "references": [
+            {
+              "to": "EL804",
+              "use": "access",
+              "offset": 73,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "fresh-016",
+          "expected": [
+            "509"
+          ],
+          "legacy": [
+            "509"
+          ],
+          "literal": [
+            "509"
+          ],
+          "upgraded": [
+            "509"
+          ],
+          "references": [
+            {
+              "to": "505",
+              "use": "access",
+              "offset": 5,
+              "length": 3
+            },
+            {
+              "to": "509",
+              "use": "access",
+              "offset": 87,
+              "length": 3
+            }
+          ]
+        },
+        {
+          "id": "fresh-017",
+          "expected": [
+            "EL281",
+            "EL282"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL281",
+            "EL282"
+          ],
+          "upgraded": [
+            "EL281",
+            "EL282"
+          ],
+          "references": [
+            {
+              "to": "EL281",
+              "use": "access",
+              "offset": 80,
+              "length": 5
+            },
+            {
+              "to": "EL282",
+              "use": "access",
+              "offset": 113,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "fresh-018",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "4461"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "fresh-019",
+          "expected": [
+            "EL905"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL905"
+          ],
+          "upgraded": [
+            "EL905"
+          ],
+          "references": [
+            {
+              "to": "EL905",
+              "use": "access",
+              "offset": 61,
+              "length": 6
+            }
+          ]
+        },
+        {
+          "id": "fresh-020",
+          "expected": [
+            "31"
+          ],
+          "legacy": [],
+          "literal": [
+            "31"
+          ],
+          "upgraded": [
+            "31"
+          ],
+          "references": [
+            {
+              "to": "31",
+              "use": "access",
+              "offset": 55,
+              "length": 2
+            }
+          ]
+        },
+        {
+          "id": "fresh-021",
+          "expected": [
+            "EL721C"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL721C"
+          ],
+          "upgraded": [
+            "EL721C"
+          ],
+          "references": [
+            {
+              "to": "EL721C",
+              "use": "access",
+              "offset": 57,
+              "length": 6
+            }
+          ]
+        },
+        {
+          "id": "fresh-022",
+          "expected": [],
+          "legacy": [
+            "412"
+          ],
+          "literal": [
+            "412"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "fresh-023",
+          "expected": [
+            "EL1192"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL1192"
+          ],
+          "upgraded": [
+            "EL1192"
+          ],
+          "references": [
+            {
+              "to": "EL1192",
+              "use": "access",
+              "offset": 47,
+              "length": 6
+            }
+          ]
+        },
+        {
+          "id": "fresh-024",
+          "expected": [
+            "5806"
+          ],
+          "legacy": [
+            "5806"
+          ],
+          "literal": [
+            "5806"
+          ],
+          "upgraded": [
+            "5806"
+          ],
+          "references": [
+            {
+              "to": "5806",
+              "use": "access",
+              "offset": 90,
+              "length": 4
+            }
+          ]
+        },
+        {
+          "id": "fresh-025",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL249"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "fresh-026",
+          "expected": [],
+          "legacy": [
+            "362"
+          ],
+          "literal": [
+            "362"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "fresh-027",
+          "expected": [
+            "EL812"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL810",
+            "EL812"
+          ],
+          "upgraded": [
+            "EL812"
+          ],
+          "references": [
+            {
+              "to": "EL812",
+              "use": "access",
+              "offset": 52,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "fresh-028",
+          "expected": [],
+          "legacy": [
+            "0194"
+          ],
+          "literal": [
+            "0194"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "fresh-029",
+          "expected": [
+            "87"
+          ],
+          "legacy": [
+            "87"
+          ],
+          "literal": [
+            "87"
+          ],
+          "upgraded": [
+            "87"
+          ],
+          "references": [
+            {
+              "to": "87",
+              "use": "access",
+              "offset": 27,
+              "length": 2
+            }
+          ]
+        },
+        {
+          "id": "fresh-030",
+          "expected": [],
+          "legacy": [
+            "4126"
+          ],
+          "literal": [
+            "4126"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "fresh-031",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL066"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "fresh-032",
+          "expected": [
+            "784"
+          ],
+          "legacy": [],
+          "literal": [
+            "784"
+          ],
+          "upgraded": [
+            "784"
+          ],
+          "references": [
+            {
+              "to": "784",
+              "use": "access",
+              "offset": 78,
+              "length": 3
+            }
+          ]
+        },
+        {
+          "id": "fresh-033",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL509"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "fresh-034",
+          "expected": [
+            "1173",
+            "1175"
+          ],
+          "legacy": [
+            "1171",
+            "1173",
+            "1175"
+          ],
+          "literal": [
+            "1171",
+            "1173",
+            "1175"
+          ],
+          "upgraded": [
+            "1173",
+            "1175"
+          ],
+          "references": [
+            {
+              "to": "1173",
+              "use": "access",
+              "offset": 33,
+              "length": 4
+            },
+            {
+              "to": "1175",
+              "use": "access",
+              "offset": 96,
+              "length": 4
+            }
+          ]
+        },
+        {
+          "id": "fresh-035",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL420"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "fresh-036",
+          "expected": [
+            "EL043A"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL043A",
+            "EL043C"
+          ],
+          "upgraded": [
+            "EL043A"
+          ],
+          "references": [
+            {
+              "to": "EL043A",
+              "use": "access",
+              "offset": 43,
+              "length": 6
+            }
+          ]
+        },
+        {
+          "id": "fresh-037",
+          "expected": [],
+          "legacy": [
+            "9483"
+          ],
+          "literal": [
+            "9483"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "fresh-038",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL703"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "fresh-039",
+          "expected": [
+            "0054"
+          ],
+          "legacy": [
+            "0054"
+          ],
+          "literal": [
+            "0054"
+          ],
+          "upgraded": [
+            "0054"
+          ],
+          "references": [
+            {
+              "to": "0052",
+              "use": "access",
+              "offset": 54,
+              "length": 4
+            },
+            {
+              "to": "0054",
+              "use": "access",
+              "offset": 86,
+              "length": 4
+            }
+          ]
+        },
+        {
+          "id": "fresh-040",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL342"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "fresh-041",
+          "expected": [
+            "EL92"
+          ],
+          "legacy": [],
+          "literal": [
+            "93",
+            "EL92"
+          ],
+          "upgraded": [
+            "EL92"
+          ],
+          "references": [
+            {
+              "to": "EL92",
+              "use": "access",
+              "offset": 64,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "fresh-042",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL112"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "fresh-043",
+          "expected": [
+            "EL592Y",
+            "EL592Z"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL592Y",
+            "EL592Z"
+          ],
+          "upgraded": [
+            "EL592Y",
+            "EL592Z"
+          ],
+          "references": [
+            {
+              "to": "EL592Y",
+              "use": "access",
+              "offset": 88,
+              "length": 7
+            },
+            {
+              "to": "EL592Z",
+              "use": "access",
+              "offset": 104,
+              "length": 7
+            }
+          ]
+        },
+        {
+          "id": "fresh-044",
+          "expected": [],
+          "legacy": [
+            "3013"
+          ],
+          "literal": [
+            "3013"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "fresh-045",
+          "expected": [
+            "EL0068"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL0068",
+            "EL0069"
+          ],
+          "upgraded": [
+            "EL0068"
+          ],
+          "references": [
+            {
+              "to": "EL0068",
+              "use": "access",
+              "offset": 97,
+              "length": 6
+            }
+          ]
+        },
+        {
+          "id": "fresh-046",
+          "expected": [],
+          "legacy": [
+            "226"
+          ],
+          "literal": [
+            "226"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "fresh-047",
+          "expected": [
+            "EL915"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL912",
+            "EL915"
+          ],
+          "upgraded": [
+            "EL915"
+          ],
+          "references": [
+            {
+              "to": "EL915",
+              "use": "access",
+              "offset": 76,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "fresh-048",
+          "expected": [],
+          "legacy": [
+            "604"
+          ],
+          "literal": [
+            "604"
+          ],
+          "upgraded": [],
+          "references": [
+            {
+              "to": "602",
+              "use": "access",
+              "offset": 50,
+              "length": 3
+            }
+          ]
+        }
+      ]
+    },
+    "english-dev": {
+      "sample_sha256": "1c507517e6ddc63a1aad4a478bb1c24e196382dda8e13249a3059d51ff6d298d",
+      "cases": 24,
+      "positives": 13,
+      "negatives": 11,
+      "links": 19,
+      "metrics": {
+        "legacy": {
+          "exact": 10,
+          "tp": 7,
+          "fp": 5,
+          "fn": 12,
+          "precision": 0.583333,
+          "recall": 0.368421,
+          "false_alerts": 5,
+          "failed_ids": [
+            "en-dev-001",
+            "en-dev-003",
+            "en-dev-004",
+            "en-dev-006",
+            "en-dev-007",
+            "en-dev-009",
+            "en-dev-010",
+            "en-dev-011",
+            "en-dev-012",
+            "en-dev-013",
+            "en-dev-016",
+            "en-dev-020",
+            "en-dev-022",
+            "en-dev-023"
+          ]
+        },
+        "literal": {
+          "exact": 11,
+          "tp": 19,
+          "fp": 13,
+          "fn": 0,
+          "precision": 0.59375,
+          "recall": 1.0,
+          "false_alerts": 11,
+          "failed_ids": [
+            "en-dev-003",
+            "en-dev-005",
+            "en-dev-006",
+            "en-dev-007",
+            "en-dev-009",
+            "en-dev-011",
+            "en-dev-014",
+            "en-dev-015",
+            "en-dev-018",
+            "en-dev-019",
+            "en-dev-020",
+            "en-dev-022",
+            "en-dev-024"
+          ]
+        },
+        "upgraded": {
+          "exact": 24,
+          "tp": 19,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts": 0,
+          "failed_ids": []
+        }
+      },
+      "details": [
+        {
+          "id": "en-dev-001",
+          "expected": [
+            "EL124",
+            "EL129"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL124",
+            "EL129"
+          ],
+          "upgraded": [
+            "EL124",
+            "EL129"
+          ],
+          "references": [
+            {
+              "to": "EL124",
+              "use": "access",
+              "offset": 33,
+              "length": 6
+            },
+            {
+              "to": "EL129",
+              "use": "access",
+              "offset": 43,
+              "length": 6
+            }
+          ]
+        },
+        {
+          "id": "en-dev-002",
+          "expected": [
+            "51"
+          ],
+          "legacy": [
+            "51"
+          ],
+          "literal": [
+            "51"
+          ],
+          "upgraded": [
+            "51"
+          ],
+          "references": [
+            {
+              "to": "51",
+              "use": "access",
+              "offset": 74,
+              "length": 2
+            }
+          ]
+        },
+        {
+          "id": "en-dev-003",
+          "expected": [],
+          "legacy": [
+            "92"
+          ],
+          "literal": [
+            "92"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "en-dev-004",
+          "expected": [
+            "EL96",
+            "EL99"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL96",
+            "EL99"
+          ],
+          "upgraded": [
+            "EL96",
+            "EL99"
+          ],
+          "references": [
+            {
+              "to": "EL96",
+              "use": "access",
+              "offset": 50,
+              "length": 5
+            },
+            {
+              "to": "EL99",
+              "use": "access",
+              "offset": 86,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "en-dev-005",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL167"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "en-dev-006",
+          "expected": [],
+          "legacy": [
+            "512"
+          ],
+          "literal": [
+            "512"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "en-dev-007",
+          "expected": [],
+          "legacy": [
+            "73218"
+          ],
+          "literal": [
+            "73218"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "en-dev-008",
+          "expected": [
+            "29468",
+            "29477"
+          ],
+          "legacy": [
+            "29468",
+            "29477"
+          ],
+          "literal": [
+            "29468",
+            "29477"
+          ],
+          "upgraded": [
+            "29468",
+            "29477"
+          ],
+          "references": [
+            {
+              "to": "29468",
+              "use": "access",
+              "offset": 46,
+              "length": 5
+            },
+            {
+              "to": "29477",
+              "use": "access",
+              "offset": 56,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "en-dev-009",
+          "expected": [],
+          "legacy": [
+            "614"
+          ],
+          "literal": [
+            "614"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "en-dev-010",
+          "expected": [
+            "1842",
+            "1861"
+          ],
+          "legacy": [
+            "1842"
+          ],
+          "literal": [
+            "1842",
+            "1861"
+          ],
+          "upgraded": [
+            "1842",
+            "1861"
+          ],
+          "references": [
+            {
+              "to": "1842",
+              "use": "access",
+              "offset": 37,
+              "length": 4
+            },
+            {
+              "to": "1861",
+              "use": "access",
+              "offset": 50,
+              "length": 4
+            }
+          ]
+        },
+        {
+          "id": "en-dev-011",
+          "expected": [
+            "EL5204"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL5204",
+            "EL5213"
+          ],
+          "upgraded": [
+            "EL5204"
+          ],
+          "references": [
+            {
+              "to": "EL5204",
+              "use": "access",
+              "offset": 62,
+              "length": 6
+            }
+          ]
+        },
+        {
+          "id": "en-dev-012",
+          "expected": [
+            "EL4075",
+            "EL4080"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL4075",
+            "EL4080"
+          ],
+          "upgraded": [
+            "EL4075",
+            "EL4080"
+          ],
+          "references": [
+            {
+              "to": "EL4075",
+              "use": "access",
+              "offset": 57,
+              "length": 7
+            },
+            {
+              "to": "EL4080",
+              "use": "access",
+              "offset": 75,
+              "length": 7
+            }
+          ]
+        },
+        {
+          "id": "en-dev-013",
+          "expected": [
+            "EL3626"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL3626"
+          ],
+          "upgraded": [
+            "EL3626"
+          ],
+          "references": [
+            {
+              "to": "EL3626",
+              "use": "access",
+              "offset": 48,
+              "length": 7
+            }
+          ]
+        },
+        {
+          "id": "en-dev-014",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL81"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "en-dev-015",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL91"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "en-dev-016",
+          "expected": [
+            "406",
+            "418"
+          ],
+          "legacy": [
+            "418"
+          ],
+          "literal": [
+            "406",
+            "418"
+          ],
+          "upgraded": [
+            "406",
+            "418"
+          ],
+          "references": [
+            {
+              "to": "418",
+              "use": "access",
+              "offset": 35,
+              "length": 3
+            },
+            {
+              "to": "406",
+              "use": "access",
+              "offset": 79,
+              "length": 3
+            }
+          ]
+        },
+        {
+          "id": "en-dev-017",
+          "expected": [
+            "57"
+          ],
+          "legacy": [
+            "57"
+          ],
+          "literal": [
+            "57"
+          ],
+          "upgraded": [
+            "57"
+          ],
+          "references": [
+            {
+              "to": "57",
+              "use": "access",
+              "offset": 88,
+              "length": 2
+            }
+          ]
+        },
+        {
+          "id": "en-dev-018",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL603"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "en-dev-019",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "9360"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "en-dev-020",
+          "expected": [],
+          "legacy": [
+            "8229"
+          ],
+          "literal": [
+            "8229"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "en-dev-021",
+          "expected": [
+            "368"
+          ],
+          "legacy": [
+            "368"
+          ],
+          "literal": [
+            "368"
+          ],
+          "upgraded": [
+            "368"
+          ],
+          "references": [
+            {
+              "to": "368",
+              "use": "access",
+              "offset": 93,
+              "length": 3
+            }
+          ]
+        },
+        {
+          "id": "en-dev-022",
+          "expected": [
+            "EL734"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL734",
+            "EL739"
+          ],
+          "upgraded": [
+            "EL734"
+          ],
+          "references": [
+            {
+              "to": "EL734",
+              "use": "access",
+              "offset": 44,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "en-dev-023",
+          "expected": [
+            "EL315"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL315"
+          ],
+          "upgraded": [
+            "EL315"
+          ],
+          "references": [
+            {
+              "to": "EL315",
+              "use": "access",
+              "offset": 29,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "en-dev-024",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL708"
+          ],
+          "upgraded": [],
+          "references": []
+        }
+      ]
+    },
+    "external-dev": {
+      "sample_sha256": "55be014abd9cf608cd8d2b8caf8e85be4746cd68e49ef83c0d167e7e5f87a7d3",
+      "cases": 18,
+      "positives": 10,
+      "negatives": 8,
+      "links": 18,
+      "metrics": {
+        "legacy": {
+          "exact": 8,
+          "tp": 0,
+          "fp": 0,
+          "fn": 18,
+          "precision": null,
+          "recall": 0.0,
+          "false_alerts": 0,
+          "failed_ids": [
+            "NY-EL283",
+            "NY-EL34X",
+            "NY-EL446",
+            "NY-EL609",
+            "NY-EL610",
+            "NY-EL611",
+            "NY-EL612",
+            "NY-EL613",
+            "NY-EL615",
+            "NY-EL618"
+          ]
+        },
+        "literal": {
+          "exact": 18,
+          "tp": 18,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts": 0,
+          "failed_ids": []
+        },
+        "upgraded": {
+          "exact": 18,
+          "tp": 18,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts": 0,
+          "failed_ids": []
+        }
+      },
+      "details": [
+        {
+          "id": "NY-EL130",
+          "expected": [],
+          "legacy": [],
+          "literal": [],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "NY-EL220",
+          "expected": [],
+          "legacy": [],
+          "literal": [],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "NY-EL240",
+          "expected": [],
+          "legacy": [],
+          "literal": [],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "NY-EL250",
+          "expected": [],
+          "legacy": [],
+          "literal": [],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "NY-EL283",
+          "expected": [
+            "EL282"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL282"
+          ],
+          "upgraded": [
+            "EL282"
+          ],
+          "references": [
+            {
+              "to": "EL282",
+              "use": "access",
+              "offset": 33,
+              "length": 6
+            }
+          ]
+        },
+        {
+          "id": "NY-EL307",
+          "expected": [],
+          "legacy": [],
+          "literal": [],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "NY-EL343",
+          "expected": [],
+          "legacy": [],
+          "literal": [],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "NY-EL34X",
+          "expected": [
+            "EL618"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL618"
+          ],
+          "upgraded": [
+            "EL618"
+          ],
+          "references": [
+            {
+              "to": "EL618",
+              "use": "access",
+              "offset": 111,
+              "length": 5
+            },
+            {
+              "to": "EL618",
+              "use": "access",
+              "offset": 175,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "NY-EL403",
+          "expected": [],
+          "legacy": [],
+          "literal": [],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "NY-EL446",
+          "expected": [
+            "EL478"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL478"
+          ],
+          "upgraded": [
+            "EL478"
+          ],
+          "references": [
+            {
+              "to": "EL478",
+              "use": "exit",
+              "offset": 288,
+              "length": 6
+            }
+          ]
+        },
+        {
+          "id": "NY-EL609",
+          "expected": [
+            "EL610",
+            "EL612"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL610",
+            "EL612"
+          ],
+          "upgraded": [
+            "EL610",
+            "EL612"
+          ],
+          "references": [
+            {
+              "to": "EL612",
+              "use": "access",
+              "offset": 72,
+              "length": 5
+            },
+            {
+              "to": "EL610",
+              "use": "access",
+              "offset": 151,
+              "length": 5
+            },
+            {
+              "to": "EL612",
+              "use": "access",
+              "offset": 205,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "NY-EL610",
+          "expected": [
+            "EL609",
+            "EL611",
+            "EL612"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL609",
+            "EL611",
+            "EL612"
+          ],
+          "upgraded": [
+            "EL609",
+            "EL611",
+            "EL612"
+          ],
+          "references": [
+            {
+              "to": "EL609",
+              "use": "access",
+              "offset": 34,
+              "length": 5
+            },
+            {
+              "to": "EL611",
+              "use": "access",
+              "offset": 76,
+              "length": 5
+            },
+            {
+              "to": "EL612",
+              "use": "access",
+              "offset": 173,
+              "length": 5
+            },
+            {
+              "to": "EL611",
+              "use": "access",
+              "offset": 253,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "NY-EL611",
+          "expected": [
+            "EL609",
+            "EL610",
+            "EL612"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL609",
+            "EL610",
+            "EL612"
+          ],
+          "upgraded": [
+            "EL609",
+            "EL610",
+            "EL612"
+          ],
+          "references": [
+            {
+              "to": "EL612",
+              "use": "access",
+              "offset": 66,
+              "length": 5
+            },
+            {
+              "to": "EL609",
+              "use": "access",
+              "offset": 411,
+              "length": 5
+            },
+            {
+              "to": "EL610",
+              "use": "access",
+              "offset": 449,
+              "length": 5
+            },
+            {
+              "to": "EL612",
+              "use": "access",
+              "offset": 503,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "NY-EL612",
+          "expected": [
+            "EL609",
+            "EL610",
+            "EL611",
+            "EL615"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL609",
+            "EL610",
+            "EL611",
+            "EL615"
+          ],
+          "upgraded": [
+            "EL609",
+            "EL610",
+            "EL611",
+            "EL615"
+          ],
+          "references": [
+            {
+              "to": "EL610",
+              "use": "access",
+              "offset": 46,
+              "length": 5
+            },
+            {
+              "to": "EL609",
+              "use": "access",
+              "offset": 84,
+              "length": 5
+            },
+            {
+              "to": "EL611",
+              "use": "access",
+              "offset": 126,
+              "length": 5
+            },
+            {
+              "to": "EL615",
+              "use": "access",
+              "offset": 312,
+              "length": 5
+            },
+            {
+              "to": "EL611",
+              "use": "access",
+              "offset": 516,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "NY-EL613",
+          "expected": [
+            "EL611"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL611"
+          ],
+          "upgraded": [
+            "EL611"
+          ],
+          "references": [
+            {
+              "to": "EL611",
+              "use": "access",
+              "offset": 215,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "NY-EL615",
+          "expected": [
+            "EL612"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL612"
+          ],
+          "upgraded": [
+            "EL612"
+          ],
+          "references": [
+            {
+              "to": "EL612",
+              "use": "access",
+              "offset": 89,
+              "length": 5
+            },
+            {
+              "to": "EL612",
+              "use": "access",
+              "offset": 234,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "NY-EL618",
+          "expected": [
+            "EL34X"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL34X"
+          ],
+          "upgraded": [
+            "EL34X"
+          ],
+          "references": [
+            {
+              "to": "EL34X",
+              "use": "access",
+              "offset": 110,
+              "length": 5
+            },
+            {
+              "to": "EL34X",
+              "use": "access",
+              "offset": 195,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "NY-EL726X",
+          "expected": [],
+          "legacy": [],
+          "literal": [],
+          "upgraded": [],
+          "references": []
+        }
+      ]
+    },
+    "english-test": {
+      "sample_sha256": "1e141de0353fe729aa1a942ac68bde3668e3ad6ec4afce03deae314382abaa3b",
+      "cases": 48,
+      "positives": 27,
+      "negatives": 21,
+      "links": 44,
+      "metrics": {
+        "legacy": {
+          "exact": 23,
+          "tp": 19,
+          "fp": 12,
+          "fn": 25,
+          "precision": 0.612903,
+          "recall": 0.431818,
+          "false_alerts": 9,
+          "failed_ids": [
+            "en-test-001",
+            "en-test-002",
+            "en-test-003",
+            "en-test-004",
+            "en-test-005",
+            "en-test-007",
+            "en-test-009",
+            "en-test-018",
+            "en-test-019",
+            "en-test-022",
+            "en-test-023",
+            "en-test-024",
+            "en-test-026",
+            "en-test-027",
+            "en-test-028",
+            "en-test-029",
+            "en-test-031",
+            "en-test-032",
+            "en-test-033",
+            "en-test-039",
+            "en-test-040",
+            "en-test-041",
+            "en-test-042",
+            "en-test-043",
+            "en-test-045"
+          ]
+        },
+        "literal": {
+          "exact": 22,
+          "tp": 44,
+          "fp": 31,
+          "fn": 0,
+          "precision": 0.586667,
+          "recall": 1.0,
+          "false_alerts": 21,
+          "failed_ids": [
+            "en-test-001",
+            "en-test-003",
+            "en-test-004",
+            "en-test-007",
+            "en-test-011",
+            "en-test-012",
+            "en-test-014",
+            "en-test-015",
+            "en-test-019",
+            "en-test-025",
+            "en-test-027",
+            "en-test-028",
+            "en-test-029",
+            "en-test-030",
+            "en-test-031",
+            "en-test-033",
+            "en-test-034",
+            "en-test-036",
+            "en-test-037",
+            "en-test-038",
+            "en-test-040",
+            "en-test-041",
+            "en-test-043",
+            "en-test-044",
+            "en-test-047",
+            "en-test-048"
+          ]
+        },
+        "upgraded": {
+          "exact": 48,
+          "tp": 44,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts": 0,
+          "failed_ids": []
+        }
+      },
+      "details": [
+        {
+          "id": "en-test-001",
+          "expected": [],
+          "legacy": [
+            "61",
+            "62"
+          ],
+          "literal": [
+            "61",
+            "62"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "en-test-002",
+          "expected": [
+            "EL683"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL683"
+          ],
+          "upgraded": [
+            "EL683"
+          ],
+          "references": [
+            {
+              "to": "EL683",
+              "use": "access",
+              "offset": 102,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "en-test-003",
+          "expected": [
+            "83"
+          ],
+          "legacy": [
+            "82",
+            "83"
+          ],
+          "literal": [
+            "82",
+            "83"
+          ],
+          "upgraded": [
+            "83"
+          ],
+          "references": [
+            {
+              "to": "83",
+              "use": "access",
+              "offset": 39,
+              "length": 2
+            }
+          ]
+        },
+        {
+          "id": "en-test-004",
+          "expected": [],
+          "legacy": [
+            "432"
+          ],
+          "literal": [
+            "432"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "en-test-005",
+          "expected": [
+            "EL9320",
+            "EL9326"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL9320",
+            "EL9326"
+          ],
+          "upgraded": [
+            "EL9320",
+            "EL9326"
+          ],
+          "references": [
+            {
+              "to": "EL9320",
+              "use": "access",
+              "offset": 70,
+              "length": 6
+            },
+            {
+              "to": "EL9326",
+              "use": "access",
+              "offset": 109,
+              "length": 6
+            }
+          ]
+        },
+        {
+          "id": "en-test-006",
+          "expected": [
+            "58"
+          ],
+          "legacy": [
+            "58"
+          ],
+          "literal": [
+            "58"
+          ],
+          "upgraded": [
+            "58"
+          ],
+          "references": [
+            {
+              "to": "58",
+              "use": "access",
+              "offset": 67,
+              "length": 2
+            }
+          ]
+        },
+        {
+          "id": "en-test-007",
+          "expected": [],
+          "legacy": [
+            "13471"
+          ],
+          "literal": [
+            "13471"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "en-test-008",
+          "expected": [
+            "911",
+            "919"
+          ],
+          "legacy": [
+            "911",
+            "919"
+          ],
+          "literal": [
+            "911",
+            "919"
+          ],
+          "upgraded": [
+            "911",
+            "919"
+          ],
+          "references": [
+            {
+              "to": "919",
+              "use": "access",
+              "offset": 95,
+              "length": 3
+            },
+            {
+              "to": "911",
+              "use": "access",
+              "offset": 124,
+              "length": 3
+            }
+          ]
+        },
+        {
+          "id": "en-test-009",
+          "expected": [
+            "EL457",
+            "EL459",
+            "EL465"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL457",
+            "EL459",
+            "EL465"
+          ],
+          "upgraded": [
+            "EL457",
+            "EL459",
+            "EL465"
+          ],
+          "references": [
+            {
+              "to": "EL457",
+              "use": "access",
+              "offset": 103,
+              "length": 6
+            },
+            {
+              "to": "EL459",
+              "use": "access",
+              "offset": 111,
+              "length": 6
+            },
+            {
+              "to": "EL465",
+              "use": "access",
+              "offset": 121,
+              "length": 6
+            }
+          ]
+        },
+        {
+          "id": "en-test-010",
+          "expected": [
+            "28",
+            "35"
+          ],
+          "legacy": [
+            "28",
+            "35"
+          ],
+          "literal": [
+            "28",
+            "35"
+          ],
+          "upgraded": [
+            "28",
+            "35"
+          ],
+          "references": [
+            {
+              "to": "28",
+              "use": "access",
+              "offset": 44,
+              "length": 2
+            },
+            {
+              "to": "35",
+              "use": "access",
+              "offset": 76,
+              "length": 2
+            }
+          ]
+        },
+        {
+          "id": "en-test-011",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL84",
+            "EL87"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "en-test-012",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL3537"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "en-test-013",
+          "expected": [
+            "152"
+          ],
+          "legacy": [
+            "152"
+          ],
+          "literal": [
+            "152"
+          ],
+          "upgraded": [
+            "152"
+          ],
+          "references": [
+            {
+              "to": "152",
+              "use": "access",
+              "offset": 87,
+              "length": 3
+            }
+          ]
+        },
+        {
+          "id": "en-test-014",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "73",
+            "75"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "en-test-015",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL18"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "en-test-016",
+          "expected": [
+            "1741",
+            "1750"
+          ],
+          "legacy": [
+            "1741",
+            "1750"
+          ],
+          "literal": [
+            "1741",
+            "1750"
+          ],
+          "upgraded": [
+            "1741",
+            "1750"
+          ],
+          "references": [
+            {
+              "to": "1741",
+              "use": "access",
+              "offset": 76,
+              "length": 4
+            },
+            {
+              "to": "1750",
+              "use": "access",
+              "offset": 107,
+              "length": 4
+            }
+          ]
+        },
+        {
+          "id": "en-test-017",
+          "expected": [
+            "76018",
+            "76022"
+          ],
+          "legacy": [
+            "76018",
+            "76022"
+          ],
+          "literal": [
+            "76018",
+            "76022"
+          ],
+          "upgraded": [
+            "76018",
+            "76022"
+          ],
+          "references": [
+            {
+              "to": "76018",
+              "use": "access",
+              "offset": 84,
+              "length": 5
+            },
+            {
+              "to": "76022",
+              "use": "access",
+              "offset": 118,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "en-test-018",
+          "expected": [
+            "EL808",
+            "EL812"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL808",
+            "EL812"
+          ],
+          "upgraded": [
+            "EL808",
+            "EL812"
+          ],
+          "references": [
+            {
+              "to": "EL808",
+              "use": "access",
+              "offset": 35,
+              "length": 6
+            },
+            {
+              "to": "EL812",
+              "use": "access",
+              "offset": 76,
+              "length": 6
+            }
+          ]
+        },
+        {
+          "id": "en-test-019",
+          "expected": [],
+          "legacy": [
+            "571"
+          ],
+          "literal": [
+            "571"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "en-test-020",
+          "expected": [
+            "4806"
+          ],
+          "legacy": [
+            "4806"
+          ],
+          "literal": [
+            "4806"
+          ],
+          "upgraded": [
+            "4806"
+          ],
+          "references": [
+            {
+              "to": "4806",
+              "use": "access",
+              "offset": 93,
+              "length": 4
+            }
+          ]
+        },
+        {
+          "id": "en-test-021",
+          "expected": [
+            "2213",
+            "2218"
+          ],
+          "legacy": [
+            "2213",
+            "2218"
+          ],
+          "literal": [
+            "2213",
+            "2218"
+          ],
+          "upgraded": [
+            "2213",
+            "2218"
+          ],
+          "references": [
+            {
+              "to": "2213",
+              "use": "access",
+              "offset": 96,
+              "length": 4
+            },
+            {
+              "to": "2218",
+              "use": "access",
+              "offset": 105,
+              "length": 4
+            }
+          ]
+        },
+        {
+          "id": "en-test-022",
+          "expected": [
+            "3909",
+            "3912",
+            "3914"
+          ],
+          "legacy": [],
+          "literal": [
+            "3909",
+            "3912",
+            "3914"
+          ],
+          "upgraded": [
+            "3909",
+            "3912",
+            "3914"
+          ],
+          "references": [
+            {
+              "to": "3909",
+              "use": "access",
+              "offset": 102,
+              "length": 4
+            },
+            {
+              "to": "3912",
+              "use": "access",
+              "offset": 108,
+              "length": 4
+            },
+            {
+              "to": "3914",
+              "use": "access",
+              "offset": 116,
+              "length": 4
+            }
+          ]
+        },
+        {
+          "id": "en-test-023",
+          "expected": [
+            "EL2709",
+            "EL2713"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL2709",
+            "EL2713"
+          ],
+          "upgraded": [
+            "EL2709",
+            "EL2713"
+          ],
+          "references": [
+            {
+              "to": "EL2709",
+              "use": "access",
+              "offset": 63,
+              "length": 6
+            },
+            {
+              "to": "EL2713",
+              "use": "access",
+              "offset": 73,
+              "length": 6
+            }
+          ]
+        },
+        {
+          "id": "en-test-024",
+          "expected": [
+            "EL721"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL721"
+          ],
+          "upgraded": [
+            "EL721"
+          ],
+          "references": [
+            {
+              "to": "EL721",
+              "use": "access",
+              "offset": 71,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "en-test-025",
+          "expected": [
+            "807"
+          ],
+          "legacy": [
+            "807"
+          ],
+          "literal": [
+            "806",
+            "807"
+          ],
+          "upgraded": [
+            "807"
+          ],
+          "references": [
+            {
+              "to": "807",
+              "use": "access",
+              "offset": 40,
+              "length": 3
+            }
+          ]
+        },
+        {
+          "id": "en-test-026",
+          "expected": [
+            "322",
+            "331"
+          ],
+          "legacy": [
+            "322"
+          ],
+          "literal": [
+            "322",
+            "331"
+          ],
+          "upgraded": [
+            "322",
+            "331"
+          ],
+          "references": [
+            {
+              "to": "322",
+              "use": "access",
+              "offset": 58,
+              "length": 3
+            },
+            {
+              "to": "331",
+              "use": "access",
+              "offset": 95,
+              "length": 3
+            }
+          ]
+        },
+        {
+          "id": "en-test-027",
+          "expected": [],
+          "legacy": [
+            "34819"
+          ],
+          "literal": [
+            "34819"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "en-test-028",
+          "expected": [],
+          "legacy": [
+            "7839"
+          ],
+          "literal": [
+            "7839"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "en-test-029",
+          "expected": [
+            "EL59"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL53",
+            "EL59"
+          ],
+          "upgraded": [
+            "EL59"
+          ],
+          "references": [
+            {
+              "to": "EL59",
+              "use": "access",
+              "offset": 49,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "en-test-030",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL112"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "en-test-031",
+          "expected": [],
+          "legacy": [
+            "6863"
+          ],
+          "literal": [
+            "6863"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "en-test-032",
+          "expected": [
+            "EL239",
+            "EL248"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL239",
+            "EL248"
+          ],
+          "upgraded": [
+            "EL239",
+            "EL248"
+          ],
+          "references": [
+            {
+              "to": "EL239",
+              "use": "access",
+              "offset": 73,
+              "length": 6
+            },
+            {
+              "to": "EL248",
+              "use": "access",
+              "offset": 137,
+              "length": 6
+            }
+          ]
+        },
+        {
+          "id": "en-test-033",
+          "expected": [],
+          "legacy": [
+            "2028"
+          ],
+          "literal": [
+            "2028"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "en-test-034",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL7840"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "en-test-035",
+          "expected": [
+            "243"
+          ],
+          "legacy": [
+            "243"
+          ],
+          "literal": [
+            "243"
+          ],
+          "upgraded": [
+            "243"
+          ],
+          "references": [
+            {
+              "to": "243",
+              "use": "access",
+              "offset": 52,
+              "length": 3
+            }
+          ]
+        },
+        {
+          "id": "en-test-036",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL452"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "en-test-037",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL207"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "en-test-038",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL39"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "en-test-039",
+          "expected": [
+            "EL857",
+            "EL861"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL857",
+            "EL861"
+          ],
+          "upgraded": [
+            "EL857",
+            "EL861"
+          ],
+          "references": [
+            {
+              "to": "EL857",
+              "use": "access",
+              "offset": 49,
+              "length": 5
+            },
+            {
+              "to": "EL861",
+              "use": "access",
+              "offset": 109,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "en-test-040",
+          "expected": [
+            "EL652"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL652",
+            "EL659"
+          ],
+          "upgraded": [
+            "EL652"
+          ],
+          "references": [
+            {
+              "to": "EL652",
+              "use": "access",
+              "offset": 59,
+              "length": 6
+            }
+          ]
+        },
+        {
+          "id": "en-test-041",
+          "expected": [],
+          "legacy": [
+            "86940",
+            "86951"
+          ],
+          "literal": [
+            "86940",
+            "86951"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "en-test-042",
+          "expected": [
+            "EL65",
+            "EL71"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL65",
+            "EL71"
+          ],
+          "upgraded": [
+            "EL65",
+            "EL71"
+          ],
+          "references": [
+            {
+              "to": "EL65",
+              "use": "access",
+              "offset": 51,
+              "length": 5
+            },
+            {
+              "to": "EL71",
+              "use": "access",
+              "offset": 97,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "en-test-043",
+          "expected": [
+            "EL8907"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL8907",
+            "EL8911"
+          ],
+          "upgraded": [
+            "EL8907"
+          ],
+          "references": [
+            {
+              "to": "EL8907",
+              "use": "access",
+              "offset": 47,
+              "length": 7
+            }
+          ]
+        },
+        {
+          "id": "en-test-044",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL5124"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "en-test-045",
+          "expected": [
+            "EL151"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL151"
+          ],
+          "upgraded": [
+            "EL151"
+          ],
+          "references": [
+            {
+              "to": "EL151",
+              "use": "access",
+              "offset": 70,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "en-test-046",
+          "expected": [
+            "52409",
+            "52415"
+          ],
+          "legacy": [
+            "52409",
+            "52415"
+          ],
+          "literal": [
+            "52409",
+            "52415"
+          ],
+          "upgraded": [
+            "52409",
+            "52415"
+          ],
+          "references": [
+            {
+              "to": "52409",
+              "use": "access",
+              "offset": 80,
+              "length": 5
+            },
+            {
+              "to": "52415",
+              "use": "access",
+              "offset": 137,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "en-test-047",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL941",
+            "EL942"
+          ],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "en-test-048",
+          "expected": [],
+          "legacy": [],
+          "literal": [
+            "EL320"
+          ],
+          "upgraded": [],
+          "references": []
+        }
+      ]
+    },
+    "external-test": {
+      "sample_sha256": "3e5cc5a9946ca567d6abd506710344f7fe86c85b5883b9709f197483997e234d",
+      "cases": 51,
+      "positives": 27,
+      "negatives": 24,
+      "links": 33,
+      "metrics": {
+        "legacy": {
+          "exact": 24,
+          "tp": 0,
+          "fp": 0,
+          "fn": 33,
+          "precision": null,
+          "recall": 0.0,
+          "false_alerts": 0,
+          "failed_ids": [
+            "NY-EL149",
+            "NY-EL231X",
+            "NY-EL317",
+            "NY-EL318",
+            "NY-EL370",
+            "NY-EL480",
+            "NY-EL481",
+            "NY-EL509",
+            "NY-EL510",
+            "NY-EL511",
+            "NY-EL517",
+            "NY-EL518",
+            "NY-EL619",
+            "NY-EL752",
+            "NY-EL753",
+            "NY-EL771",
+            "NY-EL773",
+            "NY-EL776",
+            "NY-EL777",
+            "NY-EL778",
+            "NY-EL779",
+            "NY-EL780",
+            "NY-EL781",
+            "NY-EL785",
+            "NY-EL786",
+            "NY-EL787",
+            "NY-EL788"
+          ]
+        },
+        "literal": {
+          "exact": 51,
+          "tp": 33,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts": 0,
+          "failed_ids": []
+        },
+        "upgraded": {
+          "exact": 51,
+          "tp": 33,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts": 0,
+          "failed_ids": []
+        }
+      },
+      "details": [
+        {
+          "id": "NY-EL123",
+          "expected": [],
+          "legacy": [],
+          "literal": [],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "NY-EL139",
+          "expected": [],
+          "legacy": [],
+          "literal": [],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "NY-EL149",
+          "expected": [
+            "EL148"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL148"
+          ],
+          "upgraded": [
+            "EL148"
+          ],
+          "references": [
+            {
+              "to": "EL148",
+              "use": "access",
+              "offset": 34,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "NY-EL183",
+          "expected": [],
+          "legacy": [],
+          "literal": [],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "NY-EL193",
+          "expected": [],
+          "legacy": [],
+          "literal": [],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "NY-EL197",
+          "expected": [],
+          "legacy": [],
+          "literal": [],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "NY-EL206",
+          "expected": [],
+          "legacy": [],
+          "literal": [],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "NY-EL209",
+          "expected": [],
+          "legacy": [],
+          "literal": [],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "NY-EL231X",
+          "expected": [
+            "EL619"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL619"
+          ],
+          "upgraded": [
+            "EL619"
+          ],
+          "references": [
+            {
+              "to": "EL619",
+              "use": "access",
+              "offset": 32,
+              "length": 5
+            },
+            {
+              "to": "EL619",
+              "use": "access",
+              "offset": 160,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "NY-EL238",
+          "expected": [],
+          "legacy": [],
+          "literal": [],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "NY-EL317",
+          "expected": [
+            "EL773"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL773"
+          ],
+          "upgraded": [
+            "EL773"
+          ],
+          "references": [
+            {
+              "to": "EL773",
+              "use": "access",
+              "offset": 101,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "NY-EL318",
+          "expected": [
+            "EL773"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL773"
+          ],
+          "upgraded": [
+            "EL773"
+          ],
+          "references": [
+            {
+              "to": "EL773",
+              "use": "access",
+              "offset": 138,
+              "length": 6
+            }
+          ]
+        },
+        {
+          "id": "NY-EL323",
+          "expected": [],
+          "legacy": [],
+          "literal": [],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "NY-EL325",
+          "expected": [],
+          "legacy": [],
+          "literal": [],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "NY-EL370",
+          "expected": [
+            "EL301"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL301"
+          ],
+          "upgraded": [
+            "EL301"
+          ],
+          "references": [
+            {
+              "to": "EL301",
+              "use": "access",
+              "offset": 395,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "NY-EL389",
+          "expected": [],
+          "legacy": [],
+          "literal": [],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "NY-EL398",
+          "expected": [],
+          "legacy": [],
+          "literal": [],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "NY-EL407",
+          "expected": [],
+          "legacy": [],
+          "literal": [],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "NY-EL421",
+          "expected": [],
+          "legacy": [],
+          "literal": [],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "NY-EL426",
+          "expected": [],
+          "legacy": [],
+          "literal": [],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "NY-EL434",
+          "expected": [],
+          "legacy": [],
+          "literal": [],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "NY-EL480",
+          "expected": [
+            "EL481"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL481"
+          ],
+          "upgraded": [
+            "EL481"
+          ],
+          "references": [
+            {
+              "to": "EL481",
+              "use": "access",
+              "offset": 438,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "NY-EL481",
+          "expected": [
+            "EL480"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL480"
+          ],
+          "upgraded": [
+            "EL480"
+          ],
+          "references": [
+            {
+              "to": "EL480",
+              "use": "access",
+              "offset": 35,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "NY-EL487",
+          "expected": [],
+          "legacy": [],
+          "literal": [],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "NY-EL509",
+          "expected": [
+            "EL511"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL511"
+          ],
+          "upgraded": [
+            "EL511"
+          ],
+          "references": [
+            {
+              "to": "EL511",
+              "use": "access",
+              "offset": 233,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "NY-EL510",
+          "expected": [
+            "EL511"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL511"
+          ],
+          "upgraded": [
+            "EL511"
+          ],
+          "references": [
+            {
+              "to": "EL511",
+              "use": "access",
+              "offset": 33,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "NY-EL511",
+          "expected": [
+            "EL510"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL510"
+          ],
+          "upgraded": [
+            "EL510"
+          ],
+          "references": [
+            {
+              "to": "EL510",
+              "use": "access",
+              "offset": 33,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "NY-EL517",
+          "expected": [
+            "EL518"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL518"
+          ],
+          "upgraded": [
+            "EL518"
+          ],
+          "references": [
+            {
+              "to": "EL518",
+              "use": "access",
+              "offset": 222,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "NY-EL518",
+          "expected": [
+            "EL517"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL517"
+          ],
+          "upgraded": [
+            "EL517"
+          ],
+          "references": [
+            {
+              "to": "EL517",
+              "use": "access",
+              "offset": 173,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "NY-EL619",
+          "expected": [
+            "EL231X"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL231X"
+          ],
+          "upgraded": [
+            "EL231X"
+          ],
+          "references": [
+            {
+              "to": "EL231X",
+              "use": "access",
+              "offset": 39,
+              "length": 4
+            },
+            {
+              "to": "EL231X",
+              "use": "access",
+              "offset": 170,
+              "length": 4
+            }
+          ]
+        },
+        {
+          "id": "NY-EL721",
+          "expected": [],
+          "legacy": [],
+          "literal": [],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "NY-EL731",
+          "expected": [],
+          "legacy": [],
+          "literal": [],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "NY-EL741",
+          "expected": [],
+          "legacy": [],
+          "literal": [],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "NY-EL752",
+          "expected": [
+            "EL753"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL753"
+          ],
+          "upgraded": [
+            "EL753"
+          ],
+          "references": [
+            {
+              "to": "EL753",
+              "use": "access",
+              "offset": 32,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "NY-EL753",
+          "expected": [
+            "EL752"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL752"
+          ],
+          "upgraded": [
+            "EL752"
+          ],
+          "references": [
+            {
+              "to": "EL752",
+              "use": "access",
+              "offset": 30,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "NY-EL755",
+          "expected": [],
+          "legacy": [],
+          "literal": [],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "NY-EL760",
+          "expected": [],
+          "legacy": [],
+          "literal": [],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "NY-EL763",
+          "expected": [],
+          "legacy": [],
+          "literal": [],
+          "upgraded": [],
+          "references": []
+        },
+        {
+          "id": "NY-EL771",
+          "expected": [
+            "EL772"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL772"
+          ],
+          "upgraded": [
+            "EL772"
+          ],
+          "references": [
+            {
+              "to": "EL772",
+              "use": "access",
+              "offset": 714,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "NY-EL773",
+          "expected": [
+            "EL317"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL317"
+          ],
+          "upgraded": [
+            "EL317"
+          ],
+          "references": [
+            {
+              "to": "EL317",
+              "use": "access",
+              "offset": 67,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "NY-EL776",
+          "expected": [
+            "EL359",
+            "EL785",
+            "EL786"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL359",
+            "EL785",
+            "EL786"
+          ],
+          "upgraded": [
+            "EL359",
+            "EL785",
+            "EL786"
+          ],
+          "references": [
+            {
+              "to": "EL359",
+              "use": "access",
+              "offset": 179,
+              "length": 5
+            },
+            {
+              "to": "EL786",
+              "use": "access",
+              "offset": 397,
+              "length": 5
+            },
+            {
+              "to": "EL785",
+              "use": "access",
+              "offset": 450,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "NY-EL777",
+          "expected": [
+            "EL359",
+            "EL785"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL359",
+            "EL785"
+          ],
+          "upgraded": [
+            "EL359",
+            "EL785"
+          ],
+          "references": [
+            {
+              "to": "EL785",
+              "use": "access",
+              "offset": 146,
+              "length": 5
+            },
+            {
+              "to": "EL359",
+              "use": "access",
+              "offset": 364,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "NY-EL778",
+          "expected": [
+            "EL777",
+            "EL785",
+            "EL786"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL777",
+            "EL785",
+            "EL786"
+          ],
+          "upgraded": [
+            "EL777",
+            "EL785",
+            "EL786"
+          ],
+          "references": [
+            {
+              "to": "EL777",
+              "use": "access",
+              "offset": 49,
+              "length": 5
+            },
+            {
+              "to": "EL786",
+              "use": "access",
+              "offset": 289,
+              "length": 5
+            },
+            {
+              "to": "EL785",
+              "use": "access",
+              "offset": 526,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "NY-EL779",
+          "expected": [
+            "EL763"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL763"
+          ],
+          "upgraded": [
+            "EL763"
+          ],
+          "references": [
+            {
+              "to": "EL763",
+              "use": "access",
+              "offset": 160,
+              "length": 5
+            },
+            {
+              "to": "EL763",
+              "use": "access",
+              "offset": 420,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "NY-EL780",
+          "expected": [
+            "EL763",
+            "EL779"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL763",
+            "EL779"
+          ],
+          "upgraded": [
+            "EL763",
+            "EL779"
+          ],
+          "references": [
+            {
+              "to": "EL779",
+              "use": "access",
+              "offset": 43,
+              "length": 5
+            },
+            {
+              "to": "EL763",
+              "use": "access",
+              "offset": 218,
+              "length": 5
+            },
+            {
+              "to": "EL763",
+              "use": "access",
+              "offset": 478,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "NY-EL781",
+          "expected": [
+            "EL780"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL780"
+          ],
+          "upgraded": [
+            "EL780"
+          ],
+          "references": [
+            {
+              "to": "EL780",
+              "use": "access",
+              "offset": 50,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "NY-EL785",
+          "expected": [
+            "EL786"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL786"
+          ],
+          "upgraded": [
+            "EL786"
+          ],
+          "references": [
+            {
+              "to": "EL786",
+              "use": "access",
+              "offset": 58,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "NY-EL786",
+          "expected": [
+            "EL785"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL785"
+          ],
+          "upgraded": [
+            "EL785"
+          ],
+          "references": [
+            {
+              "to": "EL785",
+              "use": "access",
+              "offset": 54,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "NY-EL787",
+          "expected": [
+            "EL788"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL788"
+          ],
+          "upgraded": [
+            "EL788"
+          ],
+          "references": [
+            {
+              "to": "EL788",
+              "use": "access",
+              "offset": 52,
+              "length": 6
+            }
+          ]
+        },
+        {
+          "id": "NY-EL788",
+          "expected": [
+            "EL787"
+          ],
+          "legacy": [],
+          "literal": [
+            "EL787"
+          ],
+          "upgraded": [
+            "EL787"
+          ],
+          "references": [
+            {
+              "to": "EL787",
+              "use": "access",
+              "offset": 52,
+              "length": 5
+            }
+          ]
+        },
+        {
+          "id": "NY-EL791",
+          "expected": [],
+          "legacy": [],
+          "literal": [],
+          "upgraded": [],
+          "references": []
+        }
+      ]
+    }
+  }
+}

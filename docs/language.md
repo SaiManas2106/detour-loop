@@ -1,6 +1,6 @@
 # Which lifts does a notice actually recommend?
 
-On the [last 80 unseen English notices](../data/passenger-eval.json), the shipping reader found **50 of 55** recommended lifts, added **14** extra links and matched **63 of 80** notices exactly. It met the [90% recall goal](language-plan.md) at **90.9%** and missed the **95% precision goal** at **78.1%**. Seven of the 34 notices without a named alternative triggered a suggestion. An editor needs to check both the highlighted text and the rest of the notice.
+On the [80 notices held out for the third reader](../data/passenger-eval.json), the third reader found **50 of 55** recommended lifts, added **14** extra links and matched **63 of 80** notices exactly. It met the [90% recall goal](language-plan.md) at **90.9%** and missed the **95% precision goal** at **78.1%**. Seven of the 34 notices without a named alternative triggered a suggestion. An editor needs to check both the highlighted text and the rest of the notice.
 
 ## What counted
 
@@ -8,7 +8,7 @@ Each notice contributes one link per distinct other lift explicitly offered to a
 
 * **Numeric** is the [original reader](../tools/legacy_language.py) from `a0eaed4`. It recognizes numbers following lift terms and filters some warnings. A number alone gets no credit for an `EL` identifier.
 * **Literal** takes all equipment candidates recognized by that round's grammar, skipping the checks for what the rider is told to do. Changes to list punctuation and number formats can change this baseline.
-* **Context** uses the same candidates. The [first rules](../tools/first_language.json) excluded common negatives, future advice and descriptions. The [second](../tools/second_language.json) added checks for crews, signs and withdrawn instructions. The [shipping rules](../data/language.json) also look for a passenger direction, a purpose or a short sign.
+* **Context** uses the same candidates. The [first rules](../tools/first_language.json) excluded common negatives, future advice and descriptions. The [second](../tools/second_language.json) added checks for crews, signs and withdrawn instructions. The [third rules](../tools/third_language.json) also look for a passenger direction, a purpose or a short sign.
 
 ## First scores on fresh records
 
@@ -54,7 +54,7 @@ Independent AI passes wrote the English challenges and labeled the New York reco
 
 Data obtained from the New York Metropolitan Transportation Authority (MTA). The locally stored **historical equipment inventory** retrieved on 28 December 2026 contains static alternative directions. It may be stale, incomplete or inaccurate. The [sampling and source terms](external-sample.md) explain the equipment screen, separate station complexes and controls. The developer knew the ID conventions. The positive sample contained no clear warnings against a named target, and literal matching tied context. This independent analysis carries no MTA endorsement and offers no travel guidance.
 
-The shipping reader matched all 24 [English](../data/english-dev.json) and 18 [New York](../data/external-dev.json) development cases, both earlier 48-notice challenges and the 51 New York test records. These are now regression checks. Separately, current review decisions match all 98 archived Boston pairs across the [original 24](sources.md), [2025 sample](new-sample.md) and [2023 sample](confirm-results.md). The first 2025 run added two expired targets and the first 2023 run missed a heading-only instruction. All 20 [recorded Sprite observations](verification.md) replay offline.
+The third reader matched all 24 [English](../data/english-dev.json) and 18 [New York](../data/external-dev.json) development cases, both earlier 48-notice challenges and the 51 New York test records. These are now regression checks. Separately, current review decisions match all 98 archived Boston pairs across the [original 24](sources.md), [2025 sample](new-sample.md) and [2023 sample](confirm-results.md). The first 2025 run added two expired targets and the first 2023 run missed a heading-only instruction. All 20 [recorded Sprite observations](verification.md) replay offline.
 
 ## Reproduce offline
 
@@ -63,7 +63,7 @@ Run from the repository root with Python 3.11+ and Node.js 18+. No credentials o
 ```sh
 python -B tools/language_eval.py
 python -B tools/language_eval.py --second
-python -B tools/language_eval.py --current
+python -B tools/language_eval.py --third
 node tools/check_lab.cjs
 python -B tools/evaluate.py
 python -B tools/transfer.py
@@ -71,4 +71,4 @@ python -B tools/confirm.py
 python -B -m unittest tests.test_replay.ReplayTests.test_exact_record_replays_without_gateway
 ```
 
-The first three commands verify sample hashes, evidence spans and exact saved reports in order — [round 1](../data/language-results.json), [round 2](../data/language-current.json) and [shipping](../data/language-passenger.json). Each report lists failed IDs and all predictions in `sets` under the sample name. To reproduce a half, select the corresponding IDs in `details` and call [`metrics(rows, "upgraded")`](../tools/language_eval.py). The Node check compares targets, purposes and spans on all 269 records, converting Python code points to JavaScript UTF-16 units. Agreement checks implementation consistency only.
+The first three commands verify sample hashes, evidence spans and exact saved reports in order — [round 1](../data/language-results.json), [round 2](../data/language-current.json) and [third reader](../data/language-passenger.json). Each report lists failed IDs and all predictions in `sets` under the sample name. To reproduce a half, select the corresponding IDs in `details` and call [`metrics(rows, "upgraded")`](../tools/language_eval.py). The Node check compares targets, purposes and spans on all 269 records, converting Python code points to JavaScript UTF-16 units. Agreement checks implementation consistency only.

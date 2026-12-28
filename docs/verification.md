@@ -11,7 +11,7 @@
 5. At Wonderland the notices mention a third lift, 702. Its availability stays unverified. In Chinatown the flagged instruction concerns the exit via Downtown Crossing. A station-wide block would hide that distinction.
 6. Under **Evidence & tests**, expand **How common are these conflicts?** and open the South Station example. It comes from an additional [archive watch](watch.md), independent of the five Sprite scenarios. Both notices lack an explicit end. The tool flags the wording and withholds a bounded finding.
 
-7. Select **Inspect this false alarm** to see the bell example from the [final blind study](language.md). The editor can correct both mistaken links without altering the notice and export the comparison. Two extra outages in this illustration are synthetic.
+7. Select **Explore the correction** to see the bell example from the [final blind study](language.md). Both mistaken links are now filtered. The editor can recreate both flags and export the comparison. Two extra outages in this illustration are synthetic.
 
 ## What ran where
 

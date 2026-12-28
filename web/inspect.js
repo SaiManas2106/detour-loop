@@ -27,7 +27,12 @@
       }
       const left=text.slice(0,match.index), suffix=text.slice(end);
       const clause=left.split(rx.boundary).pop();
-      const sentence=left.split(/[.!?;\n]/).pop()+text.slice(match.index,end)+suffix.split(/[.!?;\n]/)[0];
+      let sentence=left.split(/[.!?;\n]/).pop()+text.slice(match.index,end)+suffix.split(/[.!?;\n]/)[0];
+      if (!literal) {
+        const focus=clause+text.slice(match.index,end)+suffix.split(rx.scope)[0];
+        if (rx.pending.test(focus)) continue;
+        if (!rx.onlyWhen.test(sentence)) sentence=focus;
+      }
       if (!literal && ((!rx.intent.test(clause) && !rx.purpose.test(suffix)) ||
         (rx.passive.test(suffix) && !rx.imperative.test(clause)))) continue;
       if (!literal && (rx.crew.test(clause) || rx.condition.test(sentence) ||

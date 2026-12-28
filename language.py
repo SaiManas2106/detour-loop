@@ -37,6 +37,14 @@ def references(text,source='',literal=False,rules=RX):
         clause=rules['boundary'].split(left)[-1]
         suffix=text[end:]
         sentence=re.split(r'[.!?;\n]',left)[-1]+text[start:end]+re.split(r'[.!?;\n]',suffix)[0]
+        # A fresh imperative can supersede an earlier description, but a
+        # conditional reopening must still scope over the entire direction.
+        if not literal and 'pending' in rules:
+            focus=clause+text[start:end]+rules['scope'].split(suffix)[0]
+            if rules['pending'].search(focus):
+                continue
+            if not rules['onlyWhen'].search(sentence):
+                sentence=focus
         # A mention is not a rider instruction without a direction or purpose.
         # Terse stand-alone lists remain supported for station signs.
         if not literal and 'intent' in rules:

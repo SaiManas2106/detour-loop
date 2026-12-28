@@ -31,7 +31,7 @@ const examples=[
   ['A warning and an alternative',[['563','Do not use lift 564. Take lift 565 instead.'],['564','Take lift 563 to leave the platform.']]],
   ['EL codes and a warning',[['EL018','Take EL-071X or EL 022 to reach the concourse.'],['EL071X','Do not use EL018. Follow the signs to the ramp.'],['EL022','Use the shuttle outside the station.']]],
   ['Uncertain timing',[['612','To board, use lift 613.'],['613','To exit, take lift 612.','open']]],
-  ['A false alarm at the bell',[['EL51X','To use the temporary accessible entrance, ring the bell between lifts EL51Y and EL51Z.'],['EL51Y','A shuttle is available.'],['EL51Z','Use the shuttle outside.']]]
+  ['An earlier mistake at the bell',[['EL51X','To use the temporary accessible entrance, ring the bell between lifts EL51Y and EL51Z.'],['EL51Y','A shuttle is available.'],['EL51Z','Use the shuttle outside.']]]
 ];
 let examplesById={},labOrigin,labInitial,studyData;
 const cleanNotice=n=>({lift:n.lift,text:(n.text||'').replace(/\r\n?/g,'\n'),state:n.state,
@@ -85,7 +85,7 @@ function resetLab(id){
   $('#labCases').value=id;
   $('#labContext').textContent=(labOrigin.at?'Archive copy · '+stamp(labOrigin.at)+' Boston time':'Invented example')+
       ' · Use English and lift IDs such as 402 or EL071X.';
-  if(id==='demo4')$('#labContext').textContent='Test ride-048 · Two invented outages added. The lift IDs locate a bell. Uncheck both in Review detected IDs.';
+  if(id==='demo4')$('#labContext').textContent='Test ride-048 · Two invented outages added. The lift IDs locate a bell. Select both under Review detected IDs to recreate the earlier error.';
   writeForms(labOrigin.notices);
   labInitial=readForms();
   recalculate();
@@ -260,7 +260,7 @@ function evidenceView(studies){
   const fresh=language['passenger-eval'];
   const {tp,fp,fn,precision,recall,exact}=fresh.metrics.upgraded;
   const percent=n=>(100*n).toFixed(1)+'%';
-  const bands=[['legacy','Original reader'],['literal','Literal ID search'],['upgraded','Revised reader']];
+  const bands=[['legacy','Original reader'],['literal','Literal ID search'],['upgraded','Previous release']];
   const cards=[['Exact notices',exact+' / '+fresh.cases,'No extra or missing lift IDs.'],
     ['Precision',percent(precision),fp+' extra links out of '+(tp+fp)+' flagged.'],
     ['Recall',percent(recall),fn+' missed links out of '+(tp+fn)+' expected.']];
@@ -269,9 +269,9 @@ function evidenceView(studies){
     return `<tr><td>${y==='2025'?'2025':'Jan–Nov 2026'} · ${key==='model'?'Context':'Timing'}</td>
       <td>${m.auc.toFixed(3)}</td><td>${m.brier.toFixed(5)}</td><td>${m.found} / ${f.events}</td><td>${m.flagged}</td></tr>`;
   })).join('');
-  return `<div class="upper">Final blind test · English · Synthetic</div>
-  <h1>How well does it read new notices?</h1>
-  <p>Which other lifts does the notice tell riders to use? We froze the reader before checking 80 new examples written in an independent AI pass. Labels have no agency or human validation.</p>
+  return `<div class="upper">Earlier blind test · English · Synthetic</div>
+  <h1>What did the earlier reader miss?</h1>
+  <p>Which other lifts does the notice tell riders to use? These are first results from the previous reader on 80 independently AI-written examples. The current reader has since used these for development. Labels have no agency or human validation.</p>
   <div class="scoreRow">${cards.map(([name,value,note])=>`<div><div class="upper">${name}</div><b>${value}</b><span>${note}</span></div>`).join('')}</div>
   <div class="findings">
     <article><h2>Exact matches out of ${fresh.cases}</h2>
@@ -279,9 +279,9 @@ function evidenceView(studies){
         <div><svg height="8" width="100%" aria-hidden="true"><rect width="${percent(fresh.metrics[key].exact/fresh.cases)}" height="8" rx="4"/></svg></div></div>`).join('')}
       <p>35 of 40 ordinary notices matched exactly, as did 28 of 40 harder cases. Our goals were 95% precision and 90% recall.</p>
     </article>
-    <article><div class="upper">Try a mistake · ride-048</div><h2>The lifts are landmarks.</h2>
-      <p>A notice locates a bell between two lifts. The reader flags both as directions. In the simulation we added two outage notices. Uncheck the two links to see how a reviewer can correct the mistake.</p>
-      <button class="primary" data-example="demo4">Inspect this false alarm →</button>
+    <article><div class="upper">Corrected example · ride-048</div><h2>The lifts are landmarks.</h2>
+      <p>A notice locates a bell between two lifts. The earlier reader flagged both as directions. The new reader leaves both out. Try selecting them to see why this distinction matters.</p>
+      <button class="primary" data-example="demo4">Explore the correction →</button>
     </article>
   </div>
   <details class="study" id="languageStudy">

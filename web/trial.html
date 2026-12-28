@@ -55,7 +55,7 @@ function show(){
  function submit(kind){
   if(!active)return;
   const ids=kind==='ids'?answer.value.split(',').map(s=>s.trim().toUpperCase().replace(/^EL[ -](?=\d)/,'EL')):[];
-  if(ids.some(v=>!(/^(?:EL\d{2,5}[A-Z]?|\d{2,5})$/.test(v))||v===row.source)){
+  if(ids.some(v=>!(/^(?:EL\d{1,5}[A-Z]?|\d{1,5})$/.test(v))||v===row.source)){
    pick('#warning').textContent='Use another lift ID or choose No other lift. Separate IDs with commas.';answer.focus();return;
   }
   active=false;
