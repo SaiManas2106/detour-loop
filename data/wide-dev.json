@@ -1,0 +1,518 @@
+{
+  "docs": [
+    {
+      "id": "elm01",
+      "station": "elm",
+      "text": "Enter without stairs from Brook Lane using elevator E12."
+    },
+    {
+      "id": "elm02",
+      "station": "elm",
+      "text": "Take elevator E14 to leave by the Brook Lane taxi stand."
+    },
+    {
+      "id": "elm03",
+      "station": "elm",
+      "text": "The Market Arch entrance closes at 9 pm on Fridays."
+    },
+    {
+      "id": "elm04",
+      "station": "elm",
+      "text": "Elevator E16 at Market Arch is out of service for repairs."
+    },
+    {
+      "id": "elm05",
+      "station": "elm",
+      "text": "A station attendant issues transfer slips at the east fare gates."
+    },
+    {
+      "id": "elm06",
+      "station": "elm",
+      "text": "Board the replacement bus at bay 6 behind the library."
+    },
+    {
+      "id": "elm07",
+      "station": "elm",
+      "text": "The bus from the airport drops passengers at bay 2 near the fountain."
+    },
+    {
+      "id": "elm08",
+      "station": "elm",
+      "text": "Show your train ticket to ride the replacement bus at no extra charge."
+    },
+    {
+      "id": "elm09",
+      "station": "elm",
+      "text": "Use the card reader on the right side of the wide gate."
+    },
+    {
+      "id": "elm10",
+      "station": "elm",
+      "text": "Allow ten extra minutes for the walk to the bus bays."
+    },
+    {
+      "id": "elm11",
+      "station": "elm",
+      "text": "The ticket window beside Market Arch opens at 7 am."
+    },
+    {
+      "id": "elm12",
+      "station": "elm",
+      "text": "Keep the path from the taxi stand to the cycle lockers clear."
+    },
+    {
+      "id": "larch01",
+      "station": "larch",
+      "text": "Use the west ramp from Oak Terrace to reach the northbound platform."
+    },
+    {
+      "id": "larch02",
+      "station": "larch",
+      "text": "Leave the southbound platform by lift 27 for Oak Terrace."
+    },
+    {
+      "id": "larch03",
+      "station": "larch",
+      "text": "Lift 29 between the northbound platform and the footbridge is closed."
+    },
+    {
+      "id": "larch04",
+      "station": "larch",
+      "text": "After 8 pm, enter the station through the cinema arcade."
+    },
+    {
+      "id": "larch05",
+      "station": "larch",
+      "text": "Staff can unlock the wide gate beside the flower stall."
+    },
+    {
+      "id": "larch06",
+      "station": "larch",
+      "text": "Buy a paper ticket from the machine near the north ramp using coins."
+    },
+    {
+      "id": "larch07",
+      "station": "larch",
+      "text": "The ticket machine beside the cinema accepts bank cards only."
+    },
+    {
+      "id": "larch08",
+      "station": "larch",
+      "text": "Route 44 towards Hill Park now stops outside the bakery."
+    },
+    {
+      "id": "larch09",
+      "station": "larch",
+      "text": "Catch route 44 towards the university opposite the courthouse."
+    },
+    {
+      "id": "larch10",
+      "station": "larch",
+      "text": "The last connecting bus to Hill Park departs at 11 pm."
+    },
+    {
+      "id": "larch11",
+      "station": "larch",
+      "text": "Wheelchair users can request a boarding ramp at the blue help point."
+    },
+    {
+      "id": "larch12",
+      "station": "larch",
+      "text": "Stay behind the yellow line while the boarding ramp is in use."
+    },
+    {
+      "id": "forge01",
+      "station": "forge",
+      "text": "Take lift C from the Canal Road entrance to the ticket hall."
+    },
+    {
+      "id": "forge02",
+      "station": "forge",
+      "text": "To exit towards Canal Road, follow the signs for the covered walkway."
+    },
+    {
+      "id": "forge03",
+      "station": "forge",
+      "text": "From the ticket hall, take lift D down to platforms 3 and 4."
+    },
+    {
+      "id": "forge04",
+      "station": "forge",
+      "text": "Lift F to the car park is unavailable during resurfacing."
+    },
+    {
+      "id": "forge05",
+      "station": "forge",
+      "text": "Ask at the kiosk near platform 1 for a large-print timetable."
+    },
+    {
+      "id": "forge06",
+      "station": "forge",
+      "text": "Staff escort passengers across the service yard between 6 am and noon."
+    },
+    {
+      "id": "forge07",
+      "station": "forge",
+      "text": "The service yard is closed to passengers after noon."
+    },
+    {
+      "id": "forge08",
+      "station": "forge",
+      "text": "The first bus to the ferry terminal leaves from stop J at 6:20 am."
+    },
+    {
+      "id": "forge09",
+      "station": "forge",
+      "text": "Ferry passengers returning by bus meet their driver at stop R on the pier."
+    },
+    {
+      "id": "forge10",
+      "station": "forge",
+      "text": "Children under five ride the ferry bus free with a paying adult."
+    },
+    {
+      "id": "forge11",
+      "station": "forge",
+      "text": "Validate prepaid rail tickets at the silver posts before boarding."
+    },
+    {
+      "id": "forge12",
+      "station": "forge",
+      "text": "Use the red intercom by the bike racks to report a broken lift."
+    },
+    {
+      "id": "marsh01",
+      "station": "marsh",
+      "text": "The step-free entrance on Beacon Street leads to the paid concourse."
+    },
+    {
+      "id": "marsh02",
+      "station": "marsh",
+      "text": "To leave the station at Beacon Street, take elevator 6B."
+    },
+    {
+      "id": "marsh03",
+      "station": "marsh",
+      "text": "Enter from the riverside car park using elevator 6A."
+    },
+    {
+      "id": "marsh04",
+      "station": "marsh",
+      "text": "Elevator 6C serves the hotel lobby and is reserved for hotel guests."
+    },
+    {
+      "id": "marsh05",
+      "station": "marsh",
+      "text": "Repairs to the lift serving the east footbridge are complete."
+    },
+    {
+      "id": "marsh06",
+      "station": "marsh",
+      "text": "Contact the station supervisor at the south office for help with a failed fare card."
+    },
+    {
+      "id": "marsh07",
+      "station": "marsh",
+      "text": "Weekly passes can be renewed online until midnight on Sunday."
+    },
+    {
+      "id": "marsh08",
+      "station": "marsh",
+      "text": "Single tickets purchased on the bus cost two dollars."
+    },
+    {
+      "id": "marsh09",
+      "station": "marsh",
+      "text": "Route 18 will skip the museum stop during the parade."
+    },
+    {
+      "id": "marsh10",
+      "station": "marsh",
+      "text": "During the parade, catch route 18 at the temporary stop on Quarry Road."
+    },
+    {
+      "id": "marsh11",
+      "station": "marsh",
+      "text": "Board the late train to Kingsport from platform 5."
+    },
+    {
+      "id": "marsh12",
+      "station": "marsh",
+      "text": "The last accessible toilet near platform 5 closes at 10 pm."
+    }
+  ],
+  "questions": [
+    {
+      "id": "elmQ01",
+      "station": "elm",
+      "query": "Which lift should a person coming into the station from Brook Lane take to avoid the steps?",
+      "expected": [
+        "elm01"
+      ],
+      "reason": "Only E12 offers step-free entry from Brook Lane."
+    },
+    {
+      "id": "elmQ02",
+      "station": "elm",
+      "query": "Where does the airport bus pick up passengers heading back to the terminal?",
+      "expected": [],
+      "reason": "The airport bus arrival point is given, but no outbound stop is specified."
+    },
+    {
+      "id": "elmQ03",
+      "station": "elm",
+      "query": "For a shuttle sidebar, pull the boarding location and what riders must show to travel without paying again.",
+      "expected": [
+        "elm06",
+        "elm08"
+      ],
+      "reason": "The replacement bus bay and ticket requirement appear in separate instructions."
+    },
+    {
+      "id": "elmQ04",
+      "station": "elm",
+      "query": "Which gate should riders go to for a paper transfer from a staff member?",
+      "expected": [
+        "elm05"
+      ],
+      "reason": "The east fare gates are where the attendant issues transfer slips."
+    },
+    {
+      "id": "elmQ05",
+      "station": "elm",
+      "query": "Can we give readers a date when the lift at Market Arch will be back in use?",
+      "expected": [],
+      "reason": "The repair notice has no reopening date."
+    },
+    {
+      "id": "elmQ06",
+      "station": "elm",
+      "query": "I need both the Friday closing time for the Market Arch entrance and the opening time of the ticket counter there.",
+      "expected": [
+        "elm03",
+        "elm11"
+      ],
+      "reason": "The entrance closing time and window opening time refer to different facilities."
+    },
+    {
+      "id": "elmQ07",
+      "station": "elm",
+      "query": "Is there a booking fee for the taxis outside Brook Lane?",
+      "expected": [],
+      "reason": "The taxi stand is mentioned without any fare or booking information."
+    },
+    {
+      "id": "elmQ08",
+      "station": "elm",
+      "query": "How much longer should I tell passengers to budget for reaching the bus bays on foot?",
+      "expected": [
+        "elm10"
+      ],
+      "reason": "The walking allowance is ten additional minutes."
+    },
+    {
+      "id": "larchQ01",
+      "station": "larch",
+      "query": "Do we know whether the ticket machine by the cinema accepts a phone wallet?",
+      "expected": [],
+      "reason": "Bank cards are specified without any information about mobile wallets."
+    },
+    {
+      "id": "larchQ02",
+      "station": "larch",
+      "query": "Which side of the station ramp system gets someone from Oak Terrace to a northbound train?",
+      "expected": [
+        "larch01"
+      ],
+      "reason": "The western ramp is the specified route from Oak Terrace."
+    },
+    {
+      "id": "larchQ03",
+      "station": "larch",
+      "query": "Give me the stops for both directions of the 44 so I can label the two bus arrows.",
+      "expected": [
+        "larch08",
+        "larch09"
+      ],
+      "reason": "Hill Park and university buses use separate landmarks."
+    },
+    {
+      "id": "larchQ04",
+      "station": "larch",
+      "query": "Is there a published time when the footbridge elevator will reopen?",
+      "expected": [],
+      "reason": "Its closure is reported without a restoration time."
+    },
+    {
+      "id": "larchQ05",
+      "station": "larch",
+      "query": "Where do people in wheelchairs go to ask for a ramp to get onto a train?",
+      "expected": [
+        "larch11"
+      ],
+      "reason": "The blue help point takes boarding ramp requests."
+    },
+    {
+      "id": "larchQ06",
+      "station": "larch",
+      "query": "Does the final bus to the university leave before midnight?",
+      "expected": [],
+      "reason": "A last departure is supplied for Hill Park alone."
+    },
+    {
+      "id": "larchQ07",
+      "station": "larch",
+      "query": "Which entrance should I direct late arrivals to after eight in the evening, and who can open the wide gate?",
+      "expected": [
+        "larch04",
+        "larch05"
+      ],
+      "reason": "One line covers night entry and another identifies the people authorized to unlock the gate."
+    },
+    {
+      "id": "larchQ08",
+      "station": "larch",
+      "query": "Find the instruction for leaving a southbound train platform by elevator to get to Oak Terrace.",
+      "expected": [
+        "larch02"
+      ],
+      "reason": "Lift 27 is the specified southbound exit to Oak Terrace."
+    },
+    {
+      "id": "forgeQ01",
+      "station": "forge",
+      "query": "I need the two steps of the lift route from Canal Road through the ticket hall to platform 4.",
+      "expected": [
+        "forge01",
+        "forge03"
+      ],
+      "reason": "Lift C reaches the hall and lift D continues to platform 4."
+    },
+    {
+      "id": "forgeQ02",
+      "station": "forge",
+      "query": "Which place offers a timetable in bigger print for someone who struggles with small type?",
+      "expected": [
+        "forge05"
+      ],
+      "reason": "The kiosk near platform 1 supplies large-print timetables."
+    },
+    {
+      "id": "forgeQ03",
+      "station": "forge",
+      "query": "What is the adult price for the bus out to the ferry?",
+      "expected": [],
+      "reason": "The child exemption gives no adult price."
+    },
+    {
+      "id": "forgeQ04",
+      "station": "forge",
+      "query": "Where should passengers report an elevator fault?",
+      "expected": [
+        "forge12"
+      ],
+      "reason": "The red intercom at the bike racks handles lift fault reports."
+    },
+    {
+      "id": "forgeQ05",
+      "station": "forge",
+      "query": "Can drivers still park overnight during the resurfacing work?",
+      "expected": [],
+      "reason": "The availability of the car park lift says nothing about overnight parking."
+    },
+    {
+      "id": "forgeQ06",
+      "station": "forge",
+      "query": "What is the minimum width of the covered walkway to Canal Road?",
+      "expected": [],
+      "reason": "The exit instruction gives no dimensions."
+    },
+    {
+      "id": "forgeQ07",
+      "station": "forge",
+      "query": "For families, what age qualifies for free travel on the ferry bus and what must the accompanying adult do?",
+      "expected": [
+        "forge10"
+      ],
+      "reason": "The child age threshold and paying-adult condition are together."
+    },
+    {
+      "id": "forgeQ08",
+      "station": "forge",
+      "query": "Pull the first departure for the ferry terminal and the meeting point for the bus ride back from the pier.",
+      "expected": [
+        "forge08",
+        "forge09"
+      ],
+      "reason": "The outbound departure and return pickup are separate directions."
+    },
+    {
+      "id": "marshQ01",
+      "station": "marsh",
+      "query": "Which entrance takes people straight to the paid area without using stairs?",
+      "expected": [
+        "marsh01"
+      ],
+      "reason": "The Beacon Street entrance gives step-free access to the paid concourse."
+    },
+    {
+      "id": "marshQ02",
+      "station": "marsh",
+      "query": "When will the museum bus stop return to its regular location after the parade?",
+      "expected": [],
+      "reason": "The temporary diversion has no stated restoration time."
+    },
+    {
+      "id": "marshQ03",
+      "station": "marsh",
+      "query": "How much is one ticket if the rider buys it on board the bus?",
+      "expected": [
+        "marsh08"
+      ],
+      "reason": "The onboard single fare is two dollars."
+    },
+    {
+      "id": "marshQ04",
+      "station": "marsh",
+      "query": "For the parade notice, which stop does route 18 miss and where should people board instead?",
+      "expected": [
+        "marsh09",
+        "marsh10"
+      ],
+      "reason": "The skipped stop and temporary boarding point are both needed."
+    },
+    {
+      "id": "marshQ05",
+      "station": "marsh",
+      "query": "Which lift goes between the platform and the accessible toilet?",
+      "expected": [],
+      "reason": "The toilet notice gives its location and closing time without a lift route."
+    },
+    {
+      "id": "marshQ06",
+      "station": "marsh",
+      "query": "Where can someone find the person who handles a fare card that stopped working?",
+      "expected": [
+        "marsh06"
+      ],
+      "reason": "The station supervisor at the south office handles the issue."
+    },
+    {
+      "id": "marshQ07",
+      "station": "marsh",
+      "query": "Which elevator brings drivers in from the riverside parking area, and which takes riders out to Beacon Street?",
+      "expected": [
+        "marsh02",
+        "marsh03"
+      ],
+      "reason": "Entry from the car park and exit to Beacon Street use different lifts."
+    },
+    {
+      "id": "marshQ08",
+      "station": "marsh",
+      "query": "Will the south office replace a damaged fare card for free?",
+      "expected": [],
+      "reason": "The assistance contact gives neither a replacement policy nor a fee."
+    }
+  ]
+}

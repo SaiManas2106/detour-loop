@@ -133,6 +133,11 @@ def search(query: str, station: str, limit: int = 8) -> list[dict]:
             or not isinstance(query, str) or not query.strip() or len(query) > 2048):
         raise GatewayError("Invalid search parameters.")
     drafts, source = _corpus()
+    return _rank_documents(query, station, limit, drafts, source, hybrid)
+
+
+def _rank_documents(query, station, limit, drafts, source, hybrid):
+    """Use only with locally validated, versioned draft collections."""
     clauses = [{"type": "text", "fields": ["text"], "query": query}]
     payload = {
         "filter": {"station": {"$eq": station}, "source": {"$eq": source}},
