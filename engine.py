@@ -1,5 +1,6 @@
 """Audit time-bounded English elevator instructions. No routing or publication."""
 import re
+from functools import lru_cache
 from collections import defaultdict
 from language import references, canonical
 
@@ -78,7 +79,28 @@ def instructions(row, use_headers=True):
         if re.search(r'\b(?:use|take|follow|via)\b[^.!?;]*$',prefix,re.I):
             yield dict(ref,field='header')
 
-def inspect(rows, at, *, use_headers=True):
+class InstructionCache:
+    """Bounded, in-memory reader for a watch. Only immutable text analysis is reused."""
+    def __init__(self, capacity=256):
+        if type(capacity) is not int or capacity < 1:
+            raise ValueError('Choose a positive cache size')
+        self._read = lru_cache(maxsize=capacity)(self._parse)
+
+    @staticmethod
+    def _parse(lift, text, header, use_headers):
+        row = dict(lift=lift, text=text, header=header)
+        return tuple(tuple(r.items()) for r in instructions(row, use_headers))
+
+    def __call__(self, row, use_headers=True):
+        result = self._read(row.get('lift', ''), row.get('text') or '',
+                            row.get('header') or '', use_headers)
+        return (dict(entry) for entry in result)
+
+    def stats(self):
+        return self._read.cache_info()
+
+
+def inspect(rows, at, *, use_headers=True, reader=None):
     visible=snapshot(rows,at)
     active=[r for r in visible if r['state']=='active']
     unresolved=[r for r in visible if r['state'] in ('open','unknown','elapsed')]
@@ -88,7 +110,7 @@ def inspect(rows, at, *, use_headers=True):
     for row in applicable:
         targets[row['lift']].append(row)
     for row in applicable:
-        for ref in instructions(row,use_headers):
+        for ref in (reader or instructions)(row, use_headers):
             if ref['to']==row['lift']: continue
             arc={**ref,'from':row['lift'],'source':row['id']}
             refs.append(arc)

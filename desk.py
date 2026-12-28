@@ -158,9 +158,9 @@ def search(db, station, result):
     db.execute('INSERT OR IGNORE INTO retrieval VALUES (?,?,?,?)',(mode,station,key,json.dumps(hits)))
     return hits,'connected'
 
-def review(connection, station, at, remote=True):
+def review(connection, station, at, remote=True, reader=None):
     rows=[r for r in ADVISORIES if r['station']==station]
-    result=engine.inspect(rows,at)
+    result=engine.inspect(rows,at,reader=reader)
     notes=[r for r in DRAFTS if r['station']==station]
     hits,mode=search(connection,station,result) if remote else ([], 'local')
     annotated=engine.annotate(result,station,notes,hits)
@@ -179,6 +179,7 @@ def review(connection, station, at, remote=True):
 
 class Desk:
     def __init__(self, path):
+        self.reader=engine.InstructionCache()
         self.path=Path(path)
         self.path.parent.mkdir(parents=True,exist_ok=True)
         with closing(self.connect()) as db:
@@ -196,7 +197,7 @@ class Desk:
             history=[]
             for i,at in enumerate(times[:step+1]):
                 # Local checks on every earlier event; use connector for the selected observation.
-                state=review(db,station,at,remote=i==step)
+                state=review(db,station,at,remote=i==step,reader=self.reader)
                 history.append(dict(at=at,title=state['title'],status=state['status']))
             if decision is not None:
                 if decision.get('version')!=state['version'] or type(decision.get('checked')) is not bool:
