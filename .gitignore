@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.env*
+*.db*
+*.sqlite*
+*.parquet
+.state/
+node_modules/
+artifacts/
+*.log
+*.key
+*.pem
