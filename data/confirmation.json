@@ -1,0 +1,3124 @@
+[
+  {
+    "id": "Y23-01",
+    "at": 1673525372,
+    "rows": [
+      {
+        "id": "481144",
+        "modified": 1673517931,
+        "lift": "966",
+        "header": "Maverick Elevator 966 (Platform to Lewis Courtyard) unavailable due to maintenance",
+        "text": "To exit, use Maverick Elevator 965 located at the opposite end of the platform to access Maverick Sq. To board, travel northeast along the pedestrian mall towards Maverick Sq, then cross Sumner St to the main Maverick entrance and use Maverick Elevator 965.",
+        "start": 1673517931,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "481144",
+        "modified": 1673517975,
+        "lift": "966",
+        "header": "Maverick Elevator 966 (Platform to Lewis Courtyard) unavailable due to maintenance",
+        "text": "To exit, use Maverick Elevator 965 located at the opposite end of the platform to access Maverick Sq. To board, travel northeast along the pedestrian mall towards Maverick Sq, then cross Sumner St to the main Maverick entrance and use Maverick Elevator 965.",
+        "start": 1673517931,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "481150",
+        "modified": 1673522132,
+        "lift": "965",
+        "header": "Maverick Elevator 965 (Platform to Maverick Square, busway) unavailable due to maintenance",
+        "text": "To exit, use Maverick Elevator 966 located at the opposite end of the platform to access the Lewis Courtyard lobby. To board, cross Sumner St and continue traveling southwest along the pedestrian mall to the Maverick Lewis Courtyard entrance and use Maverick Elevator 966.",
+        "start": 1673522132,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "481150",
+        "modified": 1673522177,
+        "lift": "965",
+        "header": "Maverick Elevator 965 (Platform to Maverick Square, busway) unavailable due to maintenance",
+        "text": "To exit, use Maverick Elevator 966 located at the opposite end of the platform to access the Lewis Courtyard lobby. To board, cross Sumner St and continue traveling southwest along the pedestrian mall to the Maverick Lewis Courtyard entrance and use Maverick Elevator 966.",
+        "start": 1673522132,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "481150",
+        "modified": 1673525372,
+        "lift": "965",
+        "header": "Maverick Elevator 965 (Platform to Maverick Square, busway) unavailable due to maintenance",
+        "text": "To exit, use Maverick Elevator 966 located at the opposite end of the platform to access the Lewis Courtyard lobby. To board, cross Sumner St and continue traveling southwest along the pedestrian mall to the Maverick Lewis Courtyard entrance and use Maverick Elevator 966.",
+        "start": null,
+        "end": null,
+        "closed": 1673525372,
+        "certainty": "KNOWN"
+      }
+    ],
+    "expected": [],
+    "reason": "Maverick 965 has just closed. Similar wording in earlier revisions cannot establish overlap."
+  },
+  {
+    "id": "Y23-02",
+    "at": 1674177330,
+    "rows": [
+      {
+        "id": "481283",
+        "modified": 1673608772,
+        "lift": "987",
+        "header": "Porter Elevator 987 (Red Line platforms to lobby) unavailable due to maintenance",
+        "text": "Please use nearby Porter Elevator 983 to access the Red Line platforms or lobby.",
+        "start": 1673608772,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "481283",
+        "modified": 1673608817,
+        "lift": "987",
+        "header": "Porter Elevator 987 (Red Line platforms to lobby) unavailable due to maintenance",
+        "text": "Please use nearby Porter Elevator 983 to access the Red Line platforms or lobby.",
+        "start": 1673608772,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "481283",
+        "modified": 1674177297,
+        "lift": "987",
+        "header": "Porter Elevator 987 (Red Line platforms to lobby) unavailable due to maintenance",
+        "text": "For continued service, find station personnel or use a station call box to request the shuttle bus to Davis.",
+        "start": 1673608740,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "482099",
+        "modified": 1674174331,
+        "lift": "983",
+        "header": "Porter Elevator 983 (Red Line platforms to lobby) unavailable due to maintenance",
+        "text": "Please use nearby Porter Elevator 987 to access the Red Line platforms or lobby.",
+        "start": 1674174331,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "482099",
+        "modified": 1674174376,
+        "lift": "983",
+        "header": "Porter Elevator 983 (Red Line platforms to lobby) unavailable due to maintenance",
+        "text": "Please use nearby Porter Elevator 987 to access the Red Line platforms or lobby.",
+        "start": 1674174331,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "482099",
+        "modified": 1674177330,
+        "lift": "983",
+        "header": "Porter Elevator 983 (Red Line platforms to lobby) unavailable due to maintenance",
+        "text": "For continued service, find station personnel or use a station call box to request the shuttle bus to Davis.",
+        "start": 1674174300,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [],
+    "reason": "Both earlier directions have been superseded by requests for a Davis shuttle."
+  },
+  {
+    "id": "Y23-03",
+    "at": 1675527821,
+    "rows": [
+      {
+        "id": "484158",
+        "modified": 1675481731,
+        "lift": "840",
+        "header": "Sullivan Square Elevator 840 (Center platform to lobby) unavailable due to maintenance",
+        "text": "To exit when traveling on a Forest Hills-bound train, exit onto the center platform and wait for an Oak Grove train to arrive. When the train arrives, cross through the train over to the opposite platform and use Sullivan Elevator 881. To exit the train when traveling on an Oak Grove-bound train, exit the right side of the train onto the Oak Grove platform and use Sullivan Elevator 881. To board a Forest Hills-bound train, use Sullivan Elevator 881 to access the Oak Grove platform, then wait for an Oak Grove-bound train to arrive. When the train arrives, cross through the train over to the center platform.",
+        "start": 1675481731,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "484158",
+        "modified": 1675481776,
+        "lift": "840",
+        "header": "Sullivan Square Elevator 840 (Center platform to lobby) unavailable due to maintenance",
+        "text": "To exit when traveling on a Forest Hills-bound train, exit onto the center platform and wait for an Oak Grove train to arrive. When the train arrives, cross through the train over to the opposite platform and use Sullivan Elevator 881. To exit the train when traveling on an Oak Grove-bound train, exit the right side of the train onto the Oak Grove platform and use Sullivan Elevator 881. To board a Forest Hills-bound train, use Sullivan Elevator 881 to access the Oak Grove platform, then wait for an Oak Grove-bound train to arrive. When the train arrives, cross through the train over to the center platform.",
+        "start": 1675481731,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "484158",
+        "modified": 1675527821,
+        "lift": "840",
+        "header": "Sullivan Square Elevator 840 (Center platform to lobby) unavailable due to maintenance",
+        "text": "To exit, exit the train at Community College and find station personnel or use a station call box to request the shuttle bus to Sullivan Sq. To board, find station personnel or use a station call box to request the shuttle bus to Community. ",
+        "start": 1675481700,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "484289",
+        "modified": 1675526251,
+        "lift": "881",
+        "header": "Sullivan Square Elevator 881 (Oak Grove platform to lobby) unavailable due to maintenance",
+        "text": "To exit, exit the left side of the train onto the center platform and use Sullivan Elevator 840. To board, use Sullivan Elevator 840 to access the center platform.",
+        "start": 1675526251,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "484289",
+        "modified": 1675526296,
+        "lift": "881",
+        "header": "Sullivan Square Elevator 881 (Oak Grove platform to lobby) unavailable due to maintenance",
+        "text": "To exit, exit the left side of the train onto the center platform and use Sullivan Elevator 840. To board, use Sullivan Elevator 840 to access the center platform.",
+        "start": 1675526251,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [
+      [
+        "881",
+        "840"
+      ]
+    ],
+    "reason": "The 881 instructions use 840 for boarding and exit. The 840 instructions request a shuttle."
+  },
+  {
+    "id": "Y23-04",
+    "at": 1675599118,
+    "rows": [
+      {
+        "id": "484450",
+        "modified": 1675599099,
+        "lift": "864",
+        "header": "Wellington Elevator 864 (Oak Grove platform to lobby) unavailable due to maintenance",
+        "text": "To exit, exit the left side of the train onto the center platform and use Wellington Elevator 865. To board, use Wellington Elevator 865 to access the center platform.",
+        "start": 1675599097,
+        "end": 1675606305,
+        "closed": null,
+        "certainty": "ESTIMATED"
+      },
+      {
+        "id": "484451",
+        "modified": 1675599118,
+        "lift": "865",
+        "header": "Wellington Elevator 865 (Forest Hills platform to lobby) unavailable due to maintenance",
+        "text": "To exit when traveling on a Forest Hills-bound train, exit onto the center platform and wait for an Oak Grove train to arrive. When the train arrives, cross through the train over to the opposite platform and use Wellington Elevator 864. To exit the train when traveling on an Oak Grove-bound train, exit the right side of the train onto the Oak Grove platform and use Wellington Elevator 864. To board a Forest Hills-bound train, use Wellington Elevator 864 to access the Oak Grove platform, then wait for an Oak Grove-bound train to arrive. When the train arrives, cross through the train over to the center platform.",
+        "start": 1675599116,
+        "end": 1675606323,
+        "closed": null,
+        "certainty": "ESTIMATED"
+      }
+    ],
+    "expected": [
+      [
+        "864",
+        "865"
+      ],
+      [
+        "865",
+        "864"
+      ]
+    ],
+    "reason": "Both Wellington directions name the other lift. The train crossing does not remove that dependency."
+  },
+  {
+    "id": "Y23-05",
+    "at": 1676668082,
+    "rows": [
+      {
+        "id": "486229",
+        "modified": 1676659772,
+        "lift": "903",
+        "header": "Haymarket Elevator 903 (Oak Grove platform to Congress Street lobby) unavailable due to maintenance",
+        "text": "To exit, take Haymarket Elevator 907 to the Orange Line underpass, then proceed to the end of the hallway and use Haymarket Elevator 906 to access the Green Line platform. At the Green Line platform, turn right and proceed to the lobby and use Haymarket Elevator 908 to access the busway. To board the Orange Line, take Haymarket Elevator 904 to the Forest Hills platform, then proceed to the end of the platform and use Haymarket Elevator 905 to access the Orange Line underpass. At the underpass, use Haymarket Elevator 907 to access the Oak Grove platform.",
+        "start": 1676659772,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "486229",
+        "modified": 1676659816,
+        "lift": "903",
+        "header": "Haymarket Elevator 903 (Oak Grove platform to Congress Street lobby) unavailable due to maintenance",
+        "text": "To exit, take Haymarket Elevator 907 to the Orange Line underpass, then proceed to the end of the hallway and use Haymarket Elevator 906 to access the Green Line platform. At the Green Line platform, turn right and proceed to the lobby and use Haymarket Elevator 908 to access the busway. To board the Orange Line, take Haymarket Elevator 904 to the Forest Hills platform, then proceed to the end of the platform and use Haymarket Elevator 905 to access the Orange Line underpass. At the underpass, use Haymarket Elevator 907 to access the Oak Grove platform.",
+        "start": 1676659772,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "486230",
+        "modified": 1676660877,
+        "lift": "904",
+        "header": "Haymarket Elevator 904 (Forest Hills platform to Congress Street lobby) unavailable",
+        "text": "To exit, take Haymarket Elevator 905 to the Orange Line underpass, then proceed to the end of the hallway and use Haymarket Elevator 906 to access the Green Line platform. At the Green Line platform, turn right and proceed to the lobby and use Haymarket Elevator 908 to access the busway. To board the Orange Line, take Haymarket Elevator 903 to the Oak Grove platform, then proceed to the end of the platform and use Haymarket Elevator 907 to access the Orange Line underpass. At the underpass, use Haymarket Elevator 905 to access the Forest Hills platform.",
+        "start": 1676660872,
+        "end": 1676668082,
+        "closed": null,
+        "certainty": "ESTIMATED"
+      }
+    ],
+    "expected": [],
+    "reason": "The 904 estimate ends at this instant. Neither direction has two applicable notices."
+  },
+  {
+    "id": "Y23-06",
+    "at": 1678992091,
+    "rows": [
+      {
+        "id": "489152",
+        "modified": 1678807171,
+        "lift": "924",
+        "header": "Aquarium Elevator 924 (Wonderland platform to Atlantic Avenue lobby) unavailable due to maintenance",
+        "text": "To exit, use Aquarium Elevator 913 located at the opposite end of the platform to access the State St lobby. To board, cross the Rose Kennedy Greenway, then continue west along State St to the Aquarium State St entrance and use Aquarium Elevator 915.",
+        "start": 1678807171,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "489152",
+        "modified": 1678807215,
+        "lift": "924",
+        "header": "Aquarium Elevator 924 (Wonderland platform to Atlantic Avenue lobby) unavailable due to maintenance",
+        "text": "To exit, use Aquarium Elevator 913 located at the opposite end of the platform to access the State St lobby. To board, cross the Rose Kennedy Greenway, then continue west along State St to the Aquarium State St entrance and use Aquarium Elevator 915.",
+        "start": 1678807171,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "489437",
+        "modified": 1678992091,
+        "lift": "915",
+        "header": "Aquarium Elevator 915 (State Street lobby to street) unavailable due to maintenance",
+        "text": "To exit, use Aquarium Elevator 924 (Wonderland platform) or Aquarium Elevator 923 (Bowdoin platform) located at the opposite end of the platform to access the Atlantic Ave lobby, then use Aquarium Elevator 925 to access Long Wharf.n/To board, travel west along State St towards Long Wharf, then cross the Rose Kennedy Greenway. Continue to the Aquarium Atlantic Ave entrance and use Aquarium Elevator 925 located on the rear side of the station headhouse.",
+        "start": 1678992091,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [
+      [
+        "915",
+        "924"
+      ],
+      [
+        "924",
+        "915"
+      ]
+    ],
+    "reason": "The 915 exit offers 924 or 923. The older 924 boarding instructions direct readers to 915."
+  },
+  {
+    "id": "Y23-07",
+    "at": 1679656891,
+    "rows": [
+      {
+        "id": "490353",
+        "modified": 1679633611,
+        "lift": "898",
+        "header": "North Quincy Elevator 898 (Newport Avenue parking to northern lobby) unavailable due to maintenance",
+        "text": "To exit, use North Quincy Elevator 900 to access the main lobby at West Squantum St. Upon exiting the main lobby, turn right onto West Squantum St, then turn right on the ramp to Newport Ave Extension. Continue for approx. 900 feet to the Newport Ave parking lot entrance. To board, exit the Newport Ave parking lot, turn left and travel approx. 900 ft. along Newport Ave Extension and up the ramp to West Squantum St. At West Squantum St, turn left and continue to the North Quincy main entrance and use North Quincy Elevator 900. See station personnel or use a station call box to request assistance.",
+        "start": 1679633611,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "490353",
+        "modified": 1679633656,
+        "lift": "898",
+        "header": "North Quincy Elevator 898 (Newport Avenue parking to northern lobby) unavailable due to maintenance",
+        "text": "To exit, use North Quincy Elevator 900 to access the main lobby at West Squantum St. Upon exiting the main lobby, turn right onto West Squantum St, then turn right on the ramp to Newport Ave Extension. Continue for approx. 900 feet to the Newport Ave parking lot entrance. To board, exit the Newport Ave parking lot, turn left and travel approx. 900 ft. along Newport Ave Extension and up the ramp to West Squantum St. At West Squantum St, turn left and continue to the North Quincy main entrance and use North Quincy Elevator 900. See station personnel or use a station call box to request assistance.",
+        "start": 1679633611,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "490355",
+        "modified": 1679639611,
+        "lift": "900",
+        "header": "North Quincy Elevator 900 (Platform to main lobby, busway) unavailable due to maintenance",
+        "text": "If exiting, use North Quincy Elevator 899 to the lobby and North Quincy Elevator 897 (lobby to Hancock Street). If boarding, travel across the parking lot to the north lobby.",
+        "start": 1679639611,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "490355",
+        "modified": 1679639656,
+        "lift": "900",
+        "header": "North Quincy Elevator 900 (Platform to main lobby, busway) unavailable due to maintenance",
+        "text": "If exiting, use North Quincy Elevator 899 to the lobby and North Quincy Elevator 897 (lobby to Hancock Street). If boarding, travel across the parking lot to the north lobby.",
+        "start": 1679639611,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "490355",
+        "modified": 1679656891,
+        "lift": "900",
+        "header": "North Quincy Elevator 900 (Platform to main lobby, busway) unavailable due to maintenance",
+        "text": "If exiting, use North Quincy Elevator 899 to the lobby and North Quincy Elevator 897 (lobby to Hancock Street). If boarding, travel across the parking lot to the north lobby.",
+        "start": null,
+        "end": null,
+        "closed": 1679656891,
+        "certainty": "KNOWN"
+      }
+    ],
+    "expected": [],
+    "reason": "The 900 notice is closed. The 898 description also uses 900 as a distance."
+  },
+  {
+    "id": "Y23-08",
+    "at": 1681292075,
+    "rows": [
+      {
+        "id": "490666",
+        "modified": 1679916451,
+        "lift": "865",
+        "header": "Wellington Elevator 865 (Forest Hills platform to lobby) unavailable due to maintenance",
+        "text": "To exit when traveling on a Forest Hills-bound train, exit onto the center platform and wait for an Oak Grove train to arrive. When the train arrives, cross through the train over to the opposite platform and use Wellington Elevator 864. To exit the train when traveling on an Oak Grove-bound train, exit the right side of the train onto the Oak Grove platform and use Wellington Elevator 864. To board a Forest Hills-bound train, use Wellington Elevator 864 to access the Oak Grove platform, then wait for an Oak Grove-bound train to arrive. When the train arrives, cross through the train over to the center platform.",
+        "start": 1679916451,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "490666",
+        "modified": 1679916496,
+        "lift": "865",
+        "header": "Wellington Elevator 865 (Forest Hills platform to lobby) unavailable due to maintenance",
+        "text": "To exit when traveling on a Forest Hills-bound train, exit onto the center platform and wait for an Oak Grove train to arrive. When the train arrives, cross through the train over to the opposite platform and use Wellington Elevator 864. To exit the train when traveling on an Oak Grove-bound train, exit the right side of the train onto the Oak Grove platform and use Wellington Elevator 864. To board a Forest Hills-bound train, use Wellington Elevator 864 to access the Oak Grove platform, then wait for an Oak Grove-bound train to arrive. When the train arrives, cross through the train over to the center platform.",
+        "start": 1679916451,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "490666",
+        "modified": 1680521296,
+        "lift": "865",
+        "header": "Wellington Elevator 865 (Forest Hills platform to lobby) unavailable due to maintenance",
+        "text": "To exit when traveling on a Forest Hills-bound train, exit onto the center platform and wait for an Oak Grove train to arrive. When the train arrives, cross through the train over to the opposite platform and use Wellington Elevator 864. To exit the train when traveling on an Oak Grove-bound train, exit the right side of the train onto the Oak Grove platform and use Wellington Elevator 864. To board a Forest Hills-bound train, use Wellington Elevator 864 to access the Oak Grove platform, then wait for an Oak Grove-bound train to arrive. When the train arrives, cross through the train over to the center platform.",
+        "start": 1679916451,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "490666",
+        "modified": 1681291866,
+        "lift": "865",
+        "header": "Wellington Elevator 865 (Forest Hills platform to lobby) unavailable due to maintenance",
+        "text": "To exit, continue to Sullivan Square and see station personnel or use a call box to request a shuttle to Wellington. A shuttle will also be available to take boarding passengers to Sullivan Square. ",
+        "start": 1679916420,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "493127",
+        "modified": 1681277251,
+        "lift": "864",
+        "header": "Wellington Elevator 864 (Oak Grove platform to lobby) unavailable due to maintenance",
+        "text": "To exit, exit the left side of the train onto the center platform and use Wellington Elevator 865. To board, use Wellington Elevator 865 to access the center platform.",
+        "start": 1681277251,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "493127",
+        "modified": 1681277296,
+        "lift": "864",
+        "header": "Wellington Elevator 864 (Oak Grove platform to lobby) unavailable due to maintenance",
+        "text": "To exit, exit the left side of the train onto the center platform and use Wellington Elevator 865. To board, use Wellington Elevator 865 to access the center platform.",
+        "start": 1681277251,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "493127",
+        "modified": 1681292075,
+        "lift": "864",
+        "header": "Wellington Elevator 864 (Oak Grove platform to lobby) unavailable due to maintenance",
+        "text": "To exit, leave the train at Sullivan Square and see station personnel or use a call box to request a shuttle to Wellington. A shuttle will also be available to take boarding passengers to Sullivan Square. ",
+        "start": 1681277220,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [],
+    "reason": "The current Wellington instructions in both notices use a shuttle via Sullivan Square."
+  },
+  {
+    "id": "Y23-09",
+    "at": 1681751611,
+    "rows": [
+      {
+        "id": "493962",
+        "modified": 1681751371,
+        "lift": "991",
+        "header": "Lansdowne Elevator 991 (Track 5 (South Station platform) to bridge) unavailable due to maintenance",
+        "text": "",
+        "start": 1681751371,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "493962",
+        "modified": 1681751416,
+        "lift": "991",
+        "header": "Lansdowne Elevator 991 (Track 5 (South Station platform) to bridge) unavailable due to maintenance",
+        "text": "",
+        "start": 1681751371,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "493963",
+        "modified": 1681751611,
+        "lift": "990",
+        "header": "Lansdowne Elevator 990 (Street to Track 5 (South Station platform) and bridge) unavailable due to maintenance",
+        "text": "",
+        "start": 1681751611,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [],
+    "reason": "Neither Lansdowne notice supplies an alternative lift."
+  },
+  {
+    "id": "Y23-10",
+    "at": 1684519891,
+    "rows": [
+      {
+        "id": "499413",
+        "modified": 1684465532,
+        "lift": "853",
+        "header": "Back Bay Elevator 853 (Orange Line platform to lobby) unavailable due to maintenance",
+        "text": "A shuttle bus will be available to transport customers between Back Bay and Massachusetts Avenue. To exit, exit the train at Massachusetts Avenue and find station personnel or use a station call box to request the shuttle bus to Back Bay. To board, find station personnel or use a station call box at Back Bay to request the shuttle bus to Massachusetts Avenue.",
+        "start": 1684465532,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "499413",
+        "modified": 1684465576,
+        "lift": "853",
+        "header": "Back Bay Elevator 853 (Orange Line platform to lobby) unavailable due to maintenance",
+        "text": "A shuttle bus will be available to transport customers between Back Bay and Massachusetts Avenue. To exit, exit the train at Massachusetts Avenue and find station personnel or use a station call box to request the shuttle bus to Back Bay. To board, find station personnel or use a station call box at Back Bay to request the shuttle bus to Massachusetts Avenue.",
+        "start": 1684465532,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "499520",
+        "modified": 1684519891,
+        "lift": "855",
+        "header": "Back Bay Elevator 855 (Commuter Rail tracks 1 and 3 to lobby) unavailable due to maintenance",
+        "text": "To exit, exit the train at Ruggles or Forest Hills, then take an Oak Grove-bound train to Back Bay and use Back Bay Elevator 853. To board the Commuter Rail, use Back Bay Elevator 853 to access the Orange Line platform, then take a Forest Hills-bound train to Ruggles or Forest Hills and transfer to the Commuter Rail. Alternatively, board or exit Commuter Rail trains at South Station. Please see station personnel or a train conductor for assistance. In addition, check the Commuter Rail train schedules for train arrival/departure times at Ruggles and Forest Hills by visiting mbta.com/schedules.",
+        "start": 1684519891,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [
+      [
+        "855",
+        "853"
+      ]
+    ],
+    "reason": "The Commuter Rail instructions name 853 for both boarding and exit despite another station option."
+  },
+  {
+    "id": "Y23-11",
+    "at": 1685097693,
+    "rows": [
+      {
+        "id": "500906",
+        "modified": 1685096971,
+        "lift": "952",
+        "header": "Charles/MGH Elevator 952 (Alewife platform to lobby) unavailable due to maintenance",
+        "text": "To exit, exit the train at Kendall/MIT, then take an Ashmont/Braintree-bound train to Charles/MGH and use Charles/MGH Elevator 951. See station personnel or use a station call box at Kendall/MIT to gain entry at the faregate. To board, take an Ashmont or Braintree-bound train to Park Street, exit onto the center platform, and transfer to an Alewife-bound train.",
+        "start": 1685096971,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "500906",
+        "modified": 1685097015,
+        "lift": "952",
+        "header": "Charles/MGH Elevator 952 (Alewife platform to lobby) unavailable due to maintenance",
+        "text": "To exit, exit the train at Kendall/MIT, then take an Ashmont/Braintree-bound train to Charles/MGH and use Charles/MGH Elevator 951. See station personnel or use a station call box at Kendall/MIT to gain entry at the faregate. To board, take an Ashmont or Braintree-bound train to Park Street, exit onto the center platform, and transfer to an Alewife-bound train.",
+        "start": 1685096971,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "500906",
+        "modified": 1685097693,
+        "lift": "952",
+        "header": "Charles/MGH Elevator 952 (Alewife platform to lobby) unavailable due to maintenance",
+        "text": "Shuttle bus will be staged at Kendall to accommodate passengers requests. \r\n\n",
+        "start": 1685096940,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "500908",
+        "modified": 1685097091,
+        "lift": "951",
+        "header": "Charles/MGH Elevator 951 (Ashmont/Braintree platform to lobby) unavailable due to maintenance",
+        "text": "To exit, exit the train at Park Street onto the center platform, then take to an Alewife-bound train to Charles/MGH and use Charles/MGH Elevator 952. To board, take an Alewife-bound train to Kendall/MIT, then transfer to an Ashmont or Braintree-bound train. See station personnel or use a station call box at Kendall/MIT to gain entry at the faregate.",
+        "start": 1685097091,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "500908",
+        "modified": 1685097135,
+        "lift": "951",
+        "header": "Charles/MGH Elevator 951 (Ashmont/Braintree platform to lobby) unavailable due to maintenance",
+        "text": "To exit, exit the train at Park Street onto the center platform, then take to an Alewife-bound train to Charles/MGH and use Charles/MGH Elevator 952. To board, take an Alewife-bound train to Kendall/MIT, then transfer to an Ashmont or Braintree-bound train. See station personnel or use a station call box at Kendall/MIT to gain entry at the faregate.",
+        "start": 1685097091,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [
+      [
+        "951",
+        "952"
+      ]
+    ],
+    "reason": "The 951 exit depends on 952. The other notice stages a shuttle at Kendall."
+  },
+  {
+    "id": "Y23-12",
+    "at": 1685443051,
+    "rows": [
+      {
+        "id": "501353",
+        "modified": 1685442691,
+        "lift": "848",
+        "header": "Ruggles Elevator 848 (Lobby to lower busway side platform) unavailable due to maintenance",
+        "text": "To exit, use Ruggles Elevator 728 located on the opposite side of the lobby. To board, cross the inner busway lane to the center platform and use Ruggles Elevator 728.",
+        "start": 1685442691,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "501353",
+        "modified": 1685442735,
+        "lift": "848",
+        "header": "Ruggles Elevator 848 (Lobby to lower busway side platform) unavailable due to maintenance",
+        "text": "To exit, use Ruggles Elevator 728 located on the opposite side of the lobby. To board, cross the inner busway lane to the center platform and use Ruggles Elevator 728.",
+        "start": 1685442691,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "501353",
+        "modified": 1685442879,
+        "lift": "848",
+        "header": "Ruggles Elevator 848 (Lobby to lower busway side platform) unavailable due to maintenance",
+        "text": "To exit, exit at Jackson Square and see station personnel or use a call box to request a shuttle to Ruggles. To board see station personnel or use a call box to request shuttle to Jackson Square.",
+        "start": 1685442660,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "501356",
+        "modified": 1685443051,
+        "lift": "728",
+        "header": "Ruggles Elevator 728 (Lobby to lower busway center platform) unavailable due to maintenance",
+        "text": "Please find station personnel or use a station call box or for assistance navigating between the lobby and lower busway.",
+        "start": 1685443051,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [],
+    "reason": "A shuttle revision replaced the reference to 728. The other notice describes requesting assistance."
+  },
+  {
+    "id": "Y23-13",
+    "at": 1685649212,
+    "rows": [
+      {
+        "id": "501993",
+        "modified": 1685649212,
+        "lift": "929",
+        "header": "Lynn Elevator 929 (Street to parking garage) unavailable due to maintenance",
+        "text": "Please nearby Lynn Elevator 930.",
+        "start": 1685649212,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "501994",
+        "modified": 1685649212,
+        "lift": "930",
+        "header": "Lynn Elevator 930 (Street to parking garage) unavailable due to maintenance",
+        "text": "Please nearby Lynn Elevator 929.",
+        "start": 1685649212,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [
+      [
+        "929",
+        "930"
+      ],
+      [
+        "930",
+        "929"
+      ]
+    ],
+    "reason": "Ambiguous shorthand. Each abbreviated request names the nearby counterpart despite the missing verb."
+  },
+  {
+    "id": "Y23-14",
+    "at": 1685921011,
+    "rows": [
+      {
+        "id": "502658",
+        "modified": 1685920891,
+        "lift": "918",
+        "header": "South Station Elevator 918 (Ashmont/Braintree platform to Airport/Design Center/Chelsea platform and lobby) unavailable due to maintenance",
+        "text": "To exit the Red Line, use nearby South Station Elevator 901. To board the Red Line, use South Station Elevator 901 located on the opposide side of the lobby. To board the Silver Line, take Elevator 901 to the Silver Line drop-off platform, then take South Station Elevator 927 to the Alewife platform. At the Alewife platform, use nearby South Station Elevator 919 to access the Airport/Design Center/Chelsea platform.",
+        "start": 1685920891,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "502658",
+        "modified": 1685920936,
+        "lift": "918",
+        "header": "South Station Elevator 918 (Ashmont/Braintree platform to Airport/Design Center/Chelsea platform and lobby) unavailable due to maintenance",
+        "text": "To exit the Red Line, use nearby South Station Elevator 901. To board the Red Line, use South Station Elevator 901 located on the opposide side of the lobby. To board the Silver Line, take Elevator 901 to the Silver Line drop-off platform, then take South Station Elevator 927 to the Alewife platform. At the Alewife platform, use nearby South Station Elevator 919 to access the Airport/Design Center/Chelsea platform.",
+        "start": 1685920891,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "502660",
+        "modified": 1685921011,
+        "lift": "919",
+        "header": "South Station Elevator 919 (Alewife platform to Airport/Design Center/Chelsea platform) unavailable due to maintenance",
+        "text": "To exit the Red Line, take nearby South Station Elevator 927 to the Silver Line drop-off platform, then use South Station Elevator 901 to access the lobby. To board the Red Line, use South Station Elevator 901 located in the lobby, on the paid side of the faregates, to access the Silver Line drop-off platform. At the Silver Line platform, use South Station Elevator 927 to access the Alewife platform.",
+        "start": 1685921011,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [
+      [
+        "918",
+        "919"
+      ]
+    ],
+    "reason": "The 918 Silver Line boarding sequence needs 919. The 919 instructions name 927 and 901."
+  },
+  {
+    "id": "Y23-15",
+    "at": 1687978891,
+    "rows": [
+      {
+        "id": "507198",
+        "modified": 1687958011,
+        "lift": "921",
+        "header": "Prudential Elevator 921 (Lechmere platform to lobby) unavailable due to maintenance",
+        "text": "To exit, exit the train at Copley, then cross Boylston St to the westbound platform. Take a Heath Street-bound train to Prudential and use Prudential Elevator 920. See station personnel at the Copley westbound lobby to gain entry at the faregate. To board, use Prudential Elevator 920 to access the Heath Street platform. Take a Heath Street-bound train to Northeastern, then proceed to the Lechmere platform and transfer to a Lechmere-bound train.",
+        "start": 1687958011,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "507198",
+        "modified": 1687958056,
+        "lift": "921",
+        "header": "Prudential Elevator 921 (Lechmere platform to lobby) unavailable due to maintenance",
+        "text": "To exit, exit the train at Copley, then cross Boylston St to the westbound platform. Take a Heath Street-bound train to Prudential and use Prudential Elevator 920. See station personnel at the Copley westbound lobby to gain entry at the faregate. To board, use Prudential Elevator 920 to access the Heath Street platform. Take a Heath Street-bound train to Northeastern, then proceed to the Lechmere platform and transfer to a Lechmere-bound train.",
+        "start": 1687958011,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "507198",
+        "modified": 1687975411,
+        "lift": "921",
+        "header": "Prudential Elevator 921 (Lechmere platform to lobby) unavailable due to maintenance",
+        "text": "To exit, exit the train at Copley, then cross Boylston St to the westbound platform. Take a Heath Street-bound train to Prudential and use Prudential Elevator 920. See station personnel at the Copley westbound lobby to gain entry at the faregate. To board, use Prudential Elevator 920 to access the Heath Street platform. Take a Heath Street-bound train to Northeastern, then proceed to the Lechmere platform and transfer to a Lechmere-bound train.",
+        "start": null,
+        "end": null,
+        "closed": 1687975411,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "507283",
+        "modified": 1687978891,
+        "lift": "920",
+        "header": "Prudential Elevator 920 (Heath Street platform to lobby) unavailable due to maintenance",
+        "text": "To exit, exit the train at Northeastern and proceed to the Lechmere platform, then take a Lechmere-bound train to Prudential and use Prudential Elevator 921. To board, use Prudential Elevator 921 to access the Lechmere platform. Take a Lechmere-bound train to Copley, then cross Boylston St to the westbound platform and transfer to a Heath Street-bound train. See station personnel at the Copley westbound lobby to gain entry at the faregate.",
+        "start": 1687978891,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [],
+    "reason": "The 921 notice closed before the 920 notice became applicable."
+  },
+  {
+    "id": "Y23-16",
+    "at": 1688742092,
+    "rows": [
+      {
+        "id": "508749",
+        "modified": 1688741972,
+        "lift": "970",
+        "header": "Ashmont Elevator 970 (Ashmont platform to Mattapan Line lobby, busway) unavailable due to maintenance",
+        "text": "To exit the platform, notify a train motorperson or use a station call box to request assistance. Alternatively, travel to the Beale St walkway to access Dorchester Ave, the busway, and Peabody Sq.",
+        "start": 1688741940,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "508749",
+        "modified": 1688742016,
+        "lift": "970",
+        "header": "Ashmont Elevator 970 (Ashmont platform to Mattapan Line lobby, busway) unavailable due to maintenance",
+        "text": "To exit the platform, notify a train motorperson or use a station call box to request assistance. Alternatively, travel to the Beale St walkway to access Dorchester Ave, the busway, and Peabody Sq.",
+        "start": 1688741940,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "508750",
+        "modified": 1688742092,
+        "lift": "969",
+        "header": "Ashmont Elevator 969 (Alewife platform to Mattapan Line lobby) unavailable due to maintenance",
+        "text": "To board, travel along the busway to the Peabody Sq lobby and use Ashmont Elevator 968.",
+        "start": 1688742060,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [],
+    "reason": "One notice asks for assistance and the other relies on a third lift, 968."
+  },
+  {
+    "id": "Y23-17",
+    "at": 1688846852,
+    "rows": [
+      {
+        "id": "508805",
+        "modified": 1688753491,
+        "lift": "814",
+        "header": "Alewife Elevator 814 (Main lobby to street, parking garage) unavailable due to maintenance",
+        "text": "Please use the nearby Alewife Elevator 815.",
+        "start": 1688753460,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "508805",
+        "modified": 1688753535,
+        "lift": "814",
+        "header": "Alewife Elevator 814 (Main lobby to street, parking garage) unavailable due to maintenance",
+        "text": "Please use the nearby Alewife Elevator 815.",
+        "start": 1688753460,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "508950",
+        "modified": 1688846852,
+        "lift": "815",
+        "header": "Alewife Elevator 815 (Main lobby to street, parking garage) unavailable due to maintenance",
+        "text": "Please use the nearby Alewife Elevator 814.",
+        "start": 1688846820,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [
+      [
+        "814",
+        "815"
+      ],
+      [
+        "815",
+        "814"
+      ]
+    ],
+    "reason": "Both Alewife instructions direct readers to the opposing nearby lift."
+  },
+  {
+    "id": "Y23-18",
+    "at": 1689977154,
+    "rows": [
+      {
+        "id": "511708",
+        "modified": 1689971214,
+        "lift": "914",
+        "header": "Aquarium Elevator 914 (Bowdoin platform to State Street lobby) unavailable",
+        "text": "A shuttle bus will be available upon request to transport passengers between Aquarium and State St. Please find station personnel or use a station call box for further assistance.",
+        "start": 1689971160,
+        "end": 1689978422,
+        "closed": null,
+        "certainty": "ESTIMATED"
+      },
+      {
+        "id": "511759",
+        "modified": 1689977154,
+        "lift": "923",
+        "header": "Aquarium Elevator 923 (Bowdoin platform to Atlantic Avenue lobby) unavailable due to maintenance",
+        "text": "To exit, use Aquarium Elevator 914 located at the opposite end of the platform to access the State St lobby. To board, cross the Rose Kennedy Greenway, then continue west along State St to the Aquarium State St entrance and use Aquarium Elevator 915.",
+        "start": 1689977100,
+        "end": 1689984372,
+        "closed": null,
+        "certainty": "ESTIMATED"
+      }
+    ],
+    "expected": [
+      [
+        "923",
+        "914"
+      ]
+    ],
+    "reason": "The 923 exit via 914 conflicts. The current 914 notice describes a shuttle."
+  },
+  {
+    "id": "Y23-19",
+    "at": 1692017461,
+    "rows": [
+      {
+        "id": "515621",
+        "modified": 1691606350,
+        "lift": "918",
+        "header": "South Station Elevator 918 (Ashmont/Braintree platform to Airport/Design Center/Chelsea platform and lobby) unavailable until further notice. ",
+        "text": "To exit the Red Line, use nearby South Station Elevator 901. To board the Red Line, use South Station Elevator 901 located on the opposide side of the lobby. To board the Silver Line, take Elevator 901 to the Silver Line drop-off platform, then take South Station Elevator 927 to the Alewife platform. At the Alewife platform, use nearby South Station Elevator 919 to access the Airport/Design Center/Chelsea platform.",
+        "start": 1691606340,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "516461",
+        "modified": 1692017461,
+        "lift": "927",
+        "header": "South Station Elevator 927 (Alewife platform to Silver Line Drop-off platform) unavailable on Sat Aug 19 due to maintenance",
+        "text": "To exit the Red Line, take nearby South Station Elevator 919 to the Airport/Design Center/Chelsea platform, then use South Station Elevator 918 to access the lobby. To board the Red Line, take South Station Elevator 918 to the Airport/Design Center/Chelsea platform, then use South Station Elevator 919 to access the Alewife platform.",
+        "start": 1692433800,
+        "end": 1692513000,
+        "closed": null,
+        "certainty": "KNOWN"
+      }
+    ],
+    "expected": [],
+    "reason": "The 927 scheduled closure has yet to begin. The 918 advisory is open-ended."
+  },
+  {
+    "id": "Y23-20",
+    "at": 1693235456,
+    "rows": [
+      {
+        "id": "519269",
+        "modified": 1693235331,
+        "lift": "744",
+        "header": "Oak Grove Elevator 744 (Washington Street to lobby) unavailable",
+        "text": "A shuttle Bus will be available for service to Wellington. Please see Station personnel for assistance.",
+        "start": 1693235280,
+        "end": 1693242578,
+        "closed": null,
+        "certainty": "ESTIMATED"
+      },
+      {
+        "id": "519273",
+        "modified": 1693235456,
+        "lift": "801",
+        "header": "Oak Grove Elevator 801 (Orange Line platform to paid lobby) unavailable",
+        "text": "A shuttle bus will be available for service to Wellington. Please see Station Personnel for assistance.",
+        "start": 1693235400,
+        "end": 1693242698,
+        "closed": null,
+        "certainty": "ESTIMATED"
+      }
+    ],
+    "expected": [],
+    "reason": "Both Oak Grove notices refer to Wellington shuttle assistance."
+  },
+  {
+    "id": "Y23-21",
+    "at": 1694430172,
+    "rows": [
+      {
+        "id": "521865",
+        "modified": 1694430137,
+        "lift": "808",
+        "header": "Park Street Elevator 808 (Red Line center platform to Government Center & North platform, Winter Street Concourse) unavailable from Tue Sep 19 through Fri Oct 13 due to maintenance",
+        "text": "To exit, use Park Street Elevator 979 located on the Red Line center platform to access the Green Line westbound platform. At the Green Line platform, exit through the faregates and use Park Street Elevator 978 to access the Boston Common. To board the Red Line, use Park Street Elevator 978 located on the Boston Common to access the Green Line westbound lobby. At the lobby, enter throught the faregates, turn left, and use Park Street Elevator 979 to access the Red Line center platform.",
+        "start": 1695112200,
+        "end": 1697265000,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "521866",
+        "modified": 1694430172,
+        "lift": "823",
+        "header": "Park Street Elevator 823 (Green Line underpass to Copley & West platform) unavailable through Tue Sep 12 due to maintenance",
+        "text": "To access the westbound platform (to Copley) from the northbound platform (to Government Center), proceed to the Winter St concourse and take Park Street Elevator 808 to the Red Line center platform, then use Park Street Elevator 979. To access the northbound platform (to Government Center) from the westbound platform (to Copley), proceed to the end of the platform and take Park Street Elevator 979 to the Red Line center platform. At the Red Line platform, proceed to the end of the platform and use Park Street Elevator 808 to access Winter St concourse and Green Line northbound platform.",
+        "start": 1694430120,
+        "end": 1694586600,
+        "closed": null,
+        "certainty": "KNOWN"
+      }
+    ],
+    "expected": [],
+    "reason": "The 823 transfer uses 808, whose window starts after the 823 window ends."
+  },
+  {
+    "id": "Y23-22",
+    "at": 1694766600,
+    "rows": [
+      {
+        "id": "522254",
+        "modified": 1694526953,
+        "lift": "770",
+        "header": "Medford/Tufts Elevator 770 (Platform to lobby) unavailable on Fri Sep 15 for approximately one hour due to maintenance. Elevator 772 will be available during this outage as an alternate. ",
+        "text": "Please use nearby Medford/Tufts Elevator 772.",
+        "start": 1694766600,
+        "end": 1694845800,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "522254",
+        "modified": 1694593817,
+        "lift": "770",
+        "header": "Medford/Tufts Elevator 770 (Platform to lobby) unavailable on Fri Sep 15 for approximately one hour due to maintenance. Elevator 772 will be available during this outage as an alternate. ",
+        "text": "Please use nearby Medford/Tufts Elevator 772.",
+        "start": 1694766600,
+        "end": 1694845800,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "522254",
+        "modified": 1694593877,
+        "lift": "770",
+        "header": "Medford/Tufts Elevator 770 (Platform to lobby) unavailable on Fri Sep 15 for approximately one hour due to maintenance. Elevator 772 will be available during this outage as an alternate. ",
+        "text": "Please use nearby Medford/Tufts Elevator 772.",
+        "start": 1694766600,
+        "end": 1694845800,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "522254",
+        "modified": 1694664018,
+        "lift": "770",
+        "header": "Medford/Tufts Elevator 770 (Platform to lobby) unavailable on Fri Sep 15 for approximately one hour due to maintenance. Elevator 772 will be available during this outage as an alternate. ",
+        "text": "Please use nearby Medford/Tufts Elevator 772.",
+        "start": 1694766600,
+        "end": 1694845800,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "522254",
+        "modified": 1694680217,
+        "lift": "770",
+        "header": "Medford/Tufts Elevator 770 (Platform to lobby) unavailable on Fri Sep 15 for approximately one hour due to maintenance. Elevator 772 will be available during this outage as an alternate. ",
+        "text": "Please use nearby Medford/Tufts Elevator 772.",
+        "start": 1694766600,
+        "end": 1694845800,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "522254",
+        "modified": 1694680277,
+        "lift": "770",
+        "header": "Medford/Tufts Elevator 770 (Platform to lobby) unavailable on Fri Sep 15 for approximately one hour due to maintenance. Elevator 772 will be available during this outage as an alternate. ",
+        "text": "Please use nearby Medford/Tufts Elevator 772.",
+        "start": 1694766600,
+        "end": 1694845800,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "522254",
+        "modified": 1694750417,
+        "lift": "770",
+        "header": "Medford/Tufts Elevator 770 (Platform to lobby) unavailable on Fri Sep 15 for approximately one hour due to maintenance. Elevator 772 will be available during this outage as an alternate. ",
+        "text": "Please use nearby Medford/Tufts Elevator 772.",
+        "start": 1694766600,
+        "end": 1694845800,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "522254",
+        "modified": 1694764819,
+        "lift": "770",
+        "header": "Medford/Tufts Elevator 770 (Platform to lobby) unavailable on Fri Sep 15 for approximately one hour due to maintenance. Elevator 772 will be available during this outage as an alternate. ",
+        "text": "Please use nearby Medford/Tufts Elevator 772.",
+        "start": 1694766600,
+        "end": 1694845800,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "522255",
+        "modified": 1694527072,
+        "lift": "772",
+        "header": "Medford/Tufts Elevator 772 (Platform to lobby) unavailable on Fri Sep 15 for approximately one hour due to maintenance. Elevator 770 will be available during this outage as an alternate.",
+        "text": "Please use nearby Medford/Tufts Elevator 770.",
+        "start": 1694766600,
+        "end": 1694845800,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "522255",
+        "modified": 1694593816,
+        "lift": "772",
+        "header": "Medford/Tufts Elevator 772 (Platform to lobby) unavailable on Fri Sep 15 for approximately one hour due to maintenance. Elevator 770 will be available during this outage as an alternate.",
+        "text": "Please use nearby Medford/Tufts Elevator 770.",
+        "start": 1694766600,
+        "end": 1694845800,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "522255",
+        "modified": 1694593876,
+        "lift": "772",
+        "header": "Medford/Tufts Elevator 772 (Platform to lobby) unavailable on Fri Sep 15 for approximately one hour due to maintenance. Elevator 770 will be available during this outage as an alternate.",
+        "text": "Please use nearby Medford/Tufts Elevator 770.",
+        "start": 1694766600,
+        "end": 1694845800,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "522255",
+        "modified": 1694664017,
+        "lift": "772",
+        "header": "Medford/Tufts Elevator 772 (Platform to lobby) unavailable on Fri Sep 15 for approximately one hour due to maintenance. Elevator 770 will be available during this outage as an alternate.",
+        "text": "Please use nearby Medford/Tufts Elevator 770.",
+        "start": 1694766600,
+        "end": 1694845800,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "522255",
+        "modified": 1694680217,
+        "lift": "772",
+        "header": "Medford/Tufts Elevator 772 (Platform to lobby) unavailable on Fri Sep 15 for approximately one hour due to maintenance. Elevator 770 will be available during this outage as an alternate.",
+        "text": "Please use nearby Medford/Tufts Elevator 770.",
+        "start": 1694766600,
+        "end": 1694845800,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "522255",
+        "modified": 1694680277,
+        "lift": "772",
+        "header": "Medford/Tufts Elevator 772 (Platform to lobby) unavailable on Fri Sep 15 for approximately one hour due to maintenance. Elevator 770 will be available during this outage as an alternate.",
+        "text": "Please use nearby Medford/Tufts Elevator 770.",
+        "start": 1694766600,
+        "end": 1694845800,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "522255",
+        "modified": 1694750417,
+        "lift": "772",
+        "header": "Medford/Tufts Elevator 772 (Platform to lobby) unavailable on Fri Sep 15 for approximately one hour due to maintenance. Elevator 770 will be available during this outage as an alternate.",
+        "text": "Please use nearby Medford/Tufts Elevator 770.",
+        "start": 1694766600,
+        "end": 1694845800,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "522255",
+        "modified": 1694764818,
+        "lift": "772",
+        "header": "Medford/Tufts Elevator 772 (Platform to lobby) unavailable on Fri Sep 15 for approximately one hour due to maintenance. Elevator 770 will be available during this outage as an alternate.",
+        "text": "Please use nearby Medford/Tufts Elevator 770.",
+        "start": 1694766600,
+        "end": 1694845800,
+        "closed": null,
+        "certainty": "KNOWN"
+      }
+    ],
+    "expected": [
+      [
+        "770",
+        "772"
+      ],
+      [
+        "772",
+        "770"
+      ]
+    ],
+    "reason": "At the shared start, both headings and descriptions identify the other elevator as an alternative."
+  },
+  {
+    "id": "Y23-23",
+    "at": 1695646291,
+    "rows": [
+      {
+        "id": "525170",
+        "modified": 1695646291,
+        "lift": "806",
+        "header": "Quincy Adams Elevator 806 (Lobby to parking garage) unavailable due to maintenance",
+        "text": "Please use the nearby Quincy Adams Elevator 807.",
+        "start": 1695646260,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "525171",
+        "modified": 1695646291,
+        "lift": "807",
+        "header": "Quincy Adams Elevator 807 (Lobby to parking garage) unavailable due to maintenance",
+        "text": "Please use the nearby Quincy Adams Elevator 806.",
+        "start": 1695646260,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [
+      [
+        "806",
+        "807"
+      ],
+      [
+        "807",
+        "806"
+      ]
+    ],
+    "reason": "Both Quincy Adams notices direct readers to the opposing garage elevator."
+  },
+  {
+    "id": "Y23-24",
+    "at": 1696159051,
+    "rows": [
+      {
+        "id": "516535",
+        "modified": 1692041175,
+        "lift": "756",
+        "header": "Kendall/MIT Elevator 756 (Ashmont/Braintree platform to Main Street) unavailable. Please use nearby elevator 757.",
+        "text": "Please use nearby Kendall/MIT Elevator 757.",
+        "start": 1692041160,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "516535",
+        "modified": 1692645975,
+        "lift": "756",
+        "header": "Kendall/MIT Elevator 756 (Ashmont/Braintree platform to Main Street) unavailable. Please use nearby elevator 757.",
+        "text": "Please use nearby Kendall/MIT Elevator 757.",
+        "start": 1692041160,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "516535",
+        "modified": 1692789916,
+        "lift": "756",
+        "header": "Kendall/MIT Elevator 756 (Ashmont/Braintree platform to Main Street) unavailable. Please use nearby elevator 757.",
+        "text": "",
+        "start": 1692041160,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "526493",
+        "modified": 1696159051,
+        "lift": "757",
+        "header": "Kendall/MIT Elevator 757 (Ashmont/Braintree platform to Main Street) unavailable due to maintenance",
+        "text": "Please use nearby Kendall/MIT Elevator 756.",
+        "start": 1696159020,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [
+      [
+        "756",
+        "757"
+      ],
+      [
+        "757",
+        "756"
+      ]
+    ],
+    "reason": "The current 756 heading still directs readers to 757 despite an empty description. The 757 description directs readers to 756."
+  },
+  {
+    "id": "Y23-25",
+    "at": 1697617800,
+    "rows": [
+      {
+        "id": "523557",
+        "modified": 1695037614,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1695112216,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1695112276,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1695198617,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1695198677,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1695285016,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1695285076,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1695371417,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1695371477,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1695457816,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1695457876,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1695544215,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1695544275,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1695630616,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1695630676,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1695717016,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1695717076,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1695803416,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1695803476,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1695889816,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1695889876,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1695976215,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1695976275,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1696062616,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1696062675,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1696149015,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1696149075,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1696235417,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1696235477,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1696321816,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1696321876,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1696408217,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1696408277,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1696494617,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1696494677,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1696581026,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1696581083,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1696667423,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1696667486,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1696753823,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1696753883,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1696840226,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1696840283,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1696910417,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1696926620,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1696926686,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1697013018,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1697013083,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Mon Oct 16 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697445000,
+        "end": 1697524200,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1697025526,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Thu Oct 19 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697704200,
+        "end": 1697783400,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1697099417,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Thu Oct 19 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697704200,
+        "end": 1697783400,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1697099477,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Thu Oct 19 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697704200,
+        "end": 1697783400,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1697169617,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Thu Oct 19 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697704200,
+        "end": 1697783400,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1697185817,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Thu Oct 19 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697704200,
+        "end": 1697783400,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1697185877,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Thu Oct 19 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697704200,
+        "end": 1697783400,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1697272216,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Thu Oct 19 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697704200,
+        "end": 1697783400,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1697272276,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Thu Oct 19 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697704200,
+        "end": 1697783400,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1697358616,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Thu Oct 19 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697704200,
+        "end": 1697783400,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1697358676,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Thu Oct 19 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697704200,
+        "end": 1697783400,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1697445015,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Thu Oct 19 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697704200,
+        "end": 1697783400,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1697445075,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Thu Oct 19 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697704200,
+        "end": 1697783400,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1697531415,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Thu Oct 19 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697704200,
+        "end": 1697783400,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1697531475,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Thu Oct 19 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697704200,
+        "end": 1697783400,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523557",
+        "modified": 1697601615,
+        "lift": "954",
+        "header": "Shawmut Elevator 954 (Ashmont platform to lobby) unavailable on Thu Oct 19 due to maintenance",
+        "text": "To exit, exit the train at Ashmont, then take an Alewife-bound train to Shawmut and use Shawmut Elevator 953. To board, use Shawmut Elevator 953 to access the Alewife platform. Take an Alewife-bound train to Fields Corner, then transfer to an Ashmont-bound train.",
+        "start": 1697704200,
+        "end": 1697783400,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1695037668,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1695096017,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1695112217,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1695112277,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1695198617,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1695198677,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1695285016,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1695285076,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1695371417,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1695371477,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1695457816,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1695457876,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1695544217,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1695544277,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1695630617,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1695630677,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1695717016,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1695717076,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1695803416,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1695803476,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1695889816,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1695889876,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1695976217,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1695976277,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1696062617,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1696062676,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1696149017,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1696149077,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1696235417,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1696235477,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1696321817,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1696321877,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1696408217,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1696408277,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1696494617,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1696494677,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1696581028,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1696581084,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1696667424,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1696667487,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1696753824,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1696753884,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1696840226,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1696840283,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1696926620,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1696926686,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1696996817,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1697013018,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1697013084,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Tue Oct 17 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697531400,
+        "end": 1697610600,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1697025485,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Wed Oct 18 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697617800,
+        "end": 1697697000,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1697083217,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Wed Oct 18 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697617800,
+        "end": 1697697000,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1697099417,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Wed Oct 18 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697617800,
+        "end": 1697697000,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1697099477,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Wed Oct 18 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697617800,
+        "end": 1697697000,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1697185817,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Wed Oct 18 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697617800,
+        "end": 1697697000,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1697185877,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Wed Oct 18 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697617800,
+        "end": 1697697000,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1697272217,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Wed Oct 18 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697617800,
+        "end": 1697697000,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1697272276,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Wed Oct 18 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697617800,
+        "end": 1697697000,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1697358617,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Wed Oct 18 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697617800,
+        "end": 1697697000,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1697358677,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Wed Oct 18 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697617800,
+        "end": 1697697000,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1697445016,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Wed Oct 18 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697617800,
+        "end": 1697697000,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1697445076,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Wed Oct 18 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697617800,
+        "end": 1697697000,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1697515217,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Wed Oct 18 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697617800,
+        "end": 1697697000,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1697531416,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Wed Oct 18 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697617800,
+        "end": 1697697000,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1697531476,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Wed Oct 18 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697617800,
+        "end": 1697697000,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1697601618,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Wed Oct 18 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697617800,
+        "end": 1697697000,
+        "closed": null,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "523558",
+        "modified": 1697616015,
+        "lift": "953",
+        "header": "Shawmut Elevator 953 (Alewife platform to lobby) unavailable on Wed Oct 18 due to maintenance",
+        "text": "To exit, exit the train at Fields Corner, then take an Ashmont-bound train to Shawmut and use Shawmut Elevator 954. To board, use Shawmut Elevator 954 to access the Ashmont platform. Take an Ashmont-bound train to Ashmont, then transfer to an Alewife-bound train.",
+        "start": 1697617800,
+        "end": 1697697000,
+        "closed": null,
+        "certainty": "KNOWN"
+      }
+    ],
+    "expected": [],
+    "reason": "Shawmut windows occur on consecutive days. The 954 window has yet to start."
+  },
+  {
+    "id": "Y23-26",
+    "at": 1697853523,
+    "rows": [
+      {
+        "id": "531043",
+        "modified": 1697853124,
+        "lift": "983",
+        "header": "Porter Elevator 983 (Red Line platforms to lobby) unavailable due to maintenance. To exit or board the Red Line, exit the train at Harvard or Davis and use Bus route 77 or 96 for alternate service to Porter Sq.",
+        "text": "Please use nearby Porter Elevator 987 to access the Red Line platforms or lobby.",
+        "start": 1697853120,
+        "end": 1697860332,
+        "closed": null,
+        "certainty": "ESTIMATED"
+      },
+      {
+        "id": "531043",
+        "modified": 1697853523,
+        "lift": "983",
+        "header": "Porter Elevator 983 (Red Line platforms to lobby) unavailable due to maintenance. To exit or board the Red Line, exit the train at Harvard or Davis and use Bus route 77 or 96 for alternate service to Porter Sq.",
+        "text": "",
+        "start": 1697853120,
+        "end": 1697860745,
+        "closed": null,
+        "certainty": "ESTIMATED"
+      },
+      {
+        "id": "531044",
+        "modified": 1697853153,
+        "lift": "987",
+        "header": "Porter Elevator 987 (Red Line platforms to lobby) unavailable due to maintenance. To exit or board the Red Line, exit the train at Harvard or Davis and use Bus route 77 or 96 for alternate service to Porter Sq.",
+        "text": "Please use nearby Porter Elevator 983 to access the Red Line platforms or lobby.",
+        "start": 1697853120,
+        "end": 1697860358,
+        "closed": null,
+        "certainty": "ESTIMATED"
+      }
+    ],
+    "expected": [
+      [
+        "987",
+        "983"
+      ]
+    ],
+    "reason": "The 987 description names 983, even though its heading also offers buses. The 983 description has been cleared."
+  },
+  {
+    "id": "Y23-27",
+    "at": 1699904611,
+    "rows": [
+      {
+        "id": "536138",
+        "modified": 1699904371,
+        "lift": "701",
+        "header": "Wonderland Elevator 701 (Main lobby to garage) unavailable due to maintenance",
+        "text": "Please use nearby Wonderland Elevators 702 or 703.",
+        "start": 1699904340,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "536138",
+        "modified": 1699904415,
+        "lift": "701",
+        "header": "Wonderland Elevator 701 (Main lobby to garage) unavailable due to maintenance",
+        "text": "Please use nearby Wonderland Elevators 702 or 703.",
+        "start": 1699904340,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "536143",
+        "modified": 1699904611,
+        "lift": "703",
+        "header": "Wonderland Elevator 703 (Main lobby to garage) unavailable due to maintenance",
+        "text": "Please use nearby Wonderland Elevators 701 or 702.",
+        "start": 1699904580,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [
+      [
+        "701",
+        "703"
+      ],
+      [
+        "703",
+        "701"
+      ]
+    ],
+    "reason": "Both Wonderland lists contain the opposing lift and also name 702."
+  },
+  {
+    "id": "Y23-28",
+    "at": 1700359172,
+    "rows": [
+      {
+        "id": "537382",
+        "modified": 1700358571,
+        "lift": "713",
+        "header": "Orient Heights Elevator 713 (Bennington Street Busway to unpaid pedestrian bridge) unavailable due to maintenance",
+        "text": "To access the Wonderland platform or Saratoga St busway from the Bennington busway, use Orient Heights Elevator 712 located in the paid area of the Bowdoin platform. To access the Bowdoin platform or Bennington St busway from the Saratoga St busway, use Orient Heights Elevator 714 located in the paid area of the Wonderland platform. See station personnel or use a station call box to gain entry at the faregate.",
+        "start": 1700358540,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "537382",
+        "modified": 1700358616,
+        "lift": "713",
+        "header": "Orient Heights Elevator 713 (Bennington Street Busway to unpaid pedestrian bridge) unavailable due to maintenance",
+        "text": "To access the Wonderland platform or Saratoga St busway from the Bennington busway, use Orient Heights Elevator 712 located in the paid area of the Bowdoin platform. To access the Bowdoin platform or Bennington St busway from the Saratoga St busway, use Orient Heights Elevator 714 located in the paid area of the Wonderland platform. See station personnel or use a station call box to gain entry at the faregate.",
+        "start": 1700358540,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "537382",
+        "modified": 1700359172,
+        "lift": "713",
+        "header": "Orient Heights Elevator 713 (Bennington Street Busway to unpaid pedestrian bridge) unavailable due to maintenance",
+        "text": "To access the Wonderland platform or Saratoga St busway from the Bennington busway, use Orient Heights Elevator 712 located in the paid area of the Bowdoin platform. To access the Bowdoin platform or Bennington St busway from the Saratoga St busway, use Orient Heights Elevator 714 located in the paid area of the Wonderland platform. See station personnel or use a station call box to gain entry at the faregate.",
+        "start": null,
+        "end": null,
+        "closed": 1700359172,
+        "certainty": "KNOWN"
+      },
+      {
+        "id": "537383",
+        "modified": 1700358691,
+        "lift": "714",
+        "header": "Orient Heights Elevator 714 (Wonderland platform to paid pedestrian bridge) unavailable due to maintenance",
+        "text": "To access the Bowdoin platform or Bennington St busway from the Wonderland platform, use Orient Heights Elevator 715 located in the Saratoga St busway. To access the Wonderland platform or Saratoga St busway from the Bowdoin platform, use Orient Heights Elevator 713 located in the Bennington St busway.",
+        "start": 1700358660,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "537383",
+        "modified": 1700358736,
+        "lift": "714",
+        "header": "Orient Heights Elevator 714 (Wonderland platform to paid pedestrian bridge) unavailable due to maintenance",
+        "text": "To access the Bowdoin platform or Bennington St busway from the Wonderland platform, use Orient Heights Elevator 715 located in the Saratoga St busway. To access the Wonderland platform or Saratoga St busway from the Bowdoin platform, use Orient Heights Elevator 713 located in the Bennington St busway.",
+        "start": 1700358660,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [],
+    "reason": "The 713 notice closes at the observation instant. The 714 mention alone is insufficient."
+  },
+  {
+    "id": "Y23-29",
+    "at": 1700571451,
+    "rows": [
+      {
+        "id": "537759",
+        "modified": 1700571331,
+        "lift": "974",
+        "header": "State Elevator 974 (Bowdoin platform to Congress Street, 60 State Street) unavailable due to maintenance",
+        "text": "To exit, travel down the nearby ramp to the Orange Line Oak Grove platform, turn left, then use State Elevator 967 or 802 to access the Wonderland platform. Continue along the Wonderland platform to the 53 State St lobby and use State Elevator 975 to access the street. To board, cross State St, then proceed to the station entrance at 53 State St and use State Elevator 975 to access the Wonderland platform. At the Wonderland platform, turn left and proceed to the end of the platform (follow signs for Orange Line and Government Center/Bowdoin) and use State Elevator 967 or 802 to access the Orange Line Oak Grove platform. At the Oak Grove platform, turn right and travel up the nearby ramp to the Blue Line Bowdoin platform.",
+        "start": 1700571300,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "537759",
+        "modified": 1700571376,
+        "lift": "974",
+        "header": "State Elevator 974 (Bowdoin platform to Congress Street, 60 State Street) unavailable due to maintenance",
+        "text": "To exit, travel down the nearby ramp to the Orange Line Oak Grove platform, turn left, then use State Elevator 967 or 802 to access the Wonderland platform. Continue along the Wonderland platform to the 53 State St lobby and use State Elevator 975 to access the street. To board, cross State St, then proceed to the station entrance at 53 State St and use State Elevator 975 to access the Wonderland platform. At the Wonderland platform, turn left and proceed to the end of the platform (follow signs for Orange Line and Government Center/Bowdoin) and use State Elevator 967 or 802 to access the Orange Line Oak Grove platform. At the Oak Grove platform, turn right and travel up the nearby ramp to the Blue Line Bowdoin platform.",
+        "start": 1700571300,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "537764",
+        "modified": 1700571451,
+        "lift": "975",
+        "header": "State Elevator 975 (Wonderland platform to Congress Street, 53 State Street) unavailable due to maintenance",
+        "text": "To exit, proceed to the end of the platform (follow signs for Orange Line and Government Center/Bowdoin) and use State Elevator 967 or 802 to access the Orange Line Oak Grove platform. At the Oak Grove platform, turn right, travel up the nearby ramp to the Blue Line Bowdoin platform, then proceed to the 60 State St lobby and use State Elevator 974. To board, cross State St, then proceed to the entrance at 60 State St and use State Elevator 974 to access the Bowdoin platform. At the Bowdoin platform, turn right and proceed down the ramp to the Oak Grove platform. At the Oak Grove platform, turn left, then use State Elevator 967 or 802 to access the Wonderland platform.",
+        "start": 1700571420,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [
+      [
+        "974",
+        "975"
+      ],
+      [
+        "975",
+        "974"
+      ]
+    ],
+    "reason": "Both State station approaches depend on the opposing elevator. The separate 967 or 802 options do not remove that step."
+  },
+  {
+    "id": "Y23-30",
+    "at": 1701872418,
+    "rows": [
+      {
+        "id": "540373",
+        "modified": 1701869371,
+        "lift": "963",
+        "header": "Arlington Elevator 963 (Park Street & North platform to lobby) unavailable due to maintenance",
+        "text": "To exit, exit the train at Park Steet and proceed to the westbound platform, then take a westbound train to Arlington and use Arlington Elevator 962. To board, use Arlington Elevator 962 to access the westbound platform. Take a westbound train to Copley, then cross Boylston St to the eastbound platform and transfer to an eastbound train. See station personnel at the Copley eastbound lobby to gain entry at the faregate.",
+        "start": 1701869340,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "540373",
+        "modified": 1701869417,
+        "lift": "963",
+        "header": "Arlington Elevator 963 (Park Street & North platform to lobby) unavailable due to maintenance",
+        "text": "To exit, exit the train at Park Steet and proceed to the westbound platform, then take a westbound train to Arlington and use Arlington Elevator 962. To board, use Arlington Elevator 962 to access the westbound platform. Take a westbound train to Copley, then cross Boylston St to the eastbound platform and transfer to an eastbound train. See station personnel at the Copley eastbound lobby to gain entry at the faregate.",
+        "start": 1701869340,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "540373",
+        "modified": 1701872418,
+        "lift": "963",
+        "header": "Arlington Elevator 963 (Park Street & North platform to lobby) unavailable due to maintenance",
+        "text": "To exit, exit the train at Copley and see station personnel or use a call box to request an accessible shuttle Bus to Arlington. To board, see Station Personnel or use call box at Arlington to request an accessible shuttle Bus to Copley, where you can board any Train.",
+        "start": 1701869340,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "540378",
+        "modified": 1701869611,
+        "lift": "962",
+        "header": "Arlington Elevator 962 (Copley & West platform to lobby) unavailable due to maintenance",
+        "text": "To exit, exit the train at Copley, then cross Boylston St to the eastbound entrance. Proceed to the eastbound platform, then take an eastbound train to Arlington and use Arlington Elevator 963. See station personnel at the Copley eastbound lobby to gain entry at the faregate. To board, use Arlington Elevator 963 to access the eastbound platform. Take an eastbound train to Park Street, then proceed to the westbound platform and transfer to a westbound train.",
+        "start": 1701869580,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "540378",
+        "modified": 1701869656,
+        "lift": "962",
+        "header": "Arlington Elevator 962 (Copley & West platform to lobby) unavailable due to maintenance",
+        "text": "To exit, exit the train at Copley, then cross Boylston St to the eastbound entrance. Proceed to the eastbound platform, then take an eastbound train to Arlington and use Arlington Elevator 963. See station personnel at the Copley eastbound lobby to gain entry at the faregate. To board, use Arlington Elevator 963 to access the eastbound platform. Take an eastbound train to Park Street, then proceed to the westbound platform and transfer to a westbound train.",
+        "start": 1701869580,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [
+      [
+        "962",
+        "963"
+      ]
+    ],
+    "reason": "The 962 directions via the eastbound platform require 963. The reverse notice requests a shuttle."
+  },
+  {
+    "id": "Y23-31",
+    "at": 1701958598,
+    "rows": [
+      {
+        "id": "540576",
+        "modified": 1701951377,
+        "lift": "963",
+        "header": "Arlington Elevator 963 (Park Street & North platform to lobby) unavailable due to maintenance",
+        "text": "To exit, exit the train at Copley and see station personnel or use a call box to request an accessible shuttle Bus to Arlington. To board, see Station Personnel or use call box at Arlington to request an accessible shuttle Bus to Copley, where you can board any Train.",
+        "start": 1701951360,
+        "end": 1701958598,
+        "closed": null,
+        "certainty": "ESTIMATED"
+      },
+      {
+        "id": "540591",
+        "modified": 1701954451,
+        "lift": "962",
+        "header": "Arlington Elevator 962 (Copley & West platform to lobby) unavailable due to maintenance",
+        "text": "To exit, exit the train at Copley, then cross Boylston St to the eastbound entrance. Proceed to the eastbound platform, then take an eastbound train to Arlington and use Arlington Elevator 963. See station personnel at the Copley eastbound lobby to gain entry at the faregate. To board, use Arlington Elevator 963 to access the eastbound platform. Take an eastbound train to Park Street, then proceed to the westbound platform and transfer to a westbound train.",
+        "start": 1701954420,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "540591",
+        "modified": 1701954495,
+        "lift": "962",
+        "header": "Arlington Elevator 962 (Copley & West platform to lobby) unavailable due to maintenance",
+        "text": "To exit, exit the train at Copley, then cross Boylston St to the eastbound entrance. Proceed to the eastbound platform, then take an eastbound train to Arlington and use Arlington Elevator 963. See station personnel at the Copley eastbound lobby to gain entry at the faregate. To board, use Arlington Elevator 963 to access the eastbound platform. Take an eastbound train to Park Street, then proceed to the westbound platform and transfer to a westbound train.",
+        "start": 1701954420,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [],
+    "reason": "The 963 estimate has reached its exclusive end despite the 962 reference."
+  },
+  {
+    "id": "Y23-32",
+    "at": 1702273652,
+    "rows": [
+      {
+        "id": "541284",
+        "modified": 1702262491,
+        "lift": "946",
+        "header": "Savin Hill Elevator 946 (Platform to paid lobby) unavailable due to maintenance",
+        "text": "A shuttle bus will be available to transport customers between Savin Hill and JFK/UMass. To exit, exit the train at JFK/UMass and find station personnel or use a station call box to request the shuttle bus to Savin Hill. To board, find station personnel or use a station call box at Savin Hill to request the shuttle bus to JFK/UMass.",
+        "start": 1702262460,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "541284",
+        "modified": 1702262536,
+        "lift": "946",
+        "header": "Savin Hill Elevator 946 (Platform to paid lobby) unavailable due to maintenance",
+        "text": "A shuttle bus will be available to transport customers between Savin Hill and JFK/UMass. To exit, exit the train at JFK/UMass and find station personnel or use a station call box to request the shuttle bus to Savin Hill. To board, find station personnel or use a station call box at Savin Hill to request the shuttle bus to JFK/UMass.",
+        "start": 1702262460,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      },
+      {
+        "id": "541289",
+        "modified": 1702273652,
+        "lift": "947",
+        "header": "Savin Hill Elevator 947 (Sydney Street to unpaid lobby) unavailable due to maintenance",
+        "text": "To exit, use the main station entrance at Savin Hill Ave. To board, exit the parking lot, turn right and travel up South Sydney St. At Savin Hill Ave, turn right, and travel a short distance to the Savin Hill main entrance. Please see station personnel or use a station call box if you require assistance.",
+        "start": 1702273620,
+        "end": null,
+        "closed": null,
+        "certainty": "UNKNOWN"
+      }
+    ],
+    "expected": [],
+    "reason": "Savin Hill instructions describe a shuttle and a walking route to the main entrance."
+  }
+]

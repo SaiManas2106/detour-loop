@@ -64,9 +64,9 @@ def disposition(row, counts, at):
     return row["state"]
 
 
-def review(rows, at, scope):
+def review(rows, at, scope, *, use_headers=True):
     """Inspect all latest rows before narrowing to an editor's watch."""
-    report = engine.inspect(rows, at)
+    report = engine.inspect(rows, at, use_headers=use_headers)
     notices = report["notices"]
     counts = Counter(n["id"] for n in notices)
     station = re.compile(r"(?<!\w)" + re.escape(scope.get("station", ""))

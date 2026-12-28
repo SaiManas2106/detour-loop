@@ -86,7 +86,19 @@ def has_cycle(pairs):
             if not incoming[node]: ready.append(node)
     return any(incoming.values())
 
-def inspect(rows, at):
+def instructions(row, use_headers=True):
+    """Keep offsets relative to their original field, even on an empty body."""
+    text=row.get('text') or ''
+    if text.strip() or not use_headers:
+        yield from references(text)
+        return
+    title=row.get('header') or ''
+    for ref in references(title):
+        prefix=title[:ref['offset']]
+        if re.search(r'\b(?:use|take|follow|via)\b[^.!?;]*$',prefix,re.I):
+            yield dict(ref,field='header')
+
+def inspect(rows, at, *, use_headers=True):
     visible=snapshot(rows,at)
     active=[r for r in visible if r['state']=='active']
     unresolved=[r for r in visible if r['state'] in ('open','unknown','elapsed')]
@@ -96,7 +108,7 @@ def inspect(rows, at):
     for row in applicable:
         targets[row['lift']].append(row)
     for row in applicable:
-        for ref in references(row.get('text')):
+        for ref in instructions(row,use_headers):
             if ref['to']==row['lift']: continue
             arc={**ref,'from':row['lift'],'source':row['id']}
             refs.append(arc)

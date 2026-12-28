@@ -10,16 +10,20 @@ import sys
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 import pinecone_gateway as gateway
+from retrieval_guard import suggestions
 
 QUERY_HASH='bb6f14341579ae728d89bceb4409ac49fded1436435ef49b28beb1a4b1638802'
 QUERIES=ROOT/'data/editor-queries.json'
 REPORT=ROOT/'data/search-transfer.json'
+HARD=ROOT/'data/editor-challenge.json'
+CHALLENGE=ROOT/'data/search-challenge.json'
+HARD_HASH='a269c452ce7dcdf184e8595a22fc6848e6640af6ab5aea685511ab5127a3e7fb'
 CORPUS='editor-8b93db2db51a52b22b76e6c3b451b8a1d6e7750a37a1aec3e2cac9ad472f5b91'
 METHODS=('bm25','semantic','hybrid')
 
-def questions():
-    raw=QUERIES.read_bytes().replace(b'\r\n',b'\n')
-    if hashlib.sha256(raw).hexdigest()!=QUERY_HASH:
+def questions(hard=False):
+    raw=(HARD if hard else QUERIES).read_bytes().replace(b'\r\n',b'\n')
+    if hashlib.sha256(raw).hexdigest()!=(HARD_HASH if hard else QUERY_HASH):
         raise ValueError('The original questions changed.')
     docs,tag=gateway._corpus()
     rows=json.loads(raw)
@@ -38,7 +42,7 @@ def ranking(hits,method):
         raise ValueError('Incomplete clause ranking.')
     return [doc for _,doc in pairs]
 
-def score(rows,docs,hits):
+def score(rows,docs,hits,hard=False):
     if set(hits)!={q['id'] for q in rows}:
         raise ValueError('Incomplete result set.')
     results=[]
@@ -57,6 +61,7 @@ def score(rows,docs,hits):
     summary={}
     for group in ('answerable','wording','numbered','control'):
         subset=[r for r in results if (r['group']!='control' if group=='answerable' else r['group']==group)]
+        if not subset: continue
         scores={'n':len(subset)}
         for name in METHODS:
             if group=='control':
@@ -66,10 +71,20 @@ def score(rows,docs,hits):
             scores[name]=dict(top1=positions.count(1),top2=sum(p in (1,2) for p in positions),
                               mrr=round(sum(1/p for p in positions if p)/len(positions),4))
         summary[group]=scores
-    return dict(corpus=CORPUS,questions_sha256=QUERY_HASH,summary=summary,results=results,hits=hits)
+    if hard:
+        retained=unsupported=0
+        for q,r in zip(rows,results):
+            selected=suggestions(q['query'],docs,hits[q['id']])
+            r['filtered']=selected
+            retained+=int(any(s['id'] in q['expected'] for s in selected))
+            unsupported+=int(bool(selected) and not q['expected'])
+        summary['filtered']=dict(relevant_top2=retained,unsupported_any=unsupported)
+    return dict(corpus=CORPUS,questions_sha256=HARD_HASH if hard else QUERY_HASH,
+                summary=summary,results=results,hits=hits)
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--hard',action='store_true',help='Use the second, paraphrased challenge')
     mode=parser.add_mutually_exclusive_group()
     mode.add_argument('--live',action='store_true',help='Run the frozen synthetic prompts through a private Sprite')
     mode.add_argument('--lookup',choices=gateway.STATIONS,help='Search a station using a public query on standard input')
@@ -88,14 +103,14 @@ def main():
         for r in found[:2]:
             print(r['id'],docs[r['id']]['text'],r['ranks'])
         return
-    rows,docs=questions()
+    rows,docs=questions(args.hard)
     if args.live:
         # Only send the station and question. Exclude IDs, labels and rationales.
         hits={q['id']:gateway.search(q['query'],q['station']) for q in rows}
-        print(json.dumps(score(rows,docs,hits),indent=2))
+        print(json.dumps(score(rows,docs,hits,args.hard),indent=2))
     else:
-        stored=json.loads(REPORT.read_text(encoding='utf-8-sig'))
-        report=score(rows,docs,stored['hits'])
+        stored=json.loads((CHALLENGE if args.hard else REPORT).read_text(encoding='utf-8-sig'))
+        report=score(rows,docs,stored['hits'],args.hard)
         if report!=stored:
             raise SystemExit('Recorded search results differ from recomputed results.')
         print(json.dumps(report['summary'],indent=2))

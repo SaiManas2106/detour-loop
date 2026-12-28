@@ -44,15 +44,15 @@ def metrics(rows,method):
     return dict(tp=tp,fp=fp,fn=fn,exact=exact,precision=evaluate.ratio(tp,tp+fp),
                 recall=evaluate.ratio(tp,tp+fn),disagreements=disagreements)
 
-def compare(cases):
+def compare(cases, *, use_headers=True):
     details=[]
     for case in cases:
         rows,at=case['rows'],case['at']
         simple=evaluate.baselines(rows,at)
-        result=engine.inspect(rows,at)
+        result=engine.inspect(rows,at,use_headers=use_headers)
         bounded=evaluate.edges(result['conflicts'])
         possible=evaluate.edges(result['possible'])
-        triage=watch.review(rows,at,{'lift':rows[0]['lift']})
+        triage=watch.review(rows,at,{'lift':rows[0]['lift']},use_headers=use_headers)
         states={r['lift']:r['state'] for r in result['notices']}
         target={tuple(e) for e in case['expected']}
         strict={e for e in target if all(states[k]=='active' for k in e)}

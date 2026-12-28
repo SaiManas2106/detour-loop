@@ -14,7 +14,7 @@
   "possible": [
     {
       "to": "918",
-      "use": "access",
+      "use": "exit",
       "offset": 56,
       "length": 3,
       "from": "901",
@@ -23,7 +23,7 @@
     },
     {
       "to": "918",
-      "use": "access",
+      "use": "exit",
       "offset": 283,
       "length": 3,
       "from": "901",
@@ -32,7 +32,7 @@
     },
     {
       "to": "918",
-      "use": "access",
+      "use": "board",
       "offset": 358,
       "length": 3,
       "from": "901",
@@ -41,7 +41,7 @@
     },
     {
       "to": "901",
-      "use": "access",
+      "use": "exit",
       "offset": 56,
       "length": 3,
       "from": "918",
@@ -50,7 +50,7 @@
     },
     {
       "to": "901",
-      "use": "access",
+      "use": "board",
       "offset": 111,
       "length": 3,
       "from": "918",
@@ -59,7 +59,7 @@
     },
     {
       "to": "901",
-      "use": "access",
+      "use": "board",
       "offset": 198,
       "length": 3,
       "from": "918",

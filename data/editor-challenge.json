@@ -1,0 +1,142 @@
+[
+  {
+    "id": "wonderland-height",
+    "station": "wonderland",
+    "query": "What is the maximum vehicle height at the garage entrance?",
+    "expected": [],
+    "reason": "The entrance reminder gives no height limit."
+  },
+  {
+    "id": "wonderland-obstruction",
+    "station": "wonderland",
+    "query": "Find the reminder about leaving the way into the car park unobstructed.",
+    "expected": ["w04"],
+    "reason": "The reminder asks people to keep the garage entrance clear."
+  },
+  {
+    "id": "wonderland-lost-property",
+    "station": "wonderland",
+    "query": "Phone number for reporting a lost bag",
+    "expected": [],
+    "reason": "No draft offers a contact for lost property."
+  },
+  {
+    "id": "wonderland-return-to-car",
+    "station": "wonderland",
+    "query": "Which lift do we recommend for drivers heading back to their parked cars?",
+    "expected": ["w01"],
+    "reason": "Only the garage direction identifies a lift for reaching the parking area."
+  },
+  {
+    "id": "maverick-trackside",
+    "station": "maverick",
+    "query": "Safety reminder about where people shouldn't stand while waiting on the platform",
+    "expected": ["m04"],
+    "reason": "The warning tells people to leave the platform edge clear."
+  },
+  {
+    "id": "maverick-desk-hours",
+    "station": "maverick",
+    "query": "How late is the customer service desk staffed on weekends?",
+    "expected": [],
+    "reason": "The sentence about the service desk says what staff can help with but gives no hours."
+  },
+  {
+    "id": "maverick-ticket-help",
+    "station": "maverick",
+    "query": "Where can riders ask someone about the cost of a ticket?",
+    "expected": ["m06"],
+    "reason": "The service desk is the point of contact for fare questions."
+  },
+  {
+    "id": "maverick-wifi",
+    "station": "maverick",
+    "query": "Instructions for connecting to public Wi-Fi",
+    "expected": [],
+    "reason": "The drafts do not discuss internet access."
+  },
+  {
+    "id": "assembly-pets",
+    "station": "assembly",
+    "query": "Are dogs required to travel in carriers?",
+    "expected": [],
+    "reason": "The bulletin gives no pet policy."
+  },
+  {
+    "id": "assembly-destination-sign",
+    "station": "assembly",
+    "query": "Where should passengers look to confirm where an arriving train is headed?",
+    "expected": ["a02"],
+    "reason": "The instruction directs passengers to the destination on the front of the train."
+  },
+  {
+    "id": "assembly-fare-boundary",
+    "station": "assembly",
+    "query": "Find both sets of entry directions that distinguish which side of the fare gates a rider reaches.",
+    "expected": ["a03", "a04"],
+    "reason": "The boarding and entrance directions distinguish the unpaid lobby from the paid lobby."
+  },
+  {
+    "id": "assembly-reopening",
+    "station": "assembly",
+    "query": "When is the Revolution Drive lift due back in service?",
+    "expected": [],
+    "reason": "The exit directions name this lift without giving any repair date."
+  },
+  {
+    "id": "quincy-payment",
+    "station": "quincy-adams",
+    "query": "Can someone buy a ticket at a kiosk using a card?",
+    "expected": ["q04"],
+    "reason": "The fare machines accept cards."
+  },
+  {
+    "id": "quincy-parking-cost",
+    "station": "quincy-adams",
+    "query": "Daily rate for leaving a car in the parking garage",
+    "expected": [],
+    "reason": "The garage directions give no parking fees."
+  },
+  {
+    "id": "quincy-snow",
+    "station": "quincy-adams",
+    "query": "Who should riders contact about icy sidewalks?",
+    "expected": [],
+    "reason": "No winter maintenance contact appears in the drafts."
+  },
+  {
+    "id": "quincy-buffer",
+    "station": "quincy-adams",
+    "query": "Do we advise people to budget a little longer for their journey?",
+    "expected": ["q02"],
+    "reason": "The trip planning advice asks riders to allow extra time."
+  },
+  {
+    "id": "chinatown-access-width",
+    "station": "chinatown",
+    "query": "How wide are the doors on the Essex Street elevator?",
+    "expected": [],
+    "reason": "The boarding instruction names the elevator but supplies no dimensions."
+  },
+  {
+    "id": "chinatown-change",
+    "station": "chinatown",
+    "query": "Where do we tell passengers to change trains on the way back?",
+    "expected": ["c04"],
+    "reason": "The return transfer is at Tufts Medical Center."
+  },
+  {
+    "id": "chinatown-both-exits",
+    "station": "chinatown",
+    "query": "Pull the directions for getting off the Oak Grove platform and for getting out of Downtown Crossing.",
+    "expected": ["c01", "c03"],
+    "reason": "One direction covers the Downtown Crossing exit and another covers leaving the Oak Grove platform."
+  },
+  {
+    "id": "chinatown-luggage",
+    "station": "chinatown",
+    "query": "Is there a limit on the number of suitcases per passenger?",
+    "expected": [],
+    "reason": "No draft discusses baggage limits."
+  }
+]

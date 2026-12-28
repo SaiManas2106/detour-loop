@@ -1,0 +1,109 @@
+"""Reproduce the local tests, frozen scores and portable replay without cloud access."""
+
+import argparse
+from collections import Counter
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+PYTHON = [sys.executable, "-B"]
+
+
+def report(name):
+    return json.loads((ROOT / "data" / name).read_text(encoding="utf-8-sig"))
+
+
+def summary(task, output):
+    if task == "tests":
+        count = re.search(r"^Ran (\d+) tests? in ", output, re.MULTILINE)
+        skipped = re.search(r"skipped=(\d+)", output)
+        n = int(count[1]) if count else 0
+        ignored = int(skipped[1]) if skipped else 0
+        if n <= ignored or not re.search(r"^OK\b", output, re.MULTILINE):
+            raise ValueError("No completed test suite detected")
+        return f"{n} discovered, {ignored} skipped"
+    if task == "evaluate":
+        saved = report("results.json")
+        return (f"{saved['cases']} archive cases reproduced, "
+                f"{saved['possible_edges']} possible and {saved['confirmed_edges']} bounded references")
+    if task == "retrieve":
+        saved = report("retrieval.json")
+        score = saved["methods"]["id_alias"]
+        return (f"{saved['total']} example drafts, number and place rules found "
+                f"{score['tp']}/{saved['expected']} labeled lines with {score['fp']} extra")
+    if task == "replay":
+        trace = report("sprite-trace.json")
+        counts = Counter(row["connector"] for row in trace)
+        if not (ROOT / "artifacts" / "Detour-Loop.html").stat().st_size:
+            raise ValueError("Empty replay")
+        return (f"{len(trace)} recorded decisions, {counts['connected']} recorded queries, "
+                f"{counts['cached']} cached, {counts['idle']} idle")
+    if task in ("editor_search", "editor_search --hard"):
+        scores = report("search-challenge.json" if task.endswith("--hard")
+                        else "search-transfer.json")["summary"]
+        supported, controls = scores["answerable"], scores["control"]
+        return (f"Recorded hybrid top two found relevant lines on {supported['hybrid']['top2']}/"
+                f"{supported['n']} prompts, suggestions on {controls['hybrid']['any_result']}/"
+                f"{controls['n']} unsupported prompts")
+    if task == "check_lab":
+        rows = [line for line in output.splitlines() if " disagreements " in line]
+        if rows:
+            return ", ".join(f"{key} disagreements {len(json.loads(details))}"
+                             for key, details in (line.split(" disagreements ", 1) for line in rows))
+    lines = output.strip().splitlines()
+    return lines[-1][:180] if lines else "Completed"
+
+
+def main():
+    argparse.ArgumentParser(description=__doc__).parse_args()
+    env = dict(os.environ, DETOUR_PINECONE="", PYTHONDONTWRITEBYTECODE="1",
+               PYTHONIOENCODING="utf-8", PYTHONOPTIMIZE="0")
+    print("Detour Loop | Offline verification | No live provider checks", flush=True)
+    tasks = [
+        ("tests", [*PYTHON, "-m", "unittest", "discover", "-s", "tests"]),
+        ("evaluate", [*PYTHON, "tools/evaluate.py"]),
+        ("retrieve", [*PYTHON, "tools/retrieve.py"]),
+        ("replay", [*PYTHON, "tools/replay.py"]),
+        ("confirm", [*PYTHON, "tools/confirm.py"]),
+    ]
+    node = shutil.which("node")
+    omitted = []
+    for path in ("tools/transfer.py", "tools/editor_search.py", "tools/check_lab.cjs"):
+        if not (ROOT / path).is_file():
+            omitted.append(f"{path} is absent")
+        elif path.endswith(".cjs") and not node:
+            omitted.append(f"{path} requires Node.js")
+        else:
+            runner = [node] if path.endswith(".cjs") else PYTHON
+            tasks.append((Path(path).stem, [*runner, path]))
+            if path == "tools/editor_search.py":
+                tasks.append(("editor_search --hard", [*PYTHON, path, "--hard"]))
+    failures = 0
+    for task, command in tasks:
+        try:
+            result = subprocess.run(command, cwd=ROOT, env=env, stdin=subprocess.DEVNULL,
+                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                                    encoding="utf-8", errors="replace", timeout=180)
+            if result.returncode:
+                tail = "\n".join(result.stdout.strip().splitlines()[-12:])
+                raise ValueError(f"exit {result.returncode}\n{tail[:1600]}")
+            print(f"[PASS] {task} | {summary(task, result.stdout)}", flush=True)
+        except (OSError, ValueError, KeyError, TypeError, subprocess.TimeoutExpired) as error:
+            failures += 1
+            detail = str(error)
+            for path in (str(ROOT), str(Path.home())):
+                detail = detail.replace(path.replace("\\", "\\\\"), ".").replace(path, ".")
+            print(f"[FAIL] {task} | {detail}", flush=True)
+    for reason in omitted:
+        print(f"[SKIP] {reason}")
+    print(f"{len(tasks) - failures} checks passed, {failures} failed, {len(omitted)} optional tools skipped.")
+    return int(bool(failures))
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
