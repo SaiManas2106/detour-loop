@@ -1,0 +1,86 @@
+[
+  {
+    "id": "new21-01",
+    "agency": "DSW21",
+    "station": "Westfalenhallen",
+    "url": "https://dortmund-lebt.de/2026/06/29/verkehrslage-dortmund/",
+    "expected": [],
+    "direction": false,
+    "kind": "archive",
+    "sha256": "a8f5de8bc05a87b99f559fa4563b28611d102d7108928ecc413412f989bd7aa9"
+  },
+  {
+    "id": "new21-02",
+    "agency": "DSW21",
+    "station": "Westfalenhallen",
+    "url": "https://dortmund-lebt.de/2026/06/29/verkehrslage-dortmund/",
+    "expected": [
+      "2"
+    ],
+    "direction": false,
+    "kind": "archive",
+    "sha256": "bc018aec742d266cbd849f2ee2212b3c752a99ea1b523732eb8fcfcc3221bfc1"
+  },
+  {
+    "id": "new21-03",
+    "agency": "DSW21",
+    "station": "Westfalenpark",
+    "url": "https://dortmund-lebt.de/2026/06/29/verkehrslage-dortmund/",
+    "expected": [],
+    "direction": true,
+    "kind": "archive",
+    "sha256": "20128f013006e0a0f99be2bcf2235f04fec9bfa5148284dc8e9e6f6760712075"
+  },
+  {
+    "id": "new21-04",
+    "agency": "DSW21",
+    "station": "Westentor",
+    "url": "https://dortmund-lebt.de/2026/06/29/verkehrslage-dortmund/",
+    "expected": [
+      "1"
+    ],
+    "direction": false,
+    "kind": "archive",
+    "sha256": "9d022bf634b24e5727aca0b48ec0e1bc595bcdfc135a46893c8099a18caae4b7"
+  },
+  {
+    "id": "new21-05",
+    "agency": "HOCHBAHN",
+    "station": "Schlump",
+    "url": "https://www.hochbahn.de/de/presse/pressemitteilungen/neue-aufzuege-fuer-u3-schlump-109244",
+    "expected": [],
+    "direction": false,
+    "kind": "elevator",
+    "sha256": "f2fd94dcaaecf3deb07f98bc6a098d89bcff18daf2e9248a2c9c5af753f30d41"
+  },
+  {
+    "id": "new21-06",
+    "agency": "HOCHBAHN",
+    "station": "Wandsbek Markt",
+    "url": "https://www.hochbahn.de/de/presse/pressemitteilungen/neuer-aufzug-fuer-u1-wandsbek-markt-119166",
+    "expected": [],
+    "direction": false,
+    "kind": "elevator",
+    "sha256": "3e1d565d31806b96cf4458d702b08e7cf303ef1311847b8708ea14dc04b741bb"
+  },
+  {
+    "id": "new21-07",
+    "agency": "City of Nuremberg",
+    "station": "Lorenzkirche",
+    "url": "https://www.nuernberg.de/internet/stadtportal/christkindlesmarkt.html",
+    "expected": [],
+    "direction": true,
+    "kind": "municipal",
+    "sha256": "76735a7fdc387e5231777b896985832ca84aa89ada3666777259a52d60074e91"
+  },
+  {
+    "id": "new21-08",
+    "agency": "WMATA",
+    "station": "Pentagon",
+    "url": "https://www.wmata.com/news/pentagon-station-construction.html",
+    "expected": [],
+    "direction": true,
+    "kind": "entrance",
+    "sha256": "e47d73f712ef95f5b966129118a686bdfc185d7bc3af60d964db5e5891e81c33"
+  }
+]
