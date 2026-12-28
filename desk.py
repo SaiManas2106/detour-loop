@@ -1,0 +1,134 @@
+"""Stateful editorial agent. Archive time and user review time are separate."""
+import hashlib
+import json
+import os
+import re
+import sqlite3
+import time
+from contextlib import closing
+from pathlib import Path
+from threading import Lock
+
+import engine
+import pinecone_gateway as gateway
+
+ROOT = Path(__file__).resolve().parent
+DATA = ROOT / 'data'
+
+def read(name):
+    return json.loads((DATA / name).read_text(encoding="utf-8-sig"))
+
+ADVISORIES = read('advisories.json')
+DRAFTS = read('bulletins.json')
+LOCK = Lock()
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS reviews (
+ station TEXT, rev TEXT, at INTEGER, status TEXT, held TEXT, PRIMARY KEY (station,rev));
+CREATE TABLE IF NOT EXISTS decisions (
+ station TEXT, rev TEXT, checked INTEGER, PRIMARY KEY(station,rev));
+CREATE TABLE IF NOT EXISTS retrieval (
+ mode TEXT, station TEXT, query TEXT, hits TEXT, PRIMARY KEY(mode,station,query));
+"""
+
+def fingerprint(doc):
+    return hashlib.sha256(json.dumps(doc,sort_keys=True).encode()).hexdigest()[:20]
+
+def actions(check):
+    notices=check['notices']
+    if check['status']=='updated':
+        return 'Review the revised wording', 'Both notices now mention a shuttle. Check the quoted update before changing the draft.'
+    if check['status']=='loop':
+        return 'Hold conflicting directions', 'Each notice redirects readers to a lift the other lists as unavailable.'
+    if check['status']=='conflict':
+        return 'Hold the affected instruction', 'The exit advice references a lift in another closure notice. Check the specific leg, including any alternatives.'
+    if check['status']=='unknown':
+        if all(n['state']=='withdrawn' for n in notices):
+            return 'Check for fresh information','These notices have been withdrawn. Withdrawal alone does not establish that service resumed.'
+        return 'Wait for fresh evidence','The available time windows do not support a current conclusion. Keep earlier holds under review.'
+    return 'Verify the fallback', 'The selected notices show no matching conflict at this time. Other sources may be missing.'
+
+def search(db, station, result):
+    mode=os.getenv('DETOUR_PINECONE','')
+    query=engine.query_for(result)
+    if not mode: return [], 'local'
+    if not query: return [], 'idle'
+    key=fingerprint([DRAFTS,query])
+    found=db.execute('SELECT hits FROM retrieval WHERE mode=? AND station=? AND query=?',
+                     (mode,station,key)).fetchone()
+    if found:
+        return json.loads(found[0]),'cached'
+    try:
+        hits=gateway.search(query,station)
+    except gateway.GatewayError:
+        return [],'unavailable'
+    if not hits: return [],'empty'
+    db.execute('INSERT OR IGNORE INTO retrieval VALUES (?,?,?,?)',(mode,station,key,json.dumps(hits)))
+    return hits,'connected'
+
+def review(connection, station, at, remote=True):
+    rows=[r for r in ADVISORIES if r['station']==station]
+    result=engine.inspect(rows,at)
+    notes=[r for r in DRAFTS if r['station']==station]
+    hits,mode=search(connection,station,result) if remote else ([], 'local')
+    annotated=engine.annotate(result,station,notes,hits)
+    holds=[line['id'] for line in annotated if line['action']!='unchanged']
+    key=fingerprint([result,annotated])
+    with connection:
+        connection.execute("INSERT OR IGNORE INTO reviews VALUES(?,?,?,?,?)",
+                           (station,key,at,result['status'],json.dumps(holds)))
+    checked=connection.execute('SELECT checked FROM decisions WHERE station=? AND rev=?',
+                               (station,key)).fetchone()
+    title,why=actions(result)
+    result.update(station=station,drafts=annotated,version=key,checked=bool(checked and checked[0]),
+                  connector=mode,method=os.getenv('DETOUR_PINECONE','') if mode in ('connected','cached') else '',
+                  title=title,why=why)
+    return result
+
+class Desk:
+    def __init__(self, path):
+        self.path=Path(path)
+        self.path.parent.mkdir(parents=True,exist_ok=True)
+        with closing(self.connect()) as db:
+            db.executescript(SCHEMA)
+
+    def connect(self):
+        return sqlite3.connect(self.path,timeout=10)
+
+    def run(self, station, step, decision=None, custom=None):
+        """Advance through unseen observations, returning only information as of this step."""
+        if station not in engine.CASES or type(step) is not int or step not in range(4):
+            raise ValueError('Unknown observation')
+        times=engine.CASES[station]['times']
+        with LOCK, closing(self.connect()) as db:
+            history=[]
+            for i,at in enumerate(times[:step+1]):
+                # Local checks on every earlier event; use connector for the selected observation.
+                state=review(db,station,at,remote=i==step)
+                history.append(dict(at=at,title=state['title'],status=state['status']))
+            if decision is not None:
+                if decision.get('version')!=state['version'] or type(decision.get('checked')) is not bool:
+                    raise ValueError('The source has changed. Check it again.')
+                with db:
+                    db.execute('INSERT OR REPLACE INTO decisions VALUES(?,?,?)',
+                               (station,state['version'],int(decision['checked'])))
+                state['checked']=decision['checked']
+            if custom is not None:
+                if not isinstance(custom,str) or not custom.strip() or len(custom)>1600:
+                    raise ValueError('Enter up to 1,600 characters.')
+                lines=[{'id':str(i),'text':s.strip()} for i,s in enumerate(
+                    re.split(r'(?<=[.!?])\s+|\n+',custom.strip())) if s.strip()]
+                state['custom']=engine.annotate(state,station,lines)
+            state.update(step=step,events=history)
+            return state
+
+    def batch(self):
+        """Replay a watchlist in order. Never mix live status into historical notices."""
+        for station,case in engine.CASES.items():
+            previous=None
+            for i in range(len(case['times'])):
+                item=self.run(station,i)
+                yield dict(station=station,at=item['at'],previous=previous,status=item['status'],
+                           connector=item['connector'],version=item['version'],
+                           held=[l['id'] for l in item['drafts'] if l['action']!='unchanged'],
+                           references=sorted({(e['from'],e['to']) for e in item['conflicts']}))
+                previous=item['status']

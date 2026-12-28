@@ -1,0 +1,86 @@
+"""Private single-editor desk. Python 3.11+, no third-party runtime packages."""
+from argparse import ArgumentParser
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+import json
+import os
+from urllib.parse import urlsplit
+from desk import Desk,ROOT,DATA,read
+from engine import CASES
+
+ASSETS={'/':('index.html','text/html'),'/desk.css':('desk.css','text/css'),
+        '/desk.js':('desk.js','text/javascript'),'/mark.svg':('mark.svg','image/svg+xml')}
+
+class Handler(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass  # Don't put queries, user copy or headers into logs.
+
+    def setup(self):
+        super().setup()
+        self.connection.settimeout(12)
+
+    def send(self,body,mime='application/json',code=200):
+        if not isinstance(body,bytes):
+            body=json.dumps(body,ensure_ascii=True).encode()
+        self.send_response(code)
+        self.send_header('Content-Type',mime+'; charset=utf-8')
+        self.send_header('Content-Length',str(len(body)))
+        self.send_header('Cache-Control','no-store')
+        self.send_header('X-Content-Type-Options','nosniff')
+        self.send_header('Referrer-Policy','no-referrer')
+        self.send_header('Content-Security-Policy',"default-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        path=urlsplit(self.path).path
+        if path in ASSETS:
+            name,mime=ASSETS[path]
+            return self.send((ROOT/'web'/name).read_bytes(),mime)
+        if path=='/api/cases': return self.send(CASES)
+        if path=='/api/research':
+            return self.send({key: read(key+'.json') for key in ('results','incidence','retrieval')
+                              if (DATA/(key+'.json')).is_file()})
+        return self.send({'error':'Not found'},code=404)
+
+    def do_POST(self):
+        if self.path!='/api/review':
+            return self.send({'error':'Not found'},code=404)
+        origin=self.headers.get('Origin')
+        if origin and urlsplit(origin).netloc!=self.headers.get('Host'):
+            return self.send({'error':'Same origin required'},code=403)
+        if self.headers.get_content_type()!='application/json' or self.headers.get('X-Desk')!='1':
+            return self.send({'error':'Invalid request'},code=400)
+        try:
+            n=int(self.headers.get('Content-Length','0'))
+            if not 0<n<=10000: raise ValueError()
+            data=json.loads(self.rfile.read(n))
+            if not isinstance(data,dict) or not isinstance(data.get('decision',{}),dict):
+                raise ValueError()
+            state=self.server.desk.run(**data)
+        except (ValueError,TypeError,KeyError,RecursionError):
+            return self.send({'error':'Invalid or stale review. Reload the selected event.'},code=400)
+        except Exception:
+            return self.send({'error':'Review unavailable. Hold the draft for manual verification.'},code=503)
+        self.send(state)
+
+def main():
+    parser=ArgumentParser(description=__doc__)
+    parser.add_argument('--port',default=8765,type=int)
+    parser.add_argument('--sprite',action='store_true',help='Bind on a private Sprite only')
+    parser.add_argument('--batch',action='store_true',help='Run the entire historical watchlist once')
+    parser.add_argument('--state',default=ROOT/'.state'/'desk.sqlite')
+    args=parser.parse_args()
+    desk=Desk(args.state)
+    if args.batch:
+        for report in desk.batch(): print(json.dumps(report))
+        return
+    address='0.0.0.0' if args.sprite else '127.0.0.1'
+    if args.sprite and not os.getenv('DETOUR_PINECONE'):
+        parser.error('Configure the private connector before running in Sprite mode.')
+    with ThreadingHTTPServer((address,args.port),Handler) as server:
+        server.desk=desk
+        print(f'Detour Loop running at http://{address}:{server.server_port}',flush=True)
+        try: server.serve_forever()
+        except KeyboardInterrupt: pass
+
+if __name__=='__main__': main()
