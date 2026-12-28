@@ -31,12 +31,12 @@ def metrics(examples):
                 recall=round(correct/(correct+missed),5) if correct+missed else None)
 
 
-def score(rows):
+def score(rows, *, preserve_times=True):
     results = []
     for r in rows:
         t = r["text"]
         before = notice_reader.predict(t, BASE)
-        after = context_reader.predict(t, LATEST)
+        after = context_reader.predict(t, LATEST, preserve_times=preserve_times)
         expected = set(r["expected"])
         if (set(before["model"]) & expected) - set(after["model"]):
             raise ValueError(f"Lost a previously correct link in {r['id']}")
@@ -79,7 +79,7 @@ def known():
     return result
 
 
-def source_check(name):
+def source_check(name, *, preserve_times=False):
     labels = read(name)
     local = json.loads((ROOT / "artifacts" / (name+".json")).read_bytes())
     for r, entry in zip(local, labels, strict=True):
@@ -87,7 +87,7 @@ def source_check(name):
         digest = hashlib.sha256(item.pop("text").encode()).hexdigest()
         if dict(item, sha256=digest) != entry:
             raise ValueError("Unexpected input")
-    return score(local)
+    return score(local, preserve_times=preserve_times)
 
 
 def validate(name, rows):
@@ -121,6 +121,13 @@ def main():
         saved = read(name+"-scores")
         if args.captures and source_check(name) != saved["rows"]:
             raise ValueError("Model outputs changed")
+        if args.captures:
+            # One dated highlight was truncated at 9.30 on the first reading.
+            # The complete condition is at 142:287. No ID or decision may drift.
+            revised = [dict(r, spans=[[142, 287]]) if r["id"] == "new21-07" else r
+                       for r in saved["rows"]]
+            if source_check(name, preserve_times=True) != revised:
+                raise ValueError("Unexpected change to a reviewed passage")
         if saved["metrics"] != validate(name, saved["rows"]):
             raise ValueError("Recorded totals changed")
         print(name, saved["metrics"]["descriptive"], [r["id"] for r in saved["metrics"]["errors"]])

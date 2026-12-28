@@ -51,10 +51,16 @@ def features(text, m):
     return f
 
 
-def descriptions(text, spans):
+CLOCK = re.compile(r"(?<!\d)(?:[01]?\d|2[0-3])\.[0-5]\d(?!\d)")
+
+
+def descriptions(text, spans, *, preserve_times=True):
     """Offer one source excerpt per relevant clause. Offsets are Unicode code points."""
     out = []
-    for line in re.finditer(r"[^.!?;\n]+", text):
+    # A full stop inside a clock time can otherwise hide a condition or veto.
+    # Split on a same-length copy. Always return offsets into the original.
+    clauses = CLOCK.sub(lambda m: m[0].replace(".", ":"), text) if preserve_times else text
+    for line in re.finditer(r"[^.!?;\n]+", clauses):
         fragment = line[0].strip()
         if not EQUIPMENT.search(fragment) or not DIRECTION.search(fragment) or NEGATIVE.search(fragment):
             continue
@@ -65,7 +71,7 @@ def descriptions(text, spans):
     return out
 
 
-def predict(text, weights):
+def predict(text, weights, *, preserve_times=True):
     warnings, unavailable, seen = [], {}, set()
 
     def eligible(source):
@@ -97,7 +103,7 @@ def predict(text, weights):
                                                    recommendation_span=data["evidence"][key]))
             item["affected_spans"] += [s for s in spans if s not in item["affected_spans"]]
     data.update(warnings=warnings, conflicts=list(conflicts.values()),
-                description_spans=descriptions(text, seen))
+                description_spans=descriptions(text, seen, preserve_times=preserve_times))
     return data
 
 

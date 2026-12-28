@@ -131,6 +131,8 @@ const assert=require('node:assert/strict');
    assert.match(await p.innerText('#noticeResult'),/Check which lift this means/);
    assert.equal(await p.locator('#noticeResult .location').innerText(),'Use the other lift near platform 1');
    assert.equal(await p.locator('#noticeResult .suggested').count(),0);
+   await p.selectOption('#noticeChoice','6');
+   assert.equal(await p.locator('#noticeResult .location').innerText(),'Only between 9.30 and 17.00, use the lift inside the market');
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),p.viewportSize().width);
    await p.locator('#noticeCheck summary').click();
    await p.selectOption('#labCases','demo0');

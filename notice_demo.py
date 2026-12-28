@@ -10,6 +10,7 @@ EXAMPLES = (
     ("French example", "Équipement concerné : Ascenseur 42\nItinéraire : Utilisez l’ascenseur 37."),
     ("Japanese group", "エレベーター（B、C、D）をご利用ください。"),
     ("A lift without an ID", "Lift 42 is closed. Use the other lift near platform 1."),
+    ("Limited opening hours", "Main lift unavailable. Only between 9.30 and 17.00, use the lift inside the market."),
 )
 
 

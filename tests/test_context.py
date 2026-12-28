@@ -16,6 +16,22 @@ class ContextTest(unittest.TestCase):
         a,b = result["description_spans"][0]
         self.assertEqual(text[a:b], result["descriptive_review"][0])
 
+    def test_conditional_hours_keep_original_offsets(self):
+        for hours in ("9.30", "09.30", "13.05", "17:45"):
+            phrase = f"Nur ab {hours} Uhr den Aufzug am Markt nutzen"
+            text = f"🚇 Aufzug 8 außer Betrieb. {phrase}. Bus 1 fährt."
+            result = self.check(text)
+            self.assertEqual(result["descriptive_review"], [phrase])
+            self.assertEqual(result["recommended_ids"], [])
+
+    def test_time_cannot_split_a_prohibition(self):
+        result = self.check("Do not after 9.30 use the lift near the bridge.")
+        self.assertEqual(result["descriptive_review"], [])
+
+    def test_end_of_sentence_still_separates_a_warning(self):
+        result = self.check("The lift is unavailable until 10.30. Use the other lift by the gate.")
+        self.assertEqual(result["descriptive_review"], ["Use the other lift by the gate"])
+
     def test_header_and_instructions_have_independent_roles(self):
         result = self.check("Central Elevator 67 (street to concourse) unavailable.\nUse elevator 67.")
         self.assertEqual(result["recommended_ids"], ["67"])
