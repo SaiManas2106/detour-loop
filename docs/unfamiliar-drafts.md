@@ -51,3 +51,7 @@ Run `python -B tools/wide_eval.py` for the offline comparison. Local BM25 uses c
 ## Follow-up plan
 
 Test one further revision on 45 separately authored new questions over the same nine stations. Each station has two single-line requests, one two-line request and two unsupported controls. Preserve the earlier recordings. Compare all selectors on exactly the same new responses, count losses and false leads, and distinguish questions about familiar documents from the harder document transfer test above. The new questions are withheld from development until the revision is committed.
+
+The [follow-up selector](../editor_leads.py) excludes explicit unavailability from direction searches, separates specific requests such as delays and cancellations, and scores candidate pairs together. It reproduces all 72 known labels after revision, including the closed-lift regression. Its closure rules are incomplete. Do not rely on suggestions for travel.
+
+Frozen 45-question file SHA-256 `f511b109aea208330a2ace570b8df8c4902325934faf12124b87911802bcb919`. Search-only input SHA-256 `2eb23e140cd7bb2a365080fe32f024347c7b55e0574bc0dfe9a5f663c3ea1095`. The author received the draft sentences with instructions to avoid reading prior questions. All ratings remain AI-authored.
