@@ -1,0 +1,142 @@
+[
+  {
+    "id": "wonderland-backup",
+    "station": "wonderland",
+    "query": "Is lift 702 still suggested as a backup?",
+    "expected": ["w02"],
+    "reason": "The alternative names 702."
+  },
+  {
+    "id": "wonderland-garage",
+    "station": "wonderland",
+    "query": "Garage access is changing. Where do we mention getting there or keeping the entrance open?",
+    "expected": ["w01", "w04"],
+    "reason": "One instruction gives the route to the garage and the other concerns its entrance."
+  },
+  {
+    "id": "wonderland-lobby",
+    "station": "wonderland",
+    "query": "Which direction sends riders into the main lobby?",
+    "expected": ["w03"],
+    "reason": "Only the instruction for 701 gives the main lobby as the destination."
+  },
+  {
+    "id": "wonderland-shuttle",
+    "station": "wonderland",
+    "query": "Where are riders told to wait for the replacement bus?",
+    "expected": [],
+    "reason": "No draft specifies a bus pickup point."
+  },
+  {
+    "id": "maverick-east",
+    "station": "maverick",
+    "query": "Connection to the lift from the eastern end of the platform",
+    "expected": ["m05"],
+    "reason": "The courtyard lift connection is the only route tied to that end of the platform."
+  },
+  {
+    "id": "maverick-restrooms",
+    "station": "maverick",
+    "query": "Accessible restroom opening hours",
+    "expected": [],
+    "reason": "None of the sentences discusses restrooms."
+  },
+  {
+    "id": "maverick-courtyard",
+    "station": "maverick",
+    "query": "Find courtyard access instructions on both the street and platform sides.",
+    "expected": ["m01", "m05"],
+    "reason": "The Lewis Courtyard entrance and the platform connection to the courtyard lift both concern access."
+  },
+  {
+    "id": "maverick-busway",
+    "station": "maverick",
+    "query": "Check the busway exit advice involving elevator 965.",
+    "expected": ["m03"],
+    "reason": "The busway exit instruction names 965."
+  },
+  {
+    "id": "assembly-south",
+    "station": "assembly",
+    "query": "How do we describe getting into the paid lobby from the south?",
+    "expected": ["a04"],
+    "reason": "The south entrance serves the paid lobby."
+  },
+  {
+    "id": "assembly-boarding",
+    "station": "assembly",
+    "query": "Boarding route affected by a closure of lift 716",
+    "expected": ["a03"],
+    "reason": "The direction to the unpaid lobby uses 716 for boarding."
+  },
+  {
+    "id": "assembly-bikes",
+    "station": "assembly",
+    "query": "Any restrictions on bringing bicycles aboard during rush hour?",
+    "expected": [],
+    "reason": "The drafts give no bicycle rules."
+  },
+  {
+    "id": "assembly-exit",
+    "station": "assembly",
+    "query": "Leaving the platform toward Revolution Drive without stairs",
+    "expected": ["a01"],
+    "reason": "The exit sentence directs riders to the Revolution Drive lift."
+  },
+  {
+    "id": "quincy-parking",
+    "station": "quincy-adams",
+    "query": "Review lift directions for trips to and from the parking garage.",
+    "expected": ["q01", "q03"],
+    "reason": "One route goes to parking and the other uses the garage lift to reach the lobby."
+  },
+  {
+    "id": "quincy-inbound",
+    "station": "quincy-adams",
+    "query": "Getting into the station lobby after parking",
+    "expected": ["q03"],
+    "reason": "Only the garage lift instruction toward the lobby covers this direction."
+  },
+  {
+    "id": "quincy-hours",
+    "station": "quincy-adams",
+    "query": "When does the last train depart on Sundays?",
+    "expected": [],
+    "reason": "There are no train schedules in the drafts."
+  },
+  {
+    "id": "quincy-number",
+    "station": "quincy-adams",
+    "query": "Which line explicitly names elevator 807?",
+    "expected": ["q01"],
+    "reason": "Only the parking direction includes the number 807."
+  },
+  {
+    "id": "chinatown-crossing",
+    "station": "chinatown",
+    "query": "Detour sending people out onto Franklin Street at Downtown Crossing",
+    "expected": ["c01"],
+    "reason": "The Franklin Street exit is listed at Downtown Crossing."
+  },
+  {
+    "id": "chinatown-oak",
+    "station": "chinatown",
+    "query": "Does the Oak Grove platform exit rely on lift 891?",
+    "expected": ["c03"],
+    "reason": "The instruction for leaving that platform specifies 891."
+  },
+  {
+    "id": "chinatown-tickets",
+    "station": "chinatown",
+    "query": "Where can passengers buy a day pass with cash?",
+    "expected": [],
+    "reason": "No sentence mentions ticket sales or payment methods."
+  },
+  {
+    "id": "chinatown-essex",
+    "station": "chinatown",
+    "query": "Find the boarding advice for riders coming in from Essex Street.",
+    "expected": ["c02"],
+    "reason": "The Essex Street elevator is the stated boarding route."
+  }
+]
