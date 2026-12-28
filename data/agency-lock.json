@@ -1,0 +1,38 @@
+{
+  "model_commit": "c1ddf886b6147a77c34a154f7cee031da11f79ad",
+  "files": {
+    "transport": {
+      "rows": "5f0114c2bd88ea49df5db72be6c5e5f889ecb1d17b84564f97fc2c0ba666cf6a",
+      "blind": "f3f7e1c805f852e741e1f8cba30b9a10e1e17871fb558575587373393aedf9dd",
+      "second": "774b23d0d1cd3a77b1427a94e54f0edcef473e127ff164a1e6a54f0e687e9481",
+      "protocol": "f17e200b6cf92dfb167928d17e57585d82bc78370f771acd09e2ead3268c222f"
+    },
+    "us": {
+      "rows": "d7481c677b65d464e3f5cd425919d996403816be641aeb643b9f79bfd53adf92",
+      "blind": "baadda6329ad74d19c77d8583a51a3742deee3f4bfc059af14c2e47923fb7183",
+      "second": "5e8ab96964fa8183b3bdbf680520c228888c12684cbb7177482ec65be56b6fe3",
+      "protocol": "dd0373c28e69826d1991fac59a948c83bf6301c24ee7277f63ed54ca5d6d3327"
+    },
+    "world": {
+      "rows": "4278b21e84a723203805f1257b58ada970e5ab510b045369d368280372c35fa0",
+      "blind": "76db17e87b6020af4accef65a7a5227f0098a35c46d3dfda4311e80efe10c749",
+      "second": "dd264ad1b10b4b829e52a339a7baa70e664f979303ac4cac0cf9b74f3e9ed83c",
+      "protocol": "a4094c928ed50f4499499e6cf6c6c81f5708bc65d55700c68e1c40255f2b447e"
+    }
+  },
+  "resolved": {
+    "us11-002": [
+      "1",
+      "2",
+      "3"
+    ],
+    "us11-006": []
+  },
+  "basis": {
+    "us11-002": "Equipment 4 was designated solely for freight, not a passenger alternative.",
+    "us11-006": "BA and BP are building codes, not equipment IDs."
+  },
+  "scope": {
+    "t11-003": "Mechanical walkway closure. Report separately from elevator outages."
+  }
+}
