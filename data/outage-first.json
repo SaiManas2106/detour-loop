@@ -1,0 +1,2827 @@
+{
+  "inputs": {
+    "us": "5f9edf89fca0c67fd6768c7097c84e285c9971cfaca75ca00c05267ad50f6984",
+    "euro": "628f0d8aef908aad4fcaf055d2bf1c75f0868ae1ebe49b3f07ec0934e32c3120",
+    "asia": "ecc8fc95eaeed4415886811bdbc8b74e5e66783a6217270e511828dfdf84bd70",
+    "campus": "e57a6961162e22a58a69fa8ee416bc1f83ee0e2dca789d8e2aa5f6aefa5c6778",
+    "conditional": "8d478353a2d300b36b76bed64253106c58dca1e0eb4b0dc817bacc0359a0bb6a",
+    "adjacent": "5d2b8ac3ba6f14cb871fe59f1b509ce43512d76a0f4fa460d83c6b84ff92ee2b"
+  },
+  "runtime": {
+    "model": "llama3.2:3b",
+    "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "version": "0.40.22",
+    "quantization": "Q4_K_M",
+    "options": {
+      "temperature": 0,
+      "seed": 490,
+      "num_ctx": 2048,
+      "num_predict": 96
+    }
+  },
+  "prompts": "e8c28db95d42659bbfd18a8e8b4b047642e33a7beac4d324185663950d17fea8",
+  "weights": "2e8b873c34b45ed1dab89634c5dedaf60b93b43eba6e6b257e98dc648970b2aa",
+  "scores": {
+    "transport": {
+      "all": {
+        "cases": 16,
+        "positive_cases": 1,
+        "failures": 0,
+        "metrics": {
+          "baseline": {
+            "exact": 15,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": null,
+            "recall": 0.0,
+            "false_alerts": 0,
+            "failed_ids": [
+              "euro10-002"
+            ],
+            "precision_interval": null,
+            "recall_interval": [
+              0,
+              0.65762
+            ],
+            "lost": {},
+            "gained": {},
+            "target_on_sample": false
+          },
+          "model": {
+            "exact": 15,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": null,
+            "recall": 0.0,
+            "false_alerts": 0,
+            "failed_ids": [
+              "euro10-002"
+            ],
+            "valid_exact": 15,
+            "precision_interval": null,
+            "recall_interval": [
+              0,
+              0.65762
+            ],
+            "lost": {},
+            "gained": {},
+            "target_on_sample": false
+          },
+          "trained": {
+            "exact": 15,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": null,
+            "recall": 0.0,
+            "false_alerts": 0,
+            "failed_ids": [
+              "euro10-002"
+            ],
+            "precision_interval": null,
+            "recall_interval": [
+              0,
+              0.65762
+            ],
+            "lost": {},
+            "gained": {},
+            "target_on_sample": false
+          },
+          "desk": {
+            "exact": 14,
+            "tp": 0,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "false_alerts": 1,
+            "failed_ids": [
+              "u10-001",
+              "euro10-002"
+            ],
+            "precision_interval": [
+              0,
+              0.793451
+            ],
+            "recall_interval": [
+              0,
+              0.65762
+            ],
+            "lost": {},
+            "gained": {},
+            "target_on_sample": false
+          }
+        },
+        "prior_failures": 1,
+        "no_candidates": 10,
+        "questions": 8,
+        "prior_questions": 8,
+        "missed_candidates": 2
+      },
+      "one_per_template": {
+        "cases": 16,
+        "positive_cases": 1,
+        "failures": 0,
+        "metrics": {
+          "baseline": {
+            "exact": 15,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": null,
+            "recall": 0.0,
+            "false_alerts": 0,
+            "failed_ids": [
+              "euro10-002"
+            ],
+            "precision_interval": null,
+            "recall_interval": [
+              0,
+              0.65762
+            ],
+            "lost": {},
+            "gained": {},
+            "target_on_sample": false
+          },
+          "model": {
+            "exact": 15,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": null,
+            "recall": 0.0,
+            "false_alerts": 0,
+            "failed_ids": [
+              "euro10-002"
+            ],
+            "valid_exact": 15,
+            "precision_interval": null,
+            "recall_interval": [
+              0,
+              0.65762
+            ],
+            "lost": {},
+            "gained": {},
+            "target_on_sample": false
+          },
+          "trained": {
+            "exact": 15,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": null,
+            "recall": 0.0,
+            "false_alerts": 0,
+            "failed_ids": [
+              "euro10-002"
+            ],
+            "precision_interval": null,
+            "recall_interval": [
+              0,
+              0.65762
+            ],
+            "lost": {},
+            "gained": {},
+            "target_on_sample": false
+          },
+          "desk": {
+            "exact": 14,
+            "tp": 0,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.0,
+            "recall": 0.0,
+            "false_alerts": 1,
+            "failed_ids": [
+              "u10-001",
+              "euro10-002"
+            ],
+            "precision_interval": [
+              0,
+              0.793451
+            ],
+            "recall_interval": [
+              0,
+              0.65762
+            ],
+            "lost": {},
+            "gained": {},
+            "target_on_sample": false
+          }
+        },
+        "prior_failures": 1,
+        "no_candidates": 10,
+        "questions": 8,
+        "prior_questions": 8,
+        "missed_candidates": 2
+      }
+    },
+    "familiar": {
+      "all": {
+        "cases": 4,
+        "positive_cases": 0,
+        "failures": 0,
+        "metrics": {
+          "baseline": {
+            "exact": 4,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": null,
+            "recall_interval": null,
+            "lost": {},
+            "gained": {},
+            "target_on_sample": false
+          },
+          "model": {
+            "exact": 4,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "valid_exact": 4,
+            "precision_interval": null,
+            "recall_interval": null,
+            "lost": {},
+            "gained": {},
+            "target_on_sample": false
+          },
+          "trained": {
+            "exact": 1,
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "false_alerts": 3,
+            "failed_ids": [
+              "a10-05",
+              "a10-06",
+              "a10-07"
+            ],
+            "precision_interval": [
+              0.0,
+              0.561497
+            ],
+            "recall_interval": null,
+            "lost": {},
+            "gained": {},
+            "target_on_sample": false
+          },
+          "desk": {
+            "exact": 4,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": null,
+            "recall_interval": null,
+            "lost": {},
+            "gained": {},
+            "target_on_sample": false
+          }
+        },
+        "prior_failures": 0,
+        "no_candidates": 1,
+        "questions": 3,
+        "prior_questions": 3,
+        "missed_candidates": 0
+      },
+      "one_per_template": {
+        "cases": 4,
+        "positive_cases": 0,
+        "failures": 0,
+        "metrics": {
+          "baseline": {
+            "exact": 4,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": null,
+            "recall_interval": null,
+            "lost": {},
+            "gained": {},
+            "target_on_sample": false
+          },
+          "model": {
+            "exact": 4,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "valid_exact": 4,
+            "precision_interval": null,
+            "recall_interval": null,
+            "lost": {},
+            "gained": {},
+            "target_on_sample": false
+          },
+          "trained": {
+            "exact": 1,
+            "tp": 0,
+            "fp": 3,
+            "fn": 0,
+            "precision": 0.0,
+            "recall": null,
+            "false_alerts": 3,
+            "failed_ids": [
+              "a10-05",
+              "a10-06",
+              "a10-07"
+            ],
+            "precision_interval": [
+              0.0,
+              0.561497
+            ],
+            "recall_interval": null,
+            "lost": {},
+            "gained": {},
+            "target_on_sample": false
+          },
+          "desk": {
+            "exact": 4,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": null,
+            "recall_interval": null,
+            "lost": {},
+            "gained": {},
+            "target_on_sample": false
+          }
+        },
+        "prior_failures": 0,
+        "no_candidates": 1,
+        "questions": 3,
+        "prior_questions": 3,
+        "missed_candidates": 0
+      }
+    },
+    "campus": {
+      "all": {
+        "cases": 16,
+        "positive_cases": 7,
+        "failures": 0,
+        "metrics": {
+          "baseline": {
+            "exact": 10,
+            "tp": 5,
+            "fp": 3,
+            "fn": 4,
+            "precision": 0.625,
+            "recall": 0.555556,
+            "false_alerts": 0,
+            "failed_ids": [
+              "campus10-002",
+              "campus10-003",
+              "campus10-005",
+              "campus10-007",
+              "campus10-009",
+              "campus10-012"
+            ],
+            "precision_interval": [
+              0.305742,
+              0.863156
+            ],
+            "recall_interval": [
+              0.266651,
+              0.811221
+            ],
+            "lost": {},
+            "gained": {},
+            "target_on_sample": false
+          },
+          "model": {
+            "exact": 13,
+            "tp": 5,
+            "fp": 0,
+            "fn": 4,
+            "precision": 1.0,
+            "recall": 0.555556,
+            "false_alerts": 0,
+            "failed_ids": [
+              "campus10-003",
+              "campus10-007",
+              "campus10-012"
+            ],
+            "valid_exact": 13,
+            "precision_interval": [
+              0.565518,
+              1
+            ],
+            "recall_interval": [
+              0.266651,
+              0.811221
+            ],
+            "lost": {},
+            "gained": {},
+            "target_on_sample": true
+          },
+          "trained": {
+            "exact": 11,
+            "tp": 5,
+            "fp": 2,
+            "fn": 4,
+            "precision": 0.714286,
+            "recall": 0.555556,
+            "false_alerts": 2,
+            "failed_ids": [
+              "campus10-003",
+              "campus10-007",
+              "campus10-012",
+              "campus10-013",
+              "campus10-015"
+            ],
+            "precision_interval": [
+              0.358934,
+              0.917781
+            ],
+            "recall_interval": [
+              0.266651,
+              0.811221
+            ],
+            "lost": {},
+            "gained": {},
+            "target_on_sample": false
+          },
+          "desk": {
+            "exact": 11,
+            "tp": 6,
+            "fp": 3,
+            "fn": 3,
+            "precision": 0.666667,
+            "recall": 0.666667,
+            "false_alerts": 2,
+            "failed_ids": [
+              "campus10-003",
+              "campus10-007",
+              "campus10-008",
+              "campus10-012",
+              "campus10-014"
+            ],
+            "precision_interval": [
+              0.354202,
+              0.879416
+            ],
+            "recall_interval": [
+              0.354202,
+              0.879416
+            ],
+            "lost": {},
+            "gained": {
+              "campus10-012": [
+                "A"
+              ]
+            },
+            "target_on_sample": false
+          }
+        },
+        "prior_failures": 0,
+        "no_candidates": 4,
+        "questions": 23,
+        "prior_questions": 23,
+        "missed_candidates": 1
+      },
+      "one_per_template": {
+        "cases": 16,
+        "positive_cases": 7,
+        "failures": 0,
+        "metrics": {
+          "baseline": {
+            "exact": 10,
+            "tp": 5,
+            "fp": 3,
+            "fn": 4,
+            "precision": 0.625,
+            "recall": 0.555556,
+            "false_alerts": 0,
+            "failed_ids": [
+              "campus10-002",
+              "campus10-003",
+              "campus10-005",
+              "campus10-007",
+              "campus10-009",
+              "campus10-012"
+            ],
+            "precision_interval": [
+              0.305742,
+              0.863156
+            ],
+            "recall_interval": [
+              0.266651,
+              0.811221
+            ],
+            "lost": {},
+            "gained": {},
+            "target_on_sample": false
+          },
+          "model": {
+            "exact": 13,
+            "tp": 5,
+            "fp": 0,
+            "fn": 4,
+            "precision": 1.0,
+            "recall": 0.555556,
+            "false_alerts": 0,
+            "failed_ids": [
+              "campus10-003",
+              "campus10-007",
+              "campus10-012"
+            ],
+            "valid_exact": 13,
+            "precision_interval": [
+              0.565518,
+              1
+            ],
+            "recall_interval": [
+              0.266651,
+              0.811221
+            ],
+            "lost": {},
+            "gained": {},
+            "target_on_sample": true
+          },
+          "trained": {
+            "exact": 11,
+            "tp": 5,
+            "fp": 2,
+            "fn": 4,
+            "precision": 0.714286,
+            "recall": 0.555556,
+            "false_alerts": 2,
+            "failed_ids": [
+              "campus10-003",
+              "campus10-007",
+              "campus10-012",
+              "campus10-013",
+              "campus10-015"
+            ],
+            "precision_interval": [
+              0.358934,
+              0.917781
+            ],
+            "recall_interval": [
+              0.266651,
+              0.811221
+            ],
+            "lost": {},
+            "gained": {},
+            "target_on_sample": false
+          },
+          "desk": {
+            "exact": 11,
+            "tp": 6,
+            "fp": 3,
+            "fn": 3,
+            "precision": 0.666667,
+            "recall": 0.666667,
+            "false_alerts": 2,
+            "failed_ids": [
+              "campus10-003",
+              "campus10-007",
+              "campus10-008",
+              "campus10-012",
+              "campus10-014"
+            ],
+            "precision_interval": [
+              0.354202,
+              0.879416
+            ],
+            "recall_interval": [
+              0.354202,
+              0.879416
+            ],
+            "lost": {},
+            "gained": {
+              "campus10-012": [
+                "A"
+              ]
+            },
+            "target_on_sample": false
+          }
+        },
+        "prior_failures": 0,
+        "no_candidates": 4,
+        "questions": 23,
+        "prior_questions": 23,
+        "missed_candidates": 1
+      },
+      "alternate": {
+        "cases": 16,
+        "positive_cases": 8,
+        "failures": 0,
+        "metrics": {
+          "baseline": {
+            "exact": 9,
+            "tp": 5,
+            "fp": 3,
+            "fn": 5,
+            "precision": 0.625,
+            "recall": 0.5,
+            "false_alerts": 0,
+            "failed_ids": [
+              "campus10-002",
+              "campus10-003",
+              "campus10-005",
+              "campus10-007",
+              "campus10-009",
+              "campus10-012",
+              "campus10-013"
+            ],
+            "precision_interval": [
+              0.305742,
+              0.863156
+            ],
+            "recall_interval": [
+              0.236593,
+              0.763407
+            ],
+            "lost": {},
+            "gained": {},
+            "target_on_sample": false
+          },
+          "model": {
+            "exact": 12,
+            "tp": 5,
+            "fp": 0,
+            "fn": 5,
+            "precision": 1.0,
+            "recall": 0.5,
+            "false_alerts": 0,
+            "failed_ids": [
+              "campus10-003",
+              "campus10-007",
+              "campus10-012",
+              "campus10-013"
+            ],
+            "valid_exact": 12,
+            "precision_interval": [
+              0.565518,
+              1
+            ],
+            "recall_interval": [
+              0.236593,
+              0.763407
+            ],
+            "lost": {},
+            "gained": {},
+            "target_on_sample": true
+          },
+          "trained": {
+            "exact": 12,
+            "tp": 6,
+            "fp": 1,
+            "fn": 4,
+            "precision": 0.857143,
+            "recall": 0.6,
+            "false_alerts": 1,
+            "failed_ids": [
+              "campus10-003",
+              "campus10-007",
+              "campus10-012",
+              "campus10-015"
+            ],
+            "precision_interval": [
+              0.486872,
+              0.97432
+            ],
+            "recall_interval": [
+              0.312674,
+              0.83182
+            ],
+            "lost": {},
+            "gained": {
+              "campus10-013": [
+                "1"
+              ]
+            },
+            "target_on_sample": false
+          },
+          "desk": {
+            "exact": 10,
+            "tp": 6,
+            "fp": 3,
+            "fn": 4,
+            "precision": 0.666667,
+            "recall": 0.6,
+            "false_alerts": 2,
+            "failed_ids": [
+              "campus10-003",
+              "campus10-007",
+              "campus10-008",
+              "campus10-012",
+              "campus10-013",
+              "campus10-014"
+            ],
+            "precision_interval": [
+              0.354202,
+              0.879416
+            ],
+            "recall_interval": [
+              0.312674,
+              0.83182
+            ],
+            "lost": {},
+            "gained": {
+              "campus10-012": [
+                "A"
+              ]
+            },
+            "target_on_sample": false
+          }
+        },
+        "prior_failures": 0,
+        "no_candidates": 4,
+        "questions": 23,
+        "prior_questions": 23,
+        "missed_candidates": 1
+      }
+    },
+    "conditional": {
+      "all": {
+        "cases": 5,
+        "positive_cases": 1,
+        "failures": 0,
+        "metrics": {
+          "baseline": {
+            "exact": 3,
+            "tp": 2,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "false_alerts": 1,
+            "failed_ids": [
+              "c10-001",
+              "c10-005"
+            ],
+            "precision_interval": [
+              0.150039,
+              0.849961
+            ],
+            "recall_interval": [
+              0.34238,
+              1
+            ],
+            "lost": {},
+            "gained": {},
+            "target_on_sample": false
+          },
+          "model": {
+            "exact": 5,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "valid_exact": 5,
+            "precision_interval": [
+              0.34238,
+              1
+            ],
+            "recall_interval": [
+              0.34238,
+              1
+            ],
+            "lost": {},
+            "gained": {},
+            "target_on_sample": true
+          },
+          "trained": {
+            "exact": 0,
+            "tp": 2,
+            "fp": 5,
+            "fn": 0,
+            "precision": 0.285714,
+            "recall": 1.0,
+            "false_alerts": 4,
+            "failed_ids": [
+              "c10-001",
+              "c10-002",
+              "c10-003",
+              "c10-004",
+              "c10-005"
+            ],
+            "precision_interval": [
+              0.082219,
+              0.641066
+            ],
+            "recall_interval": [
+              0.34238,
+              1
+            ],
+            "lost": {},
+            "gained": {},
+            "target_on_sample": false
+          },
+          "desk": {
+            "exact": 0,
+            "tp": 2,
+            "fp": 5,
+            "fn": 0,
+            "precision": 0.285714,
+            "recall": 1.0,
+            "false_alerts": 4,
+            "failed_ids": [
+              "c10-001",
+              "c10-002",
+              "c10-003",
+              "c10-004",
+              "c10-005"
+            ],
+            "precision_interval": [
+              0.082219,
+              0.641066
+            ],
+            "recall_interval": [
+              0.34238,
+              1
+            ],
+            "lost": {},
+            "gained": {},
+            "target_on_sample": false
+          }
+        },
+        "prior_failures": 0,
+        "no_candidates": 0,
+        "questions": 7,
+        "prior_questions": 7,
+        "missed_candidates": 0
+      },
+      "one_per_template": {
+        "cases": 5,
+        "positive_cases": 1,
+        "failures": 0,
+        "metrics": {
+          "baseline": {
+            "exact": 3,
+            "tp": 2,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "false_alerts": 1,
+            "failed_ids": [
+              "c10-001",
+              "c10-005"
+            ],
+            "precision_interval": [
+              0.150039,
+              0.849961
+            ],
+            "recall_interval": [
+              0.34238,
+              1
+            ],
+            "lost": {},
+            "gained": {},
+            "target_on_sample": false
+          },
+          "model": {
+            "exact": 5,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "valid_exact": 5,
+            "precision_interval": [
+              0.34238,
+              1
+            ],
+            "recall_interval": [
+              0.34238,
+              1
+            ],
+            "lost": {},
+            "gained": {},
+            "target_on_sample": true
+          },
+          "trained": {
+            "exact": 0,
+            "tp": 2,
+            "fp": 5,
+            "fn": 0,
+            "precision": 0.285714,
+            "recall": 1.0,
+            "false_alerts": 4,
+            "failed_ids": [
+              "c10-001",
+              "c10-002",
+              "c10-003",
+              "c10-004",
+              "c10-005"
+            ],
+            "precision_interval": [
+              0.082219,
+              0.641066
+            ],
+            "recall_interval": [
+              0.34238,
+              1
+            ],
+            "lost": {},
+            "gained": {},
+            "target_on_sample": false
+          },
+          "desk": {
+            "exact": 0,
+            "tp": 2,
+            "fp": 5,
+            "fn": 0,
+            "precision": 0.285714,
+            "recall": 1.0,
+            "false_alerts": 4,
+            "failed_ids": [
+              "c10-001",
+              "c10-002",
+              "c10-003",
+              "c10-004",
+              "c10-005"
+            ],
+            "precision_interval": [
+              0.082219,
+              0.641066
+            ],
+            "recall_interval": [
+              0.34238,
+              1
+            ],
+            "lost": {},
+            "gained": {},
+            "target_on_sample": false
+          }
+        },
+        "prior_failures": 0,
+        "no_candidates": 0,
+        "questions": 7,
+        "prior_questions": 7,
+        "missed_candidates": 0
+      }
+    },
+    "adjacent": {
+      "all": {
+        "cases": 1,
+        "positive_cases": 1,
+        "failures": 0,
+        "metrics": {
+          "baseline": {
+            "exact": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": null,
+            "recall": 0.0,
+            "false_alerts": 0,
+            "failed_ids": [
+              "a10x-01"
+            ],
+            "precision_interval": null,
+            "recall_interval": [
+              0,
+              0.65762
+            ],
+            "lost": {},
+            "gained": {},
+            "target_on_sample": false
+          },
+          "model": {
+            "exact": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": null,
+            "recall": 0.0,
+            "false_alerts": 0,
+            "failed_ids": [
+              "a10x-01"
+            ],
+            "valid_exact": 0,
+            "precision_interval": null,
+            "recall_interval": [
+              0,
+              0.65762
+            ],
+            "lost": {},
+            "gained": {},
+            "target_on_sample": false
+          },
+          "trained": {
+            "exact": 1,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": [
+              0.34238,
+              1
+            ],
+            "recall_interval": [
+              0.34238,
+              1
+            ],
+            "lost": {},
+            "gained": {
+              "a10x-01": [
+                "1",
+                "2"
+              ]
+            },
+            "target_on_sample": true
+          },
+          "desk": {
+            "exact": 1,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": [
+              0.34238,
+              1
+            ],
+            "recall_interval": [
+              0.34238,
+              1
+            ],
+            "lost": {},
+            "gained": {
+              "a10x-01": [
+                "1",
+                "2"
+              ]
+            },
+            "target_on_sample": true
+          }
+        },
+        "prior_failures": 0,
+        "no_candidates": 0,
+        "questions": 2,
+        "prior_questions": 2,
+        "missed_candidates": 0
+      },
+      "one_per_template": {
+        "cases": 1,
+        "positive_cases": 1,
+        "failures": 0,
+        "metrics": {
+          "baseline": {
+            "exact": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": null,
+            "recall": 0.0,
+            "false_alerts": 0,
+            "failed_ids": [
+              "a10x-01"
+            ],
+            "precision_interval": null,
+            "recall_interval": [
+              0,
+              0.65762
+            ],
+            "lost": {},
+            "gained": {},
+            "target_on_sample": false
+          },
+          "model": {
+            "exact": 0,
+            "tp": 0,
+            "fp": 0,
+            "fn": 2,
+            "precision": null,
+            "recall": 0.0,
+            "false_alerts": 0,
+            "failed_ids": [
+              "a10x-01"
+            ],
+            "valid_exact": 0,
+            "precision_interval": null,
+            "recall_interval": [
+              0,
+              0.65762
+            ],
+            "lost": {},
+            "gained": {},
+            "target_on_sample": false
+          },
+          "trained": {
+            "exact": 1,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": [
+              0.34238,
+              1
+            ],
+            "recall_interval": [
+              0.34238,
+              1
+            ],
+            "lost": {},
+            "gained": {
+              "a10x-01": [
+                "1",
+                "2"
+              ]
+            },
+            "target_on_sample": true
+          },
+          "desk": {
+            "exact": 1,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": [
+              0.34238,
+              1
+            ],
+            "recall_interval": [
+              0.34238,
+              1
+            ],
+            "lost": {},
+            "gained": {
+              "a10x-01": [
+                "1",
+                "2"
+              ]
+            },
+            "target_on_sample": true
+          }
+        },
+        "prior_failures": 0,
+        "no_candidates": 0,
+        "questions": 2,
+        "prior_questions": 2,
+        "missed_candidates": 0
+      }
+    }
+  },
+  "details": [
+    {
+      "id": "u10-001",
+      "agency": "Port Authority of New York and New Jersey",
+      "station": "World Trade Center Transportation Hub (Oculus)",
+      "url": "https://www.explorewtc.com/en/local/learn-about-wtc/t2-construction.html",
+      "cohort": "transport",
+      "sha256": "9f28cf4b2ed6d0ffac2d5bbe8a84c1c4415028ca30359740b9410ed7e8b2d3ac",
+      "normalized": "ff267f0b0e5e711ad11331460567c8224d6a0a34e1004d54ce2ef4aa3d3373d8",
+      "template": "a499152e4cf75a3f5baee5815ce6158e45aafa977fcf78c51a1d656df50936bb",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {
+        "23": 0.02922427
+      },
+      "evidence": {
+        "23": [
+          229,
+          231
+        ]
+      },
+      "desk": [
+        "23"
+      ],
+      "prior": {
+        "23": "OTHER"
+      },
+      "votes": {
+        "23": "DOWN"
+      },
+      "times_ms": [
+        11043,
+        7230
+      ],
+      "oversized": false
+    },
+    {
+      "id": "u10-002",
+      "agency": "Greater Cleveland Regional Transit Authority",
+      "station": "Superior",
+      "url": "https://www.riderta.com/riders-alerts/superior-station-elevator-out-service",
+      "cohort": "transport",
+      "sha256": "eee5da8bfe7fa367f3cb235522da5e9a92fe9b0346c4dbb237d9e81c86c3c125",
+      "normalized": "7ab1e696b4c76a53317f7becce713558b749b414f10423e067f501f5d4affff7",
+      "template": "f1b09f80d47d7c180756f3209f4e51b175d4c488bacbb0ecc6b19c58cb83d468",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {},
+      "evidence": {},
+      "desk": [],
+      "prior": {},
+      "votes": {},
+      "times_ms": [
+        0,
+        0
+      ],
+      "oversized": false
+    },
+    {
+      "id": "u10-003",
+      "agency": "San Francisco Municipal Transportation Agency",
+      "station": "Church",
+      "url": "https://www.sfmta.com/travel-updates/church-station-elevator-inbound-elevator-out-service-10-weeks-january-21-2019",
+      "cohort": "transport",
+      "sha256": "725ab8044b01599da68b9738025ceb9f3dcc00a7ba95f817196cff8995b3baad",
+      "normalized": "19a8b554964e2c4610e2d88b37d3fc143073cd448f3f4943ecf530077503a964",
+      "template": "42b8a791ed718b9b9bbae51cf8bd7c1efd4634c6de91ac7e1c8690cd5ce96086",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {
+        "24": 0.12246871,
+        "7": 0.12246871
+      },
+      "evidence": {
+        "24": [
+          1712,
+          1714
+        ],
+        "7": [
+          1715,
+          1716
+        ]
+      },
+      "desk": [],
+      "prior": {
+        "24": "OTHER",
+        "7": "OTHER"
+      },
+      "votes": {
+        "24": "OTHER",
+        "7": "OTHER"
+      },
+      "times_ms": [
+        7975,
+        2205
+      ],
+      "oversized": false
+    },
+    {
+      "id": "u10-004",
+      "agency": "San Francisco Municipal Transportation Agency",
+      "station": "Church",
+      "url": "https://www.sfmta.com/project-updates/church-outbound-street-elevator-closed-upgrades",
+      "cohort": "transport",
+      "sha256": "5fc90fa3555815e3e164e11d25d087e29863093d30447b207b3ef421a6bb71c0",
+      "normalized": "837fa56a5e9aa9c294ad2233a7eceeda0abc561a10f0ed03e24b731391c5ec2d",
+      "template": "591b686f92e0cc815109afe3c64f9c63656e00ed2feb6d162f92a8407d79f201",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {
+        "24": 0.12246871,
+        "7": 0.12246871
+      },
+      "evidence": {
+        "24": [
+          1868,
+          1870
+        ],
+        "7": [
+          1871,
+          1872
+        ]
+      },
+      "desk": [],
+      "prior": {
+        "24": "OTHER",
+        "7": "OTHER"
+      },
+      "votes": {
+        "24": "OTHER",
+        "7": "OTHER"
+      },
+      "times_ms": [
+        8335,
+        1767
+      ],
+      "oversized": false
+    },
+    {
+      "id": "u10-005",
+      "agency": "Chicago Transit Authority",
+      "station": "Ashland/Lake",
+      "url": "https://www.transitchicago.com/travel-information/alert-detail/?AlertId=119250",
+      "cohort": "transport",
+      "sha256": "b0c326914c998699dcd601043686c4a711f1ec0fe90d8d9dcc823797565ef9d2",
+      "normalized": "3fbb27e7e0a8d40ee90b769a7484b5cdaa8ab8dd6ac378dbea663a1ea3bdd71d",
+      "template": "5f9e7ab427f9fe7bdbb5ccf80333aa0768373d5f1ffeb5fbcf6ce56f0b6a1ed4",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {},
+      "evidence": {},
+      "desk": [],
+      "prior": {},
+      "votes": {},
+      "times_ms": [
+        0,
+        0
+      ],
+      "oversized": false
+    },
+    {
+      "id": "u10-006",
+      "agency": "Chicago Transit Authority",
+      "station": "18th",
+      "url": "https://www.transitchicago.com/travel-information/alert-detail/?AlertId=119258",
+      "cohort": "transport",
+      "sha256": "cb23426e3fda4b7fd050965e5c0bbd701e5ecd7d778d3c4d2bee1c281f896d8e",
+      "normalized": "0146261c86e09bd988719430435129dcbcd546d412e574884e015448b8f3aa9d",
+      "template": "5765a7ef753b5f0e76761edb96913a8854649b61fc2da456ca5180efcb8cc695",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {},
+      "evidence": {},
+      "desk": [],
+      "prior": {},
+      "votes": {},
+      "times_ms": [
+        0,
+        0
+      ],
+      "oversized": false
+    },
+    {
+      "id": "u10-007",
+      "agency": "Miami-Dade County Department of Transportation and Public Works",
+      "station": "Dr. Martin Luther King, Jr. Plaza",
+      "url": "https://www.miamidade.gov/global/transportation/web-component/train-tracker.page?stationid=MLK",
+      "cohort": "transport",
+      "sha256": "b8d838bb478b53a171393f1369796f805d8b7876fb703f83fcf0befedf8d8eeb",
+      "normalized": "7d6cf45ee8af7caecc95f79d87427994117597423a1543a76253145c667e2f55",
+      "template": "85b13f13cac010e0e53304e65dab047390e771401afc99ca07f89bb9515efe7d",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {
+        "2": 0.00698459
+      },
+      "evidence": {
+        "2": [
+          35,
+          36
+        ]
+      },
+      "desk": [],
+      "prior": {
+        "2": "OTHER"
+      },
+      "votes": {
+        "2": "DOWN"
+      },
+      "times_ms": [
+        1171,
+        1023
+      ],
+      "oversized": false
+    },
+    {
+      "id": "euro10-001",
+      "agency": "VIA Rail Canada",
+      "station": "Guildwood",
+      "url": "https://www.viarail.ca/en/embedded/station/detail/GUIL",
+      "cohort": "transport",
+      "sha256": "b3b72017d9e3361146cfef605aac4a9178484f11467cd11dabdc1686757b8481",
+      "normalized": "c64eaffbd3c8bb70dc006dffbb4f7565c15b9bc3bbe99f3ec490ef2cfe89652c",
+      "template": "1476d48e98f1ded0070f41749458bc204e88f7bce70682311dae36d9261f837f",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {},
+      "evidence": {},
+      "desk": [],
+      "prior": {},
+      "votes": {},
+      "times_ms": [
+        0,
+        0
+      ],
+      "oversized": false
+    },
+    {
+      "id": "euro10-002",
+      "agency": "Greater Toronto Airports Authority (Toronto Pearson)",
+      "station": "Toronto Pearson Terminal 1, connecting flights",
+      "url": "https://cdn.torontopearson.com/-/media/project/pearson/content/airport-employees/airport-bulletins/advisories/g02-2020-a-037.pdf?hash=49A8FD2F90B5A5625567AAB85410B1E3&modified=20200604132336&rev=46ea4981dbca4aa6b078e5f6fe79a07c#page=1",
+      "cohort": "transport",
+      "sha256": "b6d6db886775015478bf9fa88e06b78a5affc6df5c71af59278925a14a2f966e",
+      "normalized": "1b8ba916827e13cda4caae2399f261d9faa38e2805acaf88282cabc2071cf6e2",
+      "template": "909f892c4c6321942fa0f81d32d262fbba3c0283d40ab04d78be943336d7b0cb",
+      "expected": [
+        "EDP04",
+        "EDP05"
+      ],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {},
+      "evidence": {},
+      "desk": [],
+      "prior": {},
+      "votes": {},
+      "times_ms": [
+        0,
+        0
+      ],
+      "oversized": false
+    },
+    {
+      "id": "euro10-003",
+      "agency": "Southeastern",
+      "station": "Orpington",
+      "url": "https://www.southeasternrailway.co.uk/travel-information/station-information/station-information/stations/orpington",
+      "cohort": "transport",
+      "sha256": "3bd90a2e5ffd467ec5923de18f2234b8582b5eed8258b855a2d6488b8aea1527",
+      "normalized": "7a81e8ba497f90a8e59affb554e4b1352620e2914be29caafa41975f92622a8f",
+      "template": "2475681460755262c4e96393a322a0d1de127611ff854b3cf3394d16e7cc7a76",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {},
+      "evidence": {},
+      "desk": [],
+      "prior": {},
+      "votes": {},
+      "times_ms": [
+        0,
+        0
+      ],
+      "oversized": false
+    },
+    {
+      "id": "euro10-004",
+      "agency": "Calgary Airport Authority",
+      "station": "Calgary International Airport, Rental Car Centre",
+      "url": "https://www.yyc.com/en-us/media-centre/blog/artmid/1030/articleid/118/incident-update-re-aug-5-weather-event-at-yyc",
+      "cohort": "transport",
+      "sha256": "bd350ab63853d89916bc7f00d7984955fe70c1b75418a554c446f2d452d019a0",
+      "normalized": "f1c52621423e35510facfa56e5b9df498646b7d91c0837d58cd5713bde6bd4d8",
+      "template": "6279872a123a9fe9f908867befc8c1d18caa1fdc7c41d602359f19eca5795544",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {},
+      "evidence": {},
+      "desk": [],
+      "prior": {},
+      "votes": {},
+      "times_ms": [
+        0,
+        0
+      ],
+      "oversized": false
+    },
+    {
+      "id": "euro10-005",
+      "agency": "Greater Toronto Airports Authority (Toronto Pearson)",
+      "station": "Toronto Pearson Terminal 1, Transborder Departures",
+      "url": "https://cdn.torontopearson.com/-/media/project/pearson/content/airport-employees/airport-bulletins/advisories/g02-2020-a-023.pdf?hash=262E6CD5C6D1ABEB56C6B389325BA216&modified=20200409185558&rev=1b312ec1257b4b7aba8857db23536002#page=1",
+      "cohort": "transport",
+      "sha256": "f4226d67f828cc5cfb051af95f2e9010d6ff0e6df5c9d2470729ab7570b8596f",
+      "normalized": "d6c723ba4c97cc36bd7981863ee39aeb01cec9be4872f9b61fcc3530e17fcf88",
+      "template": "b34343a481bed7df5aeb61672a90d6ee09be988768b154bb89b1881c472af903",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {},
+      "evidence": {},
+      "desk": [],
+      "prior": {},
+      "votes": {},
+      "times_ms": [
+        0,
+        0
+      ],
+      "oversized": false
+    },
+    {
+      "id": "a10-01",
+      "agency": "Translink Queensland",
+      "station": "Central station",
+      "url": "https://translink.com.au/updates/1028991",
+      "cohort": "transport",
+      "sha256": "edb80634fbe02b920bfd99cbccc03a0573572ef04de409c1e85662d67a0ea693",
+      "normalized": "0b04f703e55800460b1f6910f2af08f09d6e61878fffb27f9fd42ab19ab8f0c0",
+      "template": "288cb33de0332dfece4b015f8553d76dd76674ae36627be2a9003b24448d2896",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": true,
+      "trained": [],
+      "scores": {},
+      "evidence": {},
+      "desk": [],
+      "prior": {},
+      "votes": {},
+      "times_ms": [
+        0,
+        0
+      ],
+      "oversized": true
+    },
+    {
+      "id": "a10-02",
+      "agency": "Land Transport Authority Singapore",
+      "station": "Bukit Panjang LRT",
+      "url": "https://www.lta.gov.sg/content/dam/ltagov/news/press/2025/250730_schedule_of_lift_upgrading%20work_AnnexB.pdf#page=1",
+      "cohort": "transport",
+      "sha256": "f8a11d1cebb01df68d58ad8c773e9c28ebb0b25a7bcb8c43bc497a15167412f6",
+      "normalized": "43c394e666ace27376333b5b9e4e3ebeb2e8d7331d62935c1bf397d48e4e0ef0",
+      "template": "1d6cd9c82d30aec6ffcc987be28a9de9ab2c5a50863ceca91a497a3e7ba184ca",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {},
+      "evidence": {},
+      "desk": [],
+      "prior": {},
+      "votes": {},
+      "times_ms": [
+        0,
+        0
+      ],
+      "oversized": false
+    },
+    {
+      "id": "a10-03",
+      "agency": "Okinawa Urban Monorail",
+      "station": "Akamine Station",
+      "url": "https://www.yui-rail.co.jp/common/uploads/06a2bfe0d0a63fcb09b806c582f89203.pdf#page=1",
+      "cohort": "transport",
+      "sha256": "73481b80c5e7f25324116fda5cab07c9d742ce5bd03a6b37b87952948dd633a6",
+      "normalized": "b16c752da3c80a03d32c5248f1f7070ffa7bf8fa2cf2cd2f71c13733148ebb29",
+      "template": "33848e193d96badff657ed886206718e2aa1cdd977ec550a9621f3923e0ad9c5",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {
+        "3": 0.0821661
+      },
+      "evidence": {
+        "3": [
+          109,
+          110
+        ]
+      },
+      "desk": [],
+      "prior": {
+        "3": "OTHER"
+      },
+      "votes": {
+        "3": "DOWN"
+      },
+      "times_ms": [
+        1761,
+        1008
+      ],
+      "oversized": false
+    },
+    {
+      "id": "a10-04",
+      "agency": "Okinawa Urban Monorail",
+      "station": "Akamine Station",
+      "url": "https://www.yui-rail.co.jp/common/uploads/c0fae96099cd0a0e421d97cdbace9807.pdf#page=1",
+      "cohort": "transport",
+      "sha256": "2ef67a73f6c4e552c593746178cacca397d43aa60023f3e334783edf79f860a7",
+      "normalized": "38f03aa2e892349067a152dd2ec1faa26f42e718db55df0cb842b462e8771148",
+      "template": "b9cc78129574bb0db2e6ec13948046379288f8dd210fc548d246f5384e03a3ab",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {
+        "4": 0.0821661
+      },
+      "evidence": {
+        "4": [
+          109,
+          110
+        ]
+      },
+      "desk": [],
+      "prior": {
+        "4": "OTHER"
+      },
+      "votes": {
+        "4": "DOWN"
+      },
+      "times_ms": [
+        1777,
+        906
+      ],
+      "oversized": false
+    },
+    {
+      "id": "a10-05",
+      "agency": "Transport for NSW",
+      "station": "Glenfield Station",
+      "url": "https://transportnsw.info/alerts/details/ems-83408",
+      "cohort": "familiar",
+      "sha256": "55dec3fc278c9c0a79fd82603abf70b8ba603503d64e7ae5cff5d91b5e1c5aa2",
+      "normalized": "54096ae1fd0da936aac883b005fb1e1bb93f774d3325ab0a465acfe8f81100a2",
+      "template": "4f2d9ec0053667f9c03c47fac1ea49a441d58e553fd13ffe06d47879731eb563",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [
+        "4"
+      ],
+      "scores": {
+        "4": 0.55641544
+      },
+      "evidence": {
+        "4": [
+          23,
+          24
+        ]
+      },
+      "desk": [],
+      "prior": {
+        "4": "OTHER"
+      },
+      "votes": {
+        "4": "DOWN"
+      },
+      "times_ms": [
+        1418,
+        1436
+      ],
+      "oversized": false
+    },
+    {
+      "id": "a10-06",
+      "agency": "Transport for NSW",
+      "station": "Panania Station",
+      "url": "https://transportnsw.info/alerts/details/ems-84095",
+      "cohort": "familiar",
+      "sha256": "46dbba7e643296bdce03165dd96c4a115bfdf7b7aff996ed5ecb7d8bcab01168",
+      "normalized": "5ebb625f4852944f4440f7cc8395b565893e7a2bc769d5a6ff5da51afb229549",
+      "template": "c76db7abe9e0003197cc65b75a66584b6d526c906287ac1bf17e0cbd5c586d0a",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [
+        "2"
+      ],
+      "scores": {
+        "2": 0.58138118
+      },
+      "evidence": {
+        "2": [
+          21,
+          22
+        ]
+      },
+      "desk": [],
+      "prior": {
+        "2": "OTHER"
+      },
+      "votes": {
+        "2": "DOWN"
+      },
+      "times_ms": [
+        1435,
+        1530
+      ],
+      "oversized": false
+    },
+    {
+      "id": "a10-07",
+      "agency": "Transport for NSW",
+      "station": "Lidcombe Station",
+      "url": "https://transportnsw.info/alerts/details/ems-83423",
+      "cohort": "familiar",
+      "sha256": "5ed74942d1d2f81789ff2fe4e4a022a7580b5cf8cdfddbbaaa9758ac3c516bef",
+      "normalized": "ad5922087216e979ee345a73fbb68e183dddeb8e4078431367e229cc713289d4",
+      "template": "7e17b37422cc662534ecbe8e36e036ba8c4c7e9a9440def48b1c7fb3611268a7",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [
+        "1"
+      ],
+      "scores": {
+        "1": 0.59216208
+      },
+      "evidence": {
+        "1": [
+          22,
+          23
+        ]
+      },
+      "desk": [],
+      "prior": {
+        "1": "OTHER"
+      },
+      "votes": {
+        "1": "DOWN"
+      },
+      "times_ms": [
+        1549,
+        1480
+      ],
+      "oversized": false
+    },
+    {
+      "id": "a10-08",
+      "agency": "Transperth",
+      "station": "Elizabeth Quay Station",
+      "url": "https://www.transperth.wa.gov.au/Service-Updates/Service-Update-Details/elizabeth-quay-station-lift-disruption-12",
+      "cohort": "familiar",
+      "sha256": "d2b3f0ee7aef6518b574c8c0c64425d54f88b1eddc4e01322e88524b5fe1a839",
+      "normalized": "9b480aabcf5f74aca14a84f008d06cb244e539df2e288653549899492f810a81",
+      "template": "13e44791666daa00e3e08016b26a96ed79a4ef156d9df668f81dd637caa3724e",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {},
+      "evidence": {},
+      "desk": [],
+      "prior": {},
+      "votes": {},
+      "times_ms": [
+        0,
+        0
+      ],
+      "oversized": false
+    },
+    {
+      "id": "campus10-001",
+      "agency": "Carleton University",
+      "station": "Dunton Tower",
+      "url": "https://carleton.ca/fmp/event/dunton-tower-elevator-3-out-of-service/",
+      "cohort": "campus",
+      "sha256": "d1de93fdfbb37bf1f4333510ce6ae7b83a181517232c3663957036a8814ec2aa",
+      "normalized": "8f36c5d646377fd1e2772f1e8aa2157dd0597586d013e92a59bacc3d89633684",
+      "template": "3e1a73747ba657660a2b157fe1f409c71df46017032673023327aabcc76f73dc",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {
+        "3": 0.00751902
+      },
+      "evidence": {
+        "3": [
+          10,
+          11
+        ]
+      },
+      "desk": [],
+      "prior": {
+        "3": "OTHER"
+      },
+      "votes": {
+        "3": "DOWN"
+      },
+      "times_ms": [
+        1351,
+        1238
+      ],
+      "oversized": false
+    },
+    {
+      "id": "campus10-002",
+      "agency": "Wilfrid Laurier University",
+      "station": "Grand River Hall",
+      "url": "https://wlu.ca/campus-status/notices/2023/march/elevator-1-out-of-service---grand-river-hall---monday-march-27%2C-2023.html",
+      "cohort": "campus",
+      "sha256": "02c70bb2682f3f6c2d7c308b420eef4417a094af14058299000351e1200f42db",
+      "normalized": "9e2ebddbf4954b8bb5d651146ff0534c7a01c6cad081d907feb3e3dd4198dbb3",
+      "template": "1540d9af887c32791c723d9b540088e109c233a7128aea362f6aba58f89f3c7a",
+      "expected": [
+        "2"
+      ],
+      "baseline": [
+        "1",
+        "2"
+      ],
+      "model": [
+        "2"
+      ],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [
+        "2"
+      ],
+      "scores": {
+        "1": 0.05009662,
+        "2": 0.99273769
+      },
+      "evidence": {
+        "1": [
+          66,
+          67
+        ],
+        "2": [
+          253,
+          254
+        ]
+      },
+      "desk": [
+        "2"
+      ],
+      "prior": {
+        "1": "USE",
+        "2": "USE"
+      },
+      "votes": {
+        "1": "OTHER",
+        "2": "USE"
+      },
+      "times_ms": [
+        3138,
+        2217
+      ],
+      "oversized": false
+    },
+    {
+      "id": "campus10-003",
+      "agency": "Western University",
+      "station": "Spencer Engineering Building",
+      "url": "https://www.uwo.ca/ppd/uwosi/SEB%20Elevator%20A%20Interruption%3B%20Sept%2008%20to%20Nov%2003%2C%202025.pdf#page=2",
+      "cohort": "campus",
+      "sha256": "45e223aa7204b63312f289cb5e7f1e998bebc440ce2c403b63175ffe2c37623e",
+      "normalized": "cd98e5438a13ce672d6fcc1eae50f08c27d3cc813e3b1b4a29456760cc428755",
+      "template": "6ebe587dc564197b247e0bf13ecdb3cf4b64bec027056c591784d13ef8d4f70f",
+      "expected": [
+        "B"
+      ],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {},
+      "evidence": {},
+      "desk": [],
+      "prior": {},
+      "votes": {},
+      "times_ms": [
+        0,
+        0
+      ],
+      "oversized": false
+    },
+    {
+      "id": "campus10-004",
+      "agency": "Humber Polytechnic",
+      "station": "Lakeshore Campus, B Building",
+      "url": "https://humber.ca/alerts",
+      "cohort": "campus",
+      "sha256": "80098dce4d9a6e6e9100fc75b267211751ef1dd8c91404e58f4a7e546f67aee0",
+      "normalized": "eaab364d64230249b19fe68124a366af8b5adef51eeac990f1dbfcf23e691323",
+      "template": "21a20afe7742d65ba9e9bd73a6a2f5205e1f798fd90797f35ef69c40d33792e4",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {},
+      "evidence": {},
+      "desk": [],
+      "prior": {},
+      "votes": {},
+      "times_ms": [
+        0,
+        0
+      ],
+      "oversized": false
+    },
+    {
+      "id": "campus10-005",
+      "agency": "University of Toronto Scarborough",
+      "station": "Science Wing",
+      "url": "https://utsc.utoronto.ca/news-events/archived/message-10",
+      "cohort": "campus",
+      "sha256": "bb2e7ff6e1444b8fb31b139bc5d439a2fdb7023978a6adb1df28481b1fd2652d",
+      "normalized": "cbd9ed64ef7fb9ace2322a88ddce9cccd904f6fb24ee1c3987ba672053adbae7",
+      "template": "ec2b3b09b2659e62779ed6a3adb056790aa6b37e1ee245eb18231bda3111b0eb",
+      "expected": [
+        "4"
+      ],
+      "baseline": [
+        "1",
+        "4"
+      ],
+      "model": [
+        "4"
+      ],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [
+        "4"
+      ],
+      "scores": {
+        "1": 0.00276534,
+        "4": 0.95968911
+      },
+      "evidence": {
+        "1": [
+          23,
+          24
+        ],
+        "4": [
+          75,
+          76
+        ]
+      },
+      "desk": [
+        "4"
+      ],
+      "prior": {
+        "1": "USE",
+        "4": "USE"
+      },
+      "votes": {
+        "1": "DOWN",
+        "4": "USE"
+      },
+      "times_ms": [
+        1838,
+        1922
+      ],
+      "oversized": false
+    },
+    {
+      "id": "campus10-006",
+      "agency": "Wilfrid Laurier University",
+      "station": "Research and Academic Centre",
+      "url": "https://wlu.ca/campus-status/notices/2023/march/elevator-out-of-service---research-and-academic-centre-east-wing---march-24%2C-2023.html",
+      "cohort": "campus",
+      "sha256": "a6d6ff4f306ece2df058f172465af965e4927feeb36a0b59b89f1ba35d906d8b",
+      "normalized": "754c77514e7e8371fdb96ee9c0150dd9e0a8c06715d5504b237e919e423f17a8",
+      "template": "5920523de5c9d0c1f7db439574133a4a62ec23a4c39f483b3df5894a0b6a8360",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {},
+      "evidence": {},
+      "desk": [],
+      "prior": {},
+      "votes": {},
+      "times_ms": [
+        0,
+        0
+      ],
+      "oversized": false
+    },
+    {
+      "id": "campus10-007",
+      "agency": "Western University",
+      "station": "North Campus Building",
+      "url": "https://www.uwo.ca/ppd/uwosi/NCB%20Elevator%20B%20on%20Service%20December%205-23%202016%20PDF_review.pdf#page=1",
+      "cohort": "campus",
+      "sha256": "a90e26747d2869e094ffbd322a0ee43614d0301925840f927e6f875aecffca24",
+      "normalized": "1741e3b826f0b8cef08febb3cc3ad8009cf91cb5082dbc9a63e6f36a557393ae",
+      "template": "cf54b518aaeeeb087d86d71b7c77e534c1443d8d1ea5c397f3b950335440d7d6",
+      "expected": [
+        "A"
+      ],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {
+        "B": 0.00419867,
+        "A": 0.02127127
+      },
+      "evidence": {
+        "B": [
+          9,
+          10
+        ],
+        "A": [
+          32,
+          33
+        ]
+      },
+      "desk": [],
+      "prior": {
+        "A": "OTHER",
+        "B": "OTHER"
+      },
+      "votes": {
+        "A": "OTHER",
+        "B": "OTHER"
+      },
+      "times_ms": [
+        3537,
+        2403
+      ],
+      "oversized": false
+    },
+    {
+      "id": "campus10-008",
+      "agency": "Brock University",
+      "station": "Schmon Tower",
+      "url": "https://brocku.ca/brock-news/2017/12/schmon-tower-elevators-to-be-affected-by-construction/",
+      "cohort": "campus",
+      "sha256": "2d260c2a18bbe53ef3c730464c2713dcbcdbf98e563a0c209435da9e16b722f7",
+      "normalized": "8832b16a545c5801523042ccd8379721b3a2cea02b51c24bd78d94f2e57483f8",
+      "template": "9e31400634991732a0309fd17d5b82040ea99c49afb368309179cebf3a042748",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {
+        "1": 0.12646562,
+        "2": 0.0827037,
+        "3": 0.07582174,
+        "4": 0.01248883
+      },
+      "evidence": {
+        "1": [
+          228,
+          229
+        ],
+        "2": [
+          309,
+          310
+        ],
+        "3": [
+          451,
+          452
+        ],
+        "4": [
+          616,
+          617
+        ]
+      },
+      "desk": [
+        "2",
+        "3"
+      ],
+      "prior": {
+        "1": "OTHER",
+        "2": "OTHER",
+        "3": "OTHER",
+        "4": "OTHER"
+      },
+      "votes": {
+        "1": "OTHER",
+        "2": "DOWN",
+        "3": "DOWN",
+        "4": "DOWN"
+      },
+      "times_ms": [
+        9474,
+        4198
+      ],
+      "oversized": false
+    },
+    {
+      "id": "campus10-009",
+      "agency": "Wilfrid Laurier University",
+      "station": "Grand River Hall",
+      "url": "https://wlu.ca/campus-status/notices/2024/aug/elevator-2-is-out-of-service-grand-river-hall-monday-august-26-2024.html",
+      "cohort": "campus",
+      "sha256": "09212bcb1478511b038aeac8efd8a5d8a37f466f96aef54c89c3d26ba0d27e5d",
+      "normalized": "bbe2f865fd14f48814af15bbe2dac3260ec6e0f6b5d79786abb0250fdfe83fa5",
+      "template": "e4e14d786e5366bde52835aeead130c5aafd25289f9000657b1d4a57611c5d76",
+      "expected": [
+        "1"
+      ],
+      "baseline": [
+        "1",
+        "2"
+      ],
+      "model": [
+        "1"
+      ],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [
+        "1"
+      ],
+      "scores": {
+        "2": 0.01852592,
+        "1": 0.99309063
+      },
+      "evidence": {
+        "2": [
+          67,
+          68
+        ],
+        "1": [
+          304,
+          305
+        ]
+      },
+      "desk": [
+        "1"
+      ],
+      "prior": {
+        "1": "USE",
+        "2": "USE"
+      },
+      "votes": {
+        "1": "USE",
+        "2": "DOWN"
+      },
+      "times_ms": [
+        3178,
+        2213
+      ],
+      "oversized": false
+    },
+    {
+      "id": "campus10-010",
+      "agency": "University of British Columbia",
+      "station": "Forest Sciences Centre",
+      "url": "https://facilities.ubc.ca/2025/05/23/forest-sciences-centre-elevator-modernization-project-to-begin-on-june-23/",
+      "cohort": "campus",
+      "sha256": "2136d6804b20dc4fc85131ce4d38a0557729134ec6120ccb9e28e42aa5b3f1fd",
+      "normalized": "d2a631d85163a826b05580d0c691176dc07c20b588f1e1a4d23c8c2159b091c6",
+      "template": "cdd67d1829db863de4b2dfc69af5c7713a2e11acefb838ea94b8cb0bb5fb55ce",
+      "expected": [
+        "2",
+        "3"
+      ],
+      "baseline": [
+        "2",
+        "3"
+      ],
+      "model": [
+        "2",
+        "3"
+      ],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [
+        "2",
+        "3"
+      ],
+      "scores": {
+        "1": 0.020883,
+        "2": 0.97061013,
+        "3": 0.97061013
+      },
+      "evidence": {
+        "1": [
+          10,
+          11
+        ],
+        "2": [
+          68,
+          69
+        ],
+        "3": [
+          75,
+          76
+        ]
+      },
+      "desk": [
+        "2",
+        "3"
+      ],
+      "prior": {
+        "1": "OTHER",
+        "2": "USE",
+        "3": "USE"
+      },
+      "votes": {
+        "1": "DOWN",
+        "2": "USE",
+        "3": "USE"
+      },
+      "times_ms": [
+        2848,
+        2743
+      ],
+      "oversized": false
+    },
+    {
+      "id": "campus10-011",
+      "agency": "Carleton University",
+      "station": "Steacie Building",
+      "url": "https://carleton.ca/fmp/service-alerts/",
+      "cohort": "campus",
+      "sha256": "5b31f45b57be680e5b86b32bca931dbbd9b2fd13410572e24822f9cdf82c47fe",
+      "normalized": "88e74c62c7cd9ec5c4a06eae09508037beea3456ba11feb68b87e9a692ae4ec2",
+      "template": "572c1ff88b79e67d2b3f2bef8b9d7e8ff700bff024c281aac8eabb27f09abe83",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {
+        "2": 0.3482357
+      },
+      "evidence": {
+        "2": [
+          113,
+          114
+        ]
+      },
+      "desk": [],
+      "prior": {
+        "2": "OTHER"
+      },
+      "votes": {
+        "2": "OTHER"
+      },
+      "times_ms": [
+        1232,
+        1118
+      ],
+      "oversized": false
+    },
+    {
+      "id": "campus10-012",
+      "agency": "Western University",
+      "station": "Natural Science Centre",
+      "url": "https://www.uwo.ca/ppd/uwosi/NSC%20Elevator%20A%20on%20Intermittent%20Service%20Nov%2029%202017-Jan%2015%202018%20PDF_review.pdf#page=1",
+      "cohort": "campus",
+      "sha256": "227869d2128def83bbcd401da4bb993f9c991ced561b8f79b9d84f3df7ee4061",
+      "normalized": "ae370d6792edddea411424c313fa8c473c2ff241eb4b7ff60fb3d9cbaf0f0a42",
+      "template": "ead4fd8f6828e0b3a9c3d1cfc0b0d63086a6a136808d152ed85c737e4549d9aa",
+      "expected": [
+        "A",
+        "C"
+      ],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {
+        "A": 0.34531647,
+        "C": 0.43903302
+      },
+      "evidence": {
+        "A": [
+          218,
+          219
+        ],
+        "C": [
+          164,
+          165
+        ]
+      },
+      "desk": [
+        "A"
+      ],
+      "prior": {
+        "A": "OTHER",
+        "C": "OTHER"
+      },
+      "votes": {
+        "A": "DOWN",
+        "C": "OTHER"
+      },
+      "times_ms": [
+        2909,
+        2725
+      ],
+      "oversized": false
+    },
+    {
+      "id": "campus10-013",
+      "agency": "Wilfrid Laurier University",
+      "station": "Lazaridis Hall",
+      "url": "https://www.wlu.ca/campus-status/notices/2024/oct/elevator-out-of-service-at-lazaridis-hall-thursday-october-3-2024.html",
+      "cohort": "campus",
+      "sha256": "2a70668b3565301ef335d6502f4a2ffad9d4105d8ce829f09d2be62a5787e6cc",
+      "normalized": "7fd06fcbe1ea6fcb72c8810b3e9bc3644f02db0b465541ab24abe651b44d5f49",
+      "template": "75df207705942be2001971057525c63350fb0a291baf3ed09f688611af069f7c",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [
+        "1"
+      ],
+      "scores": {
+        "2": 0.06146207,
+        "1": 0.87443415
+      },
+      "evidence": {
+        "2": [
+          28,
+          29
+        ],
+        "1": [
+          282,
+          283
+        ]
+      },
+      "desk": [],
+      "prior": {
+        "1": "OTHER",
+        "2": "OTHER"
+      },
+      "votes": {
+        "1": "OTHER",
+        "2": "DOWN"
+      },
+      "times_ms": [
+        3511,
+        2082
+      ],
+      "oversized": false
+    },
+    {
+      "id": "campus10-014",
+      "agency": "University of Windsor",
+      "station": "Centre for Engineering Innovation",
+      "url": "https://www.uwindsor.ca/facilityservices/sites/uwindsor.ca.facilityservices/files/2026_05_20-cei_elevator_out_of_service_0.pdf#page=1",
+      "cohort": "campus",
+      "sha256": "057c3f7454868ea97473623a305a57d4d19df6864c996d8f3d1012f0f8c63bc9",
+      "normalized": "b4885ffad94591f682aa462b6d824894e5a2e9040954dbf92a303ecf654a51da",
+      "template": "8aad36af8dd9284fa7913646548bb0de2425bd5e4c37160e91dfdcf9a736909f",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {
+        "2": 0.09721093
+      },
+      "evidence": {
+        "2": [
+          74,
+          75
+        ]
+      },
+      "desk": [
+        "2"
+      ],
+      "prior": {
+        "2": "OTHER"
+      },
+      "votes": {
+        "2": "DOWN"
+      },
+      "times_ms": [
+        1342,
+        906
+      ],
+      "oversized": false
+    },
+    {
+      "id": "campus10-015",
+      "agency": "Humber Polytechnic",
+      "station": "North Campus, GH Building",
+      "url": "https://humber.ca/alerts",
+      "cohort": "campus",
+      "sha256": "e1b0b13dc8a0f77ca679933a473e0cd3fb64898d0c90e7dc0cede8a35ee2198b",
+      "normalized": "6cb48bedaa06e0094f69a7baa33a1fb6a80f219b69697090f3a74e4eefce2ae3",
+      "template": "a805c866aa0ec298dfacb3a849084e4d46a0c889bc0a5863b45fad9c6174081f",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [
+        "1"
+      ],
+      "scores": {
+        "1": 0.50191006
+      },
+      "evidence": {
+        "1": [
+          38,
+          39
+        ]
+      },
+      "desk": [],
+      "prior": {
+        "1": "OTHER"
+      },
+      "votes": {
+        "1": "OTHER"
+      },
+      "times_ms": [
+        1844,
+        1134
+      ],
+      "oversized": false
+    },
+    {
+      "id": "campus10-016",
+      "agency": "University of Windsor",
+      "station": "Leddy Library, West Wing",
+      "url": "https://www.uwindsor.ca/facilityservices/sites/uwindsor.ca.facilityservices/files/2026-03-23_nosi_-_leddy_west_elevator.pdf#page=1",
+      "cohort": "campus",
+      "sha256": "2cd2acc0356d3591484ff8a074a589178b636fc90a151b778d2fc42eee0ab0c4",
+      "normalized": "da67331a0b46dde9ab41101e74a3392880b201b560bf865f266590c82fc9449d",
+      "template": "7bc7d9e5ce7d9f51b3c2a462da711df073b0c1c941c16e7767d10963d53a08ee",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {},
+      "evidence": {},
+      "desk": [],
+      "prior": {},
+      "votes": {},
+      "times_ms": [
+        0,
+        0
+      ],
+      "oversized": false
+    },
+    {
+      "id": "c10-001",
+      "agency": "Port Authority of New York and New Jersey",
+      "station": "World Trade Center Transportation Hub (Oculus)",
+      "url": "https://www.explorewtc.com/en/local/plan-your-visit/getting-here/elevator-outage-wayfinding-assistance11.html",
+      "cohort": "conditional",
+      "sha256": "5aa57af4c6cf9acc50fe95a75db6321060a70e665e2c1abc1e5b29f5b446f415",
+      "normalized": "b998c1b3867e477cf96c248786467855090d4113ab28824d48fd4eae9f41873b",
+      "template": "da99ad7b534452af4008b6b6cd2df376de5264c7dec78ab1886f596ea5fa67fe",
+      "expected": [],
+      "baseline": [
+        "23"
+      ],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [
+        "23"
+      ],
+      "scores": {
+        "23": 0.94119564
+      },
+      "evidence": {
+        "23": [
+          79,
+          81
+        ]
+      },
+      "desk": [
+        "23"
+      ],
+      "prior": {
+        "23": "USE"
+      },
+      "votes": {
+        "23": "OTHER"
+      },
+      "times_ms": [
+        3478,
+        1153
+      ],
+      "oversized": false
+    },
+    {
+      "id": "c10-002",
+      "agency": "Port Authority of New York and New Jersey",
+      "station": "World Trade Center Transportation Hub (Oculus)",
+      "url": "https://www.explorewtc.com/en/local/plan-your-visit/getting-here/elevator-outage-wayfinding-assistance-c1-down.html",
+      "cohort": "conditional",
+      "sha256": "aa75731a373a530b83cb603014d2b65a2bf3b13149f447993ce8b3866bc9f951",
+      "normalized": "dabb90930a20d8222cd41db9568e619d363ca9a71d0980d9ce371276e780a5ad",
+      "template": "03efea3367601377d2b1774bc113b6b953e28de27c2c06445b39e05750f05fcb",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [
+        "23"
+      ],
+      "scores": {
+        "23": 0.83056002
+      },
+      "evidence": {
+        "23": [
+          80,
+          82
+        ]
+      },
+      "desk": [
+        "23"
+      ],
+      "prior": {
+        "23": "OTHER"
+      },
+      "votes": {
+        "23": "DOWN"
+      },
+      "times_ms": [
+        1911,
+        863
+      ],
+      "oversized": false
+    },
+    {
+      "id": "c10-003",
+      "agency": "Port Authority of New York and New Jersey",
+      "station": "World Trade Center Transportation Hub (Oculus)",
+      "url": "https://www.explorewtc.com/en/local/plan-your-visit/getting-here/elevator-outage-wayfinding-assistance--c2-main-level.html",
+      "cohort": "conditional",
+      "sha256": "1e495a58d844b5c3ac029969738f256203de71c171f821ae426aaf0d2dbd9472",
+      "normalized": "1cb93b933a8144e2de3d432226c9a5041aa469e40734739e0888cc4c4787feb1",
+      "template": "6b7857a7ef3f4e88a9185d69b721e62122bc5094ca454e5cc18d1837d65a5eb1",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [
+        "23"
+      ],
+      "scores": {
+        "23": 0.9466723
+      },
+      "evidence": {
+        "23": [
+          83,
+          85
+        ]
+      },
+      "desk": [
+        "23"
+      ],
+      "prior": {
+        "23": "OTHER"
+      },
+      "votes": {
+        "23": "OTHER"
+      },
+      "times_ms": [
+        1451,
+        762
+      ],
+      "oversized": false
+    },
+    {
+      "id": "c10-004",
+      "agency": "Port Authority of New York and New Jersey",
+      "station": "World Trade Center Transportation Hub (Oculus)",
+      "url": "https://www.explorewtc.com/en/local/plan-your-visit/getting-here/elevator-outage-wayfinding-assistance-c1-up.html",
+      "cohort": "conditional",
+      "sha256": "5e6322ae9f8a0ac5db320af53544e200c9c44d810ee0d742a05bc2ee69bf8c48",
+      "normalized": "1ff705dadef6464b8260ae36053f2bdd7218b9233110f15fd38206143126426e",
+      "template": "3f8cbea0bdb16214acec614ab70e2d25efa65ec6d8536a816b6ef9653e1d0b02",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [
+        "23"
+      ],
+      "scores": {
+        "23": 0.93952017
+      },
+      "evidence": {
+        "23": [
+          80,
+          82
+        ]
+      },
+      "desk": [
+        "23"
+      ],
+      "prior": {
+        "23": "OTHER"
+      },
+      "votes": {
+        "23": "DOWN"
+      },
+      "times_ms": [
+        1595,
+        935
+      ],
+      "oversized": false
+    },
+    {
+      "id": "c10-005",
+      "agency": "Port Authority of New York and New Jersey",
+      "station": "World Trade Center Transportation Hub (Oculus)",
+      "url": "https://www.explorewtc.com/en/local/plan-your-visit/getting-here/elevator-outage-wayfinding-assistance---l1-street.html",
+      "cohort": "conditional",
+      "sha256": "58a2b830cea98f0d4cca02e08ea281c594e4e4bc5853370365b5dd59ad841ead",
+      "normalized": "c52bd6df5d5724bf3fd38309689ad8aa233a3045992b432db1a94de0bba68b25",
+      "template": "15f90c729064fcbee7d6964236e7486e84e1874a220971f7568aa7bf3cbe435a",
+      "expected": [
+        "19",
+        "20"
+      ],
+      "baseline": [
+        "19",
+        "20",
+        "23"
+      ],
+      "model": [
+        "19",
+        "20"
+      ],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [
+        "19",
+        "20",
+        "23"
+      ],
+      "scores": {
+        "23": 0.93004362,
+        "19": 0.95270385,
+        "20": 0.95270385
+      },
+      "evidence": {
+        "23": [
+          80,
+          82
+        ],
+        "19": [
+          433,
+          435
+        ],
+        "20": [
+          439,
+          441
+        ]
+      },
+      "desk": [
+        "19",
+        "20",
+        "23"
+      ],
+      "prior": {
+        "19": "USE",
+        "20": "USE",
+        "23": "USE"
+      },
+      "votes": {
+        "19": "USE",
+        "20": "USE",
+        "23": "OTHER"
+      },
+      "times_ms": [
+        5095,
+        2978
+      ],
+      "oversized": false
+    },
+    {
+      "id": "a10x-01",
+      "agency": "Northern Beaches Council",
+      "station": "Manly National Car Park",
+      "url": "https://preprod-www.northernbeaches.nsw.gov.au/services/parking/manly-parking-stations",
+      "cohort": "adjacent",
+      "sha256": "5246bfd296114900e9223c000b9dfa14d2dd3e3755d8dfb2bd6667d6b4fe62a2",
+      "normalized": "5a9b08ab1eb535b94437203ba057ded7864aa6bf57430c56509564e513d1b8d4",
+      "template": "a907c6ec9aaef4af8c47c2cb41dc1836307479e1e75d3f2a590e1e8d15bc635a",
+      "expected": [
+        "1",
+        "2"
+      ],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [
+        "1",
+        "2"
+      ],
+      "scores": {
+        "1": 0.98955578,
+        "2": 0.98955578
+      },
+      "evidence": {
+        "1": [
+          190,
+          191
+        ],
+        "2": [
+          200,
+          201
+        ]
+      },
+      "desk": [
+        "1",
+        "2"
+      ],
+      "prior": {
+        "1": "OTHER",
+        "2": "OTHER"
+      },
+      "votes": {
+        "1": "OTHER",
+        "2": "OTHER"
+      },
+      "times_ms": [
+        4085,
+        2769
+      ],
+      "oversized": false
+    }
+  ]
+}
