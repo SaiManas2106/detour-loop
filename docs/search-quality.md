@@ -62,3 +62,22 @@ The [current selector](https://github.com/SaiManas2106/detour-loop/commit/f4bcfd
 Run `python -B tools/lookup_eval.py --final` to verify the first two filters and reproduce the current rerun. Across **90 already known synthetic questions**, the new shortlist contained 69 of 70 relevant lines with no extras. At least one correct line appeared on all 50 answerable questions. The 40 unsupported questions had empty shortlists. One question in the 30-query set (`q006`) requests three lines. The two-line limit omits a line about lift 701, which remains visible in the original ranking. The browser test checks that case.
 
 The current numbers measure regression coverage after inspecting the errors. We need independent queries and a broader corpus to estimate how the revised shortlist handles new material. No search score is a probability that a lift works.
+
+## Another 55 live searches
+
+We requested 30 synthetic questions from an independent author and subsequently 25 from a different one. Both use the same five stations and 22 drafts. The [plan and file digests](next-transfer.md) preceded the corresponding revisions. Each query ran on the private Sprite through the Pinecone connector. The server sent the question and station filter without the relevance labels. Duplicate normalized queries are rejected.
+
+| Questions and method | Correct | Extra | Missed | Precision | Recall | Answerable with a hit | Unsupported with a suggestion |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 30 fresh, raw first two | 23 | 37 | 4 | 38.33% | 85.19% | 17/18 | 12/12 |
+| 30 fresh, prior selector | 15 | 3 | 12 | 83.33% | 55.56% | 13/18 | 3/12 |
+| Same 30 after revisions | 27 | 0 | 0 | 100% | 100% | 18/18 | 0/12 |
+| Next 25 fresh, raw first two | 22 | 28 | 6 | 44% | 78.57% | 15/15 | 10/10 |
+| Next 25 fresh, prior selector | 19 | 6 | 9 | 76% | 67.86% | 11/15 | 5/10 |
+| Next 25 fresh, revised selector | 19 | 5 | 9 | 79.17% | 67.86% | 11/15 | 4/10 |
+
+The [revision](https://github.com/SaiManas2106/detour-loop/commit/ebb36a22c8d26f03fe4f16378c78ed4b32247449) retained every relevant line the previous selector found on the 25 new prompts. It removed a suggestion about a call button that the draft did not mention. It still lost seven correct links in the raw first two positions and found four different ones. One example asks for help editing a term. The selector interprets the request as an equipment replacement. Another asks if showing a ticket is required. A direction mentioning a paid area cannot establish that rule. These are inspection leads.
+
+**Decision.** Show all original hits and highlight omitted relevant lines on labeled examples. Never represent a shortlist as an answer. Try the first question of the last group in **Evidence & tests**. Two expected lines are missing from the shortlist. The references come from the offline evaluation, unavailable for arbitrary live questions.
+
+Run `python -B tools/search_audit.py` and `python -B tools/search_audit.py --release` for the [30-question record](../data/search-audit.json) and [25-question record](../data/search-release.json). To compare the previous selector on the same last group, run `python -B -c "from tools.search_audit import evaluate, pre_transfer; print(evaluate(pre_transfer,True)['refined'])"`. No new provider requests are needed.

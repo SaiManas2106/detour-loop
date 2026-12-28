@@ -10,11 +10,21 @@ Detour Loop is a single-editor review agent. It checks active English elevator i
 
 [Follow the development milestones and commit history](docs/progress.md) · [Read the prespecified test plan](docs/precision-plan.md) · [Run a private human review](docs/human-review.md)
 
+## Try one edit that changes the decision
+
+Run `python -B tools/replay.py` and open `artifacts/Detour-Loop.html`. Choose **Test notices → Check a missing lift number**. The first direction says **3-07**. The guide lists **307**. In the first notice, change 3-07 to 307. The two directions now send passengers in a circle. Undo the edit and the loop disappears. This is an invented example. The agent leaves the ID decision to the editor.
+
+[Preview the exercise](docs/station-check.png) · [Check the station guide study](docs/operator-results.md)
+
 ## What happened outside Boston?
 
 On 20 previously unscored Sound Transit alerts, the revised reader found all 20 recommended lift IDs and added one extra. **Precision rose from 73.33% to 95.24% and recall from 55% to 100%** against the original version on those same alerts. All the positive examples came from three familiar stations. On a separate first test at 11 unfamiliar station groups, precision was **88.24%** with 100% recall. Both samples were small, deliberately selected and labeled by AI. [Compare the first runs, errors and known reruns](docs/cross-agency.md).
 
-The [90-question Pinecone study](docs/search-quality.md) checks which draft sentences to inspect. On the last 20 unseen questions, filtering hid useful lines. **Evidence & tests** now shows the full original ranking beside a two-line shortlist. Search alone cannot put a sentence on hold.
+[Atlanta and London](docs/operator-results.md) exposed two false flags from ride counts and two missed single-letter IDs. On 32 new synthetic signs after repairs, precision was 86.96% and recall 100%. The remaining three false flags are fixed on the known rerun.
+
+**A separate directory test** reserved 174 Delhi Metro stations. The directory reader extracted 264/269 equipment IDs with zero extras, up from 257/269 using the earlier prose rules. It recovered 12 and lost five. The directory cannot verify availability.
+
+The [145-question Pinecone study](docs/search-quality.md) checks which draft sentences to inspect. On the last 25 unseen questions the shortlist found 19/28 relevant lines. The raw top two found 22/28. **Evidence & tests** shows all original results and highlights labeled lines missing from the shortlist. Search alone cannot put a sentence on hold.
 
 [Try the voluntary six-notice pilot](https://saimanas2106.github.io/detour-loop/) · [How responses are handled](docs/volunteer.md). This separate exercise uses historical Boston examples and requires no login. Human results are pending.
 

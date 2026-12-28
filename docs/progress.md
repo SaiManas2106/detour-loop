@@ -38,6 +38,18 @@ The project starts with a plan and a hypothesis. Each version below records a de
 | [30 new Pinecone prompts](https://github.com/SaiManas2106/detour-loop/commit/c5732747f0d17fcd76c2a780bf8c7a57f84f59e4) | Strict matching preserved just 2/25 target lines | Revised the filter before the [next 20 prompts](https://github.com/SaiManas2106/detour-loop/commit/eb81d37641667a75db8c5e5927b17b184e44c180). Recall still fell from 80% to 53.33%. |
 | [Current desk](https://github.com/SaiManas2106/detour-loop/commit/84518c690bcd430a665ea86026a2107d7ed6f097) | [Known rerun](search-quality.md) recovered 69/70 target lines | Display all original results beside suggestions. Start a [separate pilot](volunteer.md) on historical Boston notices. |
 
+## Which changes held up on new material?
+
+The [next test plan](next-transfer.md) separates the [operator results](operator-results.md) from [search](search-quality.md). Keep the original result visible for each correction.
+
+| Before inspecting each new set | First observation | Resulting decision |
+|---|---|---|
+| [Atlanta and London](https://github.com/SaiManas2106/detour-loop/commit/f946549976301276afd4808970fe59142216666b) | Four exact-set errors on 22 examples | Read single-letter names and distinguish ride counts. Preserve hyphens between numbers. |
+| [32 synthetic signs](https://github.com/SaiManas2106/detour-loop/commit/6dcc6d845300c34ed1cde8dd57667f265070340c) | 20 of 20 directions recovered, three extras | Recognize future service and directly withdrawn instructions. |
+| [25 additional searches](https://github.com/SaiManas2106/detour-loop/commit/c4601669b54717c931f592c4b2e9342e51a0a3a8) | One fewer unsupported result than the prior selector, all 19 previous correct hits kept. Raw top two still found 22. | Highlight labeled omissions in the evidence view. Keep every original line accessible. |
+| [174 reserved Delhi stations](https://github.com/SaiManas2106/detour-loop/commit/e453852898682f995c0774db1881dd678f6ef45b) | 264/269 directory IDs with no extras. Five prior correct links lost. | [Fix omitted cells and trailing qualifiers](https://github.com/SaiManas2106/detour-loop/commit/6e107bd6074ed9c53271af6fe0546fe2fda27e02). No inference of availability. |
+| [Interactive check](https://github.com/SaiManas2106/detour-loop/commit/ecf9e191cb948ebb2574b74726deaddb17820d60) | Similar names can refer to distinct equipment. A wrong merge can manufacture a loop. | Let reviewers compare IDs against a pasted directory row without changing holds. |
+
 ## Verify the history
 
 From a trusted full clone, run `python -B tools/check_history.py`. This [optional check](../tools/check_history.py) retrieves the original Python reader and rule file from each of four fixed commits into an isolated temporary directory. It compares all 284 baseline predictions and all 284 first-test predictions with the stored results. It requires local Git history. For a source ZIP, run `python -B tools/verify.py` instead to reproduce the measurements from the included rule snapshots.
