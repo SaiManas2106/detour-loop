@@ -1,0 +1,55 @@
+{
+  "digest": "2ccbd89ed62499a20fb7fc0d8fc0b6dc1d6686dcdbe203bea4c839690552e869",
+  "all": {
+    "n": 6122,
+    "unique_texts": 520,
+    "distinct_bodies": 210,
+    "before": {
+      "check": 4838,
+      "manual": 1252,
+      "hold": 32
+    },
+    "after": {
+      "hold": 6122
+    },
+    "explicit": 6122,
+    "original_conflict": 35,
+    "revised_conflict": 32,
+    "newly_unflagged": 0
+  },
+  "other_ids": {
+    "n": 5876,
+    "unique_texts": 480,
+    "distinct_bodies": 199,
+    "before": {
+      "check": 4631,
+      "manual": 1213,
+      "hold": 32
+    },
+    "after": {
+      "hold": 5876
+    },
+    "explicit": 5876,
+    "original_conflict": 34,
+    "revised_conflict": 32,
+    "newly_unflagged": 0
+  },
+  "first_body": {
+    "n": 210,
+    "unique_texts": 210,
+    "distinct_bodies": 210,
+    "before": {
+      "check": 144,
+      "manual": 65,
+      "hold": 1
+    },
+    "after": {
+      "hold": 210
+    },
+    "explicit": 210,
+    "original_conflict": 2,
+    "revised_conflict": 1,
+    "newly_unflagged": 0
+  },
+  "unresolved": []
+}
