@@ -9,6 +9,35 @@ from tools import human_review as review
 
 
 class HumanReview(unittest.TestCase):
+    def test_whole_only_public_text_no_source_and_separate_batch(self):
+        data = review.packet(whole=True)
+        self.assertEqual(len(data["cases"]), 57)
+        self.assertEqual(data["batch"], "26b8dd220566ac33604eff54b37d56c217417e7f78aabaed68a6a34ad410667b")
+        rendered = review.render(data)
+        payload = json.loads(rendered.split('type="application/json">')[1].split("</script>")[0])
+        self.assertEqual(set(payload), {"batch", "schema", "cases"})
+        originals = json.loads((review.ROOT / "data" / "real-whole.json").read_bytes())
+        texts = {row["id"]: row["text"] for row in originals}
+        for case in payload["cases"]:
+            self.assertEqual(set(case), {"id", "date", "text", "source"})
+            self.assertIsNone(case["source"])
+            self.assertEqual(case["text"], texts[case["id"]])
+        with TemporaryDirectory() as tmp:
+            a, b, sheet = [Path(tmp) / s for s in ("a.json", "b.json", "sheet.json")]
+            example = data["cases"][0]
+            submission = dict(schema=data["schema"], batch=data["batch"], answers=[[example["id"], []]])
+            for path in (a, b):
+                path.write_text(json.dumps(submission))
+            with self.assertRaises(ValueError):
+                review.compare(a, b)
+            form = review.compare(a, b, whole=True, worksheet=True)
+            sheet.write_text(json.dumps(dict(form, confirmed=True)))
+            with patch("language.references", return_value=[]) as reader:
+                report = review.compare(a, b, whole=True, adjudication=sheet)
+                reader.assert_called_once_with(example["text"], "")
+            self.assertEqual(report["total"], 57)
+            self.assertEqual(report["reader_resolved_only"]["scored"], 1)
+
     def test_blind_repeatable_build(self):
         data = review.packet()
         self.assertEqual(len(data["cases"]), 215)

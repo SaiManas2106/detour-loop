@@ -26,7 +26,7 @@ blockquote .k{display:block;color:#ffaf8a;margin-bottom:9px}#body{white-space:pr
 <header><div><b>↻</b> Detour Loop</div><span class="k">Blind review · Offline</span></header>
 <main>
 <section id="intro">
-<div class="k">215 historical notices · MassDOT / MBTA</div>
+<div class="k" id="scope"></div>
 <h1>Which other lifts should a rider use?</h1>
 <p>Read the original directions on your own. Include every numbered lift recommended for any passenger, even on an optional route or an intermediate step.</p>
 <aside>Leave out the source lift, warnings, landmarks, addresses, descriptions, crew use and lifts that require a future reopening. Keep leading zeros.</aside>
@@ -37,7 +37,7 @@ blockquote .k{display:block;color:#ffaf8a;margin-bottom:9px}#body{white-space:pr
 </section>
 <section id="review" hidden>
 <div class="row k"><span id="position"></span><span id="counts" aria-live="polite"></span></div>
-<progress value="0" max="215" aria-label="Notices answered"></progress>
+<progress value="0" aria-label="Notices answered"></progress>
 <div id="card">
 <h2 tabindex="-1" id="question">Which other lifts are recommended?</h2>
 <blockquote><span class="k" id="source"></span><span id="body"></span></blockquote>
@@ -69,6 +69,17 @@ const el=id=>document.getElementById(id);
 const {schema,batch,cases}=JSON.parse(el('packet').textContent);
 const sources=new Map(cases.map(c=>[c.id,c.source]));
 const total=cases.length;
+const whole=cases.every(c=>c.source===null);
+document.querySelector('progress').max=total;
+el('scope').textContent=total+(whole?' full announcements':' historical directions')+' · MassDOT / MBTA';
+if(whole){
+ document.title='Detour Loop · Full announcement review';
+ document.querySelector('h1').textContent='Which lifts does the announcement recommend?';
+ document.querySelector('#intro p').textContent='Read the entire historical announcement as an editor. Use the heading and any directions together. Include every numbered lift riders are directed to use during the disruption, including optional and intermediate steps.';
+ document.querySelector('#intro aside').textContent='No separate source lift is shown. Leave out closures, warnings, landmarks, addresses, descriptions, crew use and lifts that require a future reopening. Keep leading zeros.';
+ el('question').textContent='Which lifts are recommended during the disruption?';
+ el('hint').textContent='Separate numbers with commas. Include alternatives and intermediate steps. Exclude closures, warnings and landmarks.';
+}
 let records=new Map(),index=-1,original='';
 const valid=(ids,source)=>Array.isArray(ids)&&ids.length<=16&&new Set(ids).size===ids.length&&
   ids.every(v=>typeof v==='string'&&/^[0-9]{1,5}$/.test(v)&&v!==source);
@@ -114,7 +125,7 @@ function show(i){
  el('jump').value=String(i);
  if(!done){
   const row=cases[i],current=records.get(row.id);
-  el('source').textContent='Source lift '+row.source+' · Notice '+row.id+' · '+row.date+' UTC';
+  el('source').textContent=(whole?'':'Source lift '+row.source+' · ')+'Notice '+row.id+' · '+row.date+' UTC';
   el('body').textContent=row.text;
   original=current?current.join(', '):'';
   el('answer').value=original;
@@ -139,7 +150,7 @@ function updateOption(i){
 function submit(value){
  const row=cases[index];
  if(value!==null&&!valid(value,row.source)){
-  warn('Use distinct numeric IDs other than the source lift, separated by commas.');
+  warn(whole?'Use distinct numeric IDs separated by commas.':'Use distinct numeric IDs other than the source lift, separated by commas.');
   el('answer').focus();
   return;
  }
@@ -162,7 +173,7 @@ el('save').onclick=()=>{
  const link=document.createElement('a');
  const data=JSON.stringify({schema,batch,answers:[...records]});
  link.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));
- link.download='detour-blind-'+records.size+'.json';
+ link.download=(whole?'detour-whole-':'detour-blind-')+records.size+'.json';
  link.click();
  setTimeout(()=>URL.revokeObjectURL(link.href),1000);
  el('saved').textContent='Download requested for '+records.size+' answers. Check your file before closing.';

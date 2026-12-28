@@ -17,14 +17,18 @@ def digest(value):
     return hashlib.sha256(raw).hexdigest()
 
 
-def packet():
+def packet(whole=False):
+    files = ("real-whole.json",) if whole else ("real-boston.json", "real-recent.json")
+    total = 57 if whole else 215
     cases = []
-    for name in ("real-boston.json", "real-recent.json"):
+    for name in files:
         for row in json.loads((ROOT / "data" / name).read_bytes()):
+            if (row["lift"] is None) != whole:
+                raise ValueError("Unexpected source lift visibility.")
             day = datetime.fromtimestamp(row["created"], timezone.utc).date()
             cases.append(dict(id=row["id"], date=str(day), source=row["lift"], text=row["text"]))
-    if len(cases) != 215 or len({c["id"] for c in cases}) != 215:
-        raise ValueError("Expected 215 distinct notice IDs.")
+    if len(cases) != total or len({c["id"] for c in cases}) != total:
+        raise ValueError(f"Expected {total} distinct notice IDs.")
     cases.sort(key=lambda c: digest([SCHEMA, c["id"]]))
     return dict(schema=SCHEMA, batch=digest(cases), cases=cases)
 
@@ -38,10 +42,11 @@ def render(data):
 
 
 def build():
-    target = ROOT / "artifacts" / "Blind-review.html"
-    target.parent.mkdir(exist_ok=True)
-    target.write_text(render(packet()), encoding="utf-8", newline="\n")
-    print("Built a blind form for 215 public notices. No human responses collected.")
+    for whole, name in ((False, "Blind-review.html"), (True, "Blind-whole.html")):
+        target = ROOT / "artifacts" / name
+        target.parent.mkdir(exist_ok=True)
+        target.write_text(render(packet(whole)), encoding="utf-8", newline="\n")
+    print("Built separate blind forms for 215 directions and 57 whole notices. No human responses collected.")
 
 
 def read_file(path):
@@ -79,7 +84,7 @@ def load_review(path, data, sources):
     obj = read_file(path)
     if (set(obj) != {"schema", "batch", "answers"} or
             obj["schema"] != data["schema"] or obj["batch"] != data["batch"]):
-        raise ValueError("Use the anonymous export from this version of Blind-review.html.")
+        raise ValueError("Use exports from the selected review packet. Use --whole for full notices.")
     return answers(obj["answers"], sources)
 
 
@@ -95,7 +100,7 @@ def score(cases, consensus):
     for case in cases:
         if case["id"] not in consensus:
             continue
-        source = case["source"]
+        source = case["source"] or ""
         predicted = {r["to"] for r in references(case["text"], source)} - {source}
         target = set(consensus[case["id"]])
         exact += predicted == target
@@ -106,10 +111,10 @@ def score(cases, consensus):
                 precision=ratio(tp, tp + fp), recall=ratio(tp, tp + fn))
 
 
-def compare(left, right, *, worksheet=False, adjudication=None):
+def compare(left, right, *, whole=False, worksheet=False, adjudication=None):
     if left.samefile(right):
         raise ValueError("Two separate review files are required.")
-    data = packet()
+    data = packet(whole)
     sources = {c["id"]: c["source"] for c in data["cases"]}
     a, b = [load_review(p, data, sources) for p in (left, right)]
     pair = digest([data["batch"], a, b])
@@ -156,6 +161,7 @@ def main():
     check = commands.add_parser("compare")
     check.add_argument("left", type=Path)
     check.add_argument("right", type=Path)
+    check.add_argument("--whole", action="store_true", help="Compare 57 full notices with source IDs withheld.")
     mode = check.add_mutually_exclusive_group()
     mode.add_argument("--worksheet", action="store_true")
     mode.add_argument("--adjudication", type=Path)
@@ -164,7 +170,8 @@ def main():
         if args.command == "build":
             build()
         else:
-            result = compare(args.left, args.right, worksheet=args.worksheet, adjudication=args.adjudication)
+            result = compare(args.left, args.right, whole=args.whole, worksheet=args.worksheet,
+                             adjudication=args.adjudication)
             print(json.dumps(result, indent=2))
     except (OSError, ValueError, RecursionError) as error:
         cli.error(str(error))

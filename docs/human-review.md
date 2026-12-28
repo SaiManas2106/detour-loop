@@ -1,4 +1,4 @@
-# Independent review of 215 historical notices
+# Independent review of historical notices
 
 This is a protocol and an offline collection tool. No volunteer responses have been collected by building or testing it. It measures agreement on the wording of archived MassDOT / MBTA notices. It cannot verify which lifts worked, how passengers traveled or whether an editor saved time.
 
@@ -10,14 +10,21 @@ This is a protocol and an offline collection tool. No volunteer responses have b
    python -B tools/human_review.py build
    ```
 
-2. Recruit two consenting reviewers who have not seen these examples, labels, suggestions, prior scoring or the assisted exercise. Keep anyone with prior exposure in a separate pilot. Do not mix the 16 synthetic timing cases, scripted checks, model annotations or any other sample with these results.
-3. Give each reviewer only `artifacts/Blind-review.html`. Use the same packet for both. It contains original notice bodies, public IDs, UTC creation dates and source lift IDs in a fixed mixed order. It reads no external resources. Do not show reviewers the project, results, reader, alternative answers or each other's work.
+2. Select one of the two packets built by this command. Recruit two consenting reviewers per packet who have not seen these examples, labels, suggestions, prior scoring or the assisted exercise. Keep anyone with prior exposure in a separate pilot. Do not mix the 16 synthetic timing cases, scripted checks, model annotations or any other sample with these results.
+3. Give each reviewer only the selected HTML. Use the same packet for both reviewers in each pair. The files include public IDs and UTC creation dates in a fixed mixed order. They read no external resources. Do not show reviewers the project, results, reader, alternative answers or each other's work.
+
+| Packet | Task | Comparison |
+| --- | --- | --- |
+| `artifacts/Blind-review.html` | Read 215 direction texts with source IDs supplied. | Default |
+| `artifacts/Blind-whole.html` | Read 57 full announcements as an editor. Source IDs are withheld as separate metadata. | Add `--whole` |
 
 ## Instructions for each reviewer
 
 Agree on voluntary participation, who can view the files, when they will be deleted and how to withdraw. Ideally use a transit communications editor and an accessibility reviewer. Ask each to try a short block before a break and use separate people for the [timed exercise](editor-trial.md). Do not combine a practice session with the final review.
 
-Open the file locally and work independently. For each notice, enter every other numbered lift the directions recommend for any passenger. Include intermediate steps, alternative routes and directions for different platforms. Keep leading zeros and separate IDs with commas. Leave out the source lift, warnings, landmarks, addresses, descriptions, crew use and future reopenings.
+Open the file locally and work independently. For each notice, enter every numbered lift the directions recommend for any passenger during the disruption. Include intermediate steps, alternative routes and directions for different platforms. Keep leading zeros and separate IDs with commas. Leave out the supplied source lift, closures, warnings, landmarks, addresses, descriptions, crew use and future reopenings.
+
+For the full announcements, read the heading together with any directions. A heading may be the entire notice. Identify active alternatives from the wording alone. An ID in a closure announcement does not by itself establish a recommendation. No source ID is supplied separately or inferred for scoring.
 
 Choose **No other lift** if no qualifying ID appears, or **Unsure** if the wording prevents a decision. Confirming an answer advances to an open notice. The menu lets you revisit any notice and **Review unsure** locates ambiguous ones. There is no timer.
 
@@ -42,8 +49,16 @@ A human adjudicator should reread the disputed or uncertain notices in `needs_re
 python -B tools/human_review.py compare a.json b.json --adjudication decisions.json
 ```
 
-Only this last command runs the current reader. It scores initial agreements plus definite adjudications. Report scored coverage out of 215, remaining exclusions and exact set matches. Precision divides true positives by predicted notice–lift pairs. Recall divides true positives by human-labeled pairs. Undefined ratios appear as `null`. These notices were already available during development. Treat this as a check of interpretation on known material. A separate unseen sample would be needed to estimate generalization. Keep individual responses private and apply the retention period agreed with volunteers.
+For the separate full-announcement review, use its own pair and worksheet throughout. Stop after the second command for manual adjudication as described above. Each page and the comparison command validate the packet fingerprint.
+
+```sh
+python -B tools/human_review.py compare --whole whole-a.json whole-b.json
+python -B tools/human_review.py compare --whole whole-a.json whole-b.json --worksheet > whole-decisions.json
+python -B tools/human_review.py compare --whole whole-a.json whole-b.json --adjudication whole-decisions.json
+```
+
+Only a confirmed `--adjudication` runs the current reader. It scores initial agreements plus definite adjudications. Report each packet separately, including scored coverage out of 215 or 57, remaining exclusions and exact set matches. Precision divides true positives by predicted notice–lift pairs. Recall divides true positives by human-labeled pairs. Undefined ratios appear as `null`. Treat this as a check of interpretation on known material. A separate unseen sample would be needed to estimate generalization. Keep individual responses private and apply the retention period agreed with volunteers.
 
 ## Scripted checks
 
-`python -B -m unittest tests.test_human_review` checks the frozen packet, validation and a temporary fictional comparison. After building, `node tools/check_human.cjs` optionally exercises offline Chromium with Playwright, including invalid uploads, resume and completion. Neither command supplies volunteer evidence.
+`python -B -m unittest tests.test_human_review` checks both frozen packets, validation and temporary scripted comparisons. After building, `node tools/check_human.cjs` optionally exercises both forms in offline Chromium with Playwright, including invalid uploads, cross-packet rejection, resume and completion. Neither command supplies volunteer evidence.
