@@ -1,0 +1,125 @@
+[
+  {
+    "id": "fresh22-1",
+    "agency": "Tokyo Monorail",
+    "station": "Haneda Airport Terminal 1",
+    "template": "reinforcement",
+    "url": "https://www.tokyo-monorail.co.jp/news/pdf/press_20231214.pdf",
+    "kind": "elevator",
+    "language": "ja",
+    "expected": [],
+    "direction": true,
+    "mapLabels": [],
+    "locationKeys": [
+      "\u5357\u53e3"
+    ],
+    "sha256": "18c920ecb4044118f59ff078894e43b8c84c4ef17dc259ca1543efe24cf44e0a"
+  },
+  {
+    "id": "fresh22-2",
+    "agency": "Tokyo Monorail",
+    "station": "Haneda Airport Terminal 1",
+    "template": "staggered-renewal",
+    "url": "https://www.tokyo-monorail.co.jp/pdf/haneda1_elevator-caution.pdf",
+    "kind": "elevator",
+    "language": "ja",
+    "expected": [],
+    "direction": true,
+    "mapLabels": [],
+    "locationKeys": [],
+    "sha256": "6e6aeacc296a3736c134921360bd23f0efb017930d5c8eb2114715e78dd9b92b"
+  },
+  {
+    "id": "fresh22-3",
+    "agency": "JR Hokkaido",
+    "station": "Soen",
+    "template": "transfer-at-another-station",
+    "url": "https://www.jrhokkaido.co.jp/CM/Info/press/pdf/20261116_KO_soen_EV.pdf",
+    "kind": "elevator",
+    "language": "ja",
+    "expected": [],
+    "direction": true,
+    "mapLabels": [],
+    "locationKeys": [
+      "\u672d\u5e4c\u99c5"
+    ],
+    "sha256": "f9fd2d560a6630fe159df796ec906d528834d06a41f29104aaaeaa6d74679ecd"
+  },
+  {
+    "id": "fresh22-4",
+    "agency": "Hokuso Railway",
+    "station": "Komuro",
+    "template": "stair-climber",
+    "url": "https://www.hokuso-railway.co.jp/topics/detail/76787",
+    "kind": "elevator",
+    "language": "ja",
+    "expected": [],
+    "direction": false,
+    "mapLabels": [],
+    "locationKeys": [],
+    "sha256": "cd54f0b83318fe37c82499b5ea79691c5f2262c47a0055ce24d9ba87b177464b"
+  },
+  {
+    "id": "fresh22-5",
+    "agency": "Tokyu Railways",
+    "station": "Eda",
+    "template": "two-platforms",
+    "url": "https://www.tokyu.co.jp/image/information/pdf/240627_eda_ev_d_0.pdf",
+    "kind": "related-operator",
+    "language": "ja",
+    "expected": [],
+    "direction": false,
+    "mapLabels": [],
+    "locationKeys": [],
+    "sha256": "bf5a436f6f877dd263e3815c75ae9c4f32369a67b7068b05ccf670325f4fb61f"
+  },
+  {
+    "id": "fresh22-6",
+    "agency": "Town of Kumatori",
+    "station": "Kumatori",
+    "template": "west-plaza",
+    "url": "https://www.town.kumatori.lg.jp/material/files/group/1/kouhou2501.pdf",
+    "kind": "municipal",
+    "language": "ja",
+    "expected": [],
+    "direction": true,
+    "mapLabels": [],
+    "locationKeys": [
+      "\u718a\u53d6\u99c5\u897f\u4ea4\u901a\u5e83\u5834\u5074"
+    ],
+    "sha256": "046c5a0207c31948235dfd003a2b44c730ff54843756997509cb4ea4f7d4ca9d"
+  },
+  {
+    "id": "fresh22-7",
+    "agency": "City of Sapporo",
+    "station": "Nishi 18-chome",
+    "template": "two-exits",
+    "url": "https://www.city.sapporo.jp/documents/213902/202603_16-22.pdf",
+    "kind": "municipal",
+    "language": "ja",
+    "expected": [],
+    "direction": true,
+    "mapLabels": [],
+    "locationKeys": [
+      "4",
+      "6"
+    ],
+    "sha256": "5c60ea0ad55a2093168f32149287deac686ecb398e66385232165ef7a21949e9"
+  },
+  {
+    "id": "fresh22-8",
+    "agency": "Fukuoka Chikagai Development",
+    "station": "Tenjin underground mall",
+    "template": "east-west",
+    "url": "https://www.tenchika.com/up/topics/9155614e3cacbc2c63e4423621f869317f77a01a.pdf",
+    "kind": "pedestrian",
+    "language": "ja",
+    "expected": [],
+    "direction": true,
+    "mapLabels": [],
+    "locationKeys": [
+      "\u897f8"
+    ],
+    "sha256": "7253d9556b6f469536cd4c6a149e3c39676f59535c62482fce74d9138ffbf1b3"
+  }
+]
