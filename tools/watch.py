@@ -94,7 +94,7 @@ def review(rows, at, scope):
     unverified = sorted({e["to"] for e in links} - {e["to"] for e in conflicts + possible})
     pairs = {(e["from"], e["to"]) for e in conflicts}
     if pairs:
-        status = "loop" if any((b, a) in pairs for a, b in pairs) else "conflict"
+        status = "loop" if engine.has_cycle(pairs) else "conflict"
     elif possible:
         status = "possible"
     elif any(n["disposition"] == "active" and n["text"] for n in matched):

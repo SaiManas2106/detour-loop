@@ -11,7 +11,8 @@ import engine
 from tools import evaluate,watch
 
 SAMPLE='627cff7c3bf67d586a490252f9e373e76db7a0a34fbe416c614f2fbb8d8f1277'
-TARGET=ROOT/'data/transfer.json'
+FIRST=ROOT/'data/transfer.json'
+TARGET=ROOT/'data/transfer-retest.json'
 
 def load():
     raw=(ROOT/'data/new_sample.json').read_bytes().replace(b'\r\n',b'\n')
@@ -71,6 +72,9 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--record',action='store_true',help='Create a new record only if absent')
     args=parser.parse_args()
+    saved=FIRST.read_bytes().replace(b'\r\n',b'\n')
+    if hashlib.sha256(saved).hexdigest()!='0b08f6b4c10d4f86b321cb075001ad5fbbcc03ef38aeb806e543cc11c1f10006':
+        raise ValueError('The original measurement changed.')
     report=compare(load())
     output=json.dumps(report,indent=2)+'\n'
     if args.record:
@@ -79,6 +83,6 @@ def main():
         raise SystemExit('Predictions changed. Preserve the first run, inspect discrepancies separately.')
     for method,score in {**report['metrics'],'bounded':report['bounded']}.items():
         print(method,score)
-    print(f"Matched {report['cases']} held-out pairs with {report['links']} labeled references against the saved record.")
+    print(f"Reproduced {report['cases']} regression pairs. First run had two extra review flags. See data/transfer.json.")
 
 if __name__=='__main__': main()

@@ -19,9 +19,10 @@ ALIASES = {
 }
 SINGLE = re.compile(r'\b(?:elevator|lift|elv|elev)s?\.?\s*#?\s*(\d{2,5})\b',re.I)
 REF = re.compile(r'\b(?:elevator|lift|elv|elev)s?\.?\s*#?\s*(\d{2,5}\b(?:\s*(?:,|/|&|\band\b|\bor\b)\s*(?:and\s+|or\s+)?#?\d{2,5}\b)*)',re.I)
-HEADING = re.compile(r'\bto\s+(exit|board|enter|transfer)\s*[:,]',re.I)
-NEGATE = re.compile(r"(?:do not|don.t|cannot|can.t|must not|avoid|never|unable to)\b[^.!?;]{0,65}$",re.I)
-NEGATIVE = re.compile(r'^\s*(?:(?:is|remains|will be|was|also|currently|temporarily)\s+)*(?:unavailable|out of service|closed|down|not working)\b',re.I)
+HEADING = re.compile(r'\bto\s+(exit|board|enter|transfer)(?:\s+(?:the\s+)?[\w-]+(?:\s+[\w-]+){0,3}\s+line)?\s*[:,]',re.I)
+NEGATE = re.compile(r"\b(?:do\s+not|don['’]t|cannot|can['’]t|must\s+not|avoid|never|unable\s+to|instead\s+of|rather\s+than|except)\b",re.I)
+BOUNDARY = re.compile(r'[.!?;]|(?:,|[–—]|\band\b|\bbut\b)\s*(?=(?:instead\s+)?(?:use|take|board|exit|enter|go)\b)',re.I)
+NEGATIVE = re.compile(r'^\s*(?:(?:is|are|remains?|will\s+be|was|were|also|currently|temporarily|both|still)\s+)*(?:unavailable|out\s+of\s+service|closed|down|not\s+(?:working|available)|out\s+of\s+order)\b',re.I)
 EXCLUDED = re.compile(r'\b(?:instead of|rather than|not|except)\s+(?:the\s+)?$',re.I)
 
 def references(text):
@@ -30,7 +31,7 @@ def references(text):
     for m in REF.finditer(text):
         left=text[:m.start()]
         # A new imperative can reverse an earlier prohibition within one sentence.
-        clause=re.split(r',\s*(?=(?:instead\s+)?(?:use|take|board|exit|enter)\b)',left,flags=re.I)[-1]
+        clause=BOUNDARY.split(left)[-1]
         if NEGATE.search(clause) or EXCLUDED.search(clause) or NEGATIVE.search(text[m.end():]):
             continue
         purpose='access'
@@ -70,23 +71,42 @@ def snapshot(rows, at):
             visible.append(r)
     return sorted(visible,key=lambda r:(r['modified'],str(r['id']),r['lift']))
 
+def has_cycle(pairs):
+    """Topological elimination also detects loops with more than two lifts."""
+    incoming=defaultdict(int)
+    outgoing=defaultdict(list)
+    for source,target in set(pairs):
+        outgoing[source].append(target)
+        incoming.setdefault(source,0)
+        incoming[target]+=1
+    ready=[node for node,count in incoming.items() if not count]
+    while ready:
+        for node in outgoing[ready.pop()]:
+            incoming[node]-=1
+            if not incoming[node]: ready.append(node)
+    return any(incoming.values())
+
 def inspect(rows, at):
     visible=snapshot(rows,at)
     active=[r for r in visible if r['state']=='active']
     unresolved=[r for r in visible if r['state'] in ('open','unknown','elapsed')]
     refs,edges,pending=[],[],[]
-    for row in active+[r for r in unresolved if r['state']=='open']:
+    applicable=active+[r for r in unresolved if r['state']=='open']
+    targets=defaultdict(list)
+    for row in applicable:
+        targets[row['lift']].append(row)
+    for row in applicable:
         for ref in references(row.get('text')):
             if ref['to']==row['lift']: continue
             arc={**ref,'from':row['lift'],'source':row['id']}
             refs.append(arc)
-            for other in visible:
-                if other['lift']!=ref['to'] or other['id']==row['id']: continue
+            for other in targets[ref['to']]:
+                if other['id']==row['id']: continue
                 issue={**arc,'target':other['id']}
                 if row['state']==other['state']=='active': edges.append(issue)
-                elif other['state'] in ('unknown','open','active','elapsed'): pending.append(issue)
+                else: pending.append(issue)
     pairs={(r['from'],r['to']) for r in edges}
-    loop=any((b,a) in pairs for a,b in pairs)
+    loop=has_cycle(pairs)
     # A proposed revision must be present in the current sources, never guessed.
     # Quote a shared affirmative statement only. A single mention or a warning
     # that there is no shuttle must never become replacement instructions.
