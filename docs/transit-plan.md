@@ -1,0 +1,13 @@
+# Prospective transfer to new transport operators
+
+The starting point is [236f09a](https://github.com/SaiManas2106/detour-loop/commit/236f09a9b3721664a470ab2c729c6638f2353433). The layout classifier and all earlier samples are known. Compare that classifier against the revision on the identical, untouched notice text with no network service at prediction time. Freeze the revision before opening the independent collection files. Keep any publisher used to design the revision out of the fresh test. The developer's own search is a separate collection. Preserve unsuccessful outcomes.
+
+## Inclusion and labels
+
+Use first-party public notices of planned or actual elevator service interruptions, including partial restrictions, issued by new transit authorities or operators. Include explicit alternate and intermediate elevator IDs on the disrupted journey. Retain difficult controls, including opening announcements in a notice that also describes an outage. A list of working lifts alone cannot establish an alternative. Exclude generic guides, simulations, reports by passengers, and reconstructions from snippets. A platform, floor, exit, address, building, route, direction or landmark by itself is not a lift ID. Do not infer the contents of ranges. Record source, station, text digest and selection limitations without redistributing notice bodies.
+
+Report rail and bus separately from airports and other transport. Exclude schools, residential buildings, hospitals and workplaces as primary sources. Report other kinds of disruption separately. Keep the original text. Show English and any additional languages separately and together. If native-language support is introduced, no hand-translated notice may enter the evaluation. Compare independent AI readings, settle discrepancies and lock both labels before any predictions. Compare against previous operators and normalized passages. Count repeated announcements and shared templates explicitly, and report a sensitivity check retaining one case per template.
+
+## Success conditions
+
+Count distinct (notice, ID) links. Precision is correct links divided by predictions and recall is correct links divided by expected links. Require at least 95% precision, at least the starting reader's recall and no loss of any previously correct link on identical cases. Require at least one predicted and one true link. Missing candidates count as misses. A set of controls alone cannot pass. Show the previous reader's precision and recall along with the new results. Also check the 194 retained passages from the prior layout study and identify any regressions. None of those count as new data. No tuning on this test and no automatic route publication.
