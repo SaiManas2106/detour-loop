@@ -1,0 +1,80 @@
+[
+  {
+    "id": "after-01",
+    "agency": "Université de Montréal",
+    "station": "Maximilien-Caron",
+    "url": "https://di.umontreal.ca/les-avis-de-la-di/un-avis/news/detail/News/ascenseur-a4-hors-service-modifie-pavillon-maximilien-caron/",
+    "group": "facility",
+    "template": "equipment-list",
+    "expected": [
+      "A1",
+      "A2"
+    ],
+    "affected": [
+      "A4"
+    ],
+    "by_location": [],
+    "sha256": "d9aaca5c92716b8ee8eb9970da6ad0de0d42e8057ca9fbdaec6fdd1991a5cc04"
+  },
+  {
+    "id": "after-02",
+    "agency": "Université de Montréal",
+    "station": "Roger-Gaudry",
+    "url": "https://di.umontreal.ca/les-avis-de-la-di/un-avis/news/detail/News/mise-aux-normes-fermeture-de-lascenseur-9-et-de-lescalier-d-39-roger-gaudry-est/",
+    "group": "facility",
+    "template": "impact-and-mitigation",
+    "expected": [
+      "8"
+    ],
+    "affected": [
+      "9"
+    ],
+    "by_location": [],
+    "sha256": "8e2ae561f3ad30ebce7268babefa5c486fe2a148aca4537d5d9579809bcd34ec"
+  },
+  {
+    "id": "after-03",
+    "agency": "Château Westmount",
+    "station": "Westmount",
+    "url": "https://chateauwestmount.ca/fr/renovation-of-the-service-elevator/",
+    "group": "facility",
+    "template": "service-staff",
+    "expected": [
+      "1"
+    ],
+    "affected": [],
+    "by_location": [],
+    "sha256": "807ff74fbb0a916a856e60c3d4edfae2bfd5cd70fb1a678d16362a76aff69f47"
+  },
+  {
+    "id": "after-04",
+    "agency": "Ewha Womans University",
+    "station": "Education Building B",
+    "url": "https://dsse.ewha.ac.kr/sse/notice/notice.do?articleNo=797213&mode=view",
+    "group": "facility",
+    "template": "repair-and-alternative",
+    "expected": [
+      "2"
+    ],
+    "affected": [
+      "1"
+    ],
+    "by_location": [],
+    "sha256": "2163fa1f491ee56b31e6ba2fe15216d5caa6934a6c2b2b01296d4838b3493eb2"
+  },
+  {
+    "id": "after-05",
+    "agency": "Mitsui Fudosan",
+    "station": "Shinanobashi",
+    "url": "https://www.mitsui-building.com/kansai/shinano/pdf/shinanobashi4_5.pdf#page=1",
+    "group": "standing-restriction",
+    "template": "peak-hours",
+    "expected": [
+      "7",
+      "8"
+    ],
+    "affected": [],
+    "by_location": [],
+    "sha256": "3723d66dc21fd61a1ab03783d22f0c91b2884e58ef2b2370ccbe1471537f8a8e"
+  }
+]
