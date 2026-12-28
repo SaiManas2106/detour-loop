@@ -1,0 +1,2851 @@
+{
+  "lock": "92a8f64cbb402be354f670f197cf0872a0635519ff862fce464c2bf8fedb2e4a",
+  "weights": [
+    "2e8b873c34b45ed1dab89634c5dedaf60b93b43eba6e6b257e98dc648970b2aa",
+    "5876da48df15d6d2dbc63889a608a0f776869c17331ce7935ccde71965893d68",
+    "53a7e6bdedd5a2c4b85a8cc6e7e04153b08acbcaa052858386daed3d375f8fb0"
+  ],
+  "scores": {
+    "groups": {
+      "all": {
+        "full": {
+          "cases": 29,
+          "positives": 13,
+          "publishers": 10,
+          "methods": {
+            "linear": {
+              "exact": 22,
+              "tp": 25,
+              "fp": 8,
+              "fn": 4,
+              "precision": 0.757576,
+              "recall": 0.862069,
+              "false_alerts": 2,
+              "failed_ids": [
+                "us12-003",
+                "world12-001",
+                "world12-002",
+                "world12-008",
+                "world12-009",
+                "world12-010",
+                "world12-011"
+              ],
+              "precision_interval": [
+                0.589754,
+                0.871683
+              ],
+              "recall_interval": [
+                0.69441,
+                0.945026
+              ]
+            },
+            "mention_linear": {
+              "exact": 22,
+              "tp": 25,
+              "fp": 10,
+              "fn": 4,
+              "precision": 0.714286,
+              "recall": 0.862069,
+              "false_alerts": 3,
+              "failed_ids": [
+                "us12-003",
+                "us12-004",
+                "us12-007",
+                "world12-001",
+                "world12-008",
+                "world12-009",
+                "world12-010"
+              ],
+              "precision_interval": [
+                0.549451,
+                0.836735
+              ],
+              "recall_interval": [
+                0.69441,
+                0.945026
+              ],
+              "lost_vs": {
+                "linear": {},
+                "structured": {}
+              },
+              "passes_on_sample": false
+            },
+            "structured": {
+              "exact": 22,
+              "tp": 25,
+              "fp": 12,
+              "fn": 4,
+              "precision": 0.675676,
+              "recall": 0.862069,
+              "false_alerts": 3,
+              "failed_ids": [
+                "us12-003",
+                "us12-004",
+                "us12-007",
+                "world12-001",
+                "world12-008",
+                "world12-009",
+                "world12-010"
+              ],
+              "precision_interval": [
+                0.514637,
+                0.803667
+              ],
+              "recall_interval": [
+                0.69441,
+                0.945026
+              ],
+              "lost_vs": {
+                "linear": {},
+                "mention_linear": {}
+              },
+              "passes_on_sample": false
+            }
+          }
+        },
+        "first_per_pattern": {
+          "cases": 29,
+          "positives": 13,
+          "publishers": 10,
+          "methods": {
+            "linear": {
+              "exact": 22,
+              "tp": 25,
+              "fp": 8,
+              "fn": 4,
+              "precision": 0.757576,
+              "recall": 0.862069,
+              "false_alerts": 2,
+              "failed_ids": [
+                "us12-003",
+                "world12-001",
+                "world12-002",
+                "world12-008",
+                "world12-009",
+                "world12-010",
+                "world12-011"
+              ],
+              "precision_interval": [
+                0.589754,
+                0.871683
+              ],
+              "recall_interval": [
+                0.69441,
+                0.945026
+              ]
+            },
+            "mention_linear": {
+              "exact": 22,
+              "tp": 25,
+              "fp": 10,
+              "fn": 4,
+              "precision": 0.714286,
+              "recall": 0.862069,
+              "false_alerts": 3,
+              "failed_ids": [
+                "us12-003",
+                "us12-004",
+                "us12-007",
+                "world12-001",
+                "world12-008",
+                "world12-009",
+                "world12-010"
+              ],
+              "precision_interval": [
+                0.549451,
+                0.836735
+              ],
+              "recall_interval": [
+                0.69441,
+                0.945026
+              ],
+              "lost_vs": {
+                "linear": {},
+                "structured": {}
+              },
+              "passes_on_sample": false
+            },
+            "structured": {
+              "exact": 22,
+              "tp": 25,
+              "fp": 12,
+              "fn": 4,
+              "precision": 0.675676,
+              "recall": 0.862069,
+              "false_alerts": 3,
+              "failed_ids": [
+                "us12-003",
+                "us12-004",
+                "us12-007",
+                "world12-001",
+                "world12-008",
+                "world12-009",
+                "world12-010"
+              ],
+              "precision_interval": [
+                0.514637,
+                0.803667
+              ],
+              "recall_interval": [
+                0.69441,
+                0.945026
+              ],
+              "lost_vs": {
+                "linear": {},
+                "mention_linear": {}
+              },
+              "passes_on_sample": false
+            }
+          }
+        }
+      },
+      "transport": {
+        "full": {
+          "cases": 2,
+          "positives": 0,
+          "publishers": 2,
+          "methods": {
+            "linear": {
+              "exact": 2,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": null,
+              "recall": null,
+              "false_alerts": 0,
+              "failed_ids": [],
+              "precision_interval": null,
+              "recall_interval": null
+            },
+            "mention_linear": {
+              "exact": 2,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": null,
+              "recall": null,
+              "false_alerts": 0,
+              "failed_ids": [],
+              "precision_interval": null,
+              "recall_interval": null,
+              "lost_vs": {
+                "linear": {},
+                "structured": {}
+              },
+              "passes_on_sample": false
+            },
+            "structured": {
+              "exact": 2,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": null,
+              "recall": null,
+              "false_alerts": 0,
+              "failed_ids": [],
+              "precision_interval": null,
+              "recall_interval": null,
+              "lost_vs": {
+                "linear": {},
+                "mention_linear": {}
+              },
+              "passes_on_sample": false
+            }
+          }
+        },
+        "first_per_pattern": {
+          "cases": 2,
+          "positives": 0,
+          "publishers": 2,
+          "methods": {
+            "linear": {
+              "exact": 2,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": null,
+              "recall": null,
+              "false_alerts": 0,
+              "failed_ids": [],
+              "precision_interval": null,
+              "recall_interval": null
+            },
+            "mention_linear": {
+              "exact": 2,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": null,
+              "recall": null,
+              "false_alerts": 0,
+              "failed_ids": [],
+              "precision_interval": null,
+              "recall_interval": null,
+              "lost_vs": {
+                "linear": {},
+                "structured": {}
+              },
+              "passes_on_sample": false
+            },
+            "structured": {
+              "exact": 2,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": null,
+              "recall": null,
+              "false_alerts": 0,
+              "failed_ids": [],
+              "precision_interval": null,
+              "recall_interval": null,
+              "lost_vs": {
+                "linear": {},
+                "mention_linear": {}
+              },
+              "passes_on_sample": false
+            }
+          }
+        }
+      },
+      "elevator_outages": {
+        "full": {
+          "cases": 27,
+          "positives": 12,
+          "publishers": 8,
+          "methods": {
+            "linear": {
+              "exact": 20,
+              "tp": 20,
+              "fp": 8,
+              "fn": 4,
+              "precision": 0.714286,
+              "recall": 0.833333,
+              "false_alerts": 2,
+              "failed_ids": [
+                "us12-003",
+                "world12-001",
+                "world12-002",
+                "world12-008",
+                "world12-009",
+                "world12-010",
+                "world12-011"
+              ],
+              "precision_interval": [
+                0.529407,
+                0.84746
+              ],
+              "recall_interval": [
+                0.641469,
+                0.933213
+              ]
+            },
+            "mention_linear": {
+              "exact": 20,
+              "tp": 20,
+              "fp": 10,
+              "fn": 4,
+              "precision": 0.666667,
+              "recall": 0.833333,
+              "false_alerts": 3,
+              "failed_ids": [
+                "us12-003",
+                "us12-004",
+                "us12-007",
+                "world12-001",
+                "world12-008",
+                "world12-009",
+                "world12-010"
+              ],
+              "precision_interval": [
+                0.487801,
+                0.807695
+              ],
+              "recall_interval": [
+                0.641469,
+                0.933213
+              ],
+              "lost_vs": {
+                "linear": {},
+                "structured": {}
+              },
+              "passes_on_sample": false
+            },
+            "structured": {
+              "exact": 20,
+              "tp": 20,
+              "fp": 12,
+              "fn": 4,
+              "precision": 0.625,
+              "recall": 0.833333,
+              "false_alerts": 3,
+              "failed_ids": [
+                "us12-003",
+                "us12-004",
+                "us12-007",
+                "world12-001",
+                "world12-008",
+                "world12-009",
+                "world12-010"
+              ],
+              "precision_interval": [
+                0.452544,
+                0.770661
+              ],
+              "recall_interval": [
+                0.641469,
+                0.933213
+              ],
+              "lost_vs": {
+                "linear": {},
+                "mention_linear": {}
+              },
+              "passes_on_sample": false
+            }
+          }
+        },
+        "first_per_pattern": {
+          "cases": 27,
+          "positives": 12,
+          "publishers": 8,
+          "methods": {
+            "linear": {
+              "exact": 20,
+              "tp": 20,
+              "fp": 8,
+              "fn": 4,
+              "precision": 0.714286,
+              "recall": 0.833333,
+              "false_alerts": 2,
+              "failed_ids": [
+                "us12-003",
+                "world12-001",
+                "world12-002",
+                "world12-008",
+                "world12-009",
+                "world12-010",
+                "world12-011"
+              ],
+              "precision_interval": [
+                0.529407,
+                0.84746
+              ],
+              "recall_interval": [
+                0.641469,
+                0.933213
+              ]
+            },
+            "mention_linear": {
+              "exact": 20,
+              "tp": 20,
+              "fp": 10,
+              "fn": 4,
+              "precision": 0.666667,
+              "recall": 0.833333,
+              "false_alerts": 3,
+              "failed_ids": [
+                "us12-003",
+                "us12-004",
+                "us12-007",
+                "world12-001",
+                "world12-008",
+                "world12-009",
+                "world12-010"
+              ],
+              "precision_interval": [
+                0.487801,
+                0.807695
+              ],
+              "recall_interval": [
+                0.641469,
+                0.933213
+              ],
+              "lost_vs": {
+                "linear": {},
+                "structured": {}
+              },
+              "passes_on_sample": false
+            },
+            "structured": {
+              "exact": 20,
+              "tp": 20,
+              "fp": 12,
+              "fn": 4,
+              "precision": 0.625,
+              "recall": 0.833333,
+              "false_alerts": 3,
+              "failed_ids": [
+                "us12-003",
+                "us12-004",
+                "us12-007",
+                "world12-001",
+                "world12-008",
+                "world12-009",
+                "world12-010"
+              ],
+              "precision_interval": [
+                0.452544,
+                0.770661
+              ],
+              "recall_interval": [
+                0.641469,
+                0.933213
+              ],
+              "lost_vs": {
+                "linear": {},
+                "mention_linear": {}
+              },
+              "passes_on_sample": false
+            }
+          }
+        }
+      },
+      "facilities": {
+        "full": {
+          "cases": 25,
+          "positives": 12,
+          "publishers": 6,
+          "methods": {
+            "linear": {
+              "exact": 18,
+              "tp": 20,
+              "fp": 8,
+              "fn": 4,
+              "precision": 0.714286,
+              "recall": 0.833333,
+              "false_alerts": 2,
+              "failed_ids": [
+                "us12-003",
+                "world12-001",
+                "world12-002",
+                "world12-008",
+                "world12-009",
+                "world12-010",
+                "world12-011"
+              ],
+              "precision_interval": [
+                0.529407,
+                0.84746
+              ],
+              "recall_interval": [
+                0.641469,
+                0.933213
+              ]
+            },
+            "mention_linear": {
+              "exact": 18,
+              "tp": 20,
+              "fp": 10,
+              "fn": 4,
+              "precision": 0.666667,
+              "recall": 0.833333,
+              "false_alerts": 3,
+              "failed_ids": [
+                "us12-003",
+                "us12-004",
+                "us12-007",
+                "world12-001",
+                "world12-008",
+                "world12-009",
+                "world12-010"
+              ],
+              "precision_interval": [
+                0.487801,
+                0.807695
+              ],
+              "recall_interval": [
+                0.641469,
+                0.933213
+              ],
+              "lost_vs": {
+                "linear": {},
+                "structured": {}
+              },
+              "passes_on_sample": false
+            },
+            "structured": {
+              "exact": 18,
+              "tp": 20,
+              "fp": 12,
+              "fn": 4,
+              "precision": 0.625,
+              "recall": 0.833333,
+              "false_alerts": 3,
+              "failed_ids": [
+                "us12-003",
+                "us12-004",
+                "us12-007",
+                "world12-001",
+                "world12-008",
+                "world12-009",
+                "world12-010"
+              ],
+              "precision_interval": [
+                0.452544,
+                0.770661
+              ],
+              "recall_interval": [
+                0.641469,
+                0.933213
+              ],
+              "lost_vs": {
+                "linear": {},
+                "mention_linear": {}
+              },
+              "passes_on_sample": false
+            }
+          }
+        },
+        "first_per_pattern": {
+          "cases": 25,
+          "positives": 12,
+          "publishers": 6,
+          "methods": {
+            "linear": {
+              "exact": 18,
+              "tp": 20,
+              "fp": 8,
+              "fn": 4,
+              "precision": 0.714286,
+              "recall": 0.833333,
+              "false_alerts": 2,
+              "failed_ids": [
+                "us12-003",
+                "world12-001",
+                "world12-002",
+                "world12-008",
+                "world12-009",
+                "world12-010",
+                "world12-011"
+              ],
+              "precision_interval": [
+                0.529407,
+                0.84746
+              ],
+              "recall_interval": [
+                0.641469,
+                0.933213
+              ]
+            },
+            "mention_linear": {
+              "exact": 18,
+              "tp": 20,
+              "fp": 10,
+              "fn": 4,
+              "precision": 0.666667,
+              "recall": 0.833333,
+              "false_alerts": 3,
+              "failed_ids": [
+                "us12-003",
+                "us12-004",
+                "us12-007",
+                "world12-001",
+                "world12-008",
+                "world12-009",
+                "world12-010"
+              ],
+              "precision_interval": [
+                0.487801,
+                0.807695
+              ],
+              "recall_interval": [
+                0.641469,
+                0.933213
+              ],
+              "lost_vs": {
+                "linear": {},
+                "structured": {}
+              },
+              "passes_on_sample": false
+            },
+            "structured": {
+              "exact": 18,
+              "tp": 20,
+              "fp": 12,
+              "fn": 4,
+              "precision": 0.625,
+              "recall": 0.833333,
+              "false_alerts": 3,
+              "failed_ids": [
+                "us12-003",
+                "us12-004",
+                "us12-007",
+                "world12-001",
+                "world12-008",
+                "world12-009",
+                "world12-010"
+              ],
+              "precision_interval": [
+                0.452544,
+                0.770661
+              ],
+              "recall_interval": [
+                0.641469,
+                0.933213
+              ],
+              "lost_vs": {
+                "linear": {},
+                "mention_linear": {}
+              },
+              "passes_on_sample": false
+            }
+          }
+        }
+      },
+      "other_interruption": {
+        "full": {
+          "cases": 2,
+          "positives": 1,
+          "publishers": 2,
+          "methods": {
+            "linear": {
+              "exact": 2,
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "false_alerts": 0,
+              "failed_ids": [],
+              "precision_interval": [
+                0.565518,
+                1
+              ],
+              "recall_interval": [
+                0.565518,
+                1
+              ]
+            },
+            "mention_linear": {
+              "exact": 2,
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "false_alerts": 0,
+              "failed_ids": [],
+              "precision_interval": [
+                0.565518,
+                1
+              ],
+              "recall_interval": [
+                0.565518,
+                1
+              ],
+              "lost_vs": {
+                "linear": {},
+                "structured": {}
+              },
+              "passes_on_sample": true
+            },
+            "structured": {
+              "exact": 2,
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "false_alerts": 0,
+              "failed_ids": [],
+              "precision_interval": [
+                0.565518,
+                1
+              ],
+              "recall_interval": [
+                0.565518,
+                1
+              ],
+              "lost_vs": {
+                "linear": {},
+                "mention_linear": {}
+              },
+              "passes_on_sample": true
+            }
+          }
+        },
+        "first_per_pattern": {
+          "cases": 2,
+          "positives": 1,
+          "publishers": 2,
+          "methods": {
+            "linear": {
+              "exact": 2,
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "false_alerts": 0,
+              "failed_ids": [],
+              "precision_interval": [
+                0.565518,
+                1
+              ],
+              "recall_interval": [
+                0.565518,
+                1
+              ]
+            },
+            "mention_linear": {
+              "exact": 2,
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "false_alerts": 0,
+              "failed_ids": [],
+              "precision_interval": [
+                0.565518,
+                1
+              ],
+              "recall_interval": [
+                0.565518,
+                1
+              ],
+              "lost_vs": {
+                "linear": {},
+                "structured": {}
+              },
+              "passes_on_sample": true
+            },
+            "structured": {
+              "exact": 2,
+              "tp": 5,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1.0,
+              "recall": 1.0,
+              "false_alerts": 0,
+              "failed_ids": [],
+              "precision_interval": [
+                0.565518,
+                1
+              ],
+              "recall_interval": [
+                0.565518,
+                1
+              ],
+              "lost_vs": {
+                "linear": {},
+                "mention_linear": {}
+              },
+              "passes_on_sample": true
+            }
+          }
+        }
+      }
+    },
+    "agencies": {
+      "San Diego Metropolitan Transit System": {
+        "cases": 1,
+        "positives": 0,
+        "publishers": 1,
+        "methods": {
+          "linear": {
+            "exact": 1,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": null,
+            "recall_interval": null
+          },
+          "mention_linear": {
+            "exact": 1,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": null,
+            "recall_interval": null,
+            "lost_vs": {
+              "linear": {},
+              "structured": {}
+            },
+            "passes_on_sample": false
+          },
+          "structured": {
+            "exact": 1,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": null,
+            "recall_interval": null,
+            "lost_vs": {
+              "linear": {},
+              "mention_linear": {}
+            },
+            "passes_on_sample": false
+          }
+        }
+      },
+      "Helsinki Regional Transport Authority (HSL)": {
+        "cases": 1,
+        "positives": 0,
+        "publishers": 1,
+        "methods": {
+          "linear": {
+            "exact": 1,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": null,
+            "recall_interval": null
+          },
+          "mention_linear": {
+            "exact": 1,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": null,
+            "recall_interval": null,
+            "lost_vs": {
+              "linear": {},
+              "structured": {}
+            },
+            "passes_on_sample": false
+          },
+          "structured": {
+            "exact": 1,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": null,
+            "recall_interval": null,
+            "lost_vs": {
+              "linear": {},
+              "mention_linear": {}
+            },
+            "passes_on_sample": false
+          }
+        }
+      },
+      "San Francisco State University": {
+        "cases": 2,
+        "positives": 0,
+        "publishers": 1,
+        "methods": {
+          "linear": {
+            "exact": 2,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": null,
+            "recall_interval": null
+          },
+          "mention_linear": {
+            "exact": 2,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": null,
+            "recall_interval": null,
+            "lost_vs": {
+              "linear": {},
+              "structured": {}
+            },
+            "passes_on_sample": false
+          },
+          "structured": {
+            "exact": 2,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": null,
+            "recall_interval": null,
+            "lost_vs": {
+              "linear": {},
+              "mention_linear": {}
+            },
+            "passes_on_sample": false
+          }
+        }
+      },
+      "Metropolitan Nashville Airport Authority": {
+        "cases": 1,
+        "positives": 0,
+        "publishers": 1,
+        "methods": {
+          "linear": {
+            "exact": 1,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": null,
+            "recall_interval": null
+          },
+          "mention_linear": {
+            "exact": 1,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": null,
+            "recall_interval": null,
+            "lost_vs": {
+              "linear": {},
+              "structured": {}
+            },
+            "passes_on_sample": false
+          },
+          "structured": {
+            "exact": 1,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": null,
+            "recall_interval": null,
+            "lost_vs": {
+              "linear": {},
+              "mention_linear": {}
+            },
+            "passes_on_sample": false
+          }
+        }
+      },
+      "Park Tower Condominium Association": {
+        "cases": 7,
+        "positives": 1,
+        "publishers": 1,
+        "methods": {
+          "linear": {
+            "exact": 6,
+            "tp": 6,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.857143,
+            "recall": 1.0,
+            "false_alerts": 1,
+            "failed_ids": [
+              "us12-003"
+            ],
+            "precision_interval": [
+              0.486872,
+              0.97432
+            ],
+            "recall_interval": [
+              0.609666,
+              1
+            ]
+          },
+          "mention_linear": {
+            "exact": 4,
+            "tp": 6,
+            "fp": 6,
+            "fn": 0,
+            "precision": 0.5,
+            "recall": 1.0,
+            "false_alerts": 3,
+            "failed_ids": [
+              "us12-003",
+              "us12-004",
+              "us12-007"
+            ],
+            "precision_interval": [
+              0.253782,
+              0.746218
+            ],
+            "recall_interval": [
+              0.609666,
+              1
+            ],
+            "lost_vs": {
+              "linear": {},
+              "structured": {}
+            },
+            "passes_on_sample": false
+          },
+          "structured": {
+            "exact": 4,
+            "tp": 6,
+            "fp": 8,
+            "fn": 0,
+            "precision": 0.428571,
+            "recall": 1.0,
+            "false_alerts": 3,
+            "failed_ids": [
+              "us12-003",
+              "us12-004",
+              "us12-007"
+            ],
+            "precision_interval": [
+              0.213808,
+              0.674094
+            ],
+            "recall_interval": [
+              0.609666,
+              1
+            ],
+            "lost_vs": {
+              "linear": {},
+              "mention_linear": {}
+            },
+            "passes_on_sample": false
+          }
+        }
+      },
+      "Watergate at Landmark Unit Owners Association": {
+        "cases": 5,
+        "positives": 3,
+        "publishers": 1,
+        "methods": {
+          "linear": {
+            "exact": 5,
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": [
+              0.609666,
+              1
+            ],
+            "recall_interval": [
+              0.609666,
+              1
+            ]
+          },
+          "mention_linear": {
+            "exact": 5,
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": [
+              0.609666,
+              1
+            ],
+            "recall_interval": [
+              0.609666,
+              1
+            ],
+            "lost_vs": {
+              "linear": {},
+              "structured": {}
+            },
+            "passes_on_sample": true
+          },
+          "structured": {
+            "exact": 5,
+            "tp": 6,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": [
+              0.609666,
+              1
+            ],
+            "recall_interval": [
+              0.609666,
+              1
+            ],
+            "lost_vs": {
+              "linear": {},
+              "mention_linear": {}
+            },
+            "passes_on_sample": true
+          }
+        }
+      },
+      "McMaster University Libraries": {
+        "cases": 5,
+        "positives": 4,
+        "publishers": 1,
+        "methods": {
+          "linear": {
+            "exact": 3,
+            "tp": 6,
+            "fp": 2,
+            "fn": 1,
+            "precision": 0.75,
+            "recall": 0.857143,
+            "false_alerts": 0,
+            "failed_ids": [
+              "world12-001",
+              "world12-002"
+            ],
+            "precision_interval": [
+              0.409275,
+              0.928521
+            ],
+            "recall_interval": [
+              0.486872,
+              0.97432
+            ]
+          },
+          "mention_linear": {
+            "exact": 4,
+            "tp": 6,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.857143,
+            "false_alerts": 0,
+            "failed_ids": [
+              "world12-001"
+            ],
+            "precision_interval": [
+              0.609666,
+              1
+            ],
+            "recall_interval": [
+              0.486872,
+              0.97432
+            ],
+            "lost_vs": {
+              "linear": {},
+              "structured": {}
+            },
+            "passes_on_sample": true
+          },
+          "structured": {
+            "exact": 4,
+            "tp": 6,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.857143,
+            "false_alerts": 0,
+            "failed_ids": [
+              "world12-001"
+            ],
+            "precision_interval": [
+              0.609666,
+              1
+            ],
+            "recall_interval": [
+              0.486872,
+              0.97432
+            ],
+            "lost_vs": {
+              "linear": {},
+              "mention_linear": {}
+            },
+            "passes_on_sample": true
+          }
+        }
+      },
+      "Fraser Health": {
+        "cases": 1,
+        "positives": 1,
+        "publishers": 1,
+        "methods": {
+          "linear": {
+            "exact": 1,
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": [
+              0.565518,
+              1
+            ],
+            "recall_interval": [
+              0.565518,
+              1
+            ]
+          },
+          "mention_linear": {
+            "exact": 1,
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": [
+              0.565518,
+              1
+            ],
+            "recall_interval": [
+              0.565518,
+              1
+            ],
+            "lost_vs": {
+              "linear": {},
+              "structured": {}
+            },
+            "passes_on_sample": true
+          },
+          "structured": {
+            "exact": 1,
+            "tp": 5,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": [
+              0.565518,
+              1
+            ],
+            "recall_interval": [
+              0.565518,
+              1
+            ],
+            "lost_vs": {
+              "linear": {},
+              "mention_linear": {}
+            },
+            "passes_on_sample": true
+          }
+        }
+      },
+      "Kaohsiung Armed Forces General Hospital": {
+        "cases": 1,
+        "positives": 1,
+        "publishers": 1,
+        "methods": {
+          "linear": {
+            "exact": 1,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": [
+              0.34238,
+              1
+            ],
+            "recall_interval": [
+              0.34238,
+              1
+            ]
+          },
+          "mention_linear": {
+            "exact": 1,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": [
+              0.34238,
+              1
+            ],
+            "recall_interval": [
+              0.34238,
+              1
+            ],
+            "lost_vs": {
+              "linear": {},
+              "structured": {}
+            },
+            "passes_on_sample": true
+          },
+          "structured": {
+            "exact": 1,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": [
+              0.34238,
+              1
+            ],
+            "recall_interval": [
+              0.34238,
+              1
+            ],
+            "lost_vs": {
+              "linear": {},
+              "mention_linear": {}
+            },
+            "passes_on_sample": true
+          }
+        }
+      },
+      "Hong Kong Baptist University": {
+        "cases": 5,
+        "positives": 3,
+        "publishers": 1,
+        "methods": {
+          "linear": {
+            "exact": 1,
+            "tp": 0,
+            "fp": 5,
+            "fn": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "false_alerts": 1,
+            "failed_ids": [
+              "world12-008",
+              "world12-009",
+              "world12-010",
+              "world12-011"
+            ],
+            "precision_interval": [
+              0,
+              0.434482
+            ],
+            "recall_interval": [
+              0.0,
+              0.561497
+            ]
+          },
+          "mention_linear": {
+            "exact": 2,
+            "tp": 0,
+            "fp": 4,
+            "fn": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "false_alerts": 0,
+            "failed_ids": [
+              "world12-008",
+              "world12-009",
+              "world12-010"
+            ],
+            "precision_interval": [
+              0,
+              0.489891
+            ],
+            "recall_interval": [
+              0.0,
+              0.561497
+            ],
+            "lost_vs": {
+              "linear": {},
+              "structured": {}
+            },
+            "passes_on_sample": false
+          },
+          "structured": {
+            "exact": 2,
+            "tp": 0,
+            "fp": 4,
+            "fn": 3,
+            "precision": 0.0,
+            "recall": 0.0,
+            "false_alerts": 0,
+            "failed_ids": [
+              "world12-008",
+              "world12-009",
+              "world12-010"
+            ],
+            "precision_interval": [
+              0,
+              0.489891
+            ],
+            "recall_interval": [
+              0.0,
+              0.561497
+            ],
+            "lost_vs": {
+              "linear": {},
+              "mention_linear": {}
+            },
+            "passes_on_sample": false
+          }
+        }
+      }
+    }
+  },
+  "details": [
+    {
+      "id": "transport12-001",
+      "agency": "San Diego Metropolitan Transit System",
+      "station": "Stadium Station",
+      "url": "https://www.sdmts.com/getting-around/alerts-detours",
+      "cohort": "transport",
+      "sha256": "34dd26cc8b67d7566c85dd2f5a75b548f7e11cd2f6fa52b9558f6e339156fe60",
+      "expected": [],
+      "template": "f5d5bbb686d3dda6afb9d91ef585326c1b2f3b6305e31f857f98b6cecb190f17",
+      "linear": [],
+      "linear_scores": {},
+      "mention_linear": [],
+      "mention_linear_scores": {},
+      "structured": [],
+      "structured_scores": {},
+      "source_spans": {}
+    },
+    {
+      "id": "transport12-002",
+      "agency": "Helsinki Regional Transport Authority (HSL)",
+      "station": "Hakaniemi",
+      "url": "https://www.hsl.fi/en/hsl/news/service-updates/2026/08/access-between-the-metro-and-street-level-on-the-market-square-side-of-hakaniemi-metro-station-to-be-closed-from-1-october",
+      "cohort": "transport",
+      "sha256": "bdcace017ccd8fc637188def5887c619f708dc5fe3f600b9ef2a8e4c1d72128d",
+      "expected": [],
+      "template": "7fc9afdf196d5047c38b395fe663852478b3d1700152a9b083a32defbcba0a13",
+      "linear": [],
+      "linear_scores": {},
+      "mention_linear": [],
+      "mention_linear_scores": {},
+      "structured": [],
+      "structured_scores": {},
+      "source_spans": {}
+    },
+    {
+      "id": "transport12-003",
+      "agency": "San Francisco State University",
+      "station": "Village A garage",
+      "url": "https://accessalert.sfsu.edu/alerts/past-alerts?page=5",
+      "cohort": "facilities",
+      "sha256": "d6fe0bb7f00cd22f3450827f8f82b48f685b465a411468e22a74adbc4ed090a3",
+      "expected": [],
+      "template": "90264ed2c9588389fdc85678f4e0b8fdc3f57edfa2dbd57be81ac2222db77d8a",
+      "linear": [],
+      "linear_scores": {
+        "1": 0.01305427
+      },
+      "mention_linear": [],
+      "mention_linear_scores": {
+        "A": 0.10372675,
+        "1": 0.00534963
+      },
+      "structured": [],
+      "structured_scores": {
+        "A": 0.08500011,
+        "1": 0.00518858
+      },
+      "source_spans": {
+        "A": [
+          159,
+          160
+        ],
+        "1": [
+          183,
+          184
+        ]
+      }
+    },
+    {
+      "id": "transport12-004",
+      "agency": "San Francisco State University",
+      "station": "Parking Structure, lot 20, 19",
+      "url": "https://accessalert.sfsu.edu/alerts/past-alerts?page=7",
+      "cohort": "facilities",
+      "sha256": "90417e8cc0870177927dff2824572320242b7722774bd7261070a568baac4c8f",
+      "expected": [],
+      "template": "2dc8e2ccc5ee3b602cb24700515bb04feab268c704f72293ddc20251332ca2e3",
+      "linear": [],
+      "linear_scores": {},
+      "mention_linear": [],
+      "mention_linear_scores": {},
+      "structured": [],
+      "structured_scores": {},
+      "source_spans": {}
+    },
+    {
+      "id": "transport12-005",
+      "agency": "Metropolitan Nashville Airport Authority",
+      "station": "Nashville International Airport",
+      "url": "https://flynashville.com/centralcore",
+      "cohort": "other_interruption",
+      "sha256": "17a2f3d887921c9f8d7c22821667452447c539d45c44593923e89bdd2094d232",
+      "expected": [],
+      "template": "afb184aaf452fbe34939382e2db546c7fc3cec7f2249aed726d6c7f030477c9b",
+      "linear": [],
+      "linear_scores": {},
+      "mention_linear": [],
+      "mention_linear_scores": {},
+      "structured": [],
+      "structured_scores": {},
+      "source_spans": {}
+    },
+    {
+      "id": "us12-001",
+      "agency": "Park Tower Condominium Association",
+      "station": "Park Tower, Chicago, Illinois",
+      "url": "https://ptcondo.com/elevator-outages-planned-unplanned/",
+      "cohort": "facilities",
+      "sha256": "eb4e5632794135d2e9c2b111bd49d93b27c92ce5538da4ff93848611837aee9c",
+      "expected": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "7",
+        "8"
+      ],
+      "template": "f1346402a4ce0105d48142976a43c3111a9d259a594fa749e4b5ee9ba6d6b3ea",
+      "linear": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "7",
+        "8"
+      ],
+      "linear_scores": {
+        "6": 0.0058893,
+        "1": 0.63868147,
+        "2": 0.63868147,
+        "3": 0.63868147,
+        "4": 0.63868147,
+        "7": 0.87634611,
+        "8": 0.87634611
+      },
+      "mention_linear": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "7",
+        "8"
+      ],
+      "mention_linear_scores": {
+        "6": 0.00271366,
+        "1": 0.99431812,
+        "2": 0.99431812,
+        "3": 0.99431812,
+        "4": 0.99431812,
+        "7": 0.99376739,
+        "8": 0.99376739
+      },
+      "structured": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "7",
+        "8"
+      ],
+      "structured_scores": {
+        "6": 0.00267799,
+        "1": 0.99725869,
+        "2": 0.99725869,
+        "3": 0.99725869,
+        "4": 0.99725869,
+        "7": 0.99634209,
+        "8": 0.99634209
+      },
+      "source_spans": {
+        "6": [
+          155,
+          156
+        ],
+        "1": [
+          946,
+          947
+        ],
+        "2": [
+          950,
+          951
+        ],
+        "3": [
+          954,
+          955
+        ],
+        "4": [
+          958,
+          959
+        ],
+        "7": [
+          1002,
+          1003
+        ],
+        "8": [
+          1006,
+          1007
+        ]
+      }
+    },
+    {
+      "id": "us12-002",
+      "agency": "Park Tower Condominium Association",
+      "station": "Park Tower, Chicago, Illinois",
+      "url": "https://ptcondo.com/elevator-outages-planned-unplanned/",
+      "cohort": "facilities",
+      "sha256": "291ff344a01dc724bce3e5f4b758c2e256d80fe13720d35df668edacca0c28c8",
+      "expected": [],
+      "template": "32b54935c9529598f46ce1154d6cb08213af91cd4776222ff5e7a173194101cf",
+      "linear": [],
+      "linear_scores": {
+        "5": 0.0143871
+      },
+      "mention_linear": [],
+      "mention_linear_scores": {
+        "5": 0.02968679
+      },
+      "structured": [],
+      "structured_scores": {
+        "6": 0.29674126,
+        "5": 0.0125282
+      },
+      "source_spans": {
+        "6": [
+          1492,
+          1493
+        ],
+        "5": [
+          172,
+          173
+        ]
+      }
+    },
+    {
+      "id": "us12-003",
+      "agency": "Park Tower Condominium Association",
+      "station": "Park Tower, Chicago, Illinois",
+      "url": "https://ptcondo.com/elevator-5-out-of-service/",
+      "cohort": "facilities",
+      "sha256": "d990c5f4bd057c8e0c0302d9447001f1c867cf0c8063f19990c3a7fce6ba2954",
+      "expected": [],
+      "template": "660ed5c1ea79695561ed9fd176144bf220d05380c8f7e035a01d9a803e6ad383",
+      "linear": [
+        "6"
+      ],
+      "linear_scores": {
+        "5": 0.00377799,
+        "6": 0.83934415
+      },
+      "mention_linear": [
+        "6"
+      ],
+      "mention_linear_scores": {
+        "5": 0.06833318,
+        "6": 0.93969428
+      },
+      "structured": [
+        "6"
+      ],
+      "structured_scores": {
+        "5": 0.13987285,
+        "6": 0.96699247
+      },
+      "source_spans": {
+        "5": [
+          183,
+          184
+        ],
+        "6": [
+          1310,
+          1311
+        ]
+      }
+    },
+    {
+      "id": "us12-004",
+      "agency": "Park Tower Condominium Association",
+      "station": "Park Tower, Chicago, Illinois",
+      "url": "https://ptcondo.com/annual-elevator-safety-testing/",
+      "cohort": "facilities",
+      "sha256": "fcd90ff8e826dce4425dab0cd6044e20816f36d47e2a139817f7e1a606c91cee",
+      "expected": [],
+      "template": "bcf5ba587ff95357969733475aebe420574f6abe269e6a8eb21efc0baa6ff0bb",
+      "linear": [],
+      "linear_scores": {
+        "1": 0.32972719,
+        "3": 0.16139912,
+        "5": 0.08784689,
+        "7": 0.26326263
+      },
+      "mention_linear": [
+        "1"
+      ],
+      "mention_linear_scores": {
+        "1": 0.61719084,
+        "3": 0.38850859,
+        "5": 0.26146872,
+        "7": 0.38406678
+      },
+      "structured": [
+        "1",
+        "5",
+        "6"
+      ],
+      "structured_scores": {
+        "1": 0.68071972,
+        "3": 0.27228467,
+        "5": 0.85411243,
+        "7": 0.33794204,
+        "6": 0.85411243
+      },
+      "source_spans": {
+        "1": [
+          599,
+          600
+        ],
+        "3": [
+          698,
+          699
+        ],
+        "5": [
+          847,
+          848
+        ],
+        "7": [
+          756,
+          757
+        ],
+        "6": [
+          853,
+          854
+        ]
+      }
+    },
+    {
+      "id": "us12-005",
+      "agency": "Park Tower Condominium Association",
+      "station": "Park Tower, Chicago, Illinois",
+      "url": "https://ptcondo.com/elevator-4-out-of-service-2/",
+      "cohort": "facilities",
+      "sha256": "df97025ee7568b492e44f2dfa5eb5f70f6dd588df0eaa0e71d3d81252fe6dcac",
+      "expected": [],
+      "template": "69a27877aaac43b0f939c988b19607bbd8f4fbb988dde1c1e80a17b0295df9f2",
+      "linear": [],
+      "linear_scores": {
+        "4": 0.04520871
+      },
+      "mention_linear": [],
+      "mention_linear_scores": {
+        "4": 0.05982121
+      },
+      "structured": [],
+      "structured_scores": {
+        "4": 0.04665404
+      },
+      "source_spans": {
+        "4": [
+          147,
+          148
+        ]
+      }
+    },
+    {
+      "id": "us12-006",
+      "agency": "Park Tower Condominium Association",
+      "station": "Park Tower, Chicago, Illinois",
+      "url": "https://ptcondo.com/elevator-8-out-of-service/",
+      "cohort": "facilities",
+      "sha256": "b108945b9f18e70f51ad0015220891e54e27ad51db5992ef2b7a8f99d7fc3d4c",
+      "expected": [],
+      "template": "0a4ecf7fc2b36a07dc349be5bc3ba23c1444c79bc86a5becc6049d1cc94dc70c",
+      "linear": [],
+      "linear_scores": {
+        "8": 0.06680609
+      },
+      "mention_linear": [],
+      "mention_linear_scores": {
+        "8": 0.01165751
+      },
+      "structured": [],
+      "structured_scores": {
+        "8": 0.026073
+      },
+      "source_spans": {
+        "8": [
+          531,
+          532
+        ]
+      }
+    },
+    {
+      "id": "us12-007",
+      "agency": "Park Tower Condominium Association",
+      "station": "Park Tower, Chicago, Illinois",
+      "url": "https://ptcondo.com/elevator-improvements-scheduled/",
+      "cohort": "facilities",
+      "sha256": "b6b5ffa647818eddfd3b7db47d16694ad1249ca719ef878f1e19630ea367057e",
+      "expected": [],
+      "template": "f8864c3385893867779b1c5c467b022ca4f07b82c324ebc60c9bf83a984d9119",
+      "linear": [],
+      "linear_scores": {
+        "5": 0.00072437,
+        "6": 0.04567338,
+        "1": 0.2740471,
+        "2": 0.2740471,
+        "3": 0.2740471,
+        "4": 0.2740471,
+        "7": 0.26737217,
+        "8": 0.26737217
+      },
+      "mention_linear": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "mention_linear_scores": {
+        "5": 0.01436022,
+        "6": 0.13747395,
+        "1": 0.72033489,
+        "2": 0.72033489,
+        "3": 0.72033489,
+        "4": 0.72033489,
+        "7": 0.07854599,
+        "8": 0.07854599
+      },
+      "structured": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "structured_scores": {
+        "5": 0.01192364,
+        "6": 0.11383525,
+        "1": 0.71936072,
+        "2": 0.71936072,
+        "3": 0.71936072,
+        "4": 0.71936072,
+        "7": 0.06241387,
+        "8": 0.06241387
+      },
+      "source_spans": {
+        "5": [
+          1043,
+          1044
+        ],
+        "6": [
+          1092,
+          1093
+        ],
+        "1": [
+          1408,
+          1409
+        ],
+        "2": [
+          1411,
+          1412
+        ],
+        "3": [
+          1414,
+          1415
+        ],
+        "4": [
+          1420,
+          1421
+        ],
+        "7": [
+          1560,
+          1561
+        ],
+        "8": [
+          1566,
+          1567
+        ]
+      }
+    },
+    {
+      "id": "us12-008",
+      "agency": "Watergate at Landmark Unit Owners Association",
+      "station": "Watergate at Landmark, Building 4, Alexandria, Virginia",
+      "url": "https://www.watergateatlandmark.com/uploads/4/4/0/1/44015053/weekly_events_flyer_01_13_2023_to_01_20_2023.pdf#page=1",
+      "cohort": "facilities",
+      "sha256": "c07130298897c23ae4170dcaa12d6d33a653657578d92958a6d53ce232daf634",
+      "expected": [
+        "1",
+        "3"
+      ],
+      "template": "e388840bba6793aa8c75c7b575942459a25e6dedf6edf5ed5527c5c05fb048eb",
+      "linear": [
+        "1",
+        "3"
+      ],
+      "linear_scores": {
+        "2": 0.00042083,
+        "1": 0.99645078,
+        "3": 0.99645078
+      },
+      "mention_linear": [
+        "1",
+        "3"
+      ],
+      "mention_linear_scores": {
+        "2": 5.823e-05,
+        "1": 0.97839324,
+        "3": 0.97839324
+      },
+      "structured": [
+        "1",
+        "3"
+      ],
+      "structured_scores": {
+        "2": 3.805e-05,
+        "1": 0.98248855,
+        "3": 0.98248855
+      },
+      "source_spans": {
+        "2": [
+          18,
+          19
+        ],
+        "1": [
+          115,
+          116
+        ],
+        "3": [
+          121,
+          122
+        ]
+      }
+    },
+    {
+      "id": "us12-009",
+      "agency": "Watergate at Landmark Unit Owners Association",
+      "station": "Watergate at Landmark, Building 3, Alexandria, Virginia",
+      "url": "https://www.watergateatlandmark.com/uploads/4/4/0/1/44015053/weekly_events_flyer_01_13_2023_to_01_20_2023.pdf#page=1",
+      "cohort": "facilities",
+      "sha256": "d8b6b18479e507709f26e9430de900e25581b8ed0bed95b31fd3b74dcc6a4de1",
+      "expected": [
+        "2",
+        "3"
+      ],
+      "template": "88c1d410d9eb42a33f46623d9ac815f6b3dff0a75f98e0caf1331686f6332c9c",
+      "linear": [
+        "2",
+        "3"
+      ],
+      "linear_scores": {
+        "1": 0.42661465,
+        "2": 0.99575919,
+        "3": 0.99575919
+      },
+      "mention_linear": [
+        "2",
+        "3"
+      ],
+      "mention_linear_scores": {
+        "1": 0.13520118,
+        "2": 0.97839324,
+        "3": 0.97839324
+      },
+      "structured": [
+        "2",
+        "3"
+      ],
+      "structured_scores": {
+        "1": 0.11048899,
+        "2": 0.98248855,
+        "3": 0.98248855
+      },
+      "source_spans": {
+        "1": [
+          68,
+          69
+        ],
+        "2": [
+          185,
+          186
+        ],
+        "3": [
+          191,
+          192
+        ]
+      }
+    },
+    {
+      "id": "us12-010",
+      "agency": "Watergate at Landmark Unit Owners Association",
+      "station": "Watergate at Landmark, Building 3, Alexandria, Virginia",
+      "url": "https://www.watergateatlandmark.com/uploads/4/4/0/1/44015053/wal_weekly_flyer_3.31.23_to_4.7.23.pdf#page=1",
+      "cohort": "facilities",
+      "sha256": "0f4c14dc007b2084ee6595c0200d0c9e160fc1febe8808c9c51671bfb4bf01a2",
+      "expected": [
+        "1",
+        "2"
+      ],
+      "template": "5fa8db29eeccc9c04b51ce49542b4f64e2152f08a74f40f81f1396b922dbd085",
+      "linear": [
+        "1",
+        "2"
+      ],
+      "linear_scores": {
+        "3": 0.00778187,
+        "1": 0.96785853,
+        "2": 0.96785853
+      },
+      "mention_linear": [
+        "1",
+        "2"
+      ],
+      "mention_linear_scores": {
+        "3": 0.04523556,
+        "1": 0.98096923,
+        "2": 0.98096923
+      },
+      "structured": [
+        "1",
+        "2"
+      ],
+      "structured_scores": {
+        "3": 0.0247075,
+        "1": 0.97160241,
+        "2": 0.97160241
+      },
+      "source_spans": {
+        "3": [
+          18,
+          19
+        ],
+        "1": [
+          130,
+          131
+        ],
+        "2": [
+          134,
+          135
+        ]
+      }
+    },
+    {
+      "id": "us12-011",
+      "agency": "Watergate at Landmark Unit Owners Association",
+      "station": "Watergate at Landmark, Building 2, Alexandria, Virginia",
+      "url": "https://www.watergateatlandmark.com/uploads/4/4/0/1/44015053/weekly_events_flyer_02_11_to_02_18.pdf#page=1",
+      "cohort": "facilities",
+      "sha256": "0429bb998023612a74b227a2970702365defe281f352ad600f860154921986fc",
+      "expected": [],
+      "template": "bdb108616b454500cf88e0aa64bb094d979a825fe86364eb815f961f8f0bfbf3",
+      "linear": [],
+      "linear_scores": {
+        "2": 0.00063639
+      },
+      "mention_linear": [],
+      "mention_linear_scores": {
+        "2": 0.00396038
+      },
+      "structured": [],
+      "structured_scores": {
+        "2": 0.00285042
+      },
+      "source_spans": {
+        "2": [
+          58,
+          59
+        ]
+      }
+    },
+    {
+      "id": "us12-012",
+      "agency": "Watergate at Landmark Unit Owners Association",
+      "station": "Watergate at Landmark, Building 1, Alexandria, Virginia",
+      "url": "https://www.watergateatlandmark.com/uploads/4/4/0/1/44015053/weekly_events_flyer_05_31_to_06_9.pdf#page=1",
+      "cohort": "facilities",
+      "sha256": "d207e0826f4ff5c079e997ff59c96e559a9a37bff47fb55d8ef73e52ab14fa92",
+      "expected": [],
+      "template": "d6535a1bea69b56f151a8ba749a17e2dcfccd7aebc4e8e613fd9d2a8acfa8cf3",
+      "linear": [],
+      "linear_scores": {
+        "3": 0.15978612
+      },
+      "mention_linear": [],
+      "mention_linear_scores": {
+        "3": 0.16873428
+      },
+      "structured": [],
+      "structured_scores": {
+        "3": 0.15454463
+      },
+      "source_spans": {
+        "3": [
+          20,
+          21
+        ]
+      }
+    },
+    {
+      "id": "world12-001",
+      "agency": "McMaster University Libraries",
+      "station": "Mills Library",
+      "url": "https://library.mcmaster.ca/alerts/elevator-4-out-service",
+      "cohort": "facilities",
+      "sha256": "af65e6fcb9625cb24ebaa599e7e97f7743c640c2b4939162da32c79d5f0e8a61",
+      "expected": [
+        "1-3"
+      ],
+      "template": "a0f97291a04fe8fc240ac084d11b601de05f2d90b3854a0c518dcb1c0a4b705e",
+      "linear": [],
+      "linear_scores": {
+        "4": 0.0146319
+      },
+      "mention_linear": [],
+      "mention_linear_scores": {
+        "4": 0.00584027
+      },
+      "structured": [],
+      "structured_scores": {
+        "4": 0.00483908
+      },
+      "source_spans": {
+        "4": [
+          16,
+          17
+        ]
+      }
+    },
+    {
+      "id": "world12-002",
+      "agency": "McMaster University Libraries",
+      "station": "Mills Library",
+      "url": "https://library.mcmaster.ca/alerts/mills-elevators-1-2-no-access-all-floors",
+      "cohort": "facilities",
+      "sha256": "19ae79e6cd68e01d4e73a8f05c6addadbf2a84ddf5f06e25fe6452061729b71a",
+      "expected": [
+        "3",
+        "4"
+      ],
+      "template": "8aa036fe31d3860ad21bfae74dc4dac229e45c9978964d9ed4bac57434bfb978",
+      "linear": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "linear_scores": {
+        "1": 0.5061027,
+        "2": 0.5061027,
+        "3": 0.96679923,
+        "4": 0.96679923
+      },
+      "mention_linear": [
+        "3",
+        "4"
+      ],
+      "mention_linear_scores": {
+        "1": 0.10505337,
+        "2": 0.10505337,
+        "3": 0.97986564,
+        "4": 0.97986564
+      },
+      "structured": [
+        "3",
+        "4"
+      ],
+      "structured_scores": {
+        "1": 0.11117988,
+        "2": 0.11117988,
+        "3": 0.96914356,
+        "4": 0.96914356
+      },
+      "source_spans": {
+        "1": [
+          16,
+          17
+        ],
+        "2": [
+          20,
+          21
+        ],
+        "3": [
+          114,
+          115
+        ],
+        "4": [
+          120,
+          121
+        ]
+      }
+    },
+    {
+      "id": "world12-003",
+      "agency": "McMaster University Libraries",
+      "station": "McMaster University Libraries",
+      "url": "https://library.mcmaster.ca/alerts/elevator-maintenance",
+      "cohort": "facilities",
+      "sha256": "7e7ec8e19fdce8355ffec570af738a7e509acfe51a73f7a56e8a9b774504665f",
+      "expected": [
+        "1"
+      ],
+      "template": "e7d7ad9ae6ccd4ea9f8f3468d664fdb2f14b764839bf0cdbd6bb404e7b33b032",
+      "linear": [
+        "1"
+      ],
+      "linear_scores": {
+        "2": 0.00294678,
+        "1": 0.99641288
+      },
+      "mention_linear": [
+        "1"
+      ],
+      "mention_linear_scores": {
+        "2": 0.00995022,
+        "1": 0.99711544
+      },
+      "structured": [
+        "1"
+      ],
+      "structured_scores": {
+        "2": 0.00672775,
+        "1": 0.99343356
+      },
+      "source_spans": {
+        "2": [
+          31,
+          32
+        ],
+        "1": [
+          108,
+          109
+        ]
+      }
+    },
+    {
+      "id": "world12-004",
+      "agency": "McMaster University Libraries",
+      "station": "Mills Library",
+      "url": "https://library.mcmaster.ca/alerts/mills-library-elevator-4-out-order",
+      "cohort": "facilities",
+      "sha256": "8c589d9e2a6fa000a31f6cb120e6398264260d8ce11b6aabca02a42d4f1c5387",
+      "expected": [
+        "1",
+        "2",
+        "3"
+      ],
+      "template": "ba6159f2986b1c41274dfa939ba9c10eb349d1e039c7df55b4cef5fd60569fad",
+      "linear": [
+        "1",
+        "2",
+        "3"
+      ],
+      "linear_scores": {
+        "4": 0.1470849,
+        "1": 0.96679923,
+        "2": 0.96679923,
+        "3": 0.96679923
+      },
+      "mention_linear": [
+        "1",
+        "2",
+        "3"
+      ],
+      "mention_linear_scores": {
+        "4": 0.03038517,
+        "1": 0.97986564,
+        "2": 0.97986564,
+        "3": 0.97986564
+      },
+      "structured": [
+        "1",
+        "2",
+        "3"
+      ],
+      "structured_scores": {
+        "4": 0.02807,
+        "1": 0.96914356,
+        "2": 0.96914356,
+        "3": 0.96914356
+      },
+      "source_spans": {
+        "4": [
+          23,
+          24
+        ],
+        "1": [
+          118,
+          119
+        ],
+        "2": [
+          121,
+          122
+        ],
+        "3": [
+          127,
+          128
+        ]
+      }
+    },
+    {
+      "id": "world12-005",
+      "agency": "McMaster University Libraries",
+      "station": "Mills Library",
+      "url": "https://library.mcmaster.ca/alerts/mills-elevator-4-out-service-0",
+      "cohort": "facilities",
+      "sha256": "b415be749da628ff034d4f18e08e23ec62909b0dd3020d93247434874948de39",
+      "expected": [],
+      "template": "895a5c52933f812f177503d28a10ca933c92b6e96d2c6fe44a402249a95b773d",
+      "linear": [],
+      "linear_scores": {
+        "4": 0.0146319
+      },
+      "mention_linear": [],
+      "mention_linear_scores": {
+        "4": 0.00850511
+      },
+      "structured": [],
+      "structured_scores": {
+        "4": 0.01948456
+      },
+      "source_spans": {
+        "4": [
+          49,
+          50
+        ]
+      }
+    },
+    {
+      "id": "world12-006",
+      "agency": "Fraser Health",
+      "station": "Burnaby Hospital",
+      "url": "https://fraserhealth.ca/-/media/Project/FraserHealth/FraserHealth/Locations-and-Services/Locations/Hospitals/Burnaby/20250905_Alternative-Corridor-Route.pdf#page=1",
+      "cohort": "other_interruption",
+      "sha256": "81fd49cddd981d2f0be82d8104bf20056d42aaa992bebf41f57123bb5e9bba27",
+      "expected": [
+        "10",
+        "11",
+        "7",
+        "8",
+        "9"
+      ],
+      "template": "c1a9ca8b0e5964be27c1b69f27139f3b226f667af2e907db47abe97514834dbc",
+      "linear": [
+        "10",
+        "11",
+        "7",
+        "8",
+        "9"
+      ],
+      "linear_scores": {
+        "7": 0.99753356,
+        "8": 0.99753356,
+        "9": 0.98089854,
+        "10": 0.98089854,
+        "11": 0.98089854
+      },
+      "mention_linear": [
+        "10",
+        "11",
+        "7",
+        "8",
+        "9"
+      ],
+      "mention_linear_scores": {
+        "7": 0.99664776,
+        "8": 0.99664776,
+        "9": 0.98912523,
+        "10": 0.98912523,
+        "11": 0.98912523
+      },
+      "structured": [
+        "10",
+        "11",
+        "7",
+        "8",
+        "9"
+      ],
+      "structured_scores": {
+        "7": 0.99555494,
+        "8": 0.99555494,
+        "9": 0.99239514,
+        "10": 0.99239514,
+        "11": 0.99239514
+      },
+      "source_spans": {
+        "7": [
+          340,
+          341
+        ],
+        "8": [
+          346,
+          347
+        ],
+        "9": [
+          407,
+          408
+        ],
+        "10": [
+          410,
+          412
+        ],
+        "11": [
+          414,
+          416
+        ]
+      }
+    },
+    {
+      "id": "world12-007",
+      "agency": "Kaohsiung Armed Forces General Hospital",
+      "station": "Military Medical Building",
+      "url": "https://802.mnd.gov.tw/articles/115-6-11-1000-1230-1-5?locale=en",
+      "cohort": "facilities",
+      "sha256": "5a2f47d9f23874141e24881494670b43f48bc44fb1ffb5dda7a0ed025d19e6ab",
+      "expected": [
+        "6",
+        "7"
+      ],
+      "template": "797103e295e816ff3c5651711261500ab43fdf8122bd894d5e235c158043eea9",
+      "linear": [
+        "6",
+        "7"
+      ],
+      "linear_scores": {
+        "5": 0.00348083,
+        "6": 0.96679923,
+        "7": 0.96679923
+      },
+      "mention_linear": [
+        "6",
+        "7"
+      ],
+      "mention_linear_scores": {
+        "5": 0.04604082,
+        "6": 0.97986564,
+        "7": 0.97986564
+      },
+      "structured": [
+        "6",
+        "7"
+      ],
+      "structured_scores": {
+        "5": 0.0594265,
+        "6": 0.96914356,
+        "7": 0.96914356
+      },
+      "source_spans": {
+        "5": [
+          294,
+          295
+        ],
+        "6": [
+          362,
+          363
+        ],
+        "7": [
+          368,
+          369
+        ]
+      }
+    },
+    {
+      "id": "world12-008",
+      "agency": "Hong Kong Baptist University",
+      "station": "Baptist University Road Campus, Academic and Administration Building",
+      "url": "https://eo.hkbu.edu.hk/content/ito/en/_jcr_content.ssocheck.json?pathPdf=%2Fcontent%2Fdam%2Feo-assets%2Fannouncements%2Fdocument%2Fpublic%2FOM%2CE07.01-M0483-24.pdf#page=1",
+      "cohort": "facilities",
+      "sha256": "bf427c4120e08dfa316ed2b989d5ee8d5709b64a39cf7ff076117bad8de0f6c4",
+      "expected": [
+        "1TO4"
+      ],
+      "template": "bc1e47513004378a1e729b4d8694f18eaba37c15b82a3ad6181987b1ac040a5e",
+      "linear": [
+        "1"
+      ],
+      "linear_scores": {
+        "5": 0.02524996,
+        "1": 0.98285649
+      },
+      "mention_linear": [
+        "1"
+      ],
+      "mention_linear_scores": {
+        "5": 0.01061607,
+        "1": 0.99497419
+      },
+      "structured": [
+        "1"
+      ],
+      "structured_scores": {
+        "5": 0.01084168,
+        "1": 0.9931264
+      },
+      "source_spans": {
+        "5": [
+          380,
+          381
+        ],
+        "1": [
+          471,
+          472
+        ]
+      }
+    },
+    {
+      "id": "world12-009",
+      "agency": "Hong Kong Baptist University",
+      "station": "Baptist University Road Campus, Academic and Administration Building",
+      "url": "https://eo.hkbu.edu.hk/content/ito/en/_jcr_content.ssocheck.json?pathPdf=%2Fcontent%2Fdam%2Feo-assets%2Fannouncements%2Fdocument%2Fpublic%2FOM%2CE07.01-M0548-24.pdf#page=1",
+      "cohort": "facilities",
+      "sha256": "3f29a825fde735bedfd3cabf31fdd096b677d9e889dc113b4ed81b3395b0e381",
+      "expected": [
+        "1TO4"
+      ],
+      "template": "aa9abaeda4de304fb60ad2c62d38cb5881ad4e6831ad66dc5e15b503015094b3",
+      "linear": [
+        "1"
+      ],
+      "linear_scores": {
+        "5": 0.02524996,
+        "1": 0.98285649
+      },
+      "mention_linear": [
+        "1"
+      ],
+      "mention_linear_scores": {
+        "5": 0.01061607,
+        "1": 0.99497419
+      },
+      "structured": [
+        "1"
+      ],
+      "structured_scores": {
+        "5": 0.01084168,
+        "1": 0.9931264
+      },
+      "source_spans": {
+        "5": [
+          431,
+          432
+        ],
+        "1": [
+          521,
+          522
+        ]
+      }
+    },
+    {
+      "id": "world12-010",
+      "agency": "Hong Kong Baptist University",
+      "station": "Baptist University Road Campus, Academic and Administration Building",
+      "url": "https://cmc.hkbu.edu.hk/content/eo/en/news-and-announcements/Announcements/2025-08-13-Baptist-University-Road-Campus---Temporary-Closure-of-Lift-Lobby--Lift-Nos--5---8--on-Level-1-of-Academic-and-Administration-Building/_jcr_content.html",
+      "cohort": "facilities",
+      "sha256": "d8c728fd6a5f3440e97e2a4e901a822db815dd2fa5970eed452306ec8c56c910",
+      "expected": [
+        "1\u20134"
+      ],
+      "template": "5bafe1303a648a2bdef6128b2aced5fb75f4a68c6e4fd215d9512a8790d3271f",
+      "linear": [
+        "1",
+        "5"
+      ],
+      "linear_scores": {
+        "5": 0.85338399,
+        "1": 0.88092522
+      },
+      "mention_linear": [
+        "1",
+        "5"
+      ],
+      "mention_linear_scores": {
+        "5": 0.66816312,
+        "1": 0.94411952
+      },
+      "structured": [
+        "1",
+        "5"
+      ],
+      "structured_scores": {
+        "5": 0.57224456,
+        "1": 0.9014454
+      },
+      "source_spans": {
+        "5": [
+          255,
+          256
+        ],
+        "1": [
+          580,
+          581
+        ]
+      }
+    },
+    {
+      "id": "world12-011",
+      "agency": "Hong Kong Baptist University",
+      "station": "Shaw Campus, David C. Lam Building",
+      "url": "https://cmc.hkbu.edu.hk/content/eo/en/news-and-announcements/Announcements/2025-08-06-Shaw-Campus---Temporary-Closure-of-Lift-Lobby-on-Level-1-and-Staircase-No--5--Lower-Ground-Floor-to-Level-2--of-David-C--Lam-Building--DLB-/_jcr_content.html",
+      "cohort": "facilities",
+      "sha256": "d502a906d88cc7c8b37a91e227521684d2223b67ea7ba0523cc573f86dbc264b",
+      "expected": [],
+      "template": "e524183cdd7c5731ad37c110cb3ca306cbd3b2aa36af4077d0f60f95a02e62c6",
+      "linear": [
+        "8"
+      ],
+      "linear_scores": {
+        "7": 0.01244731,
+        "8": 0.77110647
+      },
+      "mention_linear": [],
+      "mention_linear_scores": {
+        "7": 0.02716502,
+        "8": 0.23320791
+      },
+      "structured": [],
+      "structured_scores": {
+        "7": 0.02265787,
+        "8": 0.36904871
+      },
+      "source_spans": {
+        "7": [
+          567,
+          568
+        ],
+        "8": [
+          582,
+          583
+        ]
+      }
+    },
+    {
+      "id": "world12-012",
+      "agency": "Hong Kong Baptist University",
+      "station": "Baptist University Road Campus, Academic and Administration Building",
+      "url": "https://eo.hkbu.edu.hk/news-and-announcements/Announcements/2025-03-19-Baptist-University-Road-Campus---Replacement-of-Floor-Tiles-for-the-Cargo-Lift-at-Academic-and-Administration-Building-.html",
+      "cohort": "facilities",
+      "sha256": "07563d1af5f6c4a84dae9efdfeef7bd13772aa46b511050da41339c7ad148d3f",
+      "expected": [],
+      "template": "28a857cc70f1a00f5c8dfc9bd06bb2dc2f35b6e4403083d735596493120c562e",
+      "linear": [],
+      "linear_scores": {},
+      "mention_linear": [],
+      "mention_linear_scores": {},
+      "structured": [],
+      "structured_scores": {},
+      "source_spans": {}
+    }
+  ],
+  "expanded_reference": {
+    "cases": 29,
+    "positives": 13,
+    "publishers": 10,
+    "methods": {
+      "linear": {
+        "exact": 22,
+        "tp": 28,
+        "fp": 5,
+        "fn": 12,
+        "precision": 0.848485,
+        "recall": 0.7,
+        "false_alerts": 2,
+        "failed_ids": [
+          "us12-003",
+          "world12-001",
+          "world12-002",
+          "world12-008",
+          "world12-009",
+          "world12-010",
+          "world12-011"
+        ],
+        "precision_interval": [
+          0.690801,
+          0.933495
+        ],
+        "recall_interval": [
+          0.5457,
+          0.819252
+        ]
+      },
+      "mention_linear": {
+        "exact": 22,
+        "tp": 28,
+        "fp": 7,
+        "fn": 12,
+        "precision": 0.8,
+        "recall": 0.7,
+        "false_alerts": 3,
+        "failed_ids": [
+          "us12-003",
+          "us12-004",
+          "us12-007",
+          "world12-001",
+          "world12-008",
+          "world12-009",
+          "world12-010"
+        ],
+        "precision_interval": [
+          0.641084,
+          0.899576
+        ],
+        "recall_interval": [
+          0.5457,
+          0.819252
+        ],
+        "lost_vs": {
+          "linear": {},
+          "structured": {}
+        },
+        "passes_on_sample": false
+      },
+      "structured": {
+        "exact": 22,
+        "tp": 28,
+        "fp": 9,
+        "fn": 12,
+        "precision": 0.756757,
+        "recall": 0.7,
+        "false_alerts": 3,
+        "failed_ids": [
+          "us12-003",
+          "us12-004",
+          "us12-007",
+          "world12-001",
+          "world12-008",
+          "world12-009",
+          "world12-010"
+        ],
+        "precision_interval": [
+          0.598827,
+          0.866386
+        ],
+        "recall_interval": [
+          0.5457,
+          0.819252
+        ],
+        "lost_vs": {
+          "linear": {},
+          "mention_linear": {}
+        },
+        "passes_on_sample": false
+      }
+    }
+  }
+}

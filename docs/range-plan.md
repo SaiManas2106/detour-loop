@@ -1,0 +1,5 @@
+# Final follow-up on grouped equipment
+
+Keep the [29-passage structured test](../data/structured-transfer.json) as the first result of that version. It is now available for development. A new version may learn from fictional contrasts about work order, maintenance personnel, operating reports and passenger travel. Preserve a written equipment range as a single reference. Preserve literal offsets and label the range as a group for the reviewer. Do not output unstated cars or treat a travel destination floor as the end of a range.
+
+Freeze the new reader before opening any further sources. Reuse the [prior protocol](structured-plan.md) on any remaining new publishers. Compare all three linear baselines on identical inputs. The latest reader must predict at least one correct ID, reach at least 95% precision and retain every correct reference found by any previous linear reader. Report false positives, misses, recall, and controls as collected. A population claim requires more than a passing sample. If no qualifying positive examples can be obtained, report the gap. A retest never becomes a new first reading.
