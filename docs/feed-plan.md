@@ -1,0 +1,17 @@
+# A second look at the operator's own feed
+
+28 December 2026. Freeze the local copy reader and its weights at [b813729](https://github.com/SaiManas2106/detour-loop/commit/b813729). No fitting or threshold changes. Two disjoint questions follow. The operator transfer rule in [the original protocol](operator-holdout.md) still applies.
+
+## Can a number in an outage be mistaken for an alternative?
+
+Use one capture of each of six public feeds. Search the passenger-facing title and description fields for explicit lift words, including Spanish ASC with a number. Check source text manually. Include the separate SEPTA elevator endpoint as structured records. Keep originals local. [Lock the snapshot and text digests, groups and labels](../data/feed-labels.json) before predictions. SEPTA IDs here are one-based snapshot positions. Each reviewed entry uses original header, newline and description where available. For SEPTA join the line, station, elevator and message with newlines. Empty search results tell us nothing about service.
+
+Score the first rendering once per alert ID. Read every additional rendering, even if language tags collide. Report the union of errors as a sensitivity check. Compare the earlier context reader and current reader on identical text. A replacement must be explicitly recommended and numbered. Distinguish outage text from descriptions without an explicit outage. Count one result per operator/template as well, taking the first eligible item in feed order. Do not assign precision or recall to empty denominators. An unseen negative can reveal false alarms. It cannot establish recall.
+
+For an editorial task, compare the numbered scope of lift access between parallel descriptions. Label a difference when one rendering covers a different set of track or equipment numbers. Count correct flags, misses and unnecessary flags among multi-entry alerts. Compare with reading one per ID, flagging all variants, and a simple difference of printed digit sets. The discrepancy was observed during collection. Any new detector tested here is a **development example**. No language entry is assumed authoritative.
+
+## Can a draft silently substitute the affected lift?
+
+Separately use MassDOT's [pinned LAMP archive](incidence.md) for January through November 2026 UTC. This operator and archive are familiar through earlier studies. Use elevator closure alerts with a single identifiable numeric facility, a matching heading and nonempty description. Require an unambiguous first eligible version. Exclude prior IDs in project evidence and reject duplicated, embedded or very similar descriptions after removing numbers and punctuation. Check sentence reorderings. Keep one per surviving wording in chronological order. Fix labels before reading predictions and retain all errors. This is a new selection for extraction, never another independent operator.
+
+Read the full heading and body with no facility metadata. Per notice compare the correct list of recommended equipment IDs to a scripted draft that swaps its first recommendation for the affected lift. On a negative insert the affected lift instead. Skip this swap when the affected number itself is recommended. Count changed lists detected, unnecessary flags and deferrals. Compare with looking for each number anywhere in the notice. This tests edited ID lists. It cannot measure staff time, physical accessibility or the correctness of a detour. The labels in both studies are AI-assisted with no independent human sign-off.

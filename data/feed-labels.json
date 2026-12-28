@@ -1,0 +1,572 @@
+{
+  "snapshots": [
+    {
+      "source": "renfe",
+      "agency": "Renfe",
+      "url": "https://gtfsrt.renfe.com/alerts.json",
+      "timestamp": 1798496822,
+      "total": 65,
+      "sha256": "3105d446290524f4ac16957ada2dde681d8db521a67adbaa3386a4471bf923e7"
+    },
+    {
+      "source": "sncf",
+      "agency": "SNCF",
+      "url": "https://proxy.transport.data.gouv.fr/resource/sncf-gtfs-rt-service-alerts",
+      "timestamp": 1798497047,
+      "total": 268,
+      "sha256": "3cc520ca4257ad54f79aff0a2e2316ce11cec059e8381d2ad3078acf4970e1f1"
+    },
+    {
+      "source": "septa",
+      "agency": "SEPTA",
+      "url": "https://www3.septa.org/api/elevator/index.php",
+      "timestamp": "2026-12-28 22:33:17",
+      "total": 7,
+      "sha256": "5f9ed5001ae4cdfc26c19ae02eb17032f44da5058622d0b844739026edb042bc"
+    },
+    {
+      "source": "calgary",
+      "agency": "Calgary Transit",
+      "url": "https://data.calgary.ca/download/jhgn-ynqj/application%2Foctet-stream",
+      "timestamp": 1798496911,
+      "total": 5,
+      "sha256": "a656e0c01ea698e03f44d32d505d7dd8d46feb6117a5b6d536da832737cdfdef"
+    },
+    {
+      "source": "edmonton",
+      "agency": "Edmonton Transit Service",
+      "url": "https://gtfs.edmonton.ca/TMGTFSRealTimeWebService/Alert/Alerts.pb",
+      "timestamp": 1798496924,
+      "total": 25,
+      "sha256": "6e5b261c8885e3e4382215e9e30b9646629d97e653fbde283df803b0d125b17f"
+    },
+    {
+      "source": "bart",
+      "agency": "BART",
+      "url": "https://api.bart.gov/gtfsrt/alerts.aspx",
+      "timestamp": 1798497198,
+      "total": 1,
+      "sha256": "d47488ce1c4414e97ab3f792f6d8763217cefe7dfdb8c55b9afbe4af31215228"
+    }
+  ],
+  "labels": [
+    {
+      "source": "renfe",
+      "id": "AVISO_533105",
+      "template": "access",
+      "outage": false,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "98be77b877bcaf0d01a5f5ccfede84dfa7269aec40350de591afdd613efbf030",
+      "normalized": "e39f25ca74045b07cfa65a3d690a4030fe2c1bde187bb8e8a86b40e546ce9a53",
+      "variants": []
+    },
+    {
+      "source": "renfe",
+      "id": "AVISO_533086",
+      "template": "access",
+      "outage": false,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "fa670aeba5084cbfc8bb058da62badc74385716b082ef858ea43c9efff329530",
+      "normalized": "6d29e15bed6929b648d67f923bba1ed901166f19a0045a22750a39989efb90a0",
+      "variants": []
+    },
+    {
+      "source": "renfe",
+      "id": "AVISO_533085",
+      "template": "access",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "f5153924b42a1a9349423b28ff65313f512a742e6b901f89c2fe0cea18243ae1",
+      "normalized": "b657e64a3f94004adc3865eb9ed622b8dbd74208e8dd7b1045f2834bcab739e5",
+      "variants": []
+    },
+    {
+      "source": "renfe",
+      "id": "INFO_532585",
+      "template": "station",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "cc6ca1d548d61d07e1ec6e788a536e3f0492b71cf56e3f26c4084ec76fb76493",
+      "normalized": "c214539968431c2874ad6b839ea0d98effff649cef8a8a209df0ef479061afcb",
+      "variants": []
+    },
+    {
+      "source": "renfe",
+      "id": "INFO_530712",
+      "template": "station",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "ce881ea79f18d84438691130be340ad77f93b37e5d31507d9d7740e2d144b969",
+      "normalized": "dd91076e5a4beeb724302f1ab5faaee7c516421404d25ea23d4a126443e816fb",
+      "variants": []
+    },
+    {
+      "source": "renfe",
+      "id": "INFO_530711",
+      "template": "station",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "af0943da05ccbccece9cd3405bb881effc5928dd93bfb124860216904722220d",
+      "normalized": "e0dd63487afd4315f03dbd88935da38b9987b19a58ec0ef521909a6c914cb45f",
+      "variants": []
+    },
+    {
+      "source": "renfe",
+      "id": "INFO_529730",
+      "template": "station",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "b076650c57ccc5e81cffb7565b3db4c0e23d685502537bd2e3575a51a8920b53",
+      "normalized": "e8c03bcd9fc29a6e7430be470e533dc0bd56566a0f00d93ee0d1cb717bc32988",
+      "variants": []
+    },
+    {
+      "source": "renfe",
+      "id": "INFO_529714",
+      "template": "station",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "df9a7aa850753c171aa384133e8282bdf11d165fd9740f6d7b5d9b5e21a0be16",
+      "normalized": "e4d4a6d2737db0c5b047e22029345b1e21ecc5cc4477f58bf048af4ef5012ace",
+      "variants": []
+    },
+    {
+      "source": "renfe",
+      "id": "INFO_519283",
+      "template": "station",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "396430753010e36afb5c2775dfc06d3c65ace6d6c26ef9d9d3637478c8a43219",
+      "normalized": "5b400e9b9cfa3e54895572c49cb475f0f81d4ecfa79f719b78650461b53de07d",
+      "variants": []
+    },
+    {
+      "source": "renfe",
+      "id": "INFO_534478",
+      "template": "assistance",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "08ad4b09f586199d91ab3a32973141e9492d51d22d4a740f9080481926c1eed7",
+      "normalized": "8269c0ef51dc105d18cd9fdd41d5b1941a93df76cee64ad86c921e4f99c5d211",
+      "variants": []
+    },
+    {
+      "source": "renfe",
+      "id": "INFO_526478",
+      "template": "assistance",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "d8ec3f5b739800cd52ab667c5637544933411e918306f037e0c3f68ce70df061",
+      "normalized": "75ec710a945da6b053c57c3dfb6a45be03a680293bb9b7fde3d5ea969cb32ba3",
+      "variants": []
+    },
+    {
+      "source": "renfe",
+      "id": "INFO_525925",
+      "template": "assistance",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "8a268bdb638f25b41ad61b41dd20616e296eca309e3649a1315cf31b8afe653f",
+      "normalized": "405647f2cd3b5b82117c480059ab9650c3c9d74426f103984a29cd3f08769fa1",
+      "variants": []
+    },
+    {
+      "source": "renfe",
+      "id": "AVISO_534783",
+      "template": "accessibility",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "b3b5373830be772b8d3f0850285deb2012f9bf549d9c638d7a346ecc698a1e4e",
+      "normalized": "83193e2465369b89e0bbb4cadcc1fab6e9049d5a675056e659dd66eed9d4bd0f",
+      "variants": []
+    },
+    {
+      "source": "renfe",
+      "id": "AVISO_533869",
+      "template": "accessibility",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "27acec47c1b4c22da6369e29b89de266f0e4d0bd7d6323133a619bfb575ce583",
+      "normalized": "7e5dc1376345cd2aa93967b4d90a2b754722cc74943abc9e1bf0899635ca01e9",
+      "variants": []
+    },
+    {
+      "source": "renfe",
+      "id": "AVISO_533645",
+      "template": "accessibility",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "5426bd60965f07c5565659506ccb2f0e649adc52853a10d8717b6de153e0e7af",
+      "normalized": "82fa0145d20c86a731c0a68d430064c14f0fa7fbdb72550c03fc730bb0b5d368",
+      "variants": []
+    },
+    {
+      "source": "renfe",
+      "id": "INFO_532973",
+      "template": "accessibility",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "772132c8358a7d8d65479b5d35e619bc9cf424340de71cbeccb61506df475535",
+      "normalized": "f395aed100529c54563ab2e96f6852adda25b1402a17e174b8ea31b31cc46f38",
+      "variants": []
+    },
+    {
+      "source": "renfe",
+      "id": "INFO_528710",
+      "template": "accessibility",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "7cae31fd59e1165af22c0fc4abd49adf1b2d874ed4271595228c8f28cdf2ff01",
+      "normalized": "4479d3bc8d4f3472df52ef615c28cbd9749d9f34abb9f7cf61685ef2fe75404f",
+      "variants": []
+    },
+    {
+      "source": "renfe",
+      "id": "AVISO_532323",
+      "template": "temporary",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "0cde45e47244189165d9872e1965d67a196ff5f9dc166af5658a9d23fc859009",
+      "normalized": "b6422309e097bbcf3a4f588d600a667e77b664fc708328a08603fb01a2486b7f",
+      "variants": []
+    },
+    {
+      "source": "renfe",
+      "id": "AVISO_528396",
+      "template": "temporary",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "ef65e203980d0f8745703579f638373c0fa7ed83acba0232fc1077f69a11bfcd",
+      "normalized": "6cb0df41d1293602c4ecafda73b1c0286b9f5ca3380117106c34c912e9666f9d",
+      "variants": []
+    },
+    {
+      "source": "renfe",
+      "id": "AVISO_534419",
+      "template": "valencia",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "1e0f14702714a1cda6d5ae8969050672d21e5eb91fb434413ddc97141c483003",
+      "normalized": "a3d5e833adf6b2f0e13e4545f0860bef64e71802db8360472ad55ccf986b01ef",
+      "variants": [
+        "25dd90e845b40e4f83428ba57a8118d26322137f4a1b22339f4ef05d0aeebd4b"
+      ]
+    },
+    {
+      "source": "renfe",
+      "id": "AVISO_534356",
+      "template": "valencia",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "e470e895e2203019c21a2e3b7f955f6ebb31e954db6b42621d9191f58f65f630",
+      "normalized": "bb63c2ec4d92f3039a2c6fe21a4077f4881b28ee9f8de316a0de225bfc6ca2d0",
+      "variants": [
+        "cd4dd5f01fb6d6fbce5e2631598101db0aacbb6d9a0b00b44e26eeec4bf7d7e7"
+      ]
+    },
+    {
+      "source": "renfe",
+      "id": "AVISO_534314",
+      "template": "valencia",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "e98508e9be0f179858b2db8112613fbef19579cb3d31d0362be9ca485122d7d1",
+      "normalized": "ba3be2e28c18bcc6926fbbb28799c676198a5ff04f236a2f99da0e49414e93fd",
+      "variants": [
+        "223a8cfeac900ef649ca9cdfbed31b23731367df25c35549beaa3b503a4ba3af"
+      ]
+    },
+    {
+      "source": "renfe",
+      "id": "AVISO_532597",
+      "template": "valencia",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "7947755ffe426080b1299fa9af9632026b5765db2efd61b932ebc1b17c60e12e",
+      "normalized": "ff4ea508f03a5e72f1a46039cc3eb14b2a5b95b4a341c09cfc75398a1f1bf8dc",
+      "variants": [
+        "e26b885d6b84992785285bb8ca02a879f175f3fde9abcfe82ab464a136fcd3dd"
+      ]
+    },
+    {
+      "source": "renfe",
+      "id": "AVISO_531530",
+      "template": "valencia",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "2a9dbfaa8f726bb9d1b23f8dfed6caa8883bc4a5e58d368553c4e2049511a0c0",
+      "normalized": "0a3d9de790c346e37fffce33206fa04df597adfdff24fd2d65795ff71ae9d2dc",
+      "variants": [
+        "29b7262bf3cea083fe122c2497c25a21b7a8abf2e7722ae2cf96f6e93f091f1b"
+      ]
+    },
+    {
+      "source": "renfe",
+      "id": "AVISO_530963",
+      "template": "valencia",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "9e9819569931c87894f28f910537d25d34df32b4806b76330a5648772e787716",
+      "normalized": "faf0abd373fced24bdb463ac172f4ee5e7ecd0d9fb64683e73cdfea43bd070bf",
+      "variants": [
+        "8bba4adf930030f32b4b0f38ce3528029cf79680078c5adf65c131de5c72315a"
+      ]
+    },
+    {
+      "source": "renfe",
+      "id": "AVISO_530030",
+      "template": "valencia",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "d6a4f40c02cf8b4b8e03f5aa4c064321d43821002379c7f2ecb01f279d574dad",
+      "normalized": "4da9e043c53af7ea4fe3403df04360fcb08a334f2790ac9f352531f2d93809c5",
+      "variants": [
+        "f6125790c9f3330ba9276dcff4018dcbe829ce12ee007ed564afd99b56f004e1"
+      ]
+    },
+    {
+      "source": "renfe",
+      "id": "AVISO_529624",
+      "template": "valencia",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "291427d7ee90386586970cf76eb9c81c34a560fb27a9b16ce6d134020686049d",
+      "normalized": "cf11c29141f3272e5c9bc39470da3ce9733d78cd6b6817ad395ec043e1d48a20",
+      "variants": [
+        "7ea4cf8895f0574aad33f23e32ff5c2fbd11894037b7cb6da987a5471acd2f1f"
+      ]
+    },
+    {
+      "source": "renfe",
+      "id": "AVISO_523139",
+      "template": "valencia",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "7f038826e170dded0d3220b168078a40fbabca87f5246009e4a94aa7c2d0c083",
+      "normalized": "80bbd914dab688f52691dde1c52ef134f072923b2cf52f69afa9f730475e8980",
+      "variants": [
+        "65c823f60c315e9f563aaf2242381f365b204574c05ca05b831e7a689bff141d"
+      ]
+    },
+    {
+      "source": "renfe",
+      "id": "AVISO_505428",
+      "template": "valencia",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "5d2631403fc19f59626c63c0fce8024ad04917604111f912e8d6ff08a0526da5",
+      "normalized": "dfb42d75d0e611a714f471f13ebbefd22071a1c4806cf37d9ff1818ab6efdab8",
+      "variants": [
+        "364868c405840a513ce6ea31f416a1e4133c3b033c403a64d750a8c69cbf2268"
+      ]
+    },
+    {
+      "source": "renfe",
+      "id": "INFO_529011",
+      "template": "bilingual",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": true,
+      "sha256": "d90e315d0f090a44f593c627cb8f346b7119bfb1407133b7c647093f5366cec9",
+      "normalized": "8d7d69c83ac76b1c3b95f53edcaf3e4d5778a18e0c5929c07bbdf6b677c2fe8e",
+      "variants": [
+        "ac72308ae3d9a07f7bbc881d31bcc0d0a136f7772856181b8f467d575cbb2cd1"
+      ]
+    },
+    {
+      "source": "renfe",
+      "id": "INFO_528103",
+      "template": "bilingual",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "61e9dbd6839da6f9a14fa575aaf687af3f58497c33c9b195eeac3798f64a9b08",
+      "normalized": "f9cfe404d882bbf4625ae31518dbb694d2bc2e2d43458fa1d664f155e13ed552",
+      "variants": [
+        "61e9dbd6839da6f9a14fa575aaf687af3f58497c33c9b195eeac3798f64a9b08"
+      ]
+    },
+    {
+      "source": "renfe",
+      "id": "INFO_528083",
+      "template": "bilingual",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "19c22f70447f9a4c64b60349d3373a94831542967caac3e315b39d1659371aff",
+      "normalized": "39f46d0e96d81570d7e6fbd9989bb2c7ca5bcf8a307056b9d73d3126be143455",
+      "variants": [
+        "19c22f70447f9a4c64b60349d3373a94831542967caac3e315b39d1659371aff"
+      ]
+    },
+    {
+      "source": "renfe",
+      "id": "AVISO_528649",
+      "template": "bilingual",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "db5f14f0d964796e98d41aa42121c2075902dcfce8265ecaaba226918c2fbb23",
+      "normalized": "5903acfe79b2d06d8e59bed413cee72d3f8111092259861cf0c8e700a5c35db3",
+      "variants": [
+        "db5f14f0d964796e98d41aa42121c2075902dcfce8265ecaaba226918c2fbb23"
+      ]
+    },
+    {
+      "source": "renfe",
+      "id": "INFO_533163",
+      "template": "bilingual",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "a80202fa6beb0ebcb1650b281d7b1d5f50b15e82554bcfc4585a79b56af236f8",
+      "normalized": "b3d18797ddca7518825859a17a0befbf4b621b650228db20de38edc9cf838523",
+      "variants": [
+        "a80202fa6beb0ebcb1650b281d7b1d5f50b15e82554bcfc4585a79b56af236f8"
+      ]
+    },
+    {
+      "source": "renfe",
+      "id": "INFO_532825",
+      "template": "bilingual",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "32314d6ea75f4dea7e3ed3002d31a9ebf723183b5840e9b91de28bab943575c8",
+      "normalized": "d4ece290c75c70a942ccd36beb617c4aa045643f04ed9a56241c7e07395cdc81",
+      "variants": [
+        "32314d6ea75f4dea7e3ed3002d31a9ebf723183b5840e9b91de28bab943575c8"
+      ]
+    },
+    {
+      "source": "renfe",
+      "id": "INFO_523929",
+      "template": "bilingual",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "7f9c841af5d50d88713bb0f40f7cd0a8a10baf6fcfc9ec42f6b4245652c6d787",
+      "normalized": "bde7d9e451bdb14f901278ba2094d42d8eb6be8ac75a19840d07fd382eff3fbd",
+      "variants": [
+        "7f9c841af5d50d88713bb0f40f7cd0a8a10baf6fcfc9ec42f6b4245652c6d787"
+      ]
+    },
+    {
+      "source": "sncf",
+      "id": "QOM:Broadcast::3447332205880220158:LOC",
+      "template": "equipment",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "a60b7856e7719e63912877ddde92147f3333528916d5b0aad935b9dafd096aa2",
+      "normalized": "5c35b55aabb018a3c0ae6d6a0cb9baadc24250e64c66ae77aeb3497f7cd560fe",
+      "variants": []
+    },
+    {
+      "source": "septa",
+      "id": "1",
+      "template": "direction",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "05ff0f6ec5aee264635768ef8a4066483fe8e33178057f51a0aad1fec0836633",
+      "normalized": "1da3b45e6ad8b01fba96a4dcc9f1d6d5bce7e52b6a975650b360191a9b576a1d",
+      "variants": []
+    },
+    {
+      "source": "septa",
+      "id": "2",
+      "template": "direction",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "741d9cb2c976b71904d2c36a322678854258b0097ff4142ed3ce20f3339ac310",
+      "normalized": "ec2a434dbcca457acfd85537ea8760e57fc97b4f955ff5893fe46df01bac3d62",
+      "variants": []
+    },
+    {
+      "source": "septa",
+      "id": "3",
+      "template": "direction",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "5706c5fef55abf55fcb120a57843f0be02e2ce49b1d8ba6fe06c0e8ac2b89c10",
+      "normalized": "5685107223280360d0e5e14bd27004b9a421032232dcea24fb0f3ece9ffee9bb",
+      "variants": []
+    },
+    {
+      "source": "septa",
+      "id": "4",
+      "template": "direction",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "318b634fbbdc66b5444c4f4a2b1b65d25bdb2ad630a6906647f2c94071656dea",
+      "normalized": "d4ca64f1083252cf132866642656d3e88b4d0e9c65a936d28c619de5747eb59d",
+      "variants": []
+    },
+    {
+      "source": "septa",
+      "id": "5",
+      "template": "direction",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "e701c7f506e88b7f16795663047293e4350de2bfde565b9fef58ab727866d65c",
+      "normalized": "2693fdd3cc73e76ffb64833c4e3a15a526939cb7a92c7a8d322579ba901c4f95",
+      "variants": []
+    },
+    {
+      "source": "septa",
+      "id": "6",
+      "template": "direction",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "81e5a62829714323572a4f69acba8bf5fada9384080100fbed2f7361ba473b6b",
+      "normalized": "7f35397269cd751740cd22148eb88bdb3fd253c5e5a718acd0fc507cbbb91e7d",
+      "variants": []
+    },
+    {
+      "source": "septa",
+      "id": "7",
+      "template": "direction",
+      "outage": true,
+      "expected": [],
+      "scope_mismatch": false,
+      "sha256": "c54343cc21839aaae0466d67dadfa5a2c29f70279af242ff366bd6785849288c",
+      "normalized": "3a6cf107fb0c0f0f773e5470077c66bff19b358224b275257cd03ae6f75ddb81",
+      "variants": []
+    }
+  ]
+}

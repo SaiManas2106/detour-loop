@@ -100,7 +100,8 @@ class History:
 def history():
     prior=History()
     for path in sorted(DATA.glob("*.json")):
-        if path.name.startswith("copy-"):
+        # These rounds are replayed in order after the earlier evidence.
+        if path.name.startswith(("copy-", "feed-", "swap-")):
             continue
         for r in records(json.loads(path.read_bytes())):
             prior.add(r)
