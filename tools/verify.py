@@ -88,6 +88,8 @@ def main():
         ("group training", [*PYTHON, "tools/train_groups.py"]),
         ("agency comparison", [*PYTHON, "tools/agency_transfer.py"]),
         ("tables on new publishers", [*PYTHON, "tools/structured_transfer.py"]),
+        ("station map training", [*PYTHON, "tools/train_map.py"]),
+        ("station map comparison", [*PYTHON, "tools/map_study.py"]),
         ("bulletin training", [*PYTHON, "tools/train_bulletin.py"]),
         ("bulletin comparison", [*PYTHON, "tools/bulletin_study.py"]),
         ("transit training", [*PYTHON, "tools/train_transit.py"]),

@@ -1,0 +1,3119 @@
+{
+  "signature": {
+    "model": "382486636b97bcb2d95445c09940c79091257d08cd7a291a6bc9139f541260d3",
+    "baseline": {
+      "model": "7f7ce1443f13368936af9f5d63f61307685ae9bac11a34ad3819838bf520e886",
+      "baseline": {
+        "lock": "cd90f0666603ae175d708d4058cfcf982656d5b2fd8762ab08d48af25ce40bd7",
+        "weights": "1bea87b2a8b11452283c4c0640e59cb142dcda1c626da0f72a2dc9b047a12adb",
+        "layout": "b7070c4c2ad8a77c04011e2d3bbb717faa3aa21b4ebe775fca646cf1c51185d6"
+      },
+      "lock": "31a5679f1e9cc685062a4900629f4e33b347e7420210d0499c6f9a6199682de6"
+    },
+    "lock": "a8789e4c545a9555a2cde96b0c1b4a83a8520bcff51fb72f4995bd7cdf261851"
+  },
+  "scores": {
+    "earlier": {
+      "cases": 194,
+      "positive_cases": 98,
+      "publishers": 76,
+      "positive_publishers": 41,
+      "methods": {
+        "bulletin": {
+          "exact": 194,
+          "tp": 174,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts": 0,
+          "failed_ids": [],
+          "precision_interval": [
+            0.9784,
+            1
+          ],
+          "recall_interval": [
+            0.9784,
+            1
+          ]
+        },
+        "map": {
+          "exact": 194,
+          "tp": 174,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts": 0,
+          "failed_ids": [],
+          "precision_interval": [
+            0.9784,
+            1
+          ],
+          "recall_interval": [
+            0.9784,
+            1
+          ],
+          "lost": {},
+          "passes": true
+        }
+      }
+    },
+    "retest": {
+      "cases": 51,
+      "positive_cases": 24,
+      "publishers": 12,
+      "positive_publishers": 5,
+      "methods": {
+        "bulletin": {
+          "exact": 50,
+          "tp": 32,
+          "fp": 0,
+          "fn": 4,
+          "precision": 1.0,
+          "recall": 0.888889,
+          "false_alerts": 0,
+          "failed_ids": [
+            "asia16-001"
+          ],
+          "precision_interval": [
+            0.892821,
+            1
+          ],
+          "recall_interval": [
+            0.746852,
+            0.955934
+          ]
+        },
+        "map": {
+          "exact": 51,
+          "tp": 36,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts": 0,
+          "failed_ids": [],
+          "precision_interval": [
+            0.903581,
+            1
+          ],
+          "recall_interval": [
+            0.903581,
+            1
+          ],
+          "lost": {},
+          "passes": true
+        }
+      }
+    },
+    "fresh_operators": {
+      "cases": 3,
+      "positive_cases": 0,
+      "publishers": 3,
+      "positive_publishers": 0,
+      "methods": {
+        "bulletin": {
+          "exact": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "false_alerts": 0,
+          "failed_ids": [],
+          "precision_interval": null,
+          "recall_interval": null
+        },
+        "map": {
+          "exact": 3,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "false_alerts": 0,
+          "failed_ids": [],
+          "precision_interval": null,
+          "recall_interval": null,
+          "lost": {},
+          "passes": false
+        }
+      }
+    },
+    "fresh_municipal": {
+      "cases": 1,
+      "positive_cases": 1,
+      "publishers": 1,
+      "positive_publishers": 1,
+      "methods": {
+        "bulletin": {
+          "exact": 0,
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "false_alerts": 0,
+          "failed_ids": [
+            "japan17-001"
+          ],
+          "precision_interval": [
+            0.094531,
+            0.905469
+          ],
+          "recall_interval": [
+            0.206549,
+            1
+          ]
+        },
+        "map": {
+          "exact": 1,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts": 0,
+          "failed_ids": [],
+          "precision_interval": [
+            0.206549,
+            1
+          ],
+          "recall_interval": [
+            0.206549,
+            1
+          ],
+          "lost": {},
+          "passes": true
+        }
+      }
+    },
+    "fresh_all": {
+      "cases": 4,
+      "positive_cases": 1,
+      "publishers": 4,
+      "positive_publishers": 1,
+      "methods": {
+        "bulletin": {
+          "exact": 3,
+          "tp": 1,
+          "fp": 1,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "false_alerts": 0,
+          "failed_ids": [
+            "japan17-001"
+          ],
+          "precision_interval": [
+            0.094531,
+            0.905469
+          ],
+          "recall_interval": [
+            0.206549,
+            1
+          ]
+        },
+        "map": {
+          "exact": 4,
+          "tp": 1,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts": 0,
+          "failed_ids": [],
+          "precision_interval": [
+            0.206549,
+            1
+          ],
+          "recall_interval": [
+            0.206549,
+            1
+          ],
+          "lost": {},
+          "passes": true
+        }
+      }
+    }
+  },
+  "first_readings": {
+    "all": {
+      "cases": 50,
+      "positive_cases": 22,
+      "publishers": 15,
+      "positive_publishers": 5,
+      "methods": {
+        "first_reading": {
+          "exact": 46,
+          "tp": 29,
+          "fp": 2,
+          "fn": 5,
+          "precision": 0.935484,
+          "recall": 0.852941,
+          "false_alerts": 2,
+          "failed_ids": [
+            "emea15-019",
+            "emea15-020",
+            "east15-001",
+            "asia16-001"
+          ],
+          "precision_interval": [
+            0.792814,
+            0.982125
+          ],
+          "recall_interval": [
+            0.698719,
+            0.935506
+          ]
+        }
+      }
+    },
+    "elevator": {
+      "cases": 38,
+      "positive_cases": 15,
+      "publishers": 15,
+      "positive_publishers": 3,
+      "methods": {
+        "first_reading": {
+          "exact": 35,
+          "tp": 23,
+          "fp": 2,
+          "fn": 4,
+          "precision": 0.92,
+          "recall": 0.851852,
+          "false_alerts": 2,
+          "failed_ids": [
+            "emea15-019",
+            "emea15-020",
+            "asia16-001"
+          ],
+          "precision_interval": [
+            0.750339,
+            0.97778
+          ],
+          "recall_interval": [
+            0.675213,
+            0.940841
+          ]
+        }
+      }
+    },
+    "operators": {
+      "cases": 36,
+      "positive_cases": 13,
+      "publishers": 13,
+      "positive_publishers": 1,
+      "methods": {
+        "first_reading": {
+          "exact": 34,
+          "tp": 22,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.916667,
+          "recall": 1.0,
+          "false_alerts": 2,
+          "failed_ids": [
+            "emea15-019",
+            "emea15-020"
+          ],
+          "precision_interval": [
+            0.741512,
+            0.976841
+          ],
+          "recall_interval": [
+            0.851345,
+            1
+          ]
+        }
+      }
+    },
+    "without_self_reference": {
+      "cases": 33,
+      "positive_cases": 10,
+      "publishers": 13,
+      "positive_publishers": 1,
+      "methods": {
+        "first_reading": {
+          "exact": 31,
+          "tp": 18,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.9,
+          "recall": 1.0,
+          "false_alerts": 2,
+          "failed_ids": [
+            "emea15-019",
+            "emea15-020"
+          ],
+          "precision_interval": [
+            0.698966,
+            0.972134
+          ],
+          "recall_interval": [
+            0.824121,
+            1
+          ]
+        }
+      }
+    },
+    "other": {
+      "cases": 12,
+      "positive_cases": 7,
+      "publishers": 3,
+      "positive_publishers": 3,
+      "methods": {
+        "first_reading": {
+          "exact": 11,
+          "tp": 6,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.857143,
+          "false_alerts": 0,
+          "failed_ids": [
+            "east15-001"
+          ],
+          "precision_interval": [
+            0.609666,
+            1
+          ],
+          "recall_interval": [
+            0.486872,
+            0.97432
+          ]
+        }
+      }
+    }
+  },
+  "fresh": [
+    {
+      "id": "japan17-001",
+      "agency": "Otsu City, Construction Department, Road and River Management Division",
+      "station": "Biwako-hamaotsu",
+      "url": "https://www.city.otsu.lg.jp/machi/c/doro/69196.html",
+      "expected": [
+        "4"
+      ],
+      "sha256": "b00535be210d88e919415d6588d055e9d1ff85459a9df63c72554228265058ca",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [
+        "4",
+        "5"
+      ],
+      "bulletin_scores": {
+        "5": 0.84169122,
+        "4": 0.84169122
+      },
+      "map": [
+        "4"
+      ],
+      "map_scores": {
+        "5": 0.48603996,
+        "4": 0.9998048
+      },
+      "evidence": {
+        "5": [
+          117,
+          118
+        ],
+        "4": [
+          165,
+          166
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "5",
+            78,
+            79
+          ]
+        ],
+        [
+          [
+            "5",
+            117,
+            118
+          ]
+        ],
+        [
+          [
+            "4",
+            165,
+            166
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "japan17-002",
+      "agency": "Yokohama Minatomirai Railway",
+      "station": "Yokohama",
+      "url": "https://www.mm21railway.co.jp/info/news/uploads/information_yokohama_20250310.pdf#page=1",
+      "expected": [],
+      "sha256": "f4511d6d516276b916c5434c7380955e3c24154f9898c49d826f242096bf5a51",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [],
+      "bulletin_scores": {
+        "4": 0.00264883
+      },
+      "map": [],
+      "map_scores": {
+        "4": 5.87e-06
+      },
+      "evidence": {
+        "4": [
+          132,
+          133
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "4",
+            132,
+            133
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "japan17-003",
+      "agency": "Chiba Urban Monorail",
+      "station": "Shiyakusho-mae",
+      "url": "https://chiba-monorail.co.jp/wp/wp-content/uploads/545dbf76ee39362a43df7a8e92e8c567.pdf#page=1",
+      "expected": [],
+      "sha256": "e0bb4501df2e89eb4b449d17153424cdbc3ca3c53975664cea8606a217cd0e76",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [],
+      "bulletin_scores": {
+        "1": 0.1470603
+      },
+      "map": [],
+      "map_scores": {
+        "1": 0.1470603
+      },
+      "evidence": {
+        "1": [
+          198,
+          199
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "1",
+            198,
+            199
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "japan17-004",
+      "agency": "Fukuoka City Subway",
+      "station": "Fujisaki",
+      "url": "https://subway.city.fukuoka.lg.jp/topics/detail.php?id=2367",
+      "expected": [],
+      "sha256": "9c89394ac14388a2caa6a9a54c5c677feaca4df19c2bc840798f677bb14fceb4",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [],
+      "bulletin_scores": {},
+      "map": [],
+      "map_scores": {},
+      "evidence": {},
+      "conflicts": [],
+      "mentions": []
+    }
+  ],
+  "retest": [
+    {
+      "id": "emea15-001",
+      "agency": "Transports en commun lyonnais (TCL)",
+      "station": "Charpennes Charles Hernu",
+      "url": "https://www.tcl.fr/disruptions/accessibilite?date=4919122026&line=line%3ASYTNEX%3AA",
+      "expected": [
+        "211"
+      ],
+      "sha256": "0cf776888bc70afd3fac3028f981944f498e6ba1470f8dbd56d222ab43228bf0",
+      "kind": "elevator",
+      "self_reference": true,
+      "bulletin": [
+        "211"
+      ],
+      "bulletin_scores": {
+        "211": 0.99571914
+      },
+      "map": [
+        "211"
+      ],
+      "map_scores": {
+        "211": 0.99571914
+      },
+      "evidence": {
+        "211": [
+          311,
+          314
+        ]
+      },
+      "conflicts": [
+        {
+          "id": "211",
+          "affected_spans": [
+            [
+              64,
+              67
+            ]
+          ],
+          "recommendation_span": [
+            311,
+            314
+          ]
+        }
+      ],
+      "mentions": [
+        [
+          [
+            "211",
+            64,
+            67
+          ]
+        ],
+        [
+          [
+            "211",
+            311,
+            314
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "emea15-002",
+      "agency": "Transports en commun lyonnais (TCL)",
+      "station": "Charpennes Charles Hernu",
+      "url": "https://www.tcl.fr/disruptions/accessibilite?date=4919122026&line=line%3ASYTNEX%3AA",
+      "expected": [
+        "213"
+      ],
+      "sha256": "4363815e02e2fe453126d581c46c8cb9041776ee662469f340ba6b022bee7e2f",
+      "kind": "elevator",
+      "self_reference": true,
+      "bulletin": [
+        "213"
+      ],
+      "bulletin_scores": {
+        "213": 0.99550296
+      },
+      "map": [
+        "213"
+      ],
+      "map_scores": {
+        "213": 0.99550296
+      },
+      "evidence": {
+        "213": [
+          347,
+          350
+        ]
+      },
+      "conflicts": [
+        {
+          "id": "213",
+          "affected_spans": [
+            [
+              64,
+              67
+            ]
+          ],
+          "recommendation_span": [
+            347,
+            350
+          ]
+        }
+      ],
+      "mentions": [
+        [
+          [
+            "213",
+            64,
+            67
+          ]
+        ],
+        [
+          [
+            "213",
+            347,
+            350
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "emea15-003",
+      "agency": "Transports en commun lyonnais (TCL)",
+      "station": "H\u00f4tel de Ville L. Pradel",
+      "url": "https://www.tcl.fr/disruptions/accessibilite?date=4919122026&line=line%3ASYTNEX%3AA",
+      "expected": [
+        "242",
+        "244"
+      ],
+      "sha256": "6ada5774759267ab0436056ef3c30c60ac970345f6f2ade960d2392877dc54bf",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [
+        "242",
+        "244"
+      ],
+      "bulletin_scores": {
+        "243": 0.01221373,
+        "242": 0.9997881,
+        "244": 0.97197331
+      },
+      "map": [
+        "242",
+        "244"
+      ],
+      "map_scores": {
+        "243": 0.01221373,
+        "242": 0.9997881,
+        "244": 0.97197331
+      },
+      "evidence": {
+        "243": [
+          64,
+          67
+        ],
+        "242": [
+          247,
+          250
+        ],
+        "244": [
+          327,
+          330
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "243",
+            64,
+            67
+          ]
+        ],
+        [
+          [
+            "242",
+            247,
+            250
+          ]
+        ],
+        [
+          [
+            "244",
+            327,
+            330
+          ]
+        ],
+        [
+          [
+            "244",
+            397,
+            400
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "emea15-004",
+      "agency": "Transports en commun lyonnais (TCL)",
+      "station": "H\u00f4tel de Ville L. Pradel",
+      "url": "https://www.tcl.fr/disruptions/accessibilite?date=4919122026&line=line%3ASYTNEX%3AA",
+      "expected": [
+        "241",
+        "243"
+      ],
+      "sha256": "759d9f382217381ea82cb4ef87e29e2f85c8b05925ae7a50200699cac701ca13",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [
+        "241",
+        "243"
+      ],
+      "bulletin_scores": {
+        "244": 0.01221373,
+        "241": 0.99980872,
+        "243": 0.96363059
+      },
+      "map": [
+        "241",
+        "243"
+      ],
+      "map_scores": {
+        "244": 0.01221373,
+        "241": 0.99980872,
+        "243": 0.96363059
+      },
+      "evidence": {
+        "244": [
+          64,
+          67
+        ],
+        "241": [
+          231,
+          234
+        ],
+        "243": [
+          378,
+          381
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "244",
+            64,
+            67
+          ]
+        ],
+        [
+          [
+            "241",
+            231,
+            234
+          ]
+        ],
+        [
+          [
+            "243",
+            308,
+            311
+          ]
+        ],
+        [
+          [
+            "243",
+            378,
+            381
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "emea15-005",
+      "agency": "Transports en commun lyonnais (TCL)",
+      "station": "H\u00f4tel de Ville L. Pradel",
+      "url": "https://www.tcl.fr/disruptions/accessibilite?date=1408102026&line=line%3ASYTNEX%3AA",
+      "expected": [
+        "241",
+        "243"
+      ],
+      "sha256": "a567f7619025ac5dcddee915e710ac3f686a35beb871083c939b74b9c12a5292",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [
+        "241",
+        "243"
+      ],
+      "bulletin_scores": {
+        "244": 0.01221373,
+        "241": 0.99980872,
+        "243": 0.96363059
+      },
+      "map": [
+        "241",
+        "243"
+      ],
+      "map_scores": {
+        "244": 0.01221373,
+        "241": 0.99980872,
+        "243": 0.96363059
+      },
+      "evidence": {
+        "244": [
+          64,
+          67
+        ],
+        "241": [
+          245,
+          248
+        ],
+        "243": [
+          392,
+          395
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "244",
+            64,
+            67
+          ]
+        ],
+        [
+          [
+            "241",
+            245,
+            248
+          ]
+        ],
+        [
+          [
+            "243",
+            322,
+            325
+          ]
+        ],
+        [
+          [
+            "243",
+            392,
+            395
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "emea15-006",
+      "agency": "Transports en commun lyonnais (TCL)",
+      "station": "Bellecour",
+      "url": "https://www.tcl.fr/disruptions/accessibilite?date=2501122026&line=line%3ASYTNEX%3AA",
+      "expected": [
+        "264",
+        "265"
+      ],
+      "sha256": "95a6f7d63e0228aed6e2ecedd75f2c06f90c87fd560f1bd3fd19d768908e4432",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [
+        "264",
+        "265"
+      ],
+      "bulletin_scores": {
+        "261": 0.00392975,
+        "265": 0.98840287,
+        "264": 0.99448547
+      },
+      "map": [
+        "264",
+        "265"
+      ],
+      "map_scores": {
+        "261": 0.00392975,
+        "265": 0.98840287,
+        "264": 0.99448547
+      },
+      "evidence": {
+        "261": [
+          49,
+          52
+        ],
+        "265": [
+          281,
+          284
+        ],
+        "264": [
+          311,
+          314
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "261",
+            49,
+            52
+          ]
+        ],
+        [
+          [
+            "265",
+            281,
+            284
+          ]
+        ],
+        [
+          [
+            "264",
+            311,
+            314
+          ]
+        ],
+        [
+          [
+            "264",
+            384,
+            387
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "emea15-007",
+      "agency": "Transports en commun lyonnais (TCL)",
+      "station": "Saxe - Gambetta",
+      "url": "https://www.tcl.fr/disruptions/accessibilite?date=4015042026&line=line%3ASYTNEX%3AD",
+      "expected": [
+        "443"
+      ],
+      "sha256": "f9ad878fecc496b10162a6f4037154ced4d1adb3b7697449266bcafd3575bab9",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [
+        "443"
+      ],
+      "bulletin_scores": {
+        "442": 0.00610285,
+        "443": 0.96856493
+      },
+      "map": [
+        "443"
+      ],
+      "map_scores": {
+        "442": 0.00610285,
+        "443": 0.96856493
+      },
+      "evidence": {
+        "442": [
+          55,
+          58
+        ],
+        "443": [
+          296,
+          299
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "442",
+            55,
+            58
+          ]
+        ],
+        [
+          [
+            "443",
+            296,
+            299
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "emea15-008",
+      "agency": "Transports en commun lyonnais (TCL)",
+      "station": "Saxe - Gambetta",
+      "url": "https://www.tcl.fr/disruptions/accessibilite?date=0405092026&line=line%3ASYTNEX%3AD",
+      "expected": [
+        "443"
+      ],
+      "sha256": "fffb0a1b4f7d48740df3e6d31610b929abdbe0017def21ff8bd19079392ba2e4",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [
+        "443"
+      ],
+      "bulletin_scores": {
+        "442": 0.00610285,
+        "443": 0.96856493
+      },
+      "map": [
+        "443"
+      ],
+      "map_scores": {
+        "442": 0.00610285,
+        "443": 0.96856493
+      },
+      "evidence": {
+        "442": [
+          55,
+          58
+        ],
+        "443": [
+          310,
+          313
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "442",
+            55,
+            58
+          ]
+        ],
+        [
+          [
+            "443",
+            310,
+            313
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "emea15-009",
+      "agency": "Transports en commun lyonnais (TCL)",
+      "station": "Gare de Vaise-G.Collomb",
+      "url": "https://www.tcl.fr/disruptions/accessibilite?date=1328122026&line=line%3ASYTNEX%3AD",
+      "expected": [
+        "843",
+        "844"
+      ],
+      "sha256": "85f8a95c835e7992888551ac75f05220cc74a717e8460a8980ac98fb680e1d6a",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [
+        "843",
+        "844"
+      ],
+      "bulletin_scores": {
+        "842": 0.00699705,
+        "843": 0.96066317,
+        "844": 0.96066317
+      },
+      "map": [
+        "843",
+        "844"
+      ],
+      "map_scores": {
+        "842": 0.00699705,
+        "843": 0.96066317,
+        "844": 0.96066317
+      },
+      "evidence": {
+        "842": [
+          63,
+          66
+        ],
+        "843": [
+          231,
+          234
+        ],
+        "844": [
+          238,
+          241
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "842",
+            63,
+            66
+          ]
+        ],
+        [
+          [
+            "843",
+            231,
+            234
+          ],
+          [
+            "844",
+            238,
+            241
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "emea15-010",
+      "agency": "Transports en commun lyonnais (TCL)",
+      "station": "Gare de Vaise-G.Collomb",
+      "url": "https://www.tcl.fr/disruptions/accessibilite?date=2821102026&line=line%3ASYTNEX%3AD",
+      "expected": [
+        "843",
+        "844"
+      ],
+      "sha256": "0f8506e70eb0fd1cb514e7b1874262fd249e05ee97d6c54484514900261e508f",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [
+        "843",
+        "844"
+      ],
+      "bulletin_scores": {
+        "842": 0.00699705,
+        "843": 0.96066317,
+        "844": 0.96066317
+      },
+      "map": [
+        "843",
+        "844"
+      ],
+      "map_scores": {
+        "842": 0.00699705,
+        "843": 0.96066317,
+        "844": 0.96066317
+      },
+      "evidence": {
+        "842": [
+          63,
+          66
+        ],
+        "843": [
+          245,
+          248
+        ],
+        "844": [
+          252,
+          255
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "842",
+            63,
+            66
+          ]
+        ],
+        [
+          [
+            "843",
+            245,
+            248
+          ],
+          [
+            "844",
+            252,
+            255
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "emea15-011",
+      "agency": "Transports en commun lyonnais (TCL)",
+      "station": "Gare de Vaise-G.Collomb",
+      "url": "https://www.tcl.fr/disruptions/accessibilite?date=2821102026&line=line%3ASYTNEX%3AD",
+      "expected": [
+        "842",
+        "844"
+      ],
+      "sha256": "1c9e4461d98e5bf43addf88c186a445e79f35713c9a382bb1d0a53db19186e97",
+      "kind": "elevator",
+      "self_reference": true,
+      "bulletin": [
+        "842",
+        "844"
+      ],
+      "bulletin_scores": {
+        "844": 0.96066317,
+        "842": 0.96066317
+      },
+      "map": [
+        "842",
+        "844"
+      ],
+      "map_scores": {
+        "844": 0.96066317,
+        "842": 0.96066317
+      },
+      "evidence": {
+        "844": [
+          234,
+          237
+        ],
+        "842": [
+          227,
+          230
+        ]
+      },
+      "conflicts": [
+        {
+          "id": "844",
+          "affected_spans": [
+            [
+              63,
+              66
+            ]
+          ],
+          "recommendation_span": [
+            234,
+            237
+          ]
+        }
+      ],
+      "mentions": [
+        [
+          [
+            "844",
+            63,
+            66
+          ]
+        ],
+        [
+          [
+            "842",
+            227,
+            230
+          ],
+          [
+            "844",
+            234,
+            237
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "emea15-012",
+      "agency": "Transports en commun lyonnais (TCL)",
+      "station": "Gare de Vaise-G.Collomb",
+      "url": "https://www.tcl.fr/disruptions/accessibilite?date=4613112026&line=line%3ASYTNEX%3AD",
+      "expected": [
+        "842",
+        "843"
+      ],
+      "sha256": "d9abd29b4274977e62f74fd5872ac43301c9649b58412e7c9f3fc7684dad671d",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [
+        "842",
+        "843"
+      ],
+      "bulletin_scores": {
+        "846": 0.0022219,
+        "842": 0.96066317,
+        "843": 0.96066317
+      },
+      "map": [
+        "842",
+        "843"
+      ],
+      "map_scores": {
+        "846": 0.0022219,
+        "842": 0.96066317,
+        "843": 0.96066317
+      },
+      "evidence": {
+        "846": [
+          63,
+          66
+        ],
+        "842": [
+          231,
+          234
+        ],
+        "843": [
+          238,
+          241
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "846",
+            63,
+            66
+          ]
+        ],
+        [
+          [
+            "842",
+            231,
+            234
+          ],
+          [
+            "843",
+            238,
+            241
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "emea15-013",
+      "agency": "Transports en commun lyonnais (TCL)",
+      "station": "Gare de Vaise-G.Collomb",
+      "url": "https://www.tcl.fr/disruptions/accessibilite?date=0204112026&line=line%3ASYTNEX%3AD",
+      "expected": [
+        "842",
+        "843"
+      ],
+      "sha256": "6a333c4f3657a7b696631cbba3b7c04443e307b17a0f14565fba86d36b1b310f",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [
+        "842",
+        "843"
+      ],
+      "bulletin_scores": {
+        "846": 0.0022219,
+        "842": 0.96066317,
+        "843": 0.96066317
+      },
+      "map": [
+        "842",
+        "843"
+      ],
+      "map_scores": {
+        "846": 0.0022219,
+        "842": 0.96066317,
+        "843": 0.96066317
+      },
+      "evidence": {
+        "846": [
+          63,
+          66
+        ],
+        "842": [
+          245,
+          248
+        ],
+        "843": [
+          252,
+          255
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "846",
+            63,
+            66
+          ]
+        ],
+        [
+          [
+            "842",
+            245,
+            248
+          ],
+          [
+            "843",
+            252,
+            255
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "emea15-014",
+      "agency": "Transports en commun lyonnais (TCL)",
+      "station": "Oullins Centre",
+      "url": "https://www.tcl.fr/disruptions/accessibilite?date=5814102026&line=line%3ASYTNEX%3AB",
+      "expected": [
+        "511"
+      ],
+      "sha256": "8caa49ef4e4301b7be726e807bda4516c21ac7ca428fd7b9964a6e5f9971460b",
+      "kind": "escalator",
+      "self_reference": false,
+      "bulletin": [
+        "511"
+      ],
+      "bulletin_scores": {
+        "511": 0.94474061
+      },
+      "map": [
+        "511"
+      ],
+      "map_scores": {
+        "511": 0.94474061
+      },
+      "evidence": {
+        "511": [
+          205,
+          208
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "511",
+            205,
+            208
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "emea15-015",
+      "agency": "Transports en commun lyonnais (TCL)",
+      "station": "Oullins Centre",
+      "url": "https://www.tcl.fr/disruptions/accessibilite?date=0017102026&line=line%3ASYTNEX%3AB",
+      "expected": [
+        "512"
+      ],
+      "sha256": "5da03a9596459391dd1176b3f48ce3cb192ea56dc46aa6c4ec2b80264c3b1f63",
+      "kind": "escalator",
+      "self_reference": false,
+      "bulletin": [
+        "512"
+      ],
+      "bulletin_scores": {
+        "512": 0.94474061
+      },
+      "map": [
+        "512"
+      ],
+      "map_scores": {
+        "512": 0.94474061
+      },
+      "evidence": {
+        "512": [
+          184,
+          187
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "512",
+            184,
+            187
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "emea15-016",
+      "agency": "Transports en commun lyonnais (TCL)",
+      "station": "St-Genis-Laval H\u00f4p. Sud",
+      "url": "https://www.tcl.fr/disruptions/accessibilite?date=0223102026&line=line%3ASYTNEX%3AB",
+      "expected": [
+        "521"
+      ],
+      "sha256": "f9326f9ef72407af754edc3b68b6aa3e99ff14b3007fc3fa32ce4c4c9ecffa43",
+      "kind": "escalator",
+      "self_reference": false,
+      "bulletin": [
+        "521"
+      ],
+      "bulletin_scores": {
+        "521": 0.94474061
+      },
+      "map": [
+        "521"
+      ],
+      "map_scores": {
+        "521": 0.94474061
+      },
+      "evidence": {
+        "521": [
+          203,
+          206
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "521",
+            203,
+            206
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "emea15-017",
+      "agency": "Transports en commun lyonnais (TCL)",
+      "station": "St-Genis-Laval H\u00f4p. Sud",
+      "url": "https://www.tcl.fr/disruptions/accessibilite?date=3928122026&line=line%3ASYTNEX%3AB",
+      "expected": [
+        "522"
+      ],
+      "sha256": "cc066fd038f3f0af230a438bc003959d29d30a8501aca3fc62608bca142d6d0b",
+      "kind": "escalator",
+      "self_reference": false,
+      "bulletin": [
+        "522"
+      ],
+      "bulletin_scores": {
+        "522": 0.94474061
+      },
+      "map": [
+        "522"
+      ],
+      "map_scores": {
+        "522": 0.94474061
+      },
+      "evidence": {
+        "522": [
+          182,
+          185
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "522",
+            182,
+            185
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "emea15-018",
+      "agency": "Transports en commun lyonnais (TCL)",
+      "station": "Gorge de Loup",
+      "url": "https://www.tcl.fr/disruptions/accessibilite?date=3819122026&line=line%3ASYTNEX%3AD",
+      "expected": [
+        "821"
+      ],
+      "sha256": "9dd44f024d707ff872ac550e5f38e2f37ab3f4f625056f3e6a115aa6e35cda10",
+      "kind": "escalator",
+      "self_reference": false,
+      "bulletin": [
+        "821"
+      ],
+      "bulletin_scores": {
+        "821": 0.99591808
+      },
+      "map": [
+        "821"
+      ],
+      "map_scores": {
+        "821": 0.99591808
+      },
+      "evidence": {
+        "821": [
+          380,
+          383
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "821",
+            380,
+            383
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "emea15-019",
+      "agency": "Transports en commun lyonnais (TCL)",
+      "station": "Vaulx-en-Velin La Soie",
+      "url": "https://www.tcl.fr/disruptions/accessibilite?date=4919122026&line=line%3ASYTNEX%3AA",
+      "expected": [],
+      "sha256": "b2b99f0b3395d3fd5152ce879c80c7580500e1b66616632f7fdf677f9dc235a3",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [],
+      "bulletin_scores": {
+        "151": 0.01564654
+      },
+      "map": [],
+      "map_scores": {
+        "151": 0.01564654
+      },
+      "evidence": {
+        "151": [
+          62,
+          65
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "151",
+            62,
+            65
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "emea15-020",
+      "agency": "Transports en commun lyonnais (TCL)",
+      "station": "Charpennes Charles Hernu",
+      "url": "https://www.tcl.fr/disruptions/accessibilite?date=4919122026&line=line%3ASYTNEX%3AA",
+      "expected": [],
+      "sha256": "317554cfd289479d6d0869f6f0d0963c4621fa8318240a4486c3eae1ba696d1c",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [],
+      "bulletin_scores": {
+        "212": 0.03712987
+      },
+      "map": [],
+      "map_scores": {
+        "212": 0.03712987
+      },
+      "evidence": {
+        "212": [
+          64,
+          67
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "212",
+            64,
+            67
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "emea15-021",
+      "agency": "Transports en commun lyonnais (TCL)",
+      "station": "H\u00f4tel de Ville L. Pradel",
+      "url": "https://www.tcl.fr/disruptions/accessibilite?date=4919122026&line=line%3ASYTNEX%3AA",
+      "expected": [],
+      "sha256": "781fa2c20e960a6209cd84447b76f902e723faf370754003c4b68be238ccecda",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [],
+      "bulletin_scores": {
+        "241": 0.00791355
+      },
+      "map": [],
+      "map_scores": {
+        "241": 0.00791355
+      },
+      "evidence": {
+        "241": [
+          64,
+          67
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "241",
+            64,
+            67
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "emea15-022",
+      "agency": "Transports en commun lyonnais (TCL)",
+      "station": "H\u00f4tel de Ville L. Pradel",
+      "url": "https://www.tcl.fr/disruptions/accessibilite?date=4919122026&line=line%3ASYTNEX%3AA",
+      "expected": [],
+      "sha256": "09ac6e3e30ff6492adf58ad3242ef0f9f532e37a5ea4f855074fffdd3b04dcd2",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [],
+      "bulletin_scores": {
+        "242": 0.00696905
+      },
+      "map": [],
+      "map_scores": {
+        "242": 0.00696905
+      },
+      "evidence": {
+        "242": [
+          64,
+          67
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "242",
+            64,
+            67
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "emea15-023",
+      "agency": "Transports en commun lyonnais (TCL)",
+      "station": "Bellecour",
+      "url": "https://www.tcl.fr/disruptions/accessibilite?date=4919122026&line=line%3ASYTNEX%3AA",
+      "expected": [],
+      "sha256": "0a35928669c8c7a3bf00050aa33f2f7d7b7415175dd5b6dae75d4f0e97db5dde",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [],
+      "bulletin_scores": {
+        "264": 0.00450698
+      },
+      "map": [],
+      "map_scores": {
+        "264": 0.00450698
+      },
+      "evidence": {
+        "264": [
+          49,
+          52
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "264",
+            49,
+            52
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "emea15-024",
+      "agency": "Transports en commun lyonnais (TCL)",
+      "station": "Valmy",
+      "url": "https://www.tcl.fr/disruptions/accessibilite?date=3819122026&line=line%3ASYTNEX%3AD",
+      "expected": [],
+      "sha256": "bdfebbc693d91d6aa73afb61a0bf1cf52c07b4e2286ea73bd460a5224aa11daa",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [],
+      "bulletin_scores": {
+        "832": 0.00288448
+      },
+      "map": [],
+      "map_scores": {
+        "832": 0.00288448
+      },
+      "evidence": {
+        "832": [
+          45,
+          48
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "832",
+            45,
+            48
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "emea15-025",
+      "agency": "Transports en commun lyonnais (TCL)",
+      "station": "Gare de Vaise-G.Collomb",
+      "url": "https://www.tcl.fr/disruptions/accessibilite?date=3819122026&line=line%3ASYTNEX%3AD",
+      "expected": [],
+      "sha256": "1d0b4467dc8db83607e07614613b665230296cb3e71e1978e485ed8722cc1d9b",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [],
+      "bulletin_scores": {
+        "848": 0.0022219
+      },
+      "map": [],
+      "map_scores": {
+        "848": 0.0022219
+      },
+      "evidence": {
+        "848": [
+          63,
+          66
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "848",
+            63,
+            66
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "emea15-026",
+      "agency": "Transports en commun lyonnais (TCL)",
+      "station": "Oullins Centre",
+      "url": "https://www.tcl.fr/disruptions/accessibilite?date=5814102026&line=line%3ASYTNEX%3AB",
+      "expected": [],
+      "sha256": "e9ba8bfccb9719d57c575177640294ecf9f6b31e3ed696c177bebaa68a78933c",
+      "kind": "escalator",
+      "self_reference": false,
+      "bulletin": [],
+      "bulletin_scores": {},
+      "map": [],
+      "map_scores": {},
+      "evidence": {},
+      "conflicts": [],
+      "mentions": []
+    },
+    {
+      "id": "emea15-027",
+      "agency": "Transports en commun lyonnais (TCL)",
+      "station": "St-Genis-Laval H\u00f4p. Sud",
+      "url": "https://www.tcl.fr/disruptions/accessibilite?date=0223102026&line=line%3ASYTNEX%3AB",
+      "expected": [],
+      "sha256": "8adfe802f3ee826ec1d93d2054968869a5df55883ab2628fb0358db8ee28ed50",
+      "kind": "escalator",
+      "self_reference": false,
+      "bulletin": [],
+      "bulletin_scores": {},
+      "map": [],
+      "map_scores": {},
+      "evidence": {},
+      "conflicts": [],
+      "mentions": []
+    },
+    {
+      "id": "east15-001",
+      "agency": "Taipei Rapid Transit Corporation",
+      "station": "East Metro Mall, Longmen Plaza",
+      "url": "https://www.metro.taipei/News_Content.aspx?n=30CCEFD2A45592BF&s=2D1C6E2BD15043EB&sms=72544237BBE4C5F6",
+      "expected": [
+        "3"
+      ],
+      "sha256": "62221272809ba929b7a8f7ab1eae9dc4addcdb288345d46e7b0f8d6dce9f5c17",
+      "kind": "entrance",
+      "self_reference": false,
+      "bulletin": [
+        "3"
+      ],
+      "bulletin_scores": {
+        "3": 0.98920275
+      },
+      "map": [
+        "3"
+      ],
+      "map_scores": {
+        "3": 0.98920275
+      },
+      "evidence": {
+        "3": [
+          152,
+          153
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "3",
+            152,
+            153
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "east15-002",
+      "agency": "Taipei Rapid Transit Corporation",
+      "station": "Ximen underground mall",
+      "url": "https://www.metro.taipei/News_Content.aspx?n=30CCEFD2A45592BF&s=9825E1176AB33C31&sms=72544237BBE4C5F6",
+      "expected": [],
+      "sha256": "9d231f87b475cb7b20f6f3f585d912bc6f5c064371864d334454ef7ef60744a3",
+      "kind": "entrance",
+      "self_reference": false,
+      "bulletin": [],
+      "bulletin_scores": {},
+      "map": [],
+      "map_scores": {},
+      "evidence": {},
+      "conflicts": [],
+      "mentions": []
+    },
+    {
+      "id": "east15-003",
+      "agency": "Taipei Rapid Transit Corporation",
+      "station": "Songjiang Nanjing",
+      "url": "https://www.metro.taipei/News_Content.aspx?n=30CCEFD2A45592BF&s=35714DF54FA316AA&sms=72544237BBE4C5F6",
+      "expected": [],
+      "sha256": "212e5879bfa5b7f86b5295653a80a0170318158990c5a08839c6ed21e2610a61",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [],
+      "bulletin_scores": {},
+      "map": [],
+      "map_scores": {},
+      "evidence": {},
+      "conflicts": [],
+      "mentions": []
+    },
+    {
+      "id": "west15-001",
+      "agency": "Hampton Roads Transit",
+      "station": "Norfolk State University",
+      "url": "https://gohrt.com/alert/nsu-light-rail-station-eastside-elevator-out-of-service-7/",
+      "expected": [],
+      "sha256": "a3bf46687adeb7277c38a8f1fa2553c0c47208fbc0e2f85e67dc4d9ec737b3f6",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [],
+      "bulletin_scores": {},
+      "map": [],
+      "map_scores": {},
+      "evidence": {},
+      "conflicts": [],
+      "mentions": []
+    },
+    {
+      "id": "west15-002",
+      "agency": "Hampton Roads Transit",
+      "station": "Norfolk State University",
+      "url": "https://gohrt.com/alert/norfolk-state-light-rail-station-west-side-elevator-out-of-service-3/",
+      "expected": [],
+      "sha256": "c50fee143f59b59ba54aa0ee152599a2f69286ec315aec585d06bfe556732761",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [],
+      "bulletin_scores": {},
+      "map": [],
+      "map_scores": {},
+      "evidence": {},
+      "conflicts": [],
+      "mentions": []
+    },
+    {
+      "id": "west15-003",
+      "agency": "Dallas Area Rapid Transit",
+      "station": "12th Street Station",
+      "url": "https://www.dart.org/guide/transit-and-use/rail/rail-station-detail/12th-street-station---silver-line",
+      "expected": [],
+      "sha256": "1a181f6300b6cbba64dce63d3ce4d120db7a1ea1cca89225592c5a3720f36680",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [],
+      "bulletin_scores": {},
+      "map": [],
+      "map_scores": {},
+      "evidence": {},
+      "conflicts": [],
+      "mentions": []
+    },
+    {
+      "id": "west15-004",
+      "agency": "TriMet",
+      "station": "Washington Park MAX Station",
+      "url": "https://trimet.org/elevator/",
+      "expected": [],
+      "sha256": "bd4231761d214919ee97e35a43e455307c65f70419123ad57cab39f890b81a58",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [],
+      "bulletin_scores": {},
+      "map": [],
+      "map_scores": {},
+      "evidence": {},
+      "conflicts": [],
+      "mentions": []
+    },
+    {
+      "id": "west15-005",
+      "agency": "Santa Clara Valley Transportation Authority",
+      "station": "Hamilton",
+      "url": "https://www.vta.org/elevator-escalator-status",
+      "expected": [],
+      "sha256": "53e95298430cfcf6cac627bc11cbda655593c7b211a39596433a44d5ca976a56",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [],
+      "bulletin_scores": {},
+      "map": [],
+      "map_scores": {},
+      "evidence": {},
+      "conflicts": [],
+      "mentions": []
+    },
+    {
+      "id": "west15-006",
+      "agency": "Caltrain",
+      "station": "San Mateo",
+      "url": "https://www.caltrain.com/alerts",
+      "expected": [],
+      "sha256": "389af9880af09e52b92453a4951910a84a7c53d3dcd6939796c737879d388e3b",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [],
+      "bulletin_scores": {},
+      "map": [],
+      "map_scores": {},
+      "evidence": {},
+      "conflicts": [],
+      "mentions": []
+    },
+    {
+      "id": "de15-001",
+      "agency": "M\u00fcnchner Verkehrsgesellschaft (MVG) / SWM",
+      "station": "Schwanthalerh\u00f6he",
+      "url": "https://ru.muenchen.de/pdf/2015/ru-2015-03-05.pdf#page=27",
+      "expected": [
+        "SH03"
+      ],
+      "sha256": "2fbd5764e3651c59495d0399b8f6ae451f478462980bcd09fe8e8d8f553f4469",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [
+        "SH03"
+      ],
+      "bulletin_scores": {
+        "SH02": 0.1470603,
+        "SH03": 0.9997614,
+        "SH01": 0.04595177
+      },
+      "map": [
+        "SH03"
+      ],
+      "map_scores": {
+        "SH02": 0.1470603,
+        "SH03": 0.9997614,
+        "SH01": 0.04595177
+      },
+      "evidence": {
+        "SH02": [
+          187,
+          192
+        ],
+        "SH03": [
+          779,
+          784
+        ],
+        "SH01": [
+          869,
+          874
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "SH02",
+            187,
+            192
+          ]
+        ],
+        [
+          [
+            "SH03",
+            779,
+            784
+          ]
+        ],
+        [
+          [
+            "SH01",
+            869,
+            874
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "de15-002",
+      "agency": "M\u00fcnchner Verkehrsgesellschaft (MVG) / SWM",
+      "station": "Marienplatz",
+      "url": "https://ru.muenchen.de/pdf/2017/ru-2017-04-28.pdf#page=29",
+      "expected": [
+        "3"
+      ],
+      "sha256": "e335fff3f57038ca631fcc02fae571dc96a86a983e8dccf0838b730277d8927e",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [
+        "3"
+      ],
+      "bulletin_scores": {
+        "4": 0.1667892,
+        "3": 0.99980973
+      },
+      "map": [
+        "3"
+      ],
+      "map_scores": {
+        "4": 0.1667892,
+        "3": 0.99980973
+      },
+      "evidence": {
+        "4": [
+          226,
+          227
+        ],
+        "3": [
+          479,
+          480
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "4",
+            226,
+            227
+          ]
+        ],
+        [
+          [
+            "3",
+            479,
+            480
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "de15-003",
+      "agency": "M\u00fcnchner Verkehrsgesellschaft (MVG) / SWM",
+      "station": "Sendlinger Tor",
+      "url": "https://ru.muenchen.de/pdf/2019/ru-2019-10-04.pdf#page=35",
+      "expected": [
+        "SE04"
+      ],
+      "sha256": "6a56f6c3d132ffd2e7544dd356cfdba37f9e908aee9227c0a321eb7e1d00371d",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [
+        "SE04"
+      ],
+      "bulletin_scores": {
+        "SE05": 0.35011976,
+        "SE04": 0.99034562
+      },
+      "map": [
+        "SE04"
+      ],
+      "map_scores": {
+        "SE05": 0.35011976,
+        "SE04": 0.99034562
+      },
+      "evidence": {
+        "SE05": [
+          250,
+          255
+        ],
+        "SE04": [
+          435,
+          440
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "SE05",
+            250,
+            255
+          ]
+        ],
+        [
+          [
+            "SE04",
+            435,
+            440
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "de15-004",
+      "agency": "M\u00fcnchner Verkehrsgesellschaft (MVG) / SWM",
+      "station": "Feldmoching",
+      "url": "https://ru.muenchen.de/pdf/2015/ru-2015-02-06.pdf#page=24",
+      "expected": [],
+      "sha256": "74a806c386f4272bc36fc3fb8c94d98f99673dc0bd2f06ebf41bb81d1a72f607",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [],
+      "bulletin_scores": {
+        "FM02": 0.00360954
+      },
+      "map": [],
+      "map_scores": {
+        "FM02": 0.00360954
+      },
+      "evidence": {
+        "FM02": [
+          1056,
+          1061
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "FM02",
+            1056,
+            1061
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "de15-005",
+      "agency": "M\u00fcnchner Verkehrsgesellschaft (MVG) / SWM",
+      "station": "Marienplatz",
+      "url": "https://ru.muenchen.de/pdf/2014/ru-2014-03-12.pdf#page=27",
+      "expected": [],
+      "sha256": "5cbb01196ed6abcc7ed5391c92ddadae351c91af35405768c64a5ba3363f6632",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [],
+      "bulletin_scores": {},
+      "map": [],
+      "map_scores": {},
+      "evidence": {},
+      "conflicts": [],
+      "mentions": []
+    },
+    {
+      "id": "second16-001",
+      "agency": "Verkehrsgesellschaft Frankfurt am Main (VGF)",
+      "station": "Bockenheimer Warte",
+      "url": "https://www.vgf-ffm.de/de/fahrgastinfo/barrierefreies-reisen/status-fahrtreppen/",
+      "expected": [
+        "4"
+      ],
+      "sha256": "e8ec828f2383e1da61608fe8e3eaefea08675a3e326b12955494862f9c735a3e",
+      "kind": "escalator",
+      "self_reference": false,
+      "bulletin": [
+        "4"
+      ],
+      "bulletin_scores": {
+        "4": 0.97796156
+      },
+      "map": [
+        "4"
+      ],
+      "map_scores": {
+        "4": 0.97796156
+      },
+      "evidence": {
+        "4": [
+          296,
+          297
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "4",
+            296,
+            297
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "second16-002",
+      "agency": "Verkehrsgesellschaft Frankfurt am Main (VGF)",
+      "station": "Eissporthalle/Festplatz",
+      "url": "https://www.vgf-ffm.de/de/fahrgastinfo/barrierefreies-reisen/status-fahrtreppen/",
+      "expected": [],
+      "sha256": "36b59a466179276be43e410fc26065e5f642d3ee6404bb0f075bf9bd14f0407f",
+      "kind": "escalator",
+      "self_reference": false,
+      "bulletin": [],
+      "bulletin_scores": {},
+      "map": [],
+      "map_scores": {},
+      "evidence": {},
+      "conflicts": [],
+      "mentions": []
+    },
+    {
+      "id": "second16-003",
+      "agency": "Verkehrsgesellschaft Frankfurt am Main (VGF)",
+      "station": "Hauptbahnhof",
+      "url": "https://www.vgf-ffm.de/de/fahrgastinfo/barrierefreies-reisen/status-fahrtreppen/",
+      "expected": [],
+      "sha256": "8f7f7789bf4ab0df6561996d355a053555bfe1a7c0c7c6feeabd64d67eda5a13",
+      "kind": "escalator",
+      "self_reference": false,
+      "bulletin": [],
+      "bulletin_scores": {},
+      "map": [],
+      "map_scores": {},
+      "evidence": {},
+      "conflicts": [],
+      "mentions": []
+    },
+    {
+      "id": "second16-004",
+      "agency": "Verkehrsgesellschaft Frankfurt am Main (VGF)",
+      "station": "Flughafen Fernbahnhof",
+      "url": "https://www.vgf-ffm.de/de/fahrgastinfo/barrierefreies-reisen/status-aufzuege/",
+      "expected": [],
+      "sha256": "1398119b63cb7d161fccc63bdd9668abf115f14e5781c08567eba8bd462f838b",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [],
+      "bulletin_scores": {
+        "1": 0.1470603
+      },
+      "map": [],
+      "map_scores": {
+        "1": 0.1470603
+      },
+      "evidence": {
+        "1": [
+          15,
+          16
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "1",
+            15,
+            16
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "second16-005",
+      "agency": "Verkehrsgesellschaft Frankfurt am Main (VGF)",
+      "station": "Miquel-/Adickesallee",
+      "url": "https://www.vgf-ffm.de/de/fahrgastinfo/barrierefreies-reisen/status-aufzuege/",
+      "expected": [],
+      "sha256": "6a42e5ce87bdf2595bf7f55ec2420091de403398dd989f868fa8a3e5ee5789f4",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [],
+      "bulletin_scores": {
+        "1": 0.1470603
+      },
+      "map": [],
+      "map_scores": {
+        "1": 0.1470603
+      },
+      "evidence": {
+        "1": [
+          15,
+          16
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "1",
+            15,
+            16
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "second16-006",
+      "agency": "Verkehrsgesellschaft Frankfurt am Main (VGF)",
+      "station": "R\u00f6delheim Bahnhof",
+      "url": "https://www.vgf-ffm.de/de/fahrgastinfo/barrierefreies-reisen/status-aufzuege/",
+      "expected": [],
+      "sha256": "408fd35142147b131bddacee2c709a493d6a5502331d4d0cda3d436083cc1309",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [],
+      "bulletin_scores": {
+        "1": 0.1470603
+      },
+      "map": [],
+      "map_scores": {
+        "1": 0.1470603
+      },
+      "evidence": {
+        "1": [
+          15,
+          16
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "1",
+            15,
+            16
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "second16-007",
+      "agency": "Verkehrsgesellschaft Frankfurt am Main (VGF)",
+      "station": "Taunusanlage",
+      "url": "https://www.vgf-ffm.de/de/fahrgastinfo/barrierefreies-reisen/status-aufzuege/",
+      "expected": [],
+      "sha256": "824c1f44c24f7ce284fb89581b18cac84ba4a7843d9e67d10488744fa10a8ee9",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [],
+      "bulletin_scores": {
+        "1": 0.1470603
+      },
+      "map": [],
+      "map_scores": {
+        "1": 0.1470603
+      },
+      "evidence": {
+        "1": [
+          15,
+          16
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "1",
+            15,
+            16
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "asia16-001",
+      "agency": "Okayama City, Urban Transportation Improvement Office",
+      "station": "Okayama Station, Korakuen Exit (east)",
+      "url": "https://www.city.okayama.jp/cmsfiles/contents/0000075/75201/1Fto2F-V1%28Japanese%29.pdf#page=1",
+      "expected": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "sha256": "7fc416ed3ed39f4aa0d0fb9e0a32727388ffab851a36065e7a3bde344f3a31a5",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [],
+      "bulletin_scores": {
+        "B": 0.1470603,
+        "A": 0.1470603
+      },
+      "map": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "map_scores": {
+        "B": 0.93275233,
+        "C": 0.93275233,
+        "D": 0.93275233,
+        "A": 0.99401545
+      },
+      "evidence": {
+        "B": [
+          110,
+          111
+        ],
+        "C": [
+          114,
+          115
+        ],
+        "D": [
+          116,
+          117
+        ],
+        "A": [
+          141,
+          142
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "B",
+            110,
+            111
+          ],
+          [
+            "C",
+            114,
+            115
+          ],
+          [
+            "D",
+            116,
+            117
+          ]
+        ],
+        [
+          [
+            "A",
+            141,
+            142
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "asia16-002",
+      "agency": "Tokyo Metropolitan Bureau of Transportation (Toei Subway)",
+      "station": "Funabori",
+      "url": "https://www.kotsu.metro.tokyo.jp/pickup_information/news/subway/2023/sub_i_2023083011128_h.html",
+      "expected": [],
+      "sha256": "3e9f385801b404acc8d353871e31f93e7525ca5ae8046970ae62d7699e37bc46",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [],
+      "bulletin_scores": {
+        "2": 0.1470603,
+        "1": 0.1470603
+      },
+      "map": [],
+      "map_scores": {
+        "2": 0.1470603,
+        "1": 0.08953736
+      },
+      "evidence": {
+        "2": [
+          133,
+          134
+        ],
+        "1": [
+          211,
+          212
+        ]
+      },
+      "conflicts": [],
+      "mentions": [
+        [
+          [
+            "2",
+            133,
+            134
+          ]
+        ],
+        [
+          [
+            "2",
+            163,
+            164
+          ]
+        ],
+        [
+          [
+            "2",
+            201,
+            202
+          ]
+        ],
+        [
+          [
+            "1",
+            211,
+            212
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "asia16-003",
+      "agency": "Sanyo Electric Railway",
+      "station": "Nishidai",
+      "url": "https://www.sanyo-railway.co.jp/media/1752192773.pdf#page=1",
+      "expected": [],
+      "sha256": "ff122fbeb6fb9c01cd7796d523c61652c83255ee9b1cd26ed1e6c645e2c9a39b",
+      "kind": "elevator",
+      "self_reference": false,
+      "bulletin": [],
+      "bulletin_scores": {},
+      "map": [],
+      "map_scores": {},
+      "evidence": {},
+      "conflicts": [],
+      "mentions": []
+    }
+  ],
+  "regression": {
+    "na14-001": [
+      "1",
+      "2"
+    ],
+    "na14-002": [
+      "11",
+      "16",
+      "7"
+    ],
+    "na14-003": [],
+    "na14-004": [],
+    "world14-001": [
+      "9"
+    ],
+    "world14-002": [],
+    "world14-003": [],
+    "secondary14-001": [
+      "053 DA"
+    ],
+    "secondary14-002": [
+      "ME540"
+    ],
+    "u10-001": [],
+    "u10-002": [],
+    "u10-003": [],
+    "u10-004": [],
+    "u10-005": [],
+    "u10-006": [],
+    "u10-007": [],
+    "euro10-001": [],
+    "euro10-002": [
+      "EDP04",
+      "EDP05"
+    ],
+    "euro10-003": [],
+    "euro10-004": [],
+    "euro10-005": [],
+    "a10-01": [],
+    "a10-02": [],
+    "a10-03": [],
+    "a10-04": [],
+    "a10-05": [],
+    "a10-06": [],
+    "a10-07": [],
+    "a10-08": [],
+    "campus10-001": [],
+    "campus10-002": [
+      "2"
+    ],
+    "campus10-003": [
+      "B"
+    ],
+    "campus10-004": [],
+    "campus10-005": [
+      "4"
+    ],
+    "campus10-006": [],
+    "campus10-007": [
+      "A"
+    ],
+    "campus10-008": [],
+    "campus10-009": [
+      "1"
+    ],
+    "campus10-010": [
+      "2",
+      "3"
+    ],
+    "campus10-011": [],
+    "campus10-012": [
+      "A",
+      "C"
+    ],
+    "campus10-013": [],
+    "campus10-014": [],
+    "campus10-015": [],
+    "campus10-016": [],
+    "c10-001": [],
+    "c10-002": [],
+    "c10-003": [],
+    "c10-004": [],
+    "c10-005": [
+      "19",
+      "20"
+    ],
+    "a10x-01": [
+      "1",
+      "2"
+    ],
+    "air10-001": [],
+    "air10-002": [
+      "MT50",
+      "MT6"
+    ],
+    "air10-003": [],
+    "air10-004": [],
+    "ar10-001": [],
+    "ar10-002": [],
+    "uc10-001": [
+      "20"
+    ],
+    "uc10-002": [
+      "E6",
+      "E7",
+      "E8"
+    ],
+    "uc10-003": [
+      "2",
+      "3",
+      "4"
+    ],
+    "uc10-004": [],
+    "uc10-005": [],
+    "uc10-006": [
+      "M2"
+    ],
+    "uc10-007": [
+      "1002"
+    ],
+    "uc10-008": [
+      "1000",
+      "1001"
+    ],
+    "uc10-011": [
+      "MDC1",
+      "MDC2",
+      "MDC4",
+      "MDC5"
+    ],
+    "uc10-013": [],
+    "uc10-014": [],
+    "sea10-001": [],
+    "sea10-002": [],
+    "t11-001": [
+      "28"
+    ],
+    "t11-002": [],
+    "t11-003": [
+      "ST2222",
+      "ST2223"
+    ],
+    "t11-004": [],
+    "t11-005": [],
+    "t11-006": [],
+    "t11-007": [],
+    "us11-001": [
+      "C",
+      "D",
+      "F"
+    ],
+    "us11-002": [
+      "1",
+      "2",
+      "3"
+    ],
+    "us11-003": [],
+    "us11-004": [],
+    "us11-005": [
+      "1",
+      "2"
+    ],
+    "us11-006": [],
+    "us11-007": [],
+    "us11-008": [
+      "1",
+      "3"
+    ],
+    "us11-009": [
+      "1"
+    ],
+    "us11-010": [
+      "1"
+    ],
+    "us11-011": [],
+    "us11-012": [
+      "2"
+    ],
+    "us11-013": [
+      "2"
+    ],
+    "us11-014": [
+      "1"
+    ],
+    "us11-015": [
+      "1"
+    ],
+    "us11-016": [
+      "THREE",
+      "TWO"
+    ],
+    "us11-017": [],
+    "us11-018": [
+      "FIVE",
+      "FOUR",
+      "ONE",
+      "THREE"
+    ],
+    "us11-019": [],
+    "us11-020": [
+      "1"
+    ],
+    "us11-021": [
+      "5"
+    ],
+    "us11-022": [],
+    "us11-023": [
+      "5",
+      "6"
+    ],
+    "us11-024": [],
+    "us11-025": [
+      "1",
+      "3",
+      "4"
+    ],
+    "us11-026": [
+      "1",
+      "2",
+      "3"
+    ],
+    "us11-027": [
+      "2"
+    ],
+    "us11-028": [
+      "1",
+      "3",
+      "4"
+    ],
+    "us11-029": [],
+    "us11-030": [
+      "1",
+      "2"
+    ],
+    "world11-001": [],
+    "world11-002": [],
+    "world11-003": [
+      "N23L6"
+    ],
+    "world11-004": [],
+    "world11-005": [
+      "N21L3"
+    ],
+    "world11-006": [
+      "L2",
+      "N21L1"
+    ],
+    "world11-007": [
+      "N22L1",
+      "N22L2"
+    ],
+    "world11-008": [
+      "N8L3",
+      "N8L4"
+    ],
+    "world11-009": [
+      "N8L1",
+      "N8L3",
+      "N8L4"
+    ],
+    "world11-010": [
+      "E5L7"
+    ],
+    "world11-011": [
+      "N22L2",
+      "N22L3",
+      "N22L4"
+    ],
+    "world11-012": [
+      "N21L1",
+      "N21L2",
+      "N21L3"
+    ],
+    "world11-013": [
+      "S8L1",
+      "S8L3"
+    ],
+    "world11-014": [
+      "E31L2"
+    ],
+    "world11-015": [
+      "E11L3",
+      "E11L4"
+    ],
+    "world11-016": [
+      "N24L1"
+    ],
+    "world11-017": [
+      "N24L1",
+      "N24L2",
+      "N24L3"
+    ],
+    "world11-018": [
+      "E21L6"
+    ],
+    "world11-019": [
+      "N24L2",
+      "N24L3"
+    ],
+    "world11-020": [
+      "N8L4"
+    ],
+    "world11-021": [
+      "1"
+    ],
+    "world11-022": [
+      "1",
+      "2",
+      "3"
+    ],
+    "world11-023": [
+      "2"
+    ],
+    "world11-024": [],
+    "world11-025": [],
+    "world11-026": [
+      "9"
+    ],
+    "world11-027": [],
+    "world11-028": [
+      "L13",
+      "L78"
+    ],
+    "world11-029": [],
+    "world11-030": [],
+    "world11-031": [
+      "LO84"
+    ],
+    "world11-032": [
+      "H3"
+    ],
+    "world11-033": [
+      "H5",
+      "H6"
+    ],
+    "world11-034": [
+      "L39"
+    ],
+    "transport12-001": [],
+    "transport12-002": [],
+    "transport12-003": [],
+    "transport12-004": [],
+    "transport12-005": [],
+    "us12-001": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "7",
+      "8"
+    ],
+    "us12-002": [],
+    "us12-003": [],
+    "us12-004": [],
+    "us12-005": [],
+    "us12-006": [],
+    "us12-007": [],
+    "us12-008": [
+      "1",
+      "3"
+    ],
+    "us12-009": [
+      "2",
+      "3"
+    ],
+    "us12-010": [
+      "1",
+      "2"
+    ],
+    "us12-011": [],
+    "us12-012": [],
+    "world12-001": [
+      "1-3"
+    ],
+    "world12-002": [
+      "3",
+      "4"
+    ],
+    "world12-003": [
+      "1"
+    ],
+    "world12-004": [
+      "1",
+      "2",
+      "3"
+    ],
+    "world12-005": [],
+    "world12-006": [
+      "10",
+      "11",
+      "7",
+      "8",
+      "9"
+    ],
+    "world12-007": [
+      "6",
+      "7"
+    ],
+    "world12-008": [
+      "1TO4"
+    ],
+    "world12-009": [
+      "1TO4"
+    ],
+    "world12-010": [
+      "1\u20134"
+    ],
+    "world12-011": [],
+    "world12-012": [],
+    "transport13-001": [],
+    "transport13-002": [
+      "ME116"
+    ],
+    "transport13-003": [],
+    "transport13-004": [],
+    "transport13-005": [],
+    "transport13-006": [
+      "MC037"
+    ],
+    "transport13-007": [],
+    "transport13-008": [
+      "035 ME"
+    ],
+    "transport13-009": [
+      "037 DM"
+    ],
+    "transport13-010": [],
+    "transport13-011": [
+      "AE549"
+    ],
+    "transport13-012": [
+      "CA567"
+    ],
+    "transport13-013": [
+      "PM052"
+    ],
+    "transport13-014": [],
+    "transport13-015": [
+      "AE420",
+      "CA421"
+    ],
+    "transport13-016": [
+      "BE431"
+    ],
+    "america13-001": [
+      "D"
+    ],
+    "f13-001": [
+      "1",
+      "2"
+    ],
+    "f13-002": [],
+    "f13-003": [
+      "L7",
+      "L9"
+    ],
+    "f13-004": [],
+    "f13-005": [],
+    "f13-006": [
+      "181",
+      "46",
+      "48"
+    ],
+    "f13-007": [
+      "3",
+      "4"
+    ]
+  }
+}

@@ -21,15 +21,17 @@ import local_reader as local
 import outage_reader as role
 from outage_tokens import EXPANDED
 
+READERS = {"map": map_reader, "bulletin": bulletin_reader, "transit": transit_reader,
+           "layout": layout_reader, "groups": group_reader, "structured": structured_reader}
+
 
 def read(text, method):
     if not text.strip() or len(text) > 16000:
         raise ValueError("Provide one nonempty notice up to 16,000 characters.")
     started = time.monotonic()
     evidence = {}
-    extractors = {"map": map_reader.contextualize, "bulletin": bulletin_reader.contextualize, "transit": transit_reader.contextualize, "layout": layout_reader.contextualize,
-                  "structured": structured_reader.contextualize, "groups": group_reader.contextualize,
-                  "mention-llama": mentions, "mention-linear": mentions}
+    extractors = {k: v.contextualize for k, v in READERS.items()}
+    extractors.update({"mention-llama": mentions, "mention-linear": mentions})
     if method in extractors:
         groups = list(extractors[method](text))
         for m in groups:
@@ -38,13 +40,9 @@ def read(text, method):
     else:
         for code, (start, end), _ in fit.events(text, EXPANDED):
             evidence.setdefault(code, []).append([start, end])
-    if method in ("map", "bulletin", "transit", "layout", "groups"):
-        reader = {"map": map_reader, "bulletin": bulletin_reader, "transit": transit_reader,
-                  "layout": layout_reader, "groups": group_reader}[method]
+    if method in READERS:
+        reader = READERS[method]
         result = reader.predict(text, reader.load())
-        detail, failed = result["scores"], False
-    elif method == "structured":
-        result = structured_reader.predict(text, structured_reader.load())
         detail, failed = result["scores"], False
     elif method == "mention-linear":
         result = mention_model.predict(text, mention_model.load())
@@ -71,10 +69,10 @@ def read(text, method):
     else:
         raise ValueError("Unknown method")
     report = dict(method=method, recommended_ids=result["model"], failed=failed,
-                candidates=detail, source_spans=evidence,
-                offsets="Unicode code points, zero based, end exclusive",
-                elapsed_ms=round((time.monotonic() - started) * 1000),
-                review="Check the original notice. No output confirms a working lift or an accessible route.")
+                  candidates=detail, source_spans=evidence,
+                  offsets="Unicode code points, zero based, end exclusive",
+                  elapsed_ms=round((time.monotonic() - started) * 1000),
+                  review="Check the original notice. No output confirms a working lift or an accessible route.")
     if method in ("map", "bulletin", "transit", "layout", "groups"):
         report["source_forms"] = {key: text[a:b] for key, (a, b) in result["evidence"].items()}
         report["range_warning"] = "Read grouped labels in context. No individual members inferred."
@@ -91,7 +89,8 @@ def read(text, method):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=["linear", "llama", "mention-linear", "mention-llama", "structured", "groups", "layout", "transit", "bulletin", "map"], required=True)
+    parser.add_argument("--model", choices=["linear", "llama", "mention-linear", "mention-llama", *READERS],
+                        required=True, help="Use map for the latest offline text reader.")
     args = parser.parse_args()
     try:
         text = sys.stdin.buffer.read(64004).decode("utf-8-sig")
