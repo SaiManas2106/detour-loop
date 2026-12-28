@@ -1,53 +1,79 @@
 # Detour Loop | 59-second walkthrough
 
-This silent demo uses local screenshots. The search counts refer to an actual private Fly Sprite run. Times below are elapsed video times.
+This silent demonstration follows a bulletin editor using the local review desk. The notices are historical. The draft bulletin and three-lift test are invented. The search counts come from a recorded private Fly.io Sprite run.
 
-Data provided by **MassDOT** via [MBTA LAMP](https://performancedata.mbta.com/). Independent historical editorial review only. No live travel guidance.
+Data provided by **MassDOT** via [MBTA LAMP](https://performancedata.mbta.com/). Independent editorial review only. No live travel guidance.
+
+Section headings give elapsed video times. Times inside the replay are local to Boston.
 
 ## 00:00 · Maverick · Boston · Feb 6, 2026
 
-Two notices. One circular detour. Each outage notice sends riders to the other lift. Detour Loop checks your draft before you publish.
+Two notices. One circular detour. Would you publish this step-free detour? Each notice points to the other unavailable lift.
+
+At 05:05, the diagram shows two arrows pointing in opposite directions between lifts 965 and 966. Both are listed as unavailable.
 
 ## 00:05 · Maverick · 05:05
 
 Read the two exit instructions. The first points to lift 966. The second sends you back to 965.
 
+The desk highlights 966 in notice #695483 and 965 in notice #695484.
+
 ## 00:09 · Maverick · draft review
 
-Hold the two affected lines. One names a lift. The other only says “Lewis Courtyard.” The Blue Line sentence stays untouched.
+Hold the two affected lines. Catch “Lewis Courtyard” as well as lift 965. Leave the Blue Line sentence alone.
+
+The editor reveals unmatched lines. The sentence about the Blue Line appears between two holds, one matched by place and the other by lift ID.
 
 ## 00:14 · Maverick · editor action
 
 Mark it reviewed. The decision applies only to this version.
 
+The button changes from **Mark reviewed** to **Undo review**. The decision stays on the local desk. Nothing is published.
+
 ## 00:17 · Maverick · 08:00
 
 The estimates expire. Has service resumed? The notices can’t tell us. Review reopens.
+
+Both time windows have elapsed. The arrows disappear and the diagram asks for evidence.
 
 ## 00:21 · Maverick · 10:15
 
 The notices add a shuttle. Both revised notices mention Wood Island. The agent quotes the update for a human to check.
 
+The source panel quotes the revised text and lists both notice IDs so the editor can check the evidence before reusing it.
+
 ## 00:26 · Wonderland · separate incident
 
 What about lift 702? This third option stays visible. Its availability remains unverified.
 
+Lifts 701 and 703 point to each other. The diagram asks the editor to check lift 702 separately.
+
 ## 00:30 · Test notices · before
 
-Try a three-lift loop. The third notice sends readers back to 401. What if we change the wording?
+Try a three-lift loop. Lift 403 points back to 401. Try editing that instruction.
+
+The sample wording “To exit, use elevator 401.” completes the cycle 401 → 402 → 403 → 401.
 
 ## 00:34 · Test notices · after
 
-Same number. No loop. “Do not use” removes one link. Two other conflicts still need review.
+A warning breaks the loop. “Do not use” removes one link. Two other instructions still need review.
+
+The new wording “Do not use elevator 401.” removes 403 → 401. The remaining links are 401 → 402 and 402 → 403.
 
 ## 00:39 · Fly.io Sprite · recorded run
 
-11 live searches on a Sprite. The Pinecone connector ranks draft lines for review. Only the notices can establish a conflict.
+11 searches on a private Sprite. The Pinecone connector ranks draft lines for review. Only the notices can establish a conflict.
+
+Across five stations, the [recorded trace](../data/sprite-trace.json) shows 20 observations, with 11 searches, three cache hits and six idle observations.
 
 ## 00:45 · 2023 archive · first run
 
 24 of 25 links. No extra flags. A simple number search with time checks tied the agent. Both missed the same instruction.
 
+The [original results](../data/confirmation-results.json) cover 32 selected pairs from 2023 labeled in a separate AI pass. Lift numbers alone produced 15 extra flags. Both time-aware methods produced zero.
+
 ## 00:52 · Kendall/MIT · same case retested
 
-The clue was in the heading. The description was empty. After the fix, the agent catches the reference to 757 and asks for review.
+The clue was in the heading. The fix finds lift 757. In Test notices, you can inspect and correct each detected reference.
+
+On a rerun of Y23-24, the heading of notice #516535 supplies the missing 756 → 757 reference. Timing remains unresolved. At 00:56 the editor opens **Review detected IDs** to inspect the two links.

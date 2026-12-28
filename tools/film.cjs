@@ -49,13 +49,14 @@ p{font-size:37px;line-height:1.32;margin:0;color:#415969;text-wrap:pretty;max-wi
 .stage{width:1077px;display:grid;place-items:center;gap:21px}
 .stage img{max-width:1077px;max-height:688px;object-fit:contain;display:block;border-radius:14px;box-shadow:0 18px 33px #142b3b0d}
 .stage img.white{padding:42px;background:#fff;border:2px solid #d5dfdf}
-.stack{display:grid;place-items:center;gap:26px}
-.stack img:first-child{width:948px}
-.stack img:last-child{width:692px}
+.stack{display:grid;place-items:center;gap:22px}
+.stack img:first-child{width:948px;max-height:350px}
+.stack img:last-child{width:720px;max-height:320px}
 .references{display:grid;gap:20px}
 .references img{width:930px}
 .references img:last-child{border-radius:8px}
 .tag{font-size:22px;color:#526977;letter-spacing:1.7px}
+.tag code{text-transform:none;letter-spacing:0;font:inherit}
 footer{height:110px;border-top:2px solid #c6d1d2;font-size:26px;color:#4b6170}
 footer strong{color:#10283a}
 .proof{display:grid;gap:30px;width:100%;padding:48px 52px;background:#10283a;color:white;border-radius:26px}
@@ -95,7 +96,8 @@ async function film(){
   const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,headless:true});
   const records=[];
   try{
-    const desk=await browser.newPage({viewport:{width:1160,height:1550},deviceScaleFactor:2,reducedMotion:'reduce'});
+    const desk=await browser.newPage({viewport:{width:1250,height:1820},deviceScaleFactor:2,reducedMotion:'reduce'});
+    desk.setDefaultTimeout(7500);
     const card=await browser.newPage({viewport:{width:1920,height:1080}});
     const errors=[];
     for(const page of [desk,card])page.on('pageerror',error=>errors.push(String(error)));
@@ -104,13 +106,20 @@ async function film(){
     await desk.goto(origin+'/');
     const ready=async()=>{
       await desk.waitForSelector('#workspace[aria-busy=false]',{timeout:10000});
-      assert.equal(await desk.innerText('#mode'),'Local review');
+      assert.match(await desk.innerText('#mode'),/local/i);
       await desk.mouse.move(0,0);
     };
     await ready();
     const clip=async(first,last=first,white=false)=>{
-      const a=await desk.locator(first).boundingBox(),b=await desk.locator(last).boundingBox();
-      const data=await desk.screenshot({clip:{x:a.x,y:a.y,width:a.width,height:b.y+b.height-a.y}});
+      const top=desk.locator(first),bottom=desk.locator(last);
+      await top.scrollIntoViewIfNeeded();
+      const a=await top.boundingBox(),b=await bottom.boundingBox();
+      const x=Math.min(a.x,b.x),y=Math.min(a.y,b.y),width=Math.max(a.x+a.width,b.x+b.width)-x,
+          height=Math.max(a.y+a.height,b.y+b.height)-y;
+      const viewport=desk.viewportSize();
+      assert.ok(x>=0&&y>=0&&height>0&&width>0&&x+width<=viewport.width&&y+height<=viewport.height,
+        'Invalid screen region for '+first);
+      const data=await desk.screenshot({clip:{x,y,width,height},caret:'hide',animations:'disabled'});
       return `<img class="${white?'white':''}" src="data:image/png;base64,${data.toString('base64')}">`;
     };
     let scene=0;
@@ -122,27 +131,34 @@ async function film(){
         <header><div class="logo"><img src="data:image/svg+xml;base64,${mark}">Detour Loop</div>
         <div class="meta">${kind}<b>${num} / 12</b></div></header>
         <div class="row"><div class="story"><div class="label">${label}</div><h1>${n===1?title.replace('. ','.<br>'):title}</h1><p>${text}</p></div>
-        <div class="stage">${visual}<div class="tag">${tag}</div></div></div>
+        <div class="stage">${visual}<div class="tag">${tag.replace(/data\/[-\w]+\.json/,'<code>$&</code>')}</div></div></div>
         <footer><span><strong>${n===8||n===9?'Invented example':'Historical review only'}</strong> &nbsp;·&nbsp; No live travel guidance</span><span>Archive data provided by <strong>MassDOT</strong> via MBTA LAMP</span></footer>`);
       await card.evaluate(()=>Promise.all(Array.from(document.images,img=>img.decode())));
-      assert.ok(await card.evaluate(()=>['.story','.stage'].every(s=>document.querySelector(s).offsetHeight<815)),'Content overflow in '+num);
+      assert.ok(await card.evaluate(()=>['.story','.stage','.stage img','footer'].every(s=>
+        [...document.querySelectorAll(s)].every(el=>{
+          const r=el.getBoundingClientRect();
+          return r.left>=0 && r.right<=1920 && r.height<815 && r.top>=0 && r.bottom<=1080;
+        }))),'Content overflow in '+num);
       const file='shot-'+num+(repeat?'-after':'')+'.png';
       await card.screenshot({path:path.join(temp,file)});
       records.push({duration,file,label,title,text,tag});
     };
     assert.match(await desk.innerText('#action'),/Hold/);
     await shot(5,'Maverick · Boston · Feb 6, 2026','Two notices. One circular detour.',
-      'Each outage notice sends riders to the other lift. Detour Loop checks your draft before you publish.',
+      'Would you publish this step-free detour? Each notice points to the other unavailable lift.',
       await clip('#map'),'05:05 · local time');
     assert.deepEqual((await desk.locator('#proof mark').allTextContents()).sort(),['965','966']);
     await shot(4,'Maverick · 05:05','Read the two exit instructions.',
       'The first points to lift 966. The second sends you back to 965.',
       await clip('#proof .excerpts'),'Original notices · highlighted references');
     const draftShot=async expanded=>shot(expanded?3:2,'Maverick · draft review','Hold the two affected lines.',
-      'One names a lift. The other only says “Lewis Courtyard.” The Blue Line sentence stays untouched.',
-      await clip('#drafts details:first-child','#drafts details:nth-child(3)'),'Example bulletin · place and number matches',expanded);
+      'Catch “Lewis Courtyard” as well as lift 965. Leave the Blue Line sentence alone.',
+      expanded?await clip('#drafts details:first-child','#drafts details:nth-child(3)',true):await clip('#drafts','#drafts',true),
+      expanded?'Example bulletin · first three lines':'Example bulletin · place and number matches',expanded);
+    assert.equal(await desk.locator('#drafts details.hold:visible').count(),2);
     await draftShot(false);
-    await desk.locator('#drafts summary').first().click();
+    await desk.locator('#showOther').click();
+    assert.match(await desk.locator('#drafts .unchanged:nth-child(2)').innerText(),/Blue Line/);
     await draftShot(true);
     const reviewShot=async saved=>shot(saved?2:1,'Maverick · editor action','Mark it reviewed.',
       'The decision applies only to this version.',
@@ -176,17 +192,18 @@ async function film(){
     assert.equal(await desk.inputValue(edit),'To exit, use elevator 401.');
     assert.match(await desk.innerText('#verdict'),/401 → 402 → 403 → 401/);
     await shot(4,'Test notices · before','Try a three-lift loop.',
-      'The third notice sends readers back to 401. What if we change the wording?',
+      'Lift 403 points back to 401. Try editing that instruction.',
       await labFrame(),'Invented notices · local browser check');
-    await desk.locator(edit).fill('Do not use elevator 401.');
+    await desk.locator('#breakCycle').click();
+    assert.equal(await desk.inputValue(edit),'Do not use elevator 401.');
     await desk.locator(edit).blur();
     assert.match(await desk.innerText('#changes'),/Removed · 403 → 401/);
     assert.equal(await desk.locator('#verdict .route').count(),2);
     assert.match(await desk.innerText('#verdict'),/Conflicting instruction/);
-    await shot(5,'Test notices · after','Same number. No loop.',
-      '“Do not use” removes one link. Two other conflicts still need review.',
+    await shot(5,'Test notices · after','A warning breaks the loop.',
+      '“Do not use” removes one link. Two other instructions still need review.',
       await labFrame(),'Removed · 403 → 401');
-    await shot(6,'Fly.io Sprite · recorded run','11 live searches on a Sprite.',
+    await shot(6,'Fly.io Sprite · recorded run','11 searches on a private Sprite.',
       'The Pinecone connector ranks draft lines for review. Only the notices can establish a conflict.',
       traces(),'Recorded trace · data/sprite-trace.json');
     await shot(7,'2023 archive · first run','24 of 25 links. No extra flags.',
@@ -197,10 +214,16 @@ async function film(){
     assert.equal(await quote.count(),1);
     assert.equal(await quote.locator('mark').innerText(),'757');
     const heading=await quote.screenshot();
-    await shot(7,'Kendall/MIT · same case retested','The clue was in the heading.',
-      'The description was empty. After the fix, the agent catches the reference to 757 and asks for review.',
+    const closing=async(visual,tag,repeat=false)=>shot(repeat?3:4,'Kendall/MIT · same case retested',
+      'The clue was in the heading.',
+      'The fix finds lift 757. In Test notices, you can inspect and correct each detected reference.',
+      visual,tag,repeat);
+    await closing(
       `<div class="references">${await clip('#verdict .diagnosis')}<img src="data:image/png;base64,${heading.toString('base64')}"></div>`,
       'Y23-24 · retest after the first score');
+    await desk.locator('#suppressed summary').click();
+    assert.match(await desk.innerText('#suppressed'),/756 → 757/);
+    await closing(await clip('#suppressed','#suppressed',true),'Test notices · Review detected IDs',true);
     assert.equal(scene,12);
     assert.deepEqual(errors,[]);
   }finally{await browser.close()}
@@ -210,10 +233,13 @@ async function film(){
   const sequence=records.map(r=>"file '"+r.file+"'\nduration "+r.duration).join('\n')+"\nfile '"+records.at(-1).file+"'\n";
   fs.writeFileSync(path.join(temp,'timing.txt'),sequence);
   fs.mkdirSync(path.dirname(output),{recursive:true});
+  const pending=path.join(temp,'verified-demo.mp4');
   const render=['-hide_banner','-loglevel','error','-y','-f','concat','-safe','1','-i','timing.txt','-f','lavfi','-i','color=c=0xeb6237:s=1920x10:r=25',
     '-filter_complex',`[0:v]fps=25,format=yuv420p[v];[v][1:v]overlay=x='-W+t*W/${duration}':y=H-h:shortest=1`,
-    '-t',String(duration),'-an','-c:v','libx264','-preset','veryfast','-crf','16','-pix_fmt','yuv420p','-movflags','+faststart',output];
+    '-t',String(duration),'-an','-c:v','libx264','-preset','veryfast','-crf','16','-pix_fmt','yuv420p','-movflags','+faststart',pending];
   execFileSync(ffmpeg,render,{cwd:temp,windowsHide:true});
+  execFileSync(ffmpeg,['-hide_banner','-loglevel','error','-xerror','-i',pending,'-f','null','-'],{cwd:temp,windowsHide:true});
+  fs.copyFileSync(pending,output);
   console.log('Created',output,fs.statSync(output).size,'bytes');
 }
 film().finally(()=>server.kill()).catch(e=>{console.error(e);process.exitCode=1});

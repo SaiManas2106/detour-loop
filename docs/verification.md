@@ -5,13 +5,19 @@
 ## See the decision change
 
 1. Run `python tools/replay.py` from the repository root. Open `artifacts/Detour-Loop.html` in a browser. Everything needed for this read-only replay is embedded. The export includes a recorded flag. Use the editable local desk for new text or saved acknowledgments.
-2. Start at Maverick, 6 February 2026, 05:05 Boston time. Open notices 695483 and 695484. Check the highlighted IDs. Both recommend the other unavailable lift. Two synthetic sentences merit a hold. The line about the Blue Line has no match.
+2. Start at Maverick, 6 February 2026, 05:05 Boston time. Open notices 695483 and 695484. Check the highlighted IDs. Both recommend the other unavailable lift. Two synthetic sentences merit a hold. Select **Show 4 unmatched lines** to see why the line about the Blue Line is separate.
 3. Go back to 05:02:02. Only one notice is visible. Expand the courtyard suggestion to see what the connector ranked second. Compare it with the list at 05:05. The ranking changed with the source headings.
 4. Advance to 08:00. The estimates have elapsed. Both sentences require rechecking. A blank window is no evidence of restoration. At 10:15 the two revised sources agree on Wood Island shuttle wording. Compare the quote with the originals. Rewind to confirm no future wording appears.
 5. At Wonderland the notices mention a third lift, 702. Its availability stays unverified. In Chinatown the flagged instruction concerns the exit via Downtown Crossing. A station-wide block would hide that distinction.
-6. Under **Evidence & tests**, open the South Station example. It comes from an additional [archive watch](watch.md), independent of the five Sprite scenarios. Both notices lack an explicit end. The tool flags the wording and withholds a bounded finding.
+6. Under **Evidence & tests**, expand **How common are these conflicts?** and open the South Station example. It comes from an additional [archive watch](watch.md), independent of the five Sprite scenarios. Both notices lack an explicit end. The tool flags the wording and withholds a bounded finding.
+
+7. Select **Inspect this false alarm** to see the bell example from the [final blind study](language.md). The editor can correct both mistaken links without altering the notice and export the comparison. Two extra outages in this illustration are synthetic.
 
 ## What ran where
+
+On December 28 we copied the updated runtime at `d284132` to the same private Sprite. It refit the experimental forecast from grouped counts, rebuilt the replay and ran the five watches against the Pinecone connector with an unused SQLite path. All 20 returned version digests, action lists, references and connector states matched the [original sanitized run](../data/sprite-trace.json). That includes 11 fresh searches, three cached results and six idle observations. No provider credential or private endpoint is needed for offline review.
+
+The laptop and Sprite HTML files had identical SHA-256 values of `05d852eaf65763447e0d7a542b93613ba95628af91e390dbd3bc8488d0c148a8`. This verifies the reconstructed demo and the historical scenarios. It does not imply the external service will always return the same ranking. The Sprite returned to suspended status after testing.
 
 | Component | Evidence | Limits |
 |---|---|---|
@@ -20,7 +26,7 @@
 | Authorization | The Sprite URL required authenticated organization access. The connector was restricted by Sprite name prefix and project label. Only the exact document search path remained after setup. Each station returned a known hit. A list request returned HTTP 403. | The provider key has project-wide capability on Starter. Scope at the gateway and isolation at the project both matter. The denial checks one path. |
 | Execution | [20 chronological observations](../data/sprite-trace.json) across five watches include 11 fresh searches, 3 saved results and 6 with no eligible active heading. A suspended Sprite woke for read-only testing. | A saved result is a cache hit. The final trace excludes setup, probes, earlier test runs and the two separate five-query benchmarks. |
 | Failure modes | Automated tests simulate timeout or denial, empty answers and stale reviews. Local rules survive a failed search. Batch verification stops on a failed or empty search. | Provider failure handling was tested with mocks. Only the list denial was intentionally exercised against the live policy. |
-| Interface | Chrome desktop and 390-pixel mobile checks covered all five replays, persisted decisions, rewind, user text escaping, export and the research tab. The portable copy also ran disconnected with zero HTTP requests. | The movie presents local captures and separately labeled private measurements. The replay is a reconstruction from the captured ranks and archived sources. Neither is a live public cloud service. |
+| Interface | Chrome checks across viewport widths from 320 to 1,536 pixels included a desktop and 390-pixel phone workflow. They covered all five replays, persisted decisions, rewind, user text escaping, export and the research tab. The portable copy also ran disconnected with zero HTTP requests. | The movie presents local captures and separately labeled private measurements. The replay is a reconstruction from the captured ranks and archived sources. Neither is a live public cloud service. |
 
 The trace consists of station keys, times, states, version digests, public lift IDs, synthetic draft IDs and returned ranks or scores. The replay builder recomputes every decision and compares the digests, ranks, action categories, edges and cache states. It also recomputes both search scores. This checks internal consistency. Independent end-to-end verification still requires a configured private Sprite and connector.
 
@@ -48,7 +54,7 @@ python -B tools/replay.py
 node tools/browser.cjs
 ```
 
-Run `python -B tools/verify.py` to include the [additional archive evaluation](confirm-results.md) and [40 editor questions](search-quality.md). With optional DuckDB all 83 Python tests passed. Without it, one archive test skips. Node checks independently review 98 selected pairs. The browser test requires Playwright for Node and Chromium. Run the replay builder first for the portable checks. All 74 additional examples loaded with the expected number of marked references in the offline phone layout. A second [archive scan](incidence.md) produced identical counts and records on the same input. No external user test or agency validation took place.
+Run `python -B tools/verify.py` to include the [additional archive evaluation](confirm-results.md) and [40 editor questions](search-quality.md). With optional DuckDB all 96 Python tests passed. All three [language runs](language.md) and four [forecast slices](forecast.md) reproduced. Without it, one archive test skips. Node checks independently review 98 selected Boston pairs and verify browser/Python parity on 269 language records. The browser test requires Playwright for Node and Chromium. Run the replay builder first for the portable checks. All 74 additional examples loaded with the expected number of marked references in the offline phone layout. A second [archive scan](incidence.md) produced identical counts and records on the same input. No external user test or agency validation took place.
 
 One subsequent private gateway probe returned a transient connection or response error. The next check returned five known matches and refused index listing. That result confirms the tested policy, without establishing uptime. Offline replay does not depend on continued availability.
 
