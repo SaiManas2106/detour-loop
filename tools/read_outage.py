@@ -7,6 +7,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+import structured_reader
 import mention_model
 import mention_llama
 from outage_mentions import mentions
@@ -21,15 +22,18 @@ def read(text, method):
         raise ValueError("Provide one nonempty notice up to 16,000 characters.")
     started = time.monotonic()
     evidence = {}
-    if method in ("mention-llama", "mention-linear"):
-        groups = list(mentions(text))
+    if method in ("mention-llama", "mention-linear", "structured"):
+        groups = list(structured_reader.contextualize(text) if method == "structured" else mentions(text))
         for m in groups:
             for code, start, end in m.codes:
                 evidence.setdefault(code, []).append([start, end])
     else:
         for code, (start, end), _ in fit.events(text, EXPANDED):
             evidence.setdefault(code, []).append([start, end])
-    if method == "mention-linear":
+    if method == "structured":
+        result = structured_reader.predict(text, structured_reader.load())
+        detail, failed = result["scores"], False
+    elif method == "mention-linear":
         result = mention_model.predict(text, mention_model.load())
         detail, failed = result["scores"], False
     elif method == "mention-llama":
@@ -62,7 +66,7 @@ def read(text, method):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=["linear", "llama", "mention-linear", "mention-llama"], required=True)
+    parser.add_argument("--model", choices=["linear", "llama", "mention-linear", "mention-llama", "structured"], required=True)
     args = parser.parse_args()
     try:
         text = sys.stdin.buffer.read(64004).decode("utf-8-sig")
