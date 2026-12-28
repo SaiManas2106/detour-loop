@@ -1,5 +1,7 @@
 # Could an editor catch a reversed detour?
 
+[Follow the next test on Boston notices, unchanged controls and six public feeds](feed-results.md).
+
 **Open Impact → Try a draft check.** The [New Delhi Times reported](https://www.newdelhitimes.com/lift-no-02-at-haiderpur-badli-mor-metro-station-temporarily-unavailable/) that the advisory at Haiderpur Badli Mor named lift 02 as unavailable and directed passengers to 01. The invented draft repeats 02. A number search finds 02 in the original. The editor needs to know **which job that number did in the sentence**.
 
 ![The source names lift 01 as the alternative. The edited list has 02, the affected lift.](copy-decision.png)

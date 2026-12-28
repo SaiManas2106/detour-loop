@@ -20,7 +20,11 @@ Run `python -B tools/replay.py` with Python 3.11+ and open `artifacts/Detour-Loo
 
 ## Can you spot the wrong lift?
 
-Open **Impact → Try a draft check**. In the [reported Delhi advisory](https://www.newdelhitimes.com/lift-no-02-at-haiderpur-badli-mor-metro-station-temporarily-unavailable/), 02 was unavailable and 01 was the alternative. The invented draft repeats a real number in the wrong role. Try flagging it, then check whether the next draft is correct. [See the decision](docs/copy-decision.png) · [Inspect first readings and the retest](docs/copy-decisions.md)
+In **Impact → Try a draft check**, select **Worcester**. The notice identifies lift 782 as unavailable and describes an alternative by location. A proposed bulletin tells readers to use 782. Flag it, then try **Quincy Adams**, where the copied number is correct. [See the decision](docs/outage-copy.png) · [Check the evidence](docs/feed-results.md)
+
+On 6,122 historical Boston alerts with the affected ID copied into an invented detour, the revised reader held every draft for review. The previous version deferred 1,252 of those decisions. Neither reader flagged any of 1,005 correctly copied lists covering 44 distinct descriptions. The large sample repeats familiar wording. [Six new feeds](docs/feed-results.md#six-additional-public-feeds) supplied 42 explicit lift outages and no numbered alternatives. They test false alarms only.
+
+For a second comparison, choose **Haiderpur Badli Mor**. In the [reported Delhi advisory](https://www.newdelhitimes.com/lift-no-02-at-haiderpur-badli-mor-metro-station-temporarily-unavailable/), 02 was unavailable and 01 was the alternative. The invented draft repeats a real number in the wrong role. Try flagging it, then check whether the next draft is correct. [See the decision](docs/copy-decision.png) · [Inspect first readings and the retest](docs/copy-decisions.md)
 
 On 36 scripted list checks from nine passages, the initial reader made 22 correct decisions. The revision made 36 on the same passages after repairs. Those 14 improvements resolved 12 deferrals and two unnecessary flags. The older 284 list checks stayed correct. Human outcomes and 95% precision at unseen transit operators remain unverified. Run `python -B app.py` to check a new notice against copied lift IDs on your computer.
 
