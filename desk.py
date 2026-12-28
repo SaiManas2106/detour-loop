@@ -26,6 +26,7 @@ STUDIES=('results','incidence','retrieval','live','bm25','south-station','new_sa
 
 def recorded_station_search():
     """Join saved predictions with reference keys only for the offline UI."""
+    from editor_leads import select
     rows = []
     for split in ("test", "dev"):
         name = f"wide-{split}"
@@ -40,8 +41,21 @@ def recorded_station_search():
             pool = [docs[h["id"]] for h in ranks[q["id"]]]
             if len({d["id"] for d in pool if d["station"] == q["station"]}) != 12:
                 raise ValueError("Incomplete station ranking")
+            rerun = select(q["query"], {d["id"]: d for d in pool}, ranks[q["id"]])
             rows.append(dict(**q, docs=pool, split=split, previous=score["previous"],
-                             selected=score["selected"], evidence=score["evidence"]))
+                             retest=[r["id"] for r in rerun],
+                             selected=score["selected"], evidence=score["evidence"], bm25=score["bm25"]))
+    if (DATA / "hold9-scores.json").exists():
+        all_docs = {d["id"]: d for d in read("wide-dev.json")["docs"] + read("wide-test.json")["docs"]}
+        scores = read("hold9-scores.json")["results"]
+        ranks = read("hold9-hits.json")["hits"]
+        for q, score in zip(read("hold9.json"), scores, strict=True):
+            pool = [all_docs[h["id"]] for h in ranks[q["id"]]]
+            if (q["id"] != score["id"] or q["expected"] != score["expected"]
+                    or len({d["id"] for d in pool if d["station"] == q["station"]}) != 12):
+                raise ValueError("Mismatched follow-up")
+            rows.append(dict(**q, docs=pool, split="follow", previous=score["first_filter"],
+                             selected=score["selected"], evidence=score["evidence"], bm25=score["bm25"]))
     return rows
 
 

@@ -50,11 +50,36 @@ const assert=require('node:assert/strict');
    assert.equal(await p.locator('#wideStation option').count(),4);
    assert.match(await p.locator('#wideScores').innerText(),/\/ 28 found/);
    assert.equal(await p.locator('#wideComparison').isVisible(),false);
-   // Visit all 72 recorded questions without copying their content into the test.
-   const checked=await p.evaluate(()=>{
+   await p.selectOption('#wideSplit','follow');
+   assert.equal(await p.locator('#wideStation option').count(),9);
+   assert.match(await p.locator('#wideScores').innerText(),/19 \/ 36 found/);
+   await p.locator('#wideCaseJump').click();
+   assert.equal(await p.locator('#wideQuery').inputValue(),'summitQ06');
+   assert.match(await p.locator('#widePrompt').innerText(),/Check closure wording/);
+   assert.match(await p.locator('.wideRerun').innerText(),/covered ramp/);
+   assert.doesNotMatch(await p.locator('.wideRerun').innerText(),/out of service/);
+   await p.locator('#wideSearch').evaluate(el=>el.scrollIntoView({block:'start'}));
+   if(p.viewportSize().width>=1200)await p.screenshot({path:path.join(dir,'station-inspection.png')});
+   await p.locator('#trialJump').click();
+   assert.equal(await p.locator('#trialQuery').evaluate(el=>el===document.activeElement),true);
+   if(p.viewportSize().width>=1200)await p.screenshot({path:path.join(dir,'station-edit.png')});
+   await p.locator('#trialDrafts').fill('Offsite lift closed.\nUse the ramp by Daffodil Road.\n<img src=x onerror=alert(1)>');
+   await p.locator('#trialQuery').fill('Daffodil');
+   await p.waitForFunction(()=>document.querySelector('#trialResults li')?.textContent.includes('Daffodil'));
+   assert.equal(await p.locator('#trialResults img').count(),0);
+   assert.equal(await p.locator('#trialResults li').count(),3);
+   await p.locator('#trialReset').click();
+   assert.equal(await p.locator('#trialResults li').count(),12);
+   await p.locator('#trialDrafts').fill('Temporary change.');
+   await p.locator('#wideNext').click();
+   assert.equal(await p.locator('#trialDrafts').inputValue().then(v=>v.includes('Temporary change.')),false);
+   // Visit all 117 recorded questions without copying their content into the test.
+   const expectedRanks=Object.fromEntries(['wide-dev','wide-test','hold9'].flatMap(name=>
+     require(`../data/${name}-scores.json`).results.map(row=>[row.id,row.bm25])));
+   const checked=await p.evaluate(expectedRanks=>{
      const ids=new Set();
      const change=(select,value)=>{select.value=value;select.dispatchEvent(new Event('change'))};
-     for(const key of ['dev','test']){
+     for(const key of ['dev','test','follow']){
        change($('#wideSplit'),key);
        for(const station of $('#wideStation').options){
          change($('#wideStation'),station.value);
@@ -65,13 +90,16 @@ const assert=require('node:assert/strict');
            $('#wideRanks').open=true;
            if(!$('.wideVerdict')||document.querySelectorAll('#wideRanks li').length!==12)throw Error('Incomplete replay');
            if(document.documentElement.scrollWidth>window.innerWidth)throw Error('Search overflow');
+           const local=Array.from(document.querySelectorAll('#trialResults li')).slice(0,2).map(li=>li.dataset.id);
+           const reference=expectedRanks[query.value];
+           if(!reference||local.join(',')!==reference.join(','))throw Error('Local rank mismatch '+query.value);
            ids.add(query.value);
          }
        }
      }
      return ids.size;
-   });
-   assert.equal(checked,72);
+   },expectedRanks);
+   assert.equal(checked,117);
    await p.locator('#earlierSearch').click();
    assert.equal(await p.locator('#searchCases').evaluate(el=>el===document.activeElement),true);
  }

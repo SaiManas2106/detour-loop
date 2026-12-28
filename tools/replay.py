@@ -101,8 +101,10 @@ def page():
     html=html.replace('Historical incident','Recorded Sprite run')
     html=html.replace('/mark.svg','data:image/svg+xml;base64,'+mark)
     html=html.replace('<link rel="stylesheet" href="/desk.css">',f'<style>{css}</style>')
+    trial=(folder/'draft_trial.css').read_text(encoding='utf-8')
+    html=html.replace('<link rel="stylesheet" href="/draft_trial.css">',f'<style>{trial}</style>')
     scripts='<script>globalThis.DetourRules='+json.dumps(desk.read('language.json')).replace('<',r'\u003c')+';</script>'
-    for name in ('inspect.js','desk.js','lab.js'):
+    for name in ('inspect.js','desk.js','draft_trial.js','lab.js'):
         html=html.replace(f'<script defer src="/{name}"></script>','')
         scripts+='<script>'+(folder/name).read_text(encoding='utf-8')+'</script>'
     html=html.replace('</body>',f'<script type="application/json" id="recording">{raw}</script>{scripts}</body>')

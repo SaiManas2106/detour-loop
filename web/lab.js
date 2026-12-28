@@ -431,17 +431,19 @@ function enableStudies(d){
 
 // Replay saved ranks in isolation. Labels only score the recorded suggestions.
 function stationReplay(rows){
-  const groups=['test','dev'].map(key=>{
+  const groups=['test','follow','dev'].map(key=>{
     const group=rows.filter(q=>q.split===key);
-    const title=key==='test'?'Held out':'Development';
+    const title=key==='test'?'New stations':key==='follow'?'New wording':'Development';
     return group.length?option(key,title+' · '+group.length+' questions'):'';
   });
   return `<section id="wideSearch" aria-label="Search at new stations">
     <div class="wideHeader"><h3>Which lines would you check?</h3>
       <label class="picker"><span class="upper">Test group</span><select id="wideSplit">${groups.join('')}</select></label>
     </div>
-    <p>Each question searches 12 fictional drafts at one station. Both filters use the same recorded Pinecone results. Suggestions never change a hold. <button class="link" id="earlierSearch">Jump to the earlier 145 questions ↓</button></p>
+    <p>Search 12 fictional drafts at one station. Pinecone ranks the lines. Two experimental filters try to narrow the list. Neither can change a hold. <button class="link" id="earlierSearch">Jump to the earlier 145 questions ↓</button></p>
     <div id="wideScores"></div>
+    <button id="wideCaseJump" class="link">Inspect the closed lift at Summit →</button>
+    <button id="trialJump" class="link">Try your own wording ↓</button>
     <div class="widePick">
       <label class="picker"><span class="upper">Station</span><select id="wideStation"></select></label>
       <label class="picker"><span class="upper">Question</span><select id="wideQuery"></select></label>
@@ -456,6 +458,7 @@ function stationReplay(rows){
       <div id="wideComparison" hidden></div>
       <details id="wideRanks"><summary class="more">All 12 lines in Pinecone order</summary><ol></ol></details>
     </div>
+    <div id="trialMount"></div>
   </section>`;
 }
 function enableStationReplay(rows){
@@ -483,29 +486,31 @@ function enableStationReplay(rows){
         <span>False leads on ${falseAlarms} / ${controls.length} unsupported queries</span>
       </div>`;
     });
-    const origin=split.value==='test'?'We froze the new filter before opening these stations.':'These stations helped us develop the new filter.';
+    const origin=split.value==='test'?'Original filter vs. station filter, frozen before seeing these five stations.':split.value==='follow'?'Station filter vs. revised filter on new questions about familiar drafts.':'Original vs. station filter on cases used for development.';
     $('#wideScores').innerHTML=`<div class="wideTotals">${metrics.join('')}</div>
       <p class="mini">${origin} Scores use AI labels. Unsupported questions have no relevant line.</p>`;
   }
   function showQuestion(q){
-    if(q.station!==active?.station){
+    if(q.station!==active?.station||q.split!==active?.split){
       place.value=q.station;
       const local=group.filter(row=>row.station===q.station);
       picker.innerHTML=local.map((row,i)=>option(row.id,(i+1)+' · '+row.query)).join('');
     }
     active=q;
     picker.value=q.id;
-    const suggestions=q.selected.map((id,i)=>`<li><b>${esc(id)}</b> ${esc(q.docs.find(doc=>doc.id===id).text)}
-      ${q.evidence[i]?.length?`<small>Shared concepts · ${esc(q.evidence[i].join(', '))}</small>`:''}</li>`);
+    const line=doc=>`<b>${esc(doc.id)}</b> ${esc(doc.text)}
+      ${/\b(closed|unavailable|out of service|under repair|out of order)\b/i.test(doc.text)?'<span class="reviewDiff">Check closure wording</span>':''}`;
     $('#widePrompt').innerHTML=`<div class="upper">Question ${group.indexOf(q)+1} of ${group.length} · ${esc(q.id)}</div>
-      <h4>${esc(q.query)}</h4><div class="upper">New filter · ${suggestions.length} suggested</div>
-      ${suggestions.length?`<ul>${suggestions.join('')}</ul>`:'<p>No suggestion. Inspect the original ranking below.</p>'}`;
+      <h4>${esc(q.query)}</h4><div class="upper">First two lines · recorded Pinecone search</div>
+      <ul>${q.docs.slice(0,2).map(doc=>`<li>${line(doc)}</li>`).join('')}</ul>
+      <p class="mini" id="wideRankNote">Rank shows text similarity. Either line can be unrelated or describe a closure.</p>`;
+    enableDraftTrial($('#trialMount'),q);
     comparison.hidden=true;
     comparison.innerHTML='';
     reveal.textContent='Compare with labels';
     reveal.setAttribute('aria-expanded','false');
     ranks.open=false;
-    ranks.querySelector('ol').innerHTML=q.docs.map(doc=>`<li><b>${esc(doc.id)}</b> ${esc(doc.text)}</li>`).join('');
+    ranks.querySelector('ol').innerHTML=q.docs.map(doc=>`<li>${line(doc)}</li>`).join('');
   }
   reveal.onclick=()=>{
     const q=active,open=comparison.hidden;
@@ -522,11 +527,15 @@ function enableStationReplay(rows){
       if(!tags.length&&!issue)return '';
       return `<li><b>${esc(doc.id)}</b> ${esc(doc.text)}
         <small>Rank ${i+1} · ${q.expected.includes(doc.id)?'Relevant':'Outside label'}
+          ${q.selected.includes(doc.id)?esc(' · Matched '+(q.evidence[q.selected.indexOf(doc.id)]||[]).join(', ')):''}
           ${issue?`<span class="reviewDiff">${issue} in new filter</span>`:''}
           ${tags.map(tag=>`<span>${tag}</span>`).join('')}</small></li>`;
     });
     comparison.innerHTML=`<div class="wideVerdict ${differs(q)?'reviewDiff':''}">
       <strong>New filter · ${result}</strong><div>${esc(labels)}</div></div>
+      ${q.retest?`<div class="wideRerun"><span class="upper">After changes · known example</span>
+      ${q.retest.length?q.retest.map(id=>`<div><b>${esc(id)}</b> ${esc(q.docs.find(d=>d.id===id).text)}</div>`).join(''):'No suggestion.'}</div>`:''}
+      ${q.selected.length?'':'<p class="mini">The new filter suggested no lines.</p>'}
       ${q.reason?`<p class="mini">${esc(q.reason)}</p>`:''}
       ${q.previous.length?'':'<p class="mini">The previous filter suggested no lines.</p>'}
       <ul>${compared.join('')}</ul>`;
@@ -548,6 +557,18 @@ function enableStationReplay(rows){
       const q=step(i);
       if(differs(q)){showQuestion(q);reveal.click();break}
     }
+  };
+  $('#wideCaseJump').onclick=()=>{
+    split.value='test';
+    loadGroup();
+    showQuestion(group.find(q=>q.id==='summitQ06'));
+    reveal.click();
+    reveal.focus();
+  };
+  $('#trialJump').onclick=()=>{
+    $('#draftTrial').open=true;
+    $('#trialQuery').focus();
+    $('#draftTrial').scrollIntoView({block:'start'});
   };
   split.onchange=loadGroup;
   place.onchange=()=>showQuestion(group.find(q=>q.station===place.value));
