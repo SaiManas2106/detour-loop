@@ -158,6 +158,37 @@ class GatewayTests(unittest.TestCase):
             gateway.search("Lewis", "maverick")
         self.assertNotIn("secret", str(error.exception))
 
+    @patch("pinecone_gateway.time.sleep")
+    def test_early_interruption_retries_one_read(self, pause):
+        self.client.request.side_effect = [ConnectionResetError("private"), None]
+        self.respond({"matches": [self.hit()]})
+        self.assertEqual(gateway.search("Lewis", "maverick")[0]["id"], "m1")
+        self.assertEqual(self.client.request.call_count, 2)
+        self.assertEqual(self.client.close.call_count, 2)
+        pause.assert_called_once_with(0.2)
+
+    @patch("pinecone_gateway.time.sleep")
+    def test_persistent_interruption_is_bounded_and_redacted(self, pause):
+        self.client.request.side_effect = ConnectionResetError("private")
+        with self.assertRaises(gateway.GatewayError) as error:
+            gateway.search("Lewis", "maverick")
+        self.assertNotIn("private", str(error.exception))
+        self.assertEqual(self.client.request.call_count, 2)
+        pause.assert_called_once()
+
+    @patch("pinecone_gateway.time.monotonic", side_effect=[0, 3])
+    def test_slow_interruption_does_not_repeat(self, _clock):
+        self.client.request.side_effect = ConnectionResetError("private")
+        with self.assertRaises(gateway.GatewayError):
+            gateway.search("Lewis", "maverick")
+        self.client.request.assert_called_once()
+
+    def test_write_interruption_never_repeats(self):
+        self.client.request.side_effect = ConnectionResetError("private")
+        with self.assertRaises(gateway.GatewayError):
+            gateway._request(gateway.DOCS + "/upsert", {"documents": []})
+        self.client.request.assert_called_once()
+
     def test_write_commands_need_explicit_confirmation(self):
         for action in ("create", "seed"):
             with self.assertRaises(SystemExit), contextlib.redirect_stderr(StringIO()):

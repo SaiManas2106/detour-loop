@@ -82,7 +82,8 @@ def main():
         for report in desk.batch(include_ranks=args.sprite):
             print(json.dumps(report))
             if args.sprite and report['connector'] in ('empty','unavailable'):
-                parser.error('Stop for connector verification. No usable search result.')
+                parser.error(f"Search {report['connector']} at {report['station']}. "
+                             "Stop for connector verification.")
             verified |= report['connector']=='connected'
         if args.sprite and not verified:
             parser.error('No fresh search was observed. Use verify for a live test.')

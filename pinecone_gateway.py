@@ -13,6 +13,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import time
 
 INDEX = "detour-loop-bulletins-v1"
 NAMESPACE = "bulletins"
@@ -26,6 +27,10 @@ DEPLOYMENT = {"deployment_type": "managed", "cloud": "aws", "region": "us-east-1
 
 class GatewayError(RuntimeError):
     """Sanitized failure. An unavailable search must never imply clearance."""
+
+
+class _InterruptedRead(GatewayError):
+    """An early transport interruption on a read-only document search."""
 
 
 class _Forbidden(GatewayError):
@@ -88,6 +93,10 @@ def _request(path: str, payload: dict | None = None) -> dict:
         if not isinstance(data, dict):
             raise GatewayError("Unexpected gateway response.")
         return data
+    except (ConnectionError, http.client.IncompleteRead):
+        if path == DOCS + "/search":
+            raise _InterruptedRead("Document search connection interrupted.") from None
+        raise GatewayError("Connector unavailable or invalid response.") from None
     except (OSError, http.client.HTTPException, ValueError, RecursionError):
         raise GatewayError("Connector unavailable or invalid response.") from None
     finally:
@@ -133,7 +142,16 @@ def search(query: str, station: str, limit: int = 8) -> list[dict]:
             or not isinstance(query, str) or not query.strip() or len(query) > 2048):
         raise GatewayError("Invalid search parameters.")
     drafts, source = _corpus()
-    return _rank_documents(query, station, limit, drafts, source, hybrid)
+    # Only retry a dropped connection on the original read-only search.
+    # Do not retry status codes, quota refusals, timeouts, invalid data or writes.
+    started = time.monotonic()
+    try:
+        return _rank_documents(query, station, limit, drafts, source, hybrid)
+    except _InterruptedRead:
+        if time.monotonic() - started > 1.0:
+            raise
+        time.sleep(0.2)
+        return _rank_documents(query, station, limit, drafts, source, hybrid)
 
 
 def _rank_documents(query, station, limit, drafts, source, hybrid):
