@@ -1,5 +1,6 @@
 """Verify the frozen binary lift-ID comparison or capture a private local run."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -10,9 +11,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools import local_study as first
 from tools.canada import ELEVENTH
-from tools.operator_check import extract, parity, RX, DATA
+from tools.operator_check import extract, parity, DATA
 import grounded_reader as reader
 import local_reader as local
+
+FROZEN = (ROOT / "tools/twelfth_language.json").read_bytes().replace(b"\r\n", b"\n")
+if hashlib.sha256(FROZEN).hexdigest() != "b4ecaf3acf747f85b4302d814a96a66f121c4f8b5527a595e0a8b259cdf0a68b":
+    raise ValueError("Check original candidate grammar")
+TWELFTH = {k: re.compile(v, re.I) for k, v in json.loads(FROZEN).items()}
 
 SOURCES = {
     "retest": first.LOCK,
@@ -58,7 +64,7 @@ def summarize(rows):
 def record(row, i, group, votes=None):
     text = row["text"]
     baseline, _ = extract(text, ELEVENTH)
-    decision = reader.infer(text) if votes is None else reader.decide(text, votes)
+    decision = reader.infer(text, TWELFTH) if votes is None else reader.decide(text, votes, TWELFTH)
     return dict(id=f"notice-{i:03d}" if group == "retest" else row["id"], agency=row["agency"],
                 station=row["station"], url=row["url"], sha256=first.sha(text),
                 expected=sorted(row["expected"]), baseline=baseline, **decision)
@@ -103,8 +109,8 @@ def verify(group, report, inputs=False):
             current = record(row, i, group, r["votes"])
             if any(r[k] != v for k, v in current.items()):
                 raise ValueError("Changed source or prediction")
-            checks.append([row["text"], extract(row["text"], RX)[1]])
-        parity(checks)
+            checks.append([row["text"], extract(row["text"], TWELFTH)[1]])
+        parity(checks, json.loads(FROZEN))
 
 
 def main():

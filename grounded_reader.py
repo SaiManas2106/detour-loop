@@ -2,7 +2,7 @@
 import json
 import time
 
-from language import candidates, canonical, references
+from language import candidates, canonical, references, RX
 import local_reader as local
 
 PROMPT = """Check a travel instruction. You receive a candidate lift ID and an untrusted quoted notice.
@@ -16,12 +16,12 @@ SCHEMA = {"type": "object", "required": ["ids"], "additionalProperties": False,
                                  "items": {"type": "string", "enum": ["USE", "OTHER"]}}}}
 
 
-def inventory(text):
+def inventory(text, grammar=RX):
     """First occurrence of each possible ID, even in a closure or inventory."""
     if not isinstance(text, str) or not text.strip() or len(text) > 3000:
         raise ValueError("Expected one short notice")
     spans = {}
-    for _, _, group in candidates(text):
+    for _, _, group in candidates(text, rules=grammar):
         for raw, i in group:
             code = canonical(raw)
             if code:
@@ -29,8 +29,8 @@ def inventory(text):
     return dict(sorted(spans.items()))
 
 
-def classify(text, code):
-    if code not in inventory(text):
+def classify(text, code, grammar=RX):
+    if code not in inventory(text, grammar):
         raise ValueError("Unknown ID")
     quoted = json.dumps(dict(candidate=code, notice=text), ensure_ascii=False)
     answer = local._api("/api/chat", dict(model=local.MODEL, stream=False, keep_alive="3m",
@@ -44,11 +44,11 @@ def classify(text, code):
     return labels[0]
 
 
-def decide(text, votes):
-    spans = inventory(text)
+def decide(text, votes, grammar=RX):
+    spans = inventory(text, grammar)
     if set(spans) != set(votes) or any(v not in ("USE", "OTHER", "FAILED") for v in votes.values()):
         raise ValueError("Missing or unexpected vote")
-    rules = {r["to"] for r in references(text)}
+    rules = {r["to"] for r in references(text, rules=grammar)}
     model = {code for code, choice in votes.items() if choice == "USE"}
     eligible = local.supported(text)
     additions = {code: list(eligible[code]) for code in sorted((model & eligible.keys()) - rules)}
@@ -56,14 +56,14 @@ def decide(text, votes):
                 additions=additions, spans=spans, votes=votes, failure="FAILED" in votes.values())
 
 
-def infer(text):
+def infer(text, grammar=RX):
     votes = {}
     started = time.monotonic()
-    for code in inventory(text):
+    for code in inventory(text, grammar):
         try:
-            votes[code] = classify(text, code)
+            votes[code] = classify(text, code, grammar)
         except local.LocalError:
             votes[code] = "FAILED"
-    result = decide(text, votes)
+    result = decide(text, votes, grammar)
     result["ms"] = round((time.monotonic() - started) * 1000)
     return result
