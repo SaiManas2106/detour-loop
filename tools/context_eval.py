@@ -112,8 +112,6 @@ def main():
     if args.first and not args.captures:
         parser.error("Captures required to record a first reading")
     for name in ["context-development","context-transfer"]:
-        if not (DATA / (name+".json")).exists():
-            continue
         out = DATA / (name+"-scores.json")
         if args.first and name.endswith(args.first):
             rows = source_check(name)
@@ -126,6 +124,12 @@ def main():
         if saved["metrics"] != validate(name, saved["rows"]):
             raise ValueError("Recorded totals changed")
         print(name, saved["metrics"]["descriptive"], [r["id"] for r in saved["metrics"]["errors"]])
+    # Keep controls and third-party copies separate from operator-issued outages.
+    labels = read("context-transfer")
+    transfer = read("context-transfer-scores")["rows"]
+    for group in sorted({(x["agency"], x["kind"]) for x in labels}):
+        rows = [r for x,r in zip(labels,transfer,strict=True) if (x["agency"],x["kind"]) == group]
+        print(*group, len(rows), report(rows)["context"])
     if args.captures:
         from tools.map_study import sources
         original = [row for group in sources() for row in group]

@@ -123,6 +123,8 @@ def main():
         ("Pinecone selector", [*PYTHON, "tools/lookup_eval.py"]),
         ("Pinecone confirmation", [*PYTHON, "tools/lookup_eval.py", "--final"]),
         ("direct warnings", [*PYTHON, "tools/warning_check.py"]),
+        ("context weights", [*PYTHON, "tools/train_context.py"]),
+        ("transfer and known cases", [*PYTHON, "tools/context_eval.py"]),
         ("updated recommendations", [*PYTHON, "tools/update_readings.py"]),
         ("boundary timing", [*PYTHON, "tools/revision_audit.py"]),
         ("hourly workload", [*PYTHON, "tools/workload.py"]),

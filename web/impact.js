@@ -18,7 +18,35 @@
     <div class="iStrip" aria-hidden="true">${parts.map(([n,cls])=>`<i class="${cls}"></i>`.repeat(n)).join('')}${'<i></i>'.repeat(total-score.tp-score.fp-score.fn)}</div>
     <div class="iKey">${parts.map(([n,cls,name])=>`<span class="${cls}">${n} ${name}</span>`).join('')}</div></div>`;
  }
+ function showArchive(sample){
+   const byId=new Map(sample.notices.map(r=>[r.id,r]));
+   const flagged=sample.pairs.filter(p=>p.reason==='conflicts');
+   const crosses=sample.pairs.filter(p=>p.reason==='station').length;
+   const reasons={station:'Different stations',agency:'Different operators',possible:'End date unknown',unconfirmed:'Overlap unconfirmed',conflicts:'Verify before reuse'};
+   const day=iso=>new Date(iso+'T00:00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short'});
+   const windowText=r=>r.start&&r.end?day(r.start)+' – '+day(r.end):r.start?'From '+day(r.start)+' · end approximate':'Dates unspecified';
+   const render=()=>{
+      const list=$('#allNumbers').checked?sample.pairs:flagged;
+      $('#pairCount').textContent=list.length+' of '+sample.pairs.length+' number matches shown';
+      $('#pairList').innerHTML=list.map(p=>{
+         const a=byId.get(p.source),b=byId.get(p.target);
+         return `<li class="${p.reason==='conflicts'?'checkPair':''}">
+          <div><small>${esc(a.station)} · lift ${esc(a.lift)} notice</small><strong>Recommends lift ${esc(b.lift)}</strong><small>${windowText(a)}</small></div>
+          <div><small>${esc(b.station)} · outage notice</small><strong>Lift ${esc(b.lift)} listed out</strong><small>${windowText(b)}</small></div>
+          <b>${esc(reasons[p.reason])}</b></li>`;
+      }).join('');
+   };
+   $('#pairSummary').textContent=sample.pairs.length+' number matches, '+flagged.length+' pair to verify';
+   $('#pairWhy').textContent=crosses+' matches linked different stations. At Westfalenhallen, the two date ranges include '+day(sample.day)+'. Ask the operator to confirm the detour before copying it into a bulletin.';
+   $('#allNumbers').onchange=render;
+   $('#archiveJump').onclick=()=>{
+      $('#pairSummary').focus({preventScroll:true});
+      $('#archiveProof').scrollIntoView({block:'center'});
+   };
+   render();
+ }
  function show(studies,chosen){
+   const {Boston:boston,"New York":ny}=studies.reader_retests;
    const data=studies.impact;
    const byId=new Map(studies.bulletins.map(line=>[line.id,line]));
    const total=data.methods.all.lines;
@@ -35,7 +63,8 @@
    panel.innerHTML=`<div class="iIntro"><div>
      <div class="upper">Editorial workload · ${data.cases.length} stations</div>
      <h1 id="impactTitle" tabindex="-1">Which lines need a second look?</h1>
-     <p>Compare the first review list against the same ${total} sample sentences. Then check exactly what each method missed.</p></div>
+     <p>Compare the first review list against the same ${total} sample sentences. Then check exactly what each method missed.</p>
+     <button id="archiveJump" class="link">See a real example from Dortmund →</button></div>
      <label class="picker"><span class="upper">Review method</span><select id="queueMethod">${Object.entries(methods).map(([k,[v]])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
    </div>
    <div class="iGrid"><div>
@@ -56,6 +85,15 @@
     <ul id="queueLines"></ul>
     <button class="link" id="queueGo">Open this incident →</button>
    </section></div>
+   <section id="archiveProof" aria-labelledby="pairSummary">
+    <div class="upper">Dortmund · archived wording · June 2026</div>
+    <h2 tabindex="-1" id="pairSummary"></h2>
+    <p id="pairWhy"></p>
+    <label><input id="allNumbers" type="checkbox"> Include matches from other stations</label>
+    <ul id="pairList"></ul>
+    <span class="mini" id="pairCount" role="status"></span>
+    <p class="mini">Four notices from a third-party archive. The local reader extracted the suggested IDs. We entered stations, affected IDs and dates by hand. This comparison checks the text only. We cannot verify simultaneous publication or actual lift status.</p>
+   </section>
    <section class="iMeasures"><h2>What changed in testing?</h2>
    <div class="iCards">
     <article><span class="upper">Unnecessary flags</span><strong>${score.number.fp} → ${score.review.fp}</strong>
@@ -80,6 +118,11 @@
     <div id="versions" role="status"></div>
     <p class="mini">The IDs show what the text recommends. A missing ID cannot establish that the earlier lift reopened or that no other route exists. Labels were AI-assisted. Of ${revision.versions.n} versions, ${revision.prior_text_count} repeated earlier text. Just ${revision.distinct_unmatched.notice.correct} correct links remained after removing known and duplicate wording.</p>
    </details>
+   <details class="iMethod" id="readerRetests"><summary>Did the local reader miss fewer lift IDs?</summary>
+    <p>On ${boston.cases} familiar Boston notices, extra IDs dropped from ${boston.notice.extra} to ${boston.context.extra}. Both versions found all ${boston.context.correct} correct references. The remaining extra ID also appears as unavailable, so the reader flags it for review.</p>
+    <p>On ${ny.cases} familiar New York directions, missed IDs fell from ${ny.notice.missed} to ${ny.context.missed}. The reader kept the printed 231X where the inventory expected EL231X. Verify the station record before adding a prefix.</p>
+    <p class="mini">These are retests. Both readers also found the two alternatives in the new Dortmund sample. Two IDs from one archive cannot establish accuracy across agencies.</p>
+   </details>
    <details class="iMethod" id="methodLimits"><summary>How to interpret these numbers</summary>
    <p>In a separate 2022 timing audit we compared the app with an independent SQL query at ${fmt(changes.points)} instants for 1,804 alert IDs. The state and source version agreed at every check, including when later revisions were withheld. Four ambiguous IDs were excluded. The audit checks timing only.</p>
    <p>Five historical situations, 22 invented lines. A positive means an editor should inspect that sentence. Search results alone never authorize a hold. The original top two occupied slots already covered by place or lift matches at Maverick and Assembly.</p>
@@ -87,6 +130,7 @@
    ${count?`<p>In six paired runs, median engine time went from ${elapsed(run.full_ms)} s to ${elapsed(run.cached_ms)} s on one laptop. Only text parsing was reused. The time windows and conflicts were always checked again. This excludes loading the archive, human work and network activity.</p>`:''}
    <p>Data provided by MassDOT. No claim of agency adoption, accessible routes, passenger impact or financial savings. Reproduce in the repository with <code>python -B tools/impact.py</code> and <code>python -B tools/workload.py</code> for the recorded totals.</p>
    </details></section>`;
+   showArchive(studies.archive_example);
    $('#queueStation').value=who.station;
    const update=()=>{
      const key=$('#queueMethod').value;
@@ -165,12 +209,14 @@
        at=b;
     }
     const warnings=output.marks.filter(m=>m.role==='warning').map(m=>m.id);
-    const title=output.conflicts.length?'Check the same lift in both fields':output.suggested.length?'Check the suggested IDs':'No recommendation identified';
+    const described=output.marks.some(m=>m.role==='location');
+    const title=output.conflicts.length?'Check the same lift in both fields':output.suggested.length?'Check the suggested IDs':described?'A lift is described without an ID':'No recommendation identified';
     const result=$('#noticeResult');
     result.innerHTML=`<h2>${title}</h2><p class="original">${html}${esc(chars.slice(at).join(''))}</p>
       ${output.conflicts.length?`<p><b>Affected and suggested</b> · ${esc(output.conflicts.join(', '))}. Hold for verification.</p>`:''}
+      ${described?'<p><b>Check which lift this means.</b> The highlighted description needs a station record or confirmation from the operator.</p>':''}
       ${warnings.length?`<p><b>Explicit warnings</b> · ${esc(warnings.join(', '))}</p>`:''}
-      <p><b>Suggested by the text</b> · ${esc(output.suggested.join(', ')||'None detected')}</p>
+      <p><b>${described?'Suggested IDs':'Suggested by the text'}</b> · ${esc(output.suggested.join(', ')||'None detected')}</p>
       <p class="mini">Check the wording and current conditions. This reading never changes a decision or confirms that a lift works.</p>`;
  };
  panel.ontoggle=async()=>{
