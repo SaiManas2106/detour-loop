@@ -1,0 +1,71 @@
+{
+  "model_commit": "6d8e35575ddcb1518992af94fe76f1eed02cde5a",
+  "files": {
+    "transport": {
+      "rows": "8a9620936e615465809192e32b53e5f4b6c06034db3059f365b309dc6c62f040",
+      "blind": "7c978d18aa0777cb81f5de58c73c909ace661b61c4a9c5fcd583880d92efc86f",
+      "second": "7c6f367b34f018c51bb1c4f9c09adc1094120a6d0fb6eb9097687a384c72608f",
+      "protocol": "fad9e883746568413d47afb1ff9341b762f6a7d350e15885be05197598a61efb"
+    },
+    "us": {
+      "rows": "3e1fe407fe68a5161271859c2eeae032358b95d12ef1003d036ade20ae7949e7",
+      "blind": "475b0eae41aae1f80dc0212c15616d39e51dcbcd1224bdf8faaac069ef52d257",
+      "second": "5d6110010f1bb3d1122643de7e711e7a1678ebb9b4b9d8a36fd36ed31fb4950f",
+      "protocol": "24271c07a4a42a5635f5d3f9d54d24e57210798eec723f22e6b7e2bc79a1c47f"
+    },
+    "world": {
+      "rows": "edc83990678ae87c37d7befef461df37d0f4b1ee4e7a6df77f28f83ae1cfa7f7",
+      "blind": "d8d22598cd48ff17f824e95ed6045863725fe595a292cc73ad314d40711aa6fb",
+      "second": "29b660d4e5c7db3c3dfb841b420bca5be38cd0b87a82aa1097d29eb131c3ffbc",
+      "protocol": "f41122a97731385c2f97b04fbe589e087201f2f83693fee20c5fb973f36acc5d"
+    }
+  },
+  "resolved": {
+    "world12-001": [
+      "1-3"
+    ],
+    "world12-008": [
+      "1 to 4"
+    ],
+    "world12-009": [
+      "1 to 4"
+    ],
+    "world12-010": [
+      "1 \u2013 4"
+    ]
+  },
+  "alternate": {
+    "world12-001": [
+      "1",
+      "2",
+      "3"
+    ],
+    "world12-008": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "world12-009": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "world12-010": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ]
+  },
+  "basis": "Keep literal groups as written per existing ID policy. Show the other reading expanding the four ranges to individual cars separately.",
+  "scope": {
+    "world12-006": "Blocked corridor",
+    "transport12-005": "Bridge and access interruption"
+  },
+  "facilities": [
+    "transport12-003",
+    "transport12-004"
+  ]
+}
