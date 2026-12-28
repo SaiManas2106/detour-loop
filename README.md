@@ -14,9 +14,15 @@ Run `python -B tools/replay.py` with Python 3.11+ and open `artifacts/Detour-Loo
 
 1. **Review desk.** Open the two Maverick sources at 05:05. Hold two specific instructions, check an ambiguous third line and leave the fare information alone. Advance to 08:00 and then 10:15. An estimate expiring proves nothing about service. Only the later update supplies shuttle wording.
 2. **Impact.** Switch from **Revised shortlist** to **Original top two**. See the overlooked courtyard sentence. Change the station to Assembly or count only explicit directions and watch the results change.
-3. **Test notices.** Change “use” to “do not use” to break a loop. Open **Inspect one notice with the local AI** for twelve saved examples. Run `python app.py` locally to check fresh text on your computer.
+3. **Test notices.** Change “use” to “do not use” to break a loop. Open **Inspect one notice with the local AI** for fifteen saved examples. Run `python app.py` locally to check fresh text on your computer.
 
 ![Two archived directions pointing back to each other, with two draft holds and a separate wording check](docs/review-desk.png)
+
+## When every number matches and the draft still needs review
+
+In **Test notices → Inspect one notice with the local AI**, choose **Two directions, staff required**. The first lift is shared. The next lift depends on where the passenger is going. A flat list loses that distinction and the assistance requirement. The editor sees both sequences and a link to the original conditions.
+
+[Four Genoa notices](docs/unnumbered-results.md) exposed 12 missed recommendations on the first attempt at a new metro operator. The repair recovered all 12 on the same articles and held both restricted cases even with matching IDs. The 95% independent precision and preserved recall goal remains open. [Check the local reader](access_reader.py) with `python -B tools/read_outage.py --model copy` and a notice on standard input.
 
 ## Can you spot the wrong lift?
 
@@ -42,7 +48,7 @@ The [location transfer tests](docs/role-results.md#what-happened-on-new-data) in
 
 Open **Impact → See a real example from Dortmund**. An archived notice sent readers to lift 2. A second listed that lift as unavailable during overlapping dates. Of four possible matches by number, three involved a different station. **One pair needed verification before the editor reused the wording.** [Inspect all four matches](docs/station-comparison.png) · [Check the dates, sources and limitations](docs/context-results.md)
 
-The local reader retained every previously correct ID in paired tests. On familiar Boston notices it reduced extra IDs from three to one. On familiar New York directions it reduced misses from six to one. Both readers found both alternatives in the new third-party archive. The new operator-issued lift notices contained no numbered alternatives. [See those earlier results](docs/context-results.md#what-happened-on-previously-unseen-passages).
+The local reader retained every previously correct ID in paired tests. On familiar Boston notices it reduced extra IDs from three to one. On familiar New York directions it reduced misses from six to one. Both readers found both alternatives in the new third-party archive. In that earlier study, the operator-issued lift notices contained no numbered alternatives. [See those earlier results](docs/context-results.md#what-happened-on-previously-unseen-passages).
 
 ## Why keep checking after the first review?
 
@@ -96,7 +102,7 @@ Run `python -B tools/replay.py` and open `artifacts/Detour-Loop.html`. Choose **
 
 ## What happened outside Boston?
 
-**[Transit operator results](docs/transit-results.md)** · First readings across 36 operator-issued elevator interruptions found 22 correct references with two extra and none missed. Precision was 91.7%. All positive cases came from one operator. A later model fixed both extras on retest. [Try the local conflict warning](docs/transit-results.md#what-changed-for-a-reviewer) or [audit each result](data/map-results.json).
+**[Earlier transit operator results](docs/transit-results.md)** · First readings across 36 operator-issued elevator interruptions found 22 correct references with two extra and none missed. Precision was 91.7%. All positive cases came from one operator. A later model fixed both extras on retest. [Try the local conflict warning](docs/transit-results.md#what-changed-for-a-reviewer) or [audit each result](data/map-results.json).
 
 **[Earlier standalone results](docs/agency-transfer.md)** · The offline layout reader recovered all five named alternatives across five outage or restricted-access notices from four new publishers. The original model also found all five and incorrectly recommended one broken elevator. Only two notices named substitutes. No 95% population claim or automatic use. Two further checks used the familiar Milan format. [See the results and earlier failures](docs/agency-transfer.md#what-went-wrong-in-earlier-tests) or [try it locally](docs/agency-transfer.md#run-locally).
 

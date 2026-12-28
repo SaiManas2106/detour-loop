@@ -77,6 +77,36 @@ def summary(rows,readings):
     return out
 
 
+def stress(rows,folder):
+    """Change names and all standalone single digits, including confusable platform numbers."""
+    from itertools import permutations
+    weights=revised.load()
+    tested=0
+    for i,y in enumerate(rows):
+        if y["group"]!="operator-outage":
+            continue
+        text=article((folder/f"amt26-{i}.html").read_bytes())
+        if hashlib.sha256(text.encode()).hexdigest()!=y["sha256"]:
+            raise ValueError("Check original article for "+y["id"])
+        masked=re.sub(r"\b(?:Brignole|Brin|Dinegro|AMT)\b",lambda m:{
+            "Brignole":"Valle","Brin":"Parco","Dinegro":"Porto","AMT":"Operatore"
+        }[m[0]],text)
+        for perm in permutations(("08","17","503","68")):
+            table=dict(zip("1234",perm,strict=True))
+            variant=re.sub(r"(?<!\d)[1-4](?!\d)",lambda m:table[m[0]],masked)
+            result=revised.predict(variant,weights)
+            path=[(variant.count("\n",0,p["span"][0]),p["ids"]) for p in result["paths"]]
+            expected=[(p["line"],[table[j] for j in p["ids"]]) for p in y["paths"]]
+            if (path!=expected or result["model"]!=sorted(table[j] for j in y["expected"])
+                    or result["assisted"]!=sorted(table[j] for j in y["assisted"])
+                    or {m["id"] for m in result["affected"]}!={table[j] for j in y["affected"]}
+                    or any(variant[a:b]!=key for key,(a,b) in result["evidence"].items())
+                    or (y["assisted"] and not revised.compare(result,result["model"])["hold"])):
+                raise ValueError("Changed roles or evidence after renumbering "+y["id"])
+            tested+=1
+    return tested
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--captures",type=Path)
@@ -90,6 +120,7 @@ def main():
     if args.current:
         print("Earlier unchanged readings",status_audit.regression(bool(args.captures),revised))
         if args.captures:
+            print("Renumbered and renamed controls",stress(rows,args.captures))
             other=role_audit.read("direction-parking")
             earlier=direction_retest.reread(unnumbered.audit()[1],other,args.captures,revised)
             if earlier!=role_audit.read("direction-retest"):

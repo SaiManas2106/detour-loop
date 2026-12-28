@@ -4,6 +4,8 @@
 
 [Follow-up with Hamburg controls and a separate Dortmund archive](context-results.md) · [Protocol](transit-plan.md) · [First predictions](../data/transit-results.json) · [Field comparison](../data/bulletin-results.json) · [Final audit](../data/map-results.json)
 
+**29 December follow-up.** [Four Genoa notices](unnumbered-results.md) add a second operator with explicit alternatives. The first attempt missed all 12 links. The repaired reader recovered them on the same articles. These results remain separate from this earlier study.
+
 ## What changed for a reviewer
 
 A [TCL Line A notice](https://www.tcl.fr/disruptions/accessibilite?date=4919122026&line=line%3ASYTNEX%3AA) identified elevator 211 as affected, then named 211 in its detour. The local reader returns a hold for review and highlights both positions. Three notices had that pattern, with IDs 211, 213 and 844. It is a conflict in the published text. The application cannot infer what the passenger encountered. The page changes over time.
