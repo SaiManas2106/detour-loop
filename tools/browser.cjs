@@ -106,6 +106,29 @@ const assert=require('node:assert/strict');
  async function tryLab(mobile=false){
    await p.locator('#labTab').click();
    await p.waitForSelector('#labForms .labRow');
+   await p.locator('#noticeCheck summary').click();
+   await p.waitForSelector('#noticeChoice');
+   await p.selectOption('#noticeChoice','0');
+   assert.match(await p.innerText('#noticeResult'),/Affected and suggested/);
+   assert.equal(await p.locator('#noticeResult mark').count(),2);
+   await p.selectOption('#noticeChoice','1');
+   assert.equal(await p.locator('#noticeResult .warning').count(),2);
+   assert.match(await p.innerText('#noticeResult'),/Suggested by the text · 3/);
+   if(p.url().startsWith('file:')){
+     assert.equal(await p.locator('#noticeText').count(),0);
+   }else{
+     await p.fill('#noticeText','🚇 Detour: Do not use elevator 53. Use lift 8. <img src=x>');
+     assert.match(await p.innerText('#noticeResult'),/edited wording/);
+     await p.locator('#noticeRead').click();
+     await p.waitForSelector('#noticeResult .warning');
+     assert.equal(await p.innerText('#noticeResult .suggested'),'8');
+     assert.equal(await p.innerText('#noticeResult .warning'),'53');
+     assert.equal(await p.locator('#noticeResult img').count(),0);
+   }
+   await p.selectOption('#noticeChoice','4');
+   assert.equal(await p.locator('#noticeResult .suggested').count(),3);
+   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),p.viewportSize().width);
+   await p.locator('#noticeCheck summary').click();
    await p.selectOption('#labCases','demo0');
    await p.locator('#resetLab').click();
    assert.equal(await p.locator('#labCases option').count()>=77,true);
@@ -258,6 +281,41 @@ const assert=require('node:assert/strict');
    assert.match(await p.locator('#verdict').innerText(),/0 bounded · 0 to verify/);
    await p.locator('#reviewTab').click();
  }
+ async function verifyImpact(){
+   await p.locator('#compareQueue').click();
+   await p.waitForSelector('#queueSummary');
+   assert.match(await p.innerText('#queueSummary'),/10 fewer lines[\s\S]*12 of 12/);
+   assert.equal(await p.locator('#queueLines li').count(),6);
+   assert.equal(await p.locator('#queueLines li.needed').count(),3);
+   await p.selectOption('#queueMethod','previous');
+   assert.match(await p.innerText('#queueSummary'),/10 of 12/);
+   assert.match(await p.innerText('#queueLines .miss'),/courtyard lift/);
+   await p.selectOption('#queueStation','assembly');
+   assert.match(await p.innerText('#queueLines .miss'),/paid lobby/);
+   await p.locator('#strictReview').check();
+   assert.match(await p.innerText('#queueSummary'),/9 of 9/);
+   await p.selectOption('#queueMethod','revised');
+   assert.equal(await p.locator('#queueLines li.extra').count(),1);
+   await p.locator('#strictReview').uncheck();
+   await p.selectOption('#queueStation','maverick');
+   for(const method of ['number','words','place','all','simple','three','revised']){
+      await p.selectOption('#queueMethod',method);
+      assert.equal(await p.locator('.iStrip i').count(),44);
+      assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),p.viewportSize().width);
+   }
+   await p.locator('.iMethod summary').click();
+   assert.match(await p.innerText('.iMethod'),/six paired runs/);
+   await p.locator('.iMethod summary').click();
+   await shot('impact-'+p.viewportSize().width);
+   await p.locator('#queueGo').click();await loaded();
+   assert.equal(await p.inputValue('#cases'),'maverick');
+   if(p.url().startsWith('file:')){
+     assert.match(await p.innerText('#drafts .secondLook'),/courtyard lift/);
+     assert.equal(await p.locator('#drafts .hold').count(),2);
+     await p.locator('#drafts .secondLook summary').click();
+     assert.match(await p.innerText('#drafts .secondLook'),/No hold was added/);
+   }
+ }
  async function tour(){
    await p.locator('#help').click();
    assert.equal(await p.locator('#guide').isVisible(),true);
@@ -271,7 +329,7 @@ const assert=require('node:assert/strict');
    assert.match(await p.locator('#headline').innerText(),/circular detour/);
    assert.equal(await p.locator('#drafts .unchanged:visible').count(),0);
    await p.locator('#showOther').click();
-   assert.equal(await p.locator('#drafts .unchanged:visible').count(),4);
+   assert.equal(await p.locator('#drafts .unchanged:visible').count(),p.url().startsWith('file:')?3:4);
    await p.locator('#showOther').click();
    await p.locator('#help').click();
    await p.evaluate(()=>{
@@ -284,7 +342,7 @@ const assert=require('node:assert/strict');
    await p.waitForSelector('#breakCycle');await p.locator('#reviewTab').click();
    await p.evaluate(()=>window.scrollTo(0,0));
  }
- await shot('desk');await tour();
+ await shot('desk');await verifyImpact();await tour();
  await tryLab();
  await p.locator('#copyToLab').click();
  assert.match(await p.locator('#verdict').innerText(),/965 → 966 → 965/);
@@ -330,7 +388,7 @@ const assert=require('node:assert/strict');
    assert.equal(await p.locator('#edit').isVisible(),false);
    assert.equal(await p.locator('#check').isVisible(),false);
    assert.equal(await p.locator('#mode').innerText(),'Replay · Pinecone');
-   await shot('portable-mobile');await tour();
+   await shot('portable-mobile');await verifyImpact();await tour();
    for(const width of [320,375,430,768,820,960,1024,1280,1536]){
      await p.setViewportSize({width,height:890});
      assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);
@@ -342,7 +400,7 @@ const assert=require('node:assert/strict');
    await p.setViewportSize({width:390,height:844});
    await tryLab(true);
    await p.setViewportSize({width:1366,height:940});
-   await shot('portable');
+   await shot('portable');await verifyImpact();
    await p.locator('#prev').click();await loaded();
    assert.match(await p.locator('#drafts .candidate').innerText(),/courtyard lift/);
    await p.locator('#drafts .candidate summary').click();

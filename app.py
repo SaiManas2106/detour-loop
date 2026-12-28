@@ -9,6 +9,7 @@ from engine import CASES
 
 ASSETS={'/':('index.html','text/html'),'/desk.css':('desk.css','text/css'),
         '/draft_trial.js':('draft_trial.js','text/javascript'),'/draft_trial.css':('draft_trial.css','text/css'),
+        '/impact.js':('impact.js','text/javascript'),'/impact.css':('impact.css','text/css'),
         '/inspect.js':('inspect.js','text/javascript'),'/lab.js':('lab.js','text/javascript'),
         '/desk.js':('desk.js','text/javascript'),'/mark.svg':('mark.svg','image/svg+xml')}
 
@@ -47,7 +48,10 @@ class Handler(BaseHTTPRequestHandler):
         return self.send({'error':'Not found'},code=404)
 
     def do_POST(self):
-        if self.path!='/api/review':
+        local_notice = (self.path == '/api/notice' and self.server.server_address[0] == '127.0.0.1'
+                        and self.headers.get("Host") in (f"127.0.0.1:{self.server.server_port}",
+                                                        f"localhost:{self.server.server_port}"))
+        if self.path!='/api/review' and not local_notice:
             return self.send({'error':'Not found'},code=404)
         origin=self.headers.get('Origin')
         if origin and urlsplit(origin).netloc!=self.headers.get('Host'):
@@ -60,6 +64,11 @@ class Handler(BaseHTTPRequestHandler):
             data=json.loads(self.rfile.read(n))
             if not isinstance(data,dict) or not isinstance(data.get('decision',{}),dict):
                 raise ValueError()
+            if local_notice:
+                from notice_demo import inspect
+                if set(data) != {"text"}:
+                    raise ValueError()
+                return self.send(inspect(data["text"]))
             state=self.server.desk.run(**data)
         except (ValueError,TypeError,KeyError,RecursionError):
             return self.send({'error':'Invalid or stale review. Reload the selected event.'},code=400)

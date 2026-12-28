@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import desk
 import engine
+from review_value import additional
 from tools import retrieve
 
 def check(ok, reason):
@@ -82,6 +83,8 @@ def observations(trace):
             state.update(title=title,why=why,station=station,step=i,version=version,events=history.copy(),
                          drafts=annotated,connector=row['connector'],method='hybrid' if hits else '',
                          checked=False,recorded=True,recordedOn='2026-12-28')
+            # Preserve the recorded action set and version. Report later policy separately.
+            state["additional_review"] = additional(state, annotated)
             results[station].append(state)
     return results
 
@@ -103,8 +106,10 @@ def page():
     html=html.replace('<link rel="stylesheet" href="/desk.css">',f'<style>{css}</style>')
     trial=(folder/'draft_trial.css').read_text(encoding='utf-8')
     html=html.replace('<link rel="stylesheet" href="/draft_trial.css">',f'<style>{trial}</style>')
+    impact=(folder/'impact.css').read_text(encoding='utf-8')
+    html=html.replace('<link rel="stylesheet" href="/impact.css">',f'<style>{impact}</style>')
     scripts='<script>globalThis.DetourRules='+json.dumps(desk.read('language.json')).replace('<',r'\u003c')+';</script>'
-    for name in ('inspect.js','desk.js','draft_trial.js','lab.js'):
+    for name in ('inspect.js','desk.js','draft_trial.js','lab.js','impact.js'):
         html=html.replace(f'<script defer src="/{name}"></script>','')
         scripts+='<script>'+(folder/name).read_text(encoding='utf-8')+'</script>'
     html=html.replace('</body>',f'<script type="application/json" id="recording">{raw}</script>{scripts}</body>')

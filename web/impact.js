@@ -1,0 +1,171 @@
+'use strict';
+(() => {
+ const panel=$('#impact');
+ const fmt=n=>n.toLocaleString('en-US');
+ const methods={
+   revised:['Revised shortlist','Keep the first two hits. If both already matched by number or place, look for one more unnumbered lift description during a conflict.'],
+   previous:['Original top two','Add the first two Pinecone hits to the number and place matches. Sometimes both results repeat lines already on the list.'],
+   three:['Always take three','Add three hits to the number and place matches. This can surface an unrelated lift.'],
+   number:['Lift number only','Find direct lift ID matches. Descriptions of an entrance or a lobby can be missed.'],
+   place:['Number or place','Also check a short list of station-specific names, such as Lewis Courtyard.'],
+   words:['Any lift wording','Add every line mentioning a lift or elevator to the number and place matches.'],
+   simple:['Simple local rule','Add lines containing a lift word and no digits. This tied the revised list here. A platform number can change the result.'],
+   all:['Read every line','Show the complete station draft at each second observation.']
+ };
+ function bars(label,score,total){
+   const parts=[[score.tp,'needed','relevant'],[score.fp,'extra','extra'],[score.fn,'miss','missed']];
+   return `<div class="iBar"><div class="row"><strong>${label}</strong><b>${score.tp+score.fp} lines</b></div>
+    <div class="iStrip" aria-hidden="true">${parts.map(([n,cls])=>`<i class="${cls}"></i>`.repeat(n)).join('')}${'<i></i>'.repeat(total-score.tp-score.fp-score.fn)}</div>
+    <div class="iKey">${parts.map(([n,cls,name])=>`<span class="${cls}">${n} ${name}</span>`).join('')}</div></div>`;
+ }
+ function show(studies,chosen){
+   const data=studies.impact;
+   const byId=new Map(studies.bulletins.map(line=>[line.id,line]));
+   const total=data.methods.all.lines;
+   const score=studies['confirmation-results'].metrics;
+   const run=studies.workload;
+   const count=run?.counts;
+   const who=data.cases.find(c=>c.station===chosen)||data.cases[0];
+   const median=ms=>{const a=[...ms].sort((a,b)=>a-b);return (a[2]+a[3])/2};
+   const elapsed=values=>(median(values)/1000).toFixed(2);
+   panel.innerHTML=`<div class="iIntro"><div>
+     <div class="upper">Editorial workload · ${data.cases.length} stations</div>
+     <h1 id="impactTitle" tabindex="-1">Which lines need a second look?</h1>
+     <p>Compare the first review list against the same ${total} sample sentences. Then check exactly what each method missed.</p></div>
+     <label class="picker"><span class="upper">Review method</span><select id="queueMethod">${Object.entries(methods).map(([k,[v]])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
+   </div>
+   <div class="iGrid"><div>
+    <section class="iChart" aria-label="Lines shown across all stations">
+     <div class="upper">All five drafts · second observation</div>
+     <div id="queueSummary" role="status"></div>
+     <div id="queueBars"></div>
+    </section>
+    <div class="iNotes">
+     <label><input id="strictReview" type="checkbox"> Count only explicit references as relevant</label>
+     <p id="methodNote"></p>
+     <p class="mini">Three descriptions are ambiguous. A simple local rule ties the revised method on this small development set. The lines are fictional. No human time savings were measured.</p>
+    </div>
+   </div>
+   <section class="iProof" aria-label="Inspect the station draft">
+    <div class="row"><h2>Check the wording</h2><label class="picker"><select aria-label="Draft at station" id="queueStation">${data.cases.map(c=>`<option value="${esc(c.station)}">${esc(c.name)}</option>`).join('')}</select></label></div>
+    <p class="mini" id="stationSummary"></p>
+    <ul id="queueLines"></ul>
+    <button class="link" id="queueGo">Open this incident →</button>
+   </section></div>
+   <section class="iMeasures"><h2>What changed in testing?</h2>
+   <div class="iCards">
+    <article><span class="upper">Unnecessary flags</span><strong>${score.number.fp} → ${score.review.fp}</strong>
+    <p>Both checks found ${score.review.tp} of ${score.review.tp+score.review.fn} links on 32 historical pairs. Adding time checks to number matching tied the agent.</p><span class="mini">2023 archive · first reading</span></article>
+    ${count?`<article><span class="upper">Processing time</span><strong>${elapsed(run.full_ms)} s → ${elapsed(run.cached_ms)} s</strong>
+    <p>${fmt(count.reads)} readings needed ${fmt(count.parses)} fresh parses. All ${fmt(count.observations)} hourly results matched a full reread.</p><span class="mini">6 paired runs · laptop · 2026 archive</span></article>`:''}
+    <article><span class="upper">Pinecone searches</span><strong>${data.connector.connected} fresh calls</strong>
+    <p>Of ${data.observations} checks, ${data.connector.cached} reused a ranking and ${data.connector.idle} had no active query. The revised shortlist uses the same saved ranks.</p><span class="mini">Private Fly Sprite · recorded run</span></article>
+   </div>
+   <details class="iMethod"><summary>How to interpret these numbers</summary>
+   <p>Five historical situations, 22 invented lines. A positive means an editor should inspect that sentence. Search results alone never authorize a hold. The original top two occupied slots already covered by place or lift matches at Maverick and Assembly.</p>
+   <p>The standalone multilingual reader is a separate test. Its first readings on 36 operator outage passages found 22 correct IDs and two extra, all positives at one operator. This leaves transfer to other operators uncertain.</p>
+   ${count?`<p>In six paired runs, median engine time went from ${elapsed(run.full_ms)} s to ${elapsed(run.cached_ms)} s on one laptop. Only text parsing was reused. The time windows and conflicts were always checked again. This excludes loading the archive, human work and network activity.</p>`:''}
+   <p>Data provided by MassDOT. No claim of agency adoption, accessible routes, passenger impact or financial savings. Reproduce in the repository with <code>python -B tools/impact.py</code> and <code>python -B tools/workload.py</code> for the recorded totals.</p>
+   </details></section>`;
+   $('#queueStation').value=who.station;
+   const update=()=>{
+     const key=$('#queueMethod').value;
+     const strict=$('#strictReview').checked;
+     const reference=strict?'strict':'original';
+     const item=data.methods[key], row=item[reference];
+     const delta=total-item.lines;
+     const leads=row.tp+row.fn;
+     $('#queueSummary').innerHTML=`<h2>${delta?delta+' fewer lines to open':'All '+total+' lines shown'}</h2><p>${row.tp} of ${leads} relevant lines found · ${row.fn} missed</p>`;
+     $('#queueBars').innerHTML=bars('Full draft',data.methods.all[reference],total)+bars(methods[key][0],row,total);
+     $('#methodNote').textContent=methods[key][1];
+     const c=data.cases.find(c=>c.station===$('#queueStation').value);
+     const selected=c.methods[key];
+     const ids=c.methods.all;
+     $('#stationSummary').textContent=selected.length+' of '+ids.length+' shown first at '+time(c.at)+' Boston time. All lines remain available.';
+     $('#queueLines').innerHTML=ids.map(id=>{
+        const on=selected.includes(id), ambiguous=data.ambiguous.includes(id);
+        const wanted=c.expected.includes(id)&&(!strict||!ambiguous);
+        const [label,cls]=on?(wanted?['Review','needed']:['Extra','extra']):(wanted?['Missed','miss']:['Set aside','other']);
+        const more=ambiguous?' · ambiguous wording':'';
+        const rank=c.ranks[id]?'Rank '+c.ranks[id]:'Unranked';
+        return `<li class="${cls}"><span>${label}</span><div>${esc(byId.get(id).text)}<small>${rank}${more}</small></div></li>`;
+     }).join('');
+   };
+   for(const id of ['#queueMethod','#strictReview','#queueStation']) $(id).onchange=update;
+   $('#queueGo').onclick=async()=>{
+      station=$('#queueStation').value;
+      view('workspace');editing(false);
+      await load(1);
+      $('#headline').focus({preventScroll:true});window.scrollTo(0,0);
+   };
+   update();
+ }
+ async function start(){
+    const selected=station;
+    view('impact');
+    panel.textContent='Checking the recorded comparisons…';
+    window.scrollTo(0,0);
+    try{
+       const data=studyData || await dataset('research');
+       if(panel.hidden)return;
+       show(data,selected);
+       $('#impactTitle').focus({preventScroll:true});
+    }catch{panel.textContent='The review comparison is unavailable. Check the recorded study files.'}
+ }
+ $('#impactTab').onclick=start;
+ $('#compareQueue').onclick=start;
+})();
+(() => {
+ const panel=$('#noticeCheck'), dest=$('#noticeDemo');
+ let ticket=0;
+ const draw=(text,output)=>{
+    const chars=Array.from(text);
+    let at=0, html='';
+    for(const {span:[a,b],role} of output.marks){
+       if(a<at||b>chars.length)continue;
+       html+=esc(chars.slice(at,a).join(''))+`<mark class="${esc(role)}">${esc(chars.slice(a,b).join(''))}</mark>`;
+       at=b;
+    }
+    const warnings=output.marks.filter(m=>m.role==='warning').map(m=>m.id);
+    const title=output.conflicts.length?'Check the same lift in both fields':output.suggested.length?'Check the suggested IDs':'No recommendation identified';
+    const result=$('#noticeResult');
+    result.innerHTML=`<h2>${title}</h2><p class="original">${html}${esc(chars.slice(at).join(''))}</p>
+      ${output.conflicts.length?`<p><b>Affected and suggested</b> · ${esc(output.conflicts.join(', '))}. Hold for verification.</p>`:''}
+      ${warnings.length?`<p><b>Explicit warnings</b> · ${esc(warnings.join(', '))}</p>`:''}
+      <p><b>Suggested by the text</b> · ${esc(output.suggested.join(', ')||'None detected')}</p>
+      <p class="mini">Check the wording and current conditions. This reading never changes a decision or confirms that a lift works.</p>`;
+ };
+ panel.ontoggle=async()=>{
+    if(!panel.open||$('#noticeChoice'))return;
+    try{
+       const entries=(studyData || await dataset('research')).reader_examples;
+       const local=!recording && ['127.0.0.1','localhost'].includes(location.hostname);
+       dest.innerHTML=`<div class="iReaderGrid"><div><label class="picker"><span class="upper">Invented example</span><select id="noticeChoice">${entries.map((e,i)=>`<option value="${i}">${esc(e.name)}</option>`).join('')}</select></label>
+       ${local?'<textarea id="noticeText" rows="3" maxlength="1600" aria-label="Standalone example text"></textarea><button class="primary" id="noticeRead">Check wording</button>':''}
+       <p class="mini">${local?'Checked by the Python reader on this computer. Use public text. Nothing is saved.':'Saved local model readings. Run the Python desk on your computer to check new text.'}</p>
+       </div><div id="noticeResult" role="status" aria-live="polite"></div></div>`;
+       const choice=$('#noticeChoice');
+       choice.onchange=()=>{
+          ticket++;
+          const entry=entries[+choice.value];
+          if(local)$('#noticeText').value=entry.text;
+          draw(entry.text,entry.result);
+       };
+       choice.onchange();
+       if(local){
+          $('#noticeText').oninput=()=>{ticket++;$('#noticeResult').textContent='Check the edited wording to see an updated reading.'};
+          $('#noticeRead').onclick=async()=>{
+             const text=$('#noticeText').value, id=++ticket;
+             if(!text.trim()){$('#noticeResult').textContent='Enter one notice to check.';return}
+             $('#noticeResult').textContent='Checking this notice…';
+             try{
+                const r=await fetch('/api/notice',{method:'POST',headers:{'Content-Type':'application/json','X-Desk':'1'},body:JSON.stringify({text})});
+                if(!r.ok)throw Error();
+                const data=await r.json();
+                if(id===ticket)draw(text,data);
+             }catch{if(id===ticket)$('#noticeResult').textContent='Check unavailable. Review this text manually.'}
+          };
+       }
+    }catch{dest.textContent='Saved examples are unavailable.'}
+ };
+})();

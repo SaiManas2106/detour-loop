@@ -10,6 +10,7 @@ from pathlib import Path
 from threading import Lock
 
 import engine
+from review_value import additional
 import pinecone_gateway as gateway
 
 ROOT = Path(__file__).resolve().parent
@@ -20,7 +21,7 @@ def read(name):
 
 ADVISORIES = read('advisories.json')
 DRAFTS = read('bulletins.json')
-STUDIES=('results','incidence','retrieval','live','bm25','south-station','new_sample',
+STUDIES=('impact','workload','results','incidence','retrieval','live','bm25','south-station','new_sample',
          'transfer','transfer-retest','confirmation','confirmation-results',
          'editor-queries','editor-challenge','search-transfer','search-challenge','bulletins')
 
@@ -60,7 +61,9 @@ def recorded_station_search():
 
 
 def public_studies():
+    from notice_demo import fixtures
     studies={k:read(k+'.json') for k in STUDIES if (DATA/(k+'.json')).is_file()}
+    studies["reader_examples"]=fixtures()
     if (DATA/'wide-test-scores.json').is_file():
         studies['wide'] = recorded_station_search()
     if (DATA/'lookup-final.json').is_file():
@@ -165,14 +168,15 @@ def review(connection, station, at, remote=True, reader=None):
     hits,mode=search(connection,station,result) if remote else ([], 'local')
     annotated=engine.annotate(result,station,notes,hits)
     holds=[line['id'] for line in annotated if line['action']=='hold']
-    key=fingerprint([result,annotated])
+    leads=additional(result,annotated)
+    key=fingerprint([result,annotated,leads] if leads else [result,annotated])
     with connection:
         connection.execute("INSERT OR IGNORE INTO reviews VALUES(?,?,?,?,?)",
                            (station,key,at,result['status'],json.dumps(holds)))
     checked=connection.execute('SELECT checked FROM decisions WHERE station=? AND rev=?',
                                (station,key)).fetchone()
     title,why=actions(result)
-    result.update(station=station,drafts=annotated,version=key,checked=bool(checked and checked[0]),
+    result.update(station=station,drafts=annotated,additional_review=leads,version=key,checked=bool(checked and checked[0]),
                   connector=mode,method=os.getenv('DETOUR_PINECONE','') if mode in ('connected','cached') else '',
                   title=title,why=why)
     return result
@@ -226,6 +230,8 @@ class Desk:
                             references=sorted({(e['from'],e['to']) for e in item['conflicts']}))
                 for field, action in [('held','hold'),('recheck','review'),('suggestions','candidate')]:
                     report[field]=[line['id'] for line in item['drafts'] if line['action']==action]
+                if item['additional_review']:
+                    report['additional_review']=item['additional_review']
                 if include_ranks:
                     report['hits']=sorted((line['retrieval'] for line in item['drafts']
                                            if line['retrieval']),key=lambda hit:hit['position'])

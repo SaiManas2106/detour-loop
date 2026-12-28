@@ -107,6 +107,7 @@ function source(n,s){
  <div class="meta">Modified · ${stamp(n.modified)}<br>Start · ${stamp(n.start)}<br>End · ${stamp(n.end)} (${esc(n.certainty)})${n.closed?'<br>Closed · '+stamp(n.closed):''}</div></div></details>`;
 }
 function draftView(d){
+ if(d.additional)return `<details class="candidate secondLook"><summary><small>Check wording / rank ${d.additional.rank}</small>${esc(d.text)}</summary><div class="mini">${esc(d.additional.reason)} This is a new local suggestion based on ${recording?"recorded ":""}search results. No hold was added.</div></details>`;
  const action={hold:'Hold',review:'Recheck',candidate:'Search suggestion',unchanged:'No match'}[d.action];
  const hit=d.retrieval,r=hit?.ranks;
  let why=d.basis?('Matched by '+(d.basis==='place'?'place alias':'lift number')+' · '+d.matched.join(', ')+'. Review against the notices.'):
@@ -133,11 +134,15 @@ function render(s){
  $('#evidence').innerHTML=s.notices.map(n=>source(n,s)).join('');
  $('#action').innerHTML=`<h2>${esc(s.title)}</h2><p>${esc(s.why)}</p>`+(s.revision?`<blockquote><strong>Source wording · review before use</strong><br>${esc(s.revision)}<br><small>${s.notices.map(n=>'#'+esc(n.id)).join(' / ')}</small></blockquote>`:'');
  const docs=custom?s.custom||[]:s.drafts;
- $('#drafts').innerHTML=docs.map(draftView).join('');
+ $('#drafts').innerHTML=docs.map(d=>{
+   const lead=!custom && s.additional_review?.find(row=>row.id===d.id);
+   return draftView(lead?{...d,additional:lead}:d);
+ }).join('');
  const others=[...document.querySelectorAll('#drafts .unchanged')];
  const flagged=docs.length-others.length;
  const holds=docs.filter(d=>d.action==='hold').length;
- $('#attention').textContent=holds?holds+' to hold':flagged?flagged+' to check':'Review required';
+ $('#compareQueue').hidden=custom;
+ $('#attention').textContent=holds?holds+' to hold'+(flagged>holds?' · '+(flagged-holds)+' to check':''):flagged?flagged+' to check':'Review required';
  const toggle=$('#showOther');
  toggle.hidden=!flagged||!others.length;
  const expand=on=>{
@@ -161,7 +166,7 @@ function render(s){
  $('#ack').textContent=custom?'Custom text is excluded from the saved watchlist.':s.checked?'Reviewed for this version only. Nothing was published.':'Review marks stay on this version. Nothing is published.';
  if(recording){
   $('#edit').hidden=$('#check').hidden=true;
-  $('#ack').textContent='Read-only replay of a private Fly Sprite run on December 28, 2026. All search results are recorded.';
+  $('#ack').textContent='Read-only replay of a private Fly Sprite run on December 28, 2026. Search ranks are recorded. Extra wording checks run separately.';
   $('#agent .mini:last-child').textContent=s.connector==='idle'?'No bounded active notices for search.':'Recorded Pinecone hybrid search. Select any sentence to inspect its ranks. Only source evidence can support a hold.';
  }
  $('#history').innerHTML=`<details><summary class="more">Observation history · ${s.events.length} of 4 &nbsp; / &nbsp; ${stamp(s.at)} Boston time</summary><ol>${s.events.map(e=>'<li>'+stamp(e.at)+' · '+esc(e.title)+'</li>').join('')}</ol></details>`;
@@ -238,7 +243,7 @@ function downloadJSON(name,report){
 }
 function view(active){
  stop();
- for(const [tab,panel] of [['reviewTab','workspace'],['labTab','lab'],['reportTab','report']]){
+ for(const [tab,panel] of [['reviewTab','workspace'],['labTab','lab'],['impactTab','impact'],['reportTab','report']]){
    $('#'+panel).hidden=panel!==active;
    const button=$('#'+tab);
    if(panel===active) button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
