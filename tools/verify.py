@@ -80,6 +80,7 @@ def main():
         ("whole notices", [*PYTHON, "tools/full_notices.py"]),
         ("editor exercise", [*PYTHON, "tools/editor_trial.py"]),
         ("blind review", [*PYTHON, "tools/human_review.py", "build"]),
+        ("volunteer pilot", [*PYTHON, "tools/build_volunteer.py"]),
         ("replay", [*PYTHON, "tools/replay.py"]),
         ("confirm", [*PYTHON, "tools/confirm.py"]),
     ]
