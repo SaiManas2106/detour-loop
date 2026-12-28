@@ -7,6 +7,9 @@ RULES=json.loads((Path(__file__).parent/'data/language.json').read_text(encoding
 RX={k:re.compile(v,re.I) for k,v in RULES.items()}
 
 def canonical(raw,source=''):
+    # A hyphen between numeric segments is part of the asset name.
+    if RX['segmented'].fullmatch(raw):
+        return re.sub(r'\s','',raw)
     name=re.sub(r'[\s-]','',raw).upper()
     if name[-1:].isalpha() and name[:1].isdigit():
         # A local suffix belongs to the agency's EL family only when the
@@ -15,6 +18,25 @@ def canonical(raw,source=''):
             return ''
         return 'EL'+name
     return name
+
+def admissible(text,raw,start,rules):
+    if 'segmented' not in rules:
+        return True
+    left,right=text[:start],text[start+len(raw):]
+    if len(raw)==1 and raw.isalpha():
+        # Lowercase articles in "take the lift a few stops" aren't labels.
+        if not re.fullmatch('[A-Z]',raw):
+            return False
+    if rules['segmented'].fullmatch(raw):
+        if rules['pluralRange'].search(left) and not rules['listContinuation'].match(right):
+            return False
+        if rules['timeOrRange'].match(right):
+            return False
+    if raw.startswith('x') and left.rstrip().endswith('(') and right.lstrip().startswith(')'):
+        if rules['countLabel'].fullmatch('('+raw+')'):
+            return False
+    return True
+
 
 def candidates(text,source='',rules=RX):
     end=0
@@ -27,10 +49,14 @@ def candidates(text,source='',rules=RX):
             if not rules['series'].search(text[:m.start()]):
                 continue
             token=m[3]
+        if not admissible(text,token,m.end()-len(token),rules):
+            continue
         group=[(token,m.end()-len(token))]
         end=m.end()
         while tail:=rules['next'].match(text[end:]):
             if rules['address'].match(text[end+tail.end():]): break
+            if not admissible(text,tail[1],end+tail.end()-len(tail[1]),rules):
+                break
             end+=tail.end()
             group.append((tail[1],end-len(tail[1])))
         yield m.start(),end,group
@@ -42,6 +68,8 @@ def references(text,source='',literal=False,rules=RX):
         left=text[:start]
         clause=rules['boundary'].split(left)[-1]
         suffix=text[end:]
+        if 'statusSeparator' in rules:
+            suffix=rules['statusSeparator'].sub(' ',suffix,count=1)
         # A parenthesized equipment list may be followed by an outage status.
         # Keep the original token offsets even when ignoring its closing bracket.
         if 'closeCode' in rules and '(' in text[start:end]:

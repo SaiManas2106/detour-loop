@@ -1,0 +1,43 @@
+"""Equipment names must not collide across schemes or create false edges."""
+import unittest
+from language import references, canonical
+from tools.operator_check import extract, parity, RX
+
+
+class OperatorTransferTests(unittest.TestCase):
+    def test_numeric_segments_remain_distinct(self):
+        self.assertEqual(canonical("07 - 14"), "07-14")
+        self.assertNotEqual(canonical("07-14"), canonical("0714"))
+        self.assertEqual(canonical("EL-14"), "EL14")
+        self.assertEqual(canonical("G-9"), "G9")
+
+    def test_original_spans_and_browser_agree(self):
+        cases = [
+            ("Use elevator Z to reach the lobby.", ["Z"]),
+            ("Take lifts A or C.", ["A", "C"]),
+            ("▶ Take lift 08 - 16, then lift 4-03.", ["08-16", "4-03"]),
+            ("Ride lift J, but do not use lift X.", ["J"]),
+            ("Elevator R: out of service. Take lift E.", ["E"]),
+            ("Use elevator (x2) and change trains.", []),
+            ("Use the lift a few metres ahead.", []),
+            ("Use the lifts 1-3.", []),
+            ("Lift Q is open.", []),
+            ("Take lift X2 to continue.", ["X2"]),
+            ("Take the lift 4-6 pm.", []),
+            ("Take lift B or a bus.", ["B"]),
+            ("Take lift Q to reach exit K.", ["Q"]),
+        ]
+        rows = []
+        for text, expected in cases:
+            with self.subTest(text=text):
+                actual, spans = extract(text, RX)
+                self.assertEqual(actual, expected)
+                rows.append([text, spans])
+        import shutil
+        if shutil.which("node"):
+            parity(rows)
+
+    def test_no_truncated_source(self):
+        text = "Ride elevator 1-25 and lift 12-5."
+        self.assertEqual([text[r["offset"]:r["offset"]+r["length"]] for r in references(text)],
+                         ["1-25", "12-5"])

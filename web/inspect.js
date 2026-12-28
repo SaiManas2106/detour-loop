@@ -7,9 +7,19 @@
   const rx = Object.fromEntries(Object.entries(sourceRules).map(([k,v]) =>
     [k,new RegExp(v, k === 'mention' || k === 'heading' ? 'gi' : 'i')]));
   function canonical(raw, source='') {
+    if (rx.segmented.test(raw)) return String(raw).replace(/\s/g,'');
     const name=String(raw).replace(/[\s-]/g,'').toUpperCase();
     if (/^\d.*[A-Z]$/.test(name)) return /^EL/i.test(source) ? 'EL'+name : '';
     return name;
+  }
+
+  function admissible(text,raw,start) {
+    const left=text.slice(0,start), right=text.slice(start+raw.length);
+    if (/^[a-z]$/.test(raw)) return false;
+    if (rx.segmented.test(raw) && ((rx.pluralRange.test(left)&&!rx.listContinuation.test(right))||rx.timeOrRange.test(right))) return false;
+    if (raw.startsWith('x')&&left.trimEnd().endsWith('(')&&right.trimStart().startsWith(')')&&
+        rx.countLabel.test('('+raw+')')) return false;
+    return true;
   }
 
   function* references(text, source='', literal=false) {
@@ -19,16 +29,18 @@
       if (match[3] && !rx.series.test(text.slice(0,match.index))) continue;
       const token=match[1]||match[2]||match[3];
       end=match.index+match[0].length;
+      if (!admissible(text,token,end-token.length)) continue;
       const group=[[token,end-token.length]];
       let tail;
       while ((tail=text.slice(end).match(rx.next))) {
         if (rx.address.test(text.slice(end+tail[0].length))) break;
+        if (!admissible(text,tail[1],end+tail[0].length-tail[1].length)) break;
         end+=tail[0].length;
         group.push([tail[1],end-tail[1].length]);
       }
       const left=text.slice(0,match.index);
-      const suffix=text.slice(match.index,end).includes('(')
-        ?text.slice(end).replace(rx.closeCode,' '):text.slice(end);
+      let suffix=text.slice(end).replace(rx.statusSeparator,' ');
+      if (text.slice(match.index,end).includes('(')) suffix=suffix.replace(rx.closeCode,' ');
       const clause=left.split(rx.boundary).pop();
       let sentence=left.split(/[.!?;\n]/).pop()+text.slice(match.index,end)+suffix.split(/[.!?;\n]/)[0];
       if (!literal) {
@@ -158,5 +170,5 @@
     return {at, status, notices, mentions, conflicts, possible, links, unverified, cycles, revision: null};
   }
 
-  globalThis.DetourAudit = Object.freeze({inspect, references, canonical, validId: id=>new RegExp('^'+sourceRules.id+'$','i').test(id)});
+  globalThis.DetourAudit = Object.freeze({inspect, references, canonical, validId: id=>!/^[a-z]$/.test(id)&&new RegExp('^'+sourceRules.id+'$','i').test(id)});
 })();

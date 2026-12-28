@@ -1,0 +1,508 @@
+{
+  "MARTA outages": {
+    "summary": {
+      "cases": 8,
+      "stations": 8,
+      "positives": 2,
+      "positive_stations": 2,
+      "lost": {},
+      "metrics": {
+        "baseline": {
+          "exact": 8,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts": 0,
+          "failed_ids": [],
+          "precision_interval": [
+            0.34238,
+            1
+          ],
+          "recall_interval": [
+            0.34238,
+            1
+          ]
+        },
+        "revised": {
+          "exact": 8,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts": 0,
+          "failed_ids": [],
+          "precision_interval": [
+            0.34238,
+            1
+          ],
+          "recall_interval": [
+            0.34238,
+            1
+          ]
+        }
+      }
+    },
+    "details": [
+      {
+        "id": "atl-web-airport",
+        "station": "Airport",
+        "url": "https://itsmarta.com/singletracking.aspx",
+        "sha256": "2fbb0382359d9702f5b0a567dade10c555d3345534d4c7a8e36408c00769c4ee",
+        "expected": [
+          "2"
+        ],
+        "baseline": [
+          "2"
+        ],
+        "revised": [
+          "2"
+        ]
+      },
+      {
+        "id": "atl-web-georgia-state",
+        "station": "Georgia State",
+        "url": "https://itsmarta.com/singletracking.aspx",
+        "sha256": "5f567b9413e2e8a6ce627d82d0a8ead4207d35844097ae536ebf5a56c2fe08ae",
+        "expected": [],
+        "baseline": [],
+        "revised": []
+      },
+      {
+        "id": "atl-web-king-memorial",
+        "station": "King Memorial",
+        "url": "https://itsmarta.com/singletracking.aspx",
+        "sha256": "94e8a46cb1b4b72bbc08058e4b706760b2bb021c7d2acf87f1639a2cbf020dd6",
+        "expected": [],
+        "baseline": [],
+        "revised": []
+      },
+      {
+        "id": "atl-2020-five-points",
+        "station": "Five Points",
+        "url": "https://itsmarta.com/uploadedFiles/More/About_MARTA/City%20of%20Atlanta%20Briefing_Q3.pdf#page=9",
+        "sha256": "ee2d6e0dd6ad7bf672bc65c3ed2c61d80b85c996034c247569bfd9fd4800f7ae",
+        "expected": [],
+        "baseline": [],
+        "revised": []
+      },
+      {
+        "id": "atl-2020-civic-center",
+        "station": "Civic Center",
+        "url": "https://itsmarta.com/uploadedFiles/More/About_MARTA/City%20of%20Atlanta%20Briefing_Q3.pdf#page=9",
+        "sha256": "609f14d45b237c56d6ffb7835033e9f6cb8d1a1c54aec6ce3bfe129a44f5fb4c",
+        "expected": [],
+        "baseline": [],
+        "revised": []
+      },
+      {
+        "id": "atl-2020-peachtree-center",
+        "station": "Peachtree Center",
+        "url": "https://itsmarta.com/uploadedFiles/More/About_MARTA/City%20of%20Atlanta%20Briefing_Q3.pdf#page=9",
+        "sha256": "46080cc42adac0224975f5c3f5e24bfc0059508a7b3fac0fa213d4cfbf5b0da5",
+        "expected": [],
+        "baseline": [],
+        "revised": []
+      },
+      {
+        "id": "atl-2020-north-avenue",
+        "station": "North Avenue",
+        "url": "https://itsmarta.com/uploadedFiles/More/About_MARTA/City%20of%20Atlanta%20Briefing_Q3.pdf#page=9",
+        "sha256": "0d9345e14c045c7eec0dd538f9a348e8b84cca3d3b334f7e65f89520df7d90c8",
+        "expected": [
+          "2"
+        ],
+        "baseline": [
+          "2"
+        ],
+        "revised": [
+          "2"
+        ]
+      },
+      {
+        "id": "atl-2022-arts-center",
+        "station": "Arts Center",
+        "url": "https://itsmarta.com/uploadedFiles/More/Board_of_Directors/Approved%20Minutes%20BMC%2007252024.pdf#page=29",
+        "sha256": "c529729b2b077cda676c2b5bff715887054e09876b4be3140db62fc051ce231d",
+        "expected": [],
+        "baseline": [],
+        "revised": []
+      }
+    ]
+  },
+  "MARTA wayfinding": {
+    "summary": {
+      "cases": 4,
+      "stations": 1,
+      "positives": 0,
+      "positive_stations": 0,
+      "lost": {},
+      "metrics": {
+        "baseline": {
+          "exact": 2,
+          "tp": 0,
+          "fp": 2,
+          "fn": 0,
+          "precision": 0.0,
+          "recall": null,
+          "false_alerts": 2,
+          "failed_ids": [
+            "atl-2024-sb-wb",
+            "atl-2024-eb-nb"
+          ],
+          "precision_interval": [
+            0,
+            0.65762
+          ],
+          "recall_interval": null
+        },
+        "revised": {
+          "exact": 4,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "false_alerts": 0,
+          "failed_ids": [],
+          "precision_interval": null,
+          "recall_interval": null
+        }
+      }
+    },
+    "details": [
+      {
+        "id": "atl-2024-sb-wb",
+        "station": "Five Points",
+        "url": "https://itsmarta.com/uploadedFiles/More/About_MARTA/News_and_Press/MARTA_News/MARTA%205Points%20ADA%20Infographic%20070124.pdf#page=1",
+        "sha256": "b559375a1e343283f4335c38ae49ef1e7f6e7214e5e55eb853f5ec919b30b001",
+        "expected": [],
+        "baseline": [
+          "X2"
+        ],
+        "revised": []
+      },
+      {
+        "id": "atl-2024-eb-nb",
+        "station": "Five Points",
+        "url": "https://itsmarta.com/uploadedFiles/More/About_MARTA/News_and_Press/MARTA_News/MARTA%205Points%20ADA%20Infographic%20070124.pdf#page=1",
+        "sha256": "e0801f35fbbf27c4a317d2691e0f8480dce05e4f527ce270486e4ae8cae9316e",
+        "expected": [],
+        "baseline": [
+          "X2"
+        ],
+        "revised": []
+      },
+      {
+        "id": "atl-2024-wb-sb",
+        "station": "Five Points",
+        "url": "https://itsmarta.com/uploadedFiles/More/About_MARTA/News_and_Press/MARTA_News/MARTA%205Points%20ADA%20Infographic%20070124.pdf#page=1",
+        "sha256": "d0c1976da680e77caf6d4b470bc85a247fcc52c3dbec6145260365082484edc0",
+        "expected": [],
+        "baseline": [],
+        "revised": []
+      },
+      {
+        "id": "atl-2024-nb-eb",
+        "station": "Five Points",
+        "url": "https://itsmarta.com/uploadedFiles/More/About_MARTA/News_and_Press/MARTA_News/MARTA%205Points%20ADA%20Infographic%20070124.pdf#page=1",
+        "sha256": "4884dd8c45fbb8f2cfc630d3ab1ba2d34996ba3afb00b5d7d3ffbdab67c9c855",
+        "expected": [],
+        "baseline": [],
+        "revised": []
+      }
+    ]
+  },
+  "TfL outages": {
+    "summary": {
+      "cases": 7,
+      "stations": 6,
+      "positives": 0,
+      "positive_stations": 0,
+      "lost": {},
+      "metrics": {
+        "baseline": {
+          "exact": 7,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "false_alerts": 0,
+          "failed_ids": [],
+          "precision_interval": null,
+          "recall_interval": null
+        },
+        "revised": {
+          "exact": 7,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "false_alerts": 0,
+          "failed_ids": [],
+          "precision_interval": null,
+          "recall_interval": null
+        }
+      }
+    },
+    "details": [
+      {
+        "id": "tfl-01",
+        "station": "Canada Water",
+        "url": "https://api.tfl.gov.uk/StopPoint/Mode/tube/Disruption",
+        "sha256": "675d11638bc607247ffc8bc2777567e8d9928826ea96333a6ab3d032095749ef",
+        "expected": [],
+        "baseline": [],
+        "revised": []
+      },
+      {
+        "id": "tfl-02",
+        "station": "Ealing Broadway",
+        "url": "https://api.tfl.gov.uk/StopPoint/Mode/tube/Disruption",
+        "sha256": "78ac359dd6529839a131c81aeda911e08dc61bad7e063bf99a56581fedb99fc6",
+        "expected": [],
+        "baseline": [],
+        "revised": []
+      },
+      {
+        "id": "tfl-03",
+        "station": "Willesden Junction",
+        "url": "https://api.tfl.gov.uk/StopPoint/Mode/tube/Disruption",
+        "sha256": "c759ead79190c3e47140d2e49b45e93191c294c047d81546f316ce97e5a32d37",
+        "expected": [],
+        "baseline": [],
+        "revised": []
+      },
+      {
+        "id": "tfl-04",
+        "station": "Liverpool Street National Rail",
+        "url": "https://api.tfl.gov.uk/StopPoint/Mode/dlr,overground,elizabeth-line,tram/Disruption",
+        "sha256": "cd624d6bfb32eefab10e607f38b5190b3ea6b641b2a34ba4d8bfcd5ff6ce74cd",
+        "expected": [],
+        "baseline": [],
+        "revised": []
+      },
+      {
+        "id": "tfl-05",
+        "station": "Imperial Wharf",
+        "url": "https://api.tfl.gov.uk/StopPoint/Mode/dlr,overground,elizabeth-line,tram/Disruption",
+        "sha256": "c2f63c495bf5666f44420e7556d49e291c19666e734b626ae259fad66e756d65",
+        "expected": [],
+        "baseline": [],
+        "revised": []
+      },
+      {
+        "id": "tfl-06",
+        "station": "Imperial Wharf",
+        "url": "https://api.tfl.gov.uk/StopPoint/Mode/dlr,overground,elizabeth-line,tram/Disruption",
+        "sha256": "6cff605c99cf18926cf8381c3559b0d93aca985c338a0ff8ea0423d01e555c34",
+        "expected": [],
+        "baseline": [],
+        "revised": []
+      },
+      {
+        "id": "tfl-07",
+        "station": "Shepherd's Bush",
+        "url": "https://api.tfl.gov.uk/StopPoint/Mode/dlr,overground,elizabeth-line,tram/Disruption",
+        "sha256": "1034aafe438d90c75d1df1f80b98fd910f61421285464095b0f714ebfc72f634",
+        "expected": [],
+        "baseline": [],
+        "revised": []
+      }
+    ]
+  },
+  "TfL guide and information requests": {
+    "summary": {
+      "cases": 3,
+      "stations": 3,
+      "positives": 2,
+      "positive_stations": 2,
+      "lost": {},
+      "metrics": {
+        "baseline": {
+          "exact": 1,
+          "tp": 0,
+          "fp": 0,
+          "fn": 2,
+          "precision": null,
+          "recall": 0.0,
+          "false_alerts": 0,
+          "failed_ids": [
+            "tfl-08",
+            "tfl-09"
+          ],
+          "precision_interval": null,
+          "recall_interval": [
+            0,
+            0.65762
+          ]
+        },
+        "revised": {
+          "exact": 3,
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts": 0,
+          "failed_ids": [],
+          "precision_interval": [
+            0.34238,
+            1
+          ],
+          "recall_interval": [
+            0.34238,
+            1
+          ]
+        }
+      }
+    },
+    "details": [
+      {
+        "id": "tfl-08",
+        "station": "Battersea Power Station",
+        "url": "https://content.tfl.gov.uk/step-free-tube-guide-map.pdf#page=2",
+        "sha256": "37c09702faaf185a5d3f42202e78b94aa2763b21fe8b5af7bbe2149eac25ff75",
+        "expected": [
+          "C"
+        ],
+        "baseline": [],
+        "revised": [
+          "C"
+        ]
+      },
+      {
+        "id": "tfl-09",
+        "station": "London Bridge",
+        "url": "https://tfl.gov.uk/corporate/transparency/freedom-of-information/foi-request-detail?referenceId=FOI-3147-2627",
+        "sha256": "9bceefad45789de0410af1052a636169e77ebc840ee95d0fc96f16d945124340",
+        "expected": [
+          "B"
+        ],
+        "baseline": [],
+        "revised": [
+          "B"
+        ]
+      },
+      {
+        "id": "tfl-10",
+        "station": "Canada Water",
+        "url": "https://tfl.gov.uk/corporate/transparency/freedom-of-information/foi-request-detail?referenceId=FOI-1548-2627",
+        "sha256": "96f55d66857d237b99c852e366c5377c6faad975f0e2c17c91e6f01578fdcc1e",
+        "expected": [],
+        "baseline": [],
+        "revised": []
+      }
+    ]
+  },
+  "Perth development passages": {
+    "summary": {
+      "cases": 2,
+      "stations": 1,
+      "positives": 2,
+      "positive_stations": 1,
+      "lost": {},
+      "metrics": {
+        "baseline": {
+          "exact": 0,
+          "tp": 4,
+          "fp": 6,
+          "fn": 6,
+          "precision": 0.4,
+          "recall": 0.4,
+          "false_alerts": 0,
+          "failed_ids": [
+            "2607d",
+            "2609b"
+          ],
+          "precision_interval": [
+            0.16818,
+            0.687326
+          ],
+          "recall_interval": [
+            0.16818,
+            0.687326
+          ]
+        },
+        "revised": {
+          "exact": 2,
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "false_alerts": 0,
+          "failed_ids": [],
+          "precision_interval": [
+            0.722467,
+            1.0
+          ],
+          "recall_interval": [
+            0.722467,
+            1.0
+          ]
+        }
+      }
+    },
+    "details": [
+      {
+        "id": "2607d",
+        "station": "Perth",
+        "url": "https://www.parliament.wa.gov.au/Hansard/hansard.nsf/0/4EBE23227E4729BF48257E11001A556A/%24file/C39%20S1%2020150319%20All.pdf#page=77",
+        "sha256": "91f61cb61acc151ec2d6f0a20b5839d98814723f41345b5d83c82f2cb5ef9ad5",
+        "expected": [
+          "1-13",
+          "2",
+          "2-13",
+          "4-13",
+          "6"
+        ],
+        "baseline": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "6"
+        ],
+        "revised": [
+          "1-13",
+          "2",
+          "2-13",
+          "4-13",
+          "6"
+        ]
+      },
+      {
+        "id": "2609b",
+        "station": "Perth",
+        "url": "https://www.parliament.wa.gov.au/Hansard/hansard.nsf/0/4EBE23227E4729BF48257E11001A556A/%24file/C39%20S1%2020150319%20All.pdf#page=78",
+        "sha256": "00831f6659dbd9ed2f510d9c8635718660d6d8bb69ed54ac720fb478e4d0f1b2",
+        "expected": [
+          "1-13",
+          "2",
+          "3-13",
+          "4-13",
+          "6"
+        ],
+        "baseline": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "6"
+        ],
+        "revised": [
+          "1-13",
+          "2",
+          "3-13",
+          "4-13",
+          "6"
+        ]
+      }
+    ]
+  }
+}

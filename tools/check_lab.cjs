@@ -170,8 +170,12 @@ console.log('Reader parity',checked);
 assert.deepEqual([...globalThis.DetourAudit.references('Elevator 24, the lift at Gate C, is closed.')],[]);
 assert.deepEqual([...globalThis.DetourAudit.references('1. Use the elevator\n2. Cross the lobby.')],[]);
 assert.deepEqual([...globalThis.DetourAudit.references('Take the elevators. \r\n2. Ride lift 8 down.')].map(r=>r.to),['8']);
-for(const id of ['G1','G-2','S02','A17']) assert(globalThis.DetourAudit.validId(id));
-for(const id of ['G','G 1','Exit B1','Garage 2']) assert(!globalThis.DetourAudit.validId(id));
+for(const id of ['G1','G-2','S02','A17','G','01-15']) assert(globalThis.DetourAudit.validId(id));
+for(const id of ['g','G 1','Exit B1','Garage 2','2-4-7']) assert(!globalThis.DetourAudit.validId(id));
+const mixed=check([notice('K','Use lift 3-07 instead.'),notice('3-07','Use Lift K.'),
+ notice('307','Use the elevator (x2) and change trains.')],'loop');
+assert.deepEqual(mixed.conflicts.map(x=>x.to).sort(),['3-07','K']);
+assert.deepEqual(mixed.unverified,[]);
 const letters=check([notice('G1','Go to elevator S02 at Exit B1.'),
  notice('S02','Use garage lifts (G1 or G2).'),notice('B1','Follow the ramp.')],'loop');
 assert.deepEqual(letters.unverified,['G2']);
