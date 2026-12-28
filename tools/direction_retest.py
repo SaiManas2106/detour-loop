@@ -31,14 +31,14 @@ def parking(reader,record,folder):
     return result
 
 
-def reread(lock,other,folder):
+def reread(lock,other,folder,reader=revised):
     cases=unnumbered.sources(lock,folder)
     if (unnumbered.measure(unnumbered.baseline,cases)!=role_audit.read("direction-first") or
             parking(unnumbered.baseline,other,folder)!=role_audit.read("direction-parking-first")):
         raise ValueError("First readings changed")
-    if feed_audit.measure(feed_audit.audit()[1],folder,revised)!=role_audit.read("feed-first"):
+    if feed_audit.measure(feed_audit.audit()[1],folder,reader)!=role_audit.read("feed-first"):
         raise ValueError("Earlier feed readings changed")
-    return dict(passages=unnumbered.measure(revised,cases),parking=parking(revised,other,folder))
+    return dict(passages=unnumbered.measure(reader,cases),parking=parking(reader,other,folder))
 
 
 def compare(lock,other,data):

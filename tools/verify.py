@@ -127,6 +127,8 @@ def main():
         ("first operator and role checks", [*PYTHON, "tools/role_audit.py"]),
         ("revised exit directions", [*PYTHON, "tools/role_retest.py"]),
         ("first directions", [*PYTHON, "tools/unnumbered.py"]),
+        ("metro first predictions", [*PYTHON, "tools/metro_audit.py"]),
+        ("metro development retest", [*PYTHON, "tools/metro_audit.py", "--current"]),
         ("retested directions", [*PYTHON, "tools/direction_retest.py"]),
         ("service feed decisions", [*PYTHON, "tools/feed_audit.py"]),
         ("affected lift substitutions", [*PYTHON, "tools/swap_audit.py"]),

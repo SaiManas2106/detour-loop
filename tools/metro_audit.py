@@ -10,8 +10,9 @@ import sys
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 
+import access_reader as revised
 import service_reader as baseline
-from tools import operator_gate, role_audit, unnumbered
+from tools import direction_retest, operator_gate, role_audit, status_audit, unnumbered
 from tools.context_eval import metrics
 
 
@@ -80,20 +81,39 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--captures",type=Path)
     parser.add_argument("--record",action="store_true")
+    parser.add_argument("--current",action="store_true",help="Report development retests separately")
     args=parser.parse_args()
     _,rows=audit()
     if args.record and not args.captures:
         parser.error("Provide the original files")
-    name="direction-metro-first"
+    name="direction-metro-retest" if args.current else "direction-metro-first"
+    if args.current:
+        print("Earlier unchanged readings",status_audit.regression(bool(args.captures),revised))
+        if args.captures:
+            other=role_audit.read("direction-parking")
+            earlier=direction_retest.reread(unnumbered.audit()[1],other,args.captures,revised)
+            if earlier!=role_audit.read("direction-retest"):
+                raise ValueError("Earlier direction readings changed")
     if args.captures:
-        actual=measure(baseline,rows,args.captures)
+        actual=measure(revised if args.current else baseline,rows,args.captures)
         if args.record:
             with (ROOT/"data"/(name+".json")).open("x",encoding="utf-8",newline="\n") as out:
                 json.dump(actual,out,indent=2)
                 out.write("\n")
         if actual!=role_audit.read(name):
             raise ValueError("Replayed results changed")
-    for group,result in summary(rows,role_audit.read(name)).items():
+    results=role_audit.read(name)
+    if args.current:
+        first=role_audit.read("direction-metro-first")
+        for y,before,after in zip(rows,first,results,strict=True):
+            for target,out in (("expected","ids"),("affected","affected"),("paths","paths"),("assisted","assisted")):
+                if any(x in y[target] and x not in after[out] for x in before[out]):
+                    raise ValueError("Lost a correct "+out+" entry")
+                if sorted(after[out],key=str)!=sorted(y[target],key=str):
+                    raise ValueError("Check retest "+out+" for "+y["id"])
+            if (y["assisted"] or y["paths"]) and not after["hold"]:
+                raise ValueError("A matching list must not release restricted advice")
+    for group,result in summary(rows,results).items():
         print(group,result["n"],result["ids"])
         if group=="direct":
             print({k:v for k,v in result.items() if k not in ("ids","n")})

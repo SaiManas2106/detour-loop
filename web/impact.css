@@ -164,3 +164,9 @@
   #copyArchive .copyResults small{min-height:0;font-size:13px}
   #copyArchive .copyResults strong{font-size:16px;white-space:nowrap}
 }
+#noticeResult{overflow-wrap:anywhere}
+#noticeResult .directions{background:white;border-radius:8px;margin:12px 0;padding:14px}
+#noticeResult .directions>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px;border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+#noticeResult .directions strong{font-variant-numeric:tabular-nums;color:#103a36}
+#noticeResult .directions .mini,#noticeResult .exitFinding p{margin:8px 0 0;font-weight:400}
+#noticeResult .exitFinding details{margin-top:8px}

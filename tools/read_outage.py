@@ -7,7 +7,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-import service_reader
+import access_reader
 import location_reader
 import context_reader
 import notice_reader
@@ -25,7 +25,7 @@ import local_reader as local
 import outage_reader as role
 from outage_tokens import EXPANDED
 
-READERS = {"copy": service_reader, "location": location_reader, "context": context_reader, "notice": notice_reader, "map": map_reader, "bulletin": bulletin_reader, "transit": transit_reader,
+READERS = {"copy": access_reader, "location": location_reader, "context": context_reader, "notice": notice_reader, "map": map_reader, "bulletin": bulletin_reader, "transit": transit_reader,
            "layout": layout_reader, "groups": group_reader, "structured": structured_reader}
 
 
@@ -89,6 +89,13 @@ def read(text, method):
         report["warnings"] = result["warnings"]
     if method == "copy":
         report["affected"]=result["affected"]
+        for key in ("paths","assisted","condition_spans"):
+            report[key]=result[key]
+        for key,span in result["evidence"].items():
+            if span not in evidence.setdefault(key,[]):
+                evidence[key].append(span)
+        if result["paths"] or result["condition_spans"]:
+            report["review"]="Hold for verification. Keep each direction separate and check the access conditions."
         report["maintenance"]=result["maintenance"]
         if result["maintenance"]:
             report["review"]="Check the equipment named in the work notice and verify any replacement separately."

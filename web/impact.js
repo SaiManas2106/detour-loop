@@ -2,6 +2,7 @@
 function copyVerdict(c){
  const hold=c.affected?.length?' The draft names a lift reported unavailable ('+c.affected.map(esc).join(', ')+'). Hold for verification.':
    c.maintenance?.length?' The draft names a lift in the work notice ('+c.maintenance.map(esc).join(', ')+'). Hold for verification.':
+   c.conditions?' Hold for verification. The numbers alone cannot confirm which instructions apply.':
    c.hold?' Hold for source verification regardless of the list.':'';
  if((c.affected?.length||c.maintenance?.length)&&!c.source.length)return 'No numbered alternative was identified.'+hold;
  if(c.status==='manual')return 'Review manually. No direct replacement IDs were found.'+hold;
@@ -387,7 +388,7 @@ function exitVerdict(c){
     const warnings=output.marks.filter(m=>m.role==='warning').map(m=>m.id);
     const map=output.marks.filter(m=>m.role==='map').map(m=>m.id);
     const described=output.marks.some(m=>m.role==='location');
-    const title=output.copied?.maintenance?.length?'Check the lift named in the work notice':output.copied?.affected?.length?'Check the unavailable lift in the draft':output.conflicts.length?'Check the same lift in both fields':output.suggested.length?'Check the suggested IDs':described?'A lift is described without an ID':'No recommendation identified';
+    const title=output.copied?.maintenance?.length?'Check the lift named in the work notice':output.copied?.affected?.length?'Check the unavailable lift in the draft':output.conflicts.length?'Check the same lift in both fields':output.paths?.length?'Check the lifts for each direction':output.conditions?.length?'Check access conditions':output.suggested.length?'Check the suggested IDs':described?'A lift is described without an ID':'No recommendation identified';
     const result=$('#noticeResult');
     result.innerHTML=`<h2>${title}</h2><p class="original">${html}${esc(chars.slice(at).join(''))}</p>
       ${output.conflicts.length?`<p><b>Affected and suggested</b> · ${esc(output.conflicts.join(', '))}. Hold for verification.</p>`:''}
@@ -399,10 +400,16 @@ function exitVerdict(c){
       ${output.places?.length?`<p><b>Places in the directions</b> · ${output.places.map(x=>(x.kind==='exit'?'Exit ':'')+esc(x.key)).join(', ')}</p>`:''}
       ${output.update?'<p><b>Restoration wording found.</b> Check whether an update supersedes the earlier direction.</p>':''}
       ${output.tracks?.length?`<p><b>Track references to verify</b> · ${output.tracks.map(x=>'Lift '+esc(x.id)+' and track '+esc(x.track)).join(', ')}. These are location clues only.</p>`:''}
+      ${output.paths?.length?`<div class="directions"><b>Keep each direction separate</b>
+        ${output.paths.map(p=>`<div><span>Toward ${esc(p.direction)}</span><strong>${p.ids.map(esc).join(' → ')}</strong></div>`).join('')}
+        <p class="mini">Arrows show the order printed in this notice. Verify each step before copying it.</p></div>`:''}
+      ${output.conditions?.length?`<div class="exitFinding"><b>${output.assisted?.length?'Staff assistance indicated for '+output.assisted.map(esc).join(', '):'Check access conditions'}</b>
+        <p>Hold for verification. Keep eligibility and contact instructions with the draft.</p>
+        <details><summary>Read the conditions in the original</summary>${output.conditions.map(([a,b])=>`<p>${esc(chars.slice(a,b).join('').trim())}</p>`).join('')}</details></div>`:''}
       ${output.copied?`<p class="exitFinding" id="liftFinding"><b>Lift ID check</b> · ${copyVerdict(output.copied)}</p>`:''}
       ${output.comparison?`<p class="exitFinding"><b>Exit check</b> · ${exitVerdict(output.comparison)}</p>`:''}
       ${warnings.length?`<p><b>Explicit warnings</b> · ${esc(warnings.join(', '))}</p>`:''}
-      <p><b>${described?'Suggested IDs':'Suggested by the text'}</b> · ${esc(output.suggested.join(', ')||'None detected')}</p>
+      <p><b>${output.paths?.length?'All referenced alternatives, unordered':described?'Suggested IDs':'Suggested by the text'}</b> · ${esc(output.suggested.join(', ')||'None detected')}</p>
       <p class="mini">Check the wording and current conditions. This reading never changes a decision or confirms that a lift works.</p>`;
  };
  panel.ontoggle=async()=>{

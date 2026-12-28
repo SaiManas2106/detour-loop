@@ -168,6 +168,21 @@ const assert=require('node:assert/strict');
      await p.waitForSelector('#noticeResult .exitFinding');
      assert.match(await p.innerText('#noticeResult .exitFinding'),/Same exit numbers/);
    }
+   await p.selectOption('#noticeChoice','14');
+   const directions=p.locator('#noticeResult .directions>div');
+   assert.equal(await directions.count(),2);
+   assert.match(await directions.first().innerText(),/Porto\s*8 → 15/);
+   assert.match(await directions.last().innerText(),/Parco\s*8 → 16/);
+   assert.match(await p.innerText('#noticeResult'),/Staff assistance indicated for 15, 16/);
+   await p.locator('#noticeResult details summary').click();
+   assert.match(await p.innerText('#noticeResult'),/contattare il personale/);
+   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),p.viewportSize().width);
+   if(!p.url().startsWith('file:')){
+     await p.fill('#liftDraft','8,15,16');
+     await p.locator('#noticeRead').click();
+     await p.waitForSelector('#liftFinding');
+     assert.match(await p.innerText('#liftFinding'),/IDs match.*Hold.*numbers alone/);
+   }
    await p.selectOption('#noticeChoice','12');
    assert.equal(await p.locator('#noticeResult mark.affected').innerText(),'３');
    assert.equal(await p.locator('#noticeResult .suggested').innerText(),'７');
