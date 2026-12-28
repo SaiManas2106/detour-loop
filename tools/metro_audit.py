@@ -1,0 +1,103 @@
+"""Score lifts per article and check that each travel direction keeps its own sequence."""
+import argparse
+import hashlib
+from html import unescape
+import json
+from pathlib import Path
+import re
+import sys
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT))
+
+import service_reader as baseline
+from tools import operator_gate, role_audit, unnumbered
+from tools.context_eval import metrics
+
+
+def audit():
+    history,_=unnumbered.audit()
+    rows=role_audit.read("direction-metro")["rows"]
+    for item,y in zip(operator_gate.screen_batch(history,rows),rows,strict=True):
+        expected=[] if y["group"]=="operator-outage" else ["outside direct operator outages"]
+        if item["review"]!=expected:
+            raise ValueError(f"Check exposure of {y['id']}")
+    return history,rows
+
+
+def article(raw):
+    html=raw.decode("utf-8").split('<div class="post_content">',1)[1].split('<!-- //Post Content -->',1)[0]
+    blocks=re.findall(r"<(p|li)\b[^>]*>(.*?)</\1>",html,re.S)
+    values=[unescape(re.sub(r"<[^>]*>","",line)).strip() for _,line in blocks]
+    return "\n".join(s for s in values if s)
+
+
+def measure(reader,rows,folder):
+    out=[]
+    weights=reader.load()
+    for i,y in enumerate(rows):
+        t=article((folder/f"amt26-{i}.html").read_bytes())
+        if hashlib.sha256(t.encode()).hexdigest()!=y["sha256"] or role_audit.fingerprint(dict(text=t))!=y["normalized"]:
+            raise ValueError("Check original article for "+y["id"])
+        r=reader.predict(t,weights)
+        paths=[dict(line=t.count("\n",0,p["span"][0]),ids=p["ids"]) for p in r.get("paths",[])]
+        hold=reader.compare(r,r["model"])["hold"]
+        out.append(dict(id=y["id"],ids=r["model"],evidence=r["evidence"],paths=paths,
+                        affected=sorted({m["id"] for m in r["affected"]}),
+                        assisted=r.get("assisted",[]),hold=hold))
+    return out
+
+
+def summary(rows,readings):
+    groups={"direct":[],"first":[],"other":[]}
+    seen=set()
+    for y,p in zip(rows,readings,strict=True):
+        if y["id"]!=p["id"] or sorted(p["ids"])!=sorted(p["evidence"]):
+            raise ValueError("Check prediction order and evidence")
+        if y["group"]!="operator-outage":
+            groups["other"].append((y,p))
+            continue
+        groups["direct"].append((y,p))
+        key=y["agency"],y["template"]
+        if key not in seen:
+            groups["first"].append((y,p))
+            seen.add(key)
+    out={}
+    for k,pairs in groups.items():
+        stats=dict(n=len(pairs))
+        for name in ("ids","affected","assisted","paths"):
+            def values(row,want):
+                if name=="paths":
+                    return {(v["line"],tuple(v["ids"])) for v in row[name]}
+                return set(row["expected" if want and name=="ids" else name])
+            stats[name]=metrics((values(y,True),values(p,False)) for y,p in pairs)
+        stats["holds_on_restricted"]=sum(int(p["hold"]) for y,p in pairs if y["assisted"])
+        out[k]=stats
+    return out
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--captures",type=Path)
+    parser.add_argument("--record",action="store_true")
+    args=parser.parse_args()
+    _,rows=audit()
+    if args.record and not args.captures:
+        parser.error("Provide the original files")
+    name="direction-metro-first"
+    if args.captures:
+        actual=measure(baseline,rows,args.captures)
+        if args.record:
+            with (ROOT/"data"/(name+".json")).open("x",encoding="utf-8",newline="\n") as out:
+                json.dump(actual,out,indent=2)
+                out.write("\n")
+        if actual!=role_audit.read(name):
+            raise ValueError("Replayed results changed")
+    for group,result in summary(rows,role_audit.read(name)).items():
+        print(group,result["n"],result["ids"])
+        if group=="direct":
+            print({k:v for k,v in result.items() if k not in ("ids","n")})
+
+
+if __name__=="__main__":
+    main()
