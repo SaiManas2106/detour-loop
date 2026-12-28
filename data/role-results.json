@@ -1,0 +1,1353 @@
+{
+  "location-probe": {
+    "scores": {
+      "all": {
+        "n": 8,
+        "before": {
+          "ids": {
+            "correct": 0,
+            "extra": 2,
+            "missed": 0,
+            "exact": 6,
+            "precision": 0.0,
+            "recall": null
+          },
+          "descriptions": {
+            "correct": 0,
+            "extra": 0,
+            "missed": 3,
+            "exact": 5,
+            "precision": null,
+            "recall": 0.0
+          },
+          "labels": {
+            "correct": 0,
+            "extra": 0,
+            "missed": 2,
+            "exact": 7,
+            "precision": null,
+            "recall": 0.0
+          }
+        },
+        "first": {
+          "ids": {
+            "correct": 0,
+            "extra": 0,
+            "missed": 0,
+            "exact": 8,
+            "precision": null,
+            "recall": null
+          },
+          "descriptions": {
+            "correct": 3,
+            "extra": 0,
+            "missed": 0,
+            "exact": 8,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "labels": {
+            "correct": 2,
+            "extra": 0,
+            "missed": 0,
+            "exact": 8,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        }
+      },
+      "operators": {
+        "n": 6,
+        "before": {
+          "ids": {
+            "correct": 0,
+            "extra": 2,
+            "missed": 0,
+            "exact": 4,
+            "precision": 0.0,
+            "recall": null
+          },
+          "descriptions": {
+            "correct": 0,
+            "extra": 0,
+            "missed": 2,
+            "exact": 4,
+            "precision": null,
+            "recall": 0.0
+          },
+          "labels": {
+            "correct": 0,
+            "extra": 0,
+            "missed": 0,
+            "exact": 6,
+            "precision": null,
+            "recall": null
+          }
+        },
+        "first": {
+          "ids": {
+            "correct": 0,
+            "extra": 0,
+            "missed": 0,
+            "exact": 6,
+            "precision": null,
+            "recall": null
+          },
+          "descriptions": {
+            "correct": 2,
+            "extra": 0,
+            "missed": 0,
+            "exact": 6,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "labels": {
+            "correct": 0,
+            "extra": 0,
+            "missed": 0,
+            "exact": 6,
+            "precision": null,
+            "recall": null
+          }
+        }
+      },
+      "distinct_templates": {
+        "n": 4,
+        "before": {
+          "ids": {
+            "correct": 0,
+            "extra": 2,
+            "missed": 0,
+            "exact": 2,
+            "precision": 0.0,
+            "recall": null
+          },
+          "descriptions": {
+            "correct": 0,
+            "extra": 0,
+            "missed": 2,
+            "exact": 2,
+            "precision": null,
+            "recall": 0.0
+          },
+          "labels": {
+            "correct": 0,
+            "extra": 0,
+            "missed": 0,
+            "exact": 4,
+            "precision": null,
+            "recall": null
+          }
+        },
+        "first": {
+          "ids": {
+            "correct": 0,
+            "extra": 0,
+            "missed": 0,
+            "exact": 4,
+            "precision": null,
+            "recall": null
+          },
+          "descriptions": {
+            "correct": 2,
+            "extra": 0,
+            "missed": 0,
+            "exact": 4,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "labels": {
+            "correct": 0,
+            "extra": 0,
+            "missed": 0,
+            "exact": 4,
+            "precision": null,
+            "recall": null
+          }
+        }
+      },
+      "by_source": {
+        "City of Fujisawa": {
+          "n": 1,
+          "before": {
+            "ids": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            },
+            "descriptions": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 1,
+              "exact": 0,
+              "precision": null,
+              "recall": 0.0
+            },
+            "labels": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 2,
+              "exact": 0,
+              "precision": null,
+              "recall": 0.0
+            }
+          },
+          "first": {
+            "ids": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            },
+            "descriptions": {
+              "correct": 1,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": 1.0,
+              "recall": 1.0
+            },
+            "labels": {
+              "correct": 2,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": 1.0,
+              "recall": 1.0
+            }
+          }
+        },
+        "Shinano Railway": {
+          "n": 1,
+          "before": {
+            "ids": {
+              "correct": 0,
+              "extra": 1,
+              "missed": 0,
+              "exact": 0,
+              "precision": 0.0,
+              "recall": null
+            },
+            "descriptions": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 1,
+              "exact": 0,
+              "precision": null,
+              "recall": 0.0
+            },
+            "labels": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            }
+          },
+          "first": {
+            "ids": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            },
+            "descriptions": {
+              "correct": 1,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": 1.0,
+              "recall": 1.0
+            },
+            "labels": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            }
+          }
+        },
+        "Kintetsu Railway": {
+          "n": 1,
+          "before": {
+            "ids": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            },
+            "descriptions": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 1,
+              "exact": 0,
+              "precision": null,
+              "recall": 0.0
+            },
+            "labels": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            }
+          },
+          "first": {
+            "ids": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            },
+            "descriptions": {
+              "correct": 1,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": 1.0,
+              "recall": 1.0
+            },
+            "labels": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            }
+          }
+        },
+        "Nagoya Transportation Bureau": {
+          "n": 1,
+          "before": {
+            "ids": {
+              "correct": 0,
+              "extra": 1,
+              "missed": 0,
+              "exact": 0,
+              "precision": 0.0,
+              "recall": null
+            },
+            "descriptions": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            },
+            "labels": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            }
+          },
+          "first": {
+            "ids": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            },
+            "descriptions": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            },
+            "labels": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            }
+          }
+        },
+        "Tama Monorail": {
+          "n": 3,
+          "before": {
+            "ids": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 3,
+              "precision": null,
+              "recall": null
+            },
+            "descriptions": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 3,
+              "precision": null,
+              "recall": null
+            },
+            "labels": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 3,
+              "precision": null,
+              "recall": null
+            }
+          },
+          "first": {
+            "ids": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 3,
+              "precision": null,
+              "recall": null
+            },
+            "descriptions": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 3,
+              "precision": null,
+              "recall": null
+            },
+            "labels": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 3,
+              "precision": null,
+              "recall": null
+            }
+          }
+        },
+        "Tokyo Metro": {
+          "n": 1,
+          "before": {
+            "ids": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            },
+            "descriptions": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            },
+            "labels": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            }
+          },
+          "first": {
+            "ids": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            },
+            "descriptions": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            },
+            "labels": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            }
+          }
+        }
+      }
+    },
+    "rows": [
+      {
+        "id": "probe22-1",
+        "normalized": "f2a7c4a1003cc75ae3799680d78a5c2fb279025bef54d423170f3772c196f6c4",
+        "before": {
+          "ids": [],
+          "descriptions": [],
+          "labels": []
+        },
+        "first": {
+          "ids": [],
+          "descriptions": [
+            [
+              56,
+              90
+            ]
+          ],
+          "labels": [
+            "1",
+            "2"
+          ]
+        }
+      },
+      {
+        "id": "probe22-2",
+        "normalized": "a0bdf11664c288d3e1330e07651fedd1d74a5bfc332a4783e893bad175a334ce",
+        "before": {
+          "ids": [
+            "1"
+          ],
+          "descriptions": [],
+          "labels": []
+        },
+        "first": {
+          "ids": [],
+          "descriptions": [
+            [
+              130,
+              183
+            ]
+          ],
+          "labels": []
+        }
+      },
+      {
+        "id": "probe22-3",
+        "normalized": "8b3708c8b927dcd681a2d2eaca4930d5678b763ad373a4c6730955db0508521b",
+        "before": {
+          "ids": [],
+          "descriptions": [],
+          "labels": []
+        },
+        "first": {
+          "ids": [],
+          "descriptions": [
+            [
+              474,
+              542
+            ]
+          ],
+          "labels": []
+        }
+      },
+      {
+        "id": "probe22-4",
+        "normalized": "379d512f3a9b5904ffa91c95c6caf40d82d0d2a90ee7eb314f50ab454a92b3bf",
+        "before": {
+          "ids": [
+            "2"
+          ],
+          "descriptions": [],
+          "labels": []
+        },
+        "first": {
+          "ids": [],
+          "descriptions": [],
+          "labels": []
+        }
+      },
+      {
+        "id": "probe22-5",
+        "normalized": "7a0eaf1f44a99604f87696e21493c05511798b02bceded852a30b20495ca55f2",
+        "before": {
+          "ids": [],
+          "descriptions": [],
+          "labels": []
+        },
+        "first": {
+          "ids": [],
+          "descriptions": [],
+          "labels": []
+        }
+      },
+      {
+        "id": "probe22-6",
+        "normalized": "5b54139c0c6ca76153339f20f219a2fa343132d44d8e923aba6b1684ae773084",
+        "before": {
+          "ids": [],
+          "descriptions": [],
+          "labels": []
+        },
+        "first": {
+          "ids": [],
+          "descriptions": [],
+          "labels": []
+        }
+      },
+      {
+        "id": "probe22-7",
+        "normalized": "ef968f571da732b3862ab01e2bc25bce84e31b11facf47f3c470da908ff1b0f8",
+        "before": {
+          "ids": [],
+          "descriptions": [],
+          "labels": []
+        },
+        "first": {
+          "ids": [],
+          "descriptions": [],
+          "labels": []
+        }
+      },
+      {
+        "id": "probe22-8",
+        "normalized": "765adfee7adbdb29f753cf2fe418effa7758a6ebedb209ce16706c4ce97f1d98",
+        "before": {
+          "ids": [],
+          "descriptions": [],
+          "labels": []
+        },
+        "first": {
+          "ids": [],
+          "descriptions": [],
+          "labels": []
+        }
+      }
+    ]
+  },
+  "location-holdout": {
+    "scores": {
+      "all": {
+        "n": 8,
+        "before": {
+          "ids": {
+            "correct": 0,
+            "extra": 1,
+            "missed": 0,
+            "exact": 7,
+            "precision": 0.0,
+            "recall": null
+          },
+          "descriptions": {
+            "correct": 0,
+            "extra": 0,
+            "missed": 6,
+            "exact": 2,
+            "precision": null,
+            "recall": 0.0
+          },
+          "labels": {
+            "correct": 0,
+            "extra": 0,
+            "missed": 0,
+            "exact": 8,
+            "precision": null,
+            "recall": null
+          }
+        },
+        "first": {
+          "ids": {
+            "correct": 0,
+            "extra": 1,
+            "missed": 0,
+            "exact": 7,
+            "precision": 0.0,
+            "recall": null
+          },
+          "descriptions": {
+            "correct": 2,
+            "extra": 0,
+            "missed": 4,
+            "exact": 4,
+            "precision": 1.0,
+            "recall": 0.33333
+          },
+          "labels": {
+            "correct": 0,
+            "extra": 0,
+            "missed": 0,
+            "exact": 8,
+            "precision": null,
+            "recall": null
+          }
+        }
+      },
+      "operators": {
+        "n": 4,
+        "before": {
+          "ids": {
+            "correct": 0,
+            "extra": 0,
+            "missed": 0,
+            "exact": 4,
+            "precision": null,
+            "recall": null
+          },
+          "descriptions": {
+            "correct": 0,
+            "extra": 0,
+            "missed": 3,
+            "exact": 1,
+            "precision": null,
+            "recall": 0.0
+          },
+          "labels": {
+            "correct": 0,
+            "extra": 0,
+            "missed": 0,
+            "exact": 4,
+            "precision": null,
+            "recall": null
+          }
+        },
+        "first": {
+          "ids": {
+            "correct": 0,
+            "extra": 0,
+            "missed": 0,
+            "exact": 4,
+            "precision": null,
+            "recall": null
+          },
+          "descriptions": {
+            "correct": 1,
+            "extra": 0,
+            "missed": 2,
+            "exact": 2,
+            "precision": 1.0,
+            "recall": 0.33333
+          },
+          "labels": {
+            "correct": 0,
+            "extra": 0,
+            "missed": 0,
+            "exact": 4,
+            "precision": null,
+            "recall": null
+          }
+        }
+      },
+      "distinct_templates": {
+        "n": 4,
+        "before": {
+          "ids": {
+            "correct": 0,
+            "extra": 0,
+            "missed": 0,
+            "exact": 4,
+            "precision": null,
+            "recall": null
+          },
+          "descriptions": {
+            "correct": 0,
+            "extra": 0,
+            "missed": 3,
+            "exact": 1,
+            "precision": null,
+            "recall": 0.0
+          },
+          "labels": {
+            "correct": 0,
+            "extra": 0,
+            "missed": 0,
+            "exact": 4,
+            "precision": null,
+            "recall": null
+          }
+        },
+        "first": {
+          "ids": {
+            "correct": 0,
+            "extra": 0,
+            "missed": 0,
+            "exact": 4,
+            "precision": null,
+            "recall": null
+          },
+          "descriptions": {
+            "correct": 1,
+            "extra": 0,
+            "missed": 2,
+            "exact": 2,
+            "precision": 1.0,
+            "recall": 0.33333
+          },
+          "labels": {
+            "correct": 0,
+            "extra": 0,
+            "missed": 0,
+            "exact": 4,
+            "precision": null,
+            "recall": null
+          }
+        }
+      },
+      "by_source": {
+        "Tokyo Monorail": {
+          "n": 2,
+          "before": {
+            "ids": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 2,
+              "precision": null,
+              "recall": null
+            },
+            "descriptions": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 2,
+              "exact": 0,
+              "precision": null,
+              "recall": 0.0
+            },
+            "labels": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 2,
+              "precision": null,
+              "recall": null
+            }
+          },
+          "first": {
+            "ids": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 2,
+              "precision": null,
+              "recall": null
+            },
+            "descriptions": {
+              "correct": 1,
+              "extra": 0,
+              "missed": 1,
+              "exact": 1,
+              "precision": 1.0,
+              "recall": 0.5
+            },
+            "labels": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 2,
+              "precision": null,
+              "recall": null
+            }
+          }
+        },
+        "JR Hokkaido": {
+          "n": 1,
+          "before": {
+            "ids": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            },
+            "descriptions": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 1,
+              "exact": 0,
+              "precision": null,
+              "recall": 0.0
+            },
+            "labels": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            }
+          },
+          "first": {
+            "ids": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            },
+            "descriptions": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 1,
+              "exact": 0,
+              "precision": null,
+              "recall": 0.0
+            },
+            "labels": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            }
+          }
+        },
+        "Hokuso Railway": {
+          "n": 1,
+          "before": {
+            "ids": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            },
+            "descriptions": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            },
+            "labels": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            }
+          },
+          "first": {
+            "ids": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            },
+            "descriptions": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            },
+            "labels": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            }
+          }
+        },
+        "Tokyu Railways": {
+          "n": 1,
+          "before": {
+            "ids": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            },
+            "descriptions": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            },
+            "labels": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            }
+          },
+          "first": {
+            "ids": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            },
+            "descriptions": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            },
+            "labels": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            }
+          }
+        },
+        "Town of Kumatori": {
+          "n": 1,
+          "before": {
+            "ids": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            },
+            "descriptions": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 1,
+              "exact": 0,
+              "precision": null,
+              "recall": 0.0
+            },
+            "labels": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            }
+          },
+          "first": {
+            "ids": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            },
+            "descriptions": {
+              "correct": 1,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": 1.0,
+              "recall": 1.0
+            },
+            "labels": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            }
+          }
+        },
+        "City of Sapporo": {
+          "n": 1,
+          "before": {
+            "ids": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            },
+            "descriptions": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 1,
+              "exact": 0,
+              "precision": null,
+              "recall": 0.0
+            },
+            "labels": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            }
+          },
+          "first": {
+            "ids": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            },
+            "descriptions": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 1,
+              "exact": 0,
+              "precision": null,
+              "recall": 0.0
+            },
+            "labels": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            }
+          }
+        },
+        "Fukuoka Chikagai Development": {
+          "n": 1,
+          "before": {
+            "ids": {
+              "correct": 0,
+              "extra": 1,
+              "missed": 0,
+              "exact": 0,
+              "precision": 0.0,
+              "recall": null
+            },
+            "descriptions": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 1,
+              "exact": 0,
+              "precision": null,
+              "recall": 0.0
+            },
+            "labels": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            }
+          },
+          "first": {
+            "ids": {
+              "correct": 0,
+              "extra": 1,
+              "missed": 0,
+              "exact": 0,
+              "precision": 0.0,
+              "recall": null
+            },
+            "descriptions": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 1,
+              "exact": 0,
+              "precision": null,
+              "recall": 0.0
+            },
+            "labels": {
+              "correct": 0,
+              "extra": 0,
+              "missed": 0,
+              "exact": 1,
+              "precision": null,
+              "recall": null
+            }
+          }
+        }
+      }
+    },
+    "rows": [
+      {
+        "id": "fresh22-1",
+        "normalized": "005df5759e9e6dd9527bddb4db0a9743a25540ce550f11f69b422360c1a8b2f9",
+        "before": {
+          "ids": [],
+          "descriptions": [],
+          "labels": []
+        },
+        "first": {
+          "ids": [],
+          "descriptions": [
+            [
+              157,
+              197
+            ],
+            [
+              369,
+              384
+            ]
+          ],
+          "labels": []
+        }
+      },
+      {
+        "id": "fresh22-2",
+        "normalized": "93b286b9018fcc571d543f8ae61940eb40b3bf68ce3abebdbf5405d7a17092bc",
+        "before": {
+          "ids": [],
+          "descriptions": [],
+          "labels": []
+        },
+        "first": {
+          "ids": [],
+          "descriptions": [],
+          "labels": []
+        }
+      },
+      {
+        "id": "fresh22-3",
+        "normalized": "b388ffc15814c41012c7d0918ad52f73b4cc4c8ede4a71a48a77415704a8dd81",
+        "before": {
+          "ids": [],
+          "descriptions": [],
+          "labels": []
+        },
+        "first": {
+          "ids": [],
+          "descriptions": [],
+          "labels": []
+        }
+      },
+      {
+        "id": "fresh22-4",
+        "normalized": "3e8c7a59878543605b047fae2ea6d827964f8f3d6bb360eb7dbf6c21d9773eca",
+        "before": {
+          "ids": [],
+          "descriptions": [],
+          "labels": []
+        },
+        "first": {
+          "ids": [],
+          "descriptions": [],
+          "labels": []
+        }
+      },
+      {
+        "id": "fresh22-5",
+        "normalized": "0773677c7b1bef6927ae62462f09cd0084e47f382d98791c7a57236a5dff917e",
+        "before": {
+          "ids": [],
+          "descriptions": [],
+          "labels": []
+        },
+        "first": {
+          "ids": [],
+          "descriptions": [],
+          "labels": []
+        }
+      },
+      {
+        "id": "fresh22-6",
+        "normalized": "d5a34969fcad30e9a524b62fb67507dd4706eb87562804660db413767a5f77b2",
+        "before": {
+          "ids": [],
+          "descriptions": [],
+          "labels": []
+        },
+        "first": {
+          "ids": [],
+          "descriptions": [
+            [
+              114,
+              151
+            ]
+          ],
+          "labels": []
+        }
+      },
+      {
+        "id": "fresh22-7",
+        "normalized": "3d322e478e06ae4f76682a034621e1398f597be85c1f28c13cccb66b13e0c94e",
+        "before": {
+          "ids": [],
+          "descriptions": [],
+          "labels": []
+        },
+        "first": {
+          "ids": [],
+          "descriptions": [],
+          "labels": []
+        }
+      },
+      {
+        "id": "fresh22-8",
+        "normalized": "9d3d2df3a4312485475317962e8330ab06be4b33daae166e5dffae2bbb47d7a5",
+        "before": {
+          "ids": [
+            "8"
+          ],
+          "descriptions": [],
+          "labels": []
+        },
+        "first": {
+          "ids": [
+            "8"
+          ],
+          "descriptions": [],
+          "labels": []
+        }
+      }
+    ]
+  },
+  "stress": {
+    "before": {
+      "n": 126,
+      "correct": 56,
+      "extra": 20,
+      "missed": 16,
+      "exact": 90,
+      "precision": 0.73684,
+      "recall": 0.77778,
+      "errors": {
+        "prohibition": 10,
+        "status": 10,
+        "circled asset": 16
+      }
+    },
+    "first": {
+      "n": 126,
+      "correct": 72,
+      "extra": 0,
+      "missed": 0,
+      "exact": 126,
+      "precision": 1.0,
+      "recall": 1.0,
+      "errors": {}
+    }
+  }
+}
