@@ -1,0 +1,122 @@
+"""Read the structured route holdouts independently of the prose study."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from tools.grounded_study import THIRTEENTH, DATA, extract, first, parity
+from language import RX
+import route_steps as route
+import local_reader as local
+
+LOCKS = {
+    "osaka": ("57330903560e70396c86cb58b2c4984fc0c8ce578c811bd27b268b0cf4072c79",
+              "f83b58d16ba42f872207ae6c11e3d46480ae6236a57b8bad04a6c1592ba67840"),
+}
+METHODS = ("baseline", "rules", "model", "combined")
+PROMPT = first.sha(json.dumps([route.thread(""), route.focused.SCHEMA], sort_keys=True))
+
+
+def source(group):
+    digest, protocol = LOCKS[group]
+    folder = first.INPUT / group
+    if hashlib.sha256((folder / "protocol.json").read_bytes()).hexdigest() != protocol:
+        raise ValueError("Check original source log")
+    # Keep punctuation and letter case in distinct route steps.
+    docs = [json.loads((folder / (name + ".json")).read_bytes()) for name in ("rows", "blind", "second")]
+    rows, blind, labels = docs
+    if (hashlib.sha256((folder / "rows.json").read_bytes()).hexdigest() != digest
+            or [{k: r[k] for k in ("id", "agency", "station", "url", "text")} for r in rows] != blind
+            or len(labels) != len(rows) or len({r["text"] for r in rows}) != len(rows)):
+        raise ValueError("Check source material")
+    second = {r["id"]: sorted(r["expected"]) for r in labels}
+    if any(second[r["id"]] != sorted(r["expected"]) for r in rows):
+        raise ValueError("Resolve labels before inference")
+    return rows
+
+
+def record(row, votes):
+    text = row["text"]
+    if [list(span) for span, _ in route.questions(text)] != [v[:3] for v in votes]:
+        raise ValueError("Unexpected candidate")
+    steps = route.exact_steps(text)
+    rules, _ = extract(text, RX)
+    return dict(id=row["id"], station=row["station"], url=row["url"], sha256=first.sha(text),
+                sequence=first.sha("\n".join(text.splitlines()[2:])),
+                prompts=[first.sha(q) for _, q in route.questions(text)], votes=votes, steps=steps,
+                expected=sorted(row["expected"]), baseline=extract(text, THIRTEENTH)[0], rules=rules,
+                **route.compare(rules, steps, votes))
+
+
+def results(rows):
+    by_steps = {}
+    calls = {}
+    for r in rows:
+        by_steps.setdefault(r["sequence"], r)
+        for key, vote in zip(r["prompts"], r["votes"], strict=True):
+            if vote[3] not in ("USE", "OTHER", "FAILED") or calls.setdefault(key, vote[3:]) != vote[3:]:
+                raise ValueError("Inconsistent local decision")
+    return dict(all=first.summarize(rows, METHODS),
+                unique_steps=first.summarize(list(by_steps.values()), METHODS),
+                candidates=sum(len(r["votes"]) for r in rows),
+                calls=len(calls), failures=sum(v[0] == "FAILED" for v in calls.values()))
+
+
+def capture(group, path):
+    if path.exists():
+        raise ValueError("First results already exist")
+    source_rows = source(group)
+    runtime = local.identity()
+    runtime["prompt_sha256"] = PROMPT
+    cache, rows = {}, []
+    for row in source_rows:
+        rows.append(record(row, route.infer(row["text"], cache)))
+    report = dict(inputs=list(LOCKS[group]), runtime=runtime, scores=results(rows), details=rows)
+    with path.open("x", encoding="utf-8", newline="\n") as f:
+        json.dump(report, f, indent=2)
+        f.write("\n")
+
+
+def verify(group, report, inputs=False):
+    rows = report["details"]
+    if (report["inputs"] != list(LOCKS[group]) or report["runtime"]["digest"] != local.DIGEST
+            or report["runtime"]["prompt_sha256"] != PROMPT or report["runtime"]["options"] != local.OPTIONS
+            or report["scores"] != results(rows) or len({r["id"] for r in rows}) != len(rows)):
+        raise ValueError("Check route predictions")
+    for r in rows:
+        expected = route.compare(r["rules"], r["steps"], r["votes"])
+        if any(r[k] != v for k, v in expected.items()):
+            raise ValueError("Changed model additions")
+    if inputs:
+        checks = []
+        for original, row in zip(source(group), rows, strict=True):
+            if record(original, row["votes"]) != row:
+                raise ValueError("Changed route or result")
+            checks.append([original["text"], extract(original["text"], RX)[1]])
+        parity(checks)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--capture", choices=LOCKS)
+    parser.add_argument("--inputs", action="store_true")
+    args = parser.parse_args()
+    seen = set()
+    for group in [args.capture] if args.capture else LOCKS:
+        path = (first.INPUT if args.capture else DATA) / f"steps-{group}.json"
+        if args.capture:
+            capture(group, path)
+        report = json.loads(path.read_bytes())
+        verify(group, report, args.inputs)
+        for r in report["details"]:
+            if r["sha256"] in seen:
+                raise ValueError("Repeated route")
+            seen.add(r["sha256"])
+        s = report["scores"]
+        print(group, s["all"]["cases"], "routes", s["candidates"], "candidates", s["calls"], "calls")
+        for key, score in s["all"]["metrics"].items():
+            print(key, score["tp"], "correct", score["fp"], "extra", score["fn"], "missed", score["lost"])
+    print("Verified", len(seen), "distinct route passages")

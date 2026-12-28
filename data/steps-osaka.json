@@ -1,0 +1,718 @@
+{
+  "inputs": [
+    "57330903560e70396c86cb58b2c4984fc0c8ce578c811bd27b268b0cf4072c79",
+    "f83b58d16ba42f872207ae6c11e3d46480ae6236a57b8bad04a6c1592ba67840"
+  ],
+  "runtime": {
+    "model": "llama3.2:3b",
+    "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "version": "0.40.22",
+    "quantization": "Q4_K_M",
+    "options": {
+      "temperature": 0,
+      "seed": 490,
+      "num_ctx": 2048,
+      "num_predict": 96
+    },
+    "prompt_sha256": "1d187602555ba3553efe5ff70525bc7531201efdc8aa0d0a37876d7cb2f4c513"
+  },
+  "scores": {
+    "all": {
+      "cases": 14,
+      "positive_cases": 0,
+      "failures": 0,
+      "metrics": {
+        "baseline": {
+          "exact": 14,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "false_alerts": 0,
+          "failed_ids": [],
+          "precision_interval": null,
+          "recall_interval": null,
+          "lost": {},
+          "gained": {},
+          "target_on_sample": false
+        },
+        "rules": {
+          "exact": 14,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "false_alerts": 0,
+          "failed_ids": [],
+          "precision_interval": null,
+          "recall_interval": null,
+          "lost": {},
+          "gained": {},
+          "target_on_sample": false
+        },
+        "model": {
+          "exact": 14,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "false_alerts": 0,
+          "failed_ids": [],
+          "valid_exact": 14,
+          "precision_interval": null,
+          "recall_interval": null,
+          "lost": {},
+          "gained": {},
+          "target_on_sample": false
+        },
+        "combined": {
+          "exact": 14,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "false_alerts": 0,
+          "failed_ids": [],
+          "precision_interval": null,
+          "recall_interval": null,
+          "lost": {},
+          "gained": {},
+          "target_on_sample": false
+        }
+      }
+    },
+    "unique_steps": {
+      "cases": 12,
+      "positive_cases": 0,
+      "failures": 0,
+      "metrics": {
+        "baseline": {
+          "exact": 12,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "false_alerts": 0,
+          "failed_ids": [],
+          "precision_interval": null,
+          "recall_interval": null,
+          "lost": {},
+          "gained": {},
+          "target_on_sample": false
+        },
+        "rules": {
+          "exact": 12,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "false_alerts": 0,
+          "failed_ids": [],
+          "precision_interval": null,
+          "recall_interval": null,
+          "lost": {},
+          "gained": {},
+          "target_on_sample": false
+        },
+        "model": {
+          "exact": 12,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "false_alerts": 0,
+          "failed_ids": [],
+          "valid_exact": 12,
+          "precision_interval": null,
+          "recall_interval": null,
+          "lost": {},
+          "gained": {},
+          "target_on_sample": false
+        },
+        "combined": {
+          "exact": 12,
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "false_alerts": 0,
+          "failed_ids": [],
+          "precision_interval": null,
+          "recall_interval": null,
+          "lost": {},
+          "gained": {},
+          "target_on_sample": false
+        }
+      }
+    },
+    "candidates": 38,
+    "calls": 25,
+    "failures": 0
+  },
+  "details": [
+    {
+      "id": "osaka9-C09-01",
+      "station": "Yumeshima",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/C/c09/",
+      "sha256": "33cb11b8bc74c8b5a11994dd809dad2035228dee56f3b68aec7b8d1ffb3f4606",
+      "sequence": "09ff4f8c618880e19e5284e60bf1a64b21e772b67c47b3d59edfff2bcd9cc174",
+      "prompts": [
+        "f78d5d95f951832badb154c742fc150ff50a3bb9afb98aa2857a9c34a7fdbd3d",
+        "c8ac7d5c05527bd85b71d5e65bce593efe028c7b713ae51418d806eb774030ce",
+        "97242756b97b679382689db884ffe10ab6a54f38ab0ff957b52828da2f374359",
+        "ccd472bbf3b8e1aa9d534c5b620e009a8be92216f909cd03adf95a54ce914478",
+        "5885f353267483bb01977e1f37b49e27965453760c7bb2b8b39692fa957e3c3a"
+      ],
+      "votes": [
+        [
+          "1",
+          43,
+          44,
+          "OTHER",
+          3769
+        ],
+        [
+          "2",
+          47,
+          48,
+          "OTHER",
+          652
+        ],
+        [
+          "1",
+          56,
+          57,
+          "OTHER",
+          577
+        ],
+        [
+          "1",
+          68,
+          69,
+          "OTHER",
+          558
+        ],
+        [
+          "2",
+          72,
+          73,
+          "OTHER",
+          585
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "osaka9-C10-01",
+      "station": "Cosmosquare",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/C/c10/",
+      "sha256": "0d34f87f5e2fa8bb5df1876835db356cae72631847344bdd278449312c5b2651",
+      "sequence": "7bce8f244044f23cdd2cd3d8ee515ea1ad9f90b4d5f70a6b0574aca53f173909",
+      "prompts": [
+        "0ff8e50079bfa5d67f2fa28aa4a182c365837ba6dd1c5081d6d84a6f91625267"
+      ],
+      "votes": [
+        [
+          "1",
+          49,
+          50,
+          "OTHER",
+          557
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "osaka9-C10-02",
+      "station": "Cosmosquare",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/C/c10/",
+      "sha256": "7c249a0e7e90cd8d879cc4d54b323ac62570c3cab050c2f891c8c0a4a1b14e53",
+      "sequence": "6a5e284730d1f758f028017078434288f63f3298c991fc61a4c5ebc2f809943b",
+      "prompts": [
+        "a58e401782618e2cde966ecca5be3ec004f48cf920abf3c0fca1b173be2e8951"
+      ],
+      "votes": [
+        [
+          "2",
+          49,
+          50,
+          "OTHER",
+          568
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "osaka9-C11-01",
+      "station": "Osakako",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/C/c11/",
+      "sha256": "dd9a1b2455427600246e9598978bba7d19488438b14792e8295a3a094d26b844",
+      "sequence": "57c37b5b59e421222805d9335e60fc2d3c7669b3e6878f8b7efce6651d459c47",
+      "prompts": [
+        "ccd472bbf3b8e1aa9d534c5b620e009a8be92216f909cd03adf95a54ce914478",
+        "5885f353267483bb01977e1f37b49e27965453760c7bb2b8b39692fa957e3c3a",
+        "7ed6ebb03bb1e90cb3f83da5e477dff01b8613e433046f4489da75e81c34c559"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          558
+        ],
+        [
+          "2",
+          46,
+          47,
+          "OTHER",
+          585
+        ],
+        [
+          "1",
+          73,
+          74,
+          "OTHER",
+          567
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "osaka9-C11-02",
+      "station": "Osakako",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/C/c11/",
+      "sha256": "7d54b6a1d3e9e061cabd14e0b38563ef6f9c20076742300dc5996a7e71218a08",
+      "sequence": "ce4e1287e2d1dc95f7123dcd2d7b00d888994ac86a31c63bd34b3ae825d982b4",
+      "prompts": [
+        "59d964ee2bd6a772993f7ee46694dc7f297c64b819d54ded0765d2c2bb7ecd9b",
+        "d5d0a3aafd14c20240fae47d7d3f2f87512586dbb9e787f196b092c5ecebb98e"
+      ],
+      "votes": [
+        [
+          "1",
+          43,
+          44,
+          "OTHER",
+          652
+        ],
+        [
+          "2",
+          49,
+          50,
+          "OTHER",
+          562
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "osaka9-C12-01",
+      "station": "Asashiobashi",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/C/c12/",
+      "sha256": "dce58117110c8fe157e81f5f9b63c1badddc59af6fed162efa6774bf0b116752",
+      "sequence": "0aeeb305878e6553a43f279d11cb35fc024317f7f27cf2b4fe65c4e1bd9ba045",
+      "prompts": [
+        "42c8aaa64a3e59418ee5906862aaf9147f460696a1451b9050cc423d056ee8e7",
+        "d84970149bbff0e8d6a251fba97518bb6f6d90f89024654f2fb744b9d74bdb43",
+        "88b154a48fbb01c04f3ff7aa9faca8174b95936109145c0f7b5fe95451dd37e1"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          597
+        ],
+        [
+          "1",
+          51,
+          52,
+          "OTHER",
+          631
+        ],
+        [
+          "7",
+          81,
+          82,
+          "OTHER",
+          559
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "osaka9-C12-02",
+      "station": "Asashiobashi",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/C/c12/",
+      "sha256": "ae8280e16dc4e5fac7d2fbfefb003b8781c061c03f5ea06e919deef5279654fd",
+      "sequence": "0aeeb305878e6553a43f279d11cb35fc024317f7f27cf2b4fe65c4e1bd9ba045",
+      "prompts": [
+        "633c404f0cbeef66825cb760187b13f45b186357008abc6bfbbf157b7d330e07",
+        "480884c66946a72bf092a5257ad1e9cb2b030a924b29a6d0a215962ff94518f3",
+        "88b154a48fbb01c04f3ff7aa9faca8174b95936109145c0f7b5fe95451dd37e1"
+      ],
+      "votes": [
+        [
+          "2",
+          42,
+          43,
+          "OTHER",
+          675
+        ],
+        [
+          "2",
+          51,
+          52,
+          "OTHER",
+          605
+        ],
+        [
+          "7",
+          81,
+          82,
+          "OTHER",
+          559
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "osaka9-C13-01",
+      "station": "Bentencho",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/C/c13/",
+      "sha256": "2cfaba3b2dac1b506fed11d67831928db17d004a9e6c2ff532faf306ba0c1cce",
+      "sequence": "a7e594293dbef5073243e640367cd25adc7f3c2228ee949c575241263ab23ded",
+      "prompts": [
+        "42c8aaa64a3e59418ee5906862aaf9147f460696a1451b9050cc423d056ee8e7",
+        "d84970149bbff0e8d6a251fba97518bb6f6d90f89024654f2fb744b9d74bdb43",
+        "c1acd0b4a231de681ba71361cdc8985fe397a66135c4c9bf1058533629eca3a7"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          597
+        ],
+        [
+          "1",
+          51,
+          52,
+          "OTHER",
+          631
+        ],
+        [
+          "4",
+          81,
+          82,
+          "OTHER",
+          672
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "osaka9-C13-02",
+      "station": "Bentencho",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/C/c13/",
+      "sha256": "7a0b9d9c5b1f5ea0fd1a3fe34d617dc7ea1aef586f1fe7766e9aa72901660520",
+      "sequence": "eb4fd26eae76873ef50587d3607d058696cfd2e2837e7c12a9648f0d9d32bd42",
+      "prompts": [
+        "afcdb56017d5da43b5ee9fe60dadbde0a1fb0b4aa88c29e8106568e35da6a1b5",
+        "dadc6acca95c20bf4cf09c35fd78e79ad72304e416b320eecfddd35a297a526a",
+        "029d3bc1c79068aaa57d5182ba51304324d9735c4d8c4d4885e6eae826d6b488"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          649
+        ],
+        [
+          "2",
+          51,
+          52,
+          "OTHER",
+          580
+        ],
+        [
+          "6",
+          81,
+          82,
+          "OTHER",
+          612
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "osaka9-C13-03",
+      "station": "Bentencho",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/C/c13/",
+      "sha256": "f8c1c7847b51c4790a8ce4c9727595b9d2212f1a392917a09344f7db15dc8153",
+      "sequence": "f827e0b28b77caed4bbfd3ee4771f6ad03224f0bead805592600fcab9c2e7a2f",
+      "prompts": [
+        "618fcb4299e8a9738b5cdfe38aa86d0a9630844d5f041ebe383445f83f854bca",
+        "7b086c384a96a9020155a505658fb0b91cf6c73b7cf0f29e6cee3785c7ca5381"
+      ],
+      "votes": [
+        [
+          "2",
+          42,
+          43,
+          "OTHER",
+          698
+        ],
+        [
+          "3",
+          51,
+          52,
+          "OTHER",
+          656
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "osaka9-C13-04",
+      "station": "Bentencho",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/C/c13/",
+      "sha256": "69b076f9a6cd917dc859cd1a890587718952b1e576cff88035686dfb4da768af",
+      "sequence": "a26165ef0e84e46bbeb81482f92bca1823eb536968444e37aaf2eed95d3291e7",
+      "prompts": [
+        "af359084c74beea1a87f6de9b574cfa29c7192729edcb37167c458d6b4ce901a",
+        "096a4842a913e394057ed51990807a92ca629f8ea3320a7eb641d6e69869845b",
+        "a493d07c13ee00aa9c1f82159093908df5944b14b19d5f7d4e4c90fc6db5bd9a"
+      ],
+      "votes": [
+        [
+          "1",
+          43,
+          44,
+          "OTHER",
+          667
+        ],
+        [
+          "2",
+          47,
+          48,
+          "OTHER",
+          655
+        ],
+        [
+          "3",
+          83,
+          84,
+          "OTHER",
+          609
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "osaka9-C14-01",
+      "station": "Kujo",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/C/c14/",
+      "sha256": "0e53170b3afa751ab78b6a339e08249040341c11cb06dd851dba632f8aa49315",
+      "sequence": "0c63319168109bb05413ffa9111524b3d87f15d29740f29c1b7a2ce344c8875a",
+      "prompts": [
+        "42c8aaa64a3e59418ee5906862aaf9147f460696a1451b9050cc423d056ee8e7",
+        "d84970149bbff0e8d6a251fba97518bb6f6d90f89024654f2fb744b9d74bdb43",
+        "68708a731042c1d821cc656d645f9d2f7e2f9728bce5d87cae7ca48dee44f646"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          597
+        ],
+        [
+          "1",
+          51,
+          52,
+          "OTHER",
+          631
+        ],
+        [
+          "2",
+          79,
+          80,
+          "OTHER",
+          689
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "osaka9-C14-02",
+      "station": "Kujo",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/C/c14/",
+      "sha256": "55e43f1f04c0958e67fbfc55cae55932d5a2307f026c67fed286f3615477bdfb",
+      "sequence": "0c63319168109bb05413ffa9111524b3d87f15d29740f29c1b7a2ce344c8875a",
+      "prompts": [
+        "633c404f0cbeef66825cb760187b13f45b186357008abc6bfbbf157b7d330e07",
+        "480884c66946a72bf092a5257ad1e9cb2b030a924b29a6d0a215962ff94518f3",
+        "68708a731042c1d821cc656d645f9d2f7e2f9728bce5d87cae7ca48dee44f646"
+      ],
+      "votes": [
+        [
+          "2",
+          42,
+          43,
+          "OTHER",
+          675
+        ],
+        [
+          "2",
+          51,
+          52,
+          "OTHER",
+          605
+        ],
+        [
+          "2",
+          79,
+          80,
+          "OTHER",
+          689
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    },
+    {
+      "id": "osaka9-C23-01",
+      "station": "Nagata",
+      "url": "https://subway.osakametro.co.jp/en/station_guide/C/c23/",
+      "sha256": "1379a144ba1e476648b097ede9ec12fcea1720736ec30e18ad00d46151110122",
+      "sequence": "2a3963b089e5dae5ad1de18e75ac4bb3f32614b2afa839c8d2b6555581bdde76",
+      "prompts": [
+        "ccd472bbf3b8e1aa9d534c5b620e009a8be92216f909cd03adf95a54ce914478",
+        "5885f353267483bb01977e1f37b49e27965453760c7bb2b8b39692fa957e3c3a",
+        "7ed6ebb03bb1e90cb3f83da5e477dff01b8613e433046f4489da75e81c34c559"
+      ],
+      "votes": [
+        [
+          "1",
+          42,
+          43,
+          "OTHER",
+          558
+        ],
+        [
+          "2",
+          46,
+          47,
+          "OTHER",
+          585
+        ],
+        [
+          "1",
+          67,
+          68,
+          "OTHER",
+          567
+        ]
+      ],
+      "steps": {},
+      "expected": [],
+      "baseline": [],
+      "rules": [],
+      "model": [],
+      "combined": [],
+      "failure": false
+    }
+  ]
+}

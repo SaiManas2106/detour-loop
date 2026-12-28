@@ -85,6 +85,7 @@ def main():
         ("local extraction", [*PYTHON, "tools/local_study.py"]),
         ("candidate classification", [*PYTHON, "tools/grounded_study.py"]),
         ("highlighted candidates", [*PYTHON, "tools/grounded_study.py", "--highlight"]),
+        ("station route steps", [*PYTHON, "tools/route_study.py"]),
         ("masked directions", [*PYTHON, "tools/direction_study.py"]),
         ("operator transfer", [*PYTHON, "tools/operator_check.py"]),
         ("operator retest", [*PYTHON, "tools/operator_check.py", "--current"]),
