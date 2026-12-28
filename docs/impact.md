@@ -2,6 +2,10 @@
 
 An editor sees two separate problems. A draft can mention the wrong lift without giving its number. A search can also retrieve a perfectly unrelated sentence. The useful question is how much text the editor sees **and** what the shortlist misses. [Study plan](impact-plan.md) · [Line-level results](../data/impact.json) · [Original labels](retrieval.md)
 
+## When the draft names the lift that was out
+
+Choose **Impact → Try a draft check**. The first example shows how an editor could copy the right number from the wrong sentence. Across [36 scripted list checks](copy-decisions.md), a number search missed 18 of 27 changes. The previous reader deferred 12 decisions and flagged two unchanged lists. The revision resolved both types of error on retest. Four conflicting sources in the older collection still trigger holds even if the draft numbers agree.
+
 ## When two saved reports disagree
 
 In **Impact → Compare Prague reports**, an editor can see why a guide that would pass a check against one status list needs a second look. [The Prague comparison](network-watch.md) separates two status flags from three guides with lift numbers missing from the index. It measures the review queue. A pilot would need to measure correct decisions and elapsed time against an editor using the same two reports and station names.

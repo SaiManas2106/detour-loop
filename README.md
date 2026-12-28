@@ -14,9 +14,15 @@ Run `python -B tools/replay.py` with Python 3.11+ and open `artifacts/Detour-Loo
 
 1. **Review desk.** Open the two Maverick sources at 05:05. Hold two specific instructions, check an ambiguous third line and leave the fare information alone. Advance to 08:00 and then 10:15. An estimate expiring proves nothing about service. Only the later update supplies shuttle wording.
 2. **Impact.** Switch from **Revised shortlist** to **Original top two**. See the overlooked courtyard sentence. Change the station to Assembly or count only explicit directions and watch the results change.
-3. **Test notices.** Change “use” to “do not use” to break a loop. Open **Inspect one notice with the local AI** for five saved examples. Run `python app.py` locally to check fresh text on your computer.
+3. **Test notices.** Change “use” to “do not use” to break a loop. Open **Inspect one notice with the local AI** for twelve saved examples. Run `python app.py` locally to check fresh text on your computer.
 
 ![Two archived directions pointing back to each other, with two draft holds and a separate wording check](docs/review-desk.png)
+
+## Can you spot the wrong lift?
+
+Open **Impact → Try a draft check**. In the [reported Delhi advisory](https://www.newdelhitimes.com/lift-no-02-at-haiderpur-badli-mor-metro-station-temporarily-unavailable/), 02 was unavailable and 01 was the alternative. The invented draft repeats a real number in the wrong role. Try flagging it, then check whether the next draft is correct. [See the decision](docs/copy-decision.png) · [Inspect first readings and the retest](docs/copy-decisions.md)
+
+On 36 scripted list checks from nine passages, the initial reader made 22 correct decisions. The revision made 36 on the same passages after repairs. Those 14 improvements resolved 12 deferrals and two unnecessary flags. The older 284 list checks stayed correct. Human outcomes and 95% precision at unseen transit operators remain unverified. Run `python -B app.py` to check a new notice against copied lift IDs on your computer.
 
 ## Would a second report change an editorial decision?
 

@@ -132,3 +132,7 @@ The [updated-text study](updated-text.md) fixed labels in [9f71e67](https://gith
 ## Comparing two captures of one status page
 
 We [split the Prague stations](https://github.com/SaiManas2106/detour-loop/commit/908b228) before testing the guides. The [first reading](https://github.com/SaiManas2106/detour-loop/commit/e53b0fc) found 64 of 73 indexed lifts at reserved stations. A [retest](https://github.com/SaiManas2106/detour-loop/commit/45d9022) recovered the nine missed references without losing any of the original matches. The [desk comparison](network-watch.md) retains all five additional numbers for investigation. The underlying reports do not supply a numbered substitute lift, so they cannot settle the cross-operator precision question.
+
+## Measuring copied lift numbers
+
+The [evaluation plan](copy-check-plan.md) preceded both batches. A [first repair](https://github.com/SaiManas2106/detour-loop/commit/18365e4) separated physical landmarks from instructions. The [later first reading](../data/copy-confirm-first.json) still missed a Korean instruction and one member of a Japanese pair. A [small model and rules](https://github.com/SaiManas2106/detour-loop/commit/16115a0) recovered both on retest. The [new exercise](copy-decisions.md) shows exactly which editorial errors changed. A [source history check](../tools/operator_gate.py) also catches prior directory exposure and familiar operators reported under new hosts.
