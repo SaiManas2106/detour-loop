@@ -13,6 +13,10 @@ The project starts with a plan and a hypothesis. Each version below records a de
 | [Private integration](verification.md) | Twenty decisions and version digests reproduced using a live Sprites connector | The historical review is independently runnable offline. |
 | [Human evaluation](editor-trial.md) | Two balanced forms, no participants yet | Measure the cost of checking suggestions and whether they improve decisions. |
 
+## Transit-only transfer and conflicting alternatives
+
+[The transit study](transit-results.md) separates operator announcements from municipal works and entrance closures. The [first reader](https://github.com/SaiManas2106/detour-loop/commit/4cc2c7d) found all 22 operator references but introduced two false alarms. The [field revision](https://github.com/SaiManas2106/detour-loop/commit/bc6f89a) added a warning for the same ID appearing as both affected and recommended. The [map revision](https://github.com/SaiManas2106/detour-loop/commit/d04c210) preserved printed groups and removed a false prediction in a new municipal notice. Three further railway controls had no named alternatives. The 95% transfer objective is still open.
+
 ## Named alternatives at new publishers
 
 [Four consecutive studies](agency-transfer.md) preserved both failures and gains. The [first revision](https://github.com/SaiManas2106/detour-loop/commit/c1ddf88) lost recommendations in tables. The [structured model](https://github.com/SaiManas2106/detour-loop/commit/6d8e355) missed printed ranges. The [group model](https://github.com/SaiManas2106/detour-loop/commit/d46ccbf) missed all ten alternatives in a Milan snapshot. The [layout model](https://github.com/SaiManas2106/detour-loop/commit/c31b252) reads equipment status on each part of the trip. It found both substitutes at two additional Milan stations and all five in a separate small test of new facility publishers. The latter tied the last two readers. [Inspect individual predictions and the test for lost IDs](../data/layout-transfer.json).
