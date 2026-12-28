@@ -4,13 +4,15 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Detour Loop · Accessibility desk</title>
   <link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/desk.css">
+  <script defer src="/inspect.js"></script>
   <script defer src="/desk.js"></script>
+  <script defer src="/lab.js"></script>
 </head>
 <body>
 <a class="skip" href="#review">Skip to review</a>
 <header><div class="top bound">
   <div class="brand"><img src="/mark.svg" width="36" height="36" alt="">Detour Loop</div>
-  <nav aria-label="Workspace"><button id="reviewTab" aria-current="page">Review desk</button><button id="reportTab">Evidence &amp; tests</button></nav>
+  <nav aria-label="Workspace"><button id="reviewTab" aria-current="page">Review desk</button><button id="labTab">Test notices</button><button id="reportTab">Evidence &amp; tests</button></nav>
   <span class="mode" id="mode">Checking…</span>
 </div></header>
 <main class="bound" id="review" tabindex="-1">
@@ -30,6 +32,7 @@
     <div class="grid">
       <div class="analysis">
         <section id="map" aria-label="Advisory references"></section>
+        <section id="proof" aria-label="Conflicting instructions"></section>
         <section aria-labelledby="evidenceTitle" id="sources"><div class="row"><h2 id="evidenceTitle">Source notices</h2><span class="mini">MassDOT · LAMP</span></div><div id="evidence"></div></section>
       </div>
       <aside class="card" aria-label="Editorial actions">
@@ -46,6 +49,31 @@
       </aside>
     </div>
     <div class="footnote" id="history"></div>
+  </section>
+  <section id="lab" hidden>
+    <div class="lead">
+      <div><div class="upper">Private simulation · In this browser</div><h1>Test the notices</h1></div>
+      <label class="picker"><span class="upper">Starting point</span><select id="labCases" aria-label="Starting point"></select></label>
+    </div>
+    <p class="lab-intro">Edit the directions, change a time window or add a third lift. Checks run as you type. Your edits stay on this device.</p>
+    <div class="grid">
+      <section>
+        <div class="row"><h2>Outage notices</h2><button id="resetLab" class="link">Reset example</button></div>
+        <p id="labContext" class="mini"></p>
+        <div id="labForms"></div>
+        <div class="row"><button id="addLab" class="plain">+ Add notice</button><span class="mini">Up to six lifts</span></div>
+        <button id="jumpReview" class="primary">View review ↓</button>
+      </section>
+      <aside id="labOutcome" class="card labResult" tabindex="-1">
+        <div class="upper">Review after edits</div>
+        <div id="verdict" aria-live="polite" aria-atomic="true"></div>
+        <div id="changes"></div>
+        <div id="quotes"></div>
+        <div id="reference"></div>
+        <div class="rule"></div>
+        <p class="mini">English numbered lift instructions only. A missing match cannot establish access. This simulation uses local rules. It never queries Pinecone or publishes edits.</p>
+      </aside>
+    </div>
   </section>
   <section id="report" hidden></section>
 </main>

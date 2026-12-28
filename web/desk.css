@@ -99,3 +99,42 @@ footer{color:var(--sub);font-size:12.5px;border-top:1px solid var(--line);paddin
 @media(max-width:790px){#times button:has(small) small{position:absolute;top:7px;right:5px}}
 @media(prefers-reduced-motion:no-preference){.flow{animation:move 4s linear 1}@keyframes move{to{stroke-dashoffset:-52}}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.excerpts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.excerpts article{border:1px solid var(--line);border-radius:11px;background:white;padding:15px;overflow-wrap:anywhere;min-width:0}
+.excerpts p{font-size:14px;line-height:1.55;margin:.4rem 0 0}
+.excerpts .upper{color:#8e391f;letter-spacing:.045em}
+#proof{margin:14px 0 0}#copyToLab{margin-top:7px;min-height:32px}
+#proof article:only-child,#quotes article{grid-column:1/-1}
+#lab h1{margin-top:4px}#lab .grid{margin-top:26px;align-items:start}
+.lab-intro{color:var(--sub);margin-top:12px}
+.labRow{min-width:0;margin:13px 0;padding:14px 19px 17px;border-radius:12px;background:white;border:1px solid var(--line)}
+.labRow legend{font:600 12px var(--mono);letter-spacing:.055em;text-transform:uppercase;background:var(--nav);color:white;border-radius:5px;padding:4px 10px}
+.labRow .row{justify-content:flex-start;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.labRow label{font-size:13px;color:var(--sub);font-weight:550;display:grid;gap:5px}
+.labRow input,.labRow select,.labRow textarea{color:var(--ink);font:400 15px/1.5 "Segoe UI",system-ui,sans-serif}
+.labRow input,.labRow select{height:39px;background:white;border:1px solid #bdc9cd;border-radius:8px;padding:6px 10px}
+.labRow input{width:88px;font:600 16px var(--mono)}
+.labRow details{margin-bottom:10px;border:none}.labRow .more{justify-content:space-between;font-size:13px}
+.removeNotice{margin:0 0 0 auto;min-height:38px}
+.labResult{position:sticky;top:15px;max-height:calc(100vh - 30px);overflow-y:auto}
+#jumpReview{display:none}
+.diagnosis{background:var(--nav);border-radius:11px;padding:20px;margin-top:12px;color:white}
+.diagnosis h2{font-size:24px;line-height:1.2;margin:.4em 0}
+.diagnosis .upper,.diagnosis p{color:#c6d9e3}.diagnosis p{margin:9px 0 0;font-size:14px}
+.route{color:#ffe3a8;font:600 17px/1.65 var(--mono);overflow-wrap:anywhere}.issue .route{color:#ffa785}
+#changes h3,#quotes h3,#searchProof h3{margin:18px 0 8px;font-size:16px}
+.delta{font:600 13px/1.6 var(--mono);padding:6px 9px;border-left:3px solid #467070;margin:5px 0;background:#f1f5f4}
+.delta.added{border-color:#b44921;background:#fff2e9}
+#quotes .excerpts article{padding:10px 12px;background:#f7f8f6}
+#reference details{border:none;margin-top:16px}.examples{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+#labCases{max-width:min(420px,90vw)}#searchCases{min-width:0;max-width:100%;width:100%}#searchProof .excerpts p{margin-bottom:8px}
+@media(max-width:790px){
+  nav{justify-content:space-between;gap:10px}nav button{font-size:clamp(11.5px,3.55vw,14px)}
+  #proof{order:1;width:100%;margin-top:0}.card{order:2}
+  .labResult{position:static;max-height:none;overflow:visible}
+  #jumpReview{display:flex;position:sticky;bottom:10px;width:100%;margin-top:14px;box-shadow:0 3px 12px #112c4522}
+  #lab .grid>section{min-width:0;width:100%}#labCases{max-width:100%;min-width:0}
+  .labRow{padding:10px 13px}.labRow .row{gap:7px}.labRow select{padding:4px 6px;font-size:14px}.labRow input{width:64px}
+  .labRow textarea{font-size:16px}.lab-intro{font-size:14px}#lab .lead .picker{min-width:0}
+  #searchBox{min-width:0;overflow:hidden}.excerpts{grid-template-columns:1fr}
+}

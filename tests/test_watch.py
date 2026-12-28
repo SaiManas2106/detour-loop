@@ -52,6 +52,16 @@ class WatchTests(unittest.TestCase):
         self.assertEqual(result["status"], "unknown")
         self.assertFalse(result["possible"] or result["conflicts"])
         self.assertEqual({n["disposition"] for n in result["notices"]}, {"elapsed", "stale_open"})
+        self.assertEqual([x["check_notice"] for x in result["needs_refresh"]],["a400"])
+
+    def test_no_refresh_for_two_old_sources_or_already_covered_link(self):
+        old=dict(start=AT-90000,modified=AT-90000,end=None)
+        a=row(400,"Take lift 401.",**old)
+        b=row(401,"Take lift 400.",**old)
+        self.assertEqual(review([a,b],AT,SCOPE)["needs_refresh"],[])
+        fresh=row(400,"Take lift 401.",id="new")
+        self.assertEqual(review([a,fresh,row(401)],AT,SCOPE)["needs_refresh"],[])
+        self.assertFalse(review([a,row(401,closed=AT)],AT,SCOPE)["needs_refresh"])
 
     def test_ambiguous_revision_and_mismatched_identity(self):
         target = row(401, "Use elevator 400.")

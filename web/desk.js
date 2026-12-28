@@ -49,7 +49,7 @@ function draw(s){
  }else body='<text x="310" y="110" font-size="18" fill="white">No linked lift in this observation</text>';
  const uses=unique(s.conflicts.map(e=>useText[e.use])).join(' and ');
  if(uses)caption='<strong>Check '+esc(uses)+'.</strong> ';
- if(s.possible.length)caption+='<strong>Timing uncertain.</strong> The referenced notice may have elapsed. ';
+ if(s.possible.length)caption+='<strong>Timing uncertain.</strong> A notice has no end time. ';
  if(s.unverified.length)caption+='Other references to check independently: '+s.unverified.map(x=>'lift '+esc(x)).join(', ')+'. Availability is unknown.';
  else if(change)caption='The updated notices replace the circular directions. The shuttle is mentioned in both sources.';
  else if(uses)caption+='Both lifts are listed as unavailable. No replacement is supported by this pair.';
@@ -97,6 +97,9 @@ function render(s){
    $('#times').children[index].insertAdjacentHTML('beforeend','<small>+1d</small>');
  }
  draw(s);
+ const items=proofCards(s);
+ $('#proof').innerHTML=items+`<button id="copyToLab" class="link">Test an edited copy →</button>`;
+ $('#copyToLab').onclick=()=>openLab(s);
  $('#evidence').innerHTML=s.notices.map(n=>source(n,s)).join('');
  $('#action').innerHTML=`<h2>${esc(s.title)}</h2><p>${esc(s.why)}</p>`+(s.revision?`<blockquote><strong>Source wording · review before use</strong><br>${esc(s.revision)}<br><small>${s.notices.map(n=>'#'+esc(n.id)).join(' / ')}</small></blockquote>`:'');
  const docs=custom?s.custom||[]:s.drafts;
@@ -179,12 +182,16 @@ $('#save').onclick=()=>{
  link.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
  link.download='detour-'+s.station+'-'+s.at+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
 };
-function view(report){
- stop();$('#workspace').hidden=report;$('#report').hidden=!report;
- $(report?'#reportTab':'#reviewTab').setAttribute('aria-current','page');
- $(report?'#reviewTab':'#reportTab').removeAttribute('aria-current');
+function view(active){
+ stop();
+ for(const [tab,panel] of [['reviewTab','workspace'],['labTab','lab'],['reportTab','report']]){
+   $('#'+panel).hidden=panel!==active;
+   const button=$('#'+tab);
+   if(panel===active) button.setAttribute('aria-current','page');else button.removeAttribute('aria-current');
+ }
+ $('#mode').hidden=active!=='workspace';
 }
-$('#reviewTab').onclick=()=>view(false);
+$('#reviewTab').onclick=()=>view('workspace');
 function metrics(src,names){
  return '<div class="statbox"><table><thead><tr><th>Method</th><th>Found</th><th>Extra</th><th>Missed</th></tr></thead><tbody>'+
  Object.entries(names).map(([id,name])=>{
@@ -192,10 +199,11 @@ function metrics(src,names){
  }).join('')+'</tbody></table></div>';
 }
 $('#reportTab').onclick=async()=>{
- view(true);
+ view('report');
  const report=$('#report');
  try{
-  const {results:r,retrieval:d,incidence:f,live,bm25,'south-station':south}=await dataset('research');
+  const studies=await dataset('research');
+  const {results:r,retrieval:d,incidence:f,live,bm25,'south-station':south}=studies;
   const recent=south?.status==='possible'?south.notices.filter(n=>south.possible.some(e=>e.source===n.id)):[];
   const rows={...d.methods}, names={id_only:'Lift number',id_alias:'Number + place names'};
   for(const [mode,record,title] of [['bm25',bm25,'Plus Pinecone · text'],['hybrid',live,'Plus Pinecone · hybrid']]){
@@ -206,6 +214,7 @@ $('#reportTab').onclick=async()=>{
   }
   report.innerHTML=`<h1>What the evidence supports</h1>
    <p>The editor is checking words in archived notices. The agency may have shared other information. A warning here establishes neither physical failure nor harm to a passenger.</p>
+   ${studyView(studies)}
    <h2>How often do the notices point back?</h2>
    <p>Of ${f.cohort.alerts.toLocaleString('en-US')} elevator alerts created January 1 through December 27, 2026, ${f.explicit_end.eligible_alerts} passed the explicit time and identity filters. Five pairs referenced each other. Two also mentioned a third lift. These selected cases cannot establish a systemwide rate.</p>
    ${recent.length===2?`<h2>What happens when the end time is missing?</h2>
@@ -221,6 +230,7 @@ $('#reportTab').onclick=async()=>{
    <h2>Read the original records</h2>
    <p>Data provided by MassDOT. Select a notice on the review desk to see its text, identifier and historical dates. Export a review to inspect every decision in that observation.</p>
    <p><a href="https://performancedata.mbta.com/">LAMP data catalog</a> · <a href="https://github.com/mbta/lamp/blob/main/Data_Dictionary.md#lamp_rt_alerts">Archive fields</a> · <a href="https://www.opmidatablog.com/latest-posts/measuring-access">Agency methodology</a></p>`;
+  enableStudies(studies);
  }catch{report.textContent='Research files unavailable. No performance claim is available.'}
 };
 async function boot(){
@@ -228,4 +238,4 @@ async function boot(){
  $('#cases').innerHTML=Object.entries(cases).map(([k,c])=>'<option value="'+esc(k)+'">'+esc(c.name)+' · '+day(c.times[1])+'</option>').join('');
  playLabel();await load(1);
 }
-boot().catch(error);
+window.addEventListener('DOMContentLoaded',()=>boot().catch(error));

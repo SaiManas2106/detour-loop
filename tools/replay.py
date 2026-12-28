@@ -16,7 +16,7 @@ def check(ok, reason):
 
 def research():
     """Bind the two stored comparisons to exactly the labeled examples."""
-    reports = {k:desk.read(k+'.json') for k in ('incidence','results','retrieval','live','bm25','south-station')}
+    reports = desk.public_studies()
     baseline=retrieve.evaluate()
     check(reports['retrieval']==baseline,'Local retrieval changed')
     for key,mode in [('live','hybrid'),('bm25','bm25')]:
@@ -92,7 +92,6 @@ def page():
     folder=ROOT/'web'
     html=(folder/'index.html').read_text(encoding='utf-8')
     css=(folder/'desk.css').read_text(encoding='utf-8')
-    code=(folder/'desk.js').read_text(encoding='utf-8')
     # Normalize line endings before encoding the inline icon across platforms.
     icon=(folder/'mark.svg').read_text(encoding='utf-8')
     mark=base64.b64encode(icon.encode('utf-8')).decode('ascii')
@@ -102,8 +101,11 @@ def page():
     html=html.replace('Historical incident','Recorded Sprite run')
     html=html.replace('/mark.svg','data:image/svg+xml;base64,'+mark)
     html=html.replace('<link rel="stylesheet" href="/desk.css">',f'<style>{css}</style>')
-    html=html.replace('<script defer src="/desk.js"></script>','')
-    html=html.replace('</body>',f'<script type="application/json" id="recording">{raw}</script><script>{code}</script></body>')
+    scripts=''
+    for name in ('inspect.js','desk.js','lab.js'):
+        html=html.replace(f'<script defer src="/{name}"></script>','')
+        scripts+='<script>'+(folder/name).read_text(encoding='utf-8')+'</script>'
+    html=html.replace('</body>',f'<script type="application/json" id="recording">{raw}</script>{scripts}</body>')
     return html
 
 if __name__=='__main__':

@@ -4,10 +4,11 @@ from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 import json
 import os
 from urllib.parse import urlsplit
-from desk import Desk,ROOT,DATA,read
+from desk import Desk,ROOT,public_studies
 from engine import CASES
 
 ASSETS={'/':('index.html','text/html'),'/desk.css':('desk.css','text/css'),
+        '/inspect.js':('inspect.js','text/javascript'),'/lab.js':('lab.js','text/javascript'),
         '/desk.js':('desk.js','text/javascript'),'/mark.svg':('mark.svg','image/svg+xml')}
 
 class Handler(BaseHTTPRequestHandler):
@@ -38,8 +39,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send((ROOT/'web'/name).read_bytes(),mime)
         if path=='/api/cases': return self.send(CASES)
         if path=='/api/research':
-            return self.send({key: read(key+'.json') for key in ('results','incidence','retrieval','live','bm25','south-station')
-                              if (DATA/(key+'.json')).is_file()})
+            return self.send(public_studies())
         return self.send({'error':'Not found'},code=404)
 
     def do_POST(self):

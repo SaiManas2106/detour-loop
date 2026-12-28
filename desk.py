@@ -20,6 +20,12 @@ def read(name):
 
 ADVISORIES = read('advisories.json')
 DRAFTS = read('bulletins.json')
+STUDIES=('results','incidence','retrieval','live','bm25','south-station','new_sample',
+         'transfer','transfer-retest','confirmation','confirmation-results',
+         'editor-queries','editor-challenge','search-transfer','search-challenge','bulletins')
+
+def public_studies():
+    return {k:read(k+'.json') for k in STUDIES if (DATA/(k+'.json')).is_file()}
 LOCK = Lock()
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS reviews (

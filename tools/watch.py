@@ -88,6 +88,21 @@ def review(rows, at, scope, *, use_headers=True):
 
     conflicts = relevant(report["conflicts"])
     possible = relevant(report["possible"])
+    # Keep a separate follow-up when one side is still fresh and the other
+    # lacks a recent update. This never contributes to a hold or overlap.
+    stale = {n["id"]:n for n in notices if n["disposition"] == "stale_open"}
+    covered = {(e["from"],e["to"]) for e in conflicts + possible}
+    refresh = []
+    for edge in report["possible"]:
+        a,b = edge["source"],edge["target"]
+        link = edge["from"],edge["to"]
+        if link in covered or not watched.intersection((a,b)):
+            continue
+        older = stale.get(a) if b in usable else stale.get(b) if a in usable else None
+        if older:
+            refresh.append({**edge, "check_notice":older["id"],
+                            "last_modified":older["modified"], "reason":"stale_open"})
+            covered.add(link)
     related = watched | {e[k] for e in conflicts + possible for k in ("source", "target")}
     focused = usable & watched
     links = [e for e in report["links"] if e["source"] in focused]
@@ -103,7 +118,7 @@ def review(rows, at, scope, *, use_headers=True):
         status = "unknown"
     return dict(provider="MassDOT via MBTA LAMP", scope=scope, at=at, status=status,
                 advisory="Historical editorial review only. No assurance of access or service.",
-                matched_ids=sorted(watched), conflicts=conflicts, possible=possible,
+                matched_ids=sorted(watched), conflicts=conflicts, possible=possible, needs_refresh=refresh,
                 unverified=unverified, notices=[n for n in notices if n["id"] in related])
 
 
