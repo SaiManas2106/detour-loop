@@ -83,6 +83,7 @@ def main():
         ("blind review", [*PYTHON, "tools/human_review.py", "build"]),
         ("volunteer pilot", [*PYTHON, "tools/build_volunteer.py"]),
         ("Pinecone selector", [*PYTHON, "tools/lookup_eval.py"]),
+        ("Pinecone confirmation", [*PYTHON, "tools/lookup_eval.py", "--final"]),
         ("replay", [*PYTHON, "tools/replay.py"]),
         ("confirm", [*PYTHON, "tools/confirm.py"]),
     ]

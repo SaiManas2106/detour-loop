@@ -46,3 +46,11 @@ The [first new selector](https://github.com/SaiManas2106/detour-loop/commit/e889
 | First filter | 2 | 1 | 23 | 2/15 | 1/15 |
 
 The filter wrongly required editorial filler and paraphrases to appear in the documents. It also suggested a sentence naming a street when the question requested the side of the street. Removing questionable results alone is a poor trade when useful lines disappear. One question requests three lines, exceeding the two-line limit. Preserve a manual path to all original results. Test a revised selector on a further 20 independent prompts after the revised logic is frozen. Treat the 30 questions above as development data from here on.
+
+## Follow-up and release decision
+
+[Selector revision](https://github.com/SaiManas2106/detour-loop/commit/ba7a57910b4e921e871d1a72b9ca91c829ac3211) · [30 known queries](../data/lookup-revised.json) · [20 further prompts](../data/final-search.json) · [Recorded hybrid responses](../data/final-hits.json) · [First measurements](../data/lookup-final.json)
+
+On the 30 known questions, the revised matcher recovered 24/25 relevant lines with no extras. This was a rerun. The fresh test contained 10 answerable questions and 10 unsupported questions, querying the same 22 drafts through the private Pinecone connection. Raw top two retrieved 12/15 target lines with 28 extras. The filter retrieved 8/15 with 5 extras. It returned something on 4/10 unsupported requests instead of 10/10. Line precision improved from 30% to 61.54%, while recall fell from 80% to 53.33%. The filter lost five previously correct lines and found one new line. It cannot safely replace the raw candidate list.
+
+Queries involving multiple independent requests, finer location details and unsupported fare questions warrant special attention. Keep raw ranks available to every reviewer and test corrections separately. All 90 prompts are now known, including both failed first attempts. These retrieval scores do not estimate equipment-ID precision.

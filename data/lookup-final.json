@@ -1,0 +1,1633 @@
+{
+  "search-transfer": {
+    "hybrid": {
+      "questions": 20,
+      "answerable": 15,
+      "found": 15,
+      "controls": 5,
+      "unsupported": 5,
+      "correct": 18,
+      "extra": 22,
+      "missed": 0,
+      "precision": 0.45,
+      "recall": 1.0,
+      "exact": 3
+    },
+    "refined": {
+      "questions": 20,
+      "answerable": 15,
+      "found": 15,
+      "controls": 5,
+      "unsupported": 0,
+      "correct": 18,
+      "extra": 0,
+      "missed": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact": 20
+    },
+    "lost": {},
+    "results": [
+      {
+        "id": "wonderland-backup",
+        "expected": [
+          "w02"
+        ],
+        "hybrid": [
+          "w02",
+          "w03"
+        ],
+        "refined": [
+          "w02"
+        ],
+        "evidence": [
+          [
+            "702",
+            "alternative",
+            "lift"
+          ]
+        ]
+      },
+      {
+        "id": "wonderland-garage",
+        "expected": [
+          "w01",
+          "w04"
+        ],
+        "hybrid": [
+          "w04",
+          "w01"
+        ],
+        "refined": [
+          "w04",
+          "w01"
+        ],
+        "evidence": [
+          [
+            "access",
+            "clear",
+            "entrance",
+            "garage"
+          ],
+          [
+            "access",
+            "garage"
+          ]
+        ]
+      },
+      {
+        "id": "wonderland-lobby",
+        "expected": [
+          "w03"
+        ],
+        "hybrid": [
+          "w03",
+          "w01"
+        ],
+        "refined": [
+          "w03"
+        ],
+        "evidence": [
+          [
+            "lobby",
+            "main"
+          ]
+        ]
+      },
+      {
+        "id": "wonderland-shuttle",
+        "expected": [],
+        "hybrid": [
+          "w03",
+          "w01"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "maverick-east",
+        "expected": [
+          "m05"
+        ],
+        "hybrid": [
+          "m05",
+          "m04"
+        ],
+        "refined": [
+          "m05"
+        ],
+        "evidence": [
+          [
+            "connection",
+            "east",
+            "end",
+            "lift",
+            "platform"
+          ]
+        ]
+      },
+      {
+        "id": "maverick-restrooms",
+        "expected": [],
+        "hybrid": [
+          "m01",
+          "m04"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "maverick-courtyard",
+        "expected": [
+          "m01",
+          "m05"
+        ],
+        "hybrid": [
+          "m05",
+          "m01"
+        ],
+        "refined": [
+          "m05",
+          "m01"
+        ],
+        "evidence": [
+          [
+            "access",
+            "courtyard",
+            "platform"
+          ],
+          [
+            "access",
+            "courtyard"
+          ]
+        ]
+      },
+      {
+        "id": "maverick-busway",
+        "expected": [
+          "m03"
+        ],
+        "hybrid": [
+          "m03",
+          "m05"
+        ],
+        "refined": [
+          "m03"
+        ],
+        "evidence": [
+          [
+            "965",
+            "busway",
+            "exit",
+            "lift"
+          ]
+        ]
+      },
+      {
+        "id": "assembly-south",
+        "expected": [
+          "a04"
+        ],
+        "hybrid": [
+          "a04",
+          "a01"
+        ],
+        "refined": [
+          "a04"
+        ],
+        "evidence": [
+          [
+            "lobby",
+            "paid",
+            "south"
+          ]
+        ]
+      },
+      {
+        "id": "assembly-boarding",
+        "expected": [
+          "a03"
+        ],
+        "hybrid": [
+          "a03",
+          "a01"
+        ],
+        "refined": [
+          "a03"
+        ],
+        "evidence": [
+          [
+            "716",
+            "board",
+            "lift"
+          ]
+        ]
+      },
+      {
+        "id": "assembly-bikes",
+        "expected": [],
+        "hybrid": [
+          "a02",
+          "a03"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "assembly-exit",
+        "expected": [
+          "a01"
+        ],
+        "hybrid": [
+          "a01",
+          "a02"
+        ],
+        "refined": [
+          "a01"
+        ],
+        "evidence": [
+          [
+            "accessible",
+            "drive",
+            "exit",
+            "platform",
+            "revolution"
+          ]
+        ]
+      },
+      {
+        "id": "quincy-parking",
+        "expected": [
+          "q01",
+          "q03"
+        ],
+        "hybrid": [
+          "q01",
+          "q03"
+        ],
+        "refined": [
+          "q01",
+          "q03"
+        ],
+        "evidence": [
+          [
+            "garage",
+            "lift"
+          ],
+          [
+            "garage",
+            "lift"
+          ]
+        ]
+      },
+      {
+        "id": "quincy-inbound",
+        "expected": [
+          "q03"
+        ],
+        "hybrid": [
+          "q03",
+          "q01"
+        ],
+        "refined": [
+          "q03"
+        ],
+        "evidence": [
+          [
+            "garage",
+            "lobby"
+          ]
+        ]
+      },
+      {
+        "id": "quincy-hours",
+        "expected": [],
+        "hybrid": [
+          "q04",
+          "q03"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "quincy-number",
+        "expected": [
+          "q01"
+        ],
+        "hybrid": [
+          "q01",
+          "q03"
+        ],
+        "refined": [
+          "q01"
+        ],
+        "evidence": [
+          [
+            "807",
+            "lift"
+          ]
+        ]
+      },
+      {
+        "id": "chinatown-crossing",
+        "expected": [
+          "c01"
+        ],
+        "hybrid": [
+          "c01",
+          "c02"
+        ],
+        "refined": [
+          "c01"
+        ],
+        "evidence": [
+          [
+            "crossing",
+            "downtown",
+            "franklin",
+            "street"
+          ]
+        ]
+      },
+      {
+        "id": "chinatown-oak",
+        "expected": [
+          "c03"
+        ],
+        "hybrid": [
+          "c03",
+          "c01"
+        ],
+        "refined": [
+          "c03"
+        ],
+        "evidence": [
+          [
+            "891",
+            "exit",
+            "grove",
+            "lift",
+            "oak",
+            "platform"
+          ]
+        ]
+      },
+      {
+        "id": "chinatown-tickets",
+        "expected": [],
+        "hybrid": [
+          "c02",
+          "c01"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "chinatown-essex",
+        "expected": [
+          "c02"
+        ],
+        "hybrid": [
+          "c02",
+          "c01"
+        ],
+        "refined": [
+          "c02"
+        ],
+        "evidence": [
+          [
+            "board",
+            "essex",
+            "street"
+          ]
+        ]
+      }
+    ]
+  },
+  "search-challenge": {
+    "hybrid": {
+      "questions": 20,
+      "answerable": 10,
+      "found": 8,
+      "controls": 10,
+      "unsupported": 10,
+      "correct": 9,
+      "extra": 31,
+      "missed": 3,
+      "precision": 0.225,
+      "recall": 0.75,
+      "exact": 1
+    },
+    "refined": {
+      "questions": 20,
+      "answerable": 10,
+      "found": 10,
+      "controls": 10,
+      "unsupported": 0,
+      "correct": 12,
+      "extra": 0,
+      "missed": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "exact": 20
+    },
+    "lost": {},
+    "results": [
+      {
+        "id": "wonderland-height",
+        "expected": [],
+        "hybrid": [
+          "w04",
+          "w01"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "wonderland-obstruction",
+        "expected": [
+          "w04"
+        ],
+        "hybrid": [
+          "w04",
+          "w01"
+        ],
+        "refined": [
+          "w04"
+        ],
+        "evidence": [
+          [
+            "clear",
+            "entrance",
+            "garage"
+          ]
+        ]
+      },
+      {
+        "id": "wonderland-lost-property",
+        "expected": [],
+        "hybrid": [
+          "w03",
+          "w04"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "wonderland-return-to-car",
+        "expected": [
+          "w01"
+        ],
+        "hybrid": [
+          "w01",
+          "w03"
+        ],
+        "refined": [
+          "w01"
+        ],
+        "evidence": [
+          [
+            "garage",
+            "lift"
+          ]
+        ]
+      },
+      {
+        "id": "maverick-trackside",
+        "expected": [
+          "m04"
+        ],
+        "hybrid": [
+          "m04",
+          "m05"
+        ],
+        "refined": [
+          "m04"
+        ],
+        "evidence": [
+          [
+            "clear",
+            "platform",
+            "safety"
+          ]
+        ]
+      },
+      {
+        "id": "maverick-desk-hours",
+        "expected": [],
+        "hybrid": [
+          "m06",
+          "m05"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "maverick-ticket-help",
+        "expected": [
+          "m06"
+        ],
+        "hybrid": [
+          "m06",
+          "m02"
+        ],
+        "refined": [
+          "m06"
+        ],
+        "evidence": [
+          [
+            "fare",
+            "help"
+          ]
+        ]
+      },
+      {
+        "id": "maverick-wifi",
+        "expected": [],
+        "hybrid": [
+          "m01",
+          "m03"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "assembly-pets",
+        "expected": [],
+        "hybrid": [
+          "a03",
+          "a04"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "assembly-destination-sign",
+        "expected": [
+          "a02"
+        ],
+        "hybrid": [
+          "a02",
+          "a03"
+        ],
+        "refined": [
+          "a02"
+        ],
+        "evidence": [
+          [
+            "destination",
+            "train"
+          ]
+        ]
+      },
+      {
+        "id": "assembly-fare-boundary",
+        "expected": [
+          "a03",
+          "a04"
+        ],
+        "hybrid": [
+          "a02",
+          "a01"
+        ],
+        "refined": [
+          "a04",
+          "a03"
+        ],
+        "evidence": [
+          [
+            "boundary",
+            "entrance"
+          ],
+          [
+            "boundary",
+            "entrance"
+          ]
+        ]
+      },
+      {
+        "id": "assembly-reopening",
+        "expected": [],
+        "hybrid": [
+          "a01",
+          "a04"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "quincy-payment",
+        "expected": [
+          "q04"
+        ],
+        "hybrid": [
+          "q04",
+          "q02"
+        ],
+        "refined": [
+          "q04"
+        ],
+        "evidence": [
+          [
+            "card",
+            "fare",
+            "machine",
+            "payment"
+          ]
+        ]
+      },
+      {
+        "id": "quincy-parking-cost",
+        "expected": [],
+        "hybrid": [
+          "q01",
+          "q03"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "quincy-snow",
+        "expected": [],
+        "hybrid": [
+          "q03",
+          "q02"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "quincy-buffer",
+        "expected": [
+          "q02"
+        ],
+        "hybrid": [
+          "q02",
+          "q01"
+        ],
+        "refined": [
+          "q02"
+        ],
+        "evidence": [
+          [
+            "extra time",
+            "trip"
+          ]
+        ]
+      },
+      {
+        "id": "chinatown-access-width",
+        "expected": [],
+        "hybrid": [
+          "c02",
+          "c01"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "chinatown-change",
+        "expected": [
+          "c04"
+        ],
+        "hybrid": [
+          "c03",
+          "c02"
+        ],
+        "refined": [
+          "c04"
+        ],
+        "evidence": [
+          [
+            "return",
+            "transfer"
+          ]
+        ]
+      },
+      {
+        "id": "chinatown-both-exits",
+        "expected": [
+          "c01",
+          "c03"
+        ],
+        "hybrid": [
+          "c03",
+          "c01"
+        ],
+        "refined": [
+          "c03",
+          "c01"
+        ],
+        "evidence": [
+          [
+            "exit",
+            "grove",
+            "oak",
+            "platform"
+          ],
+          [
+            "crossing",
+            "downtown",
+            "exit"
+          ]
+        ]
+      },
+      {
+        "id": "chinatown-luggage",
+        "expected": [],
+        "hybrid": [
+          "c02",
+          "c03"
+        ],
+        "refined": [],
+        "evidence": []
+      }
+    ]
+  },
+  "fresh-search": {
+    "hybrid": {
+      "questions": 30,
+      "answerable": 15,
+      "found": 15,
+      "controls": 15,
+      "unsupported": 15,
+      "correct": 23,
+      "extra": 37,
+      "missed": 2,
+      "precision": 0.383333,
+      "recall": 0.92,
+      "exact": 7
+    },
+    "refined": {
+      "questions": 30,
+      "answerable": 15,
+      "found": 15,
+      "controls": 15,
+      "unsupported": 0,
+      "correct": 24,
+      "extra": 0,
+      "missed": 1,
+      "precision": 1.0,
+      "recall": 0.96,
+      "exact": 29
+    },
+    "lost": {},
+    "results": [
+      {
+        "id": "q001",
+        "expected": [
+          "m02"
+        ],
+        "hybrid": [
+          "m02",
+          "m01"
+        ],
+        "refined": [
+          "m02"
+        ],
+        "evidence": [
+          [
+            "line"
+          ]
+        ]
+      },
+      {
+        "id": "q002",
+        "expected": [],
+        "hybrid": [
+          "w01",
+          "w03"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "q003",
+        "expected": [
+          "c01",
+          "c02"
+        ],
+        "hybrid": [
+          "c02",
+          "c01"
+        ],
+        "refined": [
+          "c02",
+          "c01"
+        ],
+        "evidence": [
+          [
+            "street"
+          ],
+          [
+            "street"
+          ]
+        ]
+      },
+      {
+        "id": "q004",
+        "expected": [],
+        "hybrid": [
+          "q02",
+          "q03"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "q005",
+        "expected": [],
+        "hybrid": [
+          "a03",
+          "a04"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "q006",
+        "expected": [
+          "w01",
+          "w02",
+          "w03"
+        ],
+        "hybrid": [
+          "w02",
+          "w01"
+        ],
+        "refined": [
+          "w02",
+          "w01"
+        ],
+        "evidence": [
+          [
+            "lift",
+            "number"
+          ],
+          [
+            "lift",
+            "number"
+          ]
+        ]
+      },
+      {
+        "id": "q007",
+        "expected": [],
+        "hybrid": [
+          "m03",
+          "m02"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "q008",
+        "expected": [
+          "a01",
+          "a04"
+        ],
+        "hybrid": [
+          "a01",
+          "a04"
+        ],
+        "refined": [
+          "a01",
+          "a04"
+        ],
+        "evidence": [
+          [
+            "lift"
+          ],
+          [
+            "lift"
+          ]
+        ]
+      },
+      {
+        "id": "q009",
+        "expected": [
+          "q02",
+          "q04"
+        ],
+        "hybrid": [
+          "q02",
+          "q04"
+        ],
+        "refined": [
+          "q02",
+          "q04"
+        ],
+        "evidence": [
+          [
+            "extra time"
+          ],
+          [
+            "fare",
+            "payment"
+          ]
+        ]
+      },
+      {
+        "id": "q010",
+        "expected": [],
+        "hybrid": [
+          "c04",
+          "c01"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "q011",
+        "expected": [],
+        "hybrid": [
+          "w04",
+          "w01"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "q012",
+        "expected": [
+          "m01"
+        ],
+        "hybrid": [
+          "m01",
+          "m06"
+        ],
+        "refined": [
+          "m01"
+        ],
+        "evidence": [
+          [
+            "accessible",
+            "entrance"
+          ]
+        ]
+      },
+      {
+        "id": "q013",
+        "expected": [],
+        "hybrid": [
+          "q01",
+          "q03"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "q014",
+        "expected": [
+          "c02",
+          "c03"
+        ],
+        "hybrid": [
+          "c03",
+          "c02"
+        ],
+        "refined": [
+          "c03",
+          "c02"
+        ],
+        "evidence": [
+          [
+            "exit",
+            "lift",
+            "number",
+            "platform"
+          ],
+          [
+            "board",
+            "lift",
+            "number"
+          ]
+        ]
+      },
+      {
+        "id": "q015",
+        "expected": [],
+        "hybrid": [
+          "a02",
+          "a01"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "q016",
+        "expected": [],
+        "hybrid": [
+          "m02",
+          "m03"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "q017",
+        "expected": [
+          "w02"
+        ],
+        "hybrid": [
+          "w01",
+          "w02"
+        ],
+        "refined": [
+          "w02"
+        ],
+        "evidence": [
+          [
+            "lift"
+          ]
+        ]
+      },
+      {
+        "id": "q018",
+        "expected": [
+          "a02",
+          "a03"
+        ],
+        "hybrid": [
+          "a02",
+          "a03"
+        ],
+        "refined": [
+          "a02",
+          "a03"
+        ],
+        "evidence": [
+          [
+            "train"
+          ],
+          [
+            "board"
+          ]
+        ]
+      },
+      {
+        "id": "q019",
+        "expected": [],
+        "hybrid": [
+          "c02",
+          "c01"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "q020",
+        "expected": [
+          "q04"
+        ],
+        "hybrid": [
+          "q04",
+          "q03"
+        ],
+        "refined": [
+          "q04"
+        ],
+        "evidence": [
+          [
+            "fare",
+            "machine",
+            "payment"
+          ]
+        ]
+      },
+      {
+        "id": "q021",
+        "expected": [],
+        "hybrid": [
+          "a03",
+          "a04"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "q022",
+        "expected": [],
+        "hybrid": [
+          "w03",
+          "w01"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "q023",
+        "expected": [
+          "m04",
+          "m05"
+        ],
+        "hybrid": [
+          "m04",
+          "m05"
+        ],
+        "refined": [
+          "m04",
+          "m05"
+        ],
+        "evidence": [
+          [
+            "edge",
+            "platform",
+            "safety"
+          ],
+          [
+            "courtyard",
+            "lift",
+            "platform"
+          ]
+        ]
+      },
+      {
+        "id": "q024",
+        "expected": [
+          "q01",
+          "q02"
+        ],
+        "hybrid": [
+          "q01",
+          "q02"
+        ],
+        "refined": [
+          "q01",
+          "q02"
+        ],
+        "evidence": [
+          [
+            "garage",
+            "lift"
+          ],
+          [
+            "extra time"
+          ]
+        ]
+      },
+      {
+        "id": "q025",
+        "expected": [
+          "c04"
+        ],
+        "hybrid": [
+          "c04",
+          "c01"
+        ],
+        "refined": [
+          "c04"
+        ],
+        "evidence": [
+          [
+            "center",
+            "medical",
+            "return",
+            "tufts"
+          ]
+        ]
+      },
+      {
+        "id": "q026",
+        "expected": [],
+        "hybrid": [
+          "m01",
+          "m05"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "q027",
+        "expected": [
+          "a03"
+        ],
+        "hybrid": [
+          "a03",
+          "a04"
+        ],
+        "refined": [
+          "a03"
+        ],
+        "evidence": [
+          [
+            "lift",
+            "lobby",
+            "number",
+            "unpaid"
+          ]
+        ]
+      },
+      {
+        "id": "q028",
+        "expected": [],
+        "hybrid": [
+          "c01",
+          "c02"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "q029",
+        "expected": [
+          "w01",
+          "w03"
+        ],
+        "hybrid": [
+          "w02",
+          "w01"
+        ],
+        "refined": [
+          "w01",
+          "w03"
+        ],
+        "evidence": [
+          [
+            "destination",
+            "lift",
+            "number"
+          ],
+          [
+            "destination",
+            "lift",
+            "number"
+          ]
+        ]
+      },
+      {
+        "id": "q030",
+        "expected": [],
+        "hybrid": [
+          "q04",
+          "q03"
+        ],
+        "refined": [],
+        "evidence": []
+      }
+    ]
+  },
+  "final-search": {
+    "hybrid": {
+      "questions": 20,
+      "answerable": 10,
+      "found": 10,
+      "controls": 10,
+      "unsupported": 10,
+      "correct": 12,
+      "extra": 28,
+      "missed": 3,
+      "precision": 0.3,
+      "recall": 0.8,
+      "exact": 2
+    },
+    "refined": {
+      "questions": 20,
+      "answerable": 10,
+      "found": 7,
+      "controls": 10,
+      "unsupported": 4,
+      "correct": 8,
+      "extra": 5,
+      "missed": 7,
+      "precision": 0.615385,
+      "recall": 0.533333,
+      "exact": 11
+    },
+    "lost": {
+      "v04": [
+        "c02"
+      ],
+      "v12": [
+        "q03",
+        "q04"
+      ],
+      "v17": [
+        "w02",
+        "w03"
+      ]
+    },
+    "results": [
+      {
+        "id": "v01",
+        "expected": [
+          "q01"
+        ],
+        "hybrid": [
+          "q01",
+          "q03"
+        ],
+        "refined": [
+          "q01"
+        ],
+        "evidence": [
+          [
+            "807",
+            "destination",
+            "lift"
+          ]
+        ]
+      },
+      {
+        "id": "v02",
+        "expected": [],
+        "hybrid": [
+          "m06",
+          "m02"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "v03",
+        "expected": [],
+        "hybrid": [
+          "w02",
+          "w01"
+        ],
+        "refined": [
+          "w02"
+        ],
+        "evidence": [
+          [
+            "702",
+            "lift"
+          ]
+        ]
+      },
+      {
+        "id": "v04",
+        "expected": [
+          "c02",
+          "c04"
+        ],
+        "hybrid": [
+          "c02",
+          "c01"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "v05",
+        "expected": [
+          "a04"
+        ],
+        "hybrid": [
+          "a04",
+          "a01"
+        ],
+        "refined": [
+          "a04"
+        ],
+        "evidence": [
+          [
+            "end",
+            "lift",
+            "lobby",
+            "south"
+          ]
+        ]
+      },
+      {
+        "id": "v06",
+        "expected": [],
+        "hybrid": [
+          "q01",
+          "q03"
+        ],
+        "refined": [
+          "q01"
+        ],
+        "evidence": [
+          [
+            "807",
+            "garage",
+            "lift"
+          ]
+        ]
+      },
+      {
+        "id": "v07",
+        "expected": [],
+        "hybrid": [
+          "a01",
+          "a04"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "v08",
+        "expected": [
+          "w04"
+        ],
+        "hybrid": [
+          "w04",
+          "w01"
+        ],
+        "refined": [
+          "w04",
+          "w01"
+        ],
+        "evidence": [
+          [
+            "clear",
+            "entrance",
+            "garage"
+          ],
+          [
+            "garage",
+            "lift"
+          ]
+        ]
+      },
+      {
+        "id": "v09",
+        "expected": [
+          "m01",
+          "m03"
+        ],
+        "hybrid": [
+          "m03",
+          "m05"
+        ],
+        "refined": [
+          "m03"
+        ],
+        "evidence": [
+          [
+            "accessible",
+            "exit"
+          ]
+        ]
+      },
+      {
+        "id": "v10",
+        "expected": [],
+        "hybrid": [
+          "c03",
+          "c02"
+        ],
+        "refined": [
+          "c03"
+        ],
+        "evidence": [
+          [
+            "891",
+            "grove",
+            "lift",
+            "oak",
+            "platform"
+          ]
+        ]
+      },
+      {
+        "id": "v11",
+        "expected": [],
+        "hybrid": [
+          "m05",
+          "m01"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "v12",
+        "expected": [
+          "q03",
+          "q04"
+        ],
+        "hybrid": [
+          "q03",
+          "q04"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "v13",
+        "expected": [],
+        "hybrid": [
+          "w04",
+          "w01"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "v14",
+        "expected": [
+          "a01",
+          "a03"
+        ],
+        "hybrid": [
+          "a03",
+          "a02"
+        ],
+        "refined": [
+          "a03",
+          "a01"
+        ],
+        "evidence": [
+          [
+            "board"
+          ],
+          [
+            "exit"
+          ]
+        ]
+      },
+      {
+        "id": "v15",
+        "expected": [
+          "c01"
+        ],
+        "hybrid": [
+          "c01",
+          "c02"
+        ],
+        "refined": [
+          "c01"
+        ],
+        "evidence": [
+          [
+            "franklin",
+            "lift",
+            "street"
+          ]
+        ]
+      },
+      {
+        "id": "v16",
+        "expected": [],
+        "hybrid": [
+          "q04",
+          "q02"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "v17",
+        "expected": [
+          "w02",
+          "w03"
+        ],
+        "hybrid": [
+          "w02",
+          "w03"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "v18",
+        "expected": [],
+        "hybrid": [
+          "c04",
+          "c01"
+        ],
+        "refined": [
+          "c04"
+        ],
+        "evidence": [
+          [
+            "center",
+            "medical",
+            "transfer",
+            "tufts"
+          ]
+        ]
+      },
+      {
+        "id": "v19",
+        "expected": [],
+        "hybrid": [
+          "a03",
+          "a01"
+        ],
+        "refined": [],
+        "evidence": []
+      },
+      {
+        "id": "v20",
+        "expected": [
+          "m06"
+        ],
+        "hybrid": [
+          "m06",
+          "m05"
+        ],
+        "refined": [
+          "m06"
+        ],
+        "evidence": [
+          [
+            "help"
+          ]
+        ]
+      }
+    ]
+  }
+}
