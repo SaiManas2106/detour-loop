@@ -1,0 +1,109 @@
+[
+  {
+    "id": "probe22-1",
+    "agency": "City of Fujisawa",
+    "station": "Fujisawa",
+    "template": "bulletin-map",
+    "url": "https://www.city.fujisawa.kanagawa.jp/kouhou/khf211225/1225-03.pdf",
+    "kind": "municipal",
+    "language": "ja",
+    "expected": [],
+    "direction": true,
+    "mapLabels": [
+      "1",
+      "2"
+    ],
+    "sha256": "c7d92394b3738fe908e4123c173217241b885ae682155bf8f25c6c92dd6a9e8e"
+  },
+  {
+    "id": "probe22-2",
+    "agency": "Shinano Railway",
+    "station": "Karuizawa",
+    "template": "repair-update",
+    "url": "https://www.shinanorailway.co.jp/news/2025/07/9969.php",
+    "kind": "elevator",
+    "language": "ja",
+    "expected": [],
+    "direction": true,
+    "mapLabels": [],
+    "sha256": "9e0b3f6bfa4fd8b044d6fa1a84e60256c9f31468f880f656d0f667889b8e09f9"
+  },
+  {
+    "id": "probe22-3",
+    "agency": "Kintetsu Railway",
+    "station": "Imagawa",
+    "template": "staggered-platforms",
+    "url": "https://files.microcms-assets.io/assets/f76cb3f097104533921f6d6262a336ee/ceb87c7eccef40dd978c0894c243901b/imagawastation241219-250328.pdf",
+    "kind": "elevator",
+    "language": "ja",
+    "expected": [],
+    "direction": true,
+    "mapLabels": [],
+    "sha256": "80d7e175624ebb8efb5afa30b3a716c5306f23311dd04d2d2578fcd12ed93433"
+  },
+  {
+    "id": "probe22-4",
+    "agency": "Nagoya Transportation Bureau",
+    "station": "Horita",
+    "template": "staged-renewal",
+    "url": "https://www.kotsu.city.nagoya.jp/rp/subway/TRP0005633.htm",
+    "kind": "elevator",
+    "language": "ja",
+    "expected": [],
+    "direction": false,
+    "mapLabels": [],
+    "sha256": "5fca6736c3af03ee5776a30f621dcf370cfc04b6558a6f7861be9e20d04473e9"
+  },
+  {
+    "id": "probe22-5",
+    "agency": "Tama Monorail",
+    "station": "Sakurakaido",
+    "template": "renewal",
+    "url": "https://www.tama-monorail.co.jp/240819_sakura_EV.pdf",
+    "kind": "elevator",
+    "language": "ja",
+    "expected": [],
+    "direction": false,
+    "mapLabels": [],
+    "sha256": "c9a2eec60a05b2c3c0e4f4090bef5623b8ce63062cf1d3e360e5c9705a82da25"
+  },
+  {
+    "id": "probe22-6",
+    "agency": "Tama Monorail",
+    "station": "Takamatsu",
+    "template": "renewal",
+    "url": "https://www.tama-monorail.co.jp/takamatsu2023.pdf",
+    "kind": "elevator",
+    "language": "ja",
+    "expected": [],
+    "direction": false,
+    "mapLabels": [],
+    "sha256": "b2513564e64c6c77694f40a93c22b0dc8e45b7e55eff9dbe5f78b419d1b14ad0"
+  },
+  {
+    "id": "probe22-7",
+    "agency": "Tama Monorail",
+    "station": "Takahatafudo",
+    "template": "renewal",
+    "url": "https://www.tama-monorail.co.jp/250218_takahatafudo.pdf",
+    "kind": "elevator",
+    "language": "ja",
+    "expected": [],
+    "direction": false,
+    "mapLabels": [],
+    "sha256": "79e37f193012cd8840ce9cf03e253583d72c310a48f8441ca303aea0ea5d931d"
+  },
+  {
+    "id": "probe22-8",
+    "agency": "Tokyo Metro",
+    "station": "Kiyosumi-shirakawa",
+    "template": "outage-footnotes",
+    "url": "https://www.tokyometro.jp/info/kiyosumishirakawaEV.pdf",
+    "kind": "shared-station",
+    "language": "ja",
+    "expected": [],
+    "direction": false,
+    "mapLabels": [],
+    "sha256": "ca6147c6ac2ee8297033a6fd11712a22cfb7fd14ea199ec300f79ec42cb1782f"
+  }
+]
