@@ -1,0 +1,334 @@
+{
+  "summary": {
+    "cases": 12,
+    "positives": 8,
+    "controls": 4,
+    "links": 11,
+    "lost": [],
+    "meets_point_targets": true,
+    "metrics": {
+      "prior": {
+        "exact": 11,
+        "tp": 11,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.916667,
+        "recall": 1.0,
+        "false_alerts": 0,
+        "failed_ids": [
+          "652952"
+        ],
+        "precision_interval": [
+          0.64612,
+          0.985135
+        ],
+        "recall_interval": [
+          0.741167,
+          1
+        ]
+      },
+      "literal": {
+        "exact": 6,
+        "tp": 11,
+        "fp": 6,
+        "fn": 0,
+        "precision": 0.647059,
+        "recall": 1.0,
+        "false_alerts": 4,
+        "failed_ids": [
+          "352743",
+          "389576",
+          "483229",
+          "594835",
+          "652952",
+          "1007380"
+        ],
+        "precision_interval": [
+          0.413004,
+          0.826903
+        ],
+        "recall_interval": [
+          0.741167,
+          1
+        ]
+      },
+      "reader": {
+        "exact": 12,
+        "tp": 11,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_alerts": 0,
+        "failed_ids": [],
+        "precision_interval": [
+          0.741167,
+          1
+        ],
+        "recall_interval": [
+          0.741167,
+          1
+        ]
+      }
+    }
+  },
+  "details": [
+    {
+      "id": "352743",
+      "prior": [],
+      "literal": [
+        "856"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "389576",
+      "prior": [
+        "949"
+      ],
+      "literal": [
+        "926",
+        "949"
+      ],
+      "reader": [
+        "949"
+      ],
+      "references": [
+        {
+          "to": "949",
+          "use": "access",
+          "offset": 213,
+          "length": 3
+        }
+      ],
+      "expected": [
+        "949"
+      ]
+    },
+    {
+      "id": "401598",
+      "prior": [
+        "998",
+        "999"
+      ],
+      "literal": [
+        "998",
+        "999"
+      ],
+      "reader": [
+        "998",
+        "999"
+      ],
+      "references": [
+        {
+          "to": "998",
+          "use": "access",
+          "offset": 196,
+          "length": 3
+        },
+        {
+          "to": "999",
+          "use": "access",
+          "offset": 203,
+          "length": 3
+        }
+      ],
+      "expected": [
+        "998",
+        "999"
+      ]
+    },
+    {
+      "id": "483229",
+      "prior": [],
+      "literal": [
+        "817"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "494210",
+      "prior": [
+        "771"
+      ],
+      "literal": [
+        "771"
+      ],
+      "reader": [
+        "771"
+      ],
+      "references": [
+        {
+          "to": "771",
+          "use": "access",
+          "offset": 173,
+          "length": 3
+        }
+      ],
+      "expected": [
+        "771"
+      ]
+    },
+    {
+      "id": "494242",
+      "prior": [
+        "771"
+      ],
+      "literal": [
+        "771"
+      ],
+      "reader": [
+        "771"
+      ],
+      "references": [
+        {
+          "to": "771",
+          "use": "access",
+          "offset": 197,
+          "length": 3
+        }
+      ],
+      "expected": [
+        "771"
+      ]
+    },
+    {
+      "id": "594835",
+      "prior": [],
+      "literal": [
+        "780"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "617003",
+      "prior": [
+        "998",
+        "999"
+      ],
+      "literal": [
+        "998",
+        "999"
+      ],
+      "reader": [
+        "998",
+        "999"
+      ],
+      "references": [
+        {
+          "to": "998",
+          "use": "access",
+          "offset": 142,
+          "length": 3
+        },
+        {
+          "to": "999",
+          "use": "access",
+          "offset": 149,
+          "length": 3
+        }
+      ],
+      "expected": [
+        "998",
+        "999"
+      ]
+    },
+    {
+      "id": "652952",
+      "prior": [
+        "778",
+        "779"
+      ],
+      "literal": [
+        "778",
+        "779"
+      ],
+      "reader": [
+        "778"
+      ],
+      "references": [
+        {
+          "to": "778",
+          "use": "access",
+          "offset": 147,
+          "length": 3
+        }
+      ],
+      "expected": [
+        "778"
+      ]
+    },
+    {
+      "id": "673383",
+      "prior": [
+        "804",
+        "891"
+      ],
+      "literal": [
+        "804",
+        "891"
+      ],
+      "reader": [
+        "804",
+        "891"
+      ],
+      "references": [
+        {
+          "to": "804",
+          "use": "access",
+          "offset": 1587,
+          "length": 3
+        },
+        {
+          "to": "891",
+          "use": "access",
+          "offset": 1778,
+          "length": 3
+        }
+      ],
+      "expected": [
+        "804",
+        "891"
+      ]
+    },
+    {
+      "id": "1007380",
+      "prior": [],
+      "literal": [
+        "929"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "1008588",
+      "prior": [
+        "855"
+      ],
+      "literal": [
+        "855"
+      ],
+      "reader": [
+        "855"
+      ],
+      "references": [
+        {
+          "to": "855",
+          "use": "access",
+          "offset": 161,
+          "length": 3
+        }
+      ],
+      "expected": [
+        "855"
+      ]
+    }
+  ]
+}

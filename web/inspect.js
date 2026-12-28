@@ -36,10 +36,12 @@
       }
       if (!literal && ((!rx.intent.test(clause) && !rx.purpose.test(suffix)) ||
         (rx.passive.test(suffix) && !rx.imperative.test(clause)))) continue;
+      const location=suffix.match(rx.location);
+      const status=location?suffix.slice(location[0].length):suffix;
       const motion=rx.motion.test(clause)&&rx.direction.test(suffix);
       if (!literal && (rx.crew.test(clause) || rx.condition.test(sentence) ||
         rx.forbid.test(clause) || rx.landmark.test(clause) ||
-        (!motion && rx.blocked.test(suffix)) || rx.future.test(sentence) ||
+        (!motion && (rx.blocked.test(suffix) || rx.blocked.test(status))) || rx.future.test(sentence) ||
         (rx.description.test(suffix) && !rx.imperative.test(clause)))) continue;
       let use='access';
       for (const part of left.matchAll(rx.heading)) use=part[1].toLowerCase();

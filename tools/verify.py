@@ -77,6 +77,7 @@ def main():
         ("December sample", [*PYTHON, "tools/sample_recent.py"]),
         ("real notices", [*PYTHON, "tools/agency_eval.py"]),
         ("real regressions", [*PYTHON, "tools/agency_eval.py", "--current"]),
+        ("whole notices", [*PYTHON, "tools/full_notices.py"]),
         ("editor exercise", [*PYTHON, "tools/editor_trial.py"]),
         ("replay", [*PYTHON, "tools/replay.py"]),
         ("confirm", [*PYTHON, "tools/confirm.py"]),

@@ -51,6 +51,18 @@ class PassengerReaderTests(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual([x["to"] for x in references(text)],expected)
 
+    def test_status_attachment_stops_at_new_subject(self):
+        for text,expected in [
+            ("Elevator 10 from the bridge to the mezzanine is out of service. Use elevator 11.", ["11"]),
+            ("Elevator 11 (platform 3 to street) is unavailable. Use the other exit.", []),
+            ("Lift 10 connecting levels 1 and 2 is closed. Ride lift 12.", ["12"]),
+            ("Use lift 11 from the plaza while the south exit is closed.", ["11"]),
+            ("Use lift 11 to reach the concourse because lift 12 is closed.", ["11"]),
+            ("Take elevator 110 to the trains. The accessible toilet is unavailable.", ["110"]),
+        ]:
+            with self.subTest(text=text):
+                self.assertEqual([x["to"] for x in references(text)],expected)
+
     def test_exact_unicode_evidence(self):
         wording = "🛗 To exit, take EL-005X or EL 502. Do not use EL-503."
         refs = list(references(wording, "EL-004"))

@@ -147,6 +147,8 @@ let checked=0;
 const groups=Object.entries(data('language-regression').sets).map(([name,study])=>[data(name),study]);
 const agency=[...data('real-boston'),...data('real-recent')];
 groups.push([agency,{cases:agency.length,details:data('refined-results').details}]);
+const network=data('real-network');
+groups.push([network,{cases:network.length,details:data('network-rerun').details}]);
 for (const [samples,study] of groups) {
   assert.equal(samples.length,study.cases);
   samples.forEach(({text,lift,id},i)=>{

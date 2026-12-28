@@ -42,6 +42,7 @@ def main():
     args=parser.parse_args()
     for name,rules,target in [
         ("real-network",FIFTH,"network-first"),
+        ("real-network",RX,"network-rerun"),
     ]:
         out=evaluate(name,rules)
         path=DATA/(target+".json")

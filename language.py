@@ -57,12 +57,16 @@ def references(text,source='',literal=False,rules=RX):
             intended=rules['intent'].search(clause) or rules['purpose'].search(suffix)
             if not intended or (rules['passive'].search(suffix) and not rules['imperative'].search(clause)):
                 continue
+        # A location phrase can separate equipment and its status. Stop at
+        # another piece of equipment, a new direction or a condition.
+        location=rules['location'].match(suffix) if 'location' in rules else None
+        status=suffix[location.end():] if location else suffix
         motion=('motion' in rules and rules['motion'].search(clause)
                 and rules['direction'].search(suffix))
         if not literal and (
             ('crew' in rules and (rules['crew'].search(clause) or rules['condition'].search(sentence)))
             or rules['forbid'].search(clause) or rules['landmark'].search(clause)
-            or (not motion and rules['blocked'].search(suffix)) or rules['future'].search(sentence)
+            or (not motion and (rules['blocked'].search(suffix) or rules['blocked'].search(status))) or rules['future'].search(sentence)
             or (rules['description'].search(suffix) and not rules['imperative'].search(clause))
         ):
             continue
