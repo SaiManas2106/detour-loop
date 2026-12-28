@@ -88,3 +88,18 @@
 #pairList .checkPair b{color:#8e3809}
 #readerRetests{margin:10px 0}
 @media(max-width:790px){#pairList li{grid-template-columns:1fr}#archiveProof{padding:16px}}
+#exitJump{margin:9px 16px 0 0;padding-left:0}
+#exitProof{background:white;padding:22px;border-radius:16px;border:1px solid var(--line);margin:22px 0 0;overflow-wrap:anywhere}
+#exitProof .upper{color:var(--teal)}
+.exitTop,.exitRows{display:grid;align-items:center;gap:12px;grid-template-columns:1fr auto;margin:5px 0 14px}
+.exitTop h2,#exitProof p{margin:0}
+.exitRows{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+.exitRows>div{background:#f2f6f7;border-radius:10px;padding:14px 18px;display:grid;grid-template-rows:auto 1fr auto;gap:8px}
+.exitRows small{color:#40566a;font-size:13px;font-weight:650}
+.exitRows span{background:#def1ed;color:#14514a;padding:3px 10px;font-size:14px;font-weight:650;display:inline-block;border-radius:6px;margin-right:6px}
+.exitRows span.attention{background:#fbd7ae;color:#73300d}
+#exitVerdict,.exitFinding{font-weight:650;background:#fff3e5;color:#863907;padding:12px 16px;border-radius:10px;margin-bottom:8px}
+#exitVerdict.same{background:#e2f2ef;color:#114d45}
+#noticeResult mark.map{background:#ebdafa;color:#4f2d74}
+#noticeDraft{font-size:15px;margin-top:3px}
+@media(max-width:790px){.exitTop,.exitRows{grid-template-columns:minmax(0,1fr)}#exitProof{padding:16px}.exitTop select{max-width:100%}}

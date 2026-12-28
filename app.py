@@ -66,9 +66,9 @@ class Handler(BaseHTTPRequestHandler):
                 raise ValueError()
             if local_notice:
                 from notice_demo import inspect
-                if set(data) != {"text"}:
+                if set(data) not in ({"text"},{"text","draft"}):
                     raise ValueError()
-                return self.send(inspect(data["text"]))
+                return self.send(inspect(data["text"],data.get("draft")))
             state=self.server.desk.run(**data)
         except (ValueError,TypeError,KeyError,RecursionError):
             return self.send({'error':'Invalid or stale review. Reload the selected event.'},code=400)

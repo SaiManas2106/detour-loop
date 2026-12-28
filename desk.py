@@ -63,9 +63,12 @@ def recorded_station_search():
 
 def public_studies():
     from archive_check import example
-    from notice_demo import fixtures
+    from notice_demo import fixtures, exit_examples
     studies={k:read(k+'.json') for k in STUDIES if (DATA/(k+'.json')).is_file()}
     studies["reader_examples"]=fixtures()
+    places = read("role-retest.json")["location-holdout"]["retest"]
+    source = next(s for x,s in zip(read("location-holdout.json"),places,strict=True) if x["id"]=="fresh22-7")
+    studies["exit_examples"]=exit_examples(source)
     studies["archive_example"]=example(read("context-transfer.json"),read("context-transfer-scores.json")["rows"])
     studies["reader_retests"]={area:{k:group[k] for k in ("notice","context","cases")}
                                for area,group in read("context-known.json").items()}

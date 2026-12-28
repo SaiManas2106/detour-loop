@@ -1,4 +1,11 @@
 'use strict';
+function exitVerdict(c){
+ if(c.status==='manual')return 'Review manually. No reliable list of recommended exits to compare.';
+ if(c.status==='same')return 'Same exit numbers. Check the rest of the wording.';
+ const warning=(list,action)=>list.length?(list.length===1?'Exit ':'Exits ')+list.map(esc).join(', ')+' '+action+'.':'';
+ return [warning(c.missing,'missing from the draft'),warning(c.extra,'absent from the source directions')].filter(Boolean).join(' ');
+}
+
 (() => {
  const panel=$('#impact');
  const fmt=n=>n.toLocaleString('en-US');
@@ -64,6 +71,7 @@
      <div class="upper">Editorial workload · ${data.cases.length} stations</div>
      <h1 id="impactTitle" tabindex="-1">Which lines need a second look?</h1>
      <p>Compare the first review list against the same ${total} sample sentences. Then check exactly what each method missed.</p>
+     <button id="exitJump" class="link">Check an omitted exit →</button>
      <button id="archiveJump" class="link">See a real example from Dortmund →</button></div>
      <label class="picker"><span class="upper">Review method</span><select id="queueMethod">${Object.entries(methods).map(([k,[v]])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
    </div>
@@ -85,6 +93,20 @@
     <ul id="queueLines"></ul>
     <button class="link" id="queueGo">Open this incident →</button>
    </section></div>
+   <section id="exitProof" aria-labelledby="exitHeading">
+    <div class="upper">Sapporo · March 2026 · historical bulletin</div>
+    <div class="exitTop"><h2 id="exitHeading" tabindex="-1">Which exit did the draft leave out?</h2>
+    <label class="picker"><span class="upper">Sample draft</span><select id="exitChoice">${studies.exit_examples.map((x,i)=>`<option value="${i}">${esc(x.name)}</option>`).join('')}</select></label></div>
+    <div class="exitRows">
+      <div><small>Original meaning · Nishi 18-chome</small>
+       <p>Lift by exit 1 unavailable. The notice points to lifts near exits 4 and 6.</p>
+       <div id="exitOriginal"></div>
+      </div>
+      <div><small>Invented English draft</small><p id="exitCopy"></p><div id="exitNumbers"></div></div>
+    </div>
+    <div id="exitVerdict" role="status"></div>
+    <p class="mini">The check compares exit numbers in the directions. It cannot confirm access, equipment status or a complete translation. The first reader missed this direction. The revised reader found both exits on retest.</p>
+   </section>
    <section id="archiveProof" aria-labelledby="pairSummary">
     <div class="upper">Dortmund · archived wording · June 2026</div>
     <h2 tabindex="-1" id="pairSummary"></h2>
@@ -130,6 +152,22 @@
    ${count?`<p>In six paired runs, median engine time went from ${elapsed(run.full_ms)} s to ${elapsed(run.cached_ms)} s on one laptop. Only text parsing was reused. The time windows and conflicts were always checked again. This excludes loading the archive, human work and network activity.</p>`:''}
    <p>Data provided by MassDOT. No claim of agency adoption, accessible routes, passenger impact or financial savings. Reproduce in the repository with <code>python -B tools/impact.py</code> and <code>python -B tools/workload.py</code> for the recorded totals.</p>
    </details></section>`;
+   function compareCopy(){
+      const choice=studies.exit_examples[+$('#exitChoice').value];
+      const check=choice.result;
+      const badges=(values,extra)=>values.map(v=>`<span class="${extra.includes(v)?'attention':''}">Exit ${esc(v)}</span>`).join('');
+      $('#exitOriginal').innerHTML=badges(check.source,check.missing);
+      $('#exitCopy').textContent=choice.text;
+      $('#exitNumbers').innerHTML=badges(check.draft,check.extra);
+      $('#exitVerdict').className=check.status;
+      $('#exitVerdict').innerHTML=exitVerdict(check);
+   }
+   $('#exitChoice').onchange=compareCopy;
+   $('#exitJump').onclick=()=>{
+      $('#exitHeading').focus({preventScroll:true});
+      $('#exitProof').scrollIntoView({block:'center'});
+   };
+   compareCopy();
    showArchive(studies.archive_example);
    $('#queueStation').value=who.station;
    const update=()=>{
@@ -209,12 +247,17 @@
        at=b;
     }
     const warnings=output.marks.filter(m=>m.role==='warning').map(m=>m.id);
+    const map=output.marks.filter(m=>m.role==='map').map(m=>m.id);
     const described=output.marks.some(m=>m.role==='location');
     const title=output.conflicts.length?'Check the same lift in both fields':output.suggested.length?'Check the suggested IDs':described?'A lift is described without an ID':'No recommendation identified';
     const result=$('#noticeResult');
     result.innerHTML=`<h2>${title}</h2><p class="original">${html}${esc(chars.slice(at).join(''))}</p>
       ${output.conflicts.length?`<p><b>Affected and suggested</b> · ${esc(output.conflicts.join(', '))}. Hold for verification.</p>`:''}
       ${described?'<p><b>Check which lift this means.</b> The highlighted description needs a station record or confirmation from the operator.</p>':''}
+      ${map.length?`<p><b>Map labels to verify</b> · ${map.map(esc).join(', ')}. These share the location named in the notice.</p>`:''}
+      ${output.places?.length?`<p><b>Places in the directions</b> · ${output.places.map(x=>(x.kind==='exit'?'Exit ':'')+esc(x.key)).join(', ')}</p>`:''}
+      ${output.update?'<p><b>Restoration wording found.</b> Check whether an update supersedes the earlier direction.</p>':''}
+      ${output.comparison?`<p class="exitFinding"><b>Exit check</b> · ${exitVerdict(output.comparison)}</p>`:''}
       ${warnings.length?`<p><b>Explicit warnings</b> · ${esc(warnings.join(', '))}</p>`:''}
       <p><b>${described?'Suggested IDs':'Suggested by the text'}</b> · ${esc(output.suggested.join(', ')||'None detected')}</p>
       <p class="mini">Check the wording and current conditions. This reading never changes a decision or confirms that a lift works.</p>`;
@@ -225,25 +268,25 @@
        const entries=(studyData || await dataset('research')).reader_examples;
        const local=!recording && ['127.0.0.1','localhost'].includes(location.hostname);
        dest.innerHTML=`<div class="iReaderGrid"><div><label class="picker"><span class="upper">Invented example</span><select id="noticeChoice">${entries.map((e,i)=>`<option value="${i}">${esc(e.name)}</option>`).join('')}</select></label>
-       ${local?'<textarea id="noticeText" rows="3" maxlength="1600" aria-label="Standalone example text"></textarea><button class="primary" id="noticeRead">Check wording</button>':''}
+       ${local?'<textarea id="noticeText" rows="3" maxlength="1600" aria-label="Standalone example text"></textarea><label class="mini">Compare exit numbers in a draft (optional)<textarea id="noticeDraft" rows="2" maxlength="1600" placeholder="Use the lifts near exits 2 and 9."></textarea></label><button class="primary" id="noticeRead">Check wording</button>':''}
        <p class="mini">${local?'Checked by the Python reader on this computer. Use public text. Nothing is saved.':'Saved local model readings. Run the Python desk on your computer to check new text.'}</p>
        </div><div id="noticeResult" role="status" aria-live="polite"></div></div>`;
        const choice=$('#noticeChoice');
        choice.onchange=()=>{
           ticket++;
           const entry=entries[+choice.value];
-          if(local)$('#noticeText').value=entry.text;
+          if(local){$('#noticeText').value=entry.text;$('#noticeDraft').value=''}
           draw(entry.text,entry.result);
        };
        choice.onchange();
        if(local){
-          $('#noticeText').oninput=()=>{ticket++;$('#noticeResult').textContent='Check the edited wording to see an updated reading.'};
+          $('#noticeDraft').oninput=$('#noticeText').oninput=()=>{ticket++;$('#noticeResult').textContent='Check the edited wording to see an updated reading.'};
           $('#noticeRead').onclick=async()=>{
-             const text=$('#noticeText').value, id=++ticket;
+             const text=$('#noticeText').value,draft=$('#noticeDraft').value, id=++ticket;
              if(!text.trim()){$('#noticeResult').textContent='Enter one notice to check.';return}
              $('#noticeResult').textContent='Checking this notice…';
              try{
-                const r=await fetch('/api/notice',{method:'POST',headers:{'Content-Type':'application/json','X-Desk':'1'},body:JSON.stringify({text})});
+                const r=await fetch('/api/notice',{method:'POST',headers:{'Content-Type':'application/json','X-Desk':'1'},body:JSON.stringify(draft.trim()?{text,draft}:{text})});
                 if(!r.ok)throw Error();
                 const data=await r.json();
                 if(id===ticket)draw(text,data);
