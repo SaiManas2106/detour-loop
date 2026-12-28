@@ -119,6 +119,7 @@ def main():
         ("search audit", [*PYTHON, "tools/search_audit.py"]),
         ("editor exercise", [*PYTHON, "tools/editor_trial.py"]),
         ("blind review", [*PYTHON, "tools/human_review.py", "build"]),
+        ("frozen volunteer reader", [*PYTHON, "tools/panel.py", "--check"]),
         ("volunteer pilot", [*PYTHON, "tools/build_volunteer.py"]),
         ("Pinecone selector", [*PYTHON, "tools/lookup_eval.py"]),
         ("Pinecone confirmation", [*PYTHON, "tools/lookup_eval.py", "--final"]),

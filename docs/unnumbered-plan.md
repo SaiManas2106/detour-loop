@@ -14,3 +14,7 @@ Preserve the deployed DL1 page, item order, checkbox meanings, checksum and both
 Keep submissions private and count only deliberate contributions. A view, reply, offer to swap, automated walk-through or AI annotation is never a participant. Separate any builder check. Never claim different people from codes alone. Count each verified person once. Report identical answer patterns separately from participant count. A volunteer who saw a worked solution does not qualify as blind on that item.
 
 Keep every item in the coverage denominator. Only compare model outputs on items with at least two distinct contributors, complete agreement and no unsure votes. Report unresolved, disputed and agreed counts separately. Each consensus item contributes once. Agreement is not ground truth or proof of time saved. The six Boston items are familiar. No adjusting weights, thresholds, prompts or item selection from volunteer responses.
+
+### Additional numbered notice outside public transit
+
+Before scoring the [Ichinoya source](../data/direction-parking.json), freeze a distinct stratum. The issuer operates a car park near Machida Station. Its passenger-facing lift instruction is a useful independent test of equipment roles. It never counts as a new railway, bus or metro operator. Preserve paragraph breaks in the original Japanese body and strip presentation markup. Count the affected lift and the explicitly offered substitute separately. Test the correct and reversed draft lists with the unchanged reader.

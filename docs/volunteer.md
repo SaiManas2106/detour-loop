@@ -36,3 +36,16 @@ Coverage counts definite answers out of all six answers per counted submission.
 only notices where at least two people answered and everyone was definite.
 Both readers are compared only on notices where everyone selected the same
 set. These counts describe the pilot and cannot establish reader performance.
+
+## Compare the frozen standalone reader
+
+The existing summary above uses the two historical language rules. The [predeclared comparison](unnumbered-plan.md#human-panel) also checks the standalone reader. Verify its saved input and prediction digests with `python -B tools/panel.py --check`. The command does not read responses. The published DL1 form is unchanged.
+
+Accept only a code intentionally contributed for the adult pilot. Do not recruit twice from the same person, add builder or scripted replies, or treat a request to exchange surveys as a result. Exclude known prior exposure to worked answers. Honor withdrawal requests before aggregation. Keep Reddit handles and chat text out of every input.
+
+~~~
+python -B tools/panel.py --file /private/path/responses.txt
+python -B tools/panel.py --file /private/path/responses.txt --verified-external
+~~~
+
+By default this counts answer patterns only. Use the second command only after checking that each line represents a different eligible external contributor. Two people may choose identical answers. Use `--stdin` instead of `--file PATH` to avoid a saved file. Do not put codes in command-line arguments. A single verified person can reveal usability problems but cannot form a consensus. With two or more, the tool reports aggregate agreement, coverage, uncertainty and disagreement. One unsure vote keeps the entire item out of both accuracy denominators. Do not post the input, private output, or small-group results from which individual choices could be inferred. No participant score is included in CI.
