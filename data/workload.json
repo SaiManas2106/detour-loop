@@ -1,0 +1,32 @@
+{
+  "archive": "d99cb97f8140e3c29f063da1451f61abe4ddb942192c67ee15c2d88e5318db24",
+  "counts": {
+    "observations": 8664,
+    "states": {
+      "limited": 41,
+      "loop": 10,
+      "unknown": 8613
+    },
+    "reads": 479383,
+    "parses": 619,
+    "reused": 478764,
+    "max_entries": 256,
+    "output_sha256": "711a5937ef3bd4456f135c2d33ba9aeb14871a636b0999c7209817e734e4eaeb"
+  },
+  "full_ms": [
+    127937.14,
+    133139.42,
+    129792.06,
+    107846.1,
+    111792.72,
+    109967.23
+  ],
+  "cached_ms": [
+    5282.49,
+    7258.69,
+    4812.23,
+    3920.86,
+    4705.91,
+    4365.4
+  ]
+}
