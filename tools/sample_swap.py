@@ -57,7 +57,6 @@ def sample(archive, blocked=None, *, phase="initial"):
     import duckdb
     from tools.sample_whole import join, key, repeats, sentence_key
     ids, bodies, ordered = exclusions(archive)
-    query = QUERY
     windows = {"initial": (1767225600,1796083200), "confirmation": (1672531200,1767225600),
                "early": (1546300800,1672531200)}
     prior = [("initial","swap-labels"),("confirmation","swap-confirm")]
@@ -74,7 +73,7 @@ def sample(archive, blocked=None, *, phase="initial"):
     start,end=windows[phase]
     with duckdb.connect(":memory:", config={"autoload_known_extensions": False,
                                             "autoinstall_known_extensions": False}) as db:
-        raw = db.execute(query,dict(file=str(archive.resolve()),start=start,stop=end)).fetchall()
+        raw = db.execute(QUERY,dict(file=str(archive.resolve()),start=start,stop=end)).fetchall()
     removed = sorted({str(r[0]) for r in raw} & ids) if blocked is None else blocked
     seen = set(removed)
     counts = Counter(nonempty=len(set(r[0] for r in raw)), prior=len(removed))

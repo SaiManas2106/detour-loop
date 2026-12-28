@@ -1,0 +1,44 @@
+{
+  "digest": "77a9bb50441c927b405f0b87e23dd02860ac86a5d55f6a58b166bb1fff329f21",
+  "excluded": {
+    "no_exact_numeric_reference": 5117
+  },
+  "all": {
+    "n": 1005,
+    "before": {
+      "unchanged": {
+        "same": 1005
+      },
+      "inserted": {
+        "check": 1005
+      }
+    },
+    "after": {
+      "unchanged": {
+        "same": 1005
+      },
+      "inserted": {
+        "hold": 1005
+      }
+    }
+  },
+  "first_body": {
+    "n": 44,
+    "before": {
+      "unchanged": {
+        "same": 44
+      },
+      "inserted": {
+        "check": 44
+      }
+    },
+    "after": {
+      "unchanged": {
+        "same": 44
+      },
+      "inserted": {
+        "hold": 44
+      }
+    }
+  }
+}

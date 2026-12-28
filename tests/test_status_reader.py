@@ -55,3 +55,30 @@ class StatusChecks(unittest.TestCase):
         self.assertEqual(r["copied"]["missing"],["7"])
         self.assertEqual(r["copied"]["affected"],["07"])
         self.assertTrue(r["copied"]["hold"])
+
+class ArchivedDrafts(unittest.TestCase):
+    def test_before_retest_and_confirmation_stay_separate(self):
+        from tools import status_audit as study
+        results=study.summary(study.audit.read("swap-status"))
+        self.assertEqual(results["initial"]["before"]["correct"],14)
+        self.assertEqual(results["initial"]["after"]["correct"],15)
+        self.assertEqual(results["initial"]["after"]["decisions"],
+                         dict(caught=17,retained=8,deferred_original=9))
+        self.assertEqual(results["confirmation_combined"]["after"]["correct"],2)
+        self.assertEqual(results["confirmation_combined_strict"]["after"]["correct"],1)
+        self.assertEqual(results["confirmation_combined_strict"]["n"],3)
+
+    def test_counts_include_deferred_and_unchanged_controls(self):
+        from tools import swap_scale as study
+        import json
+        scale=json.loads(study.RESULT.read_bytes())
+        paired=json.loads(study.CONTROL.read_bytes())
+        study.verify(scale)
+        study.verify_control(paired,scale)
+        self.assertEqual(scale["all"]["before"]["manual"],1252)
+        self.assertEqual(scale["all"]["after"],{"hold":6122})
+        self.assertEqual(paired["all"]["after"]["unchanged"],{"same":1005})
+        self.assertEqual(paired["first_body"]["n"],44)
+        paired["all"]["after"]["unchanged"]["same"]-=1
+        with self.assertRaises(ValueError):
+            study.verify_control(paired,scale)

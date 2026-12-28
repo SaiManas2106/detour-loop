@@ -127,6 +127,8 @@ def main():
         ("revised exit directions", [*PYTHON, "tools/role_retest.py"]),
         ("service feed decisions", [*PYTHON, "tools/feed_audit.py"]),
         ("affected lift substitutions", [*PYTHON, "tools/swap_audit.py"]),
+        ("outage draft checks", [*PYTHON, "tools/status_audit.py"]),
+        ("matched draft controls", [*PYTHON, "tools/swap_scale.py"]),
         ("operator exposure", [*PYTHON, "tools/operator_gate.py"]),
         ("first copy readings", [*PYTHON, "tools/copy_first.py"]),
         ("fictional unit training", [*PYTHON, "tools/train_units.py"]),

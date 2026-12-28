@@ -23,6 +23,49 @@ def classify(result):
     return result["status"]
 
 
+def reference_bodies():
+    """Previously labeled body only. Do not normalize the wording or transfer across numbers."""
+    from tools import update_readings
+    labels = {}
+    for key in ("real-boston","real-whole","real-network","real-recent"):
+        for r in update_readings.read(key):
+            text = r.get("description",r["text"])
+            if text and text.strip():
+                labels.setdefault(text,set()).add(tuple(sorted(set(r["expected"]))))
+    return {t:next(iter(choices)) for t,choices in labels.items() if len(choices)==1}
+
+
+def control(rows,omitted):
+    def scores(items):
+        results = dict(n=len(items))
+        for model in ("before","after"):
+            results[model] = dict(
+                unchanged=dict(Counter(r[model+"_correct"] for r in items)),
+                inserted=dict(Counter(r[model] for r in items)))
+        return results
+    unique = {}
+    for row in rows:
+        unique.setdefault(row["exact"],row)
+    return dict(digest=sample.digest(json.dumps(rows,sort_keys=True)),excluded=dict(omitted),
+                all=scores(rows),first_body=scores(list(unique.values())))
+
+
+def verify_control(stats,scale):
+    if stats["all"]["n"]+sum(stats["excluded"].values())!=scale["all"]["n"]:
+        raise ValueError("Incomplete paired control")
+    for group in ("first_body","all"):
+        s=stats[group]
+        if not 0<s["n"]<=stats["all"]["n"]:
+            raise ValueError("Invalid pair count")
+        for model in ("before","after"):
+            for name in ("unchanged","inserted"):
+                if sum(s[model][name].values())!=s["n"]:
+                    raise ValueError("Missing controls")
+
+
+CONTROL = sample.DATA / "swap-paired.json"
+
+
 def measure(path):
     import duckdb
     from tools.sample_whole import join, key
@@ -38,6 +81,8 @@ def measure(path):
     versions = Counter((r[0],r[1]) for r in raw)
     seen = set()
     rows = []
+    controls,omitted = [],Counter()
+    known = reference_bodies()
     cached = {}
     weights = status_reader.load()
     for k,at,title,body,lifts in raw:
@@ -61,6 +106,17 @@ def measure(path):
                          original_conflict=lifts[0] in before["model"],
                          revised_conflict=lifts[0] in after["model"],
                          explicit=bool(revised["affected"])))
+        y = known.get(body)
+        if not y or not all(i.isdecimal() for i in y):
+            omitted["no_exact_numeric_reference"]+=1
+        elif lifts[0] in y:
+            omitted["conflict"]+=1
+        else:
+            good = copy_reader.compare_ids(before["model"],y)
+            good["hold"] = first["hold"]
+            controls.append(dict(id=str(k),exact=sample.digest(body),
+                                 before=classify(first),after=classify(revised),
+                                 before_correct=classify(good),after_correct=classify(status_reader.compare(after,y))))
     def score(items):
         return dict(n=len(items),unique_texts=len({r["sha256"] for r in items}),
                     distinct_bodies=len({r["body"] for r in items}),
@@ -74,10 +130,11 @@ def measure(path):
     distinct = {}
     for r in rows:
         distinct.setdefault(r["body"],r)
-    return dict(digest=sample.digest(json.dumps(rows,sort_keys=True)),all=score(rows),
+    scale = dict(digest=sample.digest(json.dumps(rows,sort_keys=True)),all=score(rows),
                 other_ids=score([r for r in rows if not r["prior"]]),
                 first_body=score(list(distinct.values())),
                 unresolved=[r["id"] for r in rows if r["after"] not in ("check","hold")])
+    return scale, control(controls,omitted)
 
 
 def verify(scores):
@@ -96,21 +153,19 @@ def verify(scores):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive",type=Path)
-    parser.add_argument("--record",action="store_true")
     args = parser.parse_args()
-    if args.record and not args.archive:
-        parser.error("Recording requires a pinned archive")
     if args.archive:
-        fresh = measure(args.archive)
-        if args.record:
-            with RESULT.open("x",encoding="utf-8",newline="\n") as out:
-                json.dump(fresh,out,indent=2)
-                out.write("\n")
+        fresh,paired = measure(args.archive)
         if fresh!=json.loads(RESULT.read_bytes()):
             raise ValueError("Scale cohort changed")
+        if paired!=json.loads(CONTROL.read_bytes()):
+            raise ValueError("Control cohort changed")
     scores = json.loads(RESULT.read_bytes())
     print(scores["all"])
     verify(scores)
+    paired = json.loads(CONTROL.read_bytes())
+    verify_control(paired,scores)
+    print(paired)
 
 
 if __name__=="__main__":
