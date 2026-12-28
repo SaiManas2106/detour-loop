@@ -23,7 +23,8 @@ An AI reviewer independently read each retained notice without viewing extractio
 
 The expected set contains each elevator explicitly recommended for a route or an option, once in first-mention order. Status updates, unavailable equipment and numbers for other purposes do not qualify. The small, deliberately selected sample has no standalone landmark-only control. Some distinct notices still cover the same detour. Report this group separately from the elevator-closure samples.
 
-Run `python tools/sample_network.py LAMP_RT_ALERTS.parquet --check` with the same snapshot and seven prior files to verify source fields and annotation structure. The labels reflect manual judgments. The LF-normalized SHA-256 of `data/real-network.json` is `8e91565f778cc6a8796522ea8feef9308fc578a46ad5951222d8064d623a1d60`.
+Run `python tools/sample_network.py LAMP_RT_ALERTS.parquet --check` with the same snapshot and seven prior files to verify source fields and annotation structure. These are AI-assisted labels. The LF-normalized SHA-256 of `data/real-network.json` is `8e91565f778cc6a8796522ea8feef9308fc578a46ad5951222d8064d623a1d60`.
+
 ## First result
 
 [Version d0d7d46](https://github.com/SaiManas2106/detour-loop/commit/d0d7d46c0f3e6a1b88d31fd866d9b4d9fab87694) identified 11 of 11 recommended IDs, plus one closed elevator, yielding 91.7% precision. This missed the 95% goal. [Frozen outputs](../data/network-first.json) preserve all 12 messages’ decisions. The prior release also added one extra. Pure ID matching added six. Alert 652952 placed a long location phrase between the facility ID and its out-of-service status. No source equipment metadata was provided to the reader.
@@ -31,3 +32,6 @@ Run `python tools/sample_network.py LAMP_RT_ALERTS.parquet --check` with the sam
 Keep this result separate from the 215 dedicated elevator advisories. This smaller set uses complete messages from different event categories, with just four controls. The 95% descriptive Wilson intervals for this reader are 64.6–98.5% precision and 74.1–100% recall.
 
 After that error, test the correction on a further untouched sample of whole elevator notices from 2023–25 without providing their source ID. Exclude prior IDs, recurrent normalized descriptions and nearly identical alternatives. Do not select by reader response or pool first scores with reruns. This is the last independent check in this iteration.
+## Rerun after correction
+
+[Version 188f6e8](https://github.com/SaiManas2106/detour-loop/commit/188f6e8b2b4aac8d6c4b4b1b4feb82ef6fea693e) reads across location descriptions to associate an outage with the right elevator. A new numbered lift or conditional clause stops that association. This removed the extra flag and retained all 11 links on the [same notices](../data/network-rerun.json). The [57-notice follow-up](whole-study.md) is a separate first run. Reproduce both groups with `python -B tools/full_notices.py`.

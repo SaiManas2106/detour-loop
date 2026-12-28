@@ -14,6 +14,7 @@ FIFTH={k:re.compile(v,re.I) for k,v in json.loads(
     (ROOT/"tools"/"fifth_language.json").read_text(encoding="utf-8")).items()}
 DIGESTS.update({
     "real-network":"8e91565f778cc6a8796522ea8feef9308fc578a46ad5951222d8064d623a1d60",
+    "real-whole":"11af36e1f49448302a59e81f53247e84dc6aea8334f1c9610e57ff3c63132dee",
 })
 
 
@@ -43,6 +44,7 @@ def main():
     for name,rules,target in [
         ("real-network",FIFTH,"network-first"),
         ("real-network",RX,"network-rerun"),
+        ("real-whole",RX,"whole-first"),
     ]:
         out=evaluate(name,rules)
         path=DATA/(target+".json")

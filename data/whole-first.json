@@ -1,0 +1,961 @@
+{
+  "summary": {
+    "cases": 57,
+    "positives": 11,
+    "controls": 46,
+    "links": 16,
+    "lost": [],
+    "meets_point_targets": true,
+    "metrics": {
+      "prior": {
+        "exact": 55,
+        "tp": 16,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.888889,
+        "recall": 1.0,
+        "false_alerts": 2,
+        "failed_ids": [
+          "657362",
+          "674614"
+        ],
+        "precision_interval": [
+          0.672002,
+          0.96898
+        ],
+        "recall_interval": [
+          0.806392,
+          1
+        ]
+      },
+      "literal": {
+        "exact": 0,
+        "tp": 16,
+        "fp": 57,
+        "fn": 0,
+        "precision": 0.219178,
+        "recall": 1.0,
+        "false_alerts": 46,
+        "failed_ids": [
+          "481163",
+          "482811",
+          "485379",
+          "486076",
+          "486725",
+          "486756",
+          "487679",
+          "488055",
+          "488285",
+          "488519",
+          "489432",
+          "490656",
+          "491578",
+          "494336",
+          "508512",
+          "510880",
+          "513864",
+          "514165",
+          "514515",
+          "523322",
+          "524551",
+          "528038",
+          "530460",
+          "537373",
+          "542047",
+          "550405",
+          "554008",
+          "554219",
+          "554278",
+          "555764",
+          "557977",
+          "573148",
+          "574336",
+          "579555",
+          "579915",
+          "580839",
+          "583377",
+          "584557",
+          "594920",
+          "609650",
+          "609651",
+          "609652",
+          "619684",
+          "619687",
+          "620332",
+          "651832",
+          "652943",
+          "657362",
+          "669630",
+          "670600",
+          "670697",
+          "671885",
+          "674614",
+          "677599",
+          "679816",
+          "684273",
+          "684378"
+        ],
+        "precision_interval": [
+          0.139661,
+          0.326773
+        ],
+        "recall_interval": [
+          0.806392,
+          1
+        ]
+      },
+      "reader": {
+        "exact": 57,
+        "tp": 16,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_alerts": 0,
+        "failed_ids": [],
+        "precision_interval": [
+          0.806392,
+          1
+        ],
+        "recall_interval": [
+          0.806392,
+          1
+        ]
+      }
+    }
+  },
+  "details": [
+    {
+      "id": "481163",
+      "prior": [],
+      "literal": [
+        "965"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "482811",
+      "prior": [
+        "842"
+      ],
+      "literal": [
+        "724",
+        "842"
+      ],
+      "reader": [
+        "842"
+      ],
+      "references": [
+        {
+          "to": "842",
+          "use": "exit",
+          "offset": 149,
+          "length": 3
+        },
+        {
+          "to": "842",
+          "use": "board",
+          "offset": 403,
+          "length": 3
+        }
+      ],
+      "expected": [
+        "842"
+      ]
+    },
+    {
+      "id": "485379",
+      "prior": [],
+      "literal": [
+        "961"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "486076",
+      "prior": [],
+      "literal": [
+        "724"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "486725",
+      "prior": [],
+      "literal": [
+        "770"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "486756",
+      "prior": [
+        "766"
+      ],
+      "literal": [
+        "765",
+        "766"
+      ],
+      "reader": [
+        "766"
+      ],
+      "references": [
+        {
+          "to": "766",
+          "use": "exit",
+          "offset": 130,
+          "length": 3
+        },
+        {
+          "to": "766",
+          "use": "board",
+          "offset": 304,
+          "length": 3
+        }
+      ],
+      "expected": [
+        "766"
+      ]
+    },
+    {
+      "id": "487679",
+      "prior": [],
+      "literal": [
+        "961"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "488055",
+      "prior": [],
+      "literal": [
+        "879"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "488285",
+      "prior": [],
+      "literal": [
+        "961"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "488519",
+      "prior": [
+        "800"
+      ],
+      "literal": [
+        "745",
+        "800"
+      ],
+      "reader": [
+        "800"
+      ],
+      "references": [
+        {
+          "to": "800",
+          "use": "board",
+          "offset": 268,
+          "length": 3
+        },
+        {
+          "to": "800",
+          "use": "exit",
+          "offset": 399,
+          "length": 3
+        }
+      ],
+      "expected": [
+        "800"
+      ]
+    },
+    {
+      "id": "489432",
+      "prior": [],
+      "literal": [
+        "998"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "490656",
+      "prior": [],
+      "literal": [
+        "769"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "491578",
+      "prior": [
+        "744"
+      ],
+      "literal": [
+        "744",
+        "745"
+      ],
+      "reader": [
+        "744"
+      ],
+      "references": [
+        {
+          "to": "744",
+          "use": "exit",
+          "offset": 118,
+          "length": 3
+        },
+        {
+          "to": "744",
+          "use": "board",
+          "offset": 396,
+          "length": 3
+        }
+      ],
+      "expected": [
+        "744"
+      ]
+    },
+    {
+      "id": "494336",
+      "prior": [],
+      "literal": [
+        "967"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "508512",
+      "prior": [],
+      "literal": [
+        "771"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "510880",
+      "prior": [],
+      "literal": [
+        "726"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "513864",
+      "prior": [],
+      "literal": [
+        "771"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "514165",
+      "prior": [
+        "995"
+      ],
+      "literal": [
+        "994",
+        "995"
+      ],
+      "reader": [
+        "995"
+      ],
+      "references": [
+        {
+          "to": "995",
+          "use": "access",
+          "offset": 125,
+          "length": 3
+        }
+      ],
+      "expected": [
+        "995"
+      ]
+    },
+    {
+      "id": "514515",
+      "prior": [
+        "911"
+      ],
+      "literal": [
+        "910",
+        "911"
+      ],
+      "reader": [
+        "911"
+      ],
+      "references": [
+        {
+          "to": "911",
+          "use": "exit",
+          "offset": 234,
+          "length": 3
+        },
+        {
+          "to": "911",
+          "use": "board",
+          "offset": 276,
+          "length": 3
+        }
+      ],
+      "expected": [
+        "911"
+      ]
+    },
+    {
+      "id": "523322",
+      "prior": [],
+      "literal": [
+        "50"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "524551",
+      "prior": [],
+      "literal": [
+        "951"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "528038",
+      "prior": [],
+      "literal": [
+        "867"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "530460",
+      "prior": [],
+      "literal": [
+        "918"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "537373",
+      "prior": [],
+      "literal": [
+        "830"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "542047",
+      "prior": [
+        "972"
+      ],
+      "literal": [
+        "971",
+        "972"
+      ],
+      "reader": [
+        "972"
+      ],
+      "references": [
+        {
+          "to": "972",
+          "use": "access",
+          "offset": 289,
+          "length": 3
+        },
+        {
+          "to": "972",
+          "use": "access",
+          "offset": 492,
+          "length": 3
+        },
+        {
+          "to": "972",
+          "use": "access",
+          "offset": 717,
+          "length": 3
+        },
+        {
+          "to": "972",
+          "use": "board",
+          "offset": 805,
+          "length": 3
+        }
+      ],
+      "expected": [
+        "972"
+      ]
+    },
+    {
+      "id": "550405",
+      "prior": [
+        "904",
+        "906",
+        "907"
+      ],
+      "literal": [
+        "904",
+        "906",
+        "907",
+        "908"
+      ],
+      "reader": [
+        "904",
+        "906",
+        "907"
+      ],
+      "references": [
+        {
+          "to": "904",
+          "use": "board",
+          "offset": 427,
+          "length": 3
+        },
+        {
+          "to": "907",
+          "use": "board",
+          "offset": 552,
+          "length": 3
+        },
+        {
+          "to": "906",
+          "use": "board",
+          "offset": 652,
+          "length": 3
+        }
+      ],
+      "expected": [
+        "904",
+        "906",
+        "907"
+      ]
+    },
+    {
+      "id": "554008",
+      "prior": [],
+      "literal": [
+        "976"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "554219",
+      "prior": [
+        "904",
+        "905",
+        "907"
+      ],
+      "literal": [
+        "903",
+        "904",
+        "905",
+        "907"
+      ],
+      "reader": [
+        "904",
+        "905",
+        "907"
+      ],
+      "references": [
+        {
+          "to": "904",
+          "use": "board",
+          "offset": 335,
+          "length": 3
+        },
+        {
+          "to": "905",
+          "use": "board",
+          "offset": 436,
+          "length": 3
+        },
+        {
+          "to": "907",
+          "use": "board",
+          "offset": 518,
+          "length": 3
+        }
+      ],
+      "expected": [
+        "904",
+        "905",
+        "907"
+      ]
+    },
+    {
+      "id": "554278",
+      "prior": [],
+      "literal": [
+        "865"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "555764",
+      "prior": [],
+      "literal": [
+        "903"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "557977",
+      "prior": [],
+      "literal": [
+        "972"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "573148",
+      "prior": [],
+      "literal": [
+        "884"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "574336",
+      "prior": [],
+      "literal": [
+        "965"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "579555",
+      "prior": [],
+      "literal": [
+        "945"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "579915",
+      "prior": [],
+      "literal": [
+        "910"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "580839",
+      "prior": [],
+      "literal": [
+        "716"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "583377",
+      "prior": [],
+      "literal": [
+        "886"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "584557",
+      "prior": [],
+      "literal": [
+        "887"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "594920",
+      "prior": [],
+      "literal": [
+        "896"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "609650",
+      "prior": [],
+      "literal": [
+        "990"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "609651",
+      "prior": [],
+      "literal": [
+        "991"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "609652",
+      "prior": [],
+      "literal": [
+        "992"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "619684",
+      "prior": [],
+      "literal": [
+        "968"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "619687",
+      "prior": [],
+      "literal": [
+        "970"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "620332",
+      "prior": [],
+      "literal": [
+        "747"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "651832",
+      "prior": [
+        "744",
+        "745"
+      ],
+      "literal": [
+        "744",
+        "745",
+        "800"
+      ],
+      "reader": [
+        "744",
+        "745"
+      ],
+      "references": [
+        {
+          "to": "745",
+          "use": "exit",
+          "offset": 182,
+          "length": 3
+        },
+        {
+          "to": "745",
+          "use": "board",
+          "offset": 317,
+          "length": 3
+        },
+        {
+          "to": "744",
+          "use": "board",
+          "offset": 402,
+          "length": 3
+        }
+      ],
+      "expected": [
+        "744",
+        "745"
+      ]
+    },
+    {
+      "id": "652943",
+      "prior": [],
+      "literal": [
+        "779"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "657362",
+      "prior": [
+        "779"
+      ],
+      "literal": [
+        "779"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "669630",
+      "prior": [],
+      "literal": [
+        "751"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "670600",
+      "prior": [],
+      "literal": [
+        "782"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "670697",
+      "prior": [
+        "749"
+      ],
+      "literal": [
+        "748",
+        "749"
+      ],
+      "reader": [
+        "749"
+      ],
+      "references": [
+        {
+          "to": "749",
+          "use": "access",
+          "offset": 236,
+          "length": 3
+        }
+      ],
+      "expected": [
+        "749"
+      ]
+    },
+    {
+      "id": "671885",
+      "prior": [],
+      "literal": [
+        "911"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "674614",
+      "prior": [
+        "52"
+      ],
+      "literal": [
+        "52"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "677599",
+      "prior": [],
+      "literal": [
+        "922"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "679816",
+      "prior": [],
+      "literal": [
+        "781"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "684273",
+      "prior": [],
+      "literal": [
+        "876"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    },
+    {
+      "id": "684378",
+      "prior": [],
+      "literal": [
+        "781"
+      ],
+      "reader": [],
+      "references": [],
+      "expected": []
+    }
+  ]
+}
