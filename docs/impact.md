@@ -27,6 +27,12 @@ The new shortlist keeps the original queue and looks one step further when both 
 
 The [frozen map reader](https://github.com/SaiManas2106/detour-loop/commit/7f3b1e9) returned no candidate IDs in four previously unused German passages. The [moBiel Jahnplatz advisory](https://www.mobiel.de/aktuelles/newsarchiv/newsarchiv-2021/aufzug-am-jahnplatz-vor-mcdonalds-wird-saniert/) directs readers across the road near an address. Three complete [BOGESTRA disruption entries](https://www.bogestra.de/fahrplan-mobilitaet/aufzugsstoerungen) contain service numbers, including U35. These were reviewed with source text visible and [labels fixed before running the model](../data/controls18.json). They contain no explicit alternate elevator IDs, so precision and recall are undefined. These checks are separate from the [91.7% operator result](transit-results.md). No human validation. Public pages can change.
 
+## When the word “detour” is misleading
+
+In an authored check, the map reader extracted 41 from “Detour: Do not use elevator 41.” as a suggestion. The new `--model notice` applies a narrow, local prohibition rule to each mention before combining votes for the same ID. It preserves the exact warning spans and the other recommendations. It handles several direct forms in English, French and German. Indirect negation, qualifications, changes of scope and other languages still require inspection.
+
+On [72 constructed contrasts](../tools/warning_check.py) the earlier reader produced 48 correct links, 48 extra and no misses. The revision kept all 48 with no extras. These are variations of the same few patterns. The original 249 local passages were also rechecked, retaining the same 211 correct references with no extra or missed IDs. Both are regression measures. Run `python -B tools/warning_check.py` for the synthetic set or add `--captures` for the local original files. The full public test and offline replay need no private captures.
+
 ## Reproduce
 
 Run `python -B tools/impact.py`. The command verifies the recorded state and recomputes every candidate and classification count. The optional `--controls artifacts/controls18.json` verifies local text captures against the public digests and repeats the four German predictions. Original passages are excluded from the public package. All conclusions apply to historical text only.

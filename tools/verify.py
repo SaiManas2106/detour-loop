@@ -122,6 +122,7 @@ def main():
         ("volunteer pilot", [*PYTHON, "tools/build_volunteer.py"]),
         ("Pinecone selector", [*PYTHON, "tools/lookup_eval.py"]),
         ("Pinecone confirmation", [*PYTHON, "tools/lookup_eval.py", "--final"]),
+        ("direct warnings", [*PYTHON, "tools/warning_check.py"]),
         ("draft workload", [*PYTHON, "tools/impact.py"]),
         ("replay", [*PYTHON, "tools/replay.py"]),
         ("confirm", [*PYTHON, "tools/confirm.py"]),
