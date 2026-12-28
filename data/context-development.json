@@ -1,0 +1,65 @@
+[
+  {
+    "id": "dev21-1",
+    "agency": "\u00dcSTRA",
+    "station": "Hauptbahnhof",
+    "url": "https://www.uestra.de/fileadmin/user_upload/2024_07_02_Aufzuege_in_mehreren_Tunnelstationen_muessen_repariert_werden.pdf",
+    "expected": [],
+    "direction": true,
+    "sha256": "c0e6a1e5d8159a77d8a2b0cca112c67d8a9a759a7aea77a9c4fd1e861a33e307"
+  },
+  {
+    "id": "dev21-2",
+    "agency": "\u00dcSTRA",
+    "station": "Hauptbahnhof",
+    "url": "https://www.uestra.de/fileadmin/user_upload/2024_07_02_Aufzuege_in_mehreren_Tunnelstationen_muessen_repariert_werden.pdf",
+    "expected": [],
+    "direction": true,
+    "sha256": "68da8ad210b4040a59e0142ac2fa0ddc41b24f40b8a9e92c1dcff86fcb5c80c4"
+  },
+  {
+    "id": "dev21-3",
+    "agency": "\u00dcSTRA",
+    "station": "Kopernikusstra\u00dfe",
+    "url": "https://www.uestra.de/fileadmin/user_upload/2024_07_02_Aufzuege_in_mehreren_Tunnelstationen_muessen_repariert_werden.pdf",
+    "expected": [],
+    "direction": true,
+    "sha256": "90576768a7e300a8e0fe5ff97b3cb05bc85e063d1631138cfa1e42b9d570ab9f"
+  },
+  {
+    "id": "dev21-4",
+    "agency": "\u00dcSTRA",
+    "station": "Markthalle/Landtag",
+    "url": "https://www.uestra.de/fileadmin/user_upload/2024_07_02_Aufzuege_in_mehreren_Tunnelstationen_muessen_repariert_werden.pdf",
+    "expected": [],
+    "direction": true,
+    "sha256": "9af7cab9ea7c1c4d7b7c399530198c5f79e4a3bdacd001d2295f611b3d0de3f7"
+  },
+  {
+    "id": "dev21-5",
+    "agency": "\u00dcSTRA",
+    "station": "Kr\u00f6pcke",
+    "url": "https://www.uestra.de/fileadmin/user_upload/2024_07_02_Aufzuege_in_mehreren_Tunnelstationen_muessen_repariert_werden.pdf",
+    "expected": [],
+    "direction": true,
+    "sha256": "6f1d880a1e4a8e11d41c249edad60c42a4554ebe8ceef3c768c7531088e861e0"
+  },
+  {
+    "id": "dev21-6",
+    "agency": "KVB",
+    "station": "Christophstra\u00dfe/Mediapark",
+    "url": "https://www.kvb.koeln/unternehmen/presse/pressemitteilungen.html?view=574",
+    "expected": [],
+    "direction": false,
+    "sha256": "6544c641155f951037d205f2a5432aa5c6b896691308194502f033b4887c7c35"
+  },
+  {
+    "id": "dev21-7",
+    "agency": "KVB",
+    "station": "Christophstra\u00dfe/Mediapark",
+    "url": "https://www.kvb.koeln/unternehmen/presse/pressemitteilungen.html?view=574",
+    "expected": [],
+    "direction": false,
+    "sha256": "651da8f340527bbd6cc204c38afa21866075d320ca33d9e15996f3d345e9ee0e"
+  }
+]

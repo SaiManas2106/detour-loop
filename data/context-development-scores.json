@@ -1,0 +1,121 @@
+{
+  "metrics": {
+    "notice": {
+      "correct": 0,
+      "extra": 0,
+      "missed": 0,
+      "exact": 7,
+      "precision": null,
+      "recall": null
+    },
+    "context": {
+      "correct": 0,
+      "extra": 0,
+      "missed": 0,
+      "exact": 7,
+      "precision": null,
+      "recall": null
+    },
+    "cases": 7,
+    "conflicts": [],
+    "descriptive": {
+      "correct": 5,
+      "extra": 0,
+      "missed": 0,
+      "exact": 7,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "errors": []
+  },
+  "rows": [
+    {
+      "id": "dev21-1",
+      "expected": [],
+      "notice": [],
+      "context": [],
+      "conflicts": [],
+      "direction": true,
+      "spans": [
+        [
+          243,
+          309
+        ]
+      ]
+    },
+    {
+      "id": "dev21-2",
+      "expected": [],
+      "notice": [],
+      "context": [],
+      "conflicts": [],
+      "direction": true,
+      "spans": [
+        [
+          179,
+          269
+        ]
+      ]
+    },
+    {
+      "id": "dev21-3",
+      "expected": [],
+      "notice": [],
+      "context": [],
+      "conflicts": [],
+      "direction": true,
+      "spans": [
+        [
+          405,
+          461
+        ]
+      ]
+    },
+    {
+      "id": "dev21-4",
+      "expected": [],
+      "notice": [],
+      "context": [],
+      "conflicts": [],
+      "direction": true,
+      "spans": [
+        [
+          392,
+          448
+        ]
+      ]
+    },
+    {
+      "id": "dev21-5",
+      "expected": [],
+      "notice": [],
+      "context": [],
+      "conflicts": [],
+      "direction": true,
+      "spans": [
+        [
+          282,
+          346
+        ]
+      ]
+    },
+    {
+      "id": "dev21-6",
+      "expected": [],
+      "notice": [],
+      "context": [],
+      "conflicts": [],
+      "direction": false,
+      "spans": []
+    },
+    {
+      "id": "dev21-7",
+      "expected": [],
+      "notice": [],
+      "context": [],
+      "conflicts": [],
+      "direction": false,
+      "spans": []
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "threshold": 0.5,
+  "examples": 84,
+  "observations": 84,
+  "weights": {
+    "context:down": -1.13465372,
+    "context:ride": 1.47842306,
+    "context:waypoint": 4.55137677
+  }
+}
