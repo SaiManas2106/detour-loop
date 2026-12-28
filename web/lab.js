@@ -270,6 +270,8 @@ function evidenceView(studies){
     return `<table><thead><tr><th>Sample</th><th>Found</th><th>Extra</th><th>Missed</th><th>Precision</th><th>Recall</th></tr></thead><tbody>
       ${items.map(([name,m])=>`<tr><td>${name}</td><td>${m.tp}</td><td>${m.fp}</td><td>${m.fn}</td><td>${percent(m.precision)}</td><td>${percent(m.recall)}</td></tr>`).join('')}</tbody></table>`;
   }
+  const cross=studies.transfer_scores;
+  const latest=cross.confirm.revised;
   const rows=['2025','2026'].flatMap(y=>['baseline','model'].map(key=>{
     const f=forecast[y],m=f[key];
     return `<tr><td>${y==='2025'?'2025':'Jan–Nov 2026'} · ${key==='model'?'Context':'Timing'}</td>
@@ -279,8 +281,24 @@ function evidenceView(studies){
   <h1>Did we find the right lifts?</h1>
   <p>We checked which other lifts each notice tells passengers to use. The reader found 171 of 173 recommendations, tying the previous version. Two independent AI reviews supplied the labels. Human review is pending.</p>
   <div class="scoreRow">${cards.map(([name,value,note])=>`<div><div class="upper">${name}</div><b>${value}</b><span>${note}</span></div>`).join('')}</div>
+  <article id="transferCard">
+   <div><div class="upper">Sound Transit · 20 new notices</div>
+    <h2>Did the fix work in another network?</h2>
+    <p>We found all 20 recommendations and added one false flag. The earlier reader missed nine. Most recommendations came from one station.</p></div>
+   <div class="pair"><div><b>${(latest.precision*100).toFixed(2)}%</b>Precision</div><div><b>${percent(latest.recall)}</b>Recall</div></div>
+  </article>
+  <details class="study" id="crossStudy">
+   <summary>Sound Transit · First tests and an error in numbered instructions</summary>
+   <div class="studyBody">
+    <p>We used complete English alerts from the independent <a href="https://stlive.net/?historical=1">ST Live archive</a>. Two AI readings agreed on the labels. Each source alert is counted once per group. No volunteer has validated these labels.</p>
+    <div class="statbox">${metricsTable([['Initial 20',cross.dev.baseline],['22 held-out alerts',cross.test.revised],['Next 20 · earlier reader',cross.confirm.baseline],['Next 20 · updated reader',latest]])}</div>
+    <p>The initial reader missed garage codes. After the first fix, 22 notices from other stations exposed a new problem. The reader counted the number of the next step as a lift ID twice. Precision fell to 88.24%. We preserved both false alarms before changing how the reader handles line breaks.</p>
+    <p>The next 20 notices came from different archive pages. All eight positive cases came from familiar stations. The 95% interval for precision spans 77.3% to 99.2%. A correction to the last false flag came after scoring.</p>
+    <button class="plain" data-example="demo5">Try a garage detour →</button>
+   </div>
+  </details>
   <div class="findings">
-    <article id="firstScores"><h2>Did we reach 95% precision?</h2>
+    <article id="firstScores"><h2>Boston · Did we reach 95%?</h2>
       ${runs.map(([name,m])=>`<div class="band ${m.precision<.95?'below':'met'}"><div class="row"><span>${name}</span><b>${percent(m.precision)}</b></div>
         <div><svg height="8" width="100%" aria-hidden="true"><rect width="${percent(m.precision)}" height="8" rx="4"/></svg></div></div>`).join('')}
       <p>Two of three samples met the target on the first run. On the 12 network notices, we mistakenly flagged a closed lift as an alternative.</p>
@@ -338,27 +356,28 @@ function studyView(d){
   <p>The initial agent kept two expired references. After correction it matched all 42 pairs on a rerun. On 32 new pairs from 2023 it missed one instruction found only in a heading. The current version reads that heading when the description is empty.</p>
   <div class="examples"><button class="plain" data-example="Y25-09">Inspect an expired notice →</button><button class="plain" data-example="Y23-24">Inspect a heading-only case →</button></div>
   </div></details>
-  <details class="study" id="searchStudy"><summary>Pinecone search · Compare 40 recorded questions</summary><div class="studyBody">
-  <p>The private Sprite searched 22 invented lines for 40 new questions. Text and hybrid search both ranked a relevant line first on 15 of 15 straightforward questions. On harder paraphrases, hybrid found 8 of 10 first and full text found 7. Hybrid still returned something for every unsupported question. A high rank cannot establish an answer.</p>
+  <details class="study" id="searchStudy"><summary>Pinecone search · Inspect 90 recorded questions</summary><div class="studyBody">
+  <p>The private Sprite queried 22 sample draft lines. On 20 fresh questions the filter reduced unsupported suggestions from 10 to 4, but found only 8 of 15 relevant lines. Raw hybrid search found 12 in its first two positions. We now show every original result for inspection.</p>
+  <p><strong>Current replay on known questions.</strong> The suggestions below include later fixes. All 90 questions are synthetic. A suggestion can help an editor find a sentence. It cannot confirm service status.</p>
   <div id="searchBox" class="statbox"><label class="picker"><span class="upper">Recorded Pinecone query</span><select id="searchCases"></select></label><div id="searchProof"></div></div></div></details>`;
 }
 function enableStudies(d){
   const select=$('#searchCases');
   if(!select)return;
   document.querySelectorAll('[data-example]').forEach(button=>button.onclick=()=>openLab(null,button.dataset.example));
-  const tests=[['editor-challenge','search-challenge'],['editor-queries','search-transfer']].flatMap(([questions,scores])=>
-    d[questions].map(q=>({q,result:d[scores].results.find(r=>r.id===q.id)})));
-  select.innerHTML=tests.map(({q},i)=>option(i,cases[q.station].name+' · '+q.query)).join('');
+  const tests=d.lookups;
+  select.innerHTML=tests.map(({question:q},i)=>option(i,cases[q.station].name+' · '+q.query)).join('');
   const show=()=>{
-    const {q,result}=tests[Number(select.value)];
+    const {question:q,raw,chosen}=tests[Number(select.value)];
     const description=key=>esc(d.bulletins.find(doc=>doc.id===key)?.text||'No result');
     $('#searchProof').innerHTML=`<h3>${esc(q.query)}</h3>
-      <p class="queryNote">${q.expected.length?'Expected one of '+esc(q.expected.join(', ')):'No supported answer'} · ${esc(q.reason)}</p>
-      <div class="excerpts">${['bm25','hybrid'].map(mode=>{
-        const top=result.ranking[mode].top[0];
-        return `<article><div class="upper">${mode==='bm25'?'Full text':'Hybrid'} · ${esc(top||'—')}</div>
-          <p>${description(top)}</p><strong class="mini">${!top?'No suggestion':q.expected.includes(top)?'Matches label':'Outside label'}</strong></article>`;
-      }).join('')}</div>`;
+      <p class="queryNote">${q.expected.length?'Expected '+esc(q.expected.join(', ')):'No supported answer'} · ${esc(q.reason)}</p>
+      <div class="excerpts"><article><div class="upper">Current suggestions · Retest</div>
+        ${chosen.length?`<ul id="shortList">${chosen.map(r=>`<li><strong>${esc(r.id)}</strong> ${description(r.id)}
+          <small>Shared concepts · ${esc(r.evidence.join(', '))}</small></li>`).join('')}</ul>`:'<p>No suggested line. Check the original ranking.</p>'}
+        </article><article><div class="upper">Pinecone · Original hybrid ranking</div>
+        <ol id="rawList">${raw.map(id=>`<li><strong>${esc(id)}</strong> ${description(id)}</li>`).join('')}</ol>
+        </article></div>`;
   };
   select.onchange=show;show();
 }

@@ -26,6 +26,26 @@ STUDIES=('results','incidence','retrieval','live','bm25','south-station','new_sa
 
 def public_studies():
     studies={k:read(k+'.json') for k in STUDIES if (DATA/(k+'.json')).is_file()}
+    if (DATA/'lookup-final.json').is_file():
+        from draft_match import select
+        docs={d['id']:d for d in DRAFTS}
+        studies['lookups']=[]
+        for prompts,ranks in [('editor-challenge','search-challenge'),('editor-queries','search-transfer'),
+                              ('fresh-search','fresh-hits'),('final-search','final-hits')]:
+            hits=read(ranks+'.json')['hits']
+            for q in read(prompts+'.json'):
+                found=hits[q['id']]
+                # The selector only receives question text, candidate ranks and
+                # the bulletin corpus. Reference answers are display-only.
+                suggestions=select(q['query'],docs,found)
+                studies['lookups'].append(dict(question=q,chosen=suggestions,
+                    raw=[h['id'] for h in found],batch=prompts))
+    if (DATA/'cross-corrected.json').is_file():
+        studies['transfer_scores']={}
+        for key in ('dev','test','rerun','confirm','corrected','sydney'):
+            group=read('cross-'+key+'.json')['summary']
+            studies['transfer_scores'][key]={method:{k:m[k] for k in
+                ('exact','tp','fp','fn','precision','recall')} for method,m in group['metrics'].items()}
     # Only aggregate evaluation data belong in the desk. Keep held-out
     # directions and individual answers out of the editable examples.
     if (DATA/'language-passenger.json').is_file():
