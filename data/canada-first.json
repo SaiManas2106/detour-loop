@@ -1,0 +1,191 @@
+{
+  "inputs_sha256": {
+    "rows.json": "1002d8eab9a65ad2d5a93ccdf3136da7a5f49ce7c8cc33818204b1ea58b5b8ed",
+    "blind.json": "6c75480235daf64a6e9f7b3a899dff09170d1c5aa273e3712d4e3701adf41a2e",
+    "second.json": "67f149e5e66eb8b6358700c697fd87ff2dddeb8459d8fb085ae1f7b425dcfc92"
+  },
+  "readers_sha256": {
+    "tools/ninth_language.json": "6dd5804f972fbe9e3bba4eec060c1cd5b930ec3c9d5b86bc30bd5adb805a8b61",
+    "language.py": "ee2ac7a5fdc72b99573580c5cb8ec1671805cf8bd8be624c0b57c9f2b71bd759",
+    "data/language.json": "7b7fb7a4feec4fcbefcacc2447f213cdb531e93e0d79ddce3b31dad6f09e4a52",
+    "web/inspect.js": "dcc85ead3891cd03d623e9995cc1d2521d8d234c566e0ad86c25c4e6304b3022"
+  },
+  "groups": {
+    "official": {
+      "summary": {
+        "cases": 7,
+        "stations": 7,
+        "positives": 0,
+        "positive_stations": 0,
+        "lost": {},
+        "metrics": {
+          "baseline": {
+            "exact": 7,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": null,
+            "recall_interval": null
+          },
+          "revised": {
+            "exact": 7,
+            "tp": 0,
+            "fp": 0,
+            "fn": 0,
+            "precision": null,
+            "recall": null,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": null,
+            "recall_interval": null
+          }
+        }
+      },
+      "details": [
+        {
+          "agency": "TransLink (Metro Vancouver)",
+          "station": "Surrey Central Station",
+          "url": "https://www.translink.ca/plans-and-projects/projects/maintenance-and-upgrade-program/rail-projects/elevator-and-escalator-replacement",
+          "sha256": "d5db24df4723a1b608da091f0c4d3725ece729cee76b5134db97d47c349c6fa4",
+          "expected": [],
+          "baseline": [],
+          "revised": []
+        },
+        {
+          "agency": "TransLink (Metro Vancouver)",
+          "station": "Columbia Station",
+          "url": "https://www.translink.ca/plans-and-projects/projects/maintenance-and-upgrade-program/rail-projects/elevator-and-escalator-replacement",
+          "sha256": "6a72dd97146b707d2169f2bbb2e5e28710aecbcbf6489f3786e308eb31c11b0b",
+          "expected": [],
+          "baseline": [],
+          "revised": []
+        },
+        {
+          "agency": "TransLink (Metro Vancouver)",
+          "station": "Patterson Station",
+          "url": "https://www.translink.ca/plans-and-projects/projects/maintenance-and-upgrade-program/rail-projects/elevator-and-escalator-replacement",
+          "sha256": "40fb039956a55e870b9bdaf8d160bb9069d5385097f5f1826e1790a79d71735f",
+          "expected": [],
+          "baseline": [],
+          "revised": []
+        },
+        {
+          "agency": "TransLink (Metro Vancouver)",
+          "station": "King George Station",
+          "url": "https://www.translink.ca/plans-and-projects/projects/maintenance-and-upgrade-program/rail-projects/elevator-and-escalator-replacement",
+          "sha256": "e65a718a474f26436ddad494764de7a523294e7d0ddf68e07645828773de3b9b",
+          "expected": [],
+          "baseline": [],
+          "revised": []
+        },
+        {
+          "agency": "TransLink (Metro Vancouver)",
+          "station": "29th Avenue Station",
+          "url": "https://www.translink.ca/plans-and-projects/projects/maintenance-and-upgrade-program/rail-projects/elevator-and-escalator-replacement",
+          "sha256": "6d4201a9ca34f573c8ba287045fc9022e481efb85f36709263a141d70bd9d648",
+          "expected": [],
+          "baseline": [],
+          "revised": []
+        },
+        {
+          "agency": "TransLink (Metro Vancouver)",
+          "station": "Burrard Station",
+          "url": "https://www.translink.ca/plans-and-projects/projects/maintenance-and-upgrade-program/rail-projects/elevator-and-escalator-replacement",
+          "sha256": "212e5af1fd6b2e5dd19391db82eae9f256c862a0fe478127836398438ce41765",
+          "expected": [],
+          "baseline": [],
+          "revised": []
+        },
+        {
+          "agency": "GO Transit",
+          "station": "Rouge Hill GO",
+          "url": "https://www.gotransit.com/en/the-future-and-go/construction-notices/rouge-hill-go",
+          "sha256": "f30905a1302fe7d84f90dea4915cba351a9faf3289f8e7cbda6843badb43a857",
+          "expected": [],
+          "baseline": [],
+          "revised": []
+        }
+      ]
+    },
+    "indexed": {
+      "summary": {
+        "cases": 2,
+        "stations": 2,
+        "positives": 1,
+        "positive_stations": 1,
+        "lost": {},
+        "metrics": {
+          "baseline": {
+            "exact": 2,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": [
+              0.34238,
+              1
+            ],
+            "recall_interval": [
+              0.34238,
+              1
+            ]
+          },
+          "revised": {
+            "exact": 2,
+            "tp": 2,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": [
+              0.34238,
+              1
+            ],
+            "recall_interval": [
+              0.34238,
+              1
+            ]
+          }
+        }
+      },
+      "details": [
+        {
+          "agency": "OC Transpo (Otranspo indexed copy)",
+          "station": "Rideau Station",
+          "url": "https://otranspo.ca/en/alerts/31e34265b6dbef9df7e342ca8c0b1e7e",
+          "sha256": "226fe91bd11ac9754d9661880be3b78f2d0ca691bf20e50d74de934c487e8266",
+          "expected": [
+            "01",
+            "03"
+          ],
+          "baseline": [
+            "01",
+            "03"
+          ],
+          "revised": [
+            "01",
+            "03"
+          ]
+        },
+        {
+          "agency": "OC Transpo (Otranspo indexed copy)",
+          "station": "South Keys Station",
+          "url": "https://otranspo.ca/en/alerts/a0818643aa858c4bfbbd2edea847611d",
+          "sha256": "da8006c1ca99b3182ff0aaad2fa884d010fbf33d601b704f034e191d6ab710ef",
+          "expected": [],
+          "baseline": [],
+          "revised": []
+        }
+      ]
+    }
+  }
+}

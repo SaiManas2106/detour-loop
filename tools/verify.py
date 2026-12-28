@@ -81,6 +81,7 @@ def main():
         ("cross-agency", [*PYTHON, "tools/cross_agency.py"]),
         ("station guide", [*PYTHON, "tools/guide_eval.py"]),
         ("station guide retest", [*PYTHON, "tools/guide_eval.py", "--current"]),
+        ("Canadian notices", [*PYTHON, "tools/canada.py"]),
         ("operator transfer", [*PYTHON, "tools/operator_check.py"]),
         ("operator retest", [*PYTHON, "tools/operator_check.py", "--current"]),
         ("signs first", [*PYTHON, "tools/sign_check.py"]),
