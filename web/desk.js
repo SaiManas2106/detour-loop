@@ -1,5 +1,7 @@
 'use strict';
 const $=s=>document.querySelector(s);
+const recording=$('#recording')?JSON.parse($('#recording').textContent):null;
+const dataset=key=>recording?recording[key]:fetch('/api/'+key).then(response=>response.json());
 const esc=value=>String(value??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 let cases, station='maverick', step=1, current, timer, serial=0, custom=false;
 const fmt=(n,opts)=>new Date(n*1000).toLocaleString('en-US',{timeZone:'America/New_York',...opts});
@@ -86,6 +88,10 @@ function render(s){
  $('#cases').value=s.station;
  $('#prev').disabled=s.step===0; $('#next').disabled=s.step===3;
  mode.textContent=modes[s.connector]; mode.className='mode '+(['unavailable','empty'].includes(s.connector)?'bad':s.connector==='local'?'off':'');
+ if(recording){
+  mode.textContent='Replay · '+{connected:'Pinecone',cached:'Saved result',idle:'No query'}[s.connector];
+  mode.className='mode off';
+ }
  $('#times').innerHTML=data.times.map((t,i)=>`<button data-index="${i}" aria-label="Event ${i+1}, ${stamp(t)}, Boston time" title="${stamp(t)} Boston" aria-pressed="${s.step===i}">${time(t)}</button>`).join('');
  for(const [index,t] of data.times.entries())if(day(t)!==day(data.times[0])){
    $('#times').children[index].insertAdjacentHTML('beforeend','<small>+1d</small>');
@@ -99,6 +105,11 @@ function render(s){
  $('#agent').innerHTML=`<details><summary class="more">How did the agent decide?</summary><p class="mini">${stamp(s.at)} · Boston time. The agent checks each visible revision and its time window before following numbered directions. It cannot certify a route.</p><p class="mini">${custom?'Only local rules ran on your text.':s.connector==='local'?'Local screening uses numbers and a small place dictionary. Pinecone has not run.':s.connector==='unavailable'||s.connector==='empty'?'Retrieval incomplete. Review manually. Local checks remain visible.':s.connector==='idle'?'No bounded active notices for search.':'Pinecone '+esc(s.method)+' · '+esc(modes[s.connector])+'. A search hit only suggests review.'}</p></details>`;
  $('#check').hidden=custom;$('#check').textContent=s.checked?'Undo review':'Mark reviewed';
  $('#ack').textContent=custom?'Custom text is excluded from the saved watchlist.':s.checked?'Reviewed for this version only. Nothing was published.':'Review marks stay on this version. Nothing is published.';
+ if(recording){
+  $('#edit').hidden=$('#check').hidden=true;
+  $('#ack').textContent='Read-only replay of a private Fly Sprite run on December 28, 2026. All search results are recorded.';
+  $('#agent .mini:last-child').textContent=s.connector==='idle'?'No bounded active notices for search.':'Recorded Pinecone hybrid search. Select any sentence to inspect its ranks. Only source evidence can support a hold.';
+ }
  $('#history').innerHTML=`<details><summary class="more">Observation history · ${s.events.length} of 4 &nbsp; / &nbsp; ${stamp(s.at)} Boston time</summary><ol>${s.events.map(e=>'<li>'+stamp(e.at)+' · '+esc(e.title)+'</li>').join('')}</ol></details>`;
 }
 function playLabel(){
@@ -112,6 +123,7 @@ function error(){
  $('#workspace').hidden=true;current=null;
 }
 const post=async data=>{
+ if(recording)return recording.observations[data.station][data.step];
  const response=await fetch('/api/review',{method:'POST',headers:{'Content-Type':'application/json','X-Desk':'1'},body:JSON.stringify(data)});
  if(!response.ok)throw Error('Review request failed');
  return response.json();
@@ -183,7 +195,8 @@ $('#reportTab').onclick=async()=>{
  view(true);
  const report=$('#report');
  try{
-  const {results:r,retrieval:d,incidence:f,live,bm25}=await (await fetch('/api/research')).json();
+  const {results:r,retrieval:d,incidence:f,live,bm25,'south-station':south}=await dataset('research');
+  const recent=south?.status==='possible'?south.notices.filter(n=>south.possible.some(e=>e.source===n.id)):[];
   const rows={...d.methods}, names={id_only:'Lift number',id_alias:'Number + place names'};
   for(const [mode,record,title] of [['bm25',bm25,'Plus Pinecone · text'],['hybrid',live,'Plus Pinecone · hybrid']]){
     if(record?.corpus===d.corpus && record.methods.pinecone_top2_union.mode===mode){
@@ -195,6 +208,9 @@ $('#reportTab').onclick=async()=>{
    <p>The editor is checking words in archived notices. The agency may have shared other information. A warning here establishes neither physical failure nor harm to a passenger.</p>
    <h2>How often do the notices point back?</h2>
    <p>Of ${f.cohort.alerts.toLocaleString('en-US')} elevator alerts created January 1 through December 27, 2026, ${f.explicit_end.eligible_alerts} passed the explicit time and identity filters. Five pairs referenced each other. Two also mentioned a third lift. These selected cases cannot establish a systemwide rate.</p>
+   ${recent.length===2?`<h2>What happens when the end time is missing?</h2>
+    <p>None of the 571 alerts created from October 1 through December 27 supplied an explicit end. A separate local archive check at South Station on ${stamp(south.at)} Boston time found two notices pointing to each other. The watch flags them for review and leaves the timing unresolved.</p>
+    <div id="recent">${recent.map(n=>source(n,south)).join('')}</div>`:''}
    <h2>Does a simpler check work?</h2>
    <p>${r.cases} deliberately selected 2024 archive pairs included ${r.expected_edges} directed references worth reviewing. The time-aware number baseline tied our check. All ${r.possible_edges} flags involved uncertain timing. Zero were confirmed by bounded intervals.</p>
    ${metrics(r.metrics,{station:'Station-wide flag',number:'Literal number',number_as_of:'Number with time check',review:'Detour Loop · review candidates',strict:'Bounded conflicts only'})}
@@ -208,7 +224,7 @@ $('#reportTab').onclick=async()=>{
  }catch{report.textContent='Research files unavailable. No performance claim is available.'}
 };
 async function boot(){
- cases=await(await fetch('/api/cases')).json();
+ cases=await dataset('cases');
  $('#cases').innerHTML=Object.entries(cases).map(([k,c])=>'<option value="'+esc(k)+'">'+esc(c.name)+' · '+day(c.times[1])+'</option>').join('');
  playLabel();await load(1);
 }

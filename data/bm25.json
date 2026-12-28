@@ -1,0 +1,213 @@
+{
+  "unit": "Synthetic draft sentence meriting human review at the second snapshot",
+  "limitations": "Small authored development set. No independent holdout or rider outcomes.",
+  "corpus": "editor-8b93db2db51a52b22b76e6c3b451b8a1d6e7750a37a1aec3e2cac9ad472f5b91",
+  "total": 22,
+  "expected": 12,
+  "ambiguous_review": [
+    "a04",
+    "m05",
+    "q03"
+  ],
+  "methods": {
+    "id_only": {
+      "status": "measured",
+      "tp": 6,
+      "fp": 0,
+      "fn": 6,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.5,
+      "false_positives": [],
+      "misses": [
+        "a01",
+        "a04",
+        "c01",
+        "m01",
+        "m05",
+        "q03"
+      ]
+    },
+    "id_alias": {
+      "status": "measured",
+      "tp": 10,
+      "fp": 0,
+      "fn": 2,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.8333,
+      "false_positives": [],
+      "misses": [
+        "a04",
+        "m05"
+      ]
+    },
+    "pinecone_top2_union": {
+      "status": "measured",
+      "tp": 10,
+      "fp": 0,
+      "fn": 2,
+      "tn": 10,
+      "precision": 1.0,
+      "recall": 0.8333,
+      "false_positives": [],
+      "misses": [
+        "a04",
+        "m05"
+      ],
+      "mode": "bm25",
+      "gained": [],
+      "extra_false_positives": []
+    }
+  },
+  "stations": {
+    "maverick": {
+      "at": 1770372300,
+      "total": 6,
+      "expected": [
+        "m01",
+        "m03",
+        "m05"
+      ],
+      "id_only": [
+        "m03"
+      ],
+      "id_alias": [
+        "m01",
+        "m03"
+      ],
+      "top_two": [
+        {
+          "id": "m03",
+          "score": 7.356692
+        },
+        {
+          "id": "m01",
+          "score": 4.7201347
+        }
+      ],
+      "pinecone_top2_union": [
+        "m01",
+        "m03"
+      ]
+    },
+    "wonderland": {
+      "at": 1769251500,
+      "total": 4,
+      "expected": [
+        "w01",
+        "w03"
+      ],
+      "id_only": [
+        "w01",
+        "w03"
+      ],
+      "id_alias": [
+        "w01",
+        "w03"
+      ],
+      "top_two": [
+        {
+          "id": "w03",
+          "score": 9.474772
+        },
+        {
+          "id": "w01",
+          "score": 6.5914707
+        }
+      ],
+      "pinecone_top2_union": [
+        "w01",
+        "w03"
+      ]
+    },
+    "assembly": {
+      "at": 1772299800,
+      "total": 4,
+      "expected": [
+        "a01",
+        "a03",
+        "a04"
+      ],
+      "id_only": [
+        "a03"
+      ],
+      "id_alias": [
+        "a01",
+        "a03"
+      ],
+      "top_two": [
+        {
+          "id": "a03",
+          "score": 8.889084
+        },
+        {
+          "id": "a01",
+          "score": 6.7632136
+        }
+      ],
+      "pinecone_top2_union": [
+        "a01",
+        "a03"
+      ]
+    },
+    "quincy-adams": {
+      "at": 1773751200,
+      "total": 4,
+      "expected": [
+        "q01",
+        "q03"
+      ],
+      "id_only": [
+        "q01"
+      ],
+      "id_alias": [
+        "q01",
+        "q03"
+      ],
+      "top_two": [
+        {
+          "id": "q01",
+          "score": 8.540928
+        },
+        {
+          "id": "q03",
+          "score": 3.9550714
+        }
+      ],
+      "pinecone_top2_union": [
+        "q01",
+        "q03"
+      ]
+    },
+    "chinatown": {
+      "at": 1760521800,
+      "total": 4,
+      "expected": [
+        "c01",
+        "c03"
+      ],
+      "id_only": [
+        "c03"
+      ],
+      "id_alias": [
+        "c01",
+        "c03"
+      ],
+      "top_two": [
+        {
+          "id": "c03",
+          "score": 11.159494
+        },
+        {
+          "id": "c01",
+          "score": 10.272569
+        }
+      ],
+      "pinecone_top2_union": [
+        "c01",
+        "c03"
+      ]
+    }
+  }
+}

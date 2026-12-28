@@ -1,0 +1,53 @@
+# What the project demonstrates
+
+**Private run on 28 December 2026.** A transit bulletin editor needs to decide whether to reuse two conflicting instructions, keep an unrelated sentence and check the draft again when either notice changes. Detour Loop performs those checks. This is a working historical review tool. Operational adoption, time saved, accessibility outcomes and demand remain unmeasured.
+
+## See the decision change
+
+1. Run `python tools/replay.py` from the repository root. Open `artifacts/Detour-Loop.html` in a browser. Everything needed for this read-only replay is embedded. The export includes a recorded flag. Use the editable local desk for new text or saved acknowledgments.
+2. Start at Maverick, 6 February 2026, 05:05 Boston time. Open notices 695483 and 695484. Check the highlighted IDs. Both recommend the other unavailable lift. Two synthetic sentences merit a hold. The line about the Blue Line has no match.
+3. Go back to 05:02:02. Only one notice is visible. Expand the courtyard suggestion to see what the connector ranked second. Compare it with the list at 05:05. The ranking changed with the source headings.
+4. Advance to 08:00. The estimates have elapsed. Both sentences require rechecking. A blank window is no evidence of restoration. At 10:15 the two revised sources agree on Wood Island shuttle wording. Compare the quote with the originals. Rewind to confirm no future wording appears.
+5. At Wonderland the notices mention a third lift, 702. Its availability stays unverified. In Chinatown the flagged instruction concerns the exit via Downtown Crossing. A station-wide block would hide that distinction.
+6. Under **Evidence & tests**, open the South Station example. It comes from an additional [archive watch](watch.md), independent of the five Sprite scenarios. Both notices lack an explicit end. The tool flags the wording and withholds a bounded finding.
+
+## What ran where
+
+| Component | Evidence | Limits |
+|---|---|---|
+| Sprite | One private Sprites 2 instance, 1 CPU, 1 GB, 20-second idle setting. The batch agent ran with the engine and desk from commit `1a59f76` and a fresh SQLite file. | On-demand historical execution. No public endpoint or always-running feed. |
+| Pinecone | One project on the free tier. A dedicated index accepted 22 authored sentences. A hybrid query combines text ranking with integrated embeddings. | Only synthetic drafts were indexed. Active public headings generate the queries. No paid language model or ChatGPT login is needed. |
+| Authorization | The Sprite URL required authenticated organization access. The connector was restricted by Sprite name prefix and project label. Only the exact document search path remained after setup. Each station returned a known hit. A list request returned HTTP 403. | The provider key has project-wide capability on Starter. Scope at the gateway and isolation at the project both matter. The denial checks one path. |
+| Execution | [20 chronological observations](../data/sprite-trace.json) across five watches include 11 fresh searches, 3 saved results and 6 with no eligible active heading. A suspended Sprite woke for read-only testing. | A saved result is a cache hit. The final trace excludes setup, probes, earlier test runs and the two separate five-query benchmarks. |
+| Failure modes | Automated tests simulate timeout or denial, empty answers and stale reviews. Local rules survive a failed search. Batch verification stops on a failed or empty search. | Provider failure handling was tested with mocks. Only the list denial was intentionally exercised against the live policy. |
+| Interface | Chrome desktop and 390-pixel mobile checks covered all five replays, persisted decisions, rewind, user text escaping, export and the research tab. The portable copy also ran disconnected with zero HTTP requests. | The movie presents local captures and separately labeled private measurements. The replay is a reconstruction from the captured ranks and archived sources. Neither is a live public cloud service. |
+
+The trace consists of station keys, times, states, version digests, public lift IDs, synthetic draft IDs and returned ranks or scores. The replay builder recomputes every decision and compares the digests, ranks, action categories, edges and cache states. It also recomputes both search scores. This checks internal consistency. Independent end-to-end verification still requires a configured private Sprite and connector.
+
+## Questions a skeptical judge could ask
+
+**Why should a bulletin editor care?** A fallback can become inconsistent as another notice changes. The [agency's published methodology](https://www.opmidatablog.com/latest-posts/measuring-access) describes how alternative wording matters to its accessibility analysis. In the [archive screen](incidence.md), five bounded pairs referred in both directions. Three relied on the opposing lift. Two preserved an additional option. No evidence establishes that a traveler followed this advice or that the agency mishandled an incident.
+
+**Is this just a lookup?** A time-aware numeric lookup tied the review detector on the 24 selected archived cases. The editor still has to identify the affected sentences, inspect the correct version, retain alternatives, record a decision and reopen it when the evidence changes. Those tasks are the reason to build a stateful agent. It has no authority to publish.
+
+**Why use Pinecone?** It retrieves potentially related language from a draft collection and records how each result ranked. A match can ask an editor to inspect a sentence. It cannot establish an outage. On the [predeclared comparison](retrieval.md) full-text and hybrid search each tied the alias baseline at 10 of 12. Two ambiguous descriptions were missed. The small dictionary is enough for this sample. Whether retrieval helps on unfamiliar wording requires a new collection and blind labels.
+
+**Are five pairs enough?** They establish a real text pattern. The strict screen covered only 159 of 2,492 alerts. In the October–December subset, none of 571 alerts had an explicit end. The additional December case demonstrates the uncertainty policy. No population rate follows from these examples.
+
+**Does this compete with routing apps?** The [project rationale and related products](plan.md) describe the narrower task. The output is an editor's review with evidence for each sentence. This is a different decision from calculating a trip. Existing internal agency checks are unknown.
+
+**What would falsify the value claim?** A cold test on unseen bulletins could find that a simple time-aware lookup gets editors to the same decision with less work. Before suggesting operational use, compare the number of unrelated sentences inspected, missed instructions, incorrect holds and reviews reopened after a revision. Freeze labels and keep all versions from a single incident together. Report ambiguous and expired cases separately.
+
+## Reproduce the local checks
+
+```sh
+python -B -m unittest discover
+python -B tools/evaluate.py
+python -B tools/retrieve.py
+python -B tools/replay.py
+node tools/browser.cjs
+```
+
+All 70 Python tests passed with optional DuckDB installed. Without it, one archive test skips. The browser check requires Playwright for Node and Chromium. Run the replay builder first for the portable checks. Re-extraction of the 40 development rows and 24 held-out scenarios matched the frozen files. A second [archive scan](incidence.md) produced identical counts and records on the same input. No external user test or agency validation took place.
+
+Data provided by **MassDOT** via [MBTA LAMP](https://performancedata.mbta.com/). Independent project. Historical examples only. No travel or equipment guarantees.

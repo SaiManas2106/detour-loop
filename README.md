@@ -1,0 +1,68 @@
+# Detour Loop
+
+An editor preparing an accessibility bulletin sees two outage notices. Each directs readers to the elevator the other lists as unavailable. Which sentence needs to be held? What should happen when the notices change?
+
+Detour Loop is a single-editor review agent. It checks active English elevator instructions against other notices, brings affected draft text back for review and shows the evidence behind each decision. A later source revision can suggest wording for a human to approve. The agent has no publishing action.
+
+**Historical analysis only.** Data provided by **MassDOT** through [MBTA LAMP](https://performancedata.mbta.com/). Independent project. No agency endorsement, travel guidance, physical access or service guarantee. See the [data agreement](https://cdn.mbta.com/sites/default/files/2023-08/mbta-massdot-develop-license-agreement.pdf).
+
+## Replay the private Sprite run
+
+Run `python tools/replay.py` from this folder, then open `artifacts/Detour-Loop.html` in a browser. This self-contained file recreates all 20 recorded observations. It verifies the evidence against the saved decision digests and works offline. A private Fly Sprite used the Pinecone connector for 11 fresh searches, reused three saved results and skipped six observations without an eligible heading. [See the verification record](docs/verification.md).
+
+![Recorded Maverick review showing conflicting lift references, source notices and flagged bulletin lines](docs/review-desk.png)
+
+## Run locally
+
+With Python 3.11 or newer, from this directory, run the following command. The demo has no external package, model, key or network requirement beyond localhost.
+
+```sh
+python app.py
+```
+
+Open [the review desk](http://127.0.0.1:8765/). Stop with Ctrl+C. A separate local database can be selected with `--state`. Review marks are stored in SQLite. Changing the source version reopens review. Pasted examples are not stored in the database or sent to a provider. Exporting a review includes the text being checked, so only use public examples.
+
+### One minute in the desk
+
+1. Open Maverick at 05:05 Boston time on February 6, 2026. Expand alerts 695483 and 695484. One points to lift 966, the other back to 965. Compare a sentence that names Lewis Courtyard with one that names a lift number.
+2. Mark the version reviewed and advance to 08:00. The estimated windows have ended. The agent withholds a conclusion. Move to 10:15. Both revised messages now include the Wood Island shuttle wording. Travel back to 05:05 and check that later information disappears.
+3. Select Wonderland. Two notices point to each other, yet both also mention 702. The other option stays visible and unverified. In Chinatown, the conflict concerns the exit instructions across stations.
+4. Choose **Try your text** and enter “Use elevator 966. Ask about fares.” Check each sentence. Select **Export review** to inspect source versions and evidence offsets. The source text comes from the archive and the sample bulletin copy is invented.
+5. The **Evidence & tests** tab compares the screening methods and records the limitations.
+
+## Real data beyond the examples
+
+Run `python app.py --batch` to process 20 historical observations across five watches without the browser. The [archive watch](docs/watch.md) additionally checks a local Parquet export for other stations or lifts. It finds relationships across stations before filtering and can remember source changes in a local state file. Downloading the large archive is optional. Only the archive tools require DuckDB.
+
+## What was measured
+
+| Study | Finding | Limit |
+|---|---|---|
+| [2026 archive screen](docs/incidence.md) | 2,492 alerts. 159 met strict identity and timing filters. Five pairs had reciprocal references. Two also listed another option. | All five were early in 2026. None of the 571 alerts created from October 1 to December 27 had explicit ends. |
+| [24 archived pairs](docs/sources.md) | 19 directed references flagged for review, zero extra flags. A time-aware numeric check tied this result. | All 19 were uncertain. Zero qualified as bounded conflicts. This deliberately selected sample cannot measure a population rate. |
+| [22 synthetic draft sentences](docs/retrieval.md) | Number matching surfaced 6 of 12 labeled candidates. Adding curated place names surfaced 10. Both Pinecone variants tied the rules at 10. All methods left 10 controls untouched. | Same vocabulary as the development set. Two ambiguous references were missed. |
+| [24 constructed checks](tests/test_scenarios.py) | 23 passed initially. An imperative after a negated clause was missed. After a scoped parser correction, all 24 pass. | These are regression checks. They do not measure operational reliability. |
+
+The archive study is retrospective. The running agent only reads the latest revision visible by the selected time before evaluating its interval. An estimated end, a missing closure or a withdrawn notice is never proof an elevator works. A legacy active period may differ from actual disruption time. [GTFS guidance](https://gtfs.org/resources/mobilitydata-recommendations/gtfs-realtime-service-alerts/guidelines/)
+
+## Verify
+
+```sh
+python -m unittest discover -v
+python tools/evaluate.py
+python tools/retrieve.py
+python tools/replay.py
+```
+
+The evaluators check the frozen files. Tests mock the external gateway. The DuckDB-specific check skips when that optional package is unavailable. For browser tests, install Playwright for Node and Chromium, then run `node tools/browser.cjs`. Set `CHROME_PATH` to an installed Chrome executable if needed. The test starts its own loopback server and temporary SQLite database.
+
+To render a 54-second captioned walkthrough, run `node tools/film.cjs` with the same browser prerequisites and FFmpeg on the path or Python's `imageio-ffmpeg` package. This writes `artifacts/Detour-Loop.mp4`. The film uses the local desk and labels the private test results separately.
+
+## Implementation
+
+- [Engine](engine.py) selects time-visible revisions, identifies directed references and keeps possible overlaps separate. It handles a small English vocabulary, direct conflicts and reciprocal pairs. It cannot infer arbitrary routes or distinguish every wording of a negation.
+- [Desk](desk.py) maintains reviews, version-specific acknowledgments and search evidence. [Gateway adapter](pinecone_gateway.py) ranks example sentences through the Fly Sprites 2 Pinecone connector. Search rank never establishes a closure. The query contains active public headings only. Example drafts are versioned separately from source notices.
+- [Web app](app.py) serves a private desk with no external assets. The local mode is usable offline. Use the [connector guide](docs/connector.md) for private setup and the [verification record](docs/verification.md) for the actual test status.
+- [Original plan](docs/plan.md) records the scope and evaluation split. Wonderland was added to development after the broader scan revealed a third option. It is excluded from the reserved evaluation.
+
+Do not expose this single-user server as a shared writable public service. A public showcase needs an isolated, rate-limited demo with no write access to private decisions.

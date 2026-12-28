@@ -38,7 +38,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.send((ROOT/'web'/name).read_bytes(),mime)
         if path=='/api/cases': return self.send(CASES)
         if path=='/api/research':
-            return self.send({key: read(key+'.json') for key in ('results','incidence','retrieval','live','bm25')
+            return self.send({key: read(key+'.json') for key in ('results','incidence','retrieval','live','bm25','south-station')
                               if (DATA/(key+'.json')).is_file()})
         return self.send({'error':'Not found'},code=404)
 

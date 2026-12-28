@@ -46,11 +46,12 @@ main{min-height:72vh;padding:32px 0 25px}
 #sources{margin:23px 2px 0}#evidence{margin-top:12px;display:grid;gap:10px}
 details{border-radius:10px;background:white;border:1px solid var(--line)}
 summary{list-style:none}summary::-webkit-details-marker{display:none}
-#evidence summary{padding:14px 18px;display:flex;align-items:center;gap:15px;font-size:14px}
-#evidence summary:after,.more:after{content:"+";font:20px var(--mono);margin-left:auto;color:var(--sub)}
-#evidence details[open] summary:after,details[open] .more:after{content:"−"}
-#evidence .code{font:600 13px var(--mono);color:var(--blue)}
-#evidence .snippet{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+:is(#evidence,#recent) summary{padding:14px 18px;display:flex;align-items:center;gap:15px;font-size:14px}
+:is(#evidence,#recent) summary:after,.more:after{content:"+";font:20px var(--mono);margin-left:auto;color:var(--sub)}
+:is(#evidence,#recent) details[open] summary:after,details[open] .more:after{content:"−"}
+:is(#evidence,#recent) .code{font:600 13px var(--mono);color:var(--blue)}
+:is(#evidence,#recent) .snippet{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#recent{display:grid;gap:8px;margin-top:16px}
 .inside{padding:0 19px 16px;font-size:14px}.inside p{white-space:pre-line}.inside h3{font-size:15px}
 .meta{border-top:1px solid var(--line);padding-top:10px;color:var(--sub);font:12px/1.7 var(--mono);overflow-wrap:anywhere}
 mark{background:#ffdfb4;color:#653013;padding:1px}

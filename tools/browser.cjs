@@ -41,6 +41,10 @@ const assert=require('node:assert/strict');
  const exported=JSON.parse(require('node:fs').readFileSync(await download.path(),'utf8'));
  assert.equal(exported.status,'updated');
  await p.locator('#reportTab').click();await p.waitForSelector('#report table');await shot('results');
+ assert.match(await p.locator('#report').innerText(),/Plus Pinecone · hybrid/);
+ assert.equal(await p.locator('#recent details').count(),2);
+ await p.locator('#recent summary').first().click();
+ assert.equal(await p.locator('#recent details[open] mark').count(),3);
  await p.locator('#reviewTab').click();
  await p.setViewportSize({width:390,height:844});
  for(const v of ['assembly','chinatown','quincy-adams','wonderland','maverick']){
@@ -48,6 +52,36 @@ const assert=require('node:assert/strict');
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),390);
    if(v==='wonderland'||v==='chinatown')await shot(v);
    for(let i=0;i<4;i++){await p.locator('#times button').nth(i).click();await loaded();assert.equal(await p.locator('#times button').nth(i).getAttribute('aria-pressed'),'true')}
+ }
+ const portable=path.resolve('artifacts','Detour-Loop.html');
+ if(fs.existsSync(portable)){
+   const network=[];
+   p.on('request',req=>{if(/^https?:/.test(req.url()))network.push(req.url())});
+   await p.context().setOffline(true);
+   await p.goto(require('node:url').pathToFileURL(portable).href);await loaded();
+   assert.equal(await p.locator('#edit').isVisible(),false);
+   assert.equal(await p.locator('#check').isVisible(),false);
+   assert.equal(await p.locator('#mode').innerText(),'Replay · Pinecone');
+   await shot('portable-mobile');
+   await p.setViewportSize({width:1366,height:940});
+   await shot('portable');
+   await p.locator('#prev').click();await loaded();
+   assert.match(await p.locator('#drafts .candidate').innerText(),/courtyard lift/);
+   await p.locator('#drafts .candidate summary').click();
+   assert.match(await p.locator('#drafts .candidate').innerText(),/Search rank 2/);
+   for(const v of ['assembly','chinatown','quincy-adams','wonderland','maverick']){
+     await p.selectOption('#cases',v);await loaded();
+     for(let i=0;i<4;i++){
+       await p.locator('#times button').nth(i).click();await loaded();
+       assert.match(await p.locator('#ack').innerText(),/Read-only replay/);
+       assert.equal(await p.locator('#times button').nth(i).getAttribute('aria-pressed'),'true');
+     }
+   }
+   const [file]=await Promise.all([p.waitForEvent('download'),p.locator('#save').click()]);
+   assert.equal(JSON.parse(fs.readFileSync(await file.path(),'utf8')).recorded,true);
+   await p.locator('#reportTab').click();await p.waitForSelector('#report table');
+   assert.match(await p.locator('#report').innerText(),/Plus Pinecone · hybrid/);
+   assert.deepEqual(network,[]);console.log('Portable replay passed with no HTTP requests.');
  }
  assert.deepEqual(errors,[]); console.log('Passed desktop, mobile, decisions, time gating, review export and all five replays.');
  }finally{await browser.close()}

@@ -2,7 +2,7 @@
 
 The connector ranks an editor's own draft sentences for review. A sentence may say “Lewis Courtyard” without naming elevator 966. Lexical and semantic rankings can disagree. Review the separate ranks and test whether the combined ranking improves recall over IDs, known aliases and text search. Only the time-filtered advisory records establish conflicts. A missing search result can never clear a route.
 
-**Verification status.** The offline tests use mocked responses. An actual search, a policy denial and a cold wake on the intended Sprite still need verification. The local demo needs no account. Neither importing this module nor running the unit tests creates resources.
+**Verified on December 28, 2026.** On a private Sprite the connector accepted 22 example lines. Searches returned the expected known ID at all five stations. After setup the policy allowed just the document search path and a list request returned HTTP 403. A suspended Sprite woke for the comparison. The [full run](../data/sprite-trace.json) includes 11 new hybrid searches, three cache hits and six idle observations. See the [verification record](verification.md) for boundaries. Offline gateway tests use mocks. The local demo needs no account.
 
 ## What goes through the gateway
 
@@ -35,7 +35,7 @@ Run from the repository root in an authorized Sprite shell. The commands below a
 3. With the example data approved, run `python3 pinecone_gateway.py seed --confirm`. Compare the accepted count with the file. Allow about a minute for indexing. No automatic polling occurs.
 4. Remove all setup paths, leaving only the exact search path. Run `python3 pinecone_gateway.py verify`. It queries a known draft from each represented station and requires that specific ID in the results. This proves access and corpus consistency for those hits. It measures no retrieval quality.
 5. Run `python3 pinecone_gateway.py probe`. This repeats positive searches and expects a 403 on a harmless attempt to list indexes. Inspect the policy privately to confirm the cause. A 403 alone does not establish which layer denied access.
-6. Supply the same non-secret mode to the actual service process, then test a review with a different station and a cold wake. Confirm a denied or unavailable search visibly degrades to manual review. Preserve only redacted outputs, the time, the code revision and the change in the editor's decision. Never record the key, connection URL, raw discovery output, private logs or dashboard.
+6. For a fresh, complete run, use `python3 app.py --sprite --batch --state /tmp/fresh-review.sqlite` with an unused path. Omitting `--batch` starts the private desk. The batch requires a fresh result and rejects unavailable or empty searches. The desk falls back to local checking if search is unavailable. Preserve only the sanitized decision records, timestamps and ranks. Never record the key, connection URL, raw discovery output, private logs or dashboard.
 
 On a hybrid index, repeat the same held-out queries with `DETOUR_PINECONE=bm25` for the text-only comparison. Use the same candidate limit and corpus. No re-seeding is needed. If the gateway rejects document search, treat the integration as unverified. Do not substitute a direct provider request or pass off local results as connected.
 

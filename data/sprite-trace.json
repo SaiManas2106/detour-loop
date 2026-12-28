@@ -1,0 +1,944 @@
+[
+  {
+    "station": "maverick",
+    "at": 1770372122,
+    "previous": null,
+    "status": "limited",
+    "connector": "connected",
+    "version": "bc193e5848c58f6c7c34",
+    "references": [],
+    "held": [
+      "m03"
+    ],
+    "recheck": [],
+    "suggestions": [
+      "m05"
+    ],
+    "hits": [
+      {
+        "id": "m03",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        },
+        "position": 1
+      },
+      {
+        "id": "m05",
+        "score": 0.032258064,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 2
+        },
+        "position": 2
+      },
+      {
+        "id": "m04",
+        "score": 0.031746034,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 3
+        },
+        "position": 3
+      },
+      {
+        "id": "m02",
+        "score": 0.015625,
+        "ranks": {
+          "bm25": null,
+          "semantic": 4
+        },
+        "position": 4
+      },
+      {
+        "id": "m01",
+        "score": 0.015384615,
+        "ranks": {
+          "bm25": null,
+          "semantic": 5
+        },
+        "position": 5
+      },
+      {
+        "id": "m06",
+        "score": 0.015151516,
+        "ranks": {
+          "bm25": null,
+          "semantic": 6
+        },
+        "position": 6
+      }
+    ]
+  },
+  {
+    "station": "maverick",
+    "at": 1770372300,
+    "previous": "limited",
+    "status": "loop",
+    "connector": "connected",
+    "version": "f1539f041d5827d28e42",
+    "references": [
+      [
+        "965",
+        "966"
+      ],
+      [
+        "966",
+        "965"
+      ]
+    ],
+    "held": [
+      "m01",
+      "m03"
+    ],
+    "recheck": [],
+    "suggestions": [],
+    "hits": [
+      {
+        "id": "m03",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        },
+        "position": 1
+      },
+      {
+        "id": "m01",
+        "score": 0.032258064,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 2
+        },
+        "position": 2
+      },
+      {
+        "id": "m05",
+        "score": 0.031746034,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 3
+        },
+        "position": 3
+      },
+      {
+        "id": "m04",
+        "score": 0.03125,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 4
+        },
+        "position": 4
+      },
+      {
+        "id": "m02",
+        "score": 0.015384615,
+        "ranks": {
+          "bm25": null,
+          "semantic": 5
+        },
+        "position": 5
+      },
+      {
+        "id": "m06",
+        "score": 0.015151516,
+        "ranks": {
+          "bm25": null,
+          "semantic": 6
+        },
+        "position": 6
+      }
+    ]
+  },
+  {
+    "station": "maverick",
+    "at": 1770382800,
+    "previous": "loop",
+    "status": "unknown",
+    "connector": "idle",
+    "version": "976aa2f294b29360c86a",
+    "references": [],
+    "held": [],
+    "recheck": [
+      "m01",
+      "m03"
+    ],
+    "suggestions": [],
+    "hits": []
+  },
+  {
+    "station": "maverick",
+    "at": 1770390900,
+    "previous": "unknown",
+    "status": "updated",
+    "connector": "cached",
+    "version": "6bca86f67dc84aa9e038",
+    "references": [],
+    "held": [],
+    "recheck": [
+      "m01",
+      "m03"
+    ],
+    "suggestions": [],
+    "hits": [
+      {
+        "id": "m03",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        },
+        "position": 1
+      },
+      {
+        "id": "m01",
+        "score": 0.032258064,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 2
+        },
+        "position": 2
+      },
+      {
+        "id": "m05",
+        "score": 0.031746034,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 3
+        },
+        "position": 3
+      },
+      {
+        "id": "m04",
+        "score": 0.03125,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 4
+        },
+        "position": 4
+      },
+      {
+        "id": "m02",
+        "score": 0.015384615,
+        "ranks": {
+          "bm25": null,
+          "semantic": 5
+        },
+        "position": 5
+      },
+      {
+        "id": "m06",
+        "score": 0.015151516,
+        "ranks": {
+          "bm25": null,
+          "semantic": 6
+        },
+        "position": 6
+      }
+    ]
+  },
+  {
+    "station": "wonderland",
+    "at": 1769251380,
+    "previous": null,
+    "status": "limited",
+    "connector": "connected",
+    "version": "794191a083005f981535",
+    "references": [],
+    "held": [
+      "w03"
+    ],
+    "recheck": [],
+    "suggestions": [
+      "w01"
+    ],
+    "hits": [
+      {
+        "id": "w03",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        },
+        "position": 1
+      },
+      {
+        "id": "w01",
+        "score": 0.032002047,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 3
+        },
+        "position": 2
+      },
+      {
+        "id": "w02",
+        "score": 0.03175403,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 2
+        },
+        "position": 3
+      },
+      {
+        "id": "w04",
+        "score": 0.031498015,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 4
+        },
+        "position": 4
+      }
+    ]
+  },
+  {
+    "station": "wonderland",
+    "at": 1769251500,
+    "previous": "limited",
+    "status": "loop",
+    "connector": "connected",
+    "version": "8161fd24d2b051e4b84c",
+    "references": [
+      [
+        "701",
+        "703"
+      ],
+      [
+        "703",
+        "701"
+      ]
+    ],
+    "held": [
+      "w01",
+      "w03"
+    ],
+    "recheck": [],
+    "suggestions": [],
+    "hits": [
+      {
+        "id": "w03",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        },
+        "position": 1
+      },
+      {
+        "id": "w01",
+        "score": 0.032258064,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 2
+        },
+        "position": 2
+      },
+      {
+        "id": "w02",
+        "score": 0.031498015,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 3
+        },
+        "position": 3
+      },
+      {
+        "id": "w04",
+        "score": 0.031498015,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 4
+        },
+        "position": 4
+      }
+    ]
+  },
+  {
+    "station": "wonderland",
+    "at": 1769258700,
+    "previous": "loop",
+    "status": "unknown",
+    "connector": "idle",
+    "version": "dbb8dbe31f01b827a502",
+    "references": [],
+    "held": [],
+    "recheck": [
+      "w01",
+      "w03"
+    ],
+    "suggestions": [],
+    "hits": []
+  },
+  {
+    "station": "wonderland",
+    "at": 1769327700,
+    "previous": "unknown",
+    "status": "unknown",
+    "connector": "idle",
+    "version": "3c538234707dfa0abee1",
+    "references": [],
+    "held": [],
+    "recheck": [
+      "w01",
+      "w03"
+    ],
+    "suggestions": [],
+    "hits": []
+  },
+  {
+    "station": "assembly",
+    "at": 1772299578,
+    "previous": null,
+    "status": "limited",
+    "connector": "connected",
+    "version": "5ab2bda025e426197d78",
+    "references": [],
+    "held": [
+      "a03"
+    ],
+    "recheck": [],
+    "suggestions": [
+      "a04"
+    ],
+    "hits": [
+      {
+        "id": "a03",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        },
+        "position": 1
+      },
+      {
+        "id": "a04",
+        "score": 0.032258064,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 2
+        },
+        "position": 2
+      },
+      {
+        "id": "a01",
+        "score": 0.015873017,
+        "ranks": {
+          "bm25": null,
+          "semantic": 3
+        },
+        "position": 3
+      },
+      {
+        "id": "a02",
+        "score": 0.015625,
+        "ranks": {
+          "bm25": null,
+          "semantic": 4
+        },
+        "position": 4
+      }
+    ]
+  },
+  {
+    "station": "assembly",
+    "at": 1772299800,
+    "previous": "limited",
+    "status": "loop",
+    "connector": "connected",
+    "version": "fdc5a4d2252b5a696a60",
+    "references": [
+      [
+        "716",
+        "719"
+      ],
+      [
+        "719",
+        "716"
+      ]
+    ],
+    "held": [
+      "a01",
+      "a03"
+    ],
+    "recheck": [],
+    "suggestions": [],
+    "hits": [
+      {
+        "id": "a03",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        },
+        "position": 1
+      },
+      {
+        "id": "a01",
+        "score": 0.032258064,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 2
+        },
+        "position": 2
+      },
+      {
+        "id": "a04",
+        "score": 0.031746034,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 3
+        },
+        "position": 3
+      },
+      {
+        "id": "a02",
+        "score": 0.015625,
+        "ranks": {
+          "bm25": null,
+          "semantic": 4
+        },
+        "position": 4
+      }
+    ]
+  },
+  {
+    "station": "assembly",
+    "at": 1772306790,
+    "previous": "loop",
+    "status": "unknown",
+    "connector": "connected",
+    "version": "ce0b03bd2cfb927fade4",
+    "references": [],
+    "held": [],
+    "recheck": [
+      "a01",
+      "a03"
+    ],
+    "suggestions": [],
+    "hits": [
+      {
+        "id": "a01",
+        "score": 0.032522473,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 2
+        },
+        "position": 1
+      },
+      {
+        "id": "a03",
+        "score": 0.032522473,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 1
+        },
+        "position": 2
+      },
+      {
+        "id": "a04",
+        "score": 0.031746034,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 3
+        },
+        "position": 3
+      },
+      {
+        "id": "a02",
+        "score": 0.015625,
+        "ranks": {
+          "bm25": null,
+          "semantic": 4
+        },
+        "position": 4
+      }
+    ]
+  },
+  {
+    "station": "assembly",
+    "at": 1772351700,
+    "previous": "unknown",
+    "status": "unknown",
+    "connector": "idle",
+    "version": "3d91c0d2a437daed30d3",
+    "references": [],
+    "held": [],
+    "recheck": [
+      "a01",
+      "a03"
+    ],
+    "suggestions": [],
+    "hits": []
+  },
+  {
+    "station": "quincy-adams",
+    "at": 1773750915,
+    "previous": null,
+    "status": "limited",
+    "connector": "connected",
+    "version": "23f5b0cafbea9fa69990",
+    "references": [],
+    "held": [],
+    "recheck": [
+      "q03"
+    ],
+    "suggestions": [
+      "q01"
+    ],
+    "hits": [
+      {
+        "id": "q01",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        },
+        "position": 1
+      },
+      {
+        "id": "q03",
+        "score": 0.032258064,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 2
+        },
+        "position": 2
+      },
+      {
+        "id": "q02",
+        "score": 0.015873017,
+        "ranks": {
+          "bm25": null,
+          "semantic": 3
+        },
+        "position": 3
+      },
+      {
+        "id": "q04",
+        "score": 0.015625,
+        "ranks": {
+          "bm25": null,
+          "semantic": 4
+        },
+        "position": 4
+      }
+    ]
+  },
+  {
+    "station": "quincy-adams",
+    "at": 1773751200,
+    "previous": "limited",
+    "status": "loop",
+    "connector": "connected",
+    "version": "175a9707a4d4dac8e211",
+    "references": [
+      [
+        "806",
+        "807"
+      ],
+      [
+        "807",
+        "806"
+      ]
+    ],
+    "held": [
+      "q01"
+    ],
+    "recheck": [
+      "q03"
+    ],
+    "suggestions": [],
+    "hits": [
+      {
+        "id": "q01",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        },
+        "position": 1
+      },
+      {
+        "id": "q03",
+        "score": 0.032258064,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 2
+        },
+        "position": 2
+      },
+      {
+        "id": "q02",
+        "score": 0.015873017,
+        "ranks": {
+          "bm25": null,
+          "semantic": 3
+        },
+        "position": 3
+      },
+      {
+        "id": "q04",
+        "score": 0.015625,
+        "ranks": {
+          "bm25": null,
+          "semantic": 4
+        },
+        "position": 4
+      }
+    ]
+  },
+  {
+    "station": "quincy-adams",
+    "at": 1773758180,
+    "previous": "loop",
+    "status": "unknown",
+    "connector": "idle",
+    "version": "dd4046bea5b8e01d1200",
+    "references": [],
+    "held": [],
+    "recheck": [
+      "q01",
+      "q03"
+    ],
+    "suggestions": [],
+    "hits": []
+  },
+  {
+    "station": "quincy-adams",
+    "at": 1773816900,
+    "previous": "unknown",
+    "status": "unknown",
+    "connector": "idle",
+    "version": "3909b6de1a8c4242b14d",
+    "references": [],
+    "held": [],
+    "recheck": [
+      "q01",
+      "q03"
+    ],
+    "suggestions": [],
+    "hits": []
+  },
+  {
+    "station": "chinatown",
+    "at": 1760521200,
+    "previous": null,
+    "status": "limited",
+    "connector": "connected",
+    "version": "e5568f2360c76a3cc161",
+    "references": [],
+    "held": [],
+    "recheck": [],
+    "suggestions": [
+      "c02",
+      "c03"
+    ],
+    "hits": [
+      {
+        "id": "c02",
+        "score": 0.032522473,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 1
+        },
+        "position": 1
+      },
+      {
+        "id": "c03",
+        "score": 0.032522473,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 2
+        },
+        "position": 2
+      },
+      {
+        "id": "c01",
+        "score": 0.031498015,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 3
+        },
+        "position": 3
+      },
+      {
+        "id": "c04",
+        "score": 0.031498015,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 4
+        },
+        "position": 4
+      }
+    ]
+  },
+  {
+    "station": "chinatown",
+    "at": 1760521800,
+    "previous": "limited",
+    "status": "conflict",
+    "connector": "connected",
+    "version": "371d70c4c967e9671b62",
+    "references": [
+      [
+        "876",
+        "891"
+      ]
+    ],
+    "held": [
+      "c01",
+      "c03"
+    ],
+    "recheck": [],
+    "suggestions": [],
+    "hits": [
+      {
+        "id": "c03",
+        "score": 0.032786883,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 1
+        },
+        "position": 1
+      },
+      {
+        "id": "c01",
+        "score": 0.032258064,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 2
+        },
+        "position": 2
+      },
+      {
+        "id": "c02",
+        "score": 0.031746034,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 3
+        },
+        "position": 3
+      },
+      {
+        "id": "c04",
+        "score": 0.03125,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 4
+        },
+        "position": 4
+      }
+    ]
+  },
+  {
+    "station": "chinatown",
+    "at": 1760529000,
+    "previous": "conflict",
+    "status": "unknown",
+    "connector": "cached",
+    "version": "d4dc70ac90c8b459fbd9",
+    "references": [],
+    "held": [],
+    "recheck": [
+      "c01",
+      "c03"
+    ],
+    "suggestions": [
+      "c02"
+    ],
+    "hits": [
+      {
+        "id": "c02",
+        "score": 0.032522473,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 1
+        },
+        "position": 1
+      },
+      {
+        "id": "c03",
+        "score": 0.032522473,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 2
+        },
+        "position": 2
+      },
+      {
+        "id": "c01",
+        "score": 0.031498015,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 3
+        },
+        "position": 3
+      },
+      {
+        "id": "c04",
+        "score": 0.031498015,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 4
+        },
+        "position": 4
+      }
+    ]
+  },
+  {
+    "station": "chinatown",
+    "at": 1760562700,
+    "previous": "unknown",
+    "status": "limited",
+    "connector": "cached",
+    "version": "833b11f458f8bb5cedc6",
+    "references": [],
+    "held": [],
+    "recheck": [
+      "c01",
+      "c03"
+    ],
+    "suggestions": [
+      "c02"
+    ],
+    "hits": [
+      {
+        "id": "c02",
+        "score": 0.032522473,
+        "ranks": {
+          "bm25": 2,
+          "semantic": 1
+        },
+        "position": 1
+      },
+      {
+        "id": "c03",
+        "score": 0.032522473,
+        "ranks": {
+          "bm25": 1,
+          "semantic": 2
+        },
+        "position": 2
+      },
+      {
+        "id": "c01",
+        "score": 0.031498015,
+        "ranks": {
+          "bm25": 4,
+          "semantic": 3
+        },
+        "position": 3
+      },
+      {
+        "id": "c04",
+        "score": 0.031498015,
+        "ranks": {
+          "bm25": 3,
+          "semantic": 4
+        },
+        "position": 4
+      }
+    ]
+  }
+]

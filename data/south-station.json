@@ -1,0 +1,112 @@
+{
+  "provider": "MassDOT via MBTA LAMP",
+  "scope": {
+    "lift": "901"
+  },
+  "at": 1798196400,
+  "status": "possible",
+  "advisory": "Historical editorial review only. No assurance of access or service.",
+  "matched_ids": [
+    "1017299",
+    "1052733"
+  ],
+  "conflicts": [],
+  "possible": [
+    {
+      "to": "918",
+      "use": "access",
+      "offset": 56,
+      "length": 3,
+      "from": "901",
+      "source": "1052733",
+      "target": "1052734"
+    },
+    {
+      "to": "918",
+      "use": "access",
+      "offset": 283,
+      "length": 3,
+      "from": "901",
+      "source": "1052733",
+      "target": "1052734"
+    },
+    {
+      "to": "918",
+      "use": "access",
+      "offset": 358,
+      "length": 3,
+      "from": "901",
+      "source": "1052733",
+      "target": "1052734"
+    },
+    {
+      "to": "901",
+      "use": "access",
+      "offset": 56,
+      "length": 3,
+      "from": "918",
+      "source": "1052734",
+      "target": "1052733"
+    },
+    {
+      "to": "901",
+      "use": "access",
+      "offset": 111,
+      "length": 3,
+      "from": "918",
+      "source": "1052734",
+      "target": "1052733"
+    },
+    {
+      "to": "901",
+      "use": "access",
+      "offset": 198,
+      "length": 3,
+      "from": "918",
+      "source": "1052734",
+      "target": "1052733"
+    }
+  ],
+  "unverified": [
+    "919",
+    "927"
+  ],
+  "notices": [
+    {
+      "id": "1017299",
+      "modified": 1781895181,
+      "lift": "901",
+      "start": 1781895181,
+      "end": null,
+      "header": "South Station Elevator 901 (Ashmont/Braintree platform to Silver Line drop-off platform and lobby) is unavailable due to maintenance.",
+      "text": "To exit the Red Line, use nearby South Station Elevator 918. To exit the Silver Line, take South Station Elevator 927 to the Alewife platform, then take South Station Elevator 919 to the Airport/Design Center/Chelsea platform. At the Silver Line platform, use South Station Elevator 918 to access the lobby. To board the Red Line, use South Station Elevator 918 located on the opposide side of the lobby.",
+      "certainty": "UNKNOWN",
+      "state": "open",
+      "disposition": "stale_open"
+    },
+    {
+      "id": "1052733",
+      "modified": 1798195981,
+      "lift": "901",
+      "start": 1798195981,
+      "end": null,
+      "header": "South Station Elevator 901 (Ashmont/Braintree platform to Silver Line drop-off platform and lobby) is unavailable due to maintenance.",
+      "text": "To exit the Red Line, use nearby South Station Elevator 918. To exit the Silver Line, take South Station Elevator 927 to the Alewife platform, then take South Station Elevator 919 to the Airport/Design Center/Chelsea platform. At the Silver Line platform, use South Station Elevator 918 to access the lobby. To board the Red Line, use South Station Elevator 918 located on the opposide side of the lobby.",
+      "certainty": "UNKNOWN",
+      "state": "open",
+      "disposition": "open"
+    },
+    {
+      "id": "1052734",
+      "modified": 1798195982,
+      "lift": "918",
+      "start": 1798195981,
+      "end": null,
+      "header": "South Station Elevator 918 (Ashmont/Braintree platform to Airport/Design Center/Chelsea platform and lobby) is unavailable due to maintenance.",
+      "text": "To exit the Red Line, use nearby South Station Elevator 901. To board the Red Line, use South Station Elevator 901 located on the opposide side of the lobby. To board the Silver Line, take Elevator 901 to the Silver Line drop-off platform, then take South Station Elevator 927 to the Alewife platform. At the Alewife platform, use nearby South Station Elevator 919 to access the Airport/Design Center/Chelsea platform.",
+      "certainty": "UNKNOWN",
+      "state": "open",
+      "disposition": "open"
+    }
+  ]
+}

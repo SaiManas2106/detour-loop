@@ -12,9 +12,12 @@ Use Python 3.11+ with DuckDB installed in a separate environment. Save the [aler
 python -m pip install duckdb==2.0.1
 python tools/watch.py /local/alerts.parquet --at 1760521800 --lift 891
 python tools/watch.py /local/alerts.parquet --at 1798196400 --station "South Station"
+python tools/watch.py /local/alerts.parquet --at 1798196400 --lift 901
 ```
 
 Station names are literal, case-insensitive phrases immediately before “Elevator” or “Elevators” in the English heading, allowing an intervening “Station”. For unambiguous targeting prefer the exact structured facility ID. Names can collide or differ across messages. A missing match gives `unknown`.
+
+The [saved lift 901 report](../data/south-station.json) was captured at 06:00 Boston time on December 25, 2026 using the final command. Two December notices, 1052733 and 1052734, directed readers between lifts 901 and 918. Both lacked end times. The engine found three mentions each way, marked the overlap possible and set aside an older open notice from June. This separate example was selected to illustrate incomplete timing. It is outside the five Sprite watches and all scored comparisons.
 
 ## Track changes on successive runs
 
