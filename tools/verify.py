@@ -126,6 +126,8 @@ def main():
         ("direct warnings", [*PYTHON, "tools/warning_check.py"]),
         ("first operator and role checks", [*PYTHON, "tools/role_audit.py"]),
         ("revised exit directions", [*PYTHON, "tools/role_retest.py"]),
+        ("first directions", [*PYTHON, "tools/unnumbered.py"]),
+        ("retested directions", [*PYTHON, "tools/direction_retest.py"]),
         ("service feed decisions", [*PYTHON, "tools/feed_audit.py"]),
         ("affected lift substitutions", [*PYTHON, "tools/swap_audit.py"]),
         ("outage draft checks", [*PYTHON, "tools/status_audit.py"]),
