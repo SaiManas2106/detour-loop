@@ -1,0 +1,82 @@
+{
+  "model_commit": "d46ccbf31afbd27d50fac0840e2a96dd07548a91",
+  "files": {
+    "transport": {
+      "rows": "9c31281d7cea94546fbc1170906428789fd00d265a354b5c06118949f9ac6bcb",
+      "blind": "b284e3c47b1d7ab316ac514cc259d55a773800b6f6ecb8cd44d974fcec9a35a7",
+      "second": "3e26cfe203ee20d766dc954e98e82230e472c9a3860c3eb000dd4cb9ac1a8735",
+      "protocol": "ef957c764992e7c510d8d51cee4766bcfd3d0e32a97a6ed5b7cea07ba14e98ba"
+    },
+    "america": {
+      "rows": "aba82b39314cf2b013a96d4fbfcf2f195d5f59b2a5df0460cc80e68846ce96aa",
+      "blind": "28255bae6681eb7deeb0529685963b58bb65d3fbc8b10a7bdfbcb76f68cce1de",
+      "second": "38a5047ff89ea82041d494a8cee6e98cb05135d7e61922945a1fa213bd523050",
+      "protocol": "b763e5d529914a04a0bba2d3e57bef8d2fdeb77cc7f11532327b2252f0f9182a"
+    },
+    "facilities": {
+      "rows": "9e04d557a38528810e1fbf949d1a67a61233d12052cde48593fd30a6106b4e6e",
+      "blind": "4e0ecfe7a2bae450dcb6ad1f66a7508f0259d96b2639b2205e01a4dbf0618f16",
+      "second": "7ca325b8289b86b1fa3fa541b15e383434fc158e7385f50c92302963b1df19c8",
+      "protocol": "da711e31b9b2d67d35644b27f84d4bc964683394efad9b0ef31fd2eb2b17adfc"
+    }
+  },
+  "resolved": {
+    "transport13-002": [
+      "ME 116"
+    ],
+    "transport13-004": [],
+    "transport13-005": [],
+    "transport13-008": [
+      "035 ME"
+    ],
+    "transport13-009": [
+      "037 DM"
+    ],
+    "transport13-011": [
+      "AE 549"
+    ],
+    "transport13-012": [
+      "CA 567"
+    ],
+    "transport13-013": [
+      "PM 052"
+    ]
+  },
+  "alternative": {
+    "transport13-002": [
+      "ME 116",
+      "DM 117"
+    ],
+    "transport13-004": [
+      "DM 081"
+    ],
+    "transport13-005": [
+      "ME 076"
+    ],
+    "transport13-008": [
+      "035 ME",
+      "034 DM"
+    ],
+    "transport13-009": [
+      "040 ME",
+      "037 DM"
+    ],
+    "transport13-011": [
+      "AE 549",
+      "DA 547"
+    ],
+    "transport13-012": [
+      "AE 568",
+      "CA 567"
+    ],
+    "transport13-013": [
+      "ME 051",
+      "PM 052"
+    ]
+  },
+  "basis": "Count alternative elevators for the affected movement. Report the other reading including working lifts on unaffected movements as a sensitivity check.",
+  "scope": {
+    "transport13-002": "A stairlift was down, not the named passenger elevator.",
+    "america13-001": "Entrance and parking construction."
+  }
+}

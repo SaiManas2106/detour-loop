@@ -33,7 +33,7 @@ def score(rows, methods):
         if key in LLAMA:
             m["failures"] = sum("FAILED" in (r["votes"] if key == "mention_llama"
                                             else r["prior"].values()) for r in rows)
-        baselines = {"structured": LINEAR[:2], "mention_linear": ("linear",),
+        baselines = {"groups": LINEAR, "structured": LINEAR[:2], "mention_linear": ("linear",),
                      "mention_llama": ("llama",)}.get(key)
         if baselines:
             lost = {}
@@ -79,7 +79,7 @@ def record(row, lock, votes=None):
     for i, j in reversed(spans):
         template = template[:i] + "#" + template[j:]
     template = sha(re.sub(r"\d+", "#", " ".join(template.casefold().split())))
-    group = "transport" if row["group"] == "transport" else "facilities"
+    group = "transport" if row["group"] == "transport" or row["id"] in lock.get("transport", []) else "facilities"
     if row["id"] in lock.get("facilities", []):
         group = "facilities"
     if row["id"] in lock["scope"]:
