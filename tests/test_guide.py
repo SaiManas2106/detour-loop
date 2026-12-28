@@ -11,6 +11,15 @@ class GuideTests(unittest.TestCase):
                          dict(row=1, column=2, code="3A", location="Opposite lift 17"))
         self.assertEqual(rows["unresolved"], [])
 
+    def test_optional_location_cannot_introduce_a_lift(self):
+        no_internal = read_station("Lift No.7\nNear Gate No.4")
+        self.assertEqual(no_internal["ids"], ["7"])
+        self.assertEqual(no_internal["unresolved"], [])
+        self.assertEqual(read_station("Lift 7\nNear lift 9")["unresolved"], [1])
+        table = read_station("Main Gate\nLift No.1,2&4 in concourse next to Gate 8\nNorth")
+        self.assertEqual(table["ids"], ["1", "2", "4"])
+        self.assertEqual(table["unresolved"], [])
+
     def test_gate_numbers_and_phone_numbers(self):
         text = "Gate No.1\nNot Required\nPhone 422\n\nGate No.2\n-\nNear gate 4"
         self.assertEqual(read_station(text.replace("\n", "\r\n"))["ids"], [])

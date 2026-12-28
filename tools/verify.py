@@ -79,6 +79,8 @@ def main():
         ("real regressions", [*PYTHON, "tools/agency_eval.py", "--current"]),
         ("whole notices", [*PYTHON, "tools/full_notices.py"]),
         ("cross-agency", [*PYTHON, "tools/cross_agency.py"]),
+        ("station guide", [*PYTHON, "tools/guide_eval.py"]),
+        ("station guide retest", [*PYTHON, "tools/guide_eval.py", "--current"]),
         ("operator transfer", [*PYTHON, "tools/operator_check.py"]),
         ("operator retest", [*PYTHON, "tools/operator_check.py", "--current"]),
         ("signs first", [*PYTHON, "tools/sign_check.py"]),

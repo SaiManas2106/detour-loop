@@ -3,6 +3,7 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -14,6 +15,8 @@ from tools.cross_agency import summary
 from tools.operator_check import extract, DATA, RX
 from tools.guide_source import read_guide
 
+FIRST = {k: re.compile(v, re.I) for k, v in json.loads(
+    (ROOT / "tools/guide_first.json").read_bytes()).items()}
 SOURCE = ROOT / "artifacts/dec28-agencyC"
 DIGEST = "f1eb2c653380f3e6a9c853cef63857b7e10b4e43fbe973657659a48d0d0d0164"
 
@@ -38,19 +41,19 @@ def samples(pdf=None):
     return sorted(rows, key=lambda r: digest(r["station"]))
 
 
-def evaluate(part, pdf):
+def evaluate(part, pdf, current=False):
     records = samples(pdf)
     rows = records[:44] if part == "dev" else records[44:]
     results, parity = [], []
     for r in rows:
-        result = read_station(r["text"])
+        result = read_station(r["text"], RX if current else FIRST)
         baseline, _ = extract(r["text"], RX)
         parity.append([r["text"], result])
         results.append(dict(id=r["id"], station=digest(r["station"]),
                             sha256=digest(" ".join(r["text"].lower().split())),
                             page=int(r["url"].split("#page=")[1]), expected=sorted(r["expected"]),
                             baseline=baseline, revised=result["ids"], unresolved=result["unresolved"]))
-    if shutil.which("node"):
+    if current and shutil.which("node"):
         script = """
         const fs = require('node:fs'), assert = require('node:assert/strict');
         require('./web/inspect.js');
@@ -80,22 +83,33 @@ def verify(report, part):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--current", action="store_true", help="Use the revised directory parser")
     parser.add_argument("--inputs", action="store_true", help="Use the local labeled snapshot")
     parser.add_argument("--pdf", type=Path, help="Verify against a local copy of the exact source PDF")
     parser.add_argument("--record", choices=("dev", "test"))
     args = parser.parse_args()
     for part in ("dev", "test"):
-        path = DATA / f"guide-{part}.json"
+        suffix = "-retest" if args.current else ""
+        path = DATA / f"guide-{part}{suffix}.json"
         if part == args.record:
-            report = evaluate(part, args.pdf)
+            report = evaluate(part, args.pdf, args.current)
             verify(report, part)
             with path.open("x", encoding="utf-8", newline="\n") as f:
                 json.dump(report, f, indent=2)
                 f.write("\n")
         report = json.loads(path.read_bytes())
         verify(report, part)
-        if (args.inputs or args.pdf) and evaluate(part, args.pdf) != report:
+        if (args.inputs or args.pdf) and evaluate(part, args.pdf, args.current) != report:
             raise ValueError("Snapshot changed")
+        if args.current:
+            first = json.loads((DATA / f"guide-{part}.json").read_bytes())
+            verify(first, part)
+            for before, after in zip(first["details"], report["details"]):
+                for key in ("id", "station", "page", "sha256", "expected", "baseline"):
+                    if before[key] != after[key]:
+                        raise ValueError("Membership or labels changed")
+                if (set(before["revised"]) & set(after["expected"])) - set(after["revised"]):
+                    raise ValueError("Previously correct guide ID lost")
         print(part, report["summary"])
         print("Stations with a row requiring review", sum(bool(r["unresolved"]) for r in report["details"]))
         if args.record == part:

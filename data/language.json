@@ -31,7 +31,8 @@
   "statusSeparator": "^\\s*[:–—-]\\s*",
   "listContinuation": "^\\s*(?:,|and\\b|or\\b)\\s*(?:then\\s+)?(?:lift|elevator|elv|elev)s?\\.?\\s+#?(?:[a-z]?\\d|[a-z]\\b)",
   "withdrawnAdvice": "^[^.!?;\\n]{0,180}(?:[.!?;]\\s*[\"'”’]?\\s*|\\n\\s*)(?:(?:please\\s+)?(?:ignore|disregard|do\\s+not\\s+follow)\\s+(?:that|this|those|these)\\s+(?:advice|instructions?|directions?|recommendations?|guidance|announcement|message)|(?:that|this|those|these)\\s+(?:advice|instructions?|directions?|recommendations?|guidance|announcement|message)\\s+(?:has\\s+been|have\\s+been|is|are)\\s+(?:withdrawn|retracted|incorrect|outdated|invalid|no\\s+longer\\s+(?:valid|current|applicable)))\\b",
-  "guideLift": "^(?:lift|elevator)s?\\s*(?:(?:no(?:s)?\\.?|number(?:s)?|#)\\s*)?((?:\\d{1,5}-\\d{1,5}|[a-z]{1,2}-?\\d{1,5}[a-z]?|\\d{1,5}[a-z]?|[a-z])(?:\\s*(?:&|,|/|\\band\\b|\\bor\\b)\\s*(?:\\d{1,5}-\\d{1,5}|[a-z]{1,2}-?\\d{1,5}[a-z]?|\\d{1,5}[a-z]?|[a-z]))*)(?:\\s*\\([^()\\n]*\\))?$",
-  "guideOther": "^(?:[-–—]|not required|n/?a|none|(?:entry |exit )?gate(?:s)?(?:\\s+(?:no\\.?|number))?\\s*#?\\s*[a-z0-9][a-z0-9\\s,/&-]*)$",
-  "guideSplit": "\\s*(?:&|,|/|\\band\\b|\\bor\\b)\\s*"
+  "guideLift": "^(?:lift|elevator)s?\\s*(?:(?:no(?:s)?\\.?|number(?:s)?|#)\\s*)?((?:\\d{1,5}-\\d{1,5}|[a-z]{1,2}-?\\d{1,5}[a-z]?|\\d{1,5}[a-z]?|[a-z])(?:\\s*(?:&|,|/|\\band\\b|\\bor\\b)\\s*(?:\\d{1,5}-\\d{1,5}|[a-z]{1,2}-?\\d{1,5}[a-z]?|\\d{1,5}[a-z]?|[a-z]))*)(?:\\s*\\([^()\\n]*\\)|\\s+(?:(?:in|inside|near|at|on)\\s+|(?:is|are)\\s+avail[a-z]*\\s+(?:before|after)\\s+)[^\\n]+)?$",
+  "guideOther": "^(?:[-–—]|main (?:gate|entrance)(?: [a-z -]+)?|only (?:entry|exit)|not required|n/?a|none|(?:entry |exit )?gate(?:s)?(?:\\s*(?:no\\.?|number))?\\s*#?\\s*[a-z0-9][a-z0-9\\s,/&-]*)$",
+  "guideSplit": "\\s*(?:&|,|/|\\band\\b|\\bor\\b)\\s*",
+  "guideLocation": "^(?:near|towards?|opposite|beside|adjacent to|next to|in front of)\\s+(?!.*\\b(?:lift|elevator)s?\\b).+"
 }

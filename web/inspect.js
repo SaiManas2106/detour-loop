@@ -75,6 +75,7 @@
     const evidence=[], unresolved=new Set();
     rows.forEach((line,i)=>{
       const fields=line.split(tabs?'\t':'\n').map(v=>v.trim());
+      if (!tabs&&fields.length===2&&rx.guideLift.test(fields[0])&&rx.guideLocation.test(fields[1])) fields.splice(1,0,'-');
       if (fields.length!==3||!fields.every(Boolean)) {unresolved.add(i+1);return;}
       fields.slice(0,2).forEach((cell,j)=>{
         const match=cell.match(rx.guideLift);
