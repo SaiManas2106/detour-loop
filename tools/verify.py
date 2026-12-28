@@ -83,6 +83,8 @@ def main():
         ("station guide retest", [*PYTHON, "tools/guide_eval.py", "--current"]),
         ("Canadian notices", [*PYTHON, "tools/canada.py"]),
         ("fitted role model", [*PYTHON, "tools/train_lift.py"]),
+        ("outage development", [*PYTHON, "tools/outage_development.py"]),
+        ("outage follow-up", [*PYTHON, "tools/outage_followup.py"]),
         ("outage transfer", [*PYTHON, "tools/outage_study.py"]),
         ("local extraction", [*PYTHON, "tools/local_study.py"]),
         ("candidate classification", [*PYTHON, "tools/grounded_study.py"]),

@@ -1,0 +1,1416 @@
+{
+  "prompts": "e8c28db95d42659bbfd18a8e8b4b047642e33a7beac4d324185663950d17fea8",
+  "runtime": {
+    "model": "llama3.2:3b",
+    "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "version": "0.40.22",
+    "quantization": "Q4_K_M",
+    "options": {
+      "temperature": 0,
+      "seed": 490,
+      "num_ctx": 2048,
+      "num_predict": 96
+    },
+    "prompt_sha256": "2c2842196c3d7f3bb77da10e46c0879e8db5c559147c9d4c90f290bc5c6dcc3a"
+  },
+  "weights": "2e8b873c34b45ed1dab89634c5dedaf60b93b43eba6e6b257e98dc648970b2aa",
+  "scores": {
+    "development": {
+      "all": {
+        "cases": 20,
+        "positive_cases": 9,
+        "failures": 0,
+        "metrics": {
+          "baseline": {
+            "exact": 6,
+            "tp": 6,
+            "fp": 9,
+            "fn": 14,
+            "precision": 0.4,
+            "recall": 0.3,
+            "false_alerts": 5,
+            "failed_ids": [
+              "17337",
+              "17625",
+              "18790",
+              "20415",
+              "20861",
+              "21115",
+              "21221",
+              "22220",
+              "22529",
+              "22856",
+              "22873",
+              "23191",
+              "23224",
+              "23279"
+            ],
+            "precision_interval": [
+              0.198245,
+              0.642532
+            ],
+            "recall_interval": [
+              0.145477,
+              0.518973
+            ],
+            "lost": {},
+            "gained": {},
+            "target_on_sample": false
+          },
+          "model": {
+            "exact": 19,
+            "tp": 19,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.95,
+            "false_alerts": 0,
+            "failed_ids": [
+              "17625"
+            ],
+            "valid_exact": 19,
+            "precision_interval": [
+              0.831821,
+              1
+            ],
+            "recall_interval": [
+              0.763869,
+              0.991119
+            ],
+            "lost": {},
+            "gained": {
+              "17625": [
+                "2"
+              ],
+              "21221": [
+                "G1",
+                "G2"
+              ],
+              "22220": [
+                "2",
+                "3",
+                "S02"
+              ],
+              "22529": [
+                "1",
+                "G1",
+                "G2"
+              ],
+              "22856": [
+                "2",
+                "3"
+              ],
+              "23191": [
+                "G1",
+                "G2"
+              ]
+            },
+            "target_on_sample": true
+          },
+          "trained": {
+            "exact": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": [
+              0.838875,
+              1
+            ],
+            "recall_interval": [
+              0.838875,
+              1
+            ],
+            "lost": {},
+            "gained": {
+              "17625": [
+                "2",
+                "3"
+              ],
+              "21221": [
+                "G1",
+                "G2"
+              ],
+              "22220": [
+                "2",
+                "3",
+                "S02"
+              ],
+              "22529": [
+                "1",
+                "G1",
+                "G2"
+              ],
+              "22856": [
+                "2",
+                "3"
+              ],
+              "23191": [
+                "G1",
+                "G2"
+              ]
+            },
+            "target_on_sample": true
+          },
+          "desk": {
+            "exact": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": [
+              0.838875,
+              1
+            ],
+            "recall_interval": [
+              0.838875,
+              1
+            ],
+            "lost": {},
+            "gained": {
+              "17625": [
+                "2",
+                "3"
+              ],
+              "21221": [
+                "G1",
+                "G2"
+              ],
+              "22220": [
+                "2",
+                "3",
+                "S02"
+              ],
+              "22529": [
+                "1",
+                "G1",
+                "G2"
+              ],
+              "22856": [
+                "2",
+                "3"
+              ],
+              "23191": [
+                "G1",
+                "G2"
+              ]
+            },
+            "target_on_sample": true
+          }
+        },
+        "prior_failures": 0,
+        "no_candidates": 3,
+        "questions": 39,
+        "prior_questions": 39,
+        "missed_candidates": 0
+      },
+      "one_per_template": {
+        "cases": 20,
+        "positive_cases": 9,
+        "failures": 0,
+        "metrics": {
+          "baseline": {
+            "exact": 6,
+            "tp": 6,
+            "fp": 9,
+            "fn": 14,
+            "precision": 0.4,
+            "recall": 0.3,
+            "false_alerts": 5,
+            "failed_ids": [
+              "17337",
+              "17625",
+              "18790",
+              "20415",
+              "20861",
+              "21115",
+              "21221",
+              "22220",
+              "22529",
+              "22856",
+              "22873",
+              "23191",
+              "23224",
+              "23279"
+            ],
+            "precision_interval": [
+              0.198245,
+              0.642532
+            ],
+            "recall_interval": [
+              0.145477,
+              0.518973
+            ],
+            "lost": {},
+            "gained": {},
+            "target_on_sample": false
+          },
+          "model": {
+            "exact": 19,
+            "tp": 19,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.95,
+            "false_alerts": 0,
+            "failed_ids": [
+              "17625"
+            ],
+            "valid_exact": 19,
+            "precision_interval": [
+              0.831821,
+              1
+            ],
+            "recall_interval": [
+              0.763869,
+              0.991119
+            ],
+            "lost": {},
+            "gained": {
+              "17625": [
+                "2"
+              ],
+              "21221": [
+                "G1",
+                "G2"
+              ],
+              "22220": [
+                "2",
+                "3",
+                "S02"
+              ],
+              "22529": [
+                "1",
+                "G1",
+                "G2"
+              ],
+              "22856": [
+                "2",
+                "3"
+              ],
+              "23191": [
+                "G1",
+                "G2"
+              ]
+            },
+            "target_on_sample": true
+          },
+          "trained": {
+            "exact": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": [
+              0.838875,
+              1
+            ],
+            "recall_interval": [
+              0.838875,
+              1
+            ],
+            "lost": {},
+            "gained": {
+              "17625": [
+                "2",
+                "3"
+              ],
+              "21221": [
+                "G1",
+                "G2"
+              ],
+              "22220": [
+                "2",
+                "3",
+                "S02"
+              ],
+              "22529": [
+                "1",
+                "G1",
+                "G2"
+              ],
+              "22856": [
+                "2",
+                "3"
+              ],
+              "23191": [
+                "G1",
+                "G2"
+              ]
+            },
+            "target_on_sample": true
+          },
+          "desk": {
+            "exact": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "false_alerts": 0,
+            "failed_ids": [],
+            "precision_interval": [
+              0.838875,
+              1
+            ],
+            "recall_interval": [
+              0.838875,
+              1
+            ],
+            "lost": {},
+            "gained": {
+              "17625": [
+                "2",
+                "3"
+              ],
+              "21221": [
+                "G1",
+                "G2"
+              ],
+              "22220": [
+                "2",
+                "3",
+                "S02"
+              ],
+              "22529": [
+                "1",
+                "G1",
+                "G2"
+              ],
+              "22856": [
+                "2",
+                "3"
+              ],
+              "23191": [
+                "G1",
+                "G2"
+              ]
+            },
+            "target_on_sample": true
+          }
+        },
+        "prior_failures": 0,
+        "no_candidates": 3,
+        "questions": 39,
+        "prior_questions": 39,
+        "missed_candidates": 0
+      }
+    }
+  },
+  "details": [
+    {
+      "id": "17337",
+      "agency": "Sound Transit (ST Live archive)",
+      "station": "Kent",
+      "url": "https://stlive.net/alert/17337",
+      "cohort": "development",
+      "sha256": "e995e8a2cac2b1342e77911b88a3b4a504ee547869db960bc805e482d2035c20",
+      "normalized": "fa0ad8cc8c95a3d7ae71c715ff04ba986e2e585c93b9a12c5cef82e8f6c6e7b3",
+      "template": "6aeee7ac3b5a4d9b1c10e3c6d0525845b7dc4b0c413cfe821f86700ec245b333",
+      "expected": [
+        "1",
+        "2"
+      ],
+      "baseline": [
+        "1",
+        "2",
+        "3"
+      ],
+      "model": [
+        "1",
+        "2"
+      ],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [
+        "1",
+        "2"
+      ],
+      "scores": {
+        "3": 0.0879079,
+        "1": 0.81406748,
+        "2": 0.81406748
+      },
+      "evidence": {
+        "3": [
+          29,
+          30
+        ],
+        "1": [
+          112,
+          113
+        ],
+        "2": [
+          117,
+          118
+        ]
+      },
+      "desk": [
+        "1",
+        "2"
+      ],
+      "prior": {
+        "1": "USE",
+        "2": "USE",
+        "3": "USE"
+      },
+      "votes": {
+        "1": "USE",
+        "2": "USE",
+        "3": "DOWN"
+      },
+      "times_ms": [
+        3726,
+        9074
+      ],
+      "oversized": false
+    },
+    {
+      "id": "17625",
+      "agency": "Sound Transit (ST Live archive)",
+      "station": "Shoreline North",
+      "url": "https://stlive.net/alert/17625",
+      "cohort": "development",
+      "sha256": "77e60ec564a75b7cb45267294b432faa52d52b0dd71b97dd2363ef57a0324cb5",
+      "normalized": "e637341cccecd03ab0cdb45b02bd97c1dcc358f069d527ff15d6acea388255b9",
+      "template": "f19fa38a273b23597fa23a1ef37c6a734e03fef5cefe2982322d58d83d398f59",
+      "expected": [
+        "1",
+        "2",
+        "3"
+      ],
+      "baseline": [
+        "1"
+      ],
+      "model": [
+        "1",
+        "2"
+      ],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [
+        "1",
+        "2",
+        "3"
+      ],
+      "scores": {
+        "1": 0.70976042,
+        "3": 0.93450022,
+        "2": 0.99004889
+      },
+      "evidence": {
+        "1": [
+          270,
+          271
+        ],
+        "3": [
+          906,
+          907
+        ],
+        "2": [
+          545,
+          546
+        ]
+      },
+      "desk": [
+        "1",
+        "2",
+        "3"
+      ],
+      "prior": {
+        "1": "USE",
+        "2": "OTHER",
+        "3": "OTHER"
+      },
+      "votes": {
+        "1": "USE",
+        "2": "USE",
+        "3": "OTHER"
+      },
+      "times_ms": [
+        8366,
+        3304
+      ],
+      "oversized": false
+    },
+    {
+      "id": "18790",
+      "agency": "Sound Transit (ST Live archive)",
+      "station": "Kent",
+      "url": "https://stlive.net/alert/18790",
+      "cohort": "development",
+      "sha256": "9c909aab85d0065e9118f710a099792e452611cb878eaa5f52894031fe0125cb",
+      "normalized": "b5cd5eccac2f97f60e0ce011457dc9695d9ff6d6313ab1dd7ebaec3e3dea06f1",
+      "template": "9c988343148040cad68303ea7cdafd43e70c0132658f3325a3c6a1d134120b0f",
+      "expected": [
+        "1",
+        "2"
+      ],
+      "baseline": [
+        "1",
+        "2",
+        "3"
+      ],
+      "model": [
+        "1",
+        "2"
+      ],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [
+        "1",
+        "2"
+      ],
+      "scores": {
+        "3": 0.00409012,
+        "1": 0.99449115,
+        "2": 0.99449115
+      },
+      "evidence": {
+        "3": [
+          31,
+          32
+        ],
+        "1": [
+          113,
+          114
+        ],
+        "2": [
+          118,
+          119
+        ]
+      },
+      "desk": [
+        "1",
+        "2"
+      ],
+      "prior": {
+        "1": "USE",
+        "2": "USE",
+        "3": "USE"
+      },
+      "votes": {
+        "1": "USE",
+        "2": "USE",
+        "3": "DOWN"
+      },
+      "times_ms": [
+        2625,
+        2632
+      ],
+      "oversized": false
+    },
+    {
+      "id": "20415",
+      "agency": "Sound Transit (ST Live archive)",
+      "station": "Kent",
+      "url": "https://stlive.net/alert/20415",
+      "cohort": "development",
+      "sha256": "6ae5c48a7b053e202e0970072d697f7fbbbc08152a03c494c0250c142c858baf",
+      "normalized": "22b912ed413ee614ecac7c66aa0f542e8d34759ed8c1524efa8adc55701ad94c",
+      "template": "1669d16bdf470c1f6493c9aaaa491b46980c048d026c80522924e8e051d7066b",
+      "expected": [],
+      "baseline": [
+        "1",
+        "2"
+      ],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {
+        "2": 0.00031173,
+        "1": 0.00026172
+      },
+      "evidence": {
+        "2": [
+          29,
+          30
+        ],
+        "1": [
+          68,
+          69
+        ]
+      },
+      "desk": [],
+      "prior": {
+        "1": "USE",
+        "2": "USE"
+      },
+      "votes": {
+        "1": "DOWN",
+        "2": "DOWN"
+      },
+      "times_ms": [
+        1714,
+        1796
+      ],
+      "oversized": false
+    },
+    {
+      "id": "20577",
+      "agency": "Sound Transit (ST Live archive)",
+      "station": "Kent",
+      "url": "https://stlive.net/alert/20577",
+      "cohort": "development",
+      "sha256": "ae1aad304d6a32fb6ce47d7baad1965dc1fd6ab6e2dc71bd77769c56fdbf02a4",
+      "normalized": "3a27040c2d0aa7a1583f8efc96419f91a7a1815e90a9f92d492303d429ca6f8c",
+      "template": "8767cf9f88848febcaa83082eb8758589a05cd258fc7be2a5147693364db1c6d",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {
+        "5": 0.00642144
+      },
+      "evidence": {
+        "5": [
+          24,
+          25
+        ]
+      },
+      "desk": [],
+      "prior": {
+        "5": "OTHER"
+      },
+      "votes": {
+        "5": "DOWN"
+      },
+      "times_ms": [
+        2265,
+        835
+      ],
+      "oversized": false
+    },
+    {
+      "id": "20861",
+      "agency": "Sound Transit (ST Live archive)",
+      "station": "Kent",
+      "url": "https://stlive.net/alert/20861",
+      "cohort": "development",
+      "sha256": "ce56369cd40e17e58d276f429a913db256630d6fd3a5fea267749a29c4660ea3",
+      "normalized": "507971d921acbce4b9b70438e3a623ccc0e28806e2a8c048a1b7e4ecf423d58b",
+      "template": "88ff0e9367350d688d97b9cd57ca1a4a16974ee1573731cc1fbbeb746ed96a39",
+      "expected": [
+        "2"
+      ],
+      "baseline": [
+        "1",
+        "2"
+      ],
+      "model": [
+        "2"
+      ],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [
+        "2"
+      ],
+      "scores": {
+        "1": 0.00652743,
+        "2": 0.81406748
+      },
+      "evidence": {
+        "1": [
+          29,
+          30
+        ],
+        "2": [
+          85,
+          86
+        ]
+      },
+      "desk": [
+        "2"
+      ],
+      "prior": {
+        "1": "USE",
+        "2": "USE"
+      },
+      "votes": {
+        "1": "DOWN",
+        "2": "USE"
+      },
+      "times_ms": [
+        2078,
+        2042
+      ],
+      "oversized": false
+    },
+    {
+      "id": "21115",
+      "agency": "Sound Transit (ST Live archive)",
+      "station": "Mountlake Terrace",
+      "url": "https://stlive.net/alert/21115",
+      "cohort": "development",
+      "sha256": "99734edf8d5484d2523ff5e3d1f50f097a98bdcd4d4b66c228fcd5eaa4d6c128",
+      "normalized": "012d106643a2d8e02cb7811729c281a835595df0e30ad6286e7b624acfcf46b9",
+      "template": "92798841b6a573d9b45a26c79a58aaf2270d7a98f82812bf4a28a15bcebb0e1a",
+      "expected": [],
+      "baseline": [
+        "1"
+      ],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {
+        "1": 0.00498349
+      },
+      "evidence": {
+        "1": [
+          44,
+          45
+        ]
+      },
+      "desk": [],
+      "prior": {
+        "1": "USE"
+      },
+      "votes": {
+        "1": "OTHER"
+      },
+      "times_ms": [
+        1558,
+        941
+      ],
+      "oversized": false
+    },
+    {
+      "id": "21221",
+      "agency": "Sound Transit (ST Live archive)",
+      "station": "Shoreline North",
+      "url": "https://stlive.net/alert/21221",
+      "cohort": "development",
+      "sha256": "6db71e92e6d349206292cd7e2f01c8d7f149647deab119e28782f501c76b32e6",
+      "normalized": "428443e68fe32bfa80f24c6acdace37aa3d5544c31bce548a43b6d9355336be1",
+      "template": "3c77211c5a736e31496382055908bfb9a0491ca54eb6b20cde1c63ed5d99c645",
+      "expected": [
+        "G1",
+        "G2"
+      ],
+      "baseline": [],
+      "model": [
+        "G1",
+        "G2"
+      ],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [
+        "G1",
+        "G2"
+      ],
+      "scores": {
+        "3": 0.00440041,
+        "G1": 0.99734115,
+        "G2": 0.99734115
+      },
+      "evidence": {
+        "3": [
+          41,
+          42
+        ],
+        "G1": [
+          523,
+          525
+        ],
+        "G2": [
+          529,
+          531
+        ]
+      },
+      "desk": [
+        "G1",
+        "G2"
+      ],
+      "prior": {
+        "3": "OTHER",
+        "G1": "OTHER",
+        "G2": "OTHER"
+      },
+      "votes": {
+        "3": "DOWN",
+        "G1": "USE",
+        "G2": "USE"
+      },
+      "times_ms": [
+        7118,
+        3372
+      ],
+      "oversized": false
+    },
+    {
+      "id": "21340",
+      "agency": "Sound Transit (ST Live archive)",
+      "station": "Kent Des Moines",
+      "url": "https://stlive.net/alert/21340",
+      "cohort": "development",
+      "sha256": "bbea34a1de053bf52a0219daf524743431434fd8930c9fc2dd9701e91dcc201f",
+      "normalized": "a84d35950f339710115a31967120a7f1d2b2f0971f2453b3e7878186561b0791",
+      "template": "08ffbe0edc3558f6c123ca6f2c8d3ddc98080c4bf720700f6173d5fff707a5bc",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {
+        "2": 0.00026235,
+        "1": 2.384e-05
+      },
+      "evidence": {
+        "2": [
+          42,
+          43
+        ],
+        "1": [
+          81,
+          82
+        ]
+      },
+      "desk": [],
+      "prior": {
+        "1": "OTHER",
+        "2": "OTHER"
+      },
+      "votes": {
+        "1": "DOWN",
+        "2": "DOWN"
+      },
+      "times_ms": [
+        5801,
+        2118
+      ],
+      "oversized": false
+    },
+    {
+      "id": "22150",
+      "agency": "Sound Transit (ST Live archive)",
+      "station": "Lynnwood City Center",
+      "url": "https://stlive.net/alert/22150",
+      "cohort": "development",
+      "sha256": "248c09eee1f7e861e7f438b3b3f979926d278e3faf0cd4c68d1cfa1f086ec732",
+      "normalized": "ce6caef574d62fcf445f89c7d8f41c56899fb87a8e7ecc468ee1dfa082d487ad",
+      "template": "6a69d2789e3a3a0f1a997ddcbbb2c2274fd59c2b76b2d703bb0753391a425707",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {
+        "2": 0.00678321,
+        "1": 5.28e-05
+      },
+      "evidence": {
+        "2": [
+          40,
+          41
+        ],
+        "1": [
+          77,
+          78
+        ]
+      },
+      "desk": [],
+      "prior": {
+        "1": "OTHER",
+        "2": "OTHER"
+      },
+      "votes": {
+        "1": "DOWN",
+        "2": "OTHER"
+      },
+      "times_ms": [
+        6469,
+        1803
+      ],
+      "oversized": false
+    },
+    {
+      "id": "22220",
+      "agency": "Sound Transit (ST Live archive)",
+      "station": "Shoreline North",
+      "url": "https://stlive.net/alert/22220",
+      "cohort": "development",
+      "sha256": "b477838785b24905d5d59c041bddfdb1ed16ff7f07066410f40f337ac9d03141",
+      "normalized": "7f86424a6954eefc174324d4281a517840dcc8bbc3def23a00b9b1a044d0b52f",
+      "template": "aeb5f90e9bc4b2d146f32a07c36c1c91b2b2fe00611390579b5dcd6a1775b051",
+      "expected": [
+        "2",
+        "3",
+        "S02"
+      ],
+      "baseline": [],
+      "model": [
+        "2",
+        "3",
+        "S02"
+      ],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [
+        "2",
+        "3",
+        "S02"
+      ],
+      "scores": {
+        "1": 0.02675593,
+        "S02": 0.70186151,
+        "3": 0.9922204,
+        "2": 0.99004889
+      },
+      "evidence": {
+        "1": [
+          35,
+          36
+        ],
+        "S02": [
+          372,
+          375
+        ],
+        "3": [
+          920,
+          921
+        ],
+        "2": [
+          657,
+          658
+        ]
+      },
+      "desk": [
+        "2",
+        "3",
+        "S02"
+      ],
+      "prior": {
+        "1": "OTHER",
+        "2": "OTHER",
+        "3": "OTHER",
+        "S02": "OTHER"
+      },
+      "votes": {
+        "1": "DOWN",
+        "2": "USE",
+        "3": "USE",
+        "S02": "USE"
+      },
+      "times_ms": [
+        22875,
+        3839
+      ],
+      "oversized": false
+    },
+    {
+      "id": "22529",
+      "agency": "Sound Transit (ST Live archive)",
+      "station": "Shoreline North",
+      "url": "https://stlive.net/alert/22529",
+      "cohort": "development",
+      "sha256": "675f584b7db0781fd7a48f126781403f29713296757c1facd71f8df564f56e0e",
+      "normalized": "34dcecf798ff70f27b0c06098b6072d2d2d6e2fb8582f9d169b0616c56742396",
+      "template": "5d0208422a5509d7c71ae192d9d1805faf69a3acd0e1179efb5ba0f061646902",
+      "expected": [
+        "1",
+        "G1",
+        "G2"
+      ],
+      "baseline": [],
+      "model": [
+        "1",
+        "G1",
+        "G2"
+      ],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [
+        "1",
+        "G1",
+        "G2"
+      ],
+      "scores": {
+        "2": 0.02675593,
+        "1": 0.92618856,
+        "G1": 0.99296894,
+        "G2": 0.99296894
+      },
+      "evidence": {
+        "2": [
+          35,
+          36
+        ],
+        "1": [
+          984,
+          985
+        ],
+        "G1": [
+          540,
+          542
+        ],
+        "G2": [
+          546,
+          548
+        ]
+      },
+      "desk": [
+        "1",
+        "G1",
+        "G2"
+      ],
+      "prior": {
+        "1": "OTHER",
+        "2": "OTHER",
+        "G1": "OTHER",
+        "G2": "OTHER"
+      },
+      "votes": {
+        "1": "USE",
+        "2": "DOWN",
+        "G1": "USE",
+        "G2": "USE"
+      },
+      "times_ms": [
+        16472,
+        6256
+      ],
+      "oversized": false
+    },
+    {
+      "id": "22856",
+      "agency": "Sound Transit (ST Live archive)",
+      "station": "Shoreline North",
+      "url": "https://stlive.net/alert/22856",
+      "cohort": "development",
+      "sha256": "e7db443479103c6db955a80a83e91c43a9c2b86c73b54a3dd3ac5b7e3610f64d",
+      "normalized": "7fe11bca2f8cd19c8dcb8fc3af211cf790b0943401d8e0c2e0aec33f2bb45227",
+      "template": "877eaf2dcba6d558a7df3632f23d6789ae78962a7528d9b51c38cc4462dea9ac",
+      "expected": [
+        "2",
+        "3"
+      ],
+      "baseline": [],
+      "model": [
+        "2",
+        "3"
+      ],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [
+        "2",
+        "3"
+      ],
+      "scores": {
+        "1": 0.00440041,
+        "2": 0.98989441,
+        "3": 0.9922204
+      },
+      "evidence": {
+        "1": [
+          41,
+          42
+        ],
+        "2": [
+          540,
+          541
+        ],
+        "3": [
+          794,
+          795
+        ]
+      },
+      "desk": [
+        "2",
+        "3"
+      ],
+      "prior": {
+        "1": "OTHER",
+        "2": "OTHER",
+        "3": "OTHER"
+      },
+      "votes": {
+        "1": "DOWN",
+        "2": "USE",
+        "3": "USE"
+      },
+      "times_ms": [
+        10789,
+        3704
+      ],
+      "oversized": false
+    },
+    {
+      "id": "22873",
+      "agency": "Sound Transit (ST Live archive)",
+      "station": "Judkins Park",
+      "url": "https://stlive.net/alert/22873",
+      "cohort": "development",
+      "sha256": "dffbd3cef9d59511e88f1a82567c1a07ed4e78a54e1151c44709a3ba25811a78",
+      "normalized": "383e6f87e78c32928f4b45a8c313aa4a0d4b7a9074dea6215c5c379131107a6b",
+      "template": "f69aafaa1d077c552bd7cf205a862bdeb5e7994b53585052df985cd158579298",
+      "expected": [],
+      "baseline": [
+        "1"
+      ],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {
+        "1": 0.01391636
+      },
+      "evidence": {
+        "1": [
+          32,
+          33
+        ]
+      },
+      "desk": [],
+      "prior": {
+        "1": "USE"
+      },
+      "votes": {
+        "1": "DOWN"
+      },
+      "times_ms": [
+        1837,
+        1049
+      ],
+      "oversized": false
+    },
+    {
+      "id": "22883",
+      "agency": "Sound Transit (ST Live archive)",
+      "station": "Northgate",
+      "url": "https://stlive.net/alert/22883",
+      "cohort": "development",
+      "sha256": "7a9a07354544ce505eaaee7ce6b55171177a27438cb1d9ea6db53575f2942960",
+      "normalized": "f7494b96a563b30741e55af1c27aef5f90a79ed4c5fa6afbd7bb7e411b4d6521",
+      "template": "9a43af54ce53214b8d0c12d5dbe86bcf54ac98bd1ae2a821bebf4d61b761d2e0",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {},
+      "evidence": {},
+      "desk": [],
+      "prior": {},
+      "votes": {},
+      "times_ms": [
+        0,
+        0
+      ],
+      "oversized": false
+    },
+    {
+      "id": "22983",
+      "agency": "Sound Transit (ST Live archive)",
+      "station": "Westlake",
+      "url": "https://stlive.net/alert/22983",
+      "cohort": "development",
+      "sha256": "87fa6487949de20add56c139fd683ba1a6ea78a9b02348ecb4e8e8967409a5e5",
+      "normalized": "373ba2e1abc728c187cc78873c7af2c4692b8afaed4ce2066c4ed4da322535c6",
+      "template": "75fae7dd0715c97d6f4bb37e04b9e018bb6a9b09d21f917acc6d6b51cc663024",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {},
+      "evidence": {},
+      "desk": [],
+      "prior": {},
+      "votes": {},
+      "times_ms": [
+        0,
+        0
+      ],
+      "oversized": false
+    },
+    {
+      "id": "23150",
+      "agency": "Sound Transit (ST Live archive)",
+      "station": "SeaTac/Airport",
+      "url": "https://stlive.net/alert/23150",
+      "cohort": "development",
+      "sha256": "305b47ac254e31a839bc17e4f2727b313844ca4e0444037f7e1585a7249211f3",
+      "normalized": "29cbc03eb5c0f1bf66236165f8aae8c3931f90eb4042cce081b846071ce5f8e2",
+      "template": "353f3d859458cac8e537e1f40fa337319c9a9ea783161c892488a2f5c96ef123",
+      "expected": [],
+      "baseline": [],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {},
+      "evidence": {},
+      "desk": [],
+      "prior": {},
+      "votes": {},
+      "times_ms": [
+        0,
+        0
+      ],
+      "oversized": false
+    },
+    {
+      "id": "23191",
+      "agency": "Sound Transit (ST Live archive)",
+      "station": "Shoreline North",
+      "url": "https://stlive.net/alert/23191",
+      "cohort": "development",
+      "sha256": "532f0e4e70037f27d832face1f4e428f101e0059a666a20ee1b121ff785809cb",
+      "normalized": "7c298a9aac70aeef31b200943285454ce50976485dbd2626fae9910beea3253e",
+      "template": "af6430b22e65c43cbd2c5161abfb2c506fbf8052ffda8ccfcef913e4a7a9b018",
+      "expected": [
+        "G1",
+        "G2"
+      ],
+      "baseline": [],
+      "model": [
+        "G1",
+        "G2"
+      ],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [
+        "G1",
+        "G2"
+      ],
+      "scores": {
+        "G1": 0.99122927,
+        "G2": 0.99122927
+      },
+      "evidence": {
+        "G1": [
+          1301,
+          1303
+        ],
+        "G2": [
+          1307,
+          1309
+        ]
+      },
+      "desk": [
+        "G1",
+        "G2"
+      ],
+      "prior": {
+        "G1": "OTHER",
+        "G2": "OTHER"
+      },
+      "votes": {
+        "G1": "USE",
+        "G2": "USE"
+      },
+      "times_ms": [
+        8122,
+        2470
+      ],
+      "oversized": false
+    },
+    {
+      "id": "23224",
+      "agency": "Sound Transit (ST Live archive)",
+      "station": "SeaTac/Airport",
+      "url": "https://stlive.net/alert/23224",
+      "cohort": "development",
+      "sha256": "a01ba43e8a2d660ffaada76b06be4e8e84fb88b023dc796cef7903b52cf607b4",
+      "normalized": "82347bf9c902321f98a0e4bfe00cc781c26a0f04f122672f08501dded5e011d8",
+      "template": "095545fd97d4869005a990f4872ddf35a6d817171c0b8c2be8d828c80b596c8e",
+      "expected": [],
+      "baseline": [
+        "3"
+      ],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {
+        "3": 0.00107699
+      },
+      "evidence": {
+        "3": [
+          17,
+          18
+        ]
+      },
+      "desk": [],
+      "prior": {
+        "3": "USE"
+      },
+      "votes": {
+        "3": "DOWN"
+      },
+      "times_ms": [
+        1281,
+        1184
+      ],
+      "oversized": false
+    },
+    {
+      "id": "23279",
+      "agency": "Sound Transit (ST Live archive)",
+      "station": "Shoreline North",
+      "url": "https://stlive.net/alert/23279",
+      "cohort": "development",
+      "sha256": "cf61fdec0da76da2b1efe1de107458c5ef61b83524ffd2362a79097e1c47dc0c",
+      "normalized": "dc5c07f7a44f53963b20dd3902bb90533ba863ce76d6335e8e63bb92cfacc737",
+      "template": "95006e2b848585c5d953009ae10091ffb681fa38a29f4ff6cd2ccc4af17451b0",
+      "expected": [],
+      "baseline": [
+        "3"
+      ],
+      "model": [],
+      "failure": false,
+      "baseline_failure": false,
+      "trained": [],
+      "scores": {
+        "2": 0.0716247,
+        "3": 0.0716247
+      },
+      "evidence": {
+        "2": [
+          36,
+          37
+        ],
+        "3": [
+          40,
+          41
+        ]
+      },
+      "desk": [],
+      "prior": {
+        "2": "OTHER",
+        "3": "USE"
+      },
+      "votes": {
+        "2": "OTHER",
+        "3": "OTHER"
+      },
+      "times_ms": [
+        1551,
+        1919
+      ],
+      "oversized": false
+    }
+  ],
+  "inputs": {},
+  "development_digests": [
+    "244bbe1d8b48ad288de3a2eee55b0275045307a6bfdee4346220626a198cc253",
+    "913b440214700d1b19c3f12544063baea31a56dcc6df7473b5d5132d714d480c"
+  ]
+}
