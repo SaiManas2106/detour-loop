@@ -22,6 +22,59 @@ const assert=require('node:assert/strict');
  const loaded=()=>p.waitForSelector('#workspace[aria-busy=false]');
  await loaded();
  async function shot(key){await p.screenshot({path:path.join(dir,key+'.png'),fullPage:true})}
+ async function tryStationReplay(){
+   assert.equal(await p.locator('#wideSplit').inputValue(),'test');
+   assert.equal(await p.locator('#wideStation option').count(),5);
+   assert.equal(await p.locator('#wideQuery option').count(),8);
+   assert.equal(await p.locator('#wideComparison').isVisible(),false);
+   assert.equal(await p.locator('.wideTotals>div').count(),3);
+   assert.match(await p.locator('#wideScores').innerText(),/\/ 35 found/);
+   const first=await p.locator('#wideQuery').inputValue();
+   await p.locator('#wideReveal').press('Enter');
+   assert.equal(await p.locator('#wideComparison').isVisible(),true);
+   assert.equal(await p.locator('#wideReveal').getAttribute('aria-expanded'),'true');
+   await p.locator('#wideRanks summary').click();
+   assert.equal(await p.locator('#wideRanks li:visible').count(),12);
+   await p.locator('#widePrev').click();
+   assert.notEqual(await p.locator('#wideQuery').inputValue(),first);
+   assert.equal(await p.locator('#wideComparison').isVisible(),false);
+   assert.equal(await p.locator('#wideRanks li:visible').count(),0);
+   await p.locator('#wideNext').click();
+   assert.equal(await p.locator('#wideQuery').inputValue(),first);
+   if(await p.locator('#wideError').isVisible()){
+     await p.locator('#wideError').click();
+     assert.equal(await p.locator('.wideVerdict.reviewDiff').isVisible(),true);
+     assert.match(await p.locator('#wideComparison').innerText(),/Missed in new filter|Extra in new filter/);
+   }
+   await p.selectOption('#wideSplit','dev');
+   assert.equal(await p.locator('#wideStation option').count(),4);
+   assert.match(await p.locator('#wideScores').innerText(),/\/ 28 found/);
+   assert.equal(await p.locator('#wideComparison').isVisible(),false);
+   // Visit all 72 recorded questions without copying their content into the test.
+   const checked=await p.evaluate(()=>{
+     const ids=new Set();
+     const change=(select,value)=>{select.value=value;select.dispatchEvent(new Event('change'))};
+     for(const key of ['dev','test']){
+       change($('#wideSplit'),key);
+       for(const station of $('#wideStation').options){
+         change($('#wideStation'),station.value);
+         for(const query of $('#wideQuery').options){
+           change($('#wideQuery'),query.value);
+           if(!$('#wideComparison').hidden||$('#wideRanks').open)throw Error('Stale comparison');
+           $('#wideReveal').click();
+           $('#wideRanks').open=true;
+           if(!$('.wideVerdict')||document.querySelectorAll('#wideRanks li').length!==12)throw Error('Incomplete replay');
+           if(document.documentElement.scrollWidth>window.innerWidth)throw Error('Search overflow');
+           ids.add(query.value);
+         }
+       }
+     }
+     return ids.size;
+   });
+   assert.equal(checked,72);
+   await p.locator('#earlierSearch').click();
+   assert.equal(await p.locator('#searchCases').evaluate(el=>el===document.activeElement),true);
+ }
  async function tryLab(mobile=false){
    await p.locator('#labTab').click();
    await p.waitForSelector('#labForms .labRow');
@@ -152,6 +205,7 @@ const assert=require('node:assert/strict');
    await p.locator('#reportTab').click();
    await p.locator('#searchStudy>summary').click();
    await p.waitForSelector('#searchCases');
+   await tryStationReplay();
    assert.equal(await p.locator('#searchCases option').count(),145);
    await p.selectOption('#searchCases','0');
    assert.match(await p.locator('#searchProof').innerText(),/No supported answer/);

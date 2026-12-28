@@ -312,6 +312,7 @@ function evidenceView(studies){
     <p>We found all 20 recommendations and added one false flag. The earlier reader missed nine. Most recommendations came from one station.</p></div>
    <div class="pair"><div><b>${(latest.precision*100).toFixed(2)}%</b>Precision</div><div><b>${percent(latest.recall)}</b>Recall</div></div>
   </article>
+  ${studies.wide?.length?searchStudyView(studies):''}
   <details class="study" id="guideStudy">
    <summary>Station guide · Can two similar lift IDs hide a conflict?</summary>
    <div class="studyBody">
@@ -394,7 +395,11 @@ function studyView(d){
   <p>The initial agent kept two expired references. After correction it matched all 42 pairs on a rerun. On 32 new pairs from 2023 it missed one instruction found only in a heading. The current version reads that heading when the description is empty.</p>
   <div class="examples"><button class="plain" data-example="Y25-09">Inspect an expired notice →</button><button class="plain" data-example="Y23-24">Inspect a heading-only case →</button></div>
   </div></details>
-  <details class="study" id="searchStudy"><summary>Pinecone search · Inspect 145 recorded questions</summary><div class="studyBody">
+  ${d.wide?.length?'':searchStudyView(d)}`;
+}
+function searchStudyView(d){
+  return `<details class="study" id="searchStudy"><summary>Pinecone search · ${d.wide?.length?'Try '+d.wide.length+' questions at new stations':'Inspect 145 recorded questions'}</summary><div class="studyBody">
+  ${d.wide?.length?stationReplay(d.wide)+'<h3>Earlier test · 145 recorded questions</h3>':''}
   <p>For the last 25 questions, the private Sprite searched 22 sample draft lines. Raw top two found 22 of 28 relevant lines with 28 extras. Filtering found 19 with five extras. Every original result stays visible for review.</p>
   <p><strong>Current replay on known questions.</strong> The suggestions below include later fixes. All 145 questions are synthetic. A suggestion can help an editor find a sentence. It cannot confirm service status.</p>
   <div id="searchBox" class="statbox"><label class="picker"><span class="upper">Recorded Pinecone query</span><select id="searchCases"></select></label><div id="searchProof"></div></div></div></details>`;
@@ -402,6 +407,7 @@ function studyView(d){
 function enableStudies(d){
   const select=$('#searchCases');
   if(!select)return;
+  if(d.wide?.length)enableStationReplay(d.wide);
   document.querySelectorAll('[data-example]').forEach(button=>button.onclick=()=>openLab(null,button.dataset.example));
   const tests=d.lookups;
   select.innerHTML=tests.map(({question:q},i)=>option(i,cases[q.station].name+' · '+q.query)).join('');
@@ -421,4 +427,130 @@ function enableStudies(d){
         </article></div>`;
   };
   select.onchange=show;show();
+}
+
+// Replay saved ranks in isolation. Labels only score the recorded suggestions.
+function stationReplay(rows){
+  const groups=['test','dev'].map(key=>{
+    const group=rows.filter(q=>q.split===key);
+    const title=key==='test'?'Held out':'Development';
+    return group.length?option(key,title+' · '+group.length+' questions'):'';
+  });
+  return `<section id="wideSearch" aria-label="Search at new stations">
+    <div class="wideHeader"><h3>Which lines would you check?</h3>
+      <label class="picker"><span class="upper">Test group</span><select id="wideSplit">${groups.join('')}</select></label>
+    </div>
+    <p>Each question searches 12 fictional drafts at one station. Both filters use the same recorded Pinecone results. Suggestions never change a hold. <button class="link" id="earlierSearch">Jump to the earlier 145 questions ↓</button></p>
+    <div id="wideScores"></div>
+    <div class="widePick">
+      <label class="picker"><span class="upper">Station</span><select id="wideStation"></select></label>
+      <label class="picker"><span class="upper">Question</span><select id="wideQuery"></select></label>
+      <div class="steps"><button id="widePrev" aria-label="Previous question">←</button><button id="wideNext" aria-label="Next question">→</button></div>
+    </div>
+    <div class="wideCase">
+      <div id="widePrompt" aria-live="polite" aria-atomic="true"></div>
+      <div class="row">
+        <button id="wideReveal" class="plain" aria-expanded="false" aria-controls="wideComparison">Compare with labels</button>
+        <button id="wideError" class="link">Find a miss or extra →</button>
+      </div>
+      <div id="wideComparison" hidden></div>
+      <details id="wideRanks"><summary class="more">All 12 lines in Pinecone order</summary><ol></ol></details>
+    </div>
+  </section>`;
+}
+function enableStationReplay(rows){
+  const split=$('#wideSplit'),place=$('#wideStation'),picker=$('#wideQuery');
+  const reveal=$('#wideReveal'),comparison=$('#wideComparison'),ranks=$('#wideRanks');
+  const raw=q=>q.docs.slice(0,2).map(doc=>doc.id);
+  const methods=[['Raw top two',raw],['Previous filter',q=>q.previous],['New filter',q=>q.selected]];
+  const difference=(left,right)=>left.filter(id=>!right.includes(id));
+  const missed=q=>difference(q.expected,q.selected);
+  const extra=q=>difference(q.selected,q.expected);
+  const differs=q=>missed(q).length||extra(q).length;
+  const percent=(n,total)=>total?(100*n/total).toFixed(1)+'%':'—';
+  let group,active;
+  function showScores(){
+    const total=group.reduce((sum,q)=>sum+q.expected.length,0);
+    const controls=group.filter(q=>!q.expected.length);
+    const metrics=methods.map(([name,ids])=>{
+      const proposed=group.flatMap(ids).length;
+      const found=group.reduce((sum,q)=>sum+ids(q).filter(id=>q.expected.includes(id)).length,0);
+      const falseAlarms=controls.filter(q=>ids(q).length).length;
+      return `<div><span class="upper">${name}</span>
+        <strong>${found} / ${total} found</strong>
+        <span>${proposed-found} extra · ${total-found} missed</span>
+        <span>Precision ${percent(found,proposed)} · Recall ${percent(found,total)}</span>
+        <span>False leads on ${falseAlarms} / ${controls.length} unsupported queries</span>
+      </div>`;
+    });
+    const origin=split.value==='test'?'We froze the new filter before opening these stations.':'These stations helped us develop the new filter.';
+    $('#wideScores').innerHTML=`<div class="wideTotals">${metrics.join('')}</div>
+      <p class="mini">${origin} Scores use AI labels. Unsupported questions have no relevant line.</p>`;
+  }
+  function showQuestion(q){
+    if(q.station!==active?.station){
+      place.value=q.station;
+      const local=group.filter(row=>row.station===q.station);
+      picker.innerHTML=local.map((row,i)=>option(row.id,(i+1)+' · '+row.query)).join('');
+    }
+    active=q;
+    picker.value=q.id;
+    const suggestions=q.selected.map((id,i)=>`<li><b>${esc(id)}</b> ${esc(q.docs.find(doc=>doc.id===id).text)}
+      ${q.evidence[i]?.length?`<small>Shared concepts · ${esc(q.evidence[i].join(', '))}</small>`:''}</li>`);
+    $('#widePrompt').innerHTML=`<div class="upper">Question ${group.indexOf(q)+1} of ${group.length} · ${esc(q.id)}</div>
+      <h4>${esc(q.query)}</h4><div class="upper">New filter · ${suggestions.length} suggested</div>
+      ${suggestions.length?`<ul>${suggestions.join('')}</ul>`:'<p>No suggestion. Inspect the original ranking below.</p>'}`;
+    comparison.hidden=true;
+    comparison.innerHTML='';
+    reveal.textContent='Compare with labels';
+    reveal.setAttribute('aria-expanded','false');
+    ranks.open=false;
+    ranks.querySelector('ol').innerHTML=q.docs.map(doc=>`<li><b>${esc(doc.id)}</b> ${esc(doc.text)}</li>`).join('');
+  }
+  reveal.onclick=()=>{
+    const q=active,open=comparison.hidden;
+    reveal.setAttribute('aria-expanded',String(open));
+    reveal.textContent=open?'Hide comparison':'Compare with labels';
+    comparison.hidden=!open;
+    if(!open)return;
+    const omissions=missed(q),extras=extra(q);
+    const result=differs(q)?omissions.length+' missed · '+extras.length+' extra':'Exact match';
+    const labels=q.expected.length?'Relevant lines · '+q.expected.join(', '):'No supported answer';
+    const compared=q.docs.map((doc,i)=>{
+      const tags=methods.filter(([,ids])=>ids(q).includes(doc.id)).map(([name])=>name);
+      const issue=omissions.includes(doc.id)?'Missed':extras.includes(doc.id)?'Extra':'';
+      if(!tags.length&&!issue)return '';
+      return `<li><b>${esc(doc.id)}</b> ${esc(doc.text)}
+        <small>Rank ${i+1} · ${q.expected.includes(doc.id)?'Relevant':'Outside label'}
+          ${issue?`<span class="reviewDiff">${issue} in new filter</span>`:''}
+          ${tags.map(tag=>`<span>${tag}</span>`).join('')}</small></li>`;
+    });
+    comparison.innerHTML=`<div class="wideVerdict ${differs(q)?'reviewDiff':''}">
+      <strong>New filter · ${result}</strong><div>${esc(labels)}</div></div>
+      ${q.reason?`<p class="mini">${esc(q.reason)}</p>`:''}
+      ${q.previous.length?'':'<p class="mini">The previous filter suggested no lines.</p>'}
+      <ul>${compared.join('')}</ul>`;
+  };
+  function loadGroup(){
+    group=rows.filter(q=>q.split===split.value);
+    const stations=unique(group.map(q=>q.station));
+    place.innerHTML=stations.map(key=>option(key,key.charAt(0).toUpperCase()+key.slice(1))).join('');
+    $('#wideError').hidden=!group.some(differs);
+    showScores();
+    showQuestion(group[0]);
+  }
+  const step=n=>group[(group.indexOf(active)+n+group.length)%group.length];
+  $('#earlierSearch').onclick=()=>$('#searchCases').focus();
+  $('#widePrev').onclick=()=>showQuestion(step(-1));
+  $('#wideNext').onclick=()=>showQuestion(step(1));
+  $('#wideError').onclick=()=>{
+    for(let i=1;i<=group.length;i++){
+      const q=step(i);
+      if(differs(q)){showQuestion(q);reveal.click();break}
+    }
+  };
+  split.onchange=loadGroup;
+  place.onchange=()=>showQuestion(group.find(q=>q.station===place.value));
+  picker.onchange=()=>showQuestion(group.find(q=>q.id===picker.value));
+  loadGroup();
 }

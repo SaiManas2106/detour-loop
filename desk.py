@@ -24,8 +24,31 @@ STUDIES=('results','incidence','retrieval','live','bm25','south-station','new_sa
          'transfer','transfer-retest','confirmation','confirmation-results',
          'editor-queries','editor-challenge','search-transfer','search-challenge','bulletins')
 
+def recorded_station_search():
+    """Join saved predictions with reference keys only for the offline UI."""
+    rows = []
+    for split in ("test", "dev"):
+        name = f"wide-{split}"
+        inputs = read(name + ".json")
+        docs = {d["id"]: d for d in inputs["docs"]}
+        ranks = read(name + "-hits.json")["hits"]
+        scores = read(name + "-scores.json")["results"]
+        for q, score in zip(inputs["questions"], scores, strict=True):
+            if (q["id"] != score["id"] or q["station"] != score["station"]
+                    or q["expected"] != score["expected"]):
+                raise ValueError("Mismatched search case")
+            pool = [docs[h["id"]] for h in ranks[q["id"]]]
+            if len({d["id"] for d in pool if d["station"] == q["station"]}) != 12:
+                raise ValueError("Incomplete station ranking")
+            rows.append(dict(**q, docs=pool, split=split, previous=score["previous"],
+                             selected=score["selected"], evidence=score["evidence"]))
+    return rows
+
+
 def public_studies():
     studies={k:read(k+'.json') for k in STUDIES if (DATA/(k+'.json')).is_file()}
+    if (DATA/'wide-test-scores.json').is_file():
+        studies['wide'] = recorded_station_search()
     if (DATA/'lookup-final.json').is_file():
         from draft_match import select
         docs={d['id']:d for d in DRAFTS}
