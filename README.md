@@ -1,14 +1,57 @@
 # Detour Loop
 
-An editor preparing an accessibility bulletin sees two outage notices. Each directs readers to the elevator the other lists as unavailable. Which sentence needs to be held? What should happen when the notices change?
+**Would you publish a detour that sends someone back to the broken elevator?**
 
-Detour Loop is a single-editor review agent. It checks active English elevator instructions against other notices, brings affected draft text back for review and shows the evidence behind each decision. A later source revision can suggest wording for a human to approve. The agent has no publishing action.
+At Maverick station in Boston, an outage notice for elevator 965 directed readers to 966. The notice for 966 pointed back to 965. A transit bulletin editor following either notice in isolation could copy that loop into the next bulletin.
 
-**Historical analysis only.** Data provided by **MassDOT** through [MBTA LAMP](https://performancedata.mbta.com/). Independent project. No agency endorsement, travel guidance, physical access or service guarantee. See the [data agreement](https://cdn.mbta.com/sites/default/files/2023-08/mbta-massdot-develop-license-agreement.pdf).
+Detour Loop is a personal review agent for that editor. It follows the instructions across active notices, finds the draft sentences that need attention and reopens the decision when the wording or timing changes. Only the editor can publish.
 
-[See the review desk](docs/review-desk.png) · [Read the 59-second walkthrough](docs/walkthrough.md) · [Inspect first-run results](docs/agency-evaluation.md) · [Verify the private integration](docs/verification.md)
+[View the desk](docs/review-desk.png) · [Read the 76-second tour](docs/walkthrough.md) · [Compare the shortlist](docs/impact.md) · [Verify the Sprite run](docs/verification.md) · [See the development history](docs/progress.md)
 
-[Follow the development milestones and commit history](docs/progress.md) · [Read the prespecified test plan](docs/precision-plan.md) · [Run a private human review](docs/human-review.md)
+## Try the decision in one minute
+
+Run `python -B tools/replay.py` with Python 3.11+ and open `artifacts/Detour-Loop.html`. The interactive replay runs offline without credentials.
+
+1. **Review desk.** Open the two Maverick sources at 05:05. Hold two specific instructions, check an ambiguous third line and leave the fare information alone. Advance to 08:00 and then 10:15. An estimate expiring proves nothing about service. Only the later update supplies shuttle wording.
+2. **Impact.** Switch from **Revised shortlist** to **Original top two**. See the overlooked courtyard sentence. Change the station to Assembly or count only explicit directions and watch the results change.
+3. **Test notices.** Change “use” to “do not use” to break a loop. Open **Inspect one notice with the local AI** for five saved examples. Run `python app.py` locally to check fresh text on your computer.
+
+![Two archived directions pointing back to each other, with two draft holds and a separate wording check](docs/review-desk.png)
+
+## What changes for the editor?
+
+| Question | Observed result | Where it applies |
+|---|---|---|
+| Which lines appear first? | [12 of 22 shown](docs/impact.md), including two ambiguous lines displaced by search ranking | Five known fictional drafts. A simple local rule tied this result. All lines remain inspectable. |
+| Does timing reduce false alarms? | [15 extra flags fell to zero](docs/confirm-results.md), with 24/25 relevant links found | 32 selected historical pairs. Time-aware number matching tied the first review. |
+| Can repeated checks run faster? | [119.86 s to 4.76 s](data/workload.json) median engine time, identical output at 8,664 hourly observations | Six paired laptop runs on repeated archived wording. Human review time remains unmeasured. |
+
+[Inspect the workload comparison](docs/impact.png) · [Read the limitations](docs/impact.md) · [Test with a volunteer](docs/editor-trial.md)
+
+## Where the agent runs
+
+```mermaid
+flowchart LR
+  A[Archived notices] --> B
+  subgraph S[Private Fly Sprite]
+    B[Select visible versions] --> C[Check directions and time]
+    C --> D[Versioned editorial review]
+    B --> E[Search active headings]
+    D <--> F[(SQLite)]
+  end
+  E --> G[Sprites connector] --> H[Pinecone]
+  H -->|Draft ranks| D
+  D --> I[Editor checks the evidence]
+```
+
+[Recorded private execution](data/sprite-trace.json) covered 20 observations, 11 searches through the Pinecone connector, three reused rankings and six observations without an eligible query. The read-only replay separates recorded decisions from later local review suggestions. A rank alone can never create a hold. [Private configuration](docs/connector.md) · [Implementation](#implementation)
+
+**Historical editorial review only.** Data provided by **MassDOT** through [MBTA LAMP](https://performancedata.mbta.com/). Independent project. No agency endorsement, travel guidance, physical access or service guarantee. See the [data agreement](https://cdn.mbta.com/sites/default/files/2023-08/mbta-massdot-develop-license-agreement.pdf).
+
+## Further experiments
+
+<details>
+<summary>Open the evidence by study, including unsuccessful tests and corrections</summary>
 
 ## Try one edit that changes the decision
 
@@ -70,6 +113,8 @@ Open **Review detected IDs** and select both links to recreate the previous erro
 
 [See the recreated false alarm](docs/correction.png) · [See first results and limitations](docs/evidence.png)
 
+</details>
+
 ## Test usefulness with a reviewer
 
 Start with `artifacts/Blind-whole.html` for a 57-notice pilot, or use `artifacts/Blind-review.html` for 215 advisories. Both work offline with progress exports and no predictions. The [review guide](docs/human-review.md) explains how to score a solo pilot or collect two independent readings and resolve disagreements before scoring both versions. Keep individual responses private.
@@ -129,10 +174,11 @@ python -B tools/verify.py
 
 The evaluators check the frozen language studies and real-notice results and refit the forecast from grouped counts. To score a local snapshot with the experimental model see [the forecast instructions](docs/forecast.md). Tests mock the external gateway. The DuckDB-specific check skips when that optional package is unavailable. For browser tests, install Playwright for Node and Chromium, then run `node tools/browser.cjs`. Set `CHROME_PATH` to an installed Chrome executable if needed. The test starts its own loopback server and temporary SQLite database.
 
-To render a 59-second captioned walkthrough, run `node tools/film.cjs` with the same browser prerequisites and FFmpeg on the path or Python's `imageio-ffmpeg` package. This writes `artifacts/Detour-Loop.mp4`. The film uses the local desk and labels the private test results separately.
+To render a 76-second captioned walkthrough, run `node tools/film.cjs` with the same browser prerequisites and FFmpeg on the path or Python's `imageio-ffmpeg` package. This writes `artifacts/Detour-Loop.mp4`. The film uses the local desk and labels the private test results separately.
 
 ## Implementation
 
+- [Standalone reader](notice_reader.py) scores individual mentions and checks for explicit prohibitions. Try `python -B tools/read_outage.py --model notice` with one passage on standard input. The advisory panel and the versioned desk serve separate purposes.
 - [Engine](engine.py) selects time-visible revisions, identifies directed references and keeps possible overlaps separate. It detects cycles involving multiple lifts. It cannot infer arbitrary routes or distinguish every wording of a negation.
 - [Browser checker](web/inspect.js) runs independently of the server on up to six edited notices. Its synthetic time windows represent editor-selected states. [Node checks](tools/check_lab.cjs) compare it against the three archived test sets. Both use the [same grammar](data/language.json). They agreed on the extracted IDs, purpose and original evidence spans across 553 language examples after accounting for UTF-16 offsets. Agreement does not validate accuracy.
 - [Desk](desk.py) maintains reviews, version-specific acknowledgments and search evidence. [Gateway adapter](pinecone_gateway.py) ranks example sentences through the Fly Sprites 2 Pinecone connector. Search rank never establishes a closure. The query contains active public headings only. Example drafts are versioned separately from source notices.

@@ -108,3 +108,9 @@ The first 26 commits were created locally. Before the first public push, GitHub 
 | `d284132` | [`2720629`](https://github.com/SaiManas2106/detour-loop/commit/2720629ff18686a4f66c597733484e88c718246f) |
 | `18978eb` | [`98a6f88`](https://github.com/SaiManas2106/detour-loop/commit/98a6f88da09f8f64e10357e433f665aa5cb1ad28) |
 | `5b5a165` | [`e9e2389`](https://github.com/SaiManas2106/detour-loop/commit/e9e2389a0a8291d571e4c7c5f75e8ec8a13ad41f) |
+
+## From a ranked list to an editorial decision
+
+A second notice pushed a relevant draft sentence down to third place at each of two stations. The [original measurements](retrieval.md) are preserved. [Eight comparable policies](impact.md) show how the extra review question changes when ambiguous lines count. The [revised shortlist](https://github.com/SaiManas2106/detour-loop/commit/ae4a245) recovers both examples. A simple digit-free lift rule tied it. The [interactive desk](https://github.com/SaiManas2106/detour-loop/commit/4d8cdba) lets readers inspect each sentence and reconsider the labels.
+
+The [warning check](https://github.com/SaiManas2106/detour-loop/commit/344ee79) separates direct prohibitions from suggestions under a detour heading. The [bounded cache](https://github.com/SaiManas2106/detour-loop/commit/12e19e5) reuses the text reading and recomputes all time checks. [Six paired runs](../data/workload.json) compared all 8,664 hourly outputs. These improvements were tested locally.

@@ -128,13 +128,13 @@ async function film(){
     const shot=async(duration,label,title,text,visual,tag,repeat=false)=>{
       if(!repeat)scene++;
       const n=scene, num=String(n).padStart(2,'0');
-      const kind=searchFilm?(n===4?'Offline word search':'Pinecone replay'):n<8?'Local desk replay':n<10?'Local simulation':n===10?'Private Sprite run':n===11?'Retrospective study':'Local replay after fix';
+      const kind=searchFilm?(n===4?'Offline word search':'Pinecone replay'):n<8?'Local desk replay':n<10?'Local simulation':n===10?'Private Sprite run':n===11?'Retrospective study':n===12?'Local replay after fix':n===13?'Draft comparison':'Laptop benchmark';
       await card.setContent(`<!doctype html><meta charset="utf-8"><style>${style}</style>
         <header><div class="logo"><img src="data:image/svg+xml;base64,${mark}">Detour Loop</div>
-        <div class="meta">${kind}<b>${num} / ${searchFilm?"04":"12"}</b></div></header>
+        <div class="meta">${kind}<b>${num} / ${searchFilm?"04":"14"}</b></div></header>
         <div class="row"><div class="story"><div class="label">${label}</div><h1>${n===1?title.replace('. ','.<br>'):title}</h1><p>${text}</p></div>
         <div class="stage">${visual}<div class="tag">${tag.replace(/data\/[-\w]+\.json/,'<code>$&</code>')}</div></div></div>
-        <footer><span><strong>${searchFilm||n===8||n===9?'Invented example':'Historical review only'}</strong> &nbsp;·&nbsp; No live travel guidance</span><span>${searchFilm?'Search study · <strong>117 questions</strong> · AI labels':'Archive data provided by <strong>MassDOT</strong> via MBTA LAMP'}</span></footer>`);
+        <footer><span><strong>${searchFilm||n===8||n===9||n===13?'Invented example':'Historical review only'}</strong> &nbsp;·&nbsp; No live travel guidance</span><span>${searchFilm?'Search study · <strong>117 questions</strong> · AI labels':'Archive data provided by <strong>MassDOT</strong> via MBTA LAMP'}</span></footer>`);
       await card.evaluate(()=>Promise.all(Array.from(document.images,img=>img.decode())));
       assert.ok(await card.evaluate(()=>['.story','.stage','.stage img','footer'].every(s=>
         [...document.querySelectorAll(s)].every(el=>{
@@ -259,12 +259,30 @@ async function film(){
     await desk.locator('#suppressed summary').click();
     assert.match(await desk.innerText('#suppressed'),/756 → 757/);
     await closing(await clip('#suppressed','#suppressed',true),'Test notices · Review detected IDs',true);
-    assert.equal(scene,12);
+    await desk.locator('#impactTab').click();
+    await desk.waitForSelector('#queueMethod');
+    await desk.selectOption('#queueStation','maverick');
+    await desk.selectOption('#queueMethod','previous');
+    assert.match(await desk.innerText('#queueLines .miss'),/courtyard lift/);
+    await shot(5,'Pinecone · recorded ranks','The courtyard lift slipped to third.',
+      'The first two search results were already flagged. Two unnumbered descriptions dropped out of the review list.',
+      await clip('.iChart'),'Five sample drafts · original policy');
+    await desk.selectOption('#queueMethod','revised');
+    assert.match(await desk.innerText('#queueSummary'),/12 of 12/);
+    await shot(6,'Revised shortlist','Keep the question visible.',
+      'One extra check per affected draft recovered both lines. A simple local rule tied this result.',
+      await clip('.iChart'),'Known sample · no human time estimate',true);
+    const efficiency='.iCards article:nth-child(2)';
+    assert.match(await desk.innerText(efficiency),/8,664/);
+    await shot(6,'Hourly archive replay','Same decisions. Less work.',
+      'Reuse readings. Recheck timing. Try Impact and decide which uncertain lines you would keep.',
+      await clip(efficiency),'Engine time only · median of six runs');
+    assert.equal(scene,14);
     }
     assert.deepEqual(errors,[]);
   }finally{await browser.close()}
   const duration=records.reduce((a,r)=>a+r.duration,0);
-  assert.equal(duration,searchFilm?21:59);
+  assert.equal(duration,searchFilm?21:76);
   fs.writeFileSync(path.join(temp,'captions.json'),JSON.stringify(records,null,2));
   const sequence=records.map(r=>"file '"+r.file+"'\nduration "+r.duration).join('\n')+"\nfile '"+records.at(-1).file+"'\n";
   fs.writeFileSync(path.join(temp,'timing.txt'),sequence);

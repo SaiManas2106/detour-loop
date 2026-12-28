@@ -1,4 +1,4 @@
-# Detour Loop | 59-second walkthrough
+# Detour Loop | 76-second walkthrough
 
 This silent demonstration follows a bulletin editor using the local review desk. The notices are historical. The draft bulletin and three-lift test are invented. The search counts come from a recorded private Fly.io Sprite run.
 
@@ -77,6 +77,18 @@ The [original results](../data/confirmation-results.json) cover 32 selected pair
 The clue was in the heading. The fix finds lift 757. In Test notices, you can inspect and correct each detected reference.
 
 On a rerun of Y23-24, the heading of notice #516535 supplies the missing 756 → 757 reference. Timing remains unresolved. At 00:56 the editor opens **Review detected IDs** to inspect the two links.
+
+## 00:59 · Pinecone rankings · two sample drafts
+
+The two leading hits repeated lines the editor could already match. The unnumbered descriptions of the courtyard lift at Maverick and the paid lobby at Assembly fell from second to third place. The original shortlist surfaced ten of twelve lines labeled for review.
+
+## 01:04 · Revised shortlist
+
+Keep one unnumbered lift description in view when both leading results duplicate existing matches and the sources conflict. The revised list surfaces all twelve relevant lines from twenty-two invented sentences at five stations. A simple local rule ties this result. A suggestion asks a question. It cannot authorize a hold. Choose Impact to challenge three ambiguous labels.
+
+## 01:10 · Hourly archive replay
+
+Reusing the text reading while recomputing the time windows produced the same output at all 8,664 hourly checks. In six paired laptop runs, median engine time fell from 119.86 to 4.76 seconds. It took 619 fresh parses for 479,383 eligible readings. Editor time and cost savings remain unmeasured.
 
 ## Optional 21-second search walkthrough
 
