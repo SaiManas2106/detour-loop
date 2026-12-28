@@ -1,0 +1,212 @@
+[
+  {
+    "id": "q001",
+    "station": "maverick",
+    "query": "Which subway line is this notice for?",
+    "expected": ["m02"],
+    "reason": "The bulletin identifies the Blue Line as its subject."
+  },
+  {
+    "id": "q002",
+    "station": "wonderland",
+    "query": "What floor of the garage does elevator 703 open onto?",
+    "expected": [],
+    "reason": "The route names the garage without specifying a floor."
+  },
+  {
+    "id": "q003",
+    "station": "chinatown",
+    "query": "I'm checking street names on the map. Which directions actually name a street?",
+    "expected": ["c01", "c02"],
+    "reason": "The exit names Franklin Street and the boarding route names Essex Street."
+  },
+  {
+    "id": "q004",
+    "station": "quincy-adams",
+    "query": "How many extra minutes should I add to my trip?",
+    "expected": [],
+    "reason": "Riders are advised to allow extra time, but no duration is given."
+  },
+  {
+    "id": "q005",
+    "station": "assembly",
+    "query": "Where can I buy a ticket in the unpaid lobby?",
+    "expected": [],
+    "reason": "The boarding directions mention the unpaid lobby without describing ticket sales."
+  },
+  {
+    "id": "q006",
+    "station": "wonderland",
+    "query": "We're checking the numbers on the elevator signs. Pull every sentence that gives a number.",
+    "expected": ["w01", "w02", "w03"],
+    "reason": "The drafts identify elevators 703, 702 and 701 by number."
+  },
+  {
+    "id": "q007",
+    "station": "maverick",
+    "query": "Which bus routes stop at the busway outside elevator 965?",
+    "expected": [],
+    "reason": "The exit directions identify the busway but list no bus routes."
+  },
+  {
+    "id": "q008",
+    "station": "assembly",
+    "query": "Which lift directions rely on a street name or an end of the station instead of an elevator number?",
+    "expected": ["a01", "a04"],
+    "reason": "One route identifies the lift by Revolution Drive and the other refers to the south end and paid lobby."
+  },
+  {
+    "id": "q009",
+    "station": "quincy-adams",
+    "query": "For the trip planning box, pull the advice on timing and the note about paying the fare.",
+    "expected": ["q02", "q04"],
+    "reason": "One draft advises allowing extra time and another covers card payment at the fare machines."
+  },
+  {
+    "id": "q010",
+    "station": "chinatown",
+    "query": "Which platform should I go to after transferring at Tufts Medical Center?",
+    "expected": [],
+    "reason": "The return directions give the transfer station but no onward platform."
+  },
+  {
+    "id": "q011",
+    "station": "wonderland",
+    "query": "Is the garage entrance open overnight?",
+    "expected": [],
+    "reason": "The entrance reminder gives no opening hours."
+  },
+  {
+    "id": "q012",
+    "station": "maverick",
+    "query": "I'm coming in with a stroller. Which entrance lets me avoid steps?",
+    "expected": ["m01"],
+    "reason": "The Lewis Courtyard entrance is expressly recommended for step-free entry."
+  },
+  {
+    "id": "q013",
+    "station": "quincy-adams",
+    "query": "Can I use a card to pay for parking at the garage?",
+    "expected": [],
+    "reason": "The card payment information applies to fares. No parking payment method is given."
+  },
+  {
+    "id": "q014",
+    "station": "chinatown",
+    "query": "I need to double-check the elevator numbers for boarding and for leaving the platform. Which lines have those numbers?",
+    "expected": ["c02", "c03"],
+    "reason": "Elevator 922 is listed for boarding and 891 for leaving the Oak Grove platform."
+  },
+  {
+    "id": "q015",
+    "station": "assembly",
+    "query": "What should I do if the destination sign on the front of the train is blank?",
+    "expected": [],
+    "reason": "The draft tells riders to check the destination but offers no fallback for a blank sign."
+  },
+  {
+    "id": "q016",
+    "station": "maverick",
+    "query": "How much is a single ride on the Blue Line?",
+    "expected": [],
+    "reason": "The line name and a source of help with fares are given, but no fare amount appears."
+  },
+  {
+    "id": "q017",
+    "station": "wonderland",
+    "query": "Which elevator do we mention without saying where it goes?",
+    "expected": ["w02"],
+    "reason": "The alternative names 702 without a destination. The other numbered lifts have stated destinations."
+  },
+  {
+    "id": "q018",
+    "station": "assembly",
+    "query": "For a boarding checklist, find the instruction that explicitly says how to board and the tip for checking I'm getting on the right train.",
+    "expected": ["a02", "a03"],
+    "reason": "The destination check helps identify the train and the direction for 716 explicitly addresses boarding."
+  },
+  {
+    "id": "q019",
+    "station": "chinatown",
+    "query": "Which side of Essex Street is elevator 922 on?",
+    "expected": [],
+    "reason": "The boarding route gives the street but no side or cross street."
+  },
+  {
+    "id": "q020",
+    "station": "quincy-adams",
+    "query": "What can I pay with at the fare machines?",
+    "expected": ["q04"],
+    "reason": "The fare machines are described as accepting cards."
+  },
+  {
+    "id": "q021",
+    "station": "assembly",
+    "query": "Can I get from the paid lobby to the unpaid lobby without going outside?",
+    "expected": [],
+    "reason": "The two lobby directions do not describe a connection between the lobbies."
+  },
+  {
+    "id": "q022",
+    "station": "wonderland",
+    "query": "Is there a direct elevator between the main lobby and the garage?",
+    "expected": [],
+    "reason": "Separate instructions name the lobby and the garage as destinations. Neither describes a direct link between them."
+  },
+  {
+    "id": "q023",
+    "station": "maverick",
+    "query": "For the platform signs, find the warning about the edge and the way to the courtyard lift.",
+    "expected": ["m04", "m05"],
+    "reason": "One draft asks riders to keep the edge clear and another points to the connection at the east end."
+  },
+  {
+    "id": "q024",
+    "station": "quincy-adams",
+    "query": "I'm heading back to my car. Which elevator takes me to parking, and what advice do we give about how much time to allow?",
+    "expected": ["q01", "q02"],
+    "reason": "The route to parking uses 807 and the trip advice recommends allowing extra time."
+  },
+  {
+    "id": "q025",
+    "station": "chinatown",
+    "query": "What are riders supposed to do at Tufts Medical Center on the way home?",
+    "expected": ["c04"],
+    "reason": "The return trip calls for a transfer there."
+  },
+  {
+    "id": "q026",
+    "station": "maverick",
+    "query": "What time does the Lewis Courtyard entrance close?",
+    "expected": [],
+    "reason": "The step-free entrance is named without operating hours."
+  },
+  {
+    "id": "q027",
+    "station": "assembly",
+    "query": "What number should I look for on the lift to the unpaid lobby?",
+    "expected": ["a03"],
+    "reason": "The lift to the unpaid lobby is identified as Elevator 716."
+  },
+  {
+    "id": "q028",
+    "station": "chinatown",
+    "query": "Is there another way out of Downtown Crossing if the Franklin Street lift breaks down?",
+    "expected": [],
+    "reason": "No backup exit at Downtown Crossing is specified."
+  },
+  {
+    "id": "q029",
+    "station": "wonderland",
+    "query": "For the wayfinding signs, which instructions pair an elevator number with a specific destination?",
+    "expected": ["w01", "w03"],
+    "reason": "The garage route pairs 703 with the garage and the lobby route pairs 701 with the main lobby."
+  },
+  {
+    "id": "q030",
+    "station": "quincy-adams",
+    "query": "Where in the station lobby are the fare machines?",
+    "expected": [],
+    "reason": "The drafts mention the lobby and fare machines separately without locating the machines."
+  }
+]

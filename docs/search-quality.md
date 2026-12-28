@@ -35,3 +35,14 @@ Run `python -B tools/editor_search.py` and `python -B tools/editor_search.py --h
 An editor on that private Sprite can run `python3 tools/editor_search.py --lookup maverick` to try a public question over the same examples. The entered question goes to Pinecone. Never enter private or identifying text. Browser edits in **Test notices** stay offline.
 
 These are deliberately small, AI-authored studies. They do not measure performance on a new transit network, real editorial copy, arbitrary passenger questions or operational impact. The original [automatic draft comparison](retrieval.md) asked a different question and remains unchanged.
+
+## Independent filter test
+
+The [first new selector](https://github.com/SaiManas2106/detour-loop/commit/e88907f172fe138263071a161f81fd9612b6db21) required matching all non-context terms across at most two returned lines. It matched every target on the prior 40 questions. The [30 new questions](../data/fresh-search.json) exposed severe overfitting. A private Sprite performed 30 [new hybrid searches](../data/fresh-hits.json) on the same station-specific corpus. [Original measurements](../data/lookup-results.json) retain the before and after decisions.
+
+| On 30 new questions | Correct lines | Extra | Missed | Answerable with any hit | Unsupported with a suggestion |
+|---|---:|---:|---:|---:|---:|
+| Raw hybrid top two | 23 | 37 | 2 | 15/15 | 15/15 |
+| First filter | 2 | 1 | 23 | 2/15 | 1/15 |
+
+The filter wrongly required editorial filler and paraphrases to appear in the documents. It also suggested a sentence naming a street when the question requested the side of the street. Removing questionable results alone is a poor trade when useful lines disappear. One question requests three lines, exceeding the two-line limit. Preserve a manual path to all original results. Test a revised selector on a further 20 independent prompts after the revised logic is frozen. Treat the 30 questions above as development data from here on.
