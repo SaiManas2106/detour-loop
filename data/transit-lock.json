@@ -1,0 +1,102 @@
+{
+  "model_commit": "4cc2c7dbfe77ff8127fe701075713d7e7cab6a9a",
+  "files": {
+    "emea": {
+      "rows": "c0d5293d65e10d222d1d10e23a8bd6702d251acc036171b4e70bf2620a365ca4",
+      "blind": "bbe0ed29e4e48d48d169b7649d02830a0b6b0c593a1af3c65786a1ee852509d4",
+      "second": "490e85098a27cf0ef42d601d33c64c35bfa7ae4f35fb93ca216abb13e60e1d12",
+      "protocol": "b24d427a4e39cf4b3b54d1884a2074d04acca14215413affd5f0fbff3e21ba6a"
+    },
+    "east": {
+      "rows": "02d13f9e32d3ad8dfda7259e7d93abb50ad133a1b560c169873d74f38fabd9ca",
+      "blind": "8dbd3c23a30cbb615af20c0814da52d8566e369f69861f0ed479466cddccc7b0",
+      "second": "b3e9338563f40fd24e8b432cacb211bd57bc97e19b86582082239cd7b8e06280",
+      "protocol": "c5566d4643ef33c038efab29aeb46652127a7afa96b114d5c1ce440c85c7ec5d"
+    },
+    "west": {
+      "rows": "aa2bbb39ad4283059cd33d907e80847703940befd9f6f963b1799d1deac8aff9",
+      "blind": "994acf549ef3e2fab018fc74773df9b6618dc0a4c594ba775f862166934a8901",
+      "second": "241c202e5d665ec0f53ec30d5391f8ffeea8a8a3933f34df54a6f28404a9f2b4",
+      "protocol": "399bddbeb08dd81917dc015a00a59ff35c93c093960a44c7441cf0cce1a6e5d8"
+    },
+    "munich": {
+      "rows": "41422dc13d268ad551e2d6babc2de7a10800aa57abf080a70329861848177055",
+      "blind": "e40523827af207dcad0fc84b5802aec1ab5974ec339e9c23cb1ffb0e6e73dbd6",
+      "second": "8ff4f515a771fba970a3a318fd4098c10ae3d91927c0a652c50160ca1a694c20",
+      "protocol": "b611b3079c8e99abce389660a05ceaf92104067fbc446c73c1e6dae5609064a6"
+    }
+  },
+  "resolved": {},
+  "language": {
+    "munich": "de",
+    "emea": "fr",
+    "west": "en",
+    "east": "zh-Hant"
+  },
+  "development": [
+    "munich"
+  ],
+  "other": {
+    "emea15-014": "escalator",
+    "emea15-015": "escalator",
+    "emea15-016": "escalator",
+    "emea15-017": "escalator",
+    "emea15-018": "escalator",
+    "emea15-026": "escalator",
+    "emea15-027": "escalator",
+    "east15-001": "entrance",
+    "east15-002": "entrance"
+  },
+  "self_references": [
+    "emea15-001",
+    "emea15-002",
+    "emea15-011"
+  ],
+  "assets": {
+    "emea15-001": "211",
+    "emea15-002": "213",
+    "emea15-003": "243",
+    "emea15-004": "244",
+    "emea15-005": "244",
+    "emea15-006": "261",
+    "emea15-007": "442",
+    "emea15-008": "442",
+    "emea15-009": "842",
+    "emea15-010": "842",
+    "emea15-011": "844",
+    "emea15-012": "846",
+    "emea15-013": "846",
+    "emea15-014": "5101",
+    "emea15-015": "5102",
+    "emea15-016": "5201",
+    "emea15-017": "5202",
+    "emea15-018": "8205",
+    "emea15-019": "151",
+    "emea15-020": "212",
+    "emea15-021": "241",
+    "emea15-022": "242",
+    "emea15-023": "264",
+    "emea15-024": "832",
+    "emea15-025": "848",
+    "emea15-026": "5103",
+    "emea15-027": "5203"
+  },
+  "indexed": [
+    "emea15-005",
+    "emea15-006",
+    "emea15-007",
+    "emea15-008",
+    "emea15-009",
+    "emea15-010",
+    "emea15-011",
+    "emea15-012",
+    "emea15-013",
+    "emea15-014",
+    "emea15-015",
+    "emea15-016",
+    "emea15-017",
+    "emea15-026",
+    "emea15-027"
+  ],
+  "labels": "Extract explicit alternative lift IDs including printed self-references. Score all elevator outages, also excluding contradictory recommendations. Separate development material and non-elevator interruptions."
+}
