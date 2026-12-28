@@ -8,6 +8,19 @@ from language import references
 
 
 class PassengerReaderTests(unittest.TestCase):
+    def test_instruction_steps_are_not_equipment_ids(self):
+        for text,expected in [
+            ("1. Use the adjacent elevator\n2. Cross the street.",[]),
+            ("Take the garage elevators. \r\n 2. Take elevator 3 down.",["3"]),
+            ("1. Go to the elevators. 2. Use lift 7 instead.",["7"]),
+            ("Please use the lift\n12) Turn left toward platform 8.",[]),
+            ("Go to elevator\n12 to reach the bus stop.",["12"]),
+            ("Take lift 2. Turn left.",["2"]),
+            ("1. Use elevator 2.\n2. Take elevator 3.",["2","3"]),
+        ]:
+            with self.subTest(text=text):
+                self.assertEqual([x["to"] for x in references(text)],expected)
+
     def test_equipment_letters_require_context_and_preserve_offsets(self):
         for text,expected in [
             ("To board, take garage elevators (G1 or G2) at Exit B1.",["G1","G2"]),

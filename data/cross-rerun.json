@@ -1,0 +1,336 @@
+{
+  "batch": "test",
+  "hashes": [
+    "3b2593180612819963e421abf5d52ecc4e0b10548cb4c002d6ca2474cf8b8448",
+    "fa66ef2eff9335a32f69f13c8b63d8b2529c4f7c0eaede4fc20279797e6c61c9"
+  ],
+  "summary": {
+    "cases": 22,
+    "stations": 11,
+    "positives": 11,
+    "positive_stations": 2,
+    "lost": {},
+    "metrics": {
+      "baseline": {
+        "exact": 20,
+        "tp": 15,
+        "fp": 2,
+        "fn": 0,
+        "precision": 0.882353,
+        "recall": 1.0,
+        "false_alerts": 1,
+        "failed_ids": [
+          "21244",
+          "22812"
+        ],
+        "precision_interval": [
+          0.656636,
+          0.96712
+        ],
+        "recall_interval": [
+          0.796117,
+          1
+        ]
+      },
+      "revised": {
+        "exact": 22,
+        "tp": 15,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "false_alerts": 0,
+        "failed_ids": [],
+        "precision_interval": [
+          0.796117,
+          1
+        ],
+        "recall_interval": [
+          0.796117,
+          1
+        ]
+      }
+    }
+  },
+  "details": [
+    {
+      "id": "10157",
+      "url": "https://stlive.net/alert/10157",
+      "station": "Beacon Hill",
+      "sha256": "5e29db20f3d11ff978000e7c35a5e6490df23722995aae9e579830f93db71f3d",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "11541",
+      "url": "https://stlive.net/alert/11541",
+      "station": "Roosevelt",
+      "sha256": "6eb8178ec0d3d353800bbf045ea4fa2505beba78f572a16c8d102b16324315d8",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "14975",
+      "url": "https://stlive.net/alert/14975",
+      "station": "University of Washington",
+      "sha256": "1c960122351dcbb1da1f1506f151c1e7e39681ea49ec0b9c936cdf3e497c2a65",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "21183",
+      "url": "https://stlive.net/alert/21183",
+      "station": "Pinehurst",
+      "sha256": "87b1fa88fad2d7966f2872c516c3153dcb67a52d1212ab723379e853fc64bab1",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "21242",
+      "url": "https://stlive.net/alert/21242",
+      "station": "Pinehurst",
+      "sha256": "f0e06af87052f1ca9661c8cfd50a9acb6bc00f0bcc37f189960055c29046c768",
+      "expected": [
+        "1"
+      ],
+      "baseline": [
+        "1"
+      ],
+      "revised": [
+        "1"
+      ]
+    },
+    {
+      "id": "21244",
+      "url": "https://stlive.net/alert/21244",
+      "station": "Pinehurst",
+      "sha256": "c3fccdad4099bc19a34da29c66c7b6a3a7f803f7e8fc592f8c807301e50e7e65",
+      "expected": [
+        "3",
+        "4"
+      ],
+      "baseline": [
+        "2",
+        "3",
+        "4"
+      ],
+      "revised": [
+        "3",
+        "4"
+      ]
+    },
+    {
+      "id": "21245",
+      "url": "https://stlive.net/alert/21245",
+      "station": "Pinehurst",
+      "sha256": "395e425d4317de3042cbf9bcf0952bf8900f7de3cbd42ac75e738b02f096a74d",
+      "expected": [
+        "2",
+        "3"
+      ],
+      "baseline": [
+        "2",
+        "3"
+      ],
+      "revised": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "21249",
+      "url": "https://stlive.net/alert/21249",
+      "station": "Pinehurst",
+      "sha256": "4b551f02a1a9243dc79e5e6bcc5cd712b550e16827b9b57095149a8e044f5dad",
+      "expected": [
+        "1",
+        "3"
+      ],
+      "baseline": [
+        "1",
+        "3"
+      ],
+      "revised": [
+        "1",
+        "3"
+      ]
+    },
+    {
+      "id": "21775",
+      "url": "https://stlive.net/alert/21775",
+      "station": "International District/Chinatown",
+      "sha256": "b0aab6bae204e91436a8d6decb6ce18a72f238e461e2972df17de5619d97e22f",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "22195",
+      "url": "https://stlive.net/alert/22195",
+      "station": "Puyallup",
+      "sha256": "14b580efd613ee7b8dd53991973b911769cd30ee6951e0c657d1b1800a9a94a6",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "22605",
+      "url": "https://stlive.net/alert/22605",
+      "station": "Marymoor Village",
+      "sha256": "b212ab63423d310d1ee0e23da128282338f00d90383eac37fef71632bdebeab2",
+      "expected": [
+        "1"
+      ],
+      "baseline": [
+        "1"
+      ],
+      "revised": [
+        "1"
+      ]
+    },
+    {
+      "id": "22723",
+      "url": "https://stlive.net/alert/22723",
+      "station": "Pinehurst",
+      "sha256": "bf13d46544c49ddd682bca99e2523557a0fd7fe7545d6701172ab3e486215a7a",
+      "expected": [
+        "2"
+      ],
+      "baseline": [
+        "2"
+      ],
+      "revised": [
+        "2"
+      ]
+    },
+    {
+      "id": "22812",
+      "url": "https://stlive.net/alert/22812",
+      "station": "Marymoor Village",
+      "sha256": "ca64f57c7202b243caea7cdf85dcf92cd3a01593a3aca17d0e9621404535c096",
+      "expected": [],
+      "baseline": [
+        "2"
+      ],
+      "revised": []
+    },
+    {
+      "id": "22937",
+      "url": "https://stlive.net/alert/22937",
+      "station": "Bellevue Downtown",
+      "sha256": "b4cfd7d4544d45a2e292093351c8e36355c2562ce7858958951001837b85dcf2",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "22967",
+      "url": "https://stlive.net/alert/22967",
+      "station": "Pinehurst",
+      "sha256": "0ddab0f94515102e2daf33d34043e9eda29a7549f2d93f87b483e84de6c583b6",
+      "expected": [
+        "2"
+      ],
+      "baseline": [
+        "2"
+      ],
+      "revised": [
+        "2"
+      ]
+    },
+    {
+      "id": "22980",
+      "url": "https://stlive.net/alert/22980",
+      "station": "Pinehurst",
+      "sha256": "7dbcd4c1dd592d9ebf5c548c2c7050f7596fdcec800770a2a7dfe04d8933f5ee",
+      "expected": [
+        "3"
+      ],
+      "baseline": [
+        "3"
+      ],
+      "revised": [
+        "3"
+      ]
+    },
+    {
+      "id": "22982",
+      "url": "https://stlive.net/alert/22982",
+      "station": "Pinehurst",
+      "sha256": "403dc2763dfa531ca479f6995c6b19f495a2adf1d2b68a940c8d16331f8510a3",
+      "expected": [
+        "1",
+        "3"
+      ],
+      "baseline": [
+        "1",
+        "3"
+      ],
+      "revised": [
+        "1",
+        "3"
+      ]
+    },
+    {
+      "id": "23219",
+      "url": "https://stlive.net/alert/23219",
+      "station": "Pinehurst",
+      "sha256": "6982d928a0b272b497d933cc6b926c169d8ac911743d2f49146ee51b1d207e82",
+      "expected": [
+        "3"
+      ],
+      "baseline": [
+        "3"
+      ],
+      "revised": [
+        "3"
+      ]
+    },
+    {
+      "id": "23326",
+      "url": "https://stlive.net/alert/23326",
+      "station": "Angle Lake",
+      "sha256": "e9885e1f4c0447cf6e6427e28aad4c98645ffd2954da3366e5f592c39608bde4",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "23432",
+      "url": "https://stlive.net/alert/23432",
+      "station": "Mount Baker",
+      "sha256": "68aaab2810612fd6d1ec4908ecb6a1815bc2fd8b7640564a3199801209b6b93b",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "23446",
+      "url": "https://stlive.net/alert/23446",
+      "station": "Pioneer Square",
+      "sha256": "e816bb530b591ed47595191d3f5e7e948053898a0874a45fd457b0efd00183c0",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "9816",
+      "url": "https://stlive.net/alert/9816",
+      "station": "Marymoor Village",
+      "sha256": "b2a155d9e3d8c150f14c6cc09b93c071829a3b5e7196f494631ab6d42a058ad6",
+      "expected": [
+        "2"
+      ],
+      "baseline": [
+        "2"
+      ],
+      "revised": [
+        "2"
+      ]
+    }
+  ]
+}

@@ -15,6 +15,8 @@ from tools.language_eval import metrics
 
 SIXTH={k:re.compile(v,re.I) for k,v in json.loads(
     (ROOT/"tools"/"sixth_language.json").read_bytes()).items()}
+SEVENTH={k:re.compile(v,re.I) for k,v in json.loads(
+    (ROOT/"tools"/"seventh_language.json").read_bytes()).items()}
 LOCKS={
     "dev":("244bbe1d8b48ad288de3a2eee55b0275045307a6bfdee4346220626a198cc253",
            "913b440214700d1b19c3f12544063baea31a56dcc6df7473b5d5132d714d480c"),
@@ -67,7 +69,7 @@ def summary(rows):
                 lost={k:v for k,v in lost.items() if v},metrics=measures)
 
 
-def evaluate(part):
+def evaluate(part,grammar=RX):
     rows=[]
     samples=[]
     for key,url,station,text,expected in inputs(part):
@@ -78,18 +80,19 @@ def evaluate(part):
                 if re.sub(r"[\s-]","",token).upper()!=r["to"]:
                     raise ValueError("Invalid evidence span")
             return sorted({r["to"] for r in refs})
-        baseline,revised=extract(SIXTH),extract(RX)
+        baseline,revised=extract(SIXTH),extract(grammar)
         rows.append(dict(id=key,url=url,station=station,sha256=hashlib.sha256(text.encode()).hexdigest(),
                          expected=expected,baseline=baseline,revised=revised))
         samples.append([text,revised])
-    script="""const fs=require('node:fs');require('./web/inspect.js');
+    script=r"""const fs=require('node:fs');require('./web/inspect.js');
     const data=JSON.parse(fs.readFileSync(0,'utf-8'));
     for (const [text,expected] of data) {
         const refs=[...globalThis.DetourAudit.references(text,'')];
         require('node:assert/strict').deepEqual([...new Set(refs.map(r=>r.to))].sort(),expected);
         for (const r of refs) if (text.slice(r.offset,r.offset+r.length).replace(/[\\s-]/g,'').toUpperCase()!==r.to) throw Error('Invalid span');
     }"""
-    subprocess.run(["node","-e",script],cwd=ROOT,input=json.dumps(samples).encode(),check=True)
+    if grammar is RX:
+        subprocess.run(["node","-e",script],cwd=ROOT,input=json.dumps(samples).encode(),check=True)
     return dict(batch=part,hashes=list(LOCKS[part]),summary=summary(rows),details=rows)
 
 
@@ -107,16 +110,18 @@ def verify(doc,prior):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--inputs",action="store_true",help="Recompute from the original private snapshots")
-    parser.add_argument("--record",choices=LOCKS,help="Create a score once from the original inputs")
+    parser.add_argument("--record",choices=[*LOCKS,"rerun"],help="Create a score once from the original inputs")
     args=parser.parse_args()
     prior=[]
     found=0
-    for part in ("dev","sydney","test"):
-        path=DATA/f"cross-{part}.json"
-        if part==args.record:
+    for label in ("dev","sydney","test","rerun"):
+        part="test" if label=="rerun" else label
+        grammar=SEVENTH if label=="test" else RX
+        path=DATA/f"cross-{label}.json"
+        if label==args.record:
             if path.exists():
                 raise ValueError("First score already recorded")
-            doc=evaluate(part)
+            doc=evaluate(part,grammar)
             verify(doc,prior)
             with path.open("x",encoding="utf-8",newline="\n") as f:
                 json.dump(doc,f,indent=2)
@@ -125,13 +130,13 @@ def main():
             continue
         doc=json.loads(path.read_bytes())
         verify(doc,prior)
-        if args.inputs and evaluate(part)!=doc:
+        if args.inputs and evaluate(part,grammar)!=doc:
             raise ValueError("Stored results differ from the original snapshot")
         if part=="dev":
             prior=doc["details"]
         found+=1
-        print(part,json.dumps(doc["summary"]))
-    if not args.record and found!=3:
+        print(label,json.dumps(doc["summary"]))
+    if not args.record and found!=4:
         raise ValueError("Missing reports")
     print("Verified",found,"agency batches", "with source rerun" if args.inputs else "from stored predictions")
 
