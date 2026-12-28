@@ -1,0 +1,380 @@
+[
+  {
+    "id": "elmR01",
+    "station": "elm",
+    "query": "Someone arriving by train has a cab waiting on Brook Lane. Which lift should we point them to on the way out?",
+    "expected": [
+      "elm02"
+    ],
+    "reason": "E14 is the exit lift for the taxi stand."
+  },
+  {
+    "id": "elmR02",
+    "station": "elm",
+    "query": "What time does the last bus leave the station for the airport?",
+    "expected": [],
+    "reason": "The airport bus arrival location gives no outbound timetable."
+  },
+  {
+    "id": "elmR03",
+    "station": "elm",
+    "query": "For the rail replacement notice, which bay should people queue at and what do they show to avoid paying twice?",
+    "expected": [
+      "elm06",
+      "elm08"
+    ],
+    "reason": "The boarding bay and the proof of fare are given separately."
+  },
+  {
+    "id": "elmR04",
+    "station": "elm",
+    "query": "How much extra time should we build in for passengers going on foot to the bus stands?",
+    "expected": [
+      "elm10"
+    ],
+    "reason": "The walking allowance is ten extra minutes."
+  },
+  {
+    "id": "elmR05",
+    "station": "elm",
+    "query": "Is there a date for the Market Arch lift to reopen?",
+    "expected": [],
+    "reason": "The repair notice gives no return date."
+  },
+  {
+    "id": "larchR01",
+    "station": "larch",
+    "query": "Can we tell students what time the final 44 leaves for the university?",
+    "expected": [],
+    "reason": "Only the last connection to Hill Park is timed."
+  },
+  {
+    "id": "larchR02",
+    "station": "larch",
+    "query": "Which landmark is across the road from the stop for the campus-bound 44?",
+    "expected": [
+      "larch09"
+    ],
+    "reason": "The courthouse identifies the stop in the university direction."
+  },
+  {
+    "id": "larchR03",
+    "station": "larch",
+    "query": "How far in advance does a wheelchair user have to book a ramp for the train?",
+    "expected": [],
+    "reason": "There is a request location but no advance booking rule."
+  },
+  {
+    "id": "larchR04",
+    "station": "larch",
+    "query": "Can we spell out which ticket machine takes loose change and which one requires a bank card?",
+    "expected": [
+      "larch06",
+      "larch07"
+    ],
+    "reason": "One notice identifies the coin machine near the north ramp and another gives the card restriction by the cinema."
+  },
+  {
+    "id": "larchR05",
+    "station": "larch",
+    "query": "Where should we send someone coming in from Oak Terrace to catch a train heading north?",
+    "expected": [
+      "larch01"
+    ],
+    "reason": "The west ramp is the specified approach to the northbound platform."
+  },
+  {
+    "id": "forgeR01",
+    "station": "forge",
+    "query": "Which two lifts should appear in our directions from the Canal Road entrance all the way to platform 4?",
+    "expected": [
+      "forge01",
+      "forge03"
+    ],
+    "reason": "Lift C reaches the hall and lift D continues to platform 4."
+  },
+  {
+    "id": "forgeR02",
+    "station": "forge",
+    "query": "Does a four-year-old need a separate fare on the ferry bus when the adult pays?",
+    "expected": [
+      "forge10"
+    ],
+    "reason": "Under-fives ride free with a paying adult."
+  },
+  {
+    "id": "forgeR03",
+    "station": "forge",
+    "query": "How much does that bus charge an adult travelling to the ferry terminal?",
+    "expected": [],
+    "reason": "No adult price is stated."
+  },
+  {
+    "id": "forgeR04",
+    "station": "forge",
+    "query": "Which platforms have silver ticket validators next to the train doors?",
+    "expected": [],
+    "reason": "The validation instructions give no platform or door locations."
+  },
+  {
+    "id": "forgeR05",
+    "station": "forge",
+    "query": "Where can a passenger pick up a train schedule in bigger type?",
+    "expected": [
+      "forge05"
+    ],
+    "reason": "The kiosk near platform 1 provides large-print timetables."
+  },
+  {
+    "id": "marshR01",
+    "station": "marsh",
+    "query": "If a rider's fare card stops working, which member of staff should we send them to and in which office?",
+    "expected": [
+      "marsh06"
+    ],
+    "reason": "The supervisor in the south office handles failed cards."
+  },
+  {
+    "id": "marshR02",
+    "station": "marsh",
+    "query": "Can we name both the stop the 18 will miss for the parade and the street where people should board instead?",
+    "expected": [
+      "marsh09",
+      "marsh10"
+    ],
+    "reason": "The museum omission and the temporary Quarry Road stop appear in separate notices."
+  },
+  {
+    "id": "marshR03",
+    "station": "marsh",
+    "query": "How late can passengers renew a weekly pass in person on Sunday?",
+    "expected": [],
+    "reason": "The renewal deadline applies only to the online service."
+  },
+  {
+    "id": "marshR04",
+    "station": "marsh",
+    "query": "Which bus routes stop at the hotel entrance?",
+    "expected": [],
+    "reason": "The hotel lobby is mentioned only in connection with a restricted elevator."
+  },
+  {
+    "id": "marshR05",
+    "station": "marsh",
+    "query": "Which lift number belongs on our way in from the car park by the river?",
+    "expected": [
+      "marsh03"
+    ],
+    "reason": "Elevator 6A is the designated car park entrance."
+  },
+  {
+    "id": "glenR01",
+    "station": "glen",
+    "query": "How long does it take to walk from the ticket hall to the coach on Mill Street?",
+    "expected": [],
+    "reason": "The marked route has no walking time."
+  },
+  {
+    "id": "glenR02",
+    "station": "glen",
+    "query": "How much does it cost to leave a bike under the footbridge for a day?",
+    "expected": [],
+    "reason": "The bicycle store opening time gives no storage fee."
+  },
+  {
+    "id": "glenR03",
+    "station": "glen",
+    "query": "For the notice about the last three runs of the 27, which stop takes over and from what time?",
+    "expected": [
+      "glen09"
+    ],
+    "reason": "The switch to the library stop starts at 21:00."
+  },
+  {
+    "id": "glenR04",
+    "station": "glen",
+    "query": "What should our directions say about getting from the ticket hall to the replacement coach and proving the ride is already paid for?",
+    "expected": [
+      "glen10",
+      "glen11"
+    ],
+    "reason": "The floor markers give the route and a rail ticket shown to the driver covers the fare."
+  },
+  {
+    "id": "glenR05",
+    "station": "glen",
+    "query": "Where can someone put cash credit on their fare card using a machine?",
+    "expected": [
+      "glen07"
+    ],
+    "reason": "The machines beside the florist accept cash top-ups."
+  },
+  {
+    "id": "summitR01",
+    "station": "summit",
+    "query": "What does the shuttle driver have to do before a day pass counts for the trip?",
+    "expected": [
+      "summit12"
+    ],
+    "reason": "The driver must scan the pass barcode."
+  },
+  {
+    "id": "summitR02",
+    "station": "summit",
+    "query": "How frequently do shuttles leave the ski museum on weekday mornings?",
+    "expected": [],
+    "reason": "The first departure does not establish a frequency."
+  },
+  {
+    "id": "summitR03",
+    "station": "summit",
+    "query": "Where can a group buy passes now that the office has moved, and how late on Saturday can they buy them?",
+    "expected": [
+      "summit07",
+      "summit08"
+    ],
+    "reason": "The move notice locates the office on platform 3 and the sales notice gives the Saturday cutoff."
+  },
+  {
+    "id": "summitR04",
+    "station": "summit",
+    "query": "How can someone by the bakery call for a member of staff to walk with them?",
+    "expected": [
+      "summit06"
+    ],
+    "reason": "The button on the bakery wall summons an escort."
+  },
+  {
+    "id": "summitR05",
+    "station": "summit",
+    "query": "Is there a weight limit for pushchairs on the shuttle?",
+    "expected": [],
+    "reason": "The folding rule gives no weight restriction."
+  },
+  {
+    "id": "pierR01",
+    "station": "pier",
+    "query": "What fare should we quote for taking a small pet on the airport bus?",
+    "expected": [],
+    "reason": "The carrier requirement says nothing about a fare."
+  },
+  {
+    "id": "pierR02",
+    "station": "pier",
+    "query": "Can we list the last train and the last boat to West Island side by side, with the time and departure point for each?",
+    "expected": [
+      "pier07",
+      "pier08"
+    ],
+    "reason": "The ferry leaves from berth 5 and the later train departs from platform 5."
+  },
+  {
+    "id": "pierR03",
+    "station": "pier",
+    "query": "When should a passenger ask the ferry crew for a boarding plate, before or after getting in line?",
+    "expected": [
+      "pier09"
+    ],
+    "reason": "Passengers should request the plate before queuing."
+  },
+  {
+    "id": "pierR04",
+    "station": "pier",
+    "query": "Which side of the customs building should we mark for airport departures, and what landmark will riders see there?",
+    "expected": [
+      "pier11"
+    ],
+    "reason": "The airport stop is on the far side by the red postbox."
+  },
+  {
+    "id": "pierR05",
+    "station": "pier",
+    "query": "What time does the cash booth in Anchor Square shut on Wednesdays?",
+    "expected": [],
+    "reason": "There are no hours for the cash booth."
+  },
+  {
+    "id": "canalR01",
+    "station": "canal",
+    "query": "What signal should people waiting at the white line look for before crossing after a bridge alarm?",
+    "expected": [
+      "canal12"
+    ],
+    "reason": "The steward waves waiting passengers across."
+  },
+  {
+    "id": "canalR02",
+    "station": "canal",
+    "query": "Where can a rider swap a cracked travel card for a replacement?",
+    "expected": [
+      "canal07"
+    ],
+    "reason": "The counter by C5 handles damaged cards."
+  },
+  {
+    "id": "canalR03",
+    "station": "canal",
+    "query": "What is the fee for replacing a damaged travel card?",
+    "expected": [],
+    "reason": "The exchange location is given without a price."
+  },
+  {
+    "id": "canalR04",
+    "station": "canal",
+    "query": "On which date will Barge Street entrance B be back in use?",
+    "expected": [],
+    "reason": "The damaged main explains the closure but gives no reopening date."
+  },
+  {
+    "id": "canalR05",
+    "station": "canal",
+    "query": "How should we describe the change in crossing bus frequency from early afternoon to late evening?",
+    "expected": [
+      "canal09",
+      "canal10"
+    ],
+    "reason": "The daytime interval and the reduced evening frequency come from different lines."
+  },
+  {
+    "id": "orchardR01",
+    "station": "orchard",
+    "query": "Can we explain the difference between using a voucher on a local bus and using one on an express, including when local coverage ends?",
+    "expected": [
+      "orchard08",
+      "orchard09"
+    ],
+    "reason": "Local service is covered through the service day and an express requires another ticket."
+  },
+  {
+    "id": "orchardR02",
+    "station": "orchard",
+    "query": "Do passengers have to leave a deposit to borrow a wheelchair?",
+    "expected": [],
+    "reason": "The loan hours do not specify a deposit policy."
+  },
+  {
+    "id": "orchardR03",
+    "station": "orchard",
+    "query": "Which side of the garden center should our map show for the faster bus to Meadow Park, and what stand number should we print?",
+    "expected": [
+      "orchard11"
+    ],
+    "reason": "The express uses stand 8 behind the garden center."
+  },
+  {
+    "id": "orchardR04",
+    "station": "orchard",
+    "query": "How many minutes faster is the Meadow Park express than the local bus?",
+    "expected": [],
+    "reason": "Neither boarding notice states journey duration."
+  },
+  {
+    "id": "orchardR05",
+    "station": "orchard",
+    "query": "Which direction of travel has lift access restored after the electrical problem, and what is the lift number?",
+    "expected": [
+      "orchard04"
+    ],
+    "reason": "O9 serves the northbound platform and has returned to service."
+  }
+]

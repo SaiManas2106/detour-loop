@@ -55,3 +55,21 @@ Test one further revision on 45 separately authored new questions over the same 
 The [follow-up selector](../editor_leads.py) excludes explicit unavailability from direction searches, separates specific requests such as delays and cancellations, and scores candidate pairs together. It reproduces all 72 known labels after revision, including the closed-lift regression. Its closure rules are incomplete. Do not rely on suggestions for travel.
 
 Frozen 45-question file SHA-256 `f511b109aea208330a2ace570b8df8c4902325934faf12124b87911802bcb919`. Search-only input SHA-256 `2eb23e140cd7bb2a365080fe32f024347c7b55e0574bc0dfe9a5f663c3ea1095`. The author received the draft sentences with instructions to avoid reading prior questions. All ratings remain AI-authored.
+
+## Follow-up result and release decision
+
+[Fresh questions](../data/hold9.json) · [recorded ranks](../data/hold9-hits.json) · [full comparison](../data/hold9-scores.json) · [frozen revision](https://github.com/SaiManas2106/detour-loop/commit/cbee83f717cc2f4f3c5628010ef0cb9b3c5644ce)
+
+| Same 45 questions | Correct | Extra | Missed | Precision | Recall | Unsupported questions flagged |
+|---|---:|---:|---:|---:|---:|---:|
+| BM25 first two | 33 | 57 | 3 | 36.67% | 91.67% | 18/18 |
+| Pinecone hybrid first two | 34 | 56 | 2 | 37.78% | 94.44% | 18/18 |
+| Pinecone, original filter | 8 | 1 | 28 | 88.89% | 22.22% | 1/18 |
+| Pinecone, station filter | 18 | 7 | 18 | 72% | 50% | 4/18 |
+| Pinecone, paired filter | 19 | 9 | 17 | 67.86% | 52.78% | 4/18 |
+
+The paired filter gained three correct links over the station filter and lost two. Precision fell by 4.14 percentage points. Neither version met the target. Ordering by local BM25 and then using the paired filter yielded the same counts as using hybrid ranks. The additional hybrid hit before selection is weak evidence on a small sample. Do not claim that embeddings beat lexical search generally.
+
+The first two hybrid results contained at least one relevant line on **27 of 27** answerable questions. The paired filter did so on **15 of 27**. For example, “loose change” needs the coin machine, even though a bank card is also in the question. A response about in-person renewal cannot rely on the online deadline. These failures are retained.
+
+**Product decision.** Show the ranked leads by default with a warning that they can be unrelated. Keep all twelve lines and offer a separate, explicitly experimental comparison. Search cannot approve a route, resolve a conflict or change an editorial decision. Run `python -B tools/followup.py` offline to reproduce the scores. No scoring method sees the answer key. These tests measure draft selection, a different task from extracting lift IDs.

@@ -1,0 +1,1676 @@
+{
+  "sha256": "f511b109aea208330a2ace570b8df8c4902325934faf12124b87911802bcb919",
+  "summary": {
+    "raw": {
+      "questions": 45,
+      "answerable": 27,
+      "found": 27,
+      "controls": 18,
+      "unsupported": 18,
+      "correct": 34,
+      "extra": 56,
+      "missed": 2,
+      "precision": 0.377778,
+      "recall": 0.944444,
+      "exact": 7
+    },
+    "previous": {
+      "questions": 45,
+      "answerable": 27,
+      "found": 8,
+      "controls": 18,
+      "unsupported": 1,
+      "correct": 8,
+      "extra": 1,
+      "missed": 28,
+      "precision": 0.888889,
+      "recall": 0.222222,
+      "exact": 21
+    },
+    "selected": {
+      "questions": 45,
+      "answerable": 27,
+      "found": 15,
+      "controls": 18,
+      "unsupported": 4,
+      "correct": 19,
+      "extra": 9,
+      "missed": 17,
+      "precision": 0.678571,
+      "recall": 0.527778,
+      "exact": 25
+    },
+    "bm25": {
+      "questions": 45,
+      "answerable": 27,
+      "found": 27,
+      "controls": 18,
+      "unsupported": 18,
+      "correct": 33,
+      "extra": 57,
+      "missed": 3,
+      "precision": 0.366667,
+      "recall": 0.916667,
+      "exact": 6
+    },
+    "local_previous": {
+      "questions": 45,
+      "answerable": 27,
+      "found": 6,
+      "controls": 18,
+      "unsupported": 1,
+      "correct": 6,
+      "extra": 3,
+      "missed": 30,
+      "precision": 0.666667,
+      "recall": 0.166667,
+      "exact": 20
+    },
+    "local_selected": {
+      "questions": 45,
+      "answerable": 27,
+      "found": 15,
+      "controls": 18,
+      "unsupported": 4,
+      "correct": 19,
+      "extra": 9,
+      "missed": 17,
+      "precision": 0.678571,
+      "recall": 0.527778,
+      "exact": 25
+    },
+    "vs_previous": {
+      "lost": {
+        "larchR02": [
+          "larch09"
+        ],
+        "canalR02": [
+          "canal07"
+        ]
+      },
+      "added": {
+        "elmR01": [
+          "elm02"
+        ],
+        "elmR03": [
+          "elm08"
+        ],
+        "marshR02": [
+          "marsh09",
+          "marsh10"
+        ],
+        "glenR03": [
+          "glen09"
+        ],
+        "summitR01": [
+          "summit12"
+        ],
+        "summitR03": [
+          "summit07",
+          "summit08"
+        ],
+        "summitR04": [
+          "summit06"
+        ],
+        "pierR02": [
+          "pier07"
+        ],
+        "pierR04": [
+          "pier11"
+        ],
+        "canalR01": [
+          "canal12"
+        ],
+        "orchardR03": [
+          "orchard11"
+        ]
+      }
+    },
+    "vs_raw": {
+      "lost": {
+        "elmR04": [
+          "elm10"
+        ],
+        "larchR02": [
+          "larch09"
+        ],
+        "larchR04": [
+          "larch06"
+        ],
+        "larchR05": [
+          "larch01"
+        ],
+        "forgeR01": [
+          "forge01"
+        ],
+        "forgeR02": [
+          "forge10"
+        ],
+        "forgeR05": [
+          "forge05"
+        ],
+        "glenR04": [
+          "glen10",
+          "glen11"
+        ],
+        "glenR05": [
+          "glen07"
+        ],
+        "pierR03": [
+          "pier09"
+        ],
+        "canalR02": [
+          "canal07"
+        ],
+        "orchardR01": [
+          "orchard08",
+          "orchard09"
+        ],
+        "orchardR05": [
+          "orchard04"
+        ]
+      },
+      "added": {}
+    },
+    "vs_local_previous": {
+      "lost": {
+        "larchR02": [
+          "larch09"
+        ]
+      },
+      "added": {
+        "elmR01": [
+          "elm02"
+        ],
+        "elmR03": [
+          "elm08"
+        ],
+        "marshR02": [
+          "marsh09",
+          "marsh10"
+        ],
+        "glenR03": [
+          "glen09"
+        ],
+        "summitR01": [
+          "summit12"
+        ],
+        "summitR03": [
+          "summit07",
+          "summit08"
+        ],
+        "summitR04": [
+          "summit06"
+        ],
+        "pierR02": [
+          "pier07"
+        ],
+        "pierR04": [
+          "pier11"
+        ],
+        "canalR01": [
+          "canal12"
+        ],
+        "canalR05": [
+          "canal09"
+        ],
+        "orchardR03": [
+          "orchard11"
+        ]
+      }
+    },
+    "vs_bm25": {
+      "lost": {
+        "elmR04": [
+          "elm10"
+        ],
+        "larchR02": [
+          "larch09"
+        ],
+        "larchR04": [
+          "larch06"
+        ],
+        "larchR05": [
+          "larch01"
+        ],
+        "forgeR01": [
+          "forge01",
+          "forge03"
+        ],
+        "forgeR02": [
+          "forge10"
+        ],
+        "forgeR05": [
+          "forge05"
+        ],
+        "glenR04": [
+          "glen11"
+        ],
+        "glenR05": [
+          "glen07"
+        ],
+        "pierR03": [
+          "pier09"
+        ],
+        "canalR02": [
+          "canal07"
+        ],
+        "orchardR01": [
+          "orchard09"
+        ],
+        "orchardR05": [
+          "orchard04"
+        ]
+      },
+      "added": {}
+    },
+    "first_filter": {
+      "questions": 45,
+      "answerable": 27,
+      "found": 16,
+      "controls": 18,
+      "unsupported": 4,
+      "correct": 18,
+      "extra": 7,
+      "missed": 18,
+      "precision": 0.72,
+      "recall": 0.5,
+      "exact": 25
+    },
+    "local_first_filter": {
+      "questions": 45,
+      "answerable": 27,
+      "found": 16,
+      "controls": 18,
+      "unsupported": 4,
+      "correct": 18,
+      "extra": 7,
+      "missed": 18,
+      "precision": 0.72,
+      "recall": 0.5,
+      "exact": 25
+    },
+    "vs_station": {
+      "lost": {
+        "larchR05": [
+          "larch01"
+        ],
+        "canalR05": [
+          "canal09"
+        ]
+      },
+      "added": {
+        "elmR03": [
+          "elm08"
+        ],
+        "pierR02": [
+          "pier07"
+        ],
+        "canalR05": [
+          "canal10"
+        ]
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "elmR01",
+      "station": "elm",
+      "expected": [
+        "elm02"
+      ],
+      "raw": [
+        "elm02",
+        "elm01"
+      ],
+      "previous": [],
+      "evidence": [
+        [
+          "accessible",
+          "brook",
+          "exit",
+          "lane",
+          "lift"
+        ]
+      ],
+      "bm25": [
+        "elm02",
+        "elm01"
+      ],
+      "local_previous": [],
+      "first_filter": [
+        "elm02"
+      ],
+      "local_first_filter": [
+        "elm02"
+      ],
+      "selected": [
+        "elm02"
+      ],
+      "local_selected": [
+        "elm02"
+      ]
+    },
+    {
+      "id": "elmR02",
+      "station": "elm",
+      "expected": [],
+      "raw": [
+        "elm07",
+        "elm10"
+      ],
+      "previous": [],
+      "evidence": [],
+      "bm25": [
+        "elm07",
+        "elm10"
+      ],
+      "local_previous": [],
+      "first_filter": [],
+      "local_first_filter": [],
+      "selected": [],
+      "local_selected": []
+    },
+    {
+      "id": "elmR03",
+      "station": "elm",
+      "expected": [
+        "elm06",
+        "elm08"
+      ],
+      "raw": [
+        "elm08",
+        "elm06"
+      ],
+      "previous": [
+        "elm06"
+      ],
+      "evidence": [
+        [
+          "train"
+        ],
+        [
+          "stop"
+        ]
+      ],
+      "bm25": [
+        "elm08",
+        "elm06"
+      ],
+      "local_previous": [
+        "elm06"
+      ],
+      "first_filter": [
+        "elm06"
+      ],
+      "local_first_filter": [
+        "elm06"
+      ],
+      "selected": [
+        "elm08",
+        "elm06"
+      ],
+      "local_selected": [
+        "elm08",
+        "elm06"
+      ]
+    },
+    {
+      "id": "elmR04",
+      "station": "elm",
+      "expected": [
+        "elm10"
+      ],
+      "raw": [
+        "elm10",
+        "elm07"
+      ],
+      "previous": [],
+      "evidence": [],
+      "bm25": [
+        "elm10",
+        "elm08"
+      ],
+      "local_previous": [],
+      "first_filter": [],
+      "local_first_filter": [],
+      "selected": [],
+      "local_selected": []
+    },
+    {
+      "id": "elmR05",
+      "station": "elm",
+      "expected": [],
+      "raw": [
+        "elm04",
+        "elm03"
+      ],
+      "previous": [],
+      "evidence": [],
+      "bm25": [
+        "elm04",
+        "elm10"
+      ],
+      "local_previous": [],
+      "first_filter": [],
+      "local_first_filter": [],
+      "selected": [],
+      "local_selected": []
+    },
+    {
+      "id": "larchR01",
+      "station": "larch",
+      "expected": [],
+      "raw": [
+        "larch09",
+        "larch08"
+      ],
+      "previous": [],
+      "evidence": [],
+      "bm25": [
+        "larch09",
+        "larch02"
+      ],
+      "local_previous": [],
+      "first_filter": [],
+      "local_first_filter": [],
+      "selected": [],
+      "local_selected": []
+    },
+    {
+      "id": "larchR02",
+      "station": "larch",
+      "expected": [
+        "larch09"
+      ],
+      "raw": [
+        "larch09",
+        "larch08"
+      ],
+      "previous": [
+        "larch09"
+      ],
+      "evidence": [
+        [
+          "44",
+          "stop"
+        ]
+      ],
+      "bm25": [
+        "larch02",
+        "larch09"
+      ],
+      "local_previous": [
+        "larch09"
+      ],
+      "first_filter": [
+        "larch08"
+      ],
+      "local_first_filter": [
+        "larch08"
+      ],
+      "selected": [
+        "larch08"
+      ],
+      "local_selected": [
+        "larch08"
+      ]
+    },
+    {
+      "id": "larchR03",
+      "station": "larch",
+      "expected": [],
+      "raw": [
+        "larch11",
+        "larch06"
+      ],
+      "previous": [],
+      "evidence": [],
+      "bm25": [
+        "larch11",
+        "larch12"
+      ],
+      "local_previous": [],
+      "first_filter": [],
+      "local_first_filter": [],
+      "selected": [],
+      "local_selected": []
+    },
+    {
+      "id": "larchR04",
+      "station": "larch",
+      "expected": [
+        "larch06",
+        "larch07"
+      ],
+      "raw": [
+        "larch07",
+        "larch06"
+      ],
+      "previous": [
+        "larch07"
+      ],
+      "evidence": [
+        [
+          "bank",
+          "card",
+          "fare",
+          "machine"
+        ]
+      ],
+      "bm25": [
+        "larch07",
+        "larch06"
+      ],
+      "local_previous": [
+        "larch07"
+      ],
+      "first_filter": [
+        "larch07"
+      ],
+      "local_first_filter": [
+        "larch07"
+      ],
+      "selected": [
+        "larch07"
+      ],
+      "local_selected": [
+        "larch07"
+      ]
+    },
+    {
+      "id": "larchR05",
+      "station": "larch",
+      "expected": [
+        "larch01"
+      ],
+      "raw": [
+        "larch01",
+        "larch02"
+      ],
+      "previous": [],
+      "evidence": [],
+      "bm25": [
+        "larch01",
+        "larch06"
+      ],
+      "local_previous": [],
+      "first_filter": [
+        "larch01"
+      ],
+      "local_first_filter": [
+        "larch01"
+      ],
+      "selected": [],
+      "local_selected": []
+    },
+    {
+      "id": "forgeR01",
+      "station": "forge",
+      "expected": [
+        "forge01",
+        "forge03"
+      ],
+      "raw": [
+        "forge01",
+        "forge02"
+      ],
+      "previous": [],
+      "evidence": [],
+      "bm25": [
+        "forge01",
+        "forge03"
+      ],
+      "local_previous": [],
+      "first_filter": [],
+      "local_first_filter": [],
+      "selected": [],
+      "local_selected": []
+    },
+    {
+      "id": "forgeR02",
+      "station": "forge",
+      "expected": [
+        "forge10"
+      ],
+      "raw": [
+        "forge10",
+        "forge08"
+      ],
+      "previous": [],
+      "evidence": [
+        [
+          "bus",
+          "ferry"
+        ],
+        [
+          "4",
+          "fare"
+        ]
+      ],
+      "bm25": [
+        "forge10",
+        "forge09"
+      ],
+      "local_previous": [],
+      "first_filter": [],
+      "local_first_filter": [],
+      "selected": [
+        "forge08",
+        "forge03"
+      ],
+      "local_selected": [
+        "forge08",
+        "forge03"
+      ]
+    },
+    {
+      "id": "forgeR03",
+      "station": "forge",
+      "expected": [],
+      "raw": [
+        "forge08",
+        "forge10"
+      ],
+      "previous": [],
+      "evidence": [],
+      "bm25": [
+        "forge08",
+        "forge10"
+      ],
+      "local_previous": [],
+      "first_filter": [],
+      "local_first_filter": [],
+      "selected": [],
+      "local_selected": []
+    },
+    {
+      "id": "forgeR04",
+      "station": "forge",
+      "expected": [],
+      "raw": [
+        "forge03",
+        "forge11"
+      ],
+      "previous": [],
+      "evidence": [
+        [
+          "fare",
+          "silver",
+          "train"
+        ]
+      ],
+      "bm25": [
+        "forge03",
+        "forge11"
+      ],
+      "local_previous": [],
+      "first_filter": [],
+      "local_first_filter": [],
+      "selected": [
+        "forge11"
+      ],
+      "local_selected": [
+        "forge11"
+      ]
+    },
+    {
+      "id": "forgeR05",
+      "station": "forge",
+      "expected": [
+        "forge05"
+      ],
+      "raw": [
+        "forge05",
+        "forge12"
+      ],
+      "previous": [],
+      "evidence": [],
+      "bm25": [
+        "forge05",
+        "forge10"
+      ],
+      "local_previous": [],
+      "first_filter": [],
+      "local_first_filter": [],
+      "selected": [],
+      "local_selected": []
+    },
+    {
+      "id": "marshR01",
+      "station": "marsh",
+      "expected": [
+        "marsh06"
+      ],
+      "raw": [
+        "marsh06",
+        "marsh11"
+      ],
+      "previous": [
+        "marsh06"
+      ],
+      "evidence": [
+        [
+          "card",
+          "fare",
+          "office"
+        ]
+      ],
+      "bm25": [
+        "marsh06",
+        "marsh04"
+      ],
+      "local_previous": [
+        "marsh06"
+      ],
+      "first_filter": [
+        "marsh06"
+      ],
+      "local_first_filter": [
+        "marsh06"
+      ],
+      "selected": [
+        "marsh06"
+      ],
+      "local_selected": [
+        "marsh06"
+      ]
+    },
+    {
+      "id": "marshR02",
+      "station": "marsh",
+      "expected": [
+        "marsh09",
+        "marsh10"
+      ],
+      "raw": [
+        "marsh09",
+        "marsh10"
+      ],
+      "previous": [],
+      "evidence": [
+        [
+          "18",
+          "parade",
+          "skip",
+          "stop",
+          "will"
+        ],
+        [
+          "18",
+          "board",
+          "parade",
+          "stop"
+        ]
+      ],
+      "bm25": [
+        "marsh09",
+        "marsh10"
+      ],
+      "local_previous": [],
+      "first_filter": [
+        "marsh09",
+        "marsh10"
+      ],
+      "local_first_filter": [
+        "marsh09",
+        "marsh10"
+      ],
+      "selected": [
+        "marsh09",
+        "marsh10"
+      ],
+      "local_selected": [
+        "marsh09",
+        "marsh10"
+      ]
+    },
+    {
+      "id": "marshR03",
+      "station": "marsh",
+      "expected": [],
+      "raw": [
+        "marsh07",
+        "marsh11"
+      ],
+      "previous": [],
+      "evidence": [
+        [
+          "pass",
+          "sunday",
+          "weekly"
+        ]
+      ],
+      "bm25": [
+        "marsh07",
+        "marsh11"
+      ],
+      "local_previous": [],
+      "first_filter": [
+        "marsh07"
+      ],
+      "local_first_filter": [
+        "marsh07"
+      ],
+      "selected": [
+        "marsh07"
+      ],
+      "local_selected": [
+        "marsh07"
+      ]
+    },
+    {
+      "id": "marshR04",
+      "station": "marsh",
+      "expected": [],
+      "raw": [
+        "marsh04",
+        "marsh10"
+      ],
+      "previous": [],
+      "evidence": [],
+      "bm25": [
+        "marsh04",
+        "marsh10"
+      ],
+      "local_previous": [],
+      "first_filter": [],
+      "local_first_filter": [],
+      "selected": [],
+      "local_selected": []
+    },
+    {
+      "id": "marshR05",
+      "station": "marsh",
+      "expected": [
+        "marsh03"
+      ],
+      "raw": [
+        "marsh03",
+        "marsh05"
+      ],
+      "previous": [
+        "marsh03"
+      ],
+      "evidence": [
+        [
+          "accessible",
+          "entrance",
+          "garage",
+          "lift"
+        ]
+      ],
+      "bm25": [
+        "marsh03",
+        "marsh05"
+      ],
+      "local_previous": [
+        "marsh03"
+      ],
+      "first_filter": [
+        "marsh03"
+      ],
+      "local_first_filter": [
+        "marsh03"
+      ],
+      "selected": [
+        "marsh03"
+      ],
+      "local_selected": [
+        "marsh03"
+      ]
+    },
+    {
+      "id": "glenR01",
+      "station": "glen",
+      "expected": [],
+      "raw": [
+        "glen11",
+        "glen10"
+      ],
+      "previous": [],
+      "evidence": [],
+      "bm25": [
+        "glen11",
+        "glen10"
+      ],
+      "local_previous": [],
+      "first_filter": [],
+      "local_first_filter": [],
+      "selected": [],
+      "local_selected": []
+    },
+    {
+      "id": "glenR02",
+      "station": "glen",
+      "expected": [],
+      "raw": [
+        "glen12",
+        "glen05"
+      ],
+      "previous": [],
+      "evidence": [],
+      "bm25": [
+        "glen12",
+        "glen02"
+      ],
+      "local_previous": [],
+      "first_filter": [],
+      "local_first_filter": [],
+      "selected": [],
+      "local_selected": []
+    },
+    {
+      "id": "glenR03",
+      "station": "glen",
+      "expected": [
+        "glen09"
+      ],
+      "raw": [
+        "glen09",
+        "glen03"
+      ],
+      "previous": [],
+      "evidence": [
+        [
+          "27",
+          "3",
+          "last",
+          "stop",
+          "three"
+        ]
+      ],
+      "bm25": [
+        "glen09",
+        "glen04"
+      ],
+      "local_previous": [],
+      "first_filter": [
+        "glen09"
+      ],
+      "local_first_filter": [
+        "glen09"
+      ],
+      "selected": [
+        "glen09"
+      ],
+      "local_selected": [
+        "glen09"
+      ]
+    },
+    {
+      "id": "glenR04",
+      "station": "glen",
+      "expected": [
+        "glen10",
+        "glen11"
+      ],
+      "raw": [
+        "glen10",
+        "glen11"
+      ],
+      "previous": [],
+      "evidence": [],
+      "bm25": [
+        "glen03",
+        "glen11"
+      ],
+      "local_previous": [],
+      "first_filter": [],
+      "local_first_filter": [],
+      "selected": [],
+      "local_selected": []
+    },
+    {
+      "id": "glenR05",
+      "station": "glen",
+      "expected": [
+        "glen07"
+      ],
+      "raw": [
+        "glen07",
+        "glen06"
+      ],
+      "previous": [],
+      "evidence": [],
+      "bm25": [
+        "glen07",
+        "glen05"
+      ],
+      "local_previous": [],
+      "first_filter": [],
+      "local_first_filter": [],
+      "selected": [],
+      "local_selected": []
+    },
+    {
+      "id": "summitR01",
+      "station": "summit",
+      "expected": [
+        "summit12"
+      ],
+      "raw": [
+        "summit12",
+        "summit11"
+      ],
+      "previous": [],
+      "evidence": [
+        [
+          "bus",
+          "day",
+          "driver",
+          "pass"
+        ]
+      ],
+      "bm25": [
+        "summit12",
+        "summit11"
+      ],
+      "local_previous": [],
+      "first_filter": [
+        "summit12"
+      ],
+      "local_first_filter": [
+        "summit12"
+      ],
+      "selected": [
+        "summit12"
+      ],
+      "local_selected": [
+        "summit12"
+      ]
+    },
+    {
+      "id": "summitR02",
+      "station": "summit",
+      "expected": [],
+      "raw": [
+        "summit09",
+        "summit10"
+      ],
+      "previous": [],
+      "evidence": [
+        [
+          "bus",
+          "museum",
+          "ski",
+          "weekday"
+        ]
+      ],
+      "bm25": [
+        "summit09",
+        "summit10"
+      ],
+      "local_previous": [],
+      "first_filter": [
+        "summit09"
+      ],
+      "local_first_filter": [
+        "summit09"
+      ],
+      "selected": [
+        "summit09"
+      ],
+      "local_selected": [
+        "summit09"
+      ]
+    },
+    {
+      "id": "summitR03",
+      "station": "summit",
+      "expected": [
+        "summit07",
+        "summit08"
+      ],
+      "raw": [
+        "summit08",
+        "summit07"
+      ],
+      "previous": [],
+      "evidence": [
+        [
+          "group",
+          "office",
+          "pass",
+          "saturday"
+        ],
+        [
+          "has",
+          "moved",
+          "office"
+        ]
+      ],
+      "bm25": [
+        "summit08",
+        "summit07"
+      ],
+      "local_previous": [],
+      "first_filter": [
+        "summit08",
+        "summit07"
+      ],
+      "local_first_filter": [
+        "summit08",
+        "summit07"
+      ],
+      "selected": [
+        "summit08",
+        "summit07"
+      ],
+      "local_selected": [
+        "summit08",
+        "summit07"
+      ]
+    },
+    {
+      "id": "summitR04",
+      "station": "summit",
+      "expected": [
+        "summit06"
+      ],
+      "raw": [
+        "summit06",
+        "summit05"
+      ],
+      "previous": [],
+      "evidence": [
+        [
+          "bakery",
+          "escort"
+        ]
+      ],
+      "bm25": [
+        "summit06",
+        "summit05"
+      ],
+      "local_previous": [],
+      "first_filter": [
+        "summit06"
+      ],
+      "local_first_filter": [
+        "summit06"
+      ],
+      "selected": [
+        "summit06"
+      ],
+      "local_selected": [
+        "summit06"
+      ]
+    },
+    {
+      "id": "summitR05",
+      "station": "summit",
+      "expected": [],
+      "raw": [
+        "summit11",
+        "summit06"
+      ],
+      "previous": [],
+      "evidence": [],
+      "bm25": [
+        "summit06",
+        "summit11"
+      ],
+      "local_previous": [],
+      "first_filter": [],
+      "local_first_filter": [],
+      "selected": [],
+      "local_selected": []
+    },
+    {
+      "id": "pierR01",
+      "station": "pier",
+      "expected": [],
+      "raw": [
+        "pier12",
+        "pier11"
+      ],
+      "previous": [],
+      "evidence": [
+        [
+          "airport",
+          "bus",
+          "small"
+        ]
+      ],
+      "bm25": [
+        "pier12",
+        "pier11"
+      ],
+      "local_previous": [],
+      "first_filter": [
+        "pier12"
+      ],
+      "local_first_filter": [
+        "pier12"
+      ],
+      "selected": [
+        "pier12"
+      ],
+      "local_selected": [
+        "pier12"
+      ]
+    },
+    {
+      "id": "pierR02",
+      "station": "pier",
+      "expected": [
+        "pier07",
+        "pier08"
+      ],
+      "raw": [
+        "pier07",
+        "pier08"
+      ],
+      "previous": [
+        "pier08"
+      ],
+      "evidence": [
+        [
+          "ferry",
+          "island",
+          "last",
+          "west"
+        ],
+        [
+          "departure",
+          "island",
+          "last",
+          "train",
+          "west"
+        ]
+      ],
+      "bm25": [
+        "pier08",
+        "pier07"
+      ],
+      "local_previous": [
+        "pier08"
+      ],
+      "first_filter": [
+        "pier08",
+        "pier11"
+      ],
+      "local_first_filter": [
+        "pier08",
+        "pier11"
+      ],
+      "selected": [
+        "pier07",
+        "pier08"
+      ],
+      "local_selected": [
+        "pier08",
+        "pier07"
+      ]
+    },
+    {
+      "id": "pierR03",
+      "station": "pier",
+      "expected": [
+        "pier09"
+      ],
+      "raw": [
+        "pier09",
+        "pier06"
+      ],
+      "previous": [],
+      "evidence": [],
+      "bm25": [
+        "pier09",
+        "pier12"
+      ],
+      "local_previous": [],
+      "first_filter": [],
+      "local_first_filter": [],
+      "selected": [],
+      "local_selected": []
+    },
+    {
+      "id": "pierR04",
+      "station": "pier",
+      "expected": [
+        "pier11"
+      ],
+      "raw": [
+        "pier11",
+        "pier10"
+      ],
+      "previous": [],
+      "evidence": [
+        [
+          "airport",
+          "building",
+          "customs",
+          "side"
+        ],
+        [
+          "departure"
+        ]
+      ],
+      "bm25": [
+        "pier11",
+        "pier02"
+      ],
+      "local_previous": [],
+      "first_filter": [
+        "pier11"
+      ],
+      "local_first_filter": [
+        "pier11"
+      ],
+      "selected": [
+        "pier11",
+        "pier08"
+      ],
+      "local_selected": [
+        "pier11",
+        "pier08"
+      ]
+    },
+    {
+      "id": "pierR05",
+      "station": "pier",
+      "expected": [],
+      "raw": [
+        "pier06",
+        "pier02"
+      ],
+      "previous": [],
+      "evidence": [],
+      "bm25": [
+        "pier06",
+        "pier12"
+      ],
+      "local_previous": [],
+      "first_filter": [],
+      "local_first_filter": [],
+      "selected": [],
+      "local_selected": []
+    },
+    {
+      "id": "canalR01",
+      "station": "canal",
+      "expected": [
+        "canal12"
+      ],
+      "raw": [
+        "canal12",
+        "canal11"
+      ],
+      "previous": [],
+      "evidence": [
+        [
+          "alarm",
+          "bridge",
+          "white"
+        ]
+      ],
+      "bm25": [
+        "canal12",
+        "canal11"
+      ],
+      "local_previous": [],
+      "first_filter": [
+        "canal12"
+      ],
+      "local_first_filter": [
+        "canal12"
+      ],
+      "selected": [
+        "canal12"
+      ],
+      "local_selected": [
+        "canal12"
+      ]
+    },
+    {
+      "id": "canalR02",
+      "station": "canal",
+      "expected": [
+        "canal07"
+      ],
+      "raw": [
+        "canal07",
+        "canal08"
+      ],
+      "previous": [
+        "canal07"
+      ],
+      "evidence": [],
+      "bm25": [
+        "canal08",
+        "canal07"
+      ],
+      "local_previous": [
+        "canal08"
+      ],
+      "first_filter": [],
+      "local_first_filter": [],
+      "selected": [],
+      "local_selected": []
+    },
+    {
+      "id": "canalR03",
+      "station": "canal",
+      "expected": [],
+      "raw": [
+        "canal08",
+        "canal07"
+      ],
+      "previous": [],
+      "evidence": [],
+      "bm25": [
+        "canal01",
+        "canal08"
+      ],
+      "local_previous": [],
+      "first_filter": [],
+      "local_first_filter": [],
+      "selected": [],
+      "local_selected": []
+    },
+    {
+      "id": "canalR04",
+      "station": "canal",
+      "expected": [],
+      "raw": [
+        "canal01",
+        "canal02"
+      ],
+      "previous": [],
+      "evidence": [],
+      "bm25": [
+        "canal01",
+        "canal02"
+      ],
+      "local_previous": [],
+      "first_filter": [],
+      "local_first_filter": [],
+      "selected": [],
+      "local_selected": []
+    },
+    {
+      "id": "canalR05",
+      "station": "canal",
+      "expected": [
+        "canal09",
+        "canal10"
+      ],
+      "raw": [
+        "canal10",
+        "canal11"
+      ],
+      "previous": [
+        "canal10"
+      ],
+      "evidence": [
+        [
+          "bus",
+          "crossing"
+        ]
+      ],
+      "bm25": [
+        "canal11",
+        "canal09"
+      ],
+      "local_previous": [
+        "canal11"
+      ],
+      "first_filter": [
+        "canal09"
+      ],
+      "local_first_filter": [
+        "canal09"
+      ],
+      "selected": [
+        "canal10"
+      ],
+      "local_selected": [
+        "canal09"
+      ]
+    },
+    {
+      "id": "orchardR01",
+      "station": "orchard",
+      "expected": [
+        "orchard08",
+        "orchard09"
+      ],
+      "raw": [
+        "orchard09",
+        "orchard08"
+      ],
+      "previous": [],
+      "evidence": [],
+      "bm25": [
+        "orchard09",
+        "orchard10"
+      ],
+      "local_previous": [],
+      "first_filter": [],
+      "local_first_filter": [],
+      "selected": [],
+      "local_selected": []
+    },
+    {
+      "id": "orchardR02",
+      "station": "orchard",
+      "expected": [],
+      "raw": [
+        "orchard09",
+        "orchard12"
+      ],
+      "previous": [
+        "orchard02"
+      ],
+      "evidence": [],
+      "bm25": [
+        "orchard09",
+        "orchard04"
+      ],
+      "local_previous": [
+        "orchard02"
+      ],
+      "first_filter": [
+        "orchard12"
+      ],
+      "local_first_filter": [
+        "orchard12"
+      ],
+      "selected": [],
+      "local_selected": []
+    },
+    {
+      "id": "orchardR03",
+      "station": "orchard",
+      "expected": [
+        "orchard11"
+      ],
+      "raw": [
+        "orchard10",
+        "orchard11"
+      ],
+      "previous": [],
+      "evidence": [
+        [
+          "bus",
+          "center",
+          "garden",
+          "meadow",
+          "park"
+        ],
+        [
+          "center",
+          "garden",
+          "meadow",
+          "park",
+          "stop"
+        ]
+      ],
+      "bm25": [
+        "orchard10",
+        "orchard11"
+      ],
+      "local_previous": [],
+      "first_filter": [
+        "orchard11",
+        "orchard10"
+      ],
+      "local_first_filter": [
+        "orchard11",
+        "orchard10"
+      ],
+      "selected": [
+        "orchard10",
+        "orchard11"
+      ],
+      "local_selected": [
+        "orchard10",
+        "orchard11"
+      ]
+    },
+    {
+      "id": "orchardR04",
+      "station": "orchard",
+      "expected": [],
+      "raw": [
+        "orchard10",
+        "orchard11"
+      ],
+      "previous": [],
+      "evidence": [],
+      "bm25": [
+        "orchard10",
+        "orchard11"
+      ],
+      "local_previous": [],
+      "first_filter": [],
+      "local_first_filter": [],
+      "selected": [],
+      "local_selected": []
+    },
+    {
+      "id": "orchardR05",
+      "station": "orchard",
+      "expected": [
+        "orchard04"
+      ],
+      "raw": [
+        "orchard04",
+        "orchard05"
+      ],
+      "previous": [],
+      "evidence": [],
+      "bm25": [
+        "orchard04",
+        "orchard08"
+      ],
+      "local_previous": [],
+      "first_filter": [],
+      "local_first_filter": [],
+      "selected": [],
+      "local_selected": []
+    }
+  ]
+}

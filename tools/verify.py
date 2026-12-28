@@ -86,6 +86,7 @@ def main():
         ("operator retest", [*PYTHON, "tools/operator_check.py", "--current"]),
         ("signs first", [*PYTHON, "tools/sign_check.py"]),
         ("signs retest", [*PYTHON, "tools/sign_check.py", "--current"]),
+        ("follow-up search", [*PYTHON, "tools/followup.py"]),
         ("station search", [*PYTHON, "tools/wide_eval.py"]),
         ("search release", [*PYTHON, "tools/search_audit.py", "--release"]),
         ("search audit", [*PYTHON, "tools/search_audit.py"]),
