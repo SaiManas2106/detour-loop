@@ -1,0 +1,400 @@
+{
+  "summary": {
+    "cases": 32,
+    "positives": 16,
+    "lost": {},
+    "metrics": {
+      "baseline": {
+        "exact": 20,
+        "tp": 10,
+        "fp": 8,
+        "fn": 10,
+        "precision": 0.555556,
+        "recall": 0.5,
+        "false_alerts": 4,
+        "failed_ids": [
+          "sg01",
+          "sg07",
+          "sg08",
+          "sg09",
+          "sg14",
+          "sg15",
+          "sg18",
+          "sg19",
+          "sg22",
+          "sg27",
+          "sg28",
+          "sg29"
+        ],
+        "precision_interval": [
+          0.337164,
+          0.754405
+        ],
+        "recall_interval": [
+          0.299298,
+          0.700702
+        ]
+      },
+      "revised": {
+        "exact": 29,
+        "tp": 20,
+        "fp": 3,
+        "fn": 0,
+        "precision": 0.869565,
+        "recall": 1.0,
+        "false_alerts": 3,
+        "failed_ids": [
+          "sg07",
+          "sg14",
+          "sg28"
+        ],
+        "precision_interval": [
+          0.678725,
+          0.954623
+        ],
+        "recall_interval": [
+          0.838875,
+          1
+        ]
+      }
+    }
+  },
+  "details": [
+    {
+      "id": "sg01",
+      "station": "synthetic",
+      "expected": [
+        "F"
+      ],
+      "baseline": [],
+      "revised": [
+        "F"
+      ]
+    },
+    {
+      "id": "sg02",
+      "station": "synthetic",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "sg03",
+      "station": "synthetic",
+      "expected": [
+        "18",
+        "21"
+      ],
+      "baseline": [
+        "18",
+        "21"
+      ],
+      "revised": [
+        "18",
+        "21"
+      ]
+    },
+    {
+      "id": "sg04",
+      "station": "synthetic",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "sg05",
+      "station": "synthetic",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "sg06",
+      "station": "synthetic",
+      "expected": [
+        "G2"
+      ],
+      "baseline": [
+        "G2"
+      ],
+      "revised": [
+        "G2"
+      ]
+    },
+    {
+      "id": "sg07",
+      "station": "synthetic",
+      "expected": [],
+      "baseline": [
+        "402"
+      ],
+      "revised": [
+        "402"
+      ]
+    },
+    {
+      "id": "sg08",
+      "station": "synthetic",
+      "expected": [
+        "2-04"
+      ],
+      "baseline": [
+        "2"
+      ],
+      "revised": [
+        "2-04"
+      ]
+    },
+    {
+      "id": "sg09",
+      "station": "synthetic",
+      "expected": [
+        "J",
+        "K"
+      ],
+      "baseline": [],
+      "revised": [
+        "J",
+        "K"
+      ]
+    },
+    {
+      "id": "sg10",
+      "station": "synthetic",
+      "expected": [
+        "91"
+      ],
+      "baseline": [
+        "91"
+      ],
+      "revised": [
+        "91"
+      ]
+    },
+    {
+      "id": "sg11",
+      "station": "synthetic",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "sg12",
+      "station": "synthetic",
+      "expected": [
+        "R7"
+      ],
+      "baseline": [
+        "R7"
+      ],
+      "revised": [
+        "R7"
+      ]
+    },
+    {
+      "id": "sg13",
+      "station": "synthetic",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "sg14",
+      "station": "synthetic",
+      "expected": [],
+      "baseline": [
+        "T1"
+      ],
+      "revised": [
+        "T1"
+      ]
+    },
+    {
+      "id": "sg15",
+      "station": "synthetic",
+      "expected": [
+        "4-11",
+        "4-12"
+      ],
+      "baseline": [
+        "4"
+      ],
+      "revised": [
+        "4-11",
+        "4-12"
+      ]
+    },
+    {
+      "id": "sg16",
+      "station": "synthetic",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "sg17",
+      "station": "synthetic",
+      "expected": [
+        "304"
+      ],
+      "baseline": [
+        "304"
+      ],
+      "revised": [
+        "304"
+      ]
+    },
+    {
+      "id": "sg18",
+      "station": "synthetic",
+      "expected": [],
+      "baseline": [
+        "8"
+      ],
+      "revised": []
+    },
+    {
+      "id": "sg19",
+      "station": "synthetic",
+      "expected": [
+        "N"
+      ],
+      "baseline": [],
+      "revised": [
+        "N"
+      ]
+    },
+    {
+      "id": "sg20",
+      "station": "synthetic",
+      "expected": [
+        "D3",
+        "D4"
+      ],
+      "baseline": [
+        "D3",
+        "D4"
+      ],
+      "revised": [
+        "D3",
+        "D4"
+      ]
+    },
+    {
+      "id": "sg21",
+      "station": "synthetic",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "sg22",
+      "station": "synthetic",
+      "expected": [
+        "7-05"
+      ],
+      "baseline": [
+        "7"
+      ],
+      "revised": [
+        "7-05"
+      ]
+    },
+    {
+      "id": "sg23",
+      "station": "synthetic",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "sg24",
+      "station": "synthetic",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "sg25",
+      "station": "synthetic",
+      "expected": [
+        "306"
+      ],
+      "baseline": [
+        "306"
+      ],
+      "revised": [
+        "306"
+      ]
+    },
+    {
+      "id": "sg26",
+      "station": "synthetic",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "sg27",
+      "station": "synthetic",
+      "expected": [
+        "3-16"
+      ],
+      "baseline": [
+        "3"
+      ],
+      "revised": [
+        "3-16"
+      ]
+    },
+    {
+      "id": "sg28",
+      "station": "synthetic",
+      "expected": [],
+      "baseline": [
+        "A2"
+      ],
+      "revised": [
+        "A2"
+      ]
+    },
+    {
+      "id": "sg29",
+      "station": "synthetic",
+      "expected": [
+        "R"
+      ],
+      "baseline": [],
+      "revised": [
+        "R"
+      ]
+    },
+    {
+      "id": "sg30",
+      "station": "synthetic",
+      "expected": [
+        "H2"
+      ],
+      "baseline": [
+        "H2"
+      ],
+      "revised": [
+        "H2"
+      ]
+    },
+    {
+      "id": "sg31",
+      "station": "synthetic",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    },
+    {
+      "id": "sg32",
+      "station": "synthetic",
+      "expected": [],
+      "baseline": [],
+      "revised": []
+    }
+  ]
+}

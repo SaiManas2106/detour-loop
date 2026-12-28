@@ -1,0 +1,230 @@
+[
+  {
+    "id": "sg01",
+    "text": "Platform 5 for Harbor trains\nUse lift F from the booking hall. The stairs beside lift D are closed.",
+    "expected": [
+      "F"
+    ],
+    "note": "The instruction specifies F. D only locates the stairs."
+  },
+  {
+    "id": "sg02",
+    "text": "Elevator P6 is off limits to the public while contractors move barriers. A member of staff can help you find another route.",
+    "expected": [],
+    "note": "P6 is restricted. No alternative is identified."
+  },
+  {
+    "id": "sg03",
+    "text": "The south footbridge is closed. For a step-free transfer, ride elevator 18 to the concourse and take elevator 21 down to track 7.",
+    "expected": [
+      "18",
+      "21"
+    ],
+    "note": "Both elevators are required for the transfer. The track number is not equipment."
+  },
+  {
+    "id": "sg04",
+    "text": "Don't take lift 6-14, even if the doors open. The fault is intermittent.",
+    "expected": [],
+    "note": "The entire instruction prohibits 6-14."
+  },
+  {
+    "id": "sg05",
+    "text": "To leave by Broad Street, use the passage opposite lift H and follow the green line to the ramp.",
+    "expected": [],
+    "note": "H locates the passage. The instruction is to use the ramp."
+  },
+  {
+    "id": "sg06",
+    "text": "From the coach bays, take lift G2 to level 1. Bay 12 has moved to the far side of the road.",
+    "expected": [
+      "G2"
+    ],
+    "note": "G2 is the only equipment named for the trip."
+  },
+  {
+    "id": "sg07",
+    "text": "Elevator 402 will reopen after the inspection. Until then, ask at the information booth for a shuttle.",
+    "expected": [],
+    "note": "402 is a future restoration, and the alternative is a shuttle."
+  },
+  {
+    "id": "sg08",
+    "text": "The usual route via lift 2-03 is blocked by scaffolding. Please use lift 2-04 for all departures from platform 3.",
+    "expected": [
+      "2-04"
+    ],
+    "note": "The ordinary route is displaced. The new route uses 2-04, including the zero."
+  },
+  {
+    "id": "sg09",
+    "text": "EAST EXIT\nLifts J and K serve the taxi rank. Take either lift J or lift K to street level.",
+    "expected": [
+      "J",
+      "K"
+    ],
+    "note": "Both named lifts are explicitly offered as alternatives. Repetitions count once."
+  },
+  {
+    "id": "sg10",
+    "text": "Do not follow the old signs for elevator 88. Use elevator 91 instead, across from ticket window 4.",
+    "expected": [
+      "91"
+    ],
+    "note": "Only 91 is recommended. The earlier directions for 88 are withdrawn."
+  },
+  {
+    "id": "sg11",
+    "text": "If lift B returns to service before the last train, you may use it to enter the station. For now the entrance remains closed.",
+    "expected": [],
+    "note": "B is subject to reopening. No current recommendation is made."
+  },
+  {
+    "id": "sg12",
+    "text": "Passengers for the airport should take elevator R7. Elevator R8 is reserved for station staff.",
+    "expected": [
+      "R7"
+    ],
+    "note": "R7 is the public route. R8 is restricted."
+  },
+  {
+    "id": "sg13",
+    "text": "Trains will skip Market Square tonight. The replacement bus leaves from stop 20 beside lift 1-22.",
+    "expected": [],
+    "note": "1-22 is a landmark for the bus stop."
+  },
+  {
+    "id": "sg14",
+    "text": "The sign above the ticket gates still says 'Use elevator T1'. Please disregard that instruction until further notice.",
+    "expected": [],
+    "note": "The quoted direction is explicitly withdrawn."
+  },
+  {
+    "id": "sg15",
+    "text": "Changing for the Green Line? Go up in lift 4-11 and cross the walkway. Use lift 4-12 for the final descent.",
+    "expected": [
+      "4-11",
+      "4-12"
+    ],
+    "note": "Both numbered segments identify lifts on the transfer route."
+  },
+  {
+    "id": "sg16",
+    "text": "The temporary waiting area is between elevators 61 and 62 on the upper level. Please wait there for assistance.",
+    "expected": [],
+    "note": "The two numbers bound a waiting area. Neither elevator is prescribed."
+  },
+  {
+    "id": "sg17",
+    "text": "To avoid the stairs at Exit 9, use elevator 304 by the newsstand.",
+    "expected": [
+      "304"
+    ],
+    "note": "Avoiding stairs is the purpose of the affirmative direction to 304."
+  },
+  {
+    "id": "sg18",
+    "text": "Lift 8-01 at the west entrance has been shut down for repairs. Lift 8-02 is also unavailable.",
+    "expected": [],
+    "note": "Both mentions are outage reports."
+  },
+  {
+    "id": "sg19",
+    "text": "Lift M is out of service, but you can still reach both island platforms by taking lift N.",
+    "expected": [
+      "N"
+    ],
+    "note": "M is the outage and N is the offered route."
+  },
+  {
+    "id": "sg20",
+    "text": "At the parking deck, use elevator D3 or D4 to get to the station bridge. Both stop at level 2.",
+    "expected": [
+      "D3",
+      "D4"
+    ],
+    "note": "D3 and D4 share the equipment noun and both are alternatives."
+  },
+  {
+    "id": "sg21",
+    "text": "Turn right at lift S and walk through the automatic doors. The bus stop is 40 metres ahead.",
+    "expected": [],
+    "note": "S is a turning point only."
+  },
+  {
+    "id": "sg22",
+    "text": "The new gate is open. Customers arriving with luggage should use lift 7-05 rather than lift 7-02.",
+    "expected": [
+      "7-05"
+    ],
+    "note": "7-05 replaces the explicitly rejected 7-02."
+  },
+  {
+    "id": "sg23",
+    "text": "The first train from platform 2 is at 06:10. Elevator 12 is being tested and must not be used by passengers.",
+    "expected": [],
+    "note": "The numeric elevator is under test and prohibited."
+  },
+  {
+    "id": "sg24",
+    "text": "The help desk near elevator V5 closes at 9 pm. Dial 0 on the courtesy phone for assistance after hours.",
+    "expected": [],
+    "note": "V5 locates the help desk. The phone instruction does not direct riders to a lift."
+  },
+  {
+    "id": "sg25",
+    "text": "For the library exit, go past elevator 305 and use elevator 306 at the end of the hall.",
+    "expected": [
+      "306"
+    ],
+    "note": "Passengers pass 305 on foot and take 306."
+  },
+  {
+    "id": "sg26",
+    "text": "During the works, do not use lift X or lift Y. A free accessible taxi is available outside the main entrance.",
+    "expected": [],
+    "note": "The prohibition covers both named lifts."
+  },
+  {
+    "id": "sg27",
+    "text": "WHEELCHAIR ACCESS TO TRACK 2\nTake lift 3-16 from the lower concourse. At the landing, turn left.",
+    "expected": [
+      "3-16"
+    ],
+    "note": "The single lift code is 3-16. The track is a destination."
+  },
+  {
+    "id": "sg28",
+    "text": "An earlier announcement directed customers to lift A2. That advice is no longer valid. The platform is closed.",
+    "expected": [],
+    "note": "The earlier direction to A2 is retracted."
+  },
+  {
+    "id": "sg29",
+    "text": "For the street exit, take the corridor next to lift Q, then take lift R up one floor.",
+    "expected": [
+      "R"
+    ],
+    "note": "Q locates the corridor. Only R is used to change floors."
+  },
+  {
+    "id": "sg30",
+    "text": "Access to the eastbound platform is via elevator H2. Do not use elevator H3, which goes to the depot.",
+    "expected": [
+      "H2"
+    ],
+    "note": "H2 is the route. H3 is expressly excluded."
+  },
+  {
+    "id": "sg31",
+    "text": "The reopened concourse does not mean lift 3-08 is back in service. Please use the temporary ramp to reach platform 8.",
+    "expected": [],
+    "note": "The notice denies restoration of 3-08 and directs passengers to a ramp."
+  },
+  {
+    "id": "sg32",
+    "text": "Please do not attempt to use elevator 50 until staff remove the barrier. No other step-free route is available at this stop.",
+    "expected": [],
+    "note": "50 is prohibited pending a future action and no replacement is offered."
+  }
+]
