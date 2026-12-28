@@ -1,7 +1,7 @@
 """Read-only, no-network explanation of the local classifier. Never issues a decision."""
 from functools import lru_cache
 
-import location_reader
+import copy_reader
 
 EXAMPLES = (
     ("Conflicting advice", "Affected equipment: Elevator 29\nDetour: Please use elevator 29."),
@@ -13,25 +13,33 @@ EXAMPLES = (
     ("Limited opening hours", "Main lift unavailable. Only between 9.30 and 17.00, use the lift inside the market."),
     ("Map labels for one exit", "南口エレベーターは使用停止。東口のエレベーターをご利用ください。\n東口エレベーター③\n東口エレベーター⑤\n西口エレベーター⑦"),
     ("Check two exit numbers", "Use the lifts near exits 2 and 9."),
+    ("A switched lift number", "Lift 06 is closed. Use lift 02 to reach platform 4."),
+    ("A track to verify", "Lift 52 to platform 4. Arrive at platform 4 and use the lift."),
+    ("Two lifts, one landmark", "エレベーター（81号機）の隣のエレベーター（23号機）をご利用ください。"),
 )
 
 
 @lru_cache(maxsize=1)
 def _load():
-    return location_reader.load()
+    return copy_reader.load()
 
 
-def inspect(text, draft=None):
+def inspect(text, draft=None, lift_ids=None):
     if not isinstance(text, str) or not text.strip() or len(text) > 1600:
         raise ValueError("Supply one short notice.")
-    data = location_reader.predict(text, _load())
+    data = copy_reader.predict(text, _load())
     marks = [dict(span=span, role="location", id=None) for span in data["description_spans"]]
     marks.extend(dict(span=x["span"], role="map", id=x["id"]) for x in data["map_leads"])
     check = None
+    copied = None
+    if lift_ids is not None:
+        copied=copy_reader.compare_ids(data["model"],copy_reader.parse_ids(lift_ids))
+        copied["hold"]=bool(data["conflicts"] or data["update_spans"])
+    marks.extend(dict(span=x["span"], role="track", id=x["id"]) for x in data["track_leads"])
     if draft is not None:
         if not isinstance(draft,str) or not draft.strip() or len(draft)>1600:
             raise ValueError("Supply one short draft.")
-        check = location_reader.compare_exits(data,location_reader.predict(draft,_load()))
+        check = copy_reader.compare_exits(data,copy_reader.predict(draft,_load()))
     for item in data["warnings"]:
         marks.append(dict(span=item["span"], role="warning", id=item["id"]))
     for code in data["model"]:
@@ -40,6 +48,7 @@ def inspect(text, draft=None):
         for span in item["affected_spans"]:
             marks.append(dict(span=span, role="affected", id=item["id"]))
     return dict(marks=sorted(marks, key=lambda x: x["span"]),
+                copied=copied, tracks=data["track_leads"],
                 update=bool(data["update_spans"]), comparison=check, places=data["places"],
                 suggested=data["model"], conflicts=[r["id"] for r in data["conflicts"]])
 
@@ -54,7 +63,7 @@ def exit_examples(source):
               ("Changed number","Use the lifts near exits 4 and 1."),
               ("Both locations","Use the lifts near exits 4 and 6.")]
     return [dict(name=name, text=text,
-                 result=location_reader.compare_exits(dict(places=source["places"],
+                 result=copy_reader.compare_exits(dict(places=source["places"],
                                                             update_spans=source["updates"]),
-                                                       location_reader.predict(text,_load())))
+                                                       copy_reader.predict(text,_load())))
             for name,text in drafts]

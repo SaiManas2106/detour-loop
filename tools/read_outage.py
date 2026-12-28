@@ -7,6 +7,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+import copy_reader
 import location_reader
 import context_reader
 import notice_reader
@@ -24,7 +25,7 @@ import local_reader as local
 import outage_reader as role
 from outage_tokens import EXPANDED
 
-READERS = {"location": location_reader, "context": context_reader, "notice": notice_reader, "map": map_reader, "bulletin": bulletin_reader, "transit": transit_reader,
+READERS = {"copy": copy_reader, "location": location_reader, "context": context_reader, "notice": notice_reader, "map": map_reader, "bulletin": bulletin_reader, "transit": transit_reader,
            "layout": layout_reader, "groups": group_reader, "structured": structured_reader}
 
 
@@ -76,25 +77,29 @@ def read(text, method):
                   offsets="Unicode code points, zero based, end exclusive",
                   elapsed_ms=round((time.monotonic() - started) * 1000),
                   review="Check the original notice. No output confirms a working lift or an accessible route.")
-    if method in ("location", "context", "notice", "map", "bulletin", "transit", "layout", "groups"):
+    if method in ("copy","location", "context", "notice", "map", "bulletin", "transit", "layout", "groups"):
         report["source_forms"] = {key: text[a:b] for key, (a, b) in result["evidence"].items()}
         report["range_warning"] = "Read grouped labels in context. No individual members inferred."
-    if method in ("location","context"):
+    if method in ("copy","location","context"):
         report["description_spans"] = result["description_spans"]
         report["descriptive_review"] = [text[a:b] for a, b in result["description_spans"]]
         if report["description_spans"]:
             report["review"] = "Read the marked location directions. Never infer a lift ID from the location."
-    if method in ("location", "context", "notice"):
+    if method in ("copy","location", "context", "notice"):
         report["warnings"] = result["warnings"]
-    if method == "location":
+    if method == "copy":
+        report["track_leads"]=result["track_leads"]
+        if report["track_leads"]:
+            report["review"]="Check the track and lift references together. A shared location cannot confirm the lift."
+    if method in ("copy","location"):
         for key in ("map_leads","update_spans","excluded","places"):
             report[key] = result[key]
         if result["update_spans"]:
             report["review"] = "Check the restoration wording before reusing any earlier instruction."
-    if method in ("location", "context", "map", "notice"):
+    if method in ("copy","location", "context", "map", "notice"):
         report["mention_groups"] = [dict(ids=[k for k, _, _ in m.codes], spans=[[a, b] for _, a, b in m.codes])
                                     for m in groups]
-    if method in ("location", "context", "notice", "map", "bulletin"):
+    if method in ("copy","location", "context", "notice", "map", "bulletin"):
         report["conflicts"] = result["conflicts"]
         if result["conflicts"]:
             report["review"] = ("Hold for review. The same ID appears in an affected field and a recommendation. "
@@ -105,7 +110,7 @@ def read(text, method):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", choices=["linear", "llama", "mention-linear", "mention-llama", *READERS],
-                        required=True, help="Use location for the latest offline text reader.")
+                        required=True, help="Use copy for the latest offline text reader.")
     args = parser.parse_args()
     try:
         text = sys.stdin.buffer.read(64004).decode("utf-8-sig")
