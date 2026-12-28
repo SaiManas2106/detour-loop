@@ -125,6 +125,7 @@ def main():
         ("direct warnings", [*PYTHON, "tools/warning_check.py"]),
         ("first operator and role checks", [*PYTHON, "tools/role_audit.py"]),
         ("revised exit directions", [*PYTHON, "tools/role_retest.py"]),
+        ("station status review", [*PYTHON, "tools/watch_audit.py"]),
         ("identifier changes", [*PYTHON, "tools/identifier_audit.py"]),
         ("context weights", [*PYTHON, "tools/train_context.py"]),
         ("transfer and known cases", [*PYTHON, "tools/context_eval.py"]),
