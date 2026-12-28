@@ -7,6 +7,9 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+import mention_model
+import mention_llama
+from outage_mentions import mentions
 import lift_classifier as fit
 import local_reader as local
 import outage_reader as role
@@ -18,9 +21,25 @@ def read(text, method):
         raise ValueError("Provide one nonempty notice up to 16,000 characters.")
     started = time.monotonic()
     evidence = {}
-    for code, (start, end), _ in fit.events(text, EXPANDED):
-        evidence.setdefault(code, []).append([start, end])
-    if method == "llama":
+    if method in ("mention-llama", "mention-linear"):
+        groups = list(mentions(text))
+        for m in groups:
+            for code, start, end in m.codes:
+                evidence.setdefault(code, []).append([start, end])
+    else:
+        for code, (start, end), _ in fit.events(text, EXPANDED):
+            evidence.setdefault(code, []).append([start, end])
+    if method == "mention-linear":
+        result = mention_model.predict(text, mention_model.load())
+        detail, failed = result["scores"], False
+    elif method == "mention-llama":
+        local.identity()
+        result = mention_llama.infer(text)
+        detail, failed = {}, result["failure"]
+        for m, vote in zip(groups, result["votes"], strict=True):
+            for code, _, _ in m.codes:
+                detail.setdefault(code, []).append(vote)
+    elif method == "llama":
         local.identity()
         result = role.infer(text, EXPANDED)
         detail = result["votes"]
@@ -43,7 +62,7 @@ def read(text, method):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--model", choices=["linear", "llama"], required=True)
+    parser.add_argument("--model", choices=["linear", "llama", "mention-linear", "mention-llama"], required=True)
     args = parser.parse_args()
     try:
         text = sys.stdin.buffer.read(64004).decode("utf-8-sig")
