@@ -1,0 +1,132 @@
+{
+  "metrics": {
+    "notice": {
+      "correct": 2,
+      "extra": 0,
+      "missed": 0,
+      "exact": 8,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "context": {
+      "correct": 2,
+      "extra": 0,
+      "missed": 0,
+      "exact": 8,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "cases": 8,
+    "conflicts": [],
+    "descriptive": {
+      "correct": 3,
+      "extra": 0,
+      "missed": 0,
+      "exact": 8,
+      "precision": 1.0,
+      "recall": 1.0
+    },
+    "errors": []
+  },
+  "rows": [
+    {
+      "id": "new21-01",
+      "expected": [],
+      "notice": [],
+      "context": [],
+      "conflicts": [],
+      "direction": false,
+      "spans": []
+    },
+    {
+      "id": "new21-02",
+      "expected": [
+        "2"
+      ],
+      "notice": [
+        "2"
+      ],
+      "context": [
+        "2"
+      ],
+      "conflicts": [],
+      "direction": false,
+      "spans": []
+    },
+    {
+      "id": "new21-03",
+      "expected": [],
+      "notice": [],
+      "context": [],
+      "conflicts": [],
+      "direction": true,
+      "spans": [
+        [
+          178,
+          281
+        ]
+      ]
+    },
+    {
+      "id": "new21-04",
+      "expected": [
+        "1"
+      ],
+      "notice": [
+        "1"
+      ],
+      "context": [
+        "1"
+      ],
+      "conflicts": [],
+      "direction": false,
+      "spans": []
+    },
+    {
+      "id": "new21-05",
+      "expected": [],
+      "notice": [],
+      "context": [],
+      "conflicts": [],
+      "direction": false,
+      "spans": []
+    },
+    {
+      "id": "new21-06",
+      "expected": [],
+      "notice": [],
+      "context": [],
+      "conflicts": [],
+      "direction": false,
+      "spans": []
+    },
+    {
+      "id": "new21-07",
+      "expected": [],
+      "notice": [],
+      "context": [],
+      "conflicts": [],
+      "direction": true,
+      "spans": [
+        [
+          240,
+          287
+        ]
+      ]
+    },
+    {
+      "id": "new21-08",
+      "expected": [],
+      "notice": [],
+      "context": [],
+      "conflicts": [],
+      "direction": true,
+      "spans": [
+        [
+          119,
+          252
+        ]
+      ]
+    }
+  ]
+}
