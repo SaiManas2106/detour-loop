@@ -1,6 +1,8 @@
 # Which lift can an editor name for passengers?
 
-**The latest reader found eight of twelve requested passenger IDs on the final 16 previously unseen passages. The original found five.** Neither made an extra recommendation there. All eight correct suggestions came from ordinary directions. We still cannot estimate precision on unseen transit outages naming a replacement.
+[Later tests of freight, access conditions and places](layout.md) include both the improvements on this material and the failures on two subsequent batches.
+
+**The grouped reader found eight of twelve requested passenger IDs on the final 16 previously unseen passages. The original found five.** Neither made an extra recommendation there. All eight correct suggestions came from ordinary directions. We still cannot estimate precision on unseen transit outages naming a replacement.
 
 ## Try it in under a minute
 
