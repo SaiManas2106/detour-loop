@@ -13,19 +13,43 @@ from tools.agency_eval import interval
 import assistance_review as reader
 
 
-def labels():
+def labels(holdout=False):
     prior, _ = prose_audit.audit()
     for name in ("assistance-sources", "assistance-transfer", "assistance-dsb"):
         operator_gate.screen_batch(prior, prose_audit.read(name))
     rows = prose_audit.read("assistance-regions")
+    if holdout:
+        operator_gate.screen_batch(prior, rows)
+        rows = prose_audit.read("assistance-boundaries")
     for item, grade in zip(rows, operator_gate.screen_batch(prior, rows), strict=True):
         if grade["review"] != item["review"] or (item["section"] == "new") != (not grade["review"]):
             raise ValueError("Check prior exposure of " + item["id"])
     return rows
 
 
-def replay(folder, rows, predict):
-    inputs = json.loads((folder / "regional29.json").read_bytes())
+def observe(label, t, predict, weights):
+    result = predict(t, weights)
+    ids = sorted(result["model"])
+    evidence = {k: result["evidence"][k] for k in ids}
+    down = result["affected"]
+    for key, (a, b) in list(evidence.items()) + [(r["id"], r["span"]) for r in down]:
+        if unicodedata.normalize("NFKC", t[a:b]).upper() != key:
+            raise ValueError("Check ID offset " + label["id"])
+    # Use the same ID comparison that the desk calls, one proposed number at a time.
+    proposals = sorted(set(label["expected"] + label["affected"]))
+    warnings = []
+    for key in proposals:
+        if key not in unicodedata.normalize("NFKC", t).upper():
+            raise ValueError("Proposal is missing from source " + label["id"])
+        decision = reader.compare(result, [key])
+        if decision["hold"] and key in decision["affected"]:
+            warnings.append(key)
+    return dict(id=label["id"], recommendations=evidence,
+                affected=down, proposals=proposals, warned=warnings)
+
+
+def replay(folder, rows, predict, filename="regional29.json"):
+    inputs = json.loads((folder / filename).read_bytes())
     observed = []
     weights = reader.load()
     for label, src in zip(rows, inputs, strict=True):
@@ -33,24 +57,7 @@ def replay(folder, rows, predict):
         if (src["id"] != label["id"] or prose_audit.digest(t) != label["sha256"]
                 or prose_audit.role_audit.fingerprint(src) != label["normalized"]):
             raise ValueError("Check captured source " + label["id"])
-        result = predict(t, weights)
-        ids = sorted(result["model"])
-        evidence = {k: result["evidence"][k] for k in ids}
-        down = result["affected"]
-        for key, (a, b) in list(evidence.items()) + [(r["id"], r["span"]) for r in down]:
-            if unicodedata.normalize("NFKC", t[a:b]).upper() != key:
-                raise ValueError("Check ID offset " + label["id"])
-        # Use the same ID comparison that the desk calls, one proposed number at a time.
-        proposals = sorted(set(label["expected"] + label["affected"]))
-        warnings = []
-        for key in proposals:
-            if key not in unicodedata.normalize("NFKC", t).upper():
-                raise ValueError("Proposal is missing from source " + label["id"])
-            decision = reader.compare(result, [key])
-            if decision["hold"] and key in decision["affected"]:
-                warnings.append(key)
-        observed.append(dict(id=label["id"], recommendations=evidence,
-                             affected=down, proposals=proposals, warned=warnings))
+        observed.append(observe(label, t, predict, weights))
     return observed
 
 
@@ -111,8 +118,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--captures", type=Path)
     parser.add_argument("--current", action="store_true")
+    parser.add_argument("--holdout", action="store_true")
     args = parser.parse_args()
-    rows = labels()
+    rows = labels(args.holdout)
+    if args.holdout:
+        for version, predict in (("before", reader.predict_before_lists), ("current", reader.predict)):
+            record = prose_audit.read("assistance-boundaries-results")[version]
+            if summarize(rows, record["results"]) != record["summary"]:
+                raise ValueError("Check holdout results")
+            if args.captures and record["results"] != replay(args.captures, rows, predict, "transfer29.json"):
+                raise ValueError("Check holdout replay")
+            for key, stats in record["summary"].items():
+                r = stats["all"]
+                print(version, key, r["n"], "controls. Extra suggestions", r["extra"],
+                      "extra affected", r["extra_affected"])
+        return
     first = prose_audit.read("assistance-regions-first")
     record = prose_audit.read("assistance-regions-retest") if args.current else first
     predict = reader.predict if args.current else reader.predict_before_lists
