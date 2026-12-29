@@ -1,0 +1,802 @@
+{
+  "before": [
+    {
+      "id": "festival",
+      "recommendations": {
+        "4": [
+          167,
+          168
+        ],
+        "5": [
+          243,
+          244
+        ],
+        "6": [
+          132,
+          133
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "4",
+        "5",
+        "6"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "jordan",
+      "recommendations": {
+        "1": [
+          117,
+          118
+        ],
+        "2": [
+          205,
+          206
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "1",
+        "2"
+      ],
+      "warned": [],
+      "conditions": [
+        [
+          3,
+          135
+        ],
+        [
+          137,
+          223
+        ]
+      ],
+      "held": true,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "pauls",
+      "recommendations": {
+        "3": [
+          137,
+          138
+        ],
+        "4": [
+          142,
+          143
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "3",
+        "4",
+        "5"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": true,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "gallery",
+      "recommendations": {
+        "4": [
+          209,
+          210
+        ],
+        "6": [
+          87,
+          88
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "4",
+        "6"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "peoria",
+      "recommendations": {
+        "5": [
+          101,
+          102
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "5"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "nexus",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "1",
+        "2"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "laundry",
+      "recommendations": {
+        "2": [
+          138,
+          139
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "2"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "retail",
+      "recommendations": {
+        "5": [
+          17,
+          18
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "5"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "airport",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "skoyen",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "nuremberg",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "conference",
+      "recommendations": {
+        "3": [
+          143,
+          144
+        ],
+        "4": [
+          148,
+          149
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "3",
+        "4"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "canterbury",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "rail-platform",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "walking",
+      "recommendations": {
+        "4": [
+          312,
+          313
+        ],
+        "5": [
+          382,
+          383
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "4",
+        "5"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "parkade",
+      "recommendations": {
+        "6": [
+          79,
+          80
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "6"
+      ],
+      "warned": [],
+      "conditions": [
+        [
+          0,
+          143
+        ]
+      ],
+      "held": true,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "dock",
+      "recommendations": {
+        "5": [
+          91,
+          92
+        ],
+        "6": [
+          430,
+          431
+        ]
+      },
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "shoreline",
+      "recommendations": {
+        "1": [
+          975,
+          976
+        ],
+        "G1": [
+          536,
+          538
+        ],
+        "G2": [
+          542,
+          544
+        ]
+      },
+      "affected": [
+        {
+          "id": "2",
+          "span": [
+            35,
+            36
+          ]
+        }
+      ],
+      "proposals": [
+        "1",
+        "2",
+        "G1",
+        "G2"
+      ],
+      "warned": [
+        "2"
+      ],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    }
+  ],
+  "current": [
+    {
+      "id": "festival",
+      "recommendations": {
+        "4": [
+          167,
+          168
+        ],
+        "5": [
+          243,
+          244
+        ],
+        "6": [
+          132,
+          133
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "4",
+        "5",
+        "6"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "jordan",
+      "recommendations": {
+        "1": [
+          117,
+          118
+        ],
+        "2": [
+          205,
+          206
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "1",
+        "2"
+      ],
+      "warned": [],
+      "conditions": [
+        [
+          2,
+          136
+        ],
+        [
+          3,
+          135
+        ],
+        [
+          137,
+          223
+        ],
+        [
+          137,
+          224
+        ]
+      ],
+      "held": true,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "pauls",
+      "recommendations": {
+        "3": [
+          137,
+          138
+        ],
+        "4": [
+          142,
+          143
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "3",
+        "4",
+        "5"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": true,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "gallery",
+      "recommendations": {
+        "4": [
+          209,
+          210
+        ],
+        "6": [
+          87,
+          88
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "4",
+        "6"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "peoria",
+      "recommendations": {
+        "5": [
+          101,
+          102
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "5"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "nexus",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "1",
+        "2"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "laundry",
+      "recommendations": {
+        "2": [
+          138,
+          139
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "2"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "retail",
+      "recommendations": {
+        "5": [
+          17,
+          18
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "5"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "airport",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "skoyen",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "nuremberg",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "conference",
+      "recommendations": {
+        "3": [
+          143,
+          144
+        ],
+        "4": [
+          148,
+          149
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "3",
+        "4"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "canterbury",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "rail-platform",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "walking",
+      "recommendations": {
+        "4": [
+          312,
+          313
+        ],
+        "5": [
+          382,
+          383
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "4",
+        "5"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "parkade",
+      "recommendations": {
+        "6": [
+          79,
+          80
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "6"
+      ],
+      "warned": [],
+      "conditions": [
+        [
+          0,
+          143
+        ]
+      ],
+      "held": true,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "dock",
+      "recommendations": {
+        "5": [
+          91,
+          92
+        ],
+        "6": [
+          430,
+          431
+        ]
+      },
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "shoreline",
+      "recommendations": {
+        "1": [
+          975,
+          976
+        ],
+        "G1": [
+          536,
+          538
+        ],
+        "G2": [
+          542,
+          544
+        ]
+      },
+      "affected": [
+        {
+          "id": "2",
+          "span": [
+            35,
+            36
+          ]
+        }
+      ],
+      "proposals": [
+        "1",
+        "2",
+        "G1",
+        "G2"
+      ],
+      "warned": [
+        "2"
+      ],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    }
+  ]
+}
