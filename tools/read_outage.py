@@ -7,7 +7,7 @@ import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-import prose_review
+import assistance_review
 import location_reader
 import context_reader
 import notice_reader
@@ -25,7 +25,7 @@ import local_reader as local
 import outage_reader as role
 from outage_tokens import EXPANDED
 
-READERS = {"copy": prose_review, "location": location_reader, "context": context_reader, "notice": notice_reader, "map": map_reader, "bulletin": bulletin_reader, "transit": transit_reader,
+READERS = {"copy": assistance_review, "location": location_reader, "context": context_reader, "notice": notice_reader, "map": map_reader, "bulletin": bulletin_reader, "transit": transit_reader,
            "layout": layout_reader, "groups": group_reader, "structured": structured_reader}
 
 
@@ -107,6 +107,7 @@ def read(text, method):
             report["review"]="Check the equipment named in the work notice and verify any replacement separately."
         report["spacing_repaired"]=result["spacing_repaired"]
         report["track_leads"]=result["track_leads"]
+        report["support"]=result["support"]
         if report["track_leads"]:
             report["review"]="Check the track and lift references together. A shared location cannot confirm the lift."
     if method in ("copy","location"):

@@ -32,10 +32,10 @@ class Part:
         return self.shape,self.slots
 
 
-def extract(text,reading):
+def extract(text,reading,contextualize=prose_review.contextualize):
     """Retain exact source spans. A platform number alone is never a lift reference."""
     wanted=set(reading["model"])
-    mentions=sorted({(a,b,key) for m in prose_review.contextualize(text)
+    mentions=sorted({(a,b,key) for m in contextualize(text)
                      for key,a,b in m.codes if key in wanted})
     if {key for _,_,key in mentions}!=wanted or any(
             x[1]>y[0] for x,y in zip(mentions,mentions[1:])):
@@ -71,7 +71,7 @@ def extract(text,reading):
     return result
 
 
-def compare(text,draft,source,target):
+def compare(text,draft,source,target,*,contextualize=prose_review.contextualize):
     """The ID check has priority. Compare assignments only after both sets match."""
     result=prose_review.compare_prose(source,target)
     if result["status"]!="same" or len(result["source"])<2:
@@ -87,7 +87,7 @@ def compare(text,draft,source,target):
                       assignment=info)
         return result
 
-    left,right=extract(text,source),extract(draft,target)
+    left,right=extract(text,source,contextualize),extract(draft,target,contextualize)
     if not left or not right or left.keys()!=right.keys():
         return report("uncertain")
     differences=[k for k in left if left[k].content()!=right[k].content()]

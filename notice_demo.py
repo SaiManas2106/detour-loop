@@ -2,9 +2,8 @@
 from functools import lru_cache
 
 import copy_reader
-import instruction_review
+import assistance_review as reader
 import lift_steps
-import prose_review
 
 EXAMPLES = (
     ("Conflicting advice", "Affected equipment: Elevator 29\nDetour: Please use elevator 29."),
@@ -36,7 +35,7 @@ def _load():
 def inspect(text, draft=None, lift_ids=None):
     if not isinstance(text, str) or not text.strip() or len(text) > 1600:
         raise ValueError("Supply one short notice.")
-    data = prose_review.predict(text, _load())
+    data = reader.predict(text, _load())
     marks = [dict(span=span, role="location", id=None) for span in data["description_spans"]]
     marks.extend(dict(span=x["span"], role="map", id=x["id"]) for x in data["map_leads"])
     check = None
@@ -44,21 +43,23 @@ def inspect(text, draft=None, lift_ids=None):
     directions = None
     movements = None
     prose = None
+    missing_support = []
     if lift_ids is not None:
-        copied=prose_review.compare(data,copy_reader.parse_ids(lift_ids))
+        copied=reader.compare(data,copy_reader.parse_ids(lift_ids))
     marks.extend(dict(span=x["span"], role="track", id=x["id"]) for x in data["track_leads"])
     if draft is not None:
         if not isinstance(draft,str) or not draft.strip() or len(draft)>1600:
             raise ValueError("Supply one short draft.")
-        draft_data=prose_review.predict(draft,_load())
-        directions=prose_review.compare_directions(data,draft_data)
+        draft_data=reader.predict(draft,_load())
+        missing_support=sorted(data["support"].keys()-draft_data["support"].keys())
+        directions=reader.compare_directions(data,draft_data)
         movements=lift_steps.compare(data["steps"],draft_data["steps"])
         places = data["places"] or draft_data["places"]
-        if directions is None and movements is None and not data["steps"] and (
-                not places or any(row[k] for row in (data,draft_data)
-                                  for k in ("model","affected","maintenance","goods","warnings"))):
-            prose=instruction_review.compare(text,draft,data,draft_data)
-        if places or (directions is None and movements is None and prose is None):
+        explicit=any(row[k] for row in (data,draft_data)
+                     for k in ("model","affected","maintenance","goods","warnings"))
+        if directions is None and (explicit or (not places and not data["steps"] and not data["support"])):
+            prose=reader.compare_draft(text,draft,data,draft_data)
+        if places:
             check=copy_reader.compare_exits(data,draft_data)
     marks.extend(dict(span=x["span"], role="goods", id=x["id"]) for x in data["goods"])
     for item in data["warnings"]:
@@ -81,6 +82,7 @@ def inspect(text, draft=None, lift_ids=None):
             marks.append(mark)
     return dict(marks=sorted(marks, key=lambda x: x["span"]),
                 movements=movements, steps=data["steps"], prose=prose,
+                support=sorted(data["support"]),missing_support=missing_support,
                 affected=sorted({m["id"] for m in data["affected"]}),
                 directions=directions, goods=sorted({m["id"] for m in data["goods"]}),
                 paths=data["paths"], assisted=data["assisted"], conditions=data["condition_spans"],
@@ -193,7 +195,7 @@ def archive_demo(status,scale,paired):
                       conflicts=row["conflict"],update_spans=row["updated"])
         examples.append(dict(title=title,alert=key,description=description,
                              affected=row["affected"],expected=row["after"],draft=draft,
-                             result=prose_review.compare(source,draft),
+                             result=reader.compare(source,draft),
                              url="https://performancedata.mbta.com/",literal=True))
     all_rows = scale["all"]
     controls = paired["all"]

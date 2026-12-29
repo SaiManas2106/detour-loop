@@ -155,6 +155,8 @@ def main():
         ("harmless rewording", [*PYTHON, "tools/paraphrases.py"]),
         ("instruction first", [*PYTHON, "tools/instruction_audit.py"]),
         ("instruction retest", [*PYTHON, "tools/instruction_audit.py","--current"]),
+        ("assistance first", [*PYTHON, "tools/assistance_audit.py"]),
+        ("assistance retest", [*PYTHON, "tools/assistance_audit.py","--current"]),
         ("hourly workload", [*PYTHON, "tools/workload.py"]),
         ("draft workload", [*PYTHON, "tools/impact.py"]),
         ("replay", [*PYTHON, "tools/replay.py"]),

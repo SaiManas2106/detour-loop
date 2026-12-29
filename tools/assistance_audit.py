@@ -59,7 +59,7 @@ def exchange(text,expected):
     return draft
 
 
-def grid():
+def grid(reader=prose_review):
     outcomes=[]
     weights=prose_review.load()
     for group in ("dev","test","confirm"):
@@ -72,9 +72,21 @@ def grid():
                 b=prose_review.predict(draft,weights)
                 before=prose_review.compare_prose(a,b)
                 after=instruction_review.compare(text,draft,a,b)
+                if reader!=prose_review:
+                    from notice_demo import inspect
+                    result=inspect(text,draft)
+                    after=result["prose"]
+                    if not after or not after["hold"]:
+                        raise ValueError("Missing equipment review "+key)
+                    if a["steps"] and a["steps"]["manual"]:
+                        if not after["movement_review"] or result["movements"]["status"]!="manual":
+                            raise ValueError("Lost separate movement warning")
+                    exact=sorted(expected)==result["suggested"]==after["draft"]
+                else:
+                    exact=sorted(expected)==sorted(a["model"])==sorted(b["model"])
                 outcomes.append(dict(id=key,group=group,kind=kind,hash=prose_audit.digest(draft),
                     expected=kind=="exchange" and key not in CHOICES,
-                    exact=sorted(expected)==sorted(a["model"])==sorted(b["model"]),
+                    exact=exact,
                     previous=before["status"],current=after["status"],sequence=kind=="exchange"))
     return outcomes
 
@@ -103,7 +115,11 @@ def main():
         reader=prose_review
         if args.current:
             import assistance_review as reader
-        outcomes=dict(japan=japanese(args.captures,reader,rows),us=grid())
+        outcomes=dict(japan=japanese(args.captures,reader,rows),us=grid(reader))
+        if args.current:
+            prose_audit.prior_readings(reader,True)
+            if prose_audit.passages(args.captures,reader,prose_audit.audit()[1])!=prose_audit.read("prose-retest")["readings"]:
+                raise ValueError("Lost a multilingual reading")
         if args.record:
             with (ROOT/"data"/(name+".json")).open("x",encoding="utf-8",newline="\n") as f:
                 json.dump(outcomes,f,sort_keys=True,separators=(",",":"))
@@ -120,8 +136,16 @@ def main():
     keys={(r["group"],r["id"]) for r in other}
     if len(keys)!=19 or not CHOICES<=set(x[1] for x in keys) or len(other)!=38:
         raise ValueError("Changed US cohort")
-    if args.current and other!=prose_audit.read("assistance-first")["us"]:
-        raise ValueError("Changed assignment test")
+    first=prose_audit.read("assistance-first")["us"]
+    displayed=prose_audit.read("assistance-visible")
+    for r,a,b in zip(other,first,displayed,strict=True):
+        if any(r[k]!=a[k] for k in ("group","id","kind","hash","expected","previous","sequence")):
+            raise ValueError("Changed assignment test")
+        if (any(r[k]!=b[k] for k in ("id","kind","expected")) or
+                b["displayed"]!=("manual" if b["has_movement"] else a["current"])):
+            raise ValueError("Check prior visible decisions")
+        if args.current and (not r["exact"] or r["current"]!=("changed" if r["expected"] else "same")):
+            raise ValueError("Check assignment "+r["id"])
     reference={(g,str(r["id"])):r["sha256"] for g in ("dev","test","confirm")
                for r in prose_audit.read("cross-"+g)["details"]}
     for group,key in keys:
@@ -130,8 +154,10 @@ def main():
                 or pair["exchange"]["expected"]!=(key not in CHOICES)
                 or pair["original"]["hash"]==pair["exchange"]["hash"]):
             raise ValueError("Unpaired source "+key)
-    for method in ("previous","sequence","current"):
-        print(method,summarize(other,method),"inexact",sum(not r["exact"] for r in other))
+    print("Sequence",summarize(other,"sequence"))
+    print("Initial desk",summarize(displayed,"displayed"))
+    print("Revised desk" if args.current else "Initial comparison",
+          summarize(other,"current"),"inexact ID sets",sum(not r["exact"] for r in other))
 
 
 if __name__=="__main__":
