@@ -24,7 +24,7 @@ def cue_reader(text, weights):
     return output
 
 
-VERSIONS = (("before", reader.predict_roles), ("cues", cue_reader), ("current", reader.predict))
+VERSIONS = (("before", reader.predict_roles), ("cues", cue_reader), ("current", reader.predict_clauses))
 
 
 def template(text):
@@ -56,7 +56,7 @@ def archive(folder):
     changes = {}
     for text in sorted(samples):
         old = reader.predict_roles(text, weights)
-        new = reader.predict(text, weights)
+        new = reader.predict_clauses(text, weights)
         if old == new:
             continue
         for key in ("model", "affected", "staff", "goods", "condition_spans", "access_points"):

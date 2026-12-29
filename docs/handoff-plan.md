@@ -1,0 +1,10 @@
+# When an instruction continues on the next line
+
+Baseline [0da90d2](https://github.com/SaiManas2106/detour-loop/commit/0da90d2) on December 29. The [previous 19 passages](clause-followup.md) are now development material. Keep the first field predictions intact. Only one of the 17 new publishers improved in that round.
+
+* Evaluate the same role model on the same 292 authored phrases using the strict family and matching-input exclusion. Previous result 63 errors, including 14 staff directions labelled for passengers. Test a sparse decision tree and compare to both the previous selector and an explicit semantic rule that separates assistance from worker access. Include the rule even if it matches or beats the model. The authored phrases make such a rule possible. These comparisons inform development only.
+* Model the scope of an instruction in a short section. Test transfer verbs, repeated units, interruption, negation, restrictions, a new audience and line breaks. The [144 fictional cases](../tools/handoff_cases.py) are twelve patterns in four languages with three ID rotations. The previous reader found 93 passenger IDs with 42 extra and 39 missed, 9/48 cargo roles, 9/48 staff roles, 9/24 conditions and 12/12 closure warnings.
+* Preserve correct links and warnings individually on earlier material. Check purpose labels, source offsets, previous synthetic suites, Boston and changes in the private archive. Resolve regressions on development material before finalizing the candidate.
+* Freeze the candidate before looking for fresh sources. Keep only one passage per publisher and screen publisher, operator, host, text and renumbered templates. Lock labels and provenance before scoring. Report fresh transit notices that explicitly name numbered alternatives separately from indexed excerpts, other sectors and known operators. Show incomplete lists, role and qualifier errors even when the IDs look right. Keep all first readings unchanged.
+
+No real passages enter model fitting. Preserve editor approval and the local, zero-cost workflow.

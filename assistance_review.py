@@ -249,10 +249,14 @@ def predict_roles(text, weights):
     return result
 
 
-def predict(text, weights):
+def predict_clauses(text, weights):
     result = predict_roles(text, weights)
     clause_reader.apply(text, result, base.record_affected)
     return result
+
+
+def predict(text, weights):
+    return predict_clauses(text, weights)
 
 
 def changed_support(text,draft,source,target):
