@@ -1,0 +1,148 @@
+{
+  "version": "7869abd",
+  "rows": [
+    {
+      "id": "rail-00",
+      "agency": "Keio",
+      "url": "https://www.keio.co.jp/news/update/announce/announce2023/20230414_shinsen.pdf#page=1",
+      "template": "diversion",
+      "group": "operator-outage",
+      "expected": [],
+      "goods": [],
+      "sha256": "45590805cfb1d3bde5b53b8bc11a5636becd8b925b1946ccdfcc0e63aad13a84",
+      "normalized": "5b191c6aa243e2a12ed235a91e425470ccb29a4c7f87268632402d6d897ec12b",
+      "station": "Shinsen",
+      "file_sha256": "f59792daae9ad828784195c10e8bae37a7c8e0375fdcf63668cdcac350e90c37"
+    },
+    {
+      "id": "rail-01",
+      "agency": "Keio",
+      "url": "https://www.keio.co.jp/news/update/announce/announce2023/20230814shinsen.pdf#page=1",
+      "template": "diversion",
+      "group": "operator-outage",
+      "expected": [],
+      "goods": [],
+      "sha256": "57a1259dd71978fa10ee8baac108d3b4c19f75b6e74a54d093aa0f51958302a1",
+      "normalized": "ae8cacfa8c4ed352c4936684b9a97dbae16a4f39138ef4c71539737709858b8f",
+      "station": "Shinsen",
+      "file_sha256": "07be1ce9f5f72bd7961e1fa7d3ecfac1e07b007288ae42d493081528be904b22"
+    },
+    {
+      "id": "rail-02",
+      "agency": "Keio",
+      "url": "https://www.keio.co.jp/news/update/announce/announce2024/pdf/202400917_hamadayma.pdf#page=1",
+      "template": "stair-climber",
+      "group": "operator-outage",
+      "expected": [],
+      "goods": [],
+      "sha256": "acca057de550fbb35de940e1e9bb1dd91b965a6f565e597fd6a84388277e5592",
+      "normalized": "4ed44dbe4aaede7aaa9583f65603d91165944f1fb1b36476e193dfe0b879f791",
+      "station": "Hamadayama",
+      "file_sha256": "94a623e16598fa1d76f7a4cf98bf30d7718f2b164f2aacae7d43c0ba14a4e2da"
+    },
+    {
+      "id": "rail-03",
+      "agency": "Keio",
+      "url": "https://www.keio.co.jp/news/update/announce/announce2026/pdf/0424_sengawa.pdf#page=1",
+      "template": "stair-climber",
+      "group": "operator-outage",
+      "expected": [],
+      "goods": [],
+      "sha256": "fc4d10c245fb6bfd6eb2678ab9fc87edb2aa7f64f4a36e190f1d040c08782096",
+      "normalized": "b21eed80ea2e995c40602a6936ee4cd9f9f613a422a11c6cbda39f66369f1ead",
+      "station": "Sengawa",
+      "file_sha256": "8b3a1c1224a50ab89e232244bfe3adac05e10506e9dc294c35e7bc8835c39126"
+    },
+    {
+      "id": "rail-08",
+      "agency": "Nankai",
+      "url": "https://www.nankai.co.jp/library/company/news/pdf/201015_1.pdf#page=3",
+      "template": "alternate-platform",
+      "group": "operator-outage",
+      "expected": [],
+      "goods": [],
+      "sha256": "8a512af5a17d5267430cc7f8a3cb211d423e06571fa44d7693c5c6737650c86a",
+      "normalized": "bee0a08cc8b24a0f6dd898e8647c4d4d53f327c6432c541cfa32c155a1fbaf02",
+      "station": "Shin-Imamiya",
+      "file_sha256": "5935a9691fd916a4d5def2c18424e8ea22509bd44592d0c522efe56b776f54d8"
+    },
+    {
+      "id": "rail-09",
+      "agency": "Nankai",
+      "url": "https://www.nankai.co.jp/library/company/news/pdf/210715.pdf#page=2",
+      "template": "works",
+      "group": "operator-outage",
+      "expected": [],
+      "goods": [],
+      "sha256": "f49f302c8801ec80ea957aa6a301b52a39be5f6799da2014a62ef5d4261a9b28",
+      "normalized": "169ef67290a72a88daab96e21831c809bd81156d6ed087aa1abf505c67c82de1",
+      "station": "Nakamozu",
+      "file_sha256": "deb465e5c3c5932196da8ad36f9b1b967d8881b7a980149cec2eca30d64d76e4"
+    },
+    {
+      "id": "rail-10",
+      "agency": "Nankai",
+      "url": "https://www.nankai.co.jp/library/company/news/pdf/210318_2.pdf#page=2",
+      "template": "new-access",
+      "group": "other",
+      "expected": [],
+      "goods": [],
+      "sha256": "d09d196112b35226165d8b766c7a81bd2d3136364801aa742838ff8ed2acc4a4",
+      "normalized": "5004c231c73cc25fadb1e7408e52387ec1b285ad9961a1bb15d7bf7e84a6bfd8",
+      "station": "Hagoromo and Takaishi",
+      "file_sha256": "50b26b2a2d7b36083107d435e62ca2d9bb976690d51b44a258c871b91c3ffe22"
+    },
+    {
+      "id": "tower-0",
+      "agency": "Taman Rasuna",
+      "url": "https://tamanrasuna.or.id/kegiatan-2917-perpanjangan-pekerjaan-perbaikan-lift-3-tower-16--tr-386-x-2025",
+      "template": "goods-after",
+      "group": "housing",
+      "expected": [],
+      "goods": [
+        "2"
+      ],
+      "sha256": "93d0c3d693c4f5f1882710a5016e4cce1e041fc50a0d9f6126649767e988bf0b",
+      "normalized": "15b006ea87c484b1df3c27cc576cc204de04af59aa9c9890e6d0031fb42ef848"
+    },
+    {
+      "id": "tower-1",
+      "agency": "Taman Rasuna",
+      "url": "https://tamanrasuna.or.id/kegiatan-3168-penonaktifan-lift-3-tower-10--tr-127-iv-2026",
+      "template": "goods-before",
+      "group": "housing",
+      "expected": [],
+      "goods": [
+        "2"
+      ],
+      "sha256": "07a8fd1c7cf51993f17f0531857114eac4845dae0f210f8fbe67872bf449da40",
+      "normalized": "72415e5952bc594af7ad4cd6203c9d9970b92e1f9dc62084d3b0a844382dc818"
+    },
+    {
+      "id": "tower-2",
+      "agency": "Taman Rasuna",
+      "url": "https://tamanrasuna.or.id/pengumuman-3498-pelaksanaan-pekerjaan-tindak-lanjut-hasil-general-check-up--gcu--lift--tr-546-xi-2026",
+      "template": "scheduled",
+      "group": "housing",
+      "expected": [
+        "2"
+      ],
+      "goods": [],
+      "sha256": "7e4ca8f99712fc9c135f9323b3ba95e5cbbadb7d086e72f8a6568fb897efef93",
+      "normalized": "ed47f7bb0b4790d227dd94fc9c13369483900da1460ef25bca5631d83d9012a3"
+    },
+    {
+      "id": "tower-3",
+      "agency": "Taman Rasuna",
+      "url": "https://tamanrasuna.or.id/pengumuman-3515-gangguan-operasional-lift-3--barang---tower-1--tr-565-xi-2026",
+      "template": "breakdown",
+      "group": "housing",
+      "expected": [
+        "2"
+      ],
+      "goods": [],
+      "sha256": "04b52ac421126da5a024205817527046124d89df6d2e595dc06a38f1de7d432c",
+      "normalized": "018b29a9d57f153aeed3ddc2b9058b5b0caefc8c65e17ca3c57e0df2acbdd9c1"
+    }
+  ]
+}
