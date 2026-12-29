@@ -8,10 +8,11 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tools import multilingual_check, linked_check, actions_check
+from tools import multilingual_check, linked_check, actions_check, advice_check, cues_check, nordic_check
 from tools.actions_check import audit, unseen
 
-ROUNDS = {"multilingual": multilingual_check.NEW, "linked": linked_check.NEW, "actions": actions_check.NEW}
+ROUNDS = {"multilingual": multilingual_check.NEW, "linked": linked_check.NEW, "actions": actions_check.NEW,
+          "advice": advice_check.NEW, "cues": cues_check.NEW, "nordic": nordic_check.NEW}
 FIELDS = ("passenger", "closed", "condition", "decision")
 OPTIONS = {"condition": ("yes", "no", "?"), "decision": ("keep", "clarify", "hold", "?")}
 VERSION = "field-1"
@@ -78,6 +79,24 @@ def prediction(p, field):
     return tuple(sorted({r["id"] for r in p["affected"]}))
 
 
+def coverage(*sheets):
+    """Report the need for another reader without exposing votes or running the scoring step."""
+    items = catalog()
+    if not 1 <= len(sheets) <= 2:
+        raise ValueError("Supply one or two sessions")
+    for sheet in sheets:
+        validate(sheet, items)
+    if len(sheets) == 2 and (sheets[0]["slot"] == sheets[1]["slot"] or
+                             sheets[0]["session"] == sheets[1]["session"]):
+        raise ValueError("Two separate review sessions required")
+    result = {}
+    for h, row in items.items():
+        counts = result.setdefault(row["lang"], dict(absent=0, one_only=0, paired=0))
+        n = sum(h in s["answers"] for s in sheets)
+        counts[("absent", "one_only", "paired")[n]] += 1
+    return dict(sorted(result.items()))
+
+
 def compare(a, b, *, independent=False):
     items = catalog()
     for sheet in (a, b):
@@ -94,6 +113,7 @@ def compare(a, b, *, independent=False):
             continue
         overlap = submitted.intersection(a["answers"], b["answers"])
         saved = audit.read("assistance-" + group + "-results")
+        saved = saved.get("scores", saved)
         outputs = {k: {r["id"]: r for r in scores} for k, scores in saved.items()}
         summary = dict(eligible=len(targets), paired=len(overlap), one_only=len(submitted-overlap),
                        absent=len(targets-submitted))
@@ -113,8 +133,11 @@ def compare(a, b, *, independent=False):
                 if field == "decision":
                     counts[x] += 1
                     continue
+                exact = set()
                 for name, results in outputs.items():
                     value = prediction(results[items[h]["key"]], field)
+                    if x == value:
+                        exact.add(name)
                     counts[name + "_exact"] += int(x == value)
                     if field == "condition":
                         counts[name + "_miss"] += int(x == "yes" and value == "no")
@@ -122,6 +145,12 @@ def compare(a, b, *, independent=False):
                     else:
                         counts[name + "_miss"] += len(set(x) - set(value))
                         counts[name + "_extra"] += len(set(value) - set(x))
+                if exact == {"before", "current"}:
+                    counts["both_exact"] += 1
+                elif not exact:
+                    counts["neither_exact"] += 1
+                else:
+                    counts["only_" + next(iter(exact))] += 1
             summary[field] = dict(counts)
         stats[group] = summary
     return stats
@@ -136,12 +165,16 @@ def unique(pairs):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--score", type=Path, nargs=2)
+    mode = cli.add_mutually_exclusive_group()
+    mode.add_argument("--score", type=Path, nargs=2)
+    mode.add_argument("--coverage", type=Path, nargs="+")
     cli.add_argument("--independent", action="store_true")
     args = cli.parse_args()
-    if args.score:
-        sheets = [json.loads(f.read_text(encoding="utf-8-sig"), object_pairs_hook=unique) for f in args.score]
-        print(json.dumps(compare(*sheets, independent=args.independent), indent=2))
+    if args.score or args.coverage:
+        sheets = [json.loads(f.read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
+                  for f in (args.score or args.coverage)]
+        result = coverage(*sheets) if args.coverage else compare(*sheets, independent=args.independent)
+        print(json.dumps(result, indent=2))
     else:
         dest = ROOT / "artifacts" / "Field-review.html"
         dest.parent.mkdir(exist_ok=True)

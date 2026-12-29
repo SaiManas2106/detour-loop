@@ -74,7 +74,7 @@ at('start').onclick=async()=>{
  try{
   const chosen=at('lang').value, slot=at('slot').value;
   const files=[...at('files').files];
-  if(!files.length||files.length>3)throw Error();
+  if(!files.length||files.length>new Set(Object.values(catalog).map(r=>r.file)).size)throw Error();
   const data=new Map();
   for(const file of files){
    if(file.size>500000||data.has(file.name)||!Object.values(catalog).some(r=>r.file===file.name))throw Error();

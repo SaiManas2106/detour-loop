@@ -31,6 +31,7 @@ def audit_first():
     for name in ROUNDS:
         rows = check.fresh(**{("assistance" if name == "actions" else name): True})
         observed = audit.read("assistance-" + name + "-results")
+        observed = observed.get("scores", observed)
         data = []
         for r, a, b in zip(rows, observed["before"], observed["current"], strict=True):
             if not r["id"] == a["id"] == b["id"]:

@@ -5,7 +5,7 @@ const path=require('node:path');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const folder=path.resolve('artifacts');
-const source=['multilingual','linked','actions'].map(k=>path.join(folder,k+'-field-20261229.json'));
+const source=['multilingual','linked','actions','advice','cues','nordic'].map(k=>path.join(folder,k+'-field-20261229.json'));
 const url=pathToFileURL(path.join(folder,'Field-review.html')).href;
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,headless:true});
@@ -19,7 +19,7 @@ const url=pathToFileURL(path.join(folder,'Field-review.html')).href;
    page.on('request',req=>{if(/^https?:/.test(req.url()))errors.push('Network request')});
    await page.goto(url);
    const languages=await page.locator('#lang option').evaluateAll(options=>options.map(o=>o.value));
-   assert.equal(languages.length,10);
+   assert.equal(languages.length,12);
    for(const lang of (width===390?languages:['en'])){
     const slot=width===390?'A':'B';
     await page.reload();
@@ -63,8 +63,8 @@ const url=pathToFileURL(path.join(folder,'Field-review.html')).href;
    }
    await page.close();
   }
-  assert.equal(n,40);
+  assert.equal(n,95);
   assert.deepEqual(errors,[]);
-  console.log('Offline forms passed. 40 source versions, 10 languages, two widths, tamper rejection and private export.');
+  console.log('Offline forms passed. 95 source versions, 12 languages, two widths, tamper rejection and private export.');
  }finally{await browser.close()}
 })().catch(err=>{console.error(err.message.slice(0,250));process.exitCode=1});

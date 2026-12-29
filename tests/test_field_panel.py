@@ -50,11 +50,39 @@ class IndependentReviewTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             panel.unique([("a", 1), ("a", 2)])
 
+    def test_coverage_is_blind_and_separate_from_scoring(self):
+        x = self.keys[0]
+        self.b["answers"].pop(x)
+        coverage = panel.coverage(self.a)
+        self.assertEqual(sum(r["one_only"] for r in coverage.values()), 3)
+        self.assertEqual(sum(r["paired"] for r in coverage.values()), 0)
+        partial = panel.coverage(self.a, self.b)
+        self.assertEqual(sum(r["paired"] for r in partial.values()), 2)
+        self.assertEqual(sum(r["one_only"] for r in partial.values()), 1)
+        self.assertEqual(sum(r["absent"] for r in partial.values()), 92)
+        self.assertNotIn(x, json.dumps(partial))
+        self.assertNotIn("condition", json.dumps(partial))
+        with self.assertRaises(ValueError):
+            panel.coverage(self.a, self.a)
+
+    def test_agreed_changes_count_gains_and_reversals_separately(self):
+        items = panel.catalog()
+        versions = [k for k, v in items.items() if v["batch"] == "advice" and v["lang"] == "pt"]
+        for sheet in (self.a, self.b):
+            sheet["answers"] = {key: dict(passenger="none", closed="none", condition=answer,
+                                          decision="clarify")
+                                for key, answer in zip(versions, ("yes", "no"), strict=True)}
+        score = panel.compare(self.a, self.b, independent=True)["advice"]
+        self.assertEqual(score["condition"]["only_current"], 1)
+        self.assertEqual(score["condition"]["only_before"], 1)
+        self.assertEqual(score["passenger"]["both_exact"], 2)
+        self.assertEqual(score["decision"]["clarify"], 2)
+
     def test_blank_form_separates_first_readings_from_eligible_passages(self):
         items = panel.catalog()
         self.assertEqual(Counter(i["batch"] for i in items.values()),
-                         dict(multilingual=16, linked=14, actions=10))
-        self.assertEqual(len({i["lang"] for i in items.values()}), 10)
+                         dict(multilingual=16, linked=14, actions=10, advice=20, cues=19, nordic=16))
+        self.assertEqual(len({i["lang"] for i in items.values()}), 12)
         html = panel.form()
         for text in ('"expected"', '"recommendations"', '"current"', '"sha256"', "https://", "fetch("):
             self.assertNotIn(text, html)
