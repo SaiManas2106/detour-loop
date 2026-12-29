@@ -113,6 +113,26 @@ def development(folder):
     print(json.dumps(totals))
 
 
+def alternating(rows, scores):
+    """Rotating closures can put a car in both roles. Never score a union as a route."""
+    for row in rows:
+        target, down = set(row["expected"]), set(row["affected"])
+        if row["mode"] != "associated" or row["section"] != "related" or not target & down:
+            raise ValueError("Check rotating-closure case")
+    for name, results in scores.items():
+        for r, p in zip(rows, results, strict=True):
+            ids = set(p["recommendations"])
+            down = set(r["affected"])
+            expected = set(r["expected"])
+            indicated = {i["id"] for i in p["affected"]}
+            if (r["id"] != p["id"] or p["proposals"] != sorted(expected | down)
+                    or set(p["warned"]) != indicated & (expected | down)):
+                raise ValueError("Check paired evidence")
+            print("Related directions", name, r["id"], "IDs present", sorted(ids),
+                  "closure warnings", sorted(indicated), "roles overlap", sorted(expected & down),
+                  "assignments unverified, excluded from metrics")
+
+
 def run(folder=None, record=False):
     rows = check.fresh(priority=True)
     for row in rows:
@@ -150,6 +170,8 @@ def run(folder=None, record=False):
             print(label, "no eligible sources")
         elif label in ("Norwegian", "Surface"):
             print(label, json.dumps(measure(selected, data)))
+        elif label == "Related directions":
+            alternating(selected, data["scores"])
         else:
             evaluate(selected, data["scores"], label)
 
