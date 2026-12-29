@@ -5,7 +5,7 @@ const path=require('node:path');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const folder=path.resolve('artifacts');
-const source=['multilingual','linked','actions','advice','cues','nordic'].map(k=>path.join(folder,k+'-field-20261229.json'));
+const source=['multilingual','linked','actions','advice','cues','nordic','priority'].map(k=>path.join(folder,k+'-field-20261229.json'));
 const url=pathToFileURL(path.join(folder,'Field-review.html')).href;
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,headless:true});
@@ -63,8 +63,32 @@ const url=pathToFileURL(path.join(folder,'Field-review.html')).href;
    }
    await page.close();
   }
-  assert.equal(n,95);
+  assert.equal(n,115);
+  const nor=await browser.newPage({offline:true,viewport:{width:360,height:800}});
+  nor.setDefaultTimeout(5000);
+  const orders=[];
+  for(const slot of ['A','B']){
+   await nor.goto(pathToFileURL(path.join(folder,'Field-NO.html')).href);
+   assert.equal(await nor.locator('#lang option').count(),1);
+   assert.equal(await nor.inputValue('#lang'),'no');
+   await nor.selectOption('#slot',slot);
+   await nor.check('#agree');
+   await nor.setInputFiles('#files',source.at(-1));
+   await nor.click('#start');
+   await nor.waitForSelector('#progress');
+   const passages=[];
+   for(let i=1;i<=12;i++){
+    assert.equal(await nor.innerText('#progress'),'Passage '+i+' of 12');
+    passages.push(await nor.textContent('#text'));
+    await nor.click('#skip');
+   }
+   assert.ok(await nor.locator('#save').isDisabled());
+   assert.equal(new Set(passages).size,12);
+   orders.push(passages);
+  }
+  assert.ok(orders[0].every((v,i)=>v===orders[1][11-i]),'Check reversed presentation order');
+  await nor.close();
   assert.deepEqual(errors,[]);
-  console.log('Offline forms passed. 95 source versions, 12 languages, two widths, tamper rejection and private export.');
+  console.log('Offline forms passed. 115 source versions, 12 languages, three widths, tamper rejection, reversed Norwegian sessions and private export.');
  }finally{await browser.close()}
 })().catch(err=>{console.error(err.message.slice(0,250));process.exitCode=1});

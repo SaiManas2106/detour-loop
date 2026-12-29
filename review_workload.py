@@ -51,3 +51,52 @@ def workload(rows, report):
         delta["leave_one"] = [max(0, n-1), min(n, len(rows)-1)]
         summary["additional"] = delta
     return summary
+
+
+def measure(rows, readings):
+    """Compare two queues against the supplied judgments, one decision per passage."""
+    keys = [r["id"] for r in rows]
+    if any(set(readings[k]) != {"before", "current"} for k in ("scores", "prompts")):
+        raise ValueError("Check both readers")
+    if len(set(keys)) != len(keys):
+        raise ValueError("Repeated key")
+    flags, totals = {}, {}
+    for version in ("before", "current"):
+        prompts = readings["prompts"][version]
+        if set(prompts) != set(keys):
+            raise ValueError("Unpaired prompts")
+        counts = Counter(positive=0, controls=0, holds=0, false_holds=0, useful_prompts=0,
+                         false_prompts=0, caught=0, missed=0, extra=0)
+        flags[version] = []
+        for row, p in zip(rows, readings["scores"][version], strict=True):
+            if row["id"] != p["id"] or type(row["condition"]) is not bool:
+                raise ValueError("Mismatched item")
+            cue = prompts[row["id"]]
+            if cue is not None and (p["conditions"] or not isinstance(cue, list) or len(cue) != 2 or
+                                    not all(type(v) is int for v in cue) or not 0 <= cue[0] < cue[1]):
+                raise ValueError("Duplicate or invalid prompt")
+            need = row["condition"]
+            held = bool(p["conditions"]) and p["held"]
+            seen = held or cue is not None
+            flags[version].append(int(seen and need))
+            counts["positive" if need else "controls"] += 1
+            if held:
+                counts["holds" if need else "false_holds"] += 1
+            if cue:
+                counts["useful_prompts" if need else "false_prompts"] += 1
+            counts["caught"] += seen and need
+            counts["missed"] += not seen and need
+            counts["extra"] += seen and not need
+        totals[version] = dict(counts)
+    delta = [y-x for x, y in zip(flags["before"], flags["current"], strict=True)]
+    return dict(totals, lost=delta.count(-1), gained=delta.count(1),
+                leave_one=[sum(delta)-max(delta), sum(delta)-min(delta)] if len(rows) > 1 else None)
+
+
+def select(rows, readings, predicate):
+    """Keep predictions and optional prompts aligned when slicing by source group."""
+    indices = [i for i, row in enumerate(rows) if predicate(row)]
+    included = [rows[i] for i in indices]
+    subset = dict(scores={k: [v[i] for i in indices] for k, v in readings["scores"].items()},
+                  prompts={k: {r["id"]: v[r["id"]] for r in included} for k, v in readings["prompts"].items()})
+    return included, subset

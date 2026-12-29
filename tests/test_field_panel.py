@@ -59,7 +59,7 @@ class IndependentReviewTest(unittest.TestCase):
         partial = panel.coverage(self.a, self.b)
         self.assertEqual(sum(r["paired"] for r in partial.values()), 2)
         self.assertEqual(sum(r["one_only"] for r in partial.values()), 1)
-        self.assertEqual(sum(r["absent"] for r in partial.values()), 92)
+        self.assertEqual(sum(r["absent"] for r in partial.values()), 112)
         self.assertNotIn(x, json.dumps(partial))
         self.assertNotIn("condition", json.dumps(partial))
         with self.assertRaises(ValueError):
@@ -78,10 +78,56 @@ class IndependentReviewTest(unittest.TestCase):
         self.assertEqual(score["passenger"]["both_exact"], 2)
         self.assertEqual(score["decision"]["clarify"], 2)
 
+    def test_an_agreed_useful_prompt_lost_is_visible_even_against_the_project_label(self):
+        items = panel.catalog()
+        keys = {v["key"]: k for k, v in items.items() if v["batch"] == "priority"}
+        self.assertNotIn("tobi", keys)
+        for sheet in (self.a, self.b):
+            sheet["answers"] = {keys[name]: dict(passenger="none", closed="none", condition="yes",
+                                                decision="hold")
+                                for name in ("vy", "trond", "rodne", "sas", "fram")}
+        self.b["answers"][keys["sas"]]["condition"] = "?"
+        self.a["answers"][keys["fram"]]["condition"] = "no"
+        report = panel.compare(self.a, self.b, independent=True)["priority"]
+        queue = report["referrals"]
+        self.assertEqual((queue["agreed"], queue["lost"], queue["gained"]), (3, 1, 0))
+        self.assertEqual(queue["before"]["useful_prompts"], 3)
+        self.assertEqual(queue["current"]["useful_prompts"], 1)
+        self.assertEqual(queue["current"]["holds"], 1)
+        self.assertEqual(report["condition"]["unsure"], 1)
+        self.assertEqual(report["condition"]["conflict"], 1)
+        for sheet in (self.a, self.b):
+            sheet["answers"][keys["vy"]]["condition"] = "no"
+        queue = panel.compare(self.a, self.b, independent=True)["priority"]["referrals"]
+        self.assertEqual(queue["lost"], 0)
+        self.assertEqual(queue["before"]["false_prompts"], 1)
+        self.assertEqual(queue["current"]["false_prompts"], 0)
+
+    def test_no_prompt_scores_without_agreement(self):
+        x = next(k for k, v in panel.catalog().items() if v["batch"] == "priority")
+        for sheet in (self.a, self.b):
+            sheet["answers"] = {x: dict(passenger="none", closed="none", condition="?", decision="?")}
+        self.assertNotIn("referrals", panel.compare(self.a, self.b, independent=True)["priority"])
+
+    def test_norwegian_assignment_denominator_and_input_are_restricted(self):
+        items = panel.catalog(norwegian=True)
+        self.assertEqual(len(items), 12)
+        self.assertEqual({v["lang"] for v in items.values()}, {"no"})
+        with self.assertRaises(ValueError):
+            panel.coverage(self.a, norwegian=True)
+        self.assertNotIn("nordic-field-", panel.form(norwegian=True))
+        for sheet in (self.a, self.b):
+            sheet["answers"] = {next(iter(items)): next(iter(sheet["answers"].values()))}
+        self.assertEqual(panel.coverage(self.a, self.b, norwegian=True),
+                         {"no": dict(absent=11, paired=1, one_only=0)})
+        report = panel.compare(self.a, self.b, independent=True, norwegian=True)
+        self.assertEqual(report["priority"]["eligible"], 12)
+        self.assertEqual(report["priority"]["referrals"]["agreed"], 1)
+
     def test_blank_form_separates_first_readings_from_eligible_passages(self):
         items = panel.catalog()
         self.assertEqual(Counter(i["batch"] for i in items.values()),
-                         dict(multilingual=16, linked=14, actions=10, advice=20, cues=19, nordic=16))
+                         dict(multilingual=16, linked=14, actions=10, advice=20, cues=19, nordic=16, priority=20))
         self.assertEqual(len({i["lang"] for i in items.values()}), 12)
         html = panel.form()
         for text in ('"expected"', '"recommendations"', '"current"', '"sha256"', "https://", "fetch("):

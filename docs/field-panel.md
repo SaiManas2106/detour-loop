@@ -1,6 +1,6 @@
 # Two independent readings of the same evidence
 
-The six English notices in the [public pilot](volunteer.md) test a simpler question. This separate, private form covers **95 passages in 12 languages** from six later rounds. It compares instructions, unavailable lifts, access conditions and an editorial decision. No responses or source text are embedded in the blank form.
+The six English notices in the [public pilot](volunteer.md) test a simpler question. This separate, private form covers **115 passages in 12 languages** from seven later rounds. It compares instructions, unavailable lifts, access conditions and an editorial decision. No responses or source text are embedded in the blank form.
 
 ## Facilitator
 
@@ -11,6 +11,7 @@ The six English notices in the [public pilot](volunteer.md) test a simpler quest
    - `advice-field-20261229.json`
    - `cues-field-20261229.json`
    - `nordic-field-20261229.json`
+   - `priority-field-20261229.json`
 2. Use two different consenting adults fluent in the same language. Neither should have built this tool, prepared labels or seen the other person's choices. Let each read alone. Use position A in one session and B in a fresh session with the same files and language. The second order is reversed. The form checks the selected text against its registered fingerprint. If it differs, do not substitute a current webpage or a translation.
 3. Readers may skip any passage, select uncertainty per question or close without saving. Collect only the two exported files privately. No names, chat handles, source text or free-form notes are requested. The session value is random. The files are pseudonymous. Keep them out of the public desk and repository.
 4. Put the files in the ignored private directory. With one or two returned files, check language coverage without viewing choices. This counts unreviewed, singly reviewed and paired versions in the whole catalog. It works before confirming independence.
@@ -35,6 +36,18 @@ A different slot or random session cannot prove independence. Do not use the con
 - **First readers.** Compare both frozen versions from that round against agreement. Exact counts refer to whole answers. For agreed answers, `only_current` counts corrections and `only_before` counts reversals. `both_exact` and `neither_exact` show shared successes and misses. Zero counts may be absent. Keep gains and reversals visible even if the net change is zero. Missed and extra IDs count individual units. Condition misses and extra holds count passages. The condition proxy uses the frozen hold under the project's original list. The final editorial choice is summarized independently. It has no automatic correctness score.
 - **Scope.** Exclude overlapping panels from any pooled totals. Show each language and publisher mix with results. Two people agreeing is a preliminary reference, never proof that a route is accessible. Seek a separate judgment for disputes and preserve both first readings.
 
-**Smallest useful first session.** Use only the Scandinavian packet, choose Norwegian, and assign both positions separately to fluent adults. Seven passages cover boarding, booking and descriptions. Keep the outcome private until participants and consent are confirmed. Count any missing, uncertain and disputed assessments alongside exact matches. The public six-notice pilot has a different task and cannot supply these judgments.
+## Focused Norwegian session
 
-For a local software check after generating the form, run `node tools/field_browser.cjs` with the original captures, Node Playwright and Chrome as configured for the desk. It checks every language, rejects changed material, tests skips and discards its temporary files. Scripted interactions do not count as participants.
+Use the following commands for a fixed twelve-passage assignment. Build the form, open `artifacts/Field-NO.html` on the study laptop and supply only `priority-field-20261229.json`. Both volunteers should read Norwegian fluently and understand the English questions. Give each a fresh session. The first session uses A, the second B. Do not share the answer key, the results page or the demo beforehand. Keep any exports in the ignored `private-reviews` directory. Only use the last command after confirming independent participation by two different people.
+
+```text
+python -B tools/field_panel.py --norwegian
+python -B tools/field_panel.py --norwegian --coverage private-reviews/detour-field-A.json private-reviews/detour-field-B.json
+python -B tools/field_panel.py --norwegian --score private-reviews/detour-field-A.json private-reviews/detour-field-B.json --independent
+```
+
+The narrower form accepts just these 12 source versions. A missing, disputed or uncertain answer is never a negative. Report coverage against all 12, then agreement and the number of positive conditions agreed on. If no pair agrees on a definite condition the scorer omits the queue result.
+
+For rounds with both prompt recordings, `referrals` compares the two queues using **only the independent readers’ agreed answers** as the reference. It counts holds separately from optional prompts. For each policy report useful and unnecessary prompts, instructions reached and missed, and any unnecessary holds. Display `lost` and `gained` separately. If a reader pair identifies a useful instruction removed by the filter, log a regression even if the project label calls it a description. Resolve disagreements independently before making a claim. A pair is a pilot. The unrelated six-notice English test cannot supply these judgments.
+
+For a local software check after generating both forms, run `node tools/field_browser.cjs` with the original captures, Node Playwright and Chrome as configured for the desk. It checks every language, rejects changed material, tests skips and discards its temporary files. Scripted interactions do not count as participants.

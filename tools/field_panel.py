@@ -8,24 +8,30 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tools import multilingual_check, linked_check, actions_check, advice_check, cues_check, nordic_check
+from tools import multilingual_check, linked_check, actions_check, advice_check, cues_check, nordic_check, priority_check
+from review_workload import measure, select
 from tools.actions_check import audit, unseen
 
 ROUNDS = {"multilingual": multilingual_check.NEW, "linked": linked_check.NEW, "actions": actions_check.NEW,
-          "advice": advice_check.NEW, "cues": cues_check.NEW, "nordic": nordic_check.NEW}
+          "advice": advice_check.NEW, "cues": cues_check.NEW, "nordic": nordic_check.NEW,
+          "priority": priority_check.NEW}
 FIELDS = ("passenger", "closed", "condition", "decision")
 OPTIONS = {"condition": ("yes", "no", "?"), "decision": ("keep", "clarify", "hold", "?")}
 VERSION = "field-1"
 
 
-def catalog():
+def catalog(*, norwegian=False):
     """Never include the project's labels, publisher notes or model outputs in the form."""
     items = {}
     for batch, filename in ROUNDS.items():
+        if norwegian and batch != "priority":
+            continue
         doc = (ROOT / "docs" / (batch + "-sources.md")).read_text(encoding="utf-8")
         langs = dict(re.findall(r"^\| ([a-z0-9-]+) \| .+? \| ([a-z]{2}) \|", doc, re.M))
         for row in audit.read("assistance-" + batch):
             if not unseen(row):
+                continue
+            if norwegian and langs[row["id"]] != "no":
                 continue
             digest = row["sha256"]
             if digest in items:
@@ -34,9 +40,9 @@ def catalog():
     return items
 
 
-def form():
+def form(*, norwegian=False):
     template = (ROOT / "web" / "field-review.html").read_text(encoding="utf-8")
-    safe = json.dumps(catalog(), sort_keys=True).replace("<", r"\u003c")
+    safe = json.dumps(catalog(norwegian=norwegian), sort_keys=True).replace("<", r"\u003c")
     return template.replace("/*CATALOG*/{}", safe).replace("/*VERSION*/''", json.dumps(VERSION))
 
 
@@ -79,9 +85,9 @@ def prediction(p, field):
     return tuple(sorted({r["id"] for r in p["affected"]}))
 
 
-def coverage(*sheets):
+def coverage(*sheets, norwegian=False):
     """Report the need for another reader without exposing votes or running the scoring step."""
-    items = catalog()
+    items = catalog(norwegian=norwegian)
     if not 1 <= len(sheets) <= 2:
         raise ValueError("Supply one or two sessions")
     for sheet in sheets:
@@ -97,8 +103,8 @@ def coverage(*sheets):
     return dict(sorted(result.items()))
 
 
-def compare(a, b, *, independent=False):
-    items = catalog()
+def compare(a, b, *, independent=False, norwegian=False):
+    items = catalog(norwegian=norwegian)
     for sheet in (a, b):
         validate(sheet, items)
     if a["slot"] == b["slot"] or a["session"] == b["session"]:
@@ -113,7 +119,9 @@ def compare(a, b, *, independent=False):
             continue
         overlap = submitted.intersection(a["answers"], b["answers"])
         saved = audit.read("assistance-" + group + "-results")
-        saved = saved.get("scores", saved)
+        packet = saved
+        saved = packet.get("scores", packet)
+        judgments = {}
         outputs = {k: {r["id"]: r for r in scores} for k, scores in saved.items()}
         summary = dict(eligible=len(targets), paired=len(overlap), one_only=len(submitted-overlap),
                        absent=len(targets-submitted))
@@ -133,6 +141,8 @@ def compare(a, b, *, independent=False):
                 if field == "decision":
                     counts[x] += 1
                     continue
+                if field == "condition":
+                    judgments[items[h]["key"]] = x == "yes"
                 exact = set()
                 for name, results in outputs.items():
                     value = prediction(results[items[h]["key"]], field)
@@ -152,6 +162,17 @@ def compare(a, b, *, independent=False):
                 else:
                     counts["only_" + next(iter(exact))] += 1
             summary[field] = dict(counts)
+        if "prompts" in packet and judgments:
+            # Only paired, definite judgments may decide whether a prompt was helpful.
+            # Construct the reference from the votes. Do not copy any project labels.
+            rows = [{"id": item["id"], "condition": judgments.get(item["id"])}
+                    for item in saved["before"]]
+            subset, readings = select(rows, packet, lambda row: row["id"] in judgments)
+            if len(subset) != len(judgments):
+                raise ValueError("Missing paired output")
+            queue = measure(subset, readings)
+            queue.pop("leave_one")
+            summary["referrals"] = dict(agreed=len(subset), **queue)
         stats[group] = summary
     return stats
 
@@ -169,14 +190,17 @@ if __name__ == "__main__":
     mode.add_argument("--score", type=Path, nargs=2)
     mode.add_argument("--coverage", type=Path, nargs="+")
     cli.add_argument("--independent", action="store_true")
+    cli.add_argument("--norwegian", action="store_true",
+                     help="Restrict the form, coverage and scoring to the twelve new Norwegian passages.")
     args = cli.parse_args()
     if args.score or args.coverage:
         sheets = [json.loads(f.read_text(encoding="utf-8-sig"), object_pairs_hook=unique)
                   for f in (args.score or args.coverage)]
-        result = coverage(*sheets) if args.coverage else compare(*sheets, independent=args.independent)
+        result = (coverage(*sheets, norwegian=args.norwegian) if args.coverage else
+                  compare(*sheets, independent=args.independent, norwegian=args.norwegian))
         print(json.dumps(result, indent=2))
     else:
-        dest = ROOT / "artifacts" / "Field-review.html"
+        dest = ROOT / "artifacts" / ("Field-NO.html" if args.norwegian else "Field-review.html")
         dest.parent.mkdir(exist_ok=True)
-        dest.write_text(form(), encoding="utf-8", newline="\n")
-        print(len(catalog()), "eligible passages. Blank offline form written to artifacts/Field-review.html")
+        dest.write_text(form(norwegian=args.norwegian), encoding="utf-8", newline="\n")
+        print(len(catalog(norwegian=args.norwegian)), "eligible passages. Blank offline form", dest.name)
