@@ -89,9 +89,15 @@ def public_studies():
     studies["busan"]["integrity"] = read("busan-review.json")
     from draft_shift import exercise
     studies["shift"] = exercise()
-    from review_workload import workload
+    from review_workload import workload, measure, select
     studies["shift"]["field"] = workload(read("assistance-nordic.json"),
                                          read("assistance-nordic-results.json"))
+    labels = read("assistance-priority.json")
+    readings = read("assistance-priority-results.json")
+    studies["shift"]["norway"] = {
+        key: measure(*select(labels, readings, lambda row: row["mode"] in modes))
+        for key, modes in (("all", ("surface", "air")), ("surface", ("surface",)))
+    }
     studies["timing"]=read("revision-results.json")["all"]
     studies["changed_ids"]=read("revision-examples.json")
     studies["revision_scores"]=read("revision-readings.json")["metrics"]

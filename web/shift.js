@@ -4,6 +4,23 @@
  const panel=$('#shiftResponse'), work=$('#shiftWork'), decide=$('#shiftDecide');
  let study, answers;
  const policy=$('#shiftPolicy'), field=$('#shiftField');
+ const norway=$('#shiftNorway'), mix=$('#shiftMix');
+ function compareQueues(){
+   const {before,current,lost}=study.norway[mix.value];
+   const row=(title,value)=>`<tr><th scope="row">${title}</th><td>${value(before)}</td><td>${value(current)}</td></tr>`;
+   const {positive,controls,caught,useful_prompts,extra}=current;
+   $('#shiftQueue').innerHTML=`<table>
+     <caption>${positive+controls} publishers · ${positive} instructions · ${controls} descriptions</caption>
+     <thead><tr><th scope="col">Editor queue</th><th scope="col">Prior</th><th scope="col">Now</th></tr></thead>
+     <tbody>${row('Useful holds',c=>c.holds)}
+     ${row('Useful prompts',c=>c.useful_prompts)}
+     ${row('Unnecessary prompts',c=>c.false_prompts)}
+     ${row('Instructions missed',c=>c.missed)}</tbody>
+     <tfoot>${row('Total checks',c=>c.caught+c.extra)}</tfoot>
+   </table>
+   <p><b>${caught} of ${positive} instructions reached the editor.</b> ${useful_prompts} still relied on optional prompts. The filter dropped ${before.extra-extra} unnecessary check and lost ${lost} earlier hits.</p>`;
+ }
+ mix.onchange=compareQueues;
  function compareWork(){
    const {methods,additional}=study.field;
    const {seen,referred,caught,missed,extra}=methods[policy.value];
@@ -26,8 +43,8 @@
      </div><p>${words[policy.value]}</p>`;
  }
  policy.onchange=compareWork;
- field.ontoggle=()=>{
-   if(field.open&&modal.open)field.scrollIntoView({block:'nearest'});
+ for(const section of [field,norway])section.ontoggle=()=>{
+   if(section.open&&modal.open)section.scrollIntoView({block:'nearest'});
  };
  function next(){
    pick.selectedIndex=(pick.selectedIndex+1)%study.cases.length;
@@ -90,6 +107,9 @@
    try{
      study=(studyData || await dataset('research')).shift;
      field.open=false;
+     norway.open=false;
+     mix.value='all';
+     compareQueues();
      policy.value='current';
      compareWork();
      answers=new Map();

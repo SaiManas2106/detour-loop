@@ -134,6 +134,20 @@ const assert=require('node:assert/strict');
      await p.waitForSelector('#passengerCue');
      assert.match(await p.innerText('#passengerCue'),/Optional check.*“rolstoel”/s);
      assert.equal(await p.locator('#noticeResult img,#conditionFinding,#adviceFinding').count(),0);
+     for(const [text,reason] of [
+       ['Bruk knappen ved døren hvis du har rullestol.',/signalling the driver/],
+       ['Rullestoler må festes før avgang.',/wheelchair securement/]
+     ]){
+       await p.fill('#noticeText',text);
+       await p.locator('#noticeRead').click();
+       await p.waitForSelector('#adviceFinding');
+       assert.match(await p.innerText('#adviceFinding'),reason);
+       assert.equal(await p.locator('#passengerCue').count(),0);
+     }
+     await p.fill('#noticeText','Bussene har egne rullestolplasser og lavgulv.');
+     await p.locator('#noticeRead').click();
+     await p.locator('#noticeResult').getByText(/Bussene har egne/).first().waitFor();
+     assert.equal(await p.locator('#passengerCue,#conditionFinding,#adviceFinding').count(),0);
    }
    await p.selectOption('#noticeChoice','7');
    assert.equal(await p.locator('#noticeResult .map').count(),2);
@@ -1034,6 +1048,17 @@ const assert=require('node:assert/strict');
      if(key==='combined')assert.match(out,/8 optional checks.*3 more instructions.*Norwegian/s);
    }
    await p.locator('#shiftField summary').press('Enter');
+   await p.locator('#shiftNorway summary').press('Enter');
+   await p.waitForSelector('#shiftQueue table');
+   assert.equal(await p.inputValue('#shiftMix'),'all');
+   for(const [mix,total,before,after,holds] of [['all',6,12,11,3],['surface',4,10,9,1]]){
+     await p.selectOption('#shiftMix',mix);
+     const panel=p.locator('#shiftQueue');
+     assert.ok((await panel.innerText()).includes(total+' of '+total+' instructions reached the editor'));
+     assert.deepEqual(await panel.locator('tbody td').allTextContents(),['0',String(holds),String(total),'3','6','5','0','0']);
+     assert.deepEqual(await panel.locator('tfoot td').allTextContents(),[String(before),String(after)]);
+     assert.equal(await dlg.evaluate(el=>el.scrollWidth<=el.clientWidth),true);
+   }
    await p.keyboard.press('Escape');
    assert.equal(await p.evaluate(()=>document.activeElement.id),'help');
  }

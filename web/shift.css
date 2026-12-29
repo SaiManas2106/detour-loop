@@ -30,13 +30,21 @@
 #shiftWork{border-top:1px solid #d5dfe6;margin-top:15px;padding-top:13px;font-size:15px}
 #shiftWork div{margin-top:6px;line-height:1.3}
 #shiftWork strong{color:var(--teal)}
-#shiftField{margin:15px 0 0;background:#f3f7fa;border:1px solid #d5e0e8;border-radius:12px;color:var(--ink)}
-#shiftField summary{cursor:pointer;padding:14px 16px;font-weight:650;font-size:15px;color:#184779}
-#shiftField>section{padding:16px;border-top:1px solid #d5e0e8}
-#shiftField h3{margin:5px 0 7px;letter-spacing:-.02em;font-size:21px;line-height:1.2}
-#shiftField label{display:block;font-weight:650;font-size:14px;margin:12px 0 5px}
-#shiftPolicy{box-sizing:border-box;background:white;border-radius:8px;color:var(--ink);border:1px solid #98acbb;max-width:100%;padding:9px;font-size:15px;min-height:42px}
-#shiftField :focus-visible{outline:3px solid #cb6922;outline-offset:3px}
+:is(#shiftField,#shiftNorway){margin:15px 0 0;background:#f3f7fa;border:1px solid #d5e0e8;border-radius:12px;color:var(--ink)}
+:is(#shiftField,#shiftNorway) summary{cursor:pointer;padding:14px 16px;font-weight:650;font-size:15px;color:#184779}
+:is(#shiftField,#shiftNorway)>section{padding:16px;border-top:1px solid #d5e0e8}
+:is(#shiftField,#shiftNorway) h3{margin:5px 0 7px;letter-spacing:-.02em;font-size:21px;line-height:1.2}
+:is(#shiftField,#shiftNorway) label{display:block;font-weight:650;font-size:14px;margin:12px 0 5px}
+:is(#shiftPolicy,#shiftMix){box-sizing:border-box;background:white;border-radius:8px;color:var(--ink);border:1px solid #98acbb;max-width:100%;padding:9px;font-size:15px;min-height:42px}
+:is(#shiftField,#shiftNorway) :focus-visible{outline:3px solid #cb6922;outline-offset:3px}
+#shiftQueue table{border-collapse:collapse;font-variant-numeric:tabular-nums;margin:14px 0;width:100%;font-size:14px;line-height:1.35;color:var(--ink)}
+#shiftQueue caption{text-align:left;font-size:13px;margin-bottom:8px;color:var(--sub)}
+#shiftQueue th,#shiftQueue td{border-bottom:1px solid #d5e0e8;padding:7px 8px;text-align:right}
+#shiftQueue th:first-child{text-align:left}
+#shiftQueue tbody th{font-weight:500}
+#shiftQueue tr>:last-child{background:#e1f1ec;font-weight:700;color:#0f5549}
+#shiftQueue tfoot{background:#e2ebf1;font-weight:700}
+#shiftQueue p b{color:#0f5549}
 .shiftTotal{margin-top:13px;font-size:15px}
 .shiftTotal strong{font-size:21px;letter-spacing:-.02em}
 .shiftBar{margin:7px 0 11px;display:flex;gap:3px}
@@ -48,8 +56,8 @@
 #shiftLoad .extra{background:#5676b2}
 #shiftLoad .quiet{background:#d1dee6}
 @media(max-width:570px){
- #shiftField>section,#shiftField summary{padding:12px}
- #shiftPolicy{width:100%;font-size:14px}
+ :is(#shiftField,#shiftNorway)>section,:is(#shiftField,#shiftNorway) summary{padding:12px}
+ :is(#shiftPolicy,#shiftMix){width:100%;font-size:14px}
  .shiftKeys{font-size:13px;gap:6px 12px}
  .shiftBar{gap:2px}
  .shiftHead,#shiftContent{padding:14px}
