@@ -3,6 +3,7 @@ import unittest
 import clause_model as cm
 from tools import clause_check as bench, train_clauses as train
 from tools.clause_examples import samples
+from tools import clause_novelty as novelty
 
 
 class ClauseTransfer(unittest.TestCase):
@@ -125,3 +126,26 @@ class ClauseTransfer(unittest.TestCase):
             self.assertEqual([0, 0, 7], metrics["conditional"])
             self.assertEqual([1, 0, 4], metrics["goods"])
             self.assertEqual([0, 1], [metrics["warnings"], metrics["unflagged"]])
+
+    def test_strict_folds_drop_equivalent_inputs_in_all_languages(self):
+        rows = list(samples())
+        for by_family in (True, False):
+            held = []
+            for _, train_rows, test_rows in novelty.disjoint(rows, family=by_family):
+                self.assertTrue(train_rows and test_rows)
+                self.assertTrue({novelty.vector(r) for r in train_rows}.isdisjoint(
+                    novelty.vector(r) for r in test_rows))
+                self.assertEqual(set(cm.CLASSES), {r[-1] for r in train_rows})
+                if by_family:
+                    self.assertTrue({r[0] for r in train_rows}.isdisjoint(r[0] for r in test_rows))
+                held.extend(test_rows)
+            self.assertCountEqual(rows, held)
+
+    def test_repeated_model_inputs_and_remaining_errors_are_visible(self):
+        stats = bench.audit.read("clause-novelty")
+        self.assertEqual([223, 277], [stats["family_overlap"], stats["language_overlap"]])
+        self.assertEqual([18, 4], [stats[k]["errors"] for k in ("original", "original_with_expansion")])
+        self.assertEqual(58, stats["expanded"]["distinct"])
+        strict = stats["family_and_vector"]
+        self.assertEqual(63, strict["errors"])
+        self.assertEqual(14, strict["confusion"]["staff to ride"])

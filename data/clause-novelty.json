@@ -1,0 +1,71 @@
+{
+  "family_overlap": 223,
+  "language_overlap": 277,
+  "original": {
+    "examples": 172,
+    "folds": 45,
+    "min_fit": 162,
+    "max_fit": 171,
+    "errors": 18,
+    "cue_errors": 36,
+    "correct_ride": 38,
+    "extra_ride": 0,
+    "missed_ride": 18,
+    "confusion": {
+      "ride to other": 18
+    },
+    "distinct": 45,
+    "distinct_errors": 3
+  },
+  "original_with_expansion": {
+    "examples": 172,
+    "folds": 45,
+    "min_fit": 266,
+    "max_fit": 291,
+    "errors": 4,
+    "cue_errors": 36,
+    "correct_ride": 52,
+    "extra_ride": 0,
+    "missed_ride": 4,
+    "confusion": {
+      "ride to other": 4
+    },
+    "distinct": 45,
+    "distinct_errors": 1
+  },
+  "expanded": {
+    "examples": 292,
+    "folds": 58,
+    "min_fit": 266,
+    "max_fit": 291,
+    "errors": 4,
+    "cue_errors": 48,
+    "correct_ride": 76,
+    "extra_ride": 0,
+    "missed_ride": 4,
+    "confusion": {
+      "ride to other": 4
+    },
+    "distinct": 58,
+    "distinct_errors": 1
+  },
+  "family_and_vector": {
+    "examples": 292,
+    "folds": 18,
+    "min_fit": 191,
+    "max_fit": 281,
+    "errors": 63,
+    "cue_errors": 48,
+    "correct_ride": 55,
+    "extra_ride": 14,
+    "missed_ride": 25,
+    "confusion": {
+      "closed to other": 9,
+      "goods to other": 6,
+      "ride to other": 21,
+      "ride to staff": 4,
+      "staff to other": 9,
+      "staff to ride": 14
+    }
+  }
+}
