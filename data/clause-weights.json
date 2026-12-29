@@ -1,0 +1,173 @@
+{
+  "examples": 172,
+  "threshold": 0.75,
+  "weights": {
+    "bias": {
+      "other": 2.71608,
+      "ride": 0.2915543,
+      "closed": -1.013926,
+      "goods": -0.8936639,
+      "staff": -1.1000444
+    },
+    "action": {
+      "other": -2.248336,
+      "ride": 2.987214,
+      "closed": -0.3558283,
+      "goods": -0.2075992,
+      "staff": -0.1754505
+    },
+    "request": {
+      "other": -0.5825805,
+      "ride": 0.3487461,
+      "closed": -0.5354804,
+      "goods": 0.1934772,
+      "staff": 0.5758376
+    },
+    "substitute": {
+      "other": -1.5575674,
+      "ride": 3.2331537,
+      "closed": -0.515079,
+      "goods": -0.5652908,
+      "staff": -0.5952165
+    },
+    "access": {
+      "other": 0.4291139,
+      "ride": 0.807634,
+      "closed": 0.3454396,
+      "goods": -0.6667901,
+      "staff": -0.9153974
+    },
+    "fault": {
+      "other": -1.8472391,
+      "ride": -2.2333932,
+      "closed": 5.2885616,
+      "goods": -0.6308142,
+      "staff": -0.5771151
+    },
+    "freight": {
+      "other": -1.7501483,
+      "ride": -2.769257,
+      "closed": -0.4143961,
+      "goods": 5.4987884,
+      "staff": -0.564987
+    },
+    "crew": {
+      "other": -1.642131,
+      "ride": -2.3522339,
+      "closed": -0.5296232,
+      "goods": -0.6537176,
+      "staff": 5.1777057
+    },
+    "escort": {
+      "other": -0.2989773,
+      "ride": 3.1728125,
+      "closed": -0.1401444,
+      "goods": -0.1363881,
+      "staff": -2.5973027
+    },
+    "prohibition": {
+      "other": 3.8695341,
+      "ride": -2.7939054,
+      "closed": -0.2873798,
+      "goods": -0.4018545,
+      "staff": -0.3863944
+    },
+    "return": {
+      "other": 3.8053768,
+      "ride": -1.0965699,
+      "closed": -2.336775,
+      "goods": -0.1988478,
+      "staff": -0.1731841
+    },
+    "uncertain": {
+      "other": 5.1121513,
+      "ride": -3.2567304,
+      "closed": -1.5235539,
+      "goods": -0.1723861,
+      "staff": -0.1594808
+    },
+    "inventory": {
+      "other": 1.1504352,
+      "ride": -0.7826953,
+      "closed": 0.8208155,
+      "goods": -0.5713884,
+      "staff": -0.6171671
+    },
+    "gate": {
+      "other": -1.6657951,
+      "ride": 0.5649621,
+      "closed": -0.1014577,
+      "goods": 0.293354,
+      "staff": 0.9089367
+    }
+  },
+  "baseline_errors": 36,
+  "language_errors": {
+    "en": [
+      0,
+      43
+    ],
+    "ja": [
+      0,
+      43
+    ],
+    "ko": [
+      0,
+      43
+    ],
+    "zh": [
+      0,
+      43
+    ]
+  },
+  "family_errors": {
+    "authorised": [
+      0,
+      16
+    ],
+    "direct": [
+      10,
+      16
+    ],
+    "down": [
+      3,
+      12
+    ],
+    "escorted": [
+      8,
+      8
+    ],
+    "inventory": [
+      0,
+      16
+    ],
+    "negative": [
+      0,
+      12
+    ],
+    "personnel": [
+      20,
+      20
+    ],
+    "restoration": [
+      0,
+      12
+    ],
+    "shipping": [
+      20,
+      20
+    ],
+    "substitution": [
+      10,
+      16
+    ],
+    "uncertain": [
+      0,
+      12
+    ],
+    "work": [
+      3,
+      12
+    ]
+  }
+}
