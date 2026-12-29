@@ -1,0 +1,537 @@
+[
+  {
+    "id": "chads",
+    "agency": "West Midlands Metro",
+    "station": "St Chads",
+    "url": "https://www.westmidlandsmetro.com/maps/service-status/",
+    "section": "new",
+    "family": "chads",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "operator-outage",
+    "src": "direct",
+    "sha256": "396978f6321094a6eb594787321a1405b99d522fed925af9ada37d92ef67ba83",
+    "normalized": "06c91bd3cee67a4227952e573c54e8122ddcd7f734c4dca5b59a865bee62668c",
+    "pattern": "06c91bd3cee67a4227952e573c54e8122ddcd7f734c4dca5b59a865bee62668c",
+    "review": []
+  },
+  {
+    "id": "watford",
+    "agency": "West Midlands Trains",
+    "station": "Watford Junction",
+    "url": "https://news.wmtrains.co.uk/pressreleases/passengers-advised-of-major-works-to-install-new-lifts-at-watford-junction-2931828.pdf#page=2",
+    "section": "new",
+    "family": "watford",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "operator-outage",
+    "src": "indexed",
+    "sha256": "fae5469afad0fc7571ea23378acba92ad56bfded0f7ef76e4d6059ac3125c34b",
+    "normalized": "a0ee2834000827dd2ed3b6fe68329d0fc13c46a419068137891b0bc568acd890",
+    "pattern": "1bca62d15447db55ccbb32ea8ec89972cdf717fd600dc54aa01067c394713b20",
+    "review": []
+  },
+  {
+    "id": "kita",
+    "agency": "Tobu Railway",
+    "station": "Kita-senju",
+    "url": "https://www.tobu.co.jp/cms-pdf/news/202101071004494pBr-aGq54YcIiBJfaoFJA.pdf#page=2",
+    "section": "letter-map",
+    "family": "kita",
+    "expected": [
+      "O",
+      "R"
+    ],
+    "affected": [
+      "P",
+      "Y"
+    ],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "letter-map",
+    "src": "indexed",
+    "sha256": "048a6eea3b1c53c7823f4610430c760832c85ea12113179243dd345e65c256cd",
+    "normalized": "c610e6c7f95dd3c65f42c0663cbbc5a54ce17e8a7cb5f52d0191db8dd404781d",
+    "pattern": "5bcd160e5ed545a2b1e610b03907a47f08f596c41ac2370f46aeb5719bd4d814",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "westgate",
+    "agency": "Enoshima Electric Railway",
+    "station": "Kugenuma",
+    "url": "https://www.enoden.co.jp/train-news/30809/",
+    "section": "restoration",
+    "family": "westgate",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "restoration",
+    "src": "indexed",
+    "sha256": "ee146f6527f6723472b7e1da2dadf87446636d38860ea082a2e76e796a4176e1",
+    "normalized": "9e5b1330bedcec3b17cd4cce902549459ceaf016f084ffa9457c489e49085089",
+    "pattern": "9dd9ffb0b87f5d56509f4cf864f6a03051a4d34f5205c5a5b17738f7e577e5d6",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "torino",
+    "agency": "Gruppo Torinese Trasporti",
+    "station": "Turin metro",
+    "url": "https://www.gtt.to.it/cms/en/notizie-eventi-e-informazioni/19-linee-e-orari/urbana",
+    "section": "contingency",
+    "family": "torino",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "contingency",
+    "src": "direct",
+    "sha256": "adab9bba930eb43ecb77ff670113c522f259adb088a949de37d9732e1eb57780",
+    "normalized": "98fbc8085e06060660479af426fd0e07cf320789d8d39309c1b95dd74f56fc1a",
+    "pattern": "98fbc8085e06060660479af426fd0e07cf320789d8d39309c1b95dd74f56fc1a",
+    "review": [
+      "prior operator or possible affiliate",
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "concourse",
+    "agency": "Tisséo",
+    "station": "Marengo SNCF",
+    "url": "https://www.commuteo.tisseo.fr/actualites/connexion-metro-gare-matabiau-le-passage-souterrain-rouvre-ses-portes",
+    "section": "station-guide",
+    "family": "concourse",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "station-guide",
+    "src": "direct",
+    "sha256": "d4ef90ac1e80945e9e7ac3eaf8c7e0bfb689744aadfbb58962b0a17dae5ca6e6",
+    "normalized": "5d3b4d16182119e725dca260a5da7d31c36a97a33da55d781ae0ad6e0cca5957",
+    "pattern": "222815094c26b1e4ce280f8bd8f84343a853def98b71dcb74d15f0cfa2dd9299",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "avenida",
+    "agency": "Polskie Koleje Państwowe",
+    "station": "Poznań Główny",
+    "url": "https://www.pkp.pl/pl/dworce/poznan-glowny-informacje-dla-podroznych",
+    "section": "station-guide",
+    "family": "avenida",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "station-guide",
+    "src": "direct",
+    "sha256": "62ff9132b093a504d45a46612a98744b5d5f2fc14c85e6eb8bd40f3623a14c73",
+    "normalized": "0a0c042f960f33dfec70b9e6f3c4816f0f0e1d6c6af54843a413e7b25f31312b",
+    "pattern": "8f5c3a0bc10d923c1e675819dfe17aa5e73bad8bf67dd013edbd58e61f1ff20a",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "sihwei",
+    "agency": "Taichung Mass Rapid Transit Corporation",
+    "station": "Sihwei Elementary School",
+    "url": "https://www.tmrt.com.tw/eng/metro-life/station-information?id=95ea9819-79c6-4069-bee9-80e09f9ceb75",
+    "section": "station-guide",
+    "family": "sihwei",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "station-guide",
+    "src": "direct",
+    "sha256": "0cfc80700b3f3c78cc86f8b30b71a9c2dbcf209c889f6a775a3cc240facedd85",
+    "normalized": "9be6db0e3da094f67ee03793a55153a795d3ba140684838375ebac577d40dc1d",
+    "pattern": "c80e15ed20d0a1dd191491ca414df3320f71f98082c571243e16b75fe53858e0",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "umeda",
+    "agency": "Hankyu Railway",
+    "station": "Osaka-umeda",
+    "url": "https://www.hankyu.co.jp/station/umeda_ev.html",
+    "section": "station-guide",
+    "family": "umeda",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "station-guide",
+    "src": "direct",
+    "sha256": "b21dd916bc6ae32b6119f29d5e9ee3a8bed328c802be4434b948fda8038427a9",
+    "normalized": "843e4d2f0584ef2384ab4f226ec878fd071886557df6194fd8f2e3d37563bbcc",
+    "pattern": "bb1a1cf188576120fab2bc12ba6bffcc3a2b310fb0961ca98d1e085d6d582952",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "shuttle",
+    "agency": "Riverside County Transportation Commission",
+    "station": "Corona North Main",
+    "url": "https://metrolinktrains.com/globalassets/rider-info/stations/11.07.2022-nmc-elevator-work.pdf#page=1",
+    "section": "agency-notice",
+    "family": "shuttle",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "agency-notice",
+    "src": "indexed",
+    "sha256": "721859f02d2985c101da2add632d373b0cca2aaf8db2ffac97f778be018f9ef9",
+    "normalized": "1d43db6e2ed41bd94f4f89196fe39c84fa9f91edabe5a834b286737f0625bdc4",
+    "pattern": "1d43db6e2ed41bd94f4f89196fe39c84fa9f91edabe5a834b286737f0625bdc4",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "bridgeport",
+    "agency": "Connecticut Department of Transportation",
+    "station": "Bridgeport",
+    "url": "https://portal.ct.gov/dot/ctdot-press-releases/2024/ctdot-alerts-public-of-elevator-outage-at-bridgeport-transportation-center",
+    "section": "related",
+    "family": "bridgeport",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "related",
+    "src": "direct",
+    "operator": "MTA",
+    "sha256": "fa24236bb31b4950a8c071853278ba325d4c01b36cfb95c039f1df654d2413bc",
+    "normalized": "5368458cc7c4ef764d5327a0c1eca78c9661abf59d50ae52505e8b2630e7f0b5",
+    "pattern": "f7bada0f9c465cb675c8d74617b6504defdf4eef3c852a34b6fe421e78c74ab4",
+    "review": [
+      "prior operator or possible affiliate",
+      "verify issuing operator",
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "legacy",
+    "agency": "Legacy Health",
+    "station": "Good Samaritan",
+    "url": "https://www.legacyhealth.org/Doctors-and-Locations/imaging/good-sam",
+    "section": "venue",
+    "family": "legacy",
+    "expected": [
+      "1",
+      "2"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "venue",
+    "src": "direct",
+    "sha256": "dff4684b13d2a251ef6331efa597807d7af5c377daa83a24a2203fb9143169ff",
+    "normalized": "954e821a1926d5e7af0053bc7b8881772125b82310bccd6ba64d148786f7fd90",
+    "pattern": "1a2ef1095182e76528036e451ce3b88b08e3a44eecf52b071a470fc854a74e5c",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "parkwood",
+    "agency": "St. Joseph's Health Care London",
+    "station": "Finch Family Building",
+    "url": "https://www.sjhc.london.on.ca/parkwood-institute-mental-health-care-building-directions-to-all-program-and-services",
+    "section": "venue",
+    "family": "parkwood",
+    "expected": [
+      "8",
+      "9"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "venue",
+    "src": "direct",
+    "sha256": "cb1ad16211abbf4476e9a4edc8e50ccc21b214699813f082f31925b6db08e981",
+    "normalized": "5d31a7ca1362918ed04698cd37b690ebab14fcc031fd9bf64658d0c142de6592",
+    "pattern": "81685f0c7140cdd54b0c41e0b4f8e7f2ee98bf92e28483c91a436fb9596ec23c",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "paasi",
+    "agency": "Helsinki Congress Paasitorni",
+    "station": "Paasi to Congress Hall",
+    "url": "https://www.paasitorni.fi/en/contact/how-to-find-us/",
+    "section": "venue",
+    "family": "paasi",
+    "expected": [
+      "1",
+      "2"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "venue",
+    "src": "direct",
+    "sha256": "dcd9fbb4494c2856eb75e318c29eeb1b5ff9f309be4bfecc13521c4f68730d9c",
+    "normalized": "6039a2b212d524bfb1e69245c6de49f091bb9fb7298bfa6f7af9b1d167f4a3c3",
+    "pattern": "daf1f1a61d1b262962a1d5562b6ce3bf7579a4c5327e126bd4aa70418677aca8",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "lumphini",
+    "agency": "Sarapad Thai",
+    "station": "One Bangkok",
+    "url": "https://www.sarapadthai.com/en/contact/location",
+    "section": "venue",
+    "family": "lumphini",
+    "expected": [
+      "2",
+      "3"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "venue",
+    "src": "direct",
+    "sha256": "7795267e3379b0b76898c3fd3499f57ef34b003c5f7c54f31db36b754104653a",
+    "normalized": "7be24ceb69cc0046b5f0a2b80b8449b68033d5750e4d6b55cd03b4781fcaf469",
+    "pattern": "54093ec0201531eeacb74f82b556816b52799bc36a8c5cb4fcdc99b972ac6f3f",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "garage",
+    "agency": "Tilia.Law",
+    "station": "Zaventem",
+    "url": "https://tilia.law/en/directions",
+    "section": "venue",
+    "family": "garage",
+    "expected": [
+      "2"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "venue",
+    "src": "direct",
+    "sha256": "c5700c0ccc65a632253cff2501aa95e9049d38a9e035c5dd88e410d092826716",
+    "normalized": "c02c7fc1aab05dce77274ecee36b161dbd1abdca7d647daf36006c5ee92f81bb",
+    "pattern": "004ead138b7ca320d2b63ed92bd599b4f3d6ae2b20061a21b39c725cae92923d",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "preston",
+    "agency": "AccessAble",
+    "station": "Royal Preston Hospital",
+    "url": "https://www.accessable.co.uk/lancashire-teaching-hospitals-nhs-foundation-trust/royal-preston-hospital/access-guides/gynaecology-ward",
+    "section": "venue",
+    "family": "preston",
+    "expected": [
+      "1",
+      "2"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "venue",
+    "src": "direct",
+    "sha256": "0be07994b2010e4c6db20e9d1cefc00c37e5ed1b2d10fa002f19bbfda2894581",
+    "normalized": "427a51f62f16795dc53ccd0af495a5833ae0caf2a0ed897708cc91dbf56c9693",
+    "pattern": "dc52c028e097d5610164a29888aee53a48b002617612e46e38b7b6ac346f28d4",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "clark",
+    "agency": "Norton Healthcare",
+    "station": "Norton Clark Hospital",
+    "url": "https://nortonhealthcare.com/location/loc0000269044/",
+    "section": "venue",
+    "family": "clark",
+    "expected": [
+      "7"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "venue",
+    "src": "indexed",
+    "sha256": "bfe131e4aff83470ffe19a2918fe69a01b3149f8d476b91d844b60b5b391f4a2",
+    "normalized": "01580fc4e251e3bca433488c3989c2c669d5fbf9e32ee9ed85406d6e6d9e8c33",
+    "pattern": "32c82d9f72fada616434bbf259cb77a6c398c710d74af73df349e64533b3efac",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "south",
+    "agency": "Osaka Station City General Clinic",
+    "station": "South Gate Building",
+    "url": "https://osc-clinic.com/access/parking",
+    "section": "venue",
+    "family": "south",
+    "expected": [
+      "6"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "venue",
+    "src": "direct",
+    "sha256": "e21d9dcc7037872cf8fbabc17bc9fd64d9418d39a66d9652ce673fa5b964cf48",
+    "normalized": "1060e29722ccfaf5845cf3087b8cb604e7b28b4a906c52ebac41d284e8b73c19",
+    "pattern": "f1c3c9155d2e09bfdeddc8101f335fd1f08239cd644b9fc35ae13aa1b254bd40",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "samsan",
+    "agency": "Korea Paralympic Smartphone Film Festival",
+    "station": "Samsan Gymnasium station",
+    "url": "https://kpsff.com/sub/place",
+    "section": "guide",
+    "family": "samsan",
+    "expected": [
+      "4"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "guide",
+    "src": "indexed",
+    "sha256": "aafac90b8245beaee43fb1bef211a88caffcac0c502f5aaa5d3df735e3bfc899",
+    "normalized": "07167c622445025142f298f940c1e0b7c4806a0214ecb118f71d5007e6f46adf",
+    "pattern": "cfeee330b7de06f5eb9da5cda318108a748a3dfc918fb616e81d26623fab39ad",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "evening",
+    "agency": "City of Hiroshima",
+    "station": "Central Library",
+    "url": "https://www.city.hiroshima.lg.jp/shisei/machi/1005977/1049500.html",
+    "section": "venue",
+    "family": "evening",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "venue",
+    "src": "direct",
+    "sha256": "4376803b35cf86a22be3fa9fe1c1dd9be6536c07a4dcf5a437f9139ba349411a",
+    "normalized": "e9229db0ce8e6af1bfc1bed1699367c34a99328a04fc9483760c95378fd16e93",
+    "pattern": "7ab1d6852e5883f627be724ef92ddd83490602bcc3450856e9a9f26da6e6e7c3",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "schedule",
+    "agency": "Metropolitan Intercity Railway Company",
+    "station": "Akihabara",
+    "url": "https://www.mir.co.jp/assets_rti/pdf/9aa7b5ad3238e2c9f4971ae942282438.pdf#page=1",
+    "section": "inspection",
+    "family": "schedule",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "inspection",
+    "src": "indexed",
+    "sha256": "93733581884cabb0c702ef0cf65b91e3c28b51b57c4207b6305e88df2246f5e7",
+    "normalized": "7cc31cad3c1a322df596ae546f2280eaaab80cfcd68577e1e4607388af22449e",
+    "pattern": "0f5cb1640b8ce6574c963e22bcb7a81a0e031db6e3de7cec8573ecca556c04e1",
+    "review": [
+      "outside direct operator outages"
+    ]
+  }
+]

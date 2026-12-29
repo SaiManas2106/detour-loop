@@ -78,7 +78,12 @@ def run(fresh=False, folder=None, history=None, record=False):
             ("New publishers", unseen),
             ("New originals", lambda r: unseen(r) and r["src"] != "indexed"),
             ("New transit", lambda r: unseen(r) and r["section"] == "new"),
-            ("New numbered transit", lambda r: unseen(r) and r["section"] == "new" and bool(r["expected"])),
+            ("New numbered transit", lambda r: unseen(r) and r["section"] == "new" and
+             any(any(c.isdigit() for c in code) for code in r["expected"])),
+            ("New indexed", lambda r: unseen(r) and r["src"] == "indexed"),
+            ("Map letters", lambda r: r["section"] == "letter-map"),
+            ("New numbered directions", lambda r: unseen(r) and r["section"] in ("venue", "guide")
+             and bool(r["expected"])),
             ("Comparison only", lambda r: not unseen(r)),
         ):
             subset(rows, scores, label, fn)
