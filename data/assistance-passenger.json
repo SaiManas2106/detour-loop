@@ -1,0 +1,462 @@
+[
+  {
+    "id": "halethorpe",
+    "agency": "Maryland Transit Administration",
+    "station": "MARC Halethorpe",
+    "url": "https://www.mta.maryland.gov/service-alerts/22504",
+    "section": "new",
+    "family": "halethorpe",
+    "expected": [],
+    "affected": [],
+    "condition": null,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "operator-outage",
+    "src": "direct",
+    "sha256": "3ae581e2e4aea7d59accfb621ae9bf266bab657af919a657c23a7de431273981",
+    "normalized": "06f12cefa9b96239ec4556664d54a94a8df48d3d5eaa62e06fee5b7e86492ec2",
+    "review": []
+  },
+  {
+    "id": "siegburg",
+    "agency": "SWB Bus und Bahn",
+    "station": "Siegburg Bahnhof",
+    "url": "https://www.swb-busundbahn.de/aktuelle-meldungen/details/siegburg-bahnhof-bekommt-neue-aufzuege/",
+    "section": "new",
+    "family": "siegburg",
+    "expected": [],
+    "affected": [],
+    "condition": null,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "operator-outage",
+    "src": "direct",
+    "sha256": "5e670d4a3c0d1f66b57074aa1af86827413e6b203e5680b67d1b3147b55da190",
+    "normalized": "a73ec1d84ada5c0241c1fadad5df1ba0a9a43c57454e7af8008e296f75d3c561",
+    "review": []
+  },
+  {
+    "id": "ictr761",
+    "agency": "Incheon Transit Corporation",
+    "station": "Station 761, Line 7",
+    "url": "https://www.ictr.or.kr/main/subway/subwayStation.do?line_no=807&station_no=761",
+    "section": "rail-directions",
+    "family": "ictr761",
+    "expected": [
+      "7",
+      "8"
+    ],
+    "affected": [],
+    "condition": null,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "rail-directions",
+    "src": "indexed",
+    "sha256": "297f0b06249222e7c8f0c8eb27b19b20b476b693a47d317042b066993923350f",
+    "normalized": "effe7704ddb84156969800bfef8f648569e0711d1adfde5ed031cc46c2a7d68a",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "launceston",
+    "agency": "Calvary Health Care",
+    "station": "St Vincent's Launceston",
+    "url": "https://www.calvarycare.org.au/hospitals/calvary-st-vincents-hospital-launceston/modular-operating-theatres",
+    "section": "facility-outage",
+    "family": "launceston",
+    "expected": [
+      "2"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "facility-outage",
+    "src": "indexed",
+    "sha256": "0add994b8c7ad441f5b2eccec3ac739372698dfbeb0023dcb392d2519454cdb1",
+    "normalized": "3a32b7f9bcf75ce28f6e192bfffda536923122ab5b9444b51c2d0c1b3822bd6c",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "parklane",
+    "agency": "Star Hostel Taichung Parklane",
+    "station": "Taichung",
+    "url": "https://starhostelparklane.com/english",
+    "section": "facility-outage",
+    "family": "parklane",
+    "expected": [
+      "3"
+    ],
+    "affected": [
+      "1",
+      "2"
+    ],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "facility-outage",
+    "src": "direct",
+    "sha256": "6726c61eab95a97de054073321370635beaf358cdfb87c14c6cc9fa1bfb5f943",
+    "normalized": "a69798d03a08b32f5cd585e7fdfdba7e6743de91bfb970cd3acacd7345f9b676",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "yichang",
+    "agency": "The Paper",
+    "station": "Yichang City Library",
+    "url": "https://www.thepaper.cn/newsDetail_forward_27951456",
+    "section": "reported-outage",
+    "family": "yichang",
+    "expected": [
+      "2"
+    ],
+    "affected": [
+      "1"
+    ],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "reported-outage",
+    "src": "indexed",
+    "operator": "Yichang City Library",
+    "sha256": "c017ee20208b338b99fe80d711893d55138793849c91c54c307cefa464329649",
+    "normalized": "f9ec55a284bfc5f22fd49c4c498306490362c9c42a64dffb88b2a778f2c7939a",
+    "review": [
+      "verify issuing operator",
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "taoyuan",
+    "agency": "Taoyuan City Government",
+    "station": "City Hall rear building",
+    "url": "https://gab.tycg.gov.tw/News_Content.aspx?n=11895&s=1333515&sms=14870",
+    "section": "facility-outage",
+    "family": "taoyuan",
+    "expected": [],
+    "affected": [
+      "7"
+    ],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "facility-outage",
+    "src": "indexed",
+    "sha256": "83187030b563bb68438e792190e3bc99eec946c3d7a867c39c14fa7cdb5d50f8",
+    "normalized": "64fffd31ea8dd65a4e4139177fc92b26b38f05332ac84e81ad2e6dbc98fb69a9",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "visitors",
+    "agency": "StarFile",
+    "station": "Visitor signage",
+    "url": "https://starfile.org/nursing-homes/nj/silver-healthcare-center-5280",
+    "section": "reported-signage",
+    "family": "visitors",
+    "expected": [
+      "2"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [
+      "1"
+    ],
+    "goods": [],
+    "group": "reported-signage",
+    "src": "indexed",
+    "operator": "Silver Healthcare Center",
+    "sha256": "16c7dac1052d7f804ae0619f180610fdbea9a9d0c2413e1d5b5e9da255283615",
+    "normalized": "c74607ae487720e1f34930bf64e75196f2c6fe188839cbd9b3d1b28447784dcb",
+    "review": [
+      "verify issuing operator",
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "contractors",
+    "agency": "Mount Vernon Towers",
+    "station": "Resident manual",
+    "url": "https://mountvernontowers.com/wp-content/uploads/2019/07/2019-RESIDENT-MANUAL20180702.pdf#page=51",
+    "section": "non-passenger",
+    "family": "contractors",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [
+      "3"
+    ],
+    "goods": [],
+    "group": "non-passenger",
+    "src": "direct",
+    "sha256": "098d49b84091e6fc3166ddf0db5d3f176907bed0f6252c2015032957736d9d3f",
+    "normalized": "50ac4365c3bdfe83c169cdf12b576e2b49c50883a7926f6129594a40da35cb9a",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "art-space",
+    "agency": "Aichi Arts Center",
+    "station": "Loading dock E",
+    "url": "https://www.aac.pref.aichi.jp/rent/item/annai2.pdf#page=6",
+    "section": "non-passenger",
+    "family": "art-space",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [
+      "11"
+    ],
+    "group": "non-passenger",
+    "src": "indexed",
+    "sha256": "062c259f20944426cb30dfc108dd43ffbb4a40494a6f0401ab4f8b12d8b574d8",
+    "normalized": "ff993e9d37b425baedf858fe9067f6e6dcadeaa70b6e0476263fabd1d5323b06",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "ffb",
+    "agency": "Fukuoka Fashion Building",
+    "station": "Loading route",
+    "url": "https://www.ffb.jp/img/organize/download/pdf/facility_guide/carry_route.pdf#page=2",
+    "section": "non-passenger",
+    "family": "ffb",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [
+      "6",
+      "7"
+    ],
+    "group": "non-passenger",
+    "src": "indexed",
+    "sha256": "2504208920788679ad03fb834d5d466c163422161314534970aa3d7e4231423d",
+    "normalized": "1f3fdf4d5a41c61aee2d30b1c3fb987029f63ad58bee49cc685ad6b63c213227",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "hongdae",
+    "agency": "Lovae Clinic",
+    "station": "Hongdae",
+    "url": "https://lovaeclinic.com/",
+    "section": "visitor-guide",
+    "family": "hongdae",
+    "expected": [
+      "1"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "18e9d3463cdda539f3447fafadb5c58bc7c275c38455f3b6f37f2f92e096ac02",
+    "normalized": "ab52a07c4071634bb7b9faef9e5d182ad1e1f905abaa83e31e4b6d607deeaa60",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "iwatsuki",
+    "agency": "Rainbow Clinic",
+    "station": "Iwatsuki",
+    "url": "https://rainbow-clinic.com/",
+    "section": "visitor-guide",
+    "family": "iwatsuki",
+    "expected": [
+      "3"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "cb36339406b293552424aa97463f3631a037319dbf31f91be31de673426f35a9",
+    "normalized": "43e2223c4ab4e612675c97e99d84fcbd0072cc1849ed6dab48bd5d8e60897cc0",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "cch",
+    "agency": "Changhua Christian Hospital",
+    "station": "Medical building",
+    "url": "https://www.cch.org.tw/upload/sitepage/157/%E5%BD%B0%E5%9F%BA111%E5%B9%B46%E6%9C%88%E9%96%80%E8%A8%BA%E8%A1%A8.pdf#page=14",
+    "section": "visitor-guide",
+    "family": "cch",
+    "expected": [
+      "21",
+      "22"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "indexed",
+    "sha256": "9383348e262b9395d06765b0bfb05e71dbcdc69825feb3cae7473e0af51f5fc3",
+    "normalized": "4e3930e52e7d4f7cd113e84ae30a25567e08a76a5f2a8fcdfc737cdcd9bd095d",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "osaka",
+    "agency": "Asia and Pacific Trade Center",
+    "station": "North Wing",
+    "url": "https://www.atc-co.com/en/event/event-1497/",
+    "section": "visitor-guide",
+    "family": "osaka",
+    "expected": [
+      "3"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "indexed",
+    "sha256": "b2015ee964f16db7f9410a0fd1f77cd9551b44b92fe1b9ead5e5f55705ad6e3a",
+    "normalized": "d2fd0c82c9c7b7c6e7531b6abcbc7732b387bc26cd785fd9e5221b579b73f2a0",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "chicago",
+    "agency": "Chicago Ophthalmological Society",
+    "station": "Professional building",
+    "url": "https://www.chicagoeyenet.org/quarterly-meeting---september-2024",
+    "section": "visitor-guide",
+    "family": "chicago",
+    "expected": [
+      "1"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "fd27e3f70d3bdada5ca5d0b2fd5a4aef9933f604ed302fed5dd8d00b0fadf19e",
+    "normalized": "c19731ecad7894e0b2e3c6727c25c5a991d1d4533d93e5c22039d7baab4018f3",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "st-james",
+    "agency": "Forever Edinburgh",
+    "station": "St James Quarter",
+    "url": "https://edinburgh.org/things-to-do/itineraries/accessible-edinburgh-weekend-itinerary/",
+    "section": "location-guide",
+    "family": "st-james",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [
+      "Little King Street entrance"
+    ],
+    "staff": [],
+    "goods": [],
+    "group": "location-guide",
+    "src": "direct",
+    "sha256": "0ec9d23e7420d5efd891636d3b715e8180ea85c761747f3728e5290a5db142e9",
+    "normalized": "8bae92eabe3248a7f2adc2ccf6d99311ec0491d33e18526a653775584e72e07a",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "nagoya",
+    "agency": "Sleeping in Airports",
+    "station": "Chubu Centrair",
+    "url": "https://www.sleepinginairports.net/guides/nagoya-airport-guide.htm",
+    "section": "location-guide",
+    "family": "nagoya",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [
+      "Gate 19"
+    ],
+    "staff": [],
+    "goods": [],
+    "group": "location-guide",
+    "src": "indexed",
+    "sha256": "6bb74535c9217c57568609a81837d6ebb7a6f85015442a2f102ff2264755909b",
+    "normalized": "ae8a6a1321f00a26dd90ebcb3813d70a2af6814f217bad50336255572b099dce",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "dundee",
+    "agency": "Dundee Contemporary Arts",
+    "station": "Greenmarket entrance",
+    "url": "https://www.dca.org.uk/plan-your-visit/accessibility/",
+    "section": "location-guide",
+    "family": "dundee",
+    "expected": [],
+    "affected": [],
+    "condition": null,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "location-guide",
+    "src": "direct",
+    "sha256": "101bc66b798871c8b1ed105c90f5d35937aaaa43dd6a99db4f6ae9d3b9d257bf",
+    "normalized": "ce9b7d8331c6e31e3398d74881a33c5d3651d7618071f7eaeb9ebe383cb8667f",
+    "review": [
+      "outside direct operator outages"
+    ]
+  }
+]
