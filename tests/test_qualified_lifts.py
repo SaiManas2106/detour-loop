@@ -1,6 +1,7 @@
 import unittest
 
 import assistance_review as reader
+import notice_demo
 from tools import qualifier_check as bench
 
 
@@ -11,6 +12,20 @@ class Qualifications(unittest.TestCase):
 
     def read(self, text):
         return reader.predict(text, self.weights)
+
+    def test_qualifier_reaches_the_review_desk(self):
+        source = dict(notice_demo.EXAMPLES)["Same lift, missing condition"]
+        report = notice_demo.inspect(source, source.partition(" only if")[0] + ".")
+        self.assertEqual(["27"], report["prose"]["qualifier"]["omitted"])
+        self.assertEqual(["27"], report["qualified"][0]["ids"])
+        self.assertEqual(["08"], report["affected"])
+        self.assertIn("only if", source[slice(*report["qualified"][0]["span"])])
+        report = notice_demo.inspect("Lift 02 will be available for levels 3-5.", lift_ids="02")
+        self.assertEqual("02", report["availability"][0]["id"])
+        self.assertTrue(report["copied"]["hold"])
+        report = notice_demo.inspect("Lift 04 is closed only when staff request it.")
+        self.assertTrue(report["status_limits"])
+        self.assertFalse(report["affected"])
 
     def test_instruction_and_premise_are_not_interchangeable(self):
         for text in ("If you use elevator 53, call the desk.",

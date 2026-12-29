@@ -30,6 +30,8 @@ EXAMPLES = (
     ("Alternating closure dates",
      "南側（07號）電梯將於2027年3月2日至3月4日停用，請改搭北側（19號）電梯。\n"
      "北側（19號）電梯將於2027年3月5日至3月8日停用，請改搭南側（07號）電梯。"),
+    ("Same lift, missing condition",
+     "Elevator 08 is offline. Use elevator 27 only if a station attendant is present."),
 )
 
 
@@ -64,7 +66,8 @@ def inspect(text, draft=None, lift_ids=None):
         movements=lift_steps.compare(data["steps"],draft_data["steps"])
         places = data["places"] or draft_data["places"]
         explicit=any(row[k] for row in (data,draft_data)
-                     for k in ("model","affected","maintenance","goods","warnings"))
+                     for k in ("model","affected","maintenance","goods","warnings","availability","status_limits")
+                     if k in row)
         if directions is None and (explicit or (not places and not data["steps"] and not data["support"])):
             prose=reader.compare_draft(text,draft,data,draft_data)
         if places:
@@ -95,6 +98,8 @@ def inspect(text, draft=None, lift_ids=None):
             if mark not in marks:
                 marks.append(mark)
     return dict(marks=sorted(marks, key=lambda x: x["span"]), work_windows=periods,
+                qualified=data.get("qualified", []), status_limits=data.get("status_limits", []),
+                availability=data.get("availability", []),
                 movements=movements, steps=data["steps"], prose=prose,
                 support=sorted(data["support"]),missing_support=missing_support,changed_support=changed_support,
                 affected=sorted({m["id"] for m in data["affected"]}),
@@ -170,6 +175,11 @@ def fixtures(proof=None,instructions=None,groups=None):
             variants = (("Use the second closed lift", "Use lift 18 to reach platform 4."),
                         ("Use the first closed lift", "Use lift 14 to reach platform 4."),
                         ("Keep the location only", "Use the other lift near platform 4."))
+        elif name=="Same lift, missing condition":
+            variants = (("Condition omitted", text.partition(" only if")[0] + "."),
+                        ("Condition changed", text.replace("a station attendant is present", "the side gate is open")),
+                        ("Original condition kept", text),
+                        ("Closed lift copied", "Use elevator 08."))
         if variants:
             entry["drafts"]=[dict(name=label,text=draft,reading=inspect(text,draft))
                              for label,draft in variants]

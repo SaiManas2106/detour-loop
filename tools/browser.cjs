@@ -332,8 +332,35 @@ const assert=require('node:assert/strict');
      assert.match(await p.innerText('#liftFinding'),/Hold for verification. Check the ID for the intended date/);
      assert.doesNotMatch(await p.innerText('#noticeResult'),/Missing from the draft/);
    }
-   await p.selectOption('#noticeChoice','19');
+   await p.selectOption('#noticeChoice','22');
    assert.equal(await p.locator('#workPeriods').count(),0);
+   assert.match(await p.innerText('#proseFinding'),/Check the missing condition[\s\S]*Both passages name lift 27/);
+   assert.match(await p.innerText('#conditionFinding'),/only if a station attendant is present/);
+   assert.deepEqual(await p.locator('#proseFinding td').allTextContents(),['08','08','27','27']);
+   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),p.viewportSize().width);
+   await p.locator('#noticeCheck').screenshot({path:path.join(dir,'qualifiers-'+surface+'-'+p.viewportSize().width+'.png')});
+   await p.selectOption('#draftVariant','1');
+   assert.match(await p.innerText('#proseFinding'),/The condition may have changed/);
+   await p.selectOption('#draftVariant','2');
+   assert.match(await p.innerText('#proseFinding'),/keeps the condition[\s\S]*Hold for review/);
+   await p.selectOption('#draftVariant','3');
+   assert.match(await p.innerText('#proseFinding'),/Check lift 08 in the draft/);
+   if(surface==='local'){
+     await p.fill('#noticeText','Lift 07 will be available for levels 2–5. Lift 09 is closed only if testing begins.');
+     await p.fill('#noticeDraft','');
+     await p.locator('#noticeRead').click();
+     await p.waitForSelector('#statusScope');
+     assert.match(await p.innerText('#availabilityFinding'),/levels 2–5/);
+     assert.match(await p.innerText('#statusScope'),/only if testing/);
+     assert.doesNotMatch(await p.innerText('#noticeResult'),/Reported unavailable/);
+     await p.fill('#noticeText','🚇 If the <img src=x> ramp is closed, use lift 19.');
+     await p.locator('#noticeRead').click();
+     await p.waitForSelector('#conditionFinding');
+     assert.match(await p.innerText('#conditionFinding'),/<img src=x>/);
+     assert.equal(await p.locator('#noticeResult img').count(),0);
+   }
+   await p.selectOption('#noticeChoice','19');
+   assert.equal(await p.locator('#conditionFinding').count(),0);
    assert.match(await p.innerText('#supportFinding'),/load limit, the time estimate, staff assistance/);
    await p.selectOption('#draftVariant','1');
    assert.doesNotMatch(await p.innerText('#supportFinding'),/staff assistance/);
