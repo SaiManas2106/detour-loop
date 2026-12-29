@@ -5,7 +5,7 @@ import copy_reader
 import assistance_review as reader
 import lift_steps
 import entry_review
-from nordic_access import cue as passenger_cue
+from passenger_priority import cue as passenger_cue
 
 EXAMPLES = (
     ("Conflicting advice", "Affected equipment: Elevator 29\nDetour: Please use elevator 29."),

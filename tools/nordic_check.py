@@ -11,7 +11,7 @@ from tools import actions_check, advice_check
 from tools.cues_check import audit, reader, check, evaluate, template, unseen, workload
 
 NEW = "nordic-field-20261229.json"
-VERSIONS = (("before", reader.predict_advice), ("current", reader.predict))
+VERSIONS = (("before", reader.predict_advice), ("current", reader.predict_nordic))
 
 
 def screen(folder, rows):

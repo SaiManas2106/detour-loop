@@ -821,7 +821,9 @@ function exitVerdict(c){
       .map(s=>`<p>${esc(s)}</p>`).join('');
     const literal=span=>esc(chars.slice(...span).join(''));
     const advice=(output.advice||[]).map(hit=>{
-       const verify=hit.reason==='boarding'?'Check who must assist with boarding.':
+       const verify=hit.reason==='signal'?'Preserve the instruction for signalling the driver.':
+         hit.reason==='secure'?'Verify the wheelchair securement instruction.':
+         hit.reason==='boarding'?'Check who must assist with boarding.':
          hit.reason==='route'?'Check who the travel recommendation applies to.':
          'Check whether advance notice is required or preferred.';
        return `<div><b>${hit.adjacent?'Read both sentences together':'Keep the passenger and the action together'}</b>
