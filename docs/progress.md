@@ -214,3 +214,9 @@ The [field comparison](handoff.md) identifies which changes mattered, including 
 The [earlier comparison](arrival-plan.md) could detect swapped IDs. It treated dropped approach labels and harmless line reordering alike. The [interactive example](arrival.md) shows those decisions separately on desktop and phone. In 72 fictional comparisons, the desk explained 36 changes or omissions and recognized 36 preserved assignments. All retained human review.
 
 We [registered the next 16 passages](arrival-followup.md) after freezing the reader. Both versions found the same six of seven passenger IDs at ten new publishers and missed all five conditions. The revised desktop and offline views show the limitation. For paragraphs with unresolved entrances, a separate local check highlights the words an editor should compare. This was added after the field test and receives no credit in it.
+
+### December 29 · How much to open before copying a sentence
+
+The [recorded search comparison](review-depth.md) lets an editor inspect all 85 questions and six different lists. On the follow-up set the combined pairs covered all 27 answerable questions with 23 fewer lines than always opening three. Pinecone tied at the same list size per question. Two earlier examples still lacked evidence. The demo shows both missing facts and questions no draft can answer.
+
+After a [development retest](paragraphs.md), we registered 18 more passages and preserved both readers’ first results. On twelve new publishers, both had 13 correct IDs, one extra and three misses. Only one of six access conditions triggered a hold. A later local safeguard caught four extra suggestions across three passages, including two related sources. It changed no suggestions on 1,021 earlier texts. This check still needs fresh evaluation.

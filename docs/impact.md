@@ -2,6 +2,10 @@
 
 An editor sees two separate problems. A draft can mention the wrong lift without giving its number. A search can also retrieve a perfectly unrelated sentence. The useful question is how much text the editor sees **and** what the shortlist misses. [Study plan](impact-plan.md) · [Line-level results](../data/impact.json) · [Original labels](retrieval.md)
 
+## How much should I open first?
+
+Choose **Quick tour → Find the missing step**. In the [recorded search comparison](review-depth.md), the first two Forge results leave a passenger in the ticket hall. A third line completes the route. Across 45 fictional questions that extra search depth recovers two complete answers and adds 43 unrelated lines. Combining the top two results from each search cuts 23 of those unrelated lines. Opening the same number per question in Pinecone order produces the same coverage. Earlier questions expose two misses even with three lines. The 18 unanswered follow-up questions stay in the reading count.
+
 ## When the same numbers lead different ways
 
 Choose **Quick tour → Check two starting points**. A tram rider and a driver have different instructions. Removing the labels changes what the reader can do. Moving the lines intact preserves both assignments. The earlier comparison referred both edits for manual interpretation. The [new comparison](arrival.md) explains the difference in all 36 such scripted cases. Every draft still needs human review. Timing and human decision accuracy remain open questions.

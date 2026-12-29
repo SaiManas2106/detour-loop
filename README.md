@@ -14,16 +14,18 @@ Run `python -B tools/replay.py` with Python 3.11+ and open `artifacts/Detour-Loo
 
 1. **Review desk.** Open both Maverick sources at 05:05. Hold two specific instructions, check an ambiguous third line and leave the fare information alone. Advance to 08:00 and 10:15. Only the later update supplies shuttle wording.
 2. **Quick tour → Check two starting points.** A fictional bulletin sends tram riders to the car park lift. Try **Remove labels**, **Reorder lines** and **Restore wording**. The numbers stay the same. [See the assignments and the real-world misses](docs/arrival.md).
-3. **Impact.** Switch from **Revised shortlist** to **Original top two**. See the overlooked courtyard sentence. Change the station to Assembly or count only explicit directions and watch the results change.
+3. **Quick tour → Find the missing step.** The first two search results leave the passenger in the ticket hall. Choose **Show a third line** to find lift D, then **Try a missing fact**. No search result gives the fare. [Compare the reading effort](docs/review-depth.md).
 
 ![Two archived directions pointing back to each other, with two draft holds and a separate wording check](docs/review-desk.png)
 
-**What an editor gains.** In [72 controlled edits](docs/arrival.md), the earlier comparison left 36 cases uncertain. The new one distinguishes 18 missing starting points from 18 harmless reorderings. It still requires a person to check every draft. No human time saving has been measured.
+**What an editor gains.** In [45 fictional follow-up questions](docs/review-depth.md), two search results covered all the required lines for 25 of 27 answerable questions. Combining two short lists covered 27 of 27 with 112 lines shown, compared with 135 for always opening three. Pinecone alone tied that result when given the same list lengths. Two answers on the earlier set still lacked evidence. No human time saving has been measured.
 
-**Where it fails.** On [ten new publishers](docs/arrival-followup.md), both readers found six of seven passenger IDs with no extra suggestions. Both missed all five access conditions. The one new transit operator gave no numbered replacement. The [phone view](docs/arrival-mobile.png) shows what the editor checks.
+**Where it fails.** On [12 new publishers](docs/paragraphs.md) the frozen reader found 13 of 16 passenger IDs, suggested one lift under renovation and held only one of six conditions. A later check flags work and delivery instructions for the editor. Its performance on fresh text is unverified. No new transit agency in this group named a numbered replacement.
 
 <details>
 <summary>Explore more examples and previous field results</summary>
+
+**Earlier comparisons.** Review [72 controlled edits](docs/arrival.md), the [earlier field results](docs/arrival-followup.md) and the [phone layout](docs/arrival-mobile.png). In **Impact**, switch from **Revised shortlist** to **Original top two** to see a missed courtyard sentence.
 
 **Test notices.** Change “use” to “do not use” to break a loop. Open **Inspect one notice with the local AI** for 29 saved examples. Start with **Which lifts are for freight?** and **Which lobby?** to see a [delivery error, a missing card and a changed entrance](docs/layout.md). Try **Passenger, staff or freight?** to see why [an editor would hold three different drafts](docs/passengers.md). Choose **Same lifts, different passengers** to [catch a swap that preserves every ID](docs/access.md). You can also check [conditions](docs/qualifiers.md), [alternating closure dates](docs/windows.md) and [multiple closures](docs/regions.md). Run `python app.py` locally to check fresh text on your computer.
 
