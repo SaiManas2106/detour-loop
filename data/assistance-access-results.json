@@ -1,0 +1,454 @@
+{
+  "before": [
+    {
+      "id": "fareham",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "astrid",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "parkway",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "henderson",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "pukekohe",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "heaton",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "parklane",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "parkway6",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "glasgow",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "freight",
+      "recommendations": {
+        "6": [
+          106,
+          107
+        ]
+      },
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "concourse",
+      "recommendations": {
+        "1": [
+          156,
+          157
+        ],
+        "2": [
+          233,
+          234
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "1",
+        "2"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "clinic",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "2"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "seoul",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "13",
+        "14"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "michigan",
+      "recommendations": {
+        "3": [
+          53,
+          54
+        ],
+        "4": [
+          67,
+          68
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "3",
+        "4"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "gateway",
+      "recommendations": {
+        "L14": [
+          16,
+          19
+        ],
+        "L15": [
+          22,
+          25
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "L14",
+        "L15"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    }
+  ],
+  "current": [
+    {
+      "id": "fareham",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "astrid",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "parkway",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "henderson",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "pukekohe",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "heaton",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "parklane",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [
+        [
+          57,
+          177
+        ]
+      ],
+      "held": true,
+      "available": [],
+      "locations": [
+        {
+          "span": [
+            147,
+            164
+          ],
+          "digest": "dfefd636b89bd527b4c12087bfee3e57e9a41fa82832091ca2d870cb2356c92d"
+        }
+      ]
+    },
+    {
+      "id": "parkway6",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [
+        [
+          108,
+          269
+        ]
+      ],
+      "held": true,
+      "available": [],
+      "locations": [
+        {
+          "span": [
+            250,
+            267
+          ],
+          "digest": "dfefd636b89bd527b4c12087bfee3e57e9a41fa82832091ca2d870cb2356c92d"
+        }
+      ]
+    },
+    {
+      "id": "glasgow",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "freight",
+      "recommendations": {
+        "6": [
+          106,
+          107
+        ]
+      },
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "concourse",
+      "recommendations": {
+        "1": [
+          156,
+          157
+        ],
+        "2": [
+          233,
+          234
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "1",
+        "2"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "clinic",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "2"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "seoul",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "13",
+        "14"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "michigan",
+      "recommendations": {
+        "3": [
+          53,
+          54
+        ],
+        "4": [
+          67,
+          68
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "3",
+        "4"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "gateway",
+      "recommendations": {
+        "L14": [
+          16,
+          19
+        ],
+        "L15": [
+          22,
+          25
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "L14",
+        "L15"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    }
+  ]
+}

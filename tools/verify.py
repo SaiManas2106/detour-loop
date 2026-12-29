@@ -176,6 +176,7 @@ def main():
         ("conditional follow-up", [*PYTHON, "tools/qualifier_check.py", "--fresh"]),
         ("omission decisions", [*PYTHON, "tools/omission_check.py"]),
         ("access points", [*PYTHON, "tools/access_check.py"]),
+        ("access follow-up", [*PYTHON, "tools/access_check.py", "--fresh"]),
         ("reuse decisions", [*PYTHON, "tools/carryover.py"]),
         ("review schedules", [*PYTHON, "tools/recheck.py"]),
         ("hourly workload", [*PYTHON, "tools/workload.py"]),

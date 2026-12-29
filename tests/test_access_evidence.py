@@ -95,3 +95,21 @@ class AccessTests(unittest.TestCase):
         for item in omissions:
             self.assertTrue(item["current_cut"]["detected"])
             self.assertFalse(item["current_copy"]["places"] or item["current_copy"]["ids"])
+
+    def test_new_operator_controls_and_independent_transfer_errors(self):
+        rows = check.fresh()
+        results = check.audit.read("assistance-access-results")
+        self.assertEqual(15, len(rows))
+        check.previous.compare(rows, results["before"], results["current"])
+        for obs in results.values():
+            pairs = list(zip(rows, obs, strict=True))
+            direct = check.regional.measure([(r, o) for r, o in pairs if not r["review"]])
+            self.assertEqual(2, direct["n"])
+            self.assertIsNone(direct["precision"])
+            self.assertIsNone(direct["recall"])
+            guides = check.regional.measure([(r, o) for r, o in pairs if r["section"] == "visitor-guide"])
+            self.assertEqual((6, 0, 3), (guides["correct"], guides["extra"], guides["missed"]))
+            self.assertEqual(1, check.measure(rows, obs)["extra"])
+        scores = check.measure(rows, results["current"])
+        self.assertEqual([2, 0, 2], scores["conditional"])
+        self.assertEqual([1, 1, 3], scores["locations"])
