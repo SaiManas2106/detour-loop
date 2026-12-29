@@ -41,6 +41,28 @@
     more.textContent=method.value==='hybrid'?'Show a third line':method.value==='all'?'Back to two lines':'Read all twelve';
     blank.textContent=row.expected.length?'Try a missing fact':'Back to the example';
  }
+ function secondLook(){
+    const set=data.depth[group.value], scores=set.summary;
+    const all=$('#depthEvery').checked;
+    function calculate(mode){
+       let extra=0, checks=0;
+       for(const row of set.cases){
+          const opened=row.choices[mode];
+          if(all||!row.expected.length||row.expected.some(id=>!opened.includes(id))){
+             extra+=row.choices.all.length-opened.length;
+             checks++;
+          }
+       }
+       return {checks,extra,lines:scores[mode].lines+extra};
+    }
+    const selected=calculate(method.value);
+    const third=calculate('third'), combined=calculate('combined');
+    $('#depthCost').innerHTML=`<p><strong>${selected.lines} / ${scores.all.lines} lines</strong><br>
+      ${scores[method.value].lines} at first, then ${selected.extra} more across ${selected.checks} questions.</p>
+      <p>${all?'Every approach ends up showing the whole draft.':
+        'Including those checks, combined pairs show '+combined.lines+' lines. Starting with three shows '+third.lines+'.'}</p>`;
+ }
+ $('#depthEvery').onchange=secondLook;
  function totals(){
     const set=data.depth[group.value], scores=set.summary;
     const s=scores[method.value], maximum=scores.all.lines, available=set.cases.length-s.absent;
@@ -67,7 +89,9 @@
       </dl>
       <p class="depthDifference">${cost}</p>${compare}
       <p><b>${s.absent} questions had no answer.</b> Their ${s.unsupported_lines} suggestions count toward the workload.</p>
-      <p class="depthHow">${help[method.value]} The answer key is used only for scoring.</p>`;
+      <p class="depthHow">${help[method.value]} The first list is selected without the answer key.</p>`;
+    $('#depthSecond').hidden=method.value==='all';
+    secondLook();
  }
  function resetSet(){
     entries=data.depth[group.value].cases;
@@ -104,6 +128,8 @@
     modal.scrollTop=0;
     try{
        data=studyData || await dataset('research');
+       $('#depthSecond').open=false;
+       $('#depthEvery').checked=false;
        group.value='follow';resetSet();
        body.classList.remove('depthWaiting');
     }catch{

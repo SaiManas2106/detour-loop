@@ -56,6 +56,11 @@
 .depthTotals :is(.depthKey,.depthHow,.depthCaveat){font-size:13px;color:var(--sub)}
 .depthTotals .depthKey{margin-top:0}
 .depthCaveat{border-top:1px solid #cedddd;padding-top:10px}
+#depthSecond{background:white;border:1px solid #cbdcdb;border-radius:10px;margin-top:12px;padding:12px}
+#depthSecond summary{color:var(--teal);font-size:14px;font-weight:650;cursor:pointer}
+#depthSecond label{display:flex;align-items:center;font-weight:600;gap:8px;cursor:pointer;min-height:44px}
+#depthEvery{flex:none;width:18px;height:18px;margin:0;accent-color:var(--teal)}
+#depthCost strong{font-size:21px;color:var(--teal);letter-spacing:-.02em}
 @media(max-width:750px){
  .depthHead{padding:11px 16px 15px}
  .depthHead .upper{font-size:10px}
