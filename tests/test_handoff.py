@@ -92,3 +92,35 @@ class HandoffTest(unittest.TestCase):
         self.assertEqual([7, 0, 0], current["conditional"])
         self.assertEqual([5, 0, 0], current["goods"])
         self.assertEqual([1, 0, 0], current["locations"])
+
+    def test_registered_comparison_never_counts_prior_operators_as_new(self):
+        rows = bench.check.fresh(handoff=True)
+        scores = bench.audit.read("assistance-handoff-results")
+        self.assertEqual(["hibiya", "kent", "paley"], [r["id"] for r in rows if not bench.unseen(r)])
+        fresh = [r for r in rows if bench.unseen(r)]
+        self.assertEqual(22, len(fresh))
+        self.assertEqual(22, len({r["agency"] for r in fresh}))
+        self.assertEqual(22, len({r["pattern"] for r in fresh}))
+        self.assertEqual(["newport", "centrale"], [r["id"] for r in fresh if r["section"] == "new"])
+        self.assertFalse(any(r["expected"] for r in fresh if r["section"] == "new"))
+        bench.check.compare(rows, scores)
+        self.assertEqual(scores["rules"], scores["current"])
+        for name, result in scores.items():
+            kept = [v for r, v in zip(rows, result, strict=True) if bench.unseen(r)]
+            m = bench.check.measure(fresh, kept)
+            want = [9, 2, 8] if name == "before" else [13, 2, 4]
+            self.assertEqual(want, [m[k] for k in ("correct", "extra", "missed")])
+            self.assertEqual([0, 0, 6], m["conditional"])
+            self.assertEqual([0, 2, 0], m["staff"])
+            self.assertEqual([1, 2], [m["warnings"], m["unflagged"]])
+
+    def test_paired_results_show_dependence_on_one_publisher(self):
+        rows = bench.check.fresh(handoff=True)
+        info = bench.sensitivity(rows, bench.audit.read("assistance-handoff-results"))
+        self.assertEqual(["asia", "maon", "ori"], info["changed"])
+        self.assertEqual([4, 8], info["complete_positive_and_total"]["before"])
+        self.assertEqual([6, 10], info["complete_positive_and_total"]["current"])
+        self.assertEqual(22, info["paired_samples"])
+        precision, recall = info["precision_and_recall_change_points"]
+        self.assertEqual(0, precision[0])
+        self.assertGreater(recall[0], 0)

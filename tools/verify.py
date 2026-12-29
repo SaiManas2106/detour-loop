@@ -193,6 +193,7 @@ def main():
         ("clause transfer", [*PYTHON, "tools/clause_check.py"]),
         ("clause follow-up", [*PYTHON, "tools/clause_check.py", "--fresh"]),
         ("section regression", [*PYTHON, "tools/handoff_check.py"]),
+        ("section follow-up", [*PYTHON, "tools/handoff_check.py", "--fresh"]),
         ("reuse decisions", [*PYTHON, "tools/carryover.py"]),
         ("review schedules", [*PYTHON, "tools/recheck.py"]),
         ("hourly workload", [*PYTHON, "tools/workload.py"]),

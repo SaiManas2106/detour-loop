@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from audience_role import rules
+import clause_model
 from tools import clause_check as prior, handoff_cases
 from tools.clause_check import audit, check, evaluate, reader, subset, template, unseen
 
@@ -51,6 +52,38 @@ def archive(folder):
     return changes
 
 
+def complete(label, output):
+    """All annotated fields, independent of how many IDs the passage contains."""
+    m = check.measure([label], [output])
+    return (not any(m[k] for k in ("extra", "missed", "extra_affected", "unflagged"))
+            and all(m[k][1:] == [0, 0] for k in ("conditional", "available", "goods", "staff", "locations")))
+
+
+def sensitivity(rows, scores):
+    """Exploratory paired summary. Never turn repeated rotations into new publishers."""
+    fresh = [i for i, row in enumerate(rows) if unseen(row)]
+    positive = [i for i in fresh if rows[i]["expected"]]
+    changed = [rows[i]["id"] for i in fresh if scores["before"][i] != scores["current"][i]]
+    exact = {name: [sum(complete(rows[i], out[i]) for i in group) for group in (positive, fresh)]
+             for name, out in scores.items()}
+    # One row per publisher. Drop one on both sides before comparing the rates.
+    changes = []
+    for omit in fresh:
+        keep = [i for i in fresh if i != omit]
+        rates = []
+        for name in ("before", "current"):
+            m = check.measure([rows[i] for i in keep], [scores[name][i] for i in keep])
+            tp = m["correct"]
+            if not (tp + m["extra"]) or not (tp + m["missed"]):
+                break
+            rates.append((tp / (tp + m["extra"]), tp / (tp + m["missed"])))
+        if len(rates) == 2:
+            changes.append([round(100 * (b-a), 3) for a, b in zip(*rates)])
+    bounds = [[min(values), max(values)] for values in zip(*changes)]
+    return dict(changed=changed, complete_positive_and_total=exact, paired_samples=len(changes),
+                precision_and_recall_change_points=bounds)
+
+
 def run(fresh=False, folder=None, history=None, record=False):
     rows = check.fresh(handoff=fresh, clauses=True)
     name = "assistance-handoff-" + ("results" if fresh else "retest")
@@ -67,6 +100,11 @@ def run(fresh=False, folder=None, history=None, record=False):
     scores = audit.read(name)
     evaluate(rows, scores, "All sources" if fresh else "Development")
     if fresh:
+        print("Exploratory paired checks", sensitivity(rows, scores))
+        if folder:
+            baseline = partial(reader.predict, choose=clause_model.classify)
+            extra = check.replay(rows, folder, NEW, (("previous_selector", baseline),))
+            print("Same parser, previous selector identical", extra["previous_selector"] == scores["current"])
         for label, fn in (
             ("New publishers", unseen),
             ("New originals", lambda r: unseen(r) and r["src"] != "indexed"),
