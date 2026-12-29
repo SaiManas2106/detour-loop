@@ -1,0 +1,575 @@
+{
+  "results": [
+    {
+      "id": "ath-196",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": []
+    },
+    {
+      "id": "ath-218",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": []
+    },
+    {
+      "id": "ath-290",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": []
+    },
+    {
+      "id": "ath-305",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": []
+    },
+    {
+      "id": "ath-345",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": []
+    },
+    {
+      "id": "ath-602",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": []
+    },
+    {
+      "id": "vie-U2",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": []
+    },
+    {
+      "id": "vie-U4",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": []
+    },
+    {
+      "id": "tai-1",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "1",
+        "2",
+        "3"
+      ],
+      "warned": []
+    },
+    {
+      "id": "kel-1",
+      "recommendations": {
+        "3": [
+          287,
+          288
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "warned": []
+    },
+    {
+      "id": "sea-1",
+      "recommendations": {},
+      "affected": [
+        {
+          "id": "2",
+          "span": [
+            74,
+            75
+          ]
+        }
+      ],
+      "proposals": [
+        "2"
+      ],
+      "warned": [
+        "2"
+      ]
+    },
+    {
+      "id": "sea-2",
+      "recommendations": {
+        "2": [
+          158,
+          159
+        ]
+      },
+      "affected": [
+        {
+          "id": "1",
+          "span": [
+            31,
+            32
+          ]
+        }
+      ],
+      "proposals": [
+        "1",
+        "2"
+      ],
+      "warned": [
+        "1"
+      ]
+    },
+    {
+      "id": "sea-3",
+      "recommendations": {},
+      "affected": [
+        {
+          "id": "2",
+          "span": [
+            31,
+            32
+          ]
+        }
+      ],
+      "proposals": [
+        "2"
+      ],
+      "warned": [
+        "2"
+      ]
+    },
+    {
+      "id": "arch-23391",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "3",
+        "4"
+      ],
+      "warned": []
+    },
+    {
+      "id": "arch-23186",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": []
+    },
+    {
+      "id": "arch-23431",
+      "recommendations": {},
+      "affected": [
+        {
+          "id": "1",
+          "span": [
+            31,
+            32
+          ]
+        }
+      ],
+      "proposals": [
+        "1"
+      ],
+      "warned": [
+        "1"
+      ]
+    },
+    {
+      "id": "arch-21568",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "502",
+        "504"
+      ],
+      "warned": []
+    },
+    {
+      "id": "arch-23280",
+      "recommendations": {
+        "1": [
+          270,
+          271
+        ],
+        "2": [
+          543,
+          544
+        ],
+        "3": [
+          899,
+          900
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "1",
+        "2",
+        "3"
+      ],
+      "warned": []
+    },
+    {
+      "id": "arch-22843",
+      "recommendations": {},
+      "affected": [
+        {
+          "id": "506",
+          "span": [
+            28,
+            31
+          ]
+        }
+      ],
+      "proposals": [
+        "506"
+      ],
+      "warned": [
+        "506"
+      ]
+    },
+    {
+      "id": "arch-22929",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "1",
+        "2"
+      ],
+      "warned": []
+    },
+    {
+      "id": "arch-21224",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": []
+    },
+    {
+      "id": "ott-1",
+      "recommendations": {
+        "01": [
+          453,
+          455
+        ],
+        "03": [
+          399,
+          401
+        ],
+        "04": [
+          293,
+          295
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "2"
+      ],
+      "warned": []
+    }
+  ],
+  "summary": {
+    "new/STASY": {
+      "all": {
+        "n": 6,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "exact": 6,
+        "precision": null,
+        "recall": null,
+        "precision_interval": null,
+        "recall_interval": null,
+        "warnings": 0,
+        "unflagged": 0,
+        "extra_affected": 0,
+        "control_warnings": 0,
+        "controls": 0
+      },
+      "first": {
+        "n": 1,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "exact": 1,
+        "precision": null,
+        "recall": null,
+        "precision_interval": null,
+        "recall_interval": null,
+        "warnings": 0,
+        "unflagged": 0,
+        "extra_affected": 0,
+        "control_warnings": 0,
+        "controls": 0
+      }
+    },
+    "new/Wiener Linien": {
+      "all": {
+        "n": 2,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "exact": 2,
+        "precision": null,
+        "recall": null,
+        "precision_interval": null,
+        "recall_interval": null,
+        "warnings": 0,
+        "unflagged": 0,
+        "extra_affected": 0,
+        "control_warnings": 0,
+        "controls": 0
+      },
+      "first": {
+        "n": 2,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "exact": 2,
+        "precision": null,
+        "recall": null,
+        "precision_interval": null,
+        "recall_interval": null,
+        "warnings": 0,
+        "unflagged": 0,
+        "extra_affected": 0,
+        "control_warnings": 0,
+        "controls": 0
+      }
+    },
+    "repost/Taipei Rapid Transit Corporation": {
+      "all": {
+        "n": 1,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "exact": 1,
+        "precision": null,
+        "recall": null,
+        "precision_interval": null,
+        "recall_interval": null,
+        "warnings": 0,
+        "unflagged": 3,
+        "extra_affected": 0,
+        "control_warnings": 0,
+        "controls": 0
+      },
+      "first": {
+        "n": 1,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "exact": 1,
+        "precision": null,
+        "recall": null,
+        "precision_interval": null,
+        "recall_interval": null,
+        "warnings": 0,
+        "unflagged": 3,
+        "extra_affected": 0,
+        "control_warnings": 0,
+        "controls": 0
+      }
+    },
+    "adjacent/Chang Gung Memorial Hospital": {
+      "all": {
+        "n": 1,
+        "correct": 1,
+        "extra": 0,
+        "missed": 3,
+        "exact": 0,
+        "precision": 1.0,
+        "recall": 0.25,
+        "precision_interval": [
+          0.206549,
+          1
+        ],
+        "recall_interval": [
+          0.045587,
+          0.699358
+        ],
+        "warnings": 0,
+        "unflagged": 4,
+        "extra_affected": 0,
+        "control_warnings": 0,
+        "controls": 4
+      },
+      "first": {
+        "n": 1,
+        "correct": 1,
+        "extra": 0,
+        "missed": 3,
+        "exact": 0,
+        "precision": 1.0,
+        "recall": 0.25,
+        "precision_interval": [
+          0.206549,
+          1
+        ],
+        "recall_interval": [
+          0.045587,
+          0.699358
+        ],
+        "warnings": 0,
+        "unflagged": 4,
+        "extra_affected": 0,
+        "control_warnings": 0,
+        "controls": 4
+      }
+    },
+    "known/Sound Transit": {
+      "all": {
+        "n": 3,
+        "correct": 1,
+        "extra": 0,
+        "missed": 0,
+        "exact": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "precision_interval": [
+          0.206549,
+          1
+        ],
+        "recall_interval": [
+          0.206549,
+          1
+        ],
+        "warnings": 3,
+        "unflagged": 0,
+        "extra_affected": 0,
+        "control_warnings": 0,
+        "controls": 1
+      },
+      "first": {
+        "n": 2,
+        "correct": 1,
+        "extra": 0,
+        "missed": 0,
+        "exact": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "precision_interval": [
+          0.206549,
+          1
+        ],
+        "recall_interval": [
+          0.206549,
+          1
+        ],
+        "warnings": 2,
+        "unflagged": 0,
+        "extra_affected": 0,
+        "control_warnings": 0,
+        "controls": 1
+      }
+    },
+    "archive/Sound Transit": {
+      "all": {
+        "n": 8,
+        "correct": 3,
+        "extra": 0,
+        "missed": 0,
+        "exact": 8,
+        "precision": 1.0,
+        "recall": 1.0,
+        "precision_interval": [
+          0.438503,
+          1
+        ],
+        "recall_interval": [
+          0.438503,
+          1
+        ],
+        "warnings": 2,
+        "unflagged": 6,
+        "extra_affected": 0,
+        "control_warnings": 0,
+        "controls": 3
+      },
+      "first": {
+        "n": 7,
+        "correct": 3,
+        "extra": 0,
+        "missed": 0,
+        "exact": 7,
+        "precision": 1.0,
+        "recall": 1.0,
+        "precision_interval": [
+          0.438503,
+          1
+        ],
+        "recall_interval": [
+          0.438503,
+          1
+        ],
+        "warnings": 1,
+        "unflagged": 6,
+        "extra_affected": 0,
+        "control_warnings": 0,
+        "controls": 3
+      }
+    },
+    "repost/OC Transpo": {
+      "all": {
+        "n": 1,
+        "correct": 3,
+        "extra": 0,
+        "missed": 0,
+        "exact": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "precision_interval": [
+          0.438503,
+          1
+        ],
+        "recall_interval": [
+          0.438503,
+          1
+        ],
+        "warnings": 0,
+        "unflagged": 2,
+        "extra_affected": 0,
+        "control_warnings": 0,
+        "controls": 3
+      },
+      "first": {
+        "n": 1,
+        "correct": 3,
+        "extra": 0,
+        "missed": 0,
+        "exact": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "precision_interval": [
+          0.438503,
+          1
+        ],
+        "recall_interval": [
+          0.438503,
+          1
+        ],
+        "warnings": 0,
+        "unflagged": 2,
+        "extra_affected": 0,
+        "control_warnings": 0,
+        "controls": 3
+      }
+    }
+  }
+}
