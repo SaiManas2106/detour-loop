@@ -57,12 +57,14 @@ def _load():
 def inspect(text, draft=None, lift_ids=None):
     if not isinstance(text, str) or not text.strip() or len(text) > 1600:
         raise ValueError("Supply one short notice.")
-    data = reader.predict(text, _load())
+    data = entry_review.editorial_screen(text, reader.predict(text, _load()))
+    review_only = dict(notice=data.get("review_only", []), draft=[])
     points = data.get("access_points", [])
     # A broad description can cover an entire sentence. It must not hide
     # a more specific entity when the renderer consumes spans in order.
     exact = [p["place"] for p in points]
     equipment = [data["evidence"][key] for key in data["model"]]
+    equipment.extend(r[field] for r in review_only["notice"] for field in ("span", "proposal"))
     equipment.extend(item["span"] for role in ("staff", "goods") for item in data.get(role, []))
     broad = [[i, j] for i, j in data["description_spans"]
              if not any(i < b and j > a for a, b in exact + equipment)]
@@ -82,7 +84,8 @@ def inspect(text, draft=None, lift_ids=None):
     if draft is not None:
         if not isinstance(draft,str) or not draft.strip() or len(draft)>1600:
             raise ValueError("Supply one short draft.")
-        draft_data=reader.predict(draft,_load())
+        draft_data=entry_review.editorial_screen(draft, reader.predict(draft, _load()))
+        review_only["draft"] = draft_data.get("review_only", [])
         if text != draft:
             entries["draft"] = entry_review.unresolved(draft, draft_data)
         missing_support=sorted(data["support"].keys()-draft_data["support"].keys())
@@ -129,7 +132,25 @@ def inspect(text, draft=None, lift_ids=None):
             mark = dict(span=window[field + "_span"], role=role, id=window[field])
             if mark not in marks:
                 marks.append(mark)
+    if any(review_only.values()):
+        protected = {item["id"] for item in review_only["notice"]}
+        for mark in marks:
+            if mark["role"] == "suggested" and mark["id"] in protected:
+                mark["role"] = "check"
+        used = {tuple(m["span"]) for m in marks}
+        for item in review_only["notice"]:
+            for field in ("span", "proposal"):
+                span = item[field]
+                if tuple(span) not in used:
+                    marks.append(dict(span=span, role="check", id=item["id"]))
+                    used.add(tuple(span))
+        for comparison in (prose, directions, copied if protected else None):
+            if comparison is not None:
+                comparison["hold"] = True
+                if comparison.get("status") == "same":
+                    comparison["status"] = "manual"
     return dict(marks=sorted(marks, key=lambda x: x["span"]), work_windows=periods,
+                review_only=review_only,
                 qualified=data.get("qualified", []), status_limits=data.get("status_limits", []),
                 availability=entry_review.availability(text, data), access_points=points,
                 approaches=data.get("approaches", []), entry_review=entries,

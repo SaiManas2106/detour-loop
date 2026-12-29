@@ -73,6 +73,8 @@ def read(text, method):
         failed = False
     else:
         raise ValueError("Unknown method")
+    if method == "copy":
+        result = entry_review.editorial_screen(text, result)
     report = dict(method=method, recommended_ids=result["model"], failed=failed,
                   candidates=detail, source_spans=evidence,
                   offsets="Unicode code points, zero based, end exclusive",
@@ -152,6 +154,10 @@ def read(text, method):
                                  " Check which occurrence applies to the draft.")
         elif report["staff"]:
             report["review"] += " Keep staff instructions separate from passenger directions."
+        report["review_only"] = result.get("review_only", [])
+        if report["review_only"]:
+            report["review"] += (" Hold for review. Work or delivery wording refers to a possible lift ID."
+                                 " Check passenger use and dates with the operator before copying it.")
     return report
 
 

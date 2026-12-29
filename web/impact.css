@@ -252,6 +252,8 @@
 #noticeResult .exitFinding details{margin-top:8px}
 #noticeResult mark.goods{background:#ffdfb1;color:#663009}
 #noticeResult mark.staff{background:#ebe1ff;color:#452678}
+#noticeResult mark.check{background:#ffe5a8;color:#5a3503;text-decoration:underline dotted;text-underline-offset:2px}
+#workFinding{border-left:4px solid #af6412;background:#fff7e7;color:#58350c;overflow-wrap:anywhere}
 #draftPicker{margin:14px 0}
 #draftPicker details{margin:12px 0;font-size:14px}
 #draftPreview{white-space:pre-wrap;overflow-wrap:anywhere}

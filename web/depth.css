@@ -52,6 +52,7 @@
 .depthTotals dl div{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #d5e0e0;padding:7px 0;gap:12px}
 .depthTotals dd{font:600 15px var(--mono);margin:0;white-space:nowrap}
 .depthDifference{font-weight:650}
+.depthCompare{padding:10px 12px;border-radius:8px;background:#fff;color:var(--ink)}
 .depthTotals :is(.depthKey,.depthHow,.depthCaveat){font-size:13px;color:var(--sub)}
 .depthTotals .depthKey{margin-top:0}
 .depthCaveat{border-top:1px solid #cedddd;padding-top:10px}

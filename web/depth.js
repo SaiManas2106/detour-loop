@@ -50,6 +50,10 @@
     const coverage=gain?`${Math.abs(gain)} ${gain>0?'more':'fewer'} complete ${Math.abs(gain)===1?'answer':'answers'}`:'the same number of complete answers';
     const cost=method.value==='hybrid'?`${maximum-s.lines} fewer lines up front than reading all twelve each time. ${available-s.complete} questions still lack required evidence.`:
       `${delta} and ${coverage} compared with the first two Pinecone results.`;
+    const saved=scores.third.lines-scores.combined.lines;
+    const equal=['complete','partial','miss','useful'].every(k=>scores.third[k]===scores.combined[k]&&scores.combined[k]===scores.matched[k]);
+    const compare=saved>0&&equal&&scores.combined.lines===scores.matched.lines&&['third','combined','matched'].includes(method.value)
+      ?`<p class="depthCompare">Combining both pairs shows <b>${saved} fewer lines</b> than always opening three. Pinecone alone, given the same list size per question, ties the combined result at ${scores.matched.complete} complete answers.</p>`:'';
     const strip=Array.from({length:available},(_,i)=>`<i class="${i<s.complete?'found':i<s.complete+s.partial?'some':'none'}"></i>`).join('');
     $('#depthResult').innerHTML=`<span class="upper">Across ${set.cases.length} questions</span>
       <h3>${s.complete}<small> / ${available}</small></h3>
@@ -61,7 +65,7 @@
         <div><dt>Relevant to the question</dt><dd>${s.useful}</dd></div>
         <div><dt>Other results</dt><dd>${s.extra}</dd></div>
       </dl>
-      <p class="depthDifference">${cost}</p>
+      <p class="depthDifference">${cost}</p>${compare}
       <p><b>${s.absent} questions had no answer.</b> Their ${s.unsupported_lines} suggestions count toward the workload.</p>
       <p class="depthHow">${help[method.value]} The answer key is used only for scoring.</p>`;
  }

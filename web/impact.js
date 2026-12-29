@@ -7,7 +7,7 @@ function copyVerdict(c){
    c.conditions?' Hold for verification. The numbers alone cannot confirm which instructions apply.':
    c.hold?' Hold for source verification regardless of the list.':'';
  if((c.affected?.length||c.goods?.length||c.staff?.length||c.maintenance?.length)&&!c.source.length)return 'No numbered alternative was identified.'+hold;
- if(c.status==='manual')return 'Review manually. No direct replacement IDs were found.'+hold;
+ if(c.status==='manual')return 'Review the replacement IDs manually.'+hold;
  if(c.status==='same')return 'The lift IDs match.'+hold+' Check the rest of the wording.';
  return [c.missing.length?'Missing from the draft — '+c.missing.map(esc).join(', ')+'.':'',
          c.extra.length?'Absent from the recommended list — '+c.extra.map(esc).join(', ')+'.':''].filter(Boolean).join(' ')+hold;
@@ -784,6 +784,20 @@ function exitVerdict(c){
        <p>These may include floors, times and exits. Read each line in context.</p>
        <ul>${unmarked.join('')}</ul></details>`:''}</section>`;
  };
+ const workFinding=(flags,source,draft)=>{
+    const messages=[];
+    for(const [side,label,body] of [['notice','Notice',source],['draft','Draft',draft]]){
+       const chars=Array.from(body||'');
+       for(const item of flags?.[side]||[]){
+          const cue=chars.slice(...item.context).join('').trim();
+          const explanation=item.reason==='work'?'Work is mentioned for this lift. Check the dates.':
+            'This step appears in delivery instructions. Check passenger access.';
+          messages.push('<p><b>'+label+' · Lift '+esc(item.id)+'</b> — '+esc(cue)+'<br>'+explanation+'</p>');
+       }
+    }
+    return messages.length?'<section class="exitFinding" id="workFinding"><b>Hold for review before copying these IDs</b>'+
+      messages.join('')+'<p>These IDs are withheld from the suggestions for that passage. Confirm their use with the operator.</p></section>':'';
+ };
  const draw=(text,output,proof,draft='')=>{
     const chars=Array.from(text);
     const periods=output.work_windows||[];
@@ -803,7 +817,8 @@ function exitVerdict(c){
     const separateConditions=output.conditions?.filter(([a,b])=>![...periods,...qualified].some(w=>w.span[0]===a&&w.span[1]===b));
     const snippets=spans=>[...new Set(spans.map(([a,b])=>chars.slice(a,b).join('').trim()))]
       .map(s=>`<p>${esc(s)}</p>`).join('');
-    const checks=(periods.length?periodPanel(periods,chars):'')+
+    const checks=workFinding(output.review_only,text,draft)+
+      (periods.length?periodPanel(periods,chars):'')+
       unresolvedEntries(output.entry_review,text,draft)+
       (output.directions?compareDirections(output.directions):'')+
       (output.prose?proseFinding(output.prose,text,draft):'')+
