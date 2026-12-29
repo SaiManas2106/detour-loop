@@ -1,0 +1,324 @@
+[
+  {
+    "id": "fareham",
+    "agency": "South Western Railway",
+    "station": "Fareham",
+    "url": "https://www.southwesternrailway.com/plan-my-journey",
+    "section": "new",
+    "family": "fareham",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "group": "operator-outage",
+    "src": "direct",
+    "sha256": "56602fcb16221f5045362766fcff133bf2e334a8c1b9858d46dd7ae81d70da68",
+    "normalized": "ce1a15c35d786e78d4132d2788e7a83e27da3ff1e7ca03455dda63df222a4746",
+    "review": []
+  },
+  {
+    "id": "astrid",
+    "agency": "De Lijn",
+    "station": "Astrid",
+    "url": "https://www.delijn.be/fr/content/toegankelijkheid-premetrostations-antwerpen/metrostation-astrid/",
+    "section": "new",
+    "family": "astrid",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "group": "operator-outage",
+    "src": "direct",
+    "sha256": "8f5af3fc3415d65ece72611e73b21ae4893f4d134c4472f383ab6141d3b8dcce",
+    "normalized": "4a2b6b36cffa0f9a00ee29fb18cbd018d572f77f7e517c2a60b5260002358e94",
+    "review": []
+  },
+  {
+    "id": "parkway",
+    "agency": "Great Western Railway",
+    "station": "Bristol Parkway",
+    "url": "https://www.gwr.com/travel-information/travel-updates/planned-engineering/bristol-parkway-lifts",
+    "section": "indexed-operator",
+    "family": "parkway",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "group": "indexed-operator",
+    "src": "indexed",
+    "sha256": "107fcc024b4cfe71b48ee73287161a3b217cd78c35df8591a2588f8dbc4b695a",
+    "normalized": "9a4f46fd874dd0c553525f3f3c5e9520b2ea9b2a0cda5a80c1923b4cf3b0e0fb",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "henderson",
+    "agency": "Auckland Transport",
+    "station": "Henderson",
+    "url": "https://at.govt.nz/bus-train-ferry/train-services/train-line-status",
+    "section": "transport-authority",
+    "family": "henderson",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [
+      "Railside Avenue side"
+    ],
+    "group": "transport-authority",
+    "src": "indexed",
+    "sha256": "be1d95d49b4af2ba46522f289c7ead457a1f307a4ab4cf367eec0f3474a4796e",
+    "normalized": "11f4b1cb5db809db9d5170e7b42c9068a6603ec3cda0e5eab3f0192ec61a0de8",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "pukekohe",
+    "agency": "Auckland Transport",
+    "station": "Pukekohe",
+    "url": "https://at.govt.nz/bus-train-ferry/train-services/train-line-status",
+    "section": "transport-authority",
+    "family": "pukekohe",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "group": "transport-authority",
+    "src": "indexed",
+    "sha256": "fb54154e0b3e85170c063e7309b06fa3233fba8a7273e85094c823d7e83934f6",
+    "normalized": "f22730245aa32559966b8e08b8884bafd8d7d9d2496ee4ba06becba1ef55bd59",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "heaton",
+    "agency": "Transport for Greater Manchester",
+    "station": "Heaton Park and Failsworth",
+    "url": "https://news.tfgm.com/press-releases/643bbb5d-41cc-44c9-b354-303a0b806909/investment-in-metrolink-continues-with-major-track-and-lift-replacement-programme",
+    "section": "transport-authority",
+    "family": "heaton",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "group": "transport-authority",
+    "src": "indexed",
+    "sha256": "d5b51b204921b77f91cb783871a2ba689c4ce66e1c2bfe5cd6f012226f63d2ae",
+    "normalized": "13bfa72a8f8def8b11d73cd5ae84ab51c9677d1a0329eb595e8be08cd9d3f421",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "parklane",
+    "agency": "North East Buses",
+    "station": "Park Lane",
+    "url": "https://northeastbuses.co.uk/service-updates/?op=nbmh",
+    "section": "secondary",
+    "family": "parklane",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [
+      "opposite platform"
+    ],
+    "group": "secondary",
+    "src": "secondary",
+    "operator": "Tyne and Wear Metro",
+    "sha256": "6802eead557ef4d299330a4ebb6647f61952625b1a59e454039ecd742b8dc503",
+    "normalized": "9f18dc3b59f2a1d7775810d7d3eca1bf351d9e7d291e7fe6d6fa6c7f9ee6ce39",
+    "review": [
+      "verify issuing operator",
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "parkway6",
+    "agency": "Teapaw",
+    "station": "Liverpool South Parkway",
+    "url": "https://www.teapaw.org/merseyrail?cursor=DAAHCgABHX5PKns__-sLAAIAAAATMjEyNDEyODg4MjMwMzMwMzcxMwgAAwAAAAIAAA",
+    "section": "secondary",
+    "family": "parkway6",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [
+      "opposite platform 6"
+    ],
+    "group": "secondary",
+    "src": "secondary",
+    "operator": "Merseyrail",
+    "sha256": "f59775375d24f0bb6fee28bee80cbf9e6076fdee432ffd517a33b41042ae20d7",
+    "normalized": "26b73f6d55b92fb2bbbd4b0cf5a54db090720add998629f87202c5ad06c10bca",
+    "review": [
+      "verify issuing operator",
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "glasgow",
+    "agency": "Avanti West Coast",
+    "station": "Glasgow Central",
+    "url": "https://www.avantiwestcoast.co.uk/travel-information/station-information/glasgow-central",
+    "section": "station-guide",
+    "family": "glasgow",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [
+      "behind the ticket barriers on platforms 11-15"
+    ],
+    "group": "station-guide",
+    "src": "direct",
+    "sha256": "fb620d84c12a50e2b1ef1086934142257c62fda5e492afb837deeb879dadf899",
+    "normalized": "87fc6a865e81ac5ce35991f7afcfdbc65662ca892f55cdd77a0b6999d3881326",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "freight",
+    "agency": "Tzu Chi University",
+    "station": "Chingeng Building",
+    "url": "https://info.tcu.edu.tw/hot_news/news_2.asp?id=1150527014",
+    "section": "freight",
+    "family": "freight",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "group": "freight",
+    "src": "indexed",
+    "sha256": "9e4240b1e6f61f9feca126afedc91ea5b9dc57e86d0bc7b0520b942597eb413a",
+    "normalized": "cc51f3b8d837f1100e5fa3e5afe66070bfc5539dede6b2a33ffe0fffe2303390",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "concourse",
+    "agency": "The Concourse Chatswood",
+    "station": "Car park",
+    "url": "https://www.theconcourse.com.au/visit/accessibility/",
+    "section": "visitor-guide",
+    "family": "concourse",
+    "expected": [
+      "1",
+      "2"
+    ],
+    "affected": [],
+    "condition": null,
+    "available": [],
+    "locations": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "0139352bd87260553de910578ebc8604d122d85f0d1cc9c2402b7b1bab42a96b",
+    "normalized": "19323e4cd325a8683768fdd932f2513d42b5f6edcd83c716769effe7f38b3c9d",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "clinic",
+    "agency": "Yotsubakai Clinic Shinjuku",
+    "station": "Shinjuku",
+    "url": "https://yotsubakai-shinjuku.com/access/",
+    "section": "visitor-guide",
+    "family": "clinic",
+    "expected": [
+      "2"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "f28a80cc4f9b409cdd83ea358438f104e110c58759577750d82feee1bcaa122b",
+    "normalized": "dd4d2e5a229381b3ad55cc5832e1c033f8d2633993c3006fb706329980097c7e",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "seoul",
+    "agency": "The Heart Clinic",
+    "station": "NH Tower",
+    "url": "https://theheartclinic.co.kr/sub/introduce/contact-us",
+    "section": "visitor-guide",
+    "family": "seoul",
+    "expected": [
+      "13",
+      "14"
+    ],
+    "affected": [],
+    "condition": null,
+    "available": [],
+    "locations": [],
+    "group": "visitor-guide",
+    "src": "indexed",
+    "sha256": "e1f56968411aa5222a2bce9dbebdc20f4100a4e8d2b7818f12983a4011e2daef",
+    "normalized": "fef82609a64cbaa046fa71adf2d4f656e483ff6e8814dfc6bd5cd4f1a22fb593",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "michigan",
+    "agency": "Michigan Medicine",
+    "station": "University Hospital",
+    "url": "https://www.med.umich.edu/pdf/UH-F1-PT.pdf#page=1",
+    "section": "visitor-guide",
+    "family": "michigan",
+    "expected": [
+      "3",
+      "4"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "4d861c3ad89761ad0ceb76047e195ebe5e90fe4e8798fc19ce23c747aea040e4",
+    "normalized": "f7f0ad6154e3ab4a0a2b30e788a9d1cbaa0578ba78396969c6035fcf54538f4d",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "gateway",
+    "agency": "1O1O",
+    "station": "Gateway TS",
+    "url": "https://eshop.1010.com.hk/en_HK/handsets-and-digital-device/4184791scol.html",
+    "section": "visitor-guide",
+    "family": "gateway",
+    "expected": [
+      "L14",
+      "L15"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "fd54807bfc3709a63dc3a390066aff17158faf97993dffd08c786119fee2beb8",
+    "normalized": "356f07edd4cbf94a04b5ab6603fd4b6e51ded721787be32f03b1c315d4916689",
+    "review": [
+      "outside direct operator outages"
+    ]
+  }
+]
