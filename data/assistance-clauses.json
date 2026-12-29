@@ -1,0 +1,484 @@
+[
+  {
+    "id": "watt",
+    "agency": "Sacramento Regional Transit District",
+    "station": "Watt I-80",
+    "url": "https://www.sacrt.com/alerts/",
+    "section": "new",
+    "family": "watt",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "operator-outage",
+    "src": "indexed",
+    "sha256": "5a065d7430aa4cdfcb0bd5cd86fe103a18cd79e82af2dd10573d6a3bed0ae807",
+    "normalized": "6a5f05a83c90e942b1c93b4b620b9e3b89ff3a883cd7ff63b9d39ef621ca0f1a",
+    "pattern": "7165d1848beb22b91990476414137e4336cd5530e7b41b980e8e81d679ea6508",
+    "review": []
+  },
+  {
+    "id": "vittoria",
+    "agency": "Brescia Mobilità",
+    "station": "Vittoria",
+    "url": "https://www.bresciamobilita.it/news/ascensore-vittoria-temporaneamente-fuori-servizio",
+    "section": "new",
+    "family": "vittoria",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "operator-outage",
+    "src": "indexed",
+    "sha256": "1cf709d93c36969e22ff76efa37b4c1a28b8525511307eb0339a699f04223ca3",
+    "normalized": "9f5ae84d63d29207c54af563abf170b17e1806c6613f47045f702687a93de4cc",
+    "pattern": "5a6f043b856425d1fafac6c59e3f79b7a189d7c1103edc792dc61793eeb549a6",
+    "review": []
+  },
+  {
+    "id": "bascom",
+    "agency": "University of Wisconsin–Madison",
+    "station": "Bascom Hall",
+    "url": "https://intranet.bascom.wisc.edu/elevators/",
+    "section": "campus-guide",
+    "family": "bascom",
+    "expected": [
+      "1"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "campus-guide",
+    "src": "direct",
+    "sha256": "94d3e304db3e9d01f2c15bd4e117e4187f21047347d3f8b6c201ee628d165960",
+    "normalized": "577769100053f8adf80c5484004c39c1227a5fad6fdf1244388e2e4d4a24c4fd",
+    "pattern": "6be7fa27a8772c483b37734a449b504578aab22ee7d7bd9f78ef6645c484d658",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "hsinchu",
+    "agency": "National Tsing Hua University",
+    "station": "Hong dormitory",
+    "url": "https://construc.site.nthu.edu.tw/p/406-1167-271834%2Cr992.php?Lang=zh-tw",
+    "section": "campus-outage",
+    "family": "hsinchu",
+    "expected": [],
+    "affected": [
+      "1"
+    ],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "campus-outage",
+    "src": "indexed",
+    "sha256": "514df6d92446b85eea79d0bb3bc26cc8cb87f6827753ac4d85cefcd04400a117",
+    "normalized": "2b9a645014c1b436beea075a083b2de9edc8043bf5b61a0cee7dc78fd0c68133",
+    "pattern": "b59eec08e67913e1bf5fc5dfcc557ffb2d2d247aec3b87197c4bf750b23a0c05",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "ocha",
+    "agency": "CHA Medical Group",
+    "station": "Jamsil",
+    "url": "https://jamsil.chamc.co.kr/guide/location/parking.cha",
+    "section": "visitor-guide",
+    "family": "ocha",
+    "expected": [
+      "10",
+      "11",
+      "12",
+      "15",
+      "8",
+      "9"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "33b74c32571d9b6bf44bfef2ba4f9b8ace894e77d91d05d07db2643a52cc048c",
+    "normalized": "2cc811b535d93d86bcdc8d8fc91dd00ffadcffc93ee28023f4fb39bfd7cbbfec",
+    "pattern": "478a917b5291b5171d3b452418a0e3861fd301f5cd55d57bd9b563507bfc05dc",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "wool",
+    "agency": "Playwool",
+    "station": "Obiz Tower",
+    "url": "https://www.playwool.com/article/notice/1/5891/",
+    "section": "visitor-guide",
+    "family": "wool",
+    "expected": [
+      "5"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "470c76837eafe4a53ee181a580258a56ded28b712dea8aecd2f3226793c05d74",
+    "normalized": "283f15cf17f7d763f33411309c4c6ccd8eaf2a21c3d34694a350276b3c673ebe",
+    "pattern": "9cde513ba317da30c8aeac369c0f37dc2ff8db6ef4535fdbdd542bff9ddcb5ca",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "techno",
+    "agency": "Swiss Military Travel",
+    "station": "Technomart",
+    "url": "https://en.swissmilitary-travel.com/service/customer-support",
+    "section": "visitor-guide",
+    "family": "techno",
+    "expected": [
+      "5",
+      "7",
+      "8"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "9d19d56c93c895b142cc8ff0dda9db84f1ff9b77034a3e5dac100cdccf200370",
+    "normalized": "9e082ead080e639cff4fbc66373e9106dc7e0472373378dcd5e307bb2f5a1d4a",
+    "pattern": "1295c75869e249f771c6482926ebc9489fc04a0c498632ebbae9a19a71da1380",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "rehab",
+    "agency": "Rehabilitation International Korea",
+    "station": "Digital complex",
+    "url": "https://rikorea.or.kr/directions/",
+    "section": "station-guide",
+    "family": "rehab",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "station-guide",
+    "src": "direct",
+    "sha256": "f573120fd09ec5525fe6e1f9a3b7c60b8d55f528877d45079ed053c2c61e2ce8",
+    "normalized": "4ba7e5ef10bef16fbdca002c8133f7c88a7f1e108e993e5d4e1dce9282cb5f2e",
+    "pattern": "0a53ea43ae944f5db17326d82786629bc4b77d0d6d93053feef921fa8d086cae",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "busan",
+    "agency": "Korean Hospital Association",
+    "station": "Training hall",
+    "url": "https://www.kha.or.kr/kha_home/notice_list.do?articleNo=22599&attachNo=328032&mode=download#page=1",
+    "section": "visitor-guide",
+    "family": "busan",
+    "expected": [
+      "5",
+      "6"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "transcribed",
+    "sha256": "cc2e5511f0d0b9bc251918c878c52b7781ecc02b5f45dc691d9952fd43e53621",
+    "normalized": "7522a0df4bb8802abb9491b9a9da0e27d551d0de5d63f4643059d36f2dda911e",
+    "pattern": "af9e28b946a1ce1c822c7b860de178fd08f3c48192c45b28fe333e54b06a70f9",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "freight",
+    "agency": "Shinhan University",
+    "station": "Uijeongbu station",
+    "url": "https://acting.shinhan.ac.kr/bbs/kr/197/102784/download.do#page=8",
+    "section": "freight",
+    "family": "freight",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [
+      "7"
+    ],
+    "group": "freight",
+    "src": "transcribed",
+    "sha256": "8f89b6901149bb98d76a6a9f258a56f5b1f3875db9933de6be7b4000e63377fb",
+    "normalized": "4dd618b5140db49fbba031d8f1b2ec00a594b7937756218ba217bc39708a2bf0",
+    "pattern": "6bddd3a3af28b936b07a8330b54dba77753911b516cf1a5f1bccacbd9b8ed185",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "nagara",
+    "agency": "Nagaragawa Convention Center",
+    "station": "Loading access",
+    "url": "https://www.g-ncc.jp/sp_faq/%E6%90%AC%E5%85%A5%E5%87%BA%E7%94%A8%E3%81%AE%E3%82%A8%E3%83%AC%E3%83%99%E3%83%BC%E3%82%BF%E3%83%BC%E3%81%AF%E3%81%82%E3%82%8A%E3%81%BE%E3%81%99%E3%81%8B%E3%80%82/",
+    "section": "freight",
+    "family": "nagara",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [
+      "2",
+      "3"
+    ],
+    "group": "freight",
+    "src": "direct",
+    "sha256": "8cbcc63424ad68c837ad440ef708c58d55e7fc0e30b175892cd275fb23f2d685",
+    "normalized": "b9775a088c4bbf6d5f98ec5a23c213fa9891132c5b67ae5eae3f41d51ab670ed",
+    "pattern": "a082059f021f002b993c4ec2c0bad86aac1dc9e096ee699fda5dfff089b967c5",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "ikebukuro",
+    "agency": "TSTC Ikebukuro",
+    "station": "Office tower",
+    "url": "https://www.tstc.jp/ikebukuro/pdf/carry-route_ikebukuro.pdf#page=1",
+    "section": "freight",
+    "family": "ikebukuro",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [
+      "25",
+      "27"
+    ],
+    "group": "freight",
+    "src": "indexed",
+    "sha256": "9a76fc4aebf80caed94cf6989a3be5283adcf42e84d787038881ebf2d2d3d18c",
+    "normalized": "d24f34f802acf590d199f7f17c6c2f9783e2ccdf36cc9912ee237e0186a46197",
+    "pattern": "7722792a2c74c85e9fc1ce9e6dab4b3cc707129943de2bc6a4ddc5ba595ce944",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "westchina",
+    "agency": "West China Hospital of Sichuan University",
+    "station": "Inpatient building 3",
+    "url": "https://www.wchscu.cn/public/department/nephrology/dynamics/54413.html",
+    "section": "visitor-guide",
+    "family": "westchina",
+    "expected": [
+      "8"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "15eb504feb41c980d8718cfa816553ba22e1a3ae9e291917be74109db39b905f",
+    "normalized": "18ad0f2af21f41b386d18712488d01530eb2559fc8673e309a4635b1568fa1bb",
+    "pattern": "9b4c915c5ff0a1b94d27a5236930021744ac5be372a8c61610b1a4de09c90501",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "taipei",
+    "agency": "Taipei Hospital, Ministry of Health and Welfare",
+    "station": "A wing",
+    "url": "https://www.tph.mohw.gov.tw/english/public/ufile/907/ba445a0df8746a69455b4661423d9fc3.pdf#page=1",
+    "section": "visitor-guide",
+    "family": "taipei",
+    "expected": [
+      "7",
+      "8"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "indexed",
+    "sha256": "607f28595650d8e2f0fc2e59fa3b18aa3b74b0b8b998ea0faf88f56fc2d0ffc5",
+    "normalized": "2095145855d6003f90a80259496847303bc85452ab3eff0e0ac25a8279022843",
+    "pattern": "9a0bca56b0a1116512afdd845af3e75ca052ae0531d405be38a6f1137ffebb63",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "course",
+    "agency": "New Taipei City Digital Learning",
+    "station": "Computer classroom",
+    "url": "https://ezlearn.ntpc.gov.tw/courses/detail/19535",
+    "section": "related",
+    "family": "course",
+    "expected": [
+      "14",
+      "16"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "indexed",
+    "sha256": "6c43f341b7d0f50829e9445a00c5d6aca9f0acce0c7e6643b2b15c3857d10960",
+    "normalized": "3b535880770fe1c8b11d710c8ade65a6ed1a5e4e1d45e32d8f9e89bd5c708459",
+    "pattern": "e8c55f4fa75cf5a19b2c92f51be2094672c62160e07ebe4d937e6ff0c0c38f54",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "lecture",
+    "agency": "Shanghai Hospital Association",
+    "station": "Lecture hall",
+    "url": "https://www.shyyxh.cn/Attach/Attaches/month_1907/201907121128536424.pdf#page=1",
+    "section": "visitor-guide",
+    "family": "lecture",
+    "expected": [
+      "5",
+      "6"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "indexed",
+    "sha256": "478816aee02bb1bafb926f91e1201cef62114ec02ef98fac0e041e8fbeeee531",
+    "normalized": "12d42dfbd2b94d5375972b9eebad40a90dbb5dbe2109e3e7e414544c450faf73",
+    "pattern": "38b7557c921504d341e1758bc0730bc93190f75572414e6931bbcdd47de5c3e3",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "osaka",
+    "agency": "JR-West Hotels",
+    "station": "Osaka station hotel",
+    "url": "https://jrwest-hotels.jp/ko/granvia-osaka/access/",
+    "section": "station-guide",
+    "family": "osaka",
+    "expected": [
+      "1",
+      "2",
+      "3"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "station-guide",
+    "src": "direct",
+    "sha256": "0197c8370c4287dddc584b11b2095096752c26765b80a985fec97a2de456dd39",
+    "normalized": "f2bfa0c55a1e31e6e5f641adc1871c9e4d8814480819e6d17c04a46fed83c381",
+    "pattern": "b005c16db5128df9e8c07d5b6fad430bcc61f4c6cdab24590b9b81b8eb858f50",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "jd",
+    "agency": "National Health Insurance Service",
+    "station": "Hospital access report",
+    "url": "https://www.nhis.or.kr/static/html/wbdf/i/issuereport_2020_1.pdf#page=12",
+    "section": "facility",
+    "family": "jd",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "facility",
+    "src": "indexed",
+    "sha256": "8d609231422b63eaff5b940f12840f8181542901aa6065f713657559fb75e908",
+    "normalized": "53e5c6d40983d62b885e88fb8380ca69a12c80a16b7d8604e7715d0228aa8f3a",
+    "pattern": "d9f993c1476e4740da9f44397e80dfae9f968cc240fa806e7e8b7c518b50ef9d",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "liverpool",
+    "agency": "NavLndn",
+    "station": "Liverpool Street",
+    "url": "https://navlndn.com/lift-status",
+    "section": "prior",
+    "family": "liverpool",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [
+      "Broadgate shops"
+    ],
+    "staff": [],
+    "goods": [],
+    "group": "rail-report",
+    "src": "indexed",
+    "operator": "Transport for London",
+    "sha256": "cd624d6bfb32eefab10e607f38b5190b3ea6b641b2a34ba4d8bfcd5ff6ce74cd",
+    "normalized": "6782ee890740a752c3d5dbc0eb4a391d011762798ebf73457710f47c23bbd2c5",
+    "pattern": "c301443248564d9e345d2163b3818023360998a59cd9f4d0c9fe6ca86c6ed61f",
+    "review": [
+      "prior operator or possible affiliate",
+      "repeated passage",
+      "verify issuing operator",
+      "outside direct operator outages"
+    ]
+  }
+]
