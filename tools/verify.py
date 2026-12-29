@@ -152,6 +152,7 @@ def main():
         ("movement retest", [*PYTHON, "tools/step_transfer.py", "--current"]),
         ("prose first", [*PYTHON, "tools/prose_audit.py"]),
         ("prose retest", [*PYTHON, "tools/prose_audit.py", "--current"]),
+        ("harmless rewording", [*PYTHON, "tools/paraphrases.py"]),
         ("hourly workload", [*PYTHON, "tools/workload.py"]),
         ("draft workload", [*PYTHON, "tools/impact.py"]),
         ("replay", [*PYTHON, "tools/replay.py"]),

@@ -3,6 +3,7 @@ import unicodedata
 
 from notice_demo import inspect,fixtures
 import prose_review as reader
+from tools.paraphrases import drafts
 
 
 def read(text):
@@ -57,6 +58,15 @@ class PassageTests(TestCase):
 
 class FullDraftTests(TestCase):
     notice="Lift 02 is unavailable. Use lift 71."
+
+    def test_control_edits_keep_numbers_and_other_clauses(self):
+        source="Elevator 02 unavailable\nUse elevators 71 and 72. If unavailable, call 500."
+        controls=dict(drafts(source))
+        self.assertEqual(controls["both"],"lift 02 out of service\nUse lifts 71 and 72. If unavailable, call 500.")
+        self.assertEqual(controls["status"].splitlines()[1],source.splitlines()[1])
+        self.assertEqual(controls["lift"].count("unavailable"),2)
+        with self.assertRaises(ValueError):
+            list(drafts("Station unavailable\nTake the shuttle."))
 
     def check(self,draft,status):
         result=inspect(self.notice,draft)
