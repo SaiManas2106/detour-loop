@@ -562,6 +562,8 @@ function exitVerdict(c){
       c.status==='changed'?['The lift numbers changed','Check which lift is out of service and which one passengers should use.']:
       c.changed_cautions.length?['Check the restrictions','The warnings, work details or goods instructions differ. Read both passages before using the draft.']:
       c.status==='same'?['The lift IDs match','Check the destination, order and any restrictions separately.']:
+      c.source_affected.length>1&&!c.source.length&&!c.draft.length?
+      ['Verify the replacement with the operator','No replacement ID was identified in either passage. Check which lift passengers should use before sharing the draft.']:
       ['Compare the wording manually','A lift number is unclear, or an instruction needs more context.'];
     const row=(label,left,right)=>{
        const differs=left.join(',')!==right.join(',');
@@ -589,12 +591,23 @@ function exitVerdict(c){
         ${c?`<div class="stepStrip"><b>Draft</b><div>${line(c.draft)}</div></div>`:''}
         ${examples}<p class="pathHold"><b>Hold for review.</b> Compare one journey at a time. Check the boarding point, destination and access conditions. Platform numbers do not identify lifts.</p></section>`;
  };
- const proofNote=p=>p.kind==='instructions'?`<section id="instructionProof"><h3>Which changes need an editor’s attention?</h3>
+ const groupProof=p=>`<section id="groupProof" class="reviewEvidence" aria-labelledby="groupTitle">
+    <h3 id="groupTitle">Which drafts get a specific warning?</h3>
+    <p>Scripted drafts from ${esc(p.notices)} archived Sound Transit notices · Retest</p>
+    <table aria-label="Warnings on proposed lift numbers"><thead><tr><th scope="col">Method</th><th scope="col">Conflicts caught</th><th scope="col">False alarms</th></tr></thead><tbody>
+      ${[['Flag every ID',[p.conflicts,p.controls]],['Previous reader',p.previous],['Detour Loop',p.revised]].map(([name,[hits,falseFlags]])=>`<tr><th scope="row">${name}</th><td>${esc(hits)} / ${esc(p.conflicts)}</td><td>${esc(falseFlags)} / ${esc(p.controls)}</td></tr>`).join('')}
+    </tbody></table>
+    <p><b>${esc(p.revised[0]-p.previous[0])} more conflicts identified.</b> The editor sees which lift to question.</p>
+    <details><summary>How we counted warnings</summary>
+    <p>We tried each affected lift as a substitute, then tried each recommended lift. Only a warning naming the affected lift counted. A generic request to reread the notice earned no credit.</p>
+    <p>All ${esc(p.controls)} recommended IDs came from one notice. The example above is invented. These checks do not measure staff time or confirm that any lift works.</p></details></section>`;
+ const proofNote=p=>p.kind==='lists'?groupProof(p):p.kind==='instructions'?`<section id="instructionProof" class="reviewEvidence"><h3>Which changes need an editor’s attention?</h3>
     <p>Scripted edits to 35 archived Boston notices · Retest</p>
     <table aria-label="Controlled edit results"><thead><tr><th>Method</th><th>Errors caught</th><th>False alarms</th></tr></thead><tbody>
       ${[['Number order',p.sequence],['Detour Loop',p.desk]].map(([name,d])=>`<tr><th scope="row">${name}</th><td>${esc(d.change_flagged||0)} / ${esc(d.change)}</td><td>${esc(d.control_flagged||0)} / ${esc(d.control)}</td></tr>`).join('')}
     </tbody></table>
-    <details><summary>What counts as a false alarm?</summary><p>A valid draft triggered a discrepancy. Moving a complete boarding paragraph is fine if it keeps its instructions. One ambiguous edit was set aside. All drafts still need editorial review.</p></details></section>`:
+    <details><summary>What counts as a false alarm?</summary><p>A valid draft triggered a discrepancy. Moving a complete boarding paragraph is fine if it keeps its instructions. One ambiguous edit was set aside. All drafts still need editorial review.</p></details>
+    <button class="link" id="tryGroup">Try a notice with two closed lifts →</button></section>`:
     `<section id="proseProof"><h3>Would a number search catch this?</h3>
     <p>We swapped lift roles in copies of ${esc(p.n)} Boston notices. Checking the printed numbers caught <b>${esc(p.printed)}</b>. Checking the instructions caught <b>${esc(p.caught)}</b>.</p>
     <details><summary>How we tested the drafts</summary>
@@ -671,12 +684,16 @@ function exitVerdict(c){
              $('#draftOriginal').open=!!sample?.reading;
           }
           draw(entry.text,sample?.reading || (sample?{...entry.result,directions:sample.comparison,movements:sample.movements}:entry.result),sample?.reading&&entry.proof,sample?.text);
-          if($('#tryDirections'))$('#tryDirections').onclick=()=>{
-             choice.value=String(entries.findIndex(e=>e.proof?.kind==='instructions'));
+          for(const [id,kind] of [['#tryDirections','instructions'],['#tryGroup','lists']]){
+            const action=$(id);
+            if(!action)continue;
+            action.onclick=()=>{
+             choice.value=String(entries.findIndex(e=>e.proof?.kind===kind));
              choice.onchange();
              panel.scrollIntoView({block:'start'});
              templates.focus({preventScroll:true});
-          };
+            };
+          }
        };
        templates.onchange=()=>{if(templates.value!=='custom'){templates.querySelector('option[value="custom"]')?.remove();showDraft()}};
        choice.onchange=()=>{

@@ -2,6 +2,7 @@ import unittest
 
 import assistance_review as reader
 import lift_lists
+import notice_demo
 from tools import read_outage, regional_check
 
 
@@ -105,6 +106,32 @@ class LiftLists(unittest.TestCase):
         after = [dict(id="a", recommendations={"4": []}, warned=["5"])]
         self.assertEqual([["a", "expected", "2"], ["a", "affected", "6"]],
                          regional_check.lost(labels, before, after))
+
+    def test_editor_sees_conflict_instead_of_generic_referral(self):
+        source = regional_check.prose_audit.read("assistance-regions-first")
+        latest = regional_check.prose_audit.read("assistance-regions-retest")
+        evidence = notice_demo.group_evidence(source, latest)
+        entry = next(e for e in notice_demo.fixtures(groups=evidence) if e.get("proof") == evidence)
+        self.assertEqual([2, 0], entry["proof"]["previous"])
+        self.assertEqual([8, 0], entry["proof"]["revised"])
+        self.assertEqual(3, entry["proof"]["controls"])
+        text = entry["text"]
+        for variant, blocked in zip(entry["drafts"], [["18"], ["14"], []], strict=True):
+            draft = variant["text"]
+            old = reader.compare_draft(text, draft, reader.predict_before_lists(text, self.weights),
+                                       reader.predict_before_lists(draft, self.weights))
+            self.assertEqual("manual", old["status"])
+            now = variant["reading"]["prose"]
+            self.assertEqual(blocked, now["blocked"])
+            self.assertEqual("hold" if blocked else "manual", now["status"])
+            self.assertTrue(now["hold"])
+
+    def test_mismatched_editor_experiment_is_rejected(self):
+        source = regional_check.prose_audit.read("assistance-regions-first")
+        latest = regional_check.prose_audit.read("assistance-regions-retest")
+        latest["results"][-1]["proposals"] = []
+        with self.assertRaises(ValueError):
+            notice_demo.group_evidence(source, latest)
 
 
 if __name__ == "__main__":

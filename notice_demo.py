@@ -26,6 +26,7 @@ EXAMPLES = (
     ("Same numbers, wrong lift", "Lift 12 is unavailable. Use lift 37 to reach the concourse."),
     ("Right lifts, wrong directions", "Lift 56 is unavailable.\nTo exit, take lift 23 to the bridge. Then take lift 41 to the street.\nTo board, take lift 41 to the bridge. Then take lift 23 to the platform."),
     ("A stairlift with staff assistance", "エレベーターの点検中は階段昇降機をご利用ください。操作は駅係員が行います。準備に約８分かかります。積載量は145kg以下です。"),
+    ("Two lifts closed together", "Elevators 14 & 18 are out of service. Use the other lift near platform 4."),
 )
 
 
@@ -113,7 +114,23 @@ def prose_evidence(initial,latest,controls):
                              for r in edits))
 
 
-def fixtures(proof=None,instructions=None):
+def group_evidence(first, latest):
+    """Keep only the aggregate Sound Transit archive experiment in the replay."""
+    key = "archive/Sound Transit"
+    old, new = (r["summary"][key]["all"] for r in (first, latest))
+    for a, b in zip(first["results"], latest["results"], strict=True):
+        if (a["id"], a["proposals"]) != (b["id"], b["proposals"]):
+            raise ValueError("Check paired draft tests")
+    total = old["warnings"] + old["unflagged"]
+    if (total != new["warnings"] + new["unflagged"] or old["controls"] != new["controls"]
+            or old["n"] != new["n"]):
+        raise ValueError("Check paired draft totals")
+    return dict(kind="lists", notices=new["n"], conflicts=total, controls=new["controls"],
+                previous=[old["warnings"], old["control_warnings"]],
+                revised=[new["warnings"], new["control_warnings"]])
+
+
+def fixtures(proof=None,instructions=None,groups=None):
     examples=[]
     for name,text in EXAMPLES:
         result=inspect(text)
@@ -139,6 +156,11 @@ def fixtures(proof=None,instructions=None):
                       ("Load limit omitted",text.rsplit("。",2)[0]+"。"),
                       ("Original wording",text),
                       ("Load limit changed",text.replace("145kg","165kg")))
+        elif name=="Two lifts closed together":
+            entry["proof"] = groups
+            variants = (("Use the second closed lift", "Use lift 18 to reach platform 4."),
+                        ("Use the first closed lift", "Use lift 14 to reach platform 4."),
+                        ("Keep the location only", "Use the other lift near platform 4."))
         if variants:
             entry["drafts"]=[dict(name=label,text=draft,reading=inspect(text,draft))
                              for label,draft in variants]
