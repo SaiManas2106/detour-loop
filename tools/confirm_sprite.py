@@ -20,8 +20,18 @@ def project(trace):
     states=replay.observations(trace)
     # The original run predates the additional review rule. Apply today's rule
     # to its historical inputs without changing a single recorded decision.
-    return [{**row,"additional_review":state["additional_review"]}
-            for row,state in zip(trace,(r for items in states.values() for r in items),strict=True)]
+    projected=[]
+    for row,step in zip(trace,(r for items in states.values() for r in items),strict=True):
+        leads=step["additional_review"]
+        item={**row,"additional_review":leads}
+        if leads:
+            notices=[r for r in desk.ADVISORIES if r["station"]==row["station"]]
+            state=desk.engine.inspect(notices,row["at"])
+            if desk.fingerprint([state,step["drafts"]])!=row["version"]:
+                raise ValueError("Original version failed reconstruction")
+            item["version"]=desk.fingerprint([state,step["drafts"],leads])
+        projected.append(item)
+    return projected
 
 
 def compare(expected,actual):
@@ -34,8 +44,9 @@ def compare(expected,actual):
     hits=scores=0
     for target,r in zip(expected,rows,strict=True):
         r.setdefault("additional_review",[])
-        if any(r.get(k)!=target[k] for k in fields):
-            raise ValueError("Decision or history changed")
+        changed=[k for k in fields if k not in r or r[k]!=target[k]]
+        if changed:
+            raise ValueError("Decision or history changed in "+", ".join(changed))
         if len(target["hits"])!=len(r["hits"]):
             raise ValueError("Candidate count changed")
         for a,b in zip(target["hits"],r["hits"],strict=True):
@@ -43,7 +54,10 @@ def compare(expected,actual):
                 raise ValueError("Candidate order or rank changed")
             hits+=1
             scores+=a["score"]==b["score"]
-    replay.observations(rows)
+    # project() verified the historical hashes. These versions cover today's
+    # additional editor checks and must never be treated as legacy hashes.
+    if scores!=hits:
+        raise ValueError("Candidate score changed")
     return dict(observations=len(rows),stations=len({r["station"] for r in rows}),
                 retrieval=dict(Counter(r["connector"] for r in rows)),ranked_hits=hits,
                 identical_scores=scores,additional_checks=sum(len(r["additional_review"]) for r in rows))

@@ -2,6 +2,8 @@ from copy import deepcopy
 from unittest import TestCase
 from unittest.mock import patch
 import os
+from pathlib import Path
+import tempfile
 
 from tools import confirm_sprite as check
 
@@ -25,6 +27,23 @@ class ConfirmationTests(TestCase):
             changed[0][field]="invalid"
             with self.assertRaises(ValueError):
                 check.compare(self.rows,changed)
+
+    def test_actual_runtime_with_frozen_search_results(self):
+        trace=check.desk.read("sprite-trace.json")
+        hits=[r["hits"] for r in trace if r["connector"]=="connected"]
+        with (tempfile.TemporaryDirectory() as work,
+              patch.dict(os.environ,DETOUR_PINECONE="hybrid"),
+              patch.object(check.gateway,"search",side_effect=hits)):
+            runtime=check.desk.Desk(Path(work)/"review.sqlite")
+            actual=list(runtime.batch(include_ranks=True))
+        self.assertEqual(check.compare(self.rows,actual)["observations"],20)
+        upgraded=[i for i,(before,after) in enumerate(zip(trace,self.rows,strict=True))
+                  if before["version"]!=after["version"]]
+        self.assertEqual(upgraded,[i for i,r in enumerate(actual) if r.get("additional_review")])
+        self.assertEqual(len(upgraded),2)
+        actual[upgraded[0]]["version"]=trace[upgraded[0]]["version"]
+        with self.assertRaisesRegex(ValueError,"version"):
+            check.compare(self.rows,actual)
 
     def test_missing_and_reordered_results(self):
         with self.assertRaises(ValueError):
