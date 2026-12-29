@@ -1,0 +1,124 @@
+{
+  "version": "487e297",
+  "rows": [
+    {
+      "id": "steps-01",
+      "agency": "Thameslink",
+      "group": "operator-outage",
+      "station": "London Blackfriars",
+      "template": "refurbishment",
+      "url": "https://www.thameslinkrailway.com/service-updates/service-updates/reduced-lift-access-at-london-blackfriars",
+      "expected": [],
+      "steps": [
+        [
+          "down",
+          "up",
+          "down"
+        ],
+        [
+          "up",
+          "down",
+          "up"
+        ]
+      ],
+      "sha256": "b516275ca24343a5bc22285b06da79cc69146a8811af7d6055485c2d1479b6ed",
+      "normalized": "d0bec40c76ff43a42b76d1418cb39b4c53189c6a650148f15aa3b575e4fd3e13"
+    },
+    {
+      "id": "steps-02",
+      "agency": "Taiwan Railway Corporation",
+      "group": "operator-outage",
+      "station": "Tanzi",
+      "template": "maintenance",
+      "url": "https://www.railway.gov.tw/tra-tip-web/tip/tip00H/tipH41/viewStaInfo/3250",
+      "expected": [],
+      "steps": [],
+      "sha256": "0984403577223ef741167625d4e8c986ab066440e936cc9c4e63438dc517e4e7",
+      "normalized": "c939f8e781d466050c64965d29c7ba77f5e509950c14918a06a0c7132120460d"
+    },
+    {
+      "id": "steps-03",
+      "agency": "Thameslink",
+      "group": "station-feed",
+      "station": "Bedford",
+      "template": "status",
+      "url": "https://www.thameslinkrailway.com/service-updates/service-updates?uq=639148824001700000",
+      "expected": [],
+      "steps": [],
+      "sha256": "4abc01ca8cabcd99a24b01880d52fe009c562a4ffb20a5c3d8041c95b1af4331",
+      "normalized": "765a1a9b95d7f352c715500d236f7738168f29b3f525d0c7e02ce7c4cef0091d"
+    },
+    {
+      "id": "steps-04",
+      "agency": "Thameslink",
+      "group": "station-feed",
+      "station": "Greenhithe for Bluewater",
+      "template": "status",
+      "url": "https://www.thameslinkrailway.com/service-updates/service-updates?uq=639148824001700000",
+      "expected": [],
+      "steps": [],
+      "sha256": "918ab21b0b4008b4800e12e29dae85d85c6c01f8a1d16247d59477e486635b50",
+      "normalized": "6b560d3fa12db5fd1f33e4267153eace331124ce457740d2c5eaf53a9372e1f4"
+    },
+    {
+      "id": "steps-05",
+      "agency": "Thameslink",
+      "group": "station-feed",
+      "station": "Herne Hill",
+      "template": "status",
+      "url": "https://www.thameslinkrailway.com/service-updates/service-updates?uq=639148824001700000",
+      "expected": [],
+      "steps": [],
+      "sha256": "788a66b1560ea9f93223f7a74fb832b02c9d250dd953ca841bb55e239259137c",
+      "normalized": "8491c1e6951d45d9aa50fc6104b1a1b1a8acc98c17bfde0ef9555f1731625e84"
+    },
+    {
+      "id": "steps-06",
+      "agency": "Thameslink",
+      "group": "station-feed",
+      "station": "Orpington",
+      "template": "status",
+      "url": "https://www.thameslinkrailway.com/service-updates/service-updates?uq=639148824001700000",
+      "expected": [],
+      "steps": [],
+      "sha256": "1c478ac847fe7377aba3768824f3db41def0391cb82bd186dbde4ff8e1f2ce38",
+      "normalized": "ca56fd1fbf043ed1943b7227e472347826f7d9c8099cbbbd43ead9e4e68660ca"
+    },
+    {
+      "id": "steps-07",
+      "agency": "Thameslink",
+      "group": "escalator",
+      "station": "City Thameslink",
+      "template": "status",
+      "url": "https://www.thameslinkrailway.com/service-updates/service-updates?uq=639148824001700000",
+      "expected": [],
+      "steps": [],
+      "sha256": "bc308596a08f153d255528f3f0d51fb8dd2bd5433a17f9014d59f6e49685ca44",
+      "normalized": "bc7060e2c456fa362a6717b1e32aac35fdc0252fbc00ebcb910a1024f82609e7"
+    },
+    {
+      "id": "steps-08",
+      "agency": "Greater Anglia",
+      "group": "shared-station",
+      "station": "London Liverpool Street",
+      "template": "alternative routes",
+      "url": "https://www.greateranglia.co.uk/about-us/news-desk/news-articles/london-liverpool-street-lift-refurbishment-improve-reliability",
+      "expected": [],
+      "steps": [],
+      "sha256": "8e6dec45fe3f6d2fdc6f72afbe6362734eb2bf9b7174361494e43dfa7b89c3b8",
+      "normalized": "d81cd56b5cdc713f4311e2863eb4b326b2b680ca3341327fc6f58ccc337126c3"
+    },
+    {
+      "id": "steps-09",
+      "agency": "Luas",
+      "group": "indexed",
+      "station": "Ranelagh and Connolly",
+      "template": "status",
+      "url": "https://www.luas.ie/travel-update",
+      "expected": [],
+      "steps": [],
+      "sha256": "10bdad32fbd0cf48c3f10c56c419360321fe0dce777c41d443e33e145884723e",
+      "normalized": "59bd4a6e534d4a1f9e1b8f97ee804d189888fbffcbad0c9517bb57ad5fe13070"
+    }
+  ]
+}
