@@ -8,6 +8,7 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import assistance_review
+from advice_context import passenger_cue
 import entry_review
 import location_reader
 import context_reader
@@ -143,6 +144,9 @@ def read(text, method):
                                 "Check both source positions. Do not rely on this as travel guidance.")
     if method == "copy":
         report["entry_review"] = entry_review.unresolved(text, result)
+        if cue := passenger_cue(text, result):
+            report["passenger_cue"] = cue
+            report["review"] += " Passenger wording found. Check for assistance instructions in the original."
         if result.get("advice"):
             report["advice"] = result["advice"]
             report["review"] += " Keep the passenger group and the service instructions together."

@@ -1,6 +1,5 @@
 """Hold passenger-specific advice for a second read, and count the reviews it adds."""
 import argparse
-from collections import Counter
 import json
 from pathlib import Path
 import sys
@@ -9,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from advice_context import AUDIENCE
+from review_workload import workload
 from tools import actions_check as prior
 from tools.actions_check import audit, reader, check, evaluate, template, unseen
 
@@ -36,38 +36,6 @@ def observations(rows, folder, fresh):
     # looking for an associated action. Never inspect a label to flag a case.
     keywords = {key: bool(AUDIENCE.search(t)) for key, t in captures.items()}
     return dict(scores=scores, keywords=keywords)
-
-
-def workload(rows, report):
-    scores, keywords = report["scores"], report["keywords"]
-    if list(scores) != ["before", "current"] or set(keywords) != {r["id"] for r in rows}:
-        raise ValueError("Check order and keyword coverage")
-    counts = {name: Counter(seen=0, referred=0, caught=0, missed=0, extra=0)
-              for name in ("before", "current", "keywords", "all")}
-    gains = []
-    for row, a, b in zip(rows, scores["before"], scores["current"], strict=True):
-        if (row["id"] != a["id"] or type(row["condition"]) is not bool
-                or type(keywords[row["id"]]) is not bool):
-            raise ValueError("Invalid reference")
-        if any(a[k] != b[k] for k in a if k not in ("conditions", "held")):
-            raise ValueError("Equipment predictions changed")
-        need = row["condition"]
-        flags = {name: bool(p["conditions"]) and p["held"] for name, p in (("before", a), ("current", b))}
-        flags.update(keywords=keywords[row["id"]], all=True)
-        for key, flag in flags.items():
-            c = counts[key]
-            c["seen"] += 1
-            c["referred"] += int(flag)
-            c["caught"] += int(flag and need)
-            c["missed"] += int(not flag and need)
-            c["extra"] += int(flag and not need)
-        gains.append(int(need) * (int(flags["current"]) - int(flags["before"])))
-    if len(gains) < 2:
-        raise ValueError("At least two independent publishers required")
-    total = sum(gains)
-    return dict(methods={method: dict(c) for method, c in counts.items()},
-                gains=gains.count(1), losses=gains.count(-1),
-                leave_one=[total-max(gains), total-min(gains)])
 
 
 def run(fresh=False, folder=None, history=None, record=False):

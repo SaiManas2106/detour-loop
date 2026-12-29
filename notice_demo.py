@@ -5,6 +5,7 @@ import copy_reader
 import assistance_review as reader
 import lift_steps
 import entry_review
+from advice_context import passenger_cue
 
 EXAMPLES = (
     ("Conflicting advice", "Affected equipment: Elevator 29\nDetour: Please use elevator 29."),
@@ -152,6 +153,7 @@ def inspect(text, draft=None, lift_ids=None):
     return dict(marks=sorted(marks, key=lambda x: x["span"]), work_windows=periods,
                 review_only=review_only, substitute_check=data.get("substitute_check", []),
                 advice=data.get("advice", []),
+                passenger_cue=passenger_cue(text, data),
                 qualified=data.get("qualified", []), status_limits=data.get("status_limits", []),
                 availability=entry_review.availability(text, data), access_points=points,
                 approaches=data.get("approaches", []), entry_review=entries,

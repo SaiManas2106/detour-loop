@@ -137,6 +137,13 @@ def link(current, previous):
     return previous, audience, request, "booking"
 
 
+def passenger_cue(text, row):
+    """Offer one place to start a manual check, without changing the decision."""
+    if not row["condition_spans"] and (match := AUDIENCE.search(text)):
+        return list(match.span())
+    return None
+
+
 def apply(text, row):
     body = text.translate(cr.WIDE).replace("\u00a0", " ")
     for current, previous in passages(body):
