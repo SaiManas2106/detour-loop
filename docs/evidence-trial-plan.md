@@ -1,0 +1,16 @@
+# Verify the instruction before copying a lift number
+
+Starting point · [9d53995](https://github.com/SaiManas2106/detour-loop/commit/9d53995). The [18 most recent passages](paragraphs.md) and earlier materials are development inputs. The prior editorial screen already withholds possible work and loading references. Report its contribution separately.
+
+## Reader test
+
+1. Preserve the previous raw reader, also evaluate it with the shipped editorial screen, then compare the revision. Keep fitted weights and search order fixed. Check literal ID evidence, the need to hold a conditional instruction, and the risk of inventing a restriction on a plain direction. Test work, staff, freight, unrelated floor and platform numbers, ranges, and instructions that apply to only one entrance.
+2. Freeze the revision before searching for further passages. Register original URLs, passage hashes, reference IDs, warnings and conditions before scoring. Score every registered passage. Exclude prior operators, related venues, mirrors and reused number templates from independent claims. Separate first-party transit outages from venue directions, indexed passages and contingencies. A publisher with no numbered alternative cannot establish positive recall. Count each ID once per passage.
+3. Primary target on new transit operators with explicit alternatives is at least 95% precision with no reduction in recall. Also compare the number of passages with every expected passenger ID and no extras, conditional holds and false holds. Keep unanswered questions visible. Report lost correct IDs or warnings and any misses even if the target fails. Do not repair first results and reuse that test to claim a gain. Labels are project judgments until others validate them.
+4. Replay previous captures and controls. Changes to older ID sets require inspection. Record regressions and keep new test scores separate from development checks.
+
+## Independent editing task
+
+The existing six-notice pilot stays unchanged and private. Test a different question in a separate offline exercise. Can a reader find **all** the lines needed for a bulletin, or identify when evidence is unavailable? Compare starting with a full twelve-line draft against starting with two recorded Pinecone results and an option to open the rest. Use the existing fixed [85-question study](review-depth.md). Keep the challenge set balanced across fully covered, partially covered and unsupported questions. Choose two tasks per group for six in all. Use one task per station per reader to limit learning. Counterbalance which view each question gets between two forms.
+
+Primary outcome is exact supporting evidence, or explicit recognition of missing information. Count incomplete selections, unsupported assertions, unnecessary deferrals and uncertainty separately. Record whether the reader expanded the list, lines exposed and active time, including time spent on mistakes. Report time per correct decision only alongside accuracy and when there is a correct decision. No benefits can be inferred from simulated clicks or views. No answer key, remote analytics, identity, messages or automatic submission in the participant page. Keep human results outside the repository. No new outreach or publication of the task without approval.
