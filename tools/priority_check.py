@@ -16,6 +16,7 @@ from tools.nordic_check import audit, reader, check, evaluate, template, unseen
 NEW = "priority-field-20261229.json"
 DETOURS = "detours-field-20261229.json"
 TRAVEL = "travel-field-20261229.json"
+WORKS = "works-field-20261230.json"
 VERSIONS = (("before", reader.predict_nordic), ("current", reader.predict_priority))
 CUES = {"before": nordic_access.cue, "current": passenger_priority.cue}
 ROUTES = (("before", reader.predict_priority), ("current", reader.predict_routes))
@@ -24,7 +25,10 @@ EARLIER = ("multilingual", "linked", "actions", "advice", "cues", "nordic")
 
 
 def screen(folder, rows, capture=NEW):
-    prior = EARLIER[2:] + {NEW: (), DETOURS: ("priority",), TRAVEL: ("priority", "detours")}[capture]
+    prior = EARLIER[2:] + {
+        NEW: (), DETOURS: ("priority",), TRAVEL: ("priority", "detours"),
+        WORKS: ("priority", "detours", "travel"),
+    }[capture]
     pending = [row for batch in prior for row in audit.read("assistance-" + batch)]
     _, older = advice_check.previous(folder)
     seen = {template(t) for t in older} | {r["pattern"] for r in pending}
@@ -94,19 +98,19 @@ def alternating(rows, scores):
                   "assignments unverified, excluded from metrics")
 
 
-def preserved(rows, folder, record, capture, title, *, versions=VERSIONS, prompts=CUES):
+def preserved(rows, folder, record, capture, title, *, versions=VERSIONS, prompts=CUES, validate=guard):
     if folder:
         screen(folder, rows, capture)
         result = observations(rows, dict(check.captured(folder, capture, rows)), versions, prompts)
         if record:
-            guard(rows, result)
+            validate(rows, result)
             with (ROOT / "data" / (title + ".json")).open("x", encoding="utf-8", newline="\n") as out:
                 json.dump(result, out, ensure_ascii=False, indent=2)
                 out.write("\n")
         if result != audit.read(title):
             raise ValueError("Readings changed")
     result = audit.read(title)
-    guard(rows, result)
+    validate(rows, result)
     return result
 
 

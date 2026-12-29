@@ -136,6 +136,7 @@ const assert=require('node:assert/strict');
      assert.equal(await p.locator('#noticeResult img,#conditionFinding,#adviceFinding').count(),0);
      for(const [text,reason] of [
        ['Bruk knappen ved døren hvis du har rullestol.',/signalling the driver/],
+       ['Ta bussen hvis du trenger heis.',/travel recommendation applies to/],
        ['Dersom du trenger heis, kan du gå via hagen.',/travel recommendation applies to/],
        ['Rullestoler må festes før avgang.',/wheelchair securement/]
      ]){
@@ -145,6 +146,12 @@ const assert=require('node:assert/strict');
        assert.match(await p.innerText('#adviceFinding'),reason);
        assert.equal(await p.locator('#passengerCue').count(),0);
      }
+     await p.fill('#noticeText','駅エレベーター（０９号機）は運転休止です。５号機、８号機をご利用ください。');
+     await p.locator('#noticeRead').click();
+     await p.locator('#noticeResult').getByText(/駅エレベーター/).first().waitFor();
+     const japanese=await p.innerText('#noticeResult');
+     assert.match(japanese,/Reported unavailable in this text · 09/);
+     assert.match(japanese,/Suggested by the text · 5, 8/);
      await p.fill('#noticeText','Bussene har egne rullestolplasser og lavgulv.');
      await p.locator('#noticeRead').click();
      await p.locator('#noticeResult').getByText(/Bussene har egne/).first().waitFor();

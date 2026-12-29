@@ -1,0 +1,694 @@
+{
+  "scores": {
+    "before": [
+      {
+        "id": "yangdong",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [
+          "1",
+          "2"
+        ],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "bujeon",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [
+          "6",
+          "7"
+        ],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "azasa",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [
+          "1",
+          "2"
+        ],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "minoh",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [
+          "1"
+        ],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "sakae",
+        "recommendations": {},
+        "affected": [
+          {
+            "id": "5",
+            "span": [
+              213,
+              214
+            ]
+          }
+        ],
+        "proposals": [
+          "3",
+          "4",
+          "5"
+        ],
+        "warned": [
+          "5"
+        ],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "swing",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [
+          "1",
+          "2"
+        ],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "meirikai",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "prefecture",
+        "recommendations": {
+          "1": [
+            49,
+            50
+          ],
+          "2": [
+            51,
+            52
+          ],
+          "3": [
+            53,
+            54
+          ]
+        },
+        "affected": [],
+        "proposals": [
+          "1",
+          "2",
+          "3"
+        ],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "kashimada",
+        "recommendations": {
+          "4": [
+            64,
+            65
+          ]
+        },
+        "affected": [],
+        "proposals": [
+          "4"
+        ],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "fjordline",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "coach",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "vervet",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "baardshaug",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "taxi",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "konsert",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [
+          [
+            252,
+            395
+          ]
+        ],
+        "held": true,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "spektrum",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [
+          [
+            78,
+            149
+          ]
+        ],
+        "held": true,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "kunsthus",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "bergenhus",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "tromsdalen",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      }
+    ],
+    "current": [
+      {
+        "id": "yangdong",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [
+          "1",
+          "2"
+        ],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "bujeon",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [
+          "6",
+          "7"
+        ],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "azasa",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [
+          "1",
+          "2"
+        ],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "minoh",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [
+          "1"
+        ],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "sakae",
+        "recommendations": {},
+        "affected": [
+          {
+            "id": "5",
+            "span": [
+              213,
+              214
+            ]
+          }
+        ],
+        "proposals": [
+          "3",
+          "4",
+          "5"
+        ],
+        "warned": [
+          "5"
+        ],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "swing",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [
+          "1",
+          "2"
+        ],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "meirikai",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "prefecture",
+        "recommendations": {
+          "1": [
+            49,
+            50
+          ],
+          "2": [
+            51,
+            52
+          ],
+          "3": [
+            53,
+            54
+          ]
+        },
+        "affected": [],
+        "proposals": [
+          "1",
+          "2",
+          "3"
+        ],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "kashimada",
+        "recommendations": {
+          "4": [
+            64,
+            65
+          ]
+        },
+        "affected": [],
+        "proposals": [
+          "4"
+        ],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "fjordline",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "coach",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "vervet",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "baardshaug",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "taxi",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "konsert",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [
+          [
+            252,
+            395
+          ]
+        ],
+        "held": true,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "spektrum",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [
+          [
+            78,
+            149
+          ]
+        ],
+        "held": true,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "kunsthus",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "bergenhus",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "tromsdalen",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      }
+    ]
+  },
+  "prompts": {
+    "before": {
+      "yangdong": null,
+      "bujeon": null,
+      "azasa": null,
+      "minoh": null,
+      "sakae": null,
+      "swing": null,
+      "meirikai": null,
+      "prefecture": null,
+      "kashimada": null,
+      "fjordline": [
+        0,
+        16
+      ],
+      "coach": [
+        14,
+        23
+      ],
+      "vervet": [
+        93,
+        109
+      ],
+      "baardshaug": null,
+      "taxi": null,
+      "konsert": null,
+      "spektrum": null,
+      "kunsthus": [
+        27,
+        36
+      ],
+      "bergenhus": null,
+      "tromsdalen": null
+    },
+    "current": {
+      "yangdong": null,
+      "bujeon": null,
+      "azasa": null,
+      "minoh": null,
+      "sakae": null,
+      "swing": null,
+      "meirikai": null,
+      "prefecture": null,
+      "kashimada": null,
+      "fjordline": [
+        0,
+        16
+      ],
+      "coach": [
+        14,
+        23
+      ],
+      "vervet": [
+        93,
+        109
+      ],
+      "baardshaug": null,
+      "taxi": null,
+      "konsert": null,
+      "spektrum": null,
+      "kunsthus": [
+        27,
+        36
+      ],
+      "bergenhus": null,
+      "tromsdalen": null
+    }
+  }
+}

@@ -215,6 +215,7 @@ def main():
         ("Norwegian and outage triage", [*PYTHON, "tools/priority_check.py"]),
         ("Outage controls", [*PYTHON, "tools/priority_check.py", "--detours"]),
         ("Norwegian directions", [*PYTHON, "tools/priority_check.py", "--travel"]),
+        ("Japanese works and Norwegian guidance", [*PYTHON, "tools/works_check.py"]),
         ("Busan reciprocal pairs", [*PYTHON, "tools/busan.py"]),
         ("arrival regression", [*PYTHON, "tools/arrival_check.py"]),
         ("arrival follow-up", [*PYTHON, "tools/arrival_check.py", "--fresh"]),

@@ -14,7 +14,7 @@ from tools.actions_check import audit, unseen
 
 ROUNDS = {"multilingual": multilingual_check.NEW, "linked": linked_check.NEW, "actions": actions_check.NEW,
           "advice": advice_check.NEW, "cues": cues_check.NEW, "nordic": nordic_check.NEW,
-          "priority": priority_check.NEW, "travel": priority_check.TRAVEL}
+          "priority": priority_check.NEW, "travel": priority_check.TRAVEL, "works": priority_check.WORKS}
 FIELDS = ("passenger", "closed", "condition", "decision")
 OPTIONS = {"condition": ("yes", "no", "?"), "decision": ("keep", "clarify", "hold", "?")}
 VERSION = "field-1"
