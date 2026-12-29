@@ -9,7 +9,7 @@ from multilingual_review import AUDIENCE, KR_BLOCK, KR_UNIT, STOP, offer, printe
 # Both word orders occur in Korean. Require an adjacent equipment noun,
 # printed suffix and boarding action. A bare noun after an ID can be a landmark.
 CABIN = r"(?:엘[리레]베이터|승강기)"
-KR_USE = re.compile(r"\s*[를을에도]?\s*(?:타고|타세요|이용|탑승|갈아타)(?=$|[\s.。,]|하|해|할|면|고|시|바)")
+KR_USE = re.compile(r"\s*[를을에도]?\s*(?:타고|타세요|(?:이용|탑승|갈아타)(?=\s*(?:$|[.。,]|하|해|할|면|고|바)))")
 OTHER_PURPOSE = re.compile(r"운송|이삿짐|운반|전용|피난|비상|사용\s*금지|[?？]|"
                            r"(?:이용|탑승|타)하지|타지|[～~–—-]\s*\d+\s*호기")
 
@@ -58,7 +58,7 @@ def short_step(body, offset, row):
                    or cr.RANGE.search(body) or cr.OTHER.search(body) or KR_UNIT.search(body, hit.end())):
         return
     before, after = body[:hit.start()], body[hit.end():]
-    if re.search(r"[-~～–—/]\s*$", before):
+    if re.search(r"(?:[-~～–—/]|\d[.:])\s*$", before):
         return
     noun = re.match(rf"\s*{CABIN}", after)
     if noun:
