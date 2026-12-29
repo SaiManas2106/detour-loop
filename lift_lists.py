@@ -121,3 +121,67 @@ def extend(data, text, record):
         down.extend((row["id"], row["span"]) for row in data["affected"] if row["id"] in data["grouped"])
     for key, span in down:
         record(data, key, span)
+
+
+# Do not move a noun across a clause. A local preceding closure is compatible
+# with a diversion only when it has its own explicit subject and predicate.
+CLOSURE = re.compile(rf"(?:另|第)?([0-9]{{1,5}})[號号]{EQUIPMENT}"
+                     rf"(?:[於于](?:活動|活动|施工|維修|维修)(?:期[間间]|時[間间]|时间))?{STOP}")
+
+
+def noun_last(text):
+    """Return original members and a single offset shift for the model view."""
+    for m in GROUP.finditer(text):
+        if not m["before"]:
+            continue
+        left = re.split(r"[。；！\n]", text[:m.start()])[-1]
+        right = re.split(r"[。；！\n]", text[m.end():], maxsplit=1)[0].lstrip("」』” ")
+        earlier, _, immediate = left.rpartition("，")
+        previous = CLOSURE.fullmatch(earlier)
+        if (not REDIRECT.search(immediate) or RESTRICTION.search(immediate + right)
+                or (not previous and RESTRICTION.search(earlier)) or RANGE.search(right)
+                or (right and not re.match(r"[，,或至前抵到通往上下進进出]", right))):
+            continue
+        members = [(x[0], x.start(), x.end()) for x in INDEX.finditer(text, *m.span("before"))]
+        if len(set(k for k, _, _ in members)) != len(members):
+            continue
+        offset = m.start() - len(left)
+        prior = (previous[1], [offset + i for i in previous.span(1)]) if previous else None
+        yield m, members, prior
+
+
+def project(text, data, classify, record):
+    """Score one equivalent noun-first view, copying back only aligned IDs."""
+    if "、" not in text:
+        return
+    view = list(text)
+    groups = []
+    for m, members, prior in noun_last(text):
+        tail = text[m.end("before"):m.end()]
+        noun = tail.lstrip()
+        space = tail[:len(tail)-len(noun)]
+        view[m.start():m.end()] = noun + space + m["before"]
+        groups.append((members, len(tail), prior))
+    if not groups:
+        return
+    transformed = classify("".join(view))
+    for members, shift, prior in groups:
+        if prior:
+            record(data, *prior)
+        anchor, start, end = members[0]
+        if (anchor not in transformed["model"]
+                or transformed["evidence"][anchor] != [start + shift, end + shift]):
+            continue
+        for key, a, b in members:
+            if key in data["model"]:
+                continue
+            data["model"].append(key)
+            data["evidence"][key] = [a, b]
+            if key == anchor:
+                data.setdefault("projected", {})[key] = transformed["scores"][key]
+            else:
+                data.setdefault("grouped", {})[key] = anchor
+            for existing in list(data["affected"]):
+                if existing["id"] == key:
+                    record(data, key, existing["span"])
+    data["model"].sort()

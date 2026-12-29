@@ -89,6 +89,8 @@ def read(text, method):
         report["warnings"] = result["warnings"]
     if method == "copy":
         report["affected"]=result["affected"]
+        if result.get("projected"):
+            report["noun_first_scores"] = result["projected"]
         if result.get("grouped"):
             report["shared_instruction_anchor"] = result["grouped"]
             report["range_warning"] = "Printed list members share a verb. No numeric ranges expanded."

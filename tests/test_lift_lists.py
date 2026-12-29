@@ -68,6 +68,28 @@ class LiftLists(unittest.TestCase):
             lift_lists.extend(data, text, lambda *args: self.fail())
             self.assertNotIn("4", data["model"])
 
+    def test_noun_after_numbers_retains_fullwidth_source(self):
+        text = "請改搭２６、０８號電梯。"
+        result = read_outage.read(text, "copy")
+        self.assertEqual(["08", "26"], result["recommended_ids"])
+        self.assertEqual({"08": "26"}, result["shared_instruction_anchor"])
+        self.assertEqual({"26"}, set(result["noun_first_scores"]))
+        self.assertEqual("２６", result["source_forms"]["26"])
+        self.assertEqual("０８", result["source_forms"]["08"])
+
+    def test_no_projection_across_conditions(self):
+        for text in ("請勿改搭3、4號電梯。", "若停電，請改搭3、4號電梯。", "請改搭3、4號電梯，僅限員工使用。",
+                     "請改搭3、4號電梯至6號。", "請改搭3、4號電梯？", "請改搭3、4號電梯暫停使用。"):
+            self.assertFalse(self.read(text)["model"], text)
+
+    def test_timed_restriction_can_conflict_with_recommendation(self):
+        text = "7號電梯於施工期間暫停使用，請改搭5、7號電梯。"
+        outcome = self.read(text)
+        self.assertEqual(["5", "7"], outcome["model"])
+        self.assertEqual([dict(id="7", affected_spans=[[0, 1]],
+                               recommendation_span=[text.rindex("7"), text.rindex("7")+1])],
+                         outcome["conflicts"])
+
     def test_limits_apply_to_the_named_equipment_only(self):
         text = "11、15號電梯暫停使用。請改搭電梯7、8號。"
         result = self.read(text)

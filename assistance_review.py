@@ -50,6 +50,7 @@ def contextualize(text):
     value,spans=prepared(normal)
     shared = {code: members for kind, members in lift_lists.enumerations(normal)
               if kind == "instruction" for code in members}
+    shared.update({code: members for _, members, _ in lift_lists.noun_last(normal) for code in members})
     for m in base.contextualize(value):
         if not spans and not shared:
             yield m
@@ -150,10 +151,17 @@ def predict_before_lists(text,weights):
     return data
 
 
-def predict(text, weights):
+def predict_list_first(text, weights):
     value = lift_lists.normalized(text)
     data = predict_before_lists(value, weights)
     lift_lists.extend(data, value, base.record_affected)
+    return data
+
+
+def predict(text, weights):
+    data = predict_list_first(text, weights)
+    lift_lists.project(lift_lists.normalized(text), data,
+                       lambda view: predict_before_lists(view, weights), base.record_affected)
     return data
 
 

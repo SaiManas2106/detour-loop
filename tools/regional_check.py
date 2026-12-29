@@ -114,6 +114,20 @@ def lost(rows, first, latest):
     return dropped
 
 
+def translation(captures):
+    rows = prose_audit.read("assistance-translation")
+    first = prose_audit.read("assistance-translation-first")
+    current = prose_audit.read("assistance-translation-retest")
+    if captures:
+        for predict, record in ((reader.predict_list_first, first), (reader.predict, current)):
+            if record != replay(captures, rows, predict, "kaohsiung29.json"):
+                raise ValueError("Check bilingual replay")
+    r = measure(list(zip(rows, current, strict=True)))
+    if lost(rows, first, current) or r["missed"] or r["extra"] or r["extra_affected"] or r["unflagged"]:
+        raise ValueError("Check translation records")
+    print("Previously seen facility, other language", r["correct"], "IDs,", r["warnings"], "warnings")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--captures", type=Path)
@@ -122,12 +136,16 @@ def main():
     args = parser.parse_args()
     rows = labels(args.holdout)
     if args.holdout:
+        translation(args.captures)
         for version, predict in (("before", reader.predict_before_lists), ("current", reader.predict)):
             record = prose_audit.read("assistance-boundaries-results")[version]
             if summarize(rows, record["results"]) != record["summary"]:
                 raise ValueError("Check holdout results")
             if args.captures and record["results"] != replay(args.captures, rows, predict, "transfer29.json"):
                 raise ValueError("Check holdout replay")
+            if version == "current" and args.captures and record["results"] != replay(
+                    args.captures, rows, reader.predict_list_first, "transfer29.json"):
+                raise ValueError("Check frozen follow-up before the second change")
             for key, stats in record["summary"].items():
                 r = stats["all"]
                 print(version, key, r["n"], "controls. Extra suggestions", r["extra"],

@@ -34,11 +34,11 @@ def cases():
                 yield dict(id=f"{name}-{s}-{i}", family=name, expected=good, affected=bad), text
 
 
-def run():
+def run(candidate=reader.predict):
     weights = reader.load()
     observed = defaultdict(list)
     for label, text in cases():
-        for name, predict in (("before", reader.predict_before_lists), ("current", reader.predict)):
+        for name, predict in (("before", reader.predict_before_lists), ("current", candidate)):
             result = regional_check.observe(label, text, predict, weights)
             observed[name].append((label, result))
     rows = [label for label, _ in observed["current"]]
@@ -57,9 +57,14 @@ def run():
 
 
 if __name__ == "__main__":
+    first = run(reader.predict_list_first)
+    if json.loads((ROOT / "data/assistance-rotation.json").read_bytes()) != first:
+        raise ValueError("Check first paired results on controlled role rotations")
     result = run()
-    if json.loads((ROOT / "data/assistance-rotation.json").read_bytes()) != result:
+    if json.loads((ROOT / "data/assistance-rotation-retest.json").read_bytes()) != result:
         raise ValueError("Check paired results on controlled role rotations")
+    if result["lost"] or result["current"]["all"]["missed"] or result["current"]["all"]["extra"]:
+        raise ValueError("Missing or extra IDs on role rotations")
     print("Invented role rotations. Previous hits lost", len(result["lost"]))
     for label in ("before", "current"):
         print(label, result[label]["all"])
