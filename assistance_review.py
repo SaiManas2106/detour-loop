@@ -8,6 +8,7 @@ import letter_directions
 import lift_lists
 import work_windows
 import qualified_lifts
+import access_instructions
 import access_evidence
 import passenger_scope
 import passenger_context
@@ -287,9 +288,13 @@ def predict_instructions(text, weights, *, choose=audience_role.select):
     return instruction_scope.apply(text, predict_paragraph(text, weights, choose=choose))
 
 
-def predict(text, weights, *, choose=audience_role.select):
+def predict_restrictions(text, weights, *, choose=audience_role.select):
     result = predict_instructions(instruction_scope.reading_context(text), weights, choose=choose)
     return instruction_scope.verify_context(text, result)
+
+
+def predict(text, weights, *, choose=audience_role.select):
+    return access_instructions.apply(text, predict_restrictions(text, weights, choose=choose))
 
 
 def changed_support(text,draft,source,target):
