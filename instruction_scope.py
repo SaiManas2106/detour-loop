@@ -111,3 +111,42 @@ def apply(text, result):
     result["model"].sort()
     result["condition_spans"].sort()
     return result
+
+
+# Post-study checks. A code in a quoted wayfinding sign can look just like
+# equipment. Retain the quote for review unless it names the lift itself.
+SIGN = re.compile(
+    r"""\b(?:signs?|signage|placard|label)\s+(?:(?:for|marked|reading|saying|labelled|labeled)\s+)?"""
+    r"""(?:"(?P<plain>[^"\n]{1,100})"|“(?P<curly>[^”\n]{1,100})”|‘(?P<single>[^’\n]{1,100})’)""", re.I)
+CREDENTIAL = re.compile(
+    r"\(\s*(?:(?:valid|active)\s+)?(?:swipe access|(?:key|access|swipe|security|entry)\s*card|"
+    r"(?:staff |security |access )?(?:pass|badge|fob))(?: access)?\s+(?:is\s+)?"
+    r"(?:required|needed|mandatory)\s*[.!]?\s*\)", re.I)
+
+
+def verify_context(text, result):
+    value = text.translate(cr.WIDE)
+    for sign in SIGN.finditer(value):
+        if cr.NOUN.search(sign[0]):
+            continue
+        left, right = sign.span(sign.lastgroup)
+        for key in result["model"][:]:
+            a, b = result["evidence"][key]
+            if left <= a < b <= right:
+                result["model"].remove(key)
+                result.setdefault("review_only", []).append(
+                    dict(id=key, reason="sign", span=[a, b], proposal=[a, b], context=list(sign.span())))
+    for match in CREDENTIAL.finditer(value):
+        # A nearby credential can govern the destination rather than the
+        # equipment. Hold the sentence so the editor can check the distinction.
+        start = max(value.rfind(ch, 0, match.start()) for ch in ".!?;\n") + 1
+        clause = value[start:match.start()]
+        actions = list(PUBLIC_ACTION.finditer(clause))
+        if len(actions) != 1 or len(clause) > 240:
+            continue
+        pos = start + actions[0].start()
+        ids = [k for k in result["model"] if pos <= result["evidence"][k][0] < match.start()]
+        if ids and not any(a <= pos and match.end() <= b for a, b in result["condition_spans"]):
+            access.guard(result, [pos, match.end()], sorted(ids))
+    result["condition_spans"].sort()
+    return result

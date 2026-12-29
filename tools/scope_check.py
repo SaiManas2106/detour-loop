@@ -16,7 +16,7 @@ def shipped(text, weights):
     return entry_review.editorial_screen(text, reader.predict_paragraph(text, weights))
 
 
-VERSIONS = (("raw", reader.predict_paragraph), ("before", shipped), ("current", reader.predict))
+VERSIONS = (("raw", reader.predict_paragraph), ("before", shipped), ("current", reader.predict_instructions))
 NEW = "scope-field-20261229.json"
 
 
@@ -46,7 +46,7 @@ def archive(folder):
     changes = 0
     for text in sorted(texts):
         old = shipped(text, weights)
-        new = reader.predict(text, weights)
+        new = reader.predict_instructions(text, weights)
         if old != new:
             if old["model"] != new["model"] or old["affected"] != new["affected"]:
                 raise ValueError("Check earlier IDs", audit.digest(text))

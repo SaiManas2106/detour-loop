@@ -283,8 +283,13 @@ def predict_paragraph(text, weights, *, choose=audience_role.select):
     return result
 
 
-def predict(text, weights, *, choose=audience_role.select):
+def predict_instructions(text, weights, *, choose=audience_role.select):
     return instruction_scope.apply(text, predict_paragraph(text, weights, choose=choose))
+
+
+def predict(text, weights, *, choose=audience_role.select):
+    result = predict_instructions(text, weights, choose=choose)
+    return instruction_scope.verify_context(text, result)
 
 
 def changed_support(text,draft,source,target):

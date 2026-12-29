@@ -790,9 +790,10 @@ function exitVerdict(c){
        const chars=Array.from(body||'');
        for(const item of flags?.[side]||[]){
           const cue=chars.slice(...item.context).join('').trim();
-          const explanation=item.reason==='work'?'Work is mentioned for this lift. Check the dates.':
+          const explanation=item.reason==='sign'?'This code appears on a sign. Check whether it identifies equipment.':
+            item.reason==='work'?'Work is mentioned for this lift. Check the dates.':
             'This step appears in delivery instructions. Check passenger access.';
-          messages.push('<p><b>'+label+' · Lift '+esc(item.id)+'</b> — '+esc(cue)+'<br>'+explanation+'</p>');
+          messages.push('<p><b>'+label+(item.reason==='sign'?' · Code ':' · Lift ')+esc(item.id)+'</b> — '+esc(cue)+'<br>'+explanation+'</p>');
        }
     }
     return messages.length?'<section class="exitFinding" id="workFinding"><b>Hold for review before copying these IDs</b>'+

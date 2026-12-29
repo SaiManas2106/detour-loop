@@ -82,3 +82,29 @@ class InstructionScopeTest(unittest.TestCase):
         self.assertFalse(self.read(s)["model"])
         self.assertTrue(reader.compare(self.read(s), [])["hold"])
         self.assertFalse(self.read(s)["affected"])
+
+    def test_check_wayfinding_code_without_hiding_lift_in_a_quote(self):
+        for left, right in (('“', '”'), ('"', '"'), ('‘', '’')):
+            s = f"🚉 Follow the sign {left}access to R6-K3{right} where you can take lift 11 to the second floor."
+            old = reader.predict_instructions(s, self.weights)
+            new = self.read(s)
+            self.assertEqual(["11"], new["model"])
+            if "R6K3" in old["model"]:
+                entry, = new["review_only"]
+                self.assertEqual("sign", entry["reason"])
+                self.assertEqual("R6-K3", s[slice(*entry["span"])])
+                self.assertTrue(reader.compare(new, ["11"])["hold"])
+        self.assertIn("T3", self.read('Follow the sign “take elevator T3” to the west exit.')["model"])
+
+    def test_restriction_in_parentheses_survives_without_spreading_to_other_lifts(self):
+        s = "Take lift 55 to level 3 (swipe access required). Take lift 08."
+        out = self.read(s)
+        item, = out["qualified"]
+        self.assertEqual(["55"], item["ids"])
+        self.assertEqual(s.split(".")[0], s[slice(*item["span"])])
+        self.assertTrue(reader.compare(out, out["model"])["hold"])
+        draft = notice_demo.inspect(s, s.replace(" (swipe access required)", ""))
+        self.assertEqual(["55"], draft["prose"]["qualifier"]["omitted"])
+        for note in ("no key card required", "badge not required", "key card optional"):
+            self.assertFalse(self.read(f"Take lift 08 ({note}).")["condition_spans"])
+        self.assertFalse(self.read("Take lift 08. Parking (badge required).")["condition_spans"])

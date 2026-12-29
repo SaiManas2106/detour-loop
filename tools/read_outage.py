@@ -154,7 +154,7 @@ def read(text, method):
             report["review"] += " Keep staff instructions separate from passenger directions."
         report["review_only"] = result.get("review_only", [])
         if report["review_only"]:
-            report["review"] += (" Hold for review. Work or delivery wording refers to a possible lift ID."
+            report["review"] += (" Hold for review. Check the flagged sign, work or delivery wording."
                                  " Check passenger use and dates with the operator before copying it.")
     return report
 
