@@ -159,6 +159,8 @@ def main():
         ("assistance retest", [*PYTHON, "tools/assistance_audit.py","--current"]),
         ("condition transfer", [*PYTHON, "tools/condition_transfer.py"]),
         ("condition retest", [*PYTHON, "tools/condition_transfer.py","--current"]),
+        ("board first", [*PYTHON, "tools/board_check.py"]),
+        ("board retest", [*PYTHON, "tools/board_check.py", "--current"]),
         ("hourly workload", [*PYTHON, "tools/workload.py"]),
         ("draft workload", [*PYTHON, "tools/impact.py"]),
         ("replay", [*PYTHON, "tools/replay.py"]),

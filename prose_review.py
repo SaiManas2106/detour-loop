@@ -59,16 +59,21 @@ def predict(text,weights):
     for m in chain(DOWN.finditer(text),KOREAN_STOP.finditer(text)):
         code=unicodedata.normalize("NFKC",m[1]).upper()
         span=list(m.span(1))
-        if not any(x["span"]==span for x in result["affected"]):
-            result["affected"].append(dict(id=code,span=span))
-        if code in result["model"]:
-            row=next((x for x in result["conflicts"] if x["id"]==code),None)
-            if row is None:
-                row=dict(id=code,affected_spans=[],recommendation_span=result["evidence"][code])
-                result["conflicts"].append(row)
-            if span not in row["affected_spans"]:
-                row["affected_spans"].append(span)
+        record_affected(result,code,span)
     return result
+
+
+def record_affected(result,code,span):
+    """Keep both roles visible if a notice recommends its own unavailable lift."""
+    if not any(x["span"]==span for x in result["affected"]):
+        result["affected"].append(dict(id=code,span=span))
+    if code in result["model"]:
+        row=next((x for x in result["conflicts"] if x["id"]==code),None)
+        if row is None:
+            row=dict(id=code,affected_spans=[],recommendation_span=result["evidence"][code])
+            result["conflicts"].append(row)
+        if span not in row["affected_spans"]:
+            row["affected_spans"].append(span)
 
 
 def compare_prose(source,draft):

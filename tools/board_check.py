@@ -64,12 +64,20 @@ def score(rows, details):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--captures", type=Path)
+    parser.add_argument("--current", action="store_true")
     args = parser.parse_args()
     rows = manifest()
-    details = prose_audit.read("assistance-dsb-first")
-    if args.captures and replay(args.captures, rows, reader.predict) != details:
+    name = "retest" if args.current else "first"
+    details = prose_audit.read("assistance-dsb-" + name)
+    predict = reader.predict if args.current else reader.predict_before_board
+    if args.captures and replay(args.captures, rows, predict) != details:
         raise ValueError("DSB result changed")
-    print("DSB", score(rows, details))
+    totals = score(rows, details)
+    n = 2 if args.current else 0
+    if totals != dict(entries=12, recommended=0, expected_down=2, found_down=n,
+                      extra_down=0, explicit_warnings=n):
+        raise ValueError("Check board totals")
+    print("DSB", name, totals)
 
 
 if __name__ == "__main__":

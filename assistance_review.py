@@ -5,6 +5,7 @@ import unicodedata
 
 import instruction_review
 import prose_review as base
+from status_board import outage_ids
 
 load=base.load
 parse_ids=base.parse_ids
@@ -102,7 +103,7 @@ def normalized(s):
     return "".join(unicodedata.normalize("NFKC",s).casefold().split())
 
 
-def predict(text,weights):
+def predict_before_board(text,weights):
     """Keep staff, load, size and timing excerpts separate. Do not interpret eligibility."""
     data=predict_first(text,weights)
     rows=data["support"]
@@ -134,6 +135,13 @@ def predict(text,weights):
             if not rows["limit"]:
                 del rows["limit"]
     data["condition_spans"]=[list(s) for s in sorted(evidence)]
+    return data
+
+
+def predict(text,weights):
+    data=predict_before_board(text,weights)
+    for code,span in outage_ids(text):
+        base.record_affected(data,code,span)
     return data
 
 

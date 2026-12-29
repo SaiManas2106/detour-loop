@@ -1,0 +1,102 @@
+[
+  {
+    "id": "dsb-01",
+    "recommended": [],
+    "affected": [],
+    "probes": []
+  },
+  {
+    "id": "dsb-02",
+    "recommended": [],
+    "affected": [],
+    "probes": []
+  },
+  {
+    "id": "dsb-03",
+    "recommended": [],
+    "affected": [],
+    "probes": []
+  },
+  {
+    "id": "dsb-04",
+    "recommended": [],
+    "affected": [],
+    "probes": []
+  },
+  {
+    "id": "dsb-05",
+    "recommended": [],
+    "affected": [
+      {
+        "id": "2",
+        "span": [
+          80,
+          81
+        ]
+      }
+    ],
+    "probes": [
+      {
+        "key": "2",
+        "status": "check",
+        "warned": true
+      }
+    ]
+  },
+  {
+    "id": "dsb-06",
+    "recommended": [],
+    "affected": [
+      {
+        "id": "6",
+        "span": [
+          76,
+          77
+        ]
+      }
+    ],
+    "probes": [
+      {
+        "key": "6",
+        "status": "check",
+        "warned": true
+      }
+    ]
+  },
+  {
+    "id": "dsb-07",
+    "recommended": [],
+    "affected": [],
+    "probes": []
+  },
+  {
+    "id": "dsb-08",
+    "recommended": [],
+    "affected": [],
+    "probes": []
+  },
+  {
+    "id": "dsb-09",
+    "recommended": [],
+    "affected": [],
+    "probes": []
+  },
+  {
+    "id": "dsb-10",
+    "recommended": [],
+    "affected": [],
+    "probes": []
+  },
+  {
+    "id": "dsb-11",
+    "recommended": [],
+    "affected": [],
+    "probes": []
+  },
+  {
+    "id": "dsb-12",
+    "recommended": [],
+    "affected": [],
+    "probes": []
+  }
+]

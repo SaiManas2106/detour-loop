@@ -11,6 +11,7 @@ DATA = Path(__file__).resolve().parents[1]/"data"
 # Previous sources identified by directory IDs or archived by a third party.
 # This map is evaluation metadata only. The reader never sees it.
 FAMILIES = (
+    ("DSB","Danske Statsbaner","Danish State Railways"),
     ("Odakyu Electric Railway","Odakyu","小田急電鉄株式会社","小田急電鉄"),
     ("Seibu Railway","Seibu","西武鉄道株式会社","西武鉄道"),
     ("Sagami Railway","Sotetsu","Sotetsu Railway","Sagami Railway Co., Ltd.","相模鉄道株式会社","相模鉄道"),
