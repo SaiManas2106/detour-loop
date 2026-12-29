@@ -18,6 +18,12 @@ Run `python -B tools/replay.py` with Python 3.11+ and open `artifacts/Detour-Loo
 
 ![Two archived directions pointing back to each other, with two draft holds and a separate wording check](docs/review-desk.png)
 
+## Would you reuse last week's paragraph?
+
+At Porter the earlier directions recommend Elevator 985. The next notice closes it. Run `python -B tools/carryover.py` and open `artifacts/Carryover.html` to switch the paragraph and see the evidence. Across 18 stations the desk caught all 18 stale drafts and left 18 unchanged full notices unflagged. A simple check that skips an identical headline tied that result. With only the paragraph, the desk referred all 18 matching drafts to an editor. [Compare the decisions and try the private exercise](docs/carryover.md).
+
+[Two new rail operators](docs/passages.md) supplied three replacement locations. None named a replacement by equipment ID. On five separate follow-up passages the reader found three of four recommended IDs, missed two restrictions and added no extra IDs. The 95% precision target on new operators remains unverified.
+
 ## Why check before the next update?
 
 At Quincy Adams, two notices pointed to each other for **11 minutes and 26 seconds** between hourly checks. The second window began 13 seconds after publication. Choose **Why timing matters** on the opening screen to replay the sequence. Give the editor five minutes to respond, then compare with a regular five-minute check. [See the timeline](docs/schedule.png) · [Review the historical comparison and DSB test](docs/recheck.md)
