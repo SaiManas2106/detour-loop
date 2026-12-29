@@ -187,10 +187,14 @@ def predict_before_qualifiers(text, weights):
     return data
 
 
-def predict(text, weights):
+def predict_before_access(text, weights):
     result = predict_before_qualifiers(text, weights)
     qualified_lifts.apply(text, result, base.record_affected)
     return result
+
+
+def predict(text, weights):
+    return predict_before_access(text, weights)
 
 
 def changed_support(text,draft,source,target):

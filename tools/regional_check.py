@@ -27,19 +27,21 @@ def labels(holdout=False):
     return rows
 
 
-def observe(label, t, predict, weights):
+def observe(label, t, predict, weights, *, printed_key=None):
     result = predict(t, weights)
     ids = sorted(result["model"])
     evidence = {k: result["evidence"][k] for k in ids}
     down = result["affected"]
     for key, (a, b) in list(evidence.items()) + [(r["id"], r["span"]) for r in down]:
-        if unicodedata.normalize("NFKC", t[a:b]).upper() != key:
+        printed = unicodedata.normalize("NFKC", t[a:b]).upper()
+        if printed != key and not (printed_key and printed_key(printed) == key):
             raise ValueError("Check ID offset " + label["id"])
     # Use the same ID comparison that the desk calls, one proposed number at a time.
     proposals = sorted(set(label["expected"] + label["affected"]))
     warnings = []
     for key in proposals:
-        if key not in unicodedata.normalize("NFKC", t).upper():
+        normalized = unicodedata.normalize("NFKC", t).upper()
+        if key not in normalized and not (printed_key and key in printed_key(normalized)):
             raise ValueError("Proposal is missing from source " + label["id"])
         decision = reader.compare(result, [key])
         if decision["hold"] and key in decision["affected"]:

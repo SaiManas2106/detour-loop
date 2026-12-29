@@ -13,7 +13,7 @@ from tools.qualifier_check import audit, reader, regional
 
 CUTS = {"cal-3": [(79, 135)], "pima": [(74, 128)], "southern": [(144, 169)],
         "asakura": [(0, 45), (68, 109)]}
-VERSIONS = (("before", reader.predict_before_qualifiers), ("current", reader.predict))
+VERSIONS = (("before", reader.predict_before_qualifiers), ("current", reader.predict_before_access))
 
 
 def boston():

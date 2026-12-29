@@ -37,9 +37,9 @@ def development():
     return rows
 
 
-def observe(row, text, predict, weights):
+def observe(row, text, predict, weights, *, printed_key=None):
     data = predict(text, weights)
-    out = regional.observe(row, text, lambda *_: data, weights)
+    out = regional.observe(row, text, lambda *_: data, weights, printed_key=printed_key)
     out["conditions"] = data["condition_spans"]
     out["held"] = reader.compare(data, row["expected"])["hold"]
     out["available"] = data.get("availability", [])
@@ -92,7 +92,7 @@ def synthetic():
     texts = {r["id"]: r["text"] for r in rows}
     if len(set(texts.values())) != len(rows):
         raise ValueError("Duplicate fictional case")
-    before, after = [evaluate(rows, texts, p) for p in (reader.predict_before_qualifiers, reader.predict)]
+    before, after = [evaluate(rows, texts, p) for p in (reader.predict_before_qualifiers, reader.predict_before_access)]
     compare(rows, before, after)
     for name, result in (("initial", before), ("revised", after)):
         print("Invented", name, measure(rows, result))
@@ -112,7 +112,7 @@ def audit_report(rows, results, folder, filename):
 def replay(folder, rows, filename):
     texts = dict(previous.captured(folder, filename, rows))
     return {key: evaluate(rows, texts, pred) for key, pred in (
-        ("before", reader.predict_before_qualifiers), ("current", reader.predict))}
+        ("before", reader.predict_before_qualifiers), ("current", reader.predict_before_access))}
 
 
 def regression(folder):
@@ -120,7 +120,7 @@ def regression(folder):
     changes = Counter()
     weights = reader.load()
     for text in sorted(samples):
-        a, b = [p(text, weights) for p in (reader.predict_before_qualifiers, reader.predict)]
+        a, b = [p(text, weights) for p in (reader.predict_before_qualifiers, reader.predict_before_access)]
         if a == b:
             continue
         changes["changed texts"] += 1
