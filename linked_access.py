@@ -65,7 +65,7 @@ def short_step(body, offset, row):
         after = after[noun.end():]
     elif not re.search(rf"{CABIN}\s*$", before):
         return
-    if KR_USE.match(after):
+    if not cr.INFO.search(after) and KR_USE.match(after):
         offer(row, printed(hit, offset))
 
 
