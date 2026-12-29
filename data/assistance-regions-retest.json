@@ -1,0 +1,711 @@
+{
+  "results": [
+    {
+      "id": "ath-196",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": []
+    },
+    {
+      "id": "ath-218",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": []
+    },
+    {
+      "id": "ath-290",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": []
+    },
+    {
+      "id": "ath-305",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": []
+    },
+    {
+      "id": "ath-345",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": []
+    },
+    {
+      "id": "ath-602",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": []
+    },
+    {
+      "id": "vie-U2",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": []
+    },
+    {
+      "id": "vie-U4",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": []
+    },
+    {
+      "id": "tai-1",
+      "recommendations": {},
+      "affected": [
+        {
+          "id": "1",
+          "span": [
+            52,
+            53
+          ]
+        },
+        {
+          "id": "2",
+          "span": [
+            54,
+            55
+          ]
+        },
+        {
+          "id": "3",
+          "span": [
+            56,
+            57
+          ]
+        }
+      ],
+      "proposals": [
+        "1",
+        "2",
+        "3"
+      ],
+      "warned": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "id": "kel-1",
+      "recommendations": {
+        "3": [
+          287,
+          288
+        ],
+        "4": [
+          289,
+          290
+        ],
+        "5": [
+          291,
+          292
+        ],
+        "6": [
+          293,
+          294
+        ]
+      },
+      "affected": [
+        {
+          "id": "1",
+          "span": [
+            245,
+            246
+          ]
+        },
+        {
+          "id": "2",
+          "span": [
+            247,
+            248
+          ]
+        },
+        {
+          "id": "7",
+          "span": [
+            249,
+            250
+          ]
+        },
+        {
+          "id": "8",
+          "span": [
+            251,
+            252
+          ]
+        }
+      ],
+      "proposals": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "warned": [
+        "1",
+        "2",
+        "7",
+        "8"
+      ]
+    },
+    {
+      "id": "sea-1",
+      "recommendations": {},
+      "affected": [
+        {
+          "id": "2",
+          "span": [
+            74,
+            75
+          ]
+        }
+      ],
+      "proposals": [
+        "2"
+      ],
+      "warned": [
+        "2"
+      ]
+    },
+    {
+      "id": "sea-2",
+      "recommendations": {
+        "2": [
+          158,
+          159
+        ]
+      },
+      "affected": [
+        {
+          "id": "1",
+          "span": [
+            31,
+            32
+          ]
+        }
+      ],
+      "proposals": [
+        "1",
+        "2"
+      ],
+      "warned": [
+        "1"
+      ]
+    },
+    {
+      "id": "sea-3",
+      "recommendations": {},
+      "affected": [
+        {
+          "id": "2",
+          "span": [
+            31,
+            32
+          ]
+        }
+      ],
+      "proposals": [
+        "2"
+      ],
+      "warned": [
+        "2"
+      ]
+    },
+    {
+      "id": "arch-23391",
+      "recommendations": {},
+      "affected": [
+        {
+          "id": "3",
+          "span": [
+            31,
+            32
+          ]
+        },
+        {
+          "id": "4",
+          "span": [
+            35,
+            36
+          ]
+        }
+      ],
+      "proposals": [
+        "3",
+        "4"
+      ],
+      "warned": [
+        "3",
+        "4"
+      ]
+    },
+    {
+      "id": "arch-23186",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": []
+    },
+    {
+      "id": "arch-23431",
+      "recommendations": {},
+      "affected": [
+        {
+          "id": "1",
+          "span": [
+            31,
+            32
+          ]
+        }
+      ],
+      "proposals": [
+        "1"
+      ],
+      "warned": [
+        "1"
+      ]
+    },
+    {
+      "id": "arch-21568",
+      "recommendations": {},
+      "affected": [
+        {
+          "id": "502",
+          "span": [
+            29,
+            32
+          ]
+        },
+        {
+          "id": "504",
+          "span": [
+            35,
+            38
+          ]
+        }
+      ],
+      "proposals": [
+        "502",
+        "504"
+      ],
+      "warned": [
+        "502",
+        "504"
+      ]
+    },
+    {
+      "id": "arch-23280",
+      "recommendations": {
+        "1": [
+          270,
+          271
+        ],
+        "2": [
+          543,
+          544
+        ],
+        "3": [
+          899,
+          900
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "1",
+        "2",
+        "3"
+      ],
+      "warned": []
+    },
+    {
+      "id": "arch-22843",
+      "recommendations": {},
+      "affected": [
+        {
+          "id": "506",
+          "span": [
+            28,
+            31
+          ]
+        }
+      ],
+      "proposals": [
+        "506"
+      ],
+      "warned": [
+        "506"
+      ]
+    },
+    {
+      "id": "arch-22929",
+      "recommendations": {},
+      "affected": [
+        {
+          "id": "1",
+          "span": [
+            37,
+            38
+          ]
+        },
+        {
+          "id": "2",
+          "span": [
+            41,
+            42
+          ]
+        }
+      ],
+      "proposals": [
+        "1",
+        "2"
+      ],
+      "warned": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "id": "arch-21224",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": []
+    },
+    {
+      "id": "ott-1",
+      "recommendations": {
+        "01": [
+          453,
+          455
+        ],
+        "03": [
+          399,
+          401
+        ],
+        "04": [
+          293,
+          295
+        ]
+      },
+      "affected": [
+        {
+          "id": "2",
+          "span": [
+            75,
+            76
+          ]
+        }
+      ],
+      "proposals": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "2"
+      ],
+      "warned": [
+        "2"
+      ]
+    }
+  ],
+  "summary": {
+    "new/STASY": {
+      "all": {
+        "n": 6,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "exact": 6,
+        "precision": null,
+        "recall": null,
+        "precision_interval": null,
+        "recall_interval": null,
+        "warnings": 0,
+        "unflagged": 0,
+        "extra_affected": 0,
+        "control_warnings": 0,
+        "controls": 0
+      },
+      "first": {
+        "n": 1,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "exact": 1,
+        "precision": null,
+        "recall": null,
+        "precision_interval": null,
+        "recall_interval": null,
+        "warnings": 0,
+        "unflagged": 0,
+        "extra_affected": 0,
+        "control_warnings": 0,
+        "controls": 0
+      }
+    },
+    "new/Wiener Linien": {
+      "all": {
+        "n": 2,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "exact": 2,
+        "precision": null,
+        "recall": null,
+        "precision_interval": null,
+        "recall_interval": null,
+        "warnings": 0,
+        "unflagged": 0,
+        "extra_affected": 0,
+        "control_warnings": 0,
+        "controls": 0
+      },
+      "first": {
+        "n": 2,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "exact": 2,
+        "precision": null,
+        "recall": null,
+        "precision_interval": null,
+        "recall_interval": null,
+        "warnings": 0,
+        "unflagged": 0,
+        "extra_affected": 0,
+        "control_warnings": 0,
+        "controls": 0
+      }
+    },
+    "repost/Taipei Rapid Transit Corporation": {
+      "all": {
+        "n": 1,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "exact": 1,
+        "precision": null,
+        "recall": null,
+        "precision_interval": null,
+        "recall_interval": null,
+        "warnings": 3,
+        "unflagged": 0,
+        "extra_affected": 0,
+        "control_warnings": 0,
+        "controls": 0
+      },
+      "first": {
+        "n": 1,
+        "correct": 0,
+        "extra": 0,
+        "missed": 0,
+        "exact": 1,
+        "precision": null,
+        "recall": null,
+        "precision_interval": null,
+        "recall_interval": null,
+        "warnings": 3,
+        "unflagged": 0,
+        "extra_affected": 0,
+        "control_warnings": 0,
+        "controls": 0
+      }
+    },
+    "adjacent/Chang Gung Memorial Hospital": {
+      "all": {
+        "n": 1,
+        "correct": 4,
+        "extra": 0,
+        "missed": 0,
+        "exact": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "precision_interval": [
+          0.510109,
+          1
+        ],
+        "recall_interval": [
+          0.510109,
+          1
+        ],
+        "warnings": 4,
+        "unflagged": 0,
+        "extra_affected": 0,
+        "control_warnings": 0,
+        "controls": 4
+      },
+      "first": {
+        "n": 1,
+        "correct": 4,
+        "extra": 0,
+        "missed": 0,
+        "exact": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "precision_interval": [
+          0.510109,
+          1
+        ],
+        "recall_interval": [
+          0.510109,
+          1
+        ],
+        "warnings": 4,
+        "unflagged": 0,
+        "extra_affected": 0,
+        "control_warnings": 0,
+        "controls": 4
+      }
+    },
+    "known/Sound Transit": {
+      "all": {
+        "n": 3,
+        "correct": 1,
+        "extra": 0,
+        "missed": 0,
+        "exact": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "precision_interval": [
+          0.206549,
+          1
+        ],
+        "recall_interval": [
+          0.206549,
+          1
+        ],
+        "warnings": 3,
+        "unflagged": 0,
+        "extra_affected": 0,
+        "control_warnings": 0,
+        "controls": 1
+      },
+      "first": {
+        "n": 2,
+        "correct": 1,
+        "extra": 0,
+        "missed": 0,
+        "exact": 2,
+        "precision": 1.0,
+        "recall": 1.0,
+        "precision_interval": [
+          0.206549,
+          1
+        ],
+        "recall_interval": [
+          0.206549,
+          1
+        ],
+        "warnings": 2,
+        "unflagged": 0,
+        "extra_affected": 0,
+        "control_warnings": 0,
+        "controls": 1
+      }
+    },
+    "archive/Sound Transit": {
+      "all": {
+        "n": 8,
+        "correct": 3,
+        "extra": 0,
+        "missed": 0,
+        "exact": 8,
+        "precision": 1.0,
+        "recall": 1.0,
+        "precision_interval": [
+          0.438503,
+          1
+        ],
+        "recall_interval": [
+          0.438503,
+          1
+        ],
+        "warnings": 8,
+        "unflagged": 0,
+        "extra_affected": 0,
+        "control_warnings": 0,
+        "controls": 3
+      },
+      "first": {
+        "n": 7,
+        "correct": 3,
+        "extra": 0,
+        "missed": 0,
+        "exact": 7,
+        "precision": 1.0,
+        "recall": 1.0,
+        "precision_interval": [
+          0.438503,
+          1
+        ],
+        "recall_interval": [
+          0.438503,
+          1
+        ],
+        "warnings": 7,
+        "unflagged": 0,
+        "extra_affected": 0,
+        "control_warnings": 0,
+        "controls": 3
+      }
+    },
+    "repost/OC Transpo": {
+      "all": {
+        "n": 1,
+        "correct": 3,
+        "extra": 0,
+        "missed": 0,
+        "exact": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "precision_interval": [
+          0.438503,
+          1
+        ],
+        "recall_interval": [
+          0.438503,
+          1
+        ],
+        "warnings": 1,
+        "unflagged": 1,
+        "extra_affected": 0,
+        "control_warnings": 0,
+        "controls": 3
+      },
+      "first": {
+        "n": 1,
+        "correct": 3,
+        "extra": 0,
+        "missed": 0,
+        "exact": 1,
+        "precision": 1.0,
+        "recall": 1.0,
+        "precision_interval": [
+          0.438503,
+          1
+        ],
+        "recall_interval": [
+          0.438503,
+          1
+        ],
+        "warnings": 1,
+        "unflagged": 1,
+        "extra_affected": 0,
+        "control_warnings": 0,
+        "controls": 3
+      }
+    }
+  }
+}

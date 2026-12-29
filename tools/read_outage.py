@@ -89,6 +89,9 @@ def read(text, method):
         report["warnings"] = result["warnings"]
     if method == "copy":
         report["affected"]=result["affected"]
+        if result.get("grouped"):
+            report["shared_instruction_anchor"] = result["grouped"]
+            report["range_warning"] = "Printed list members share a verb. No numeric ranges expanded."
         for key in ("paths","assisted","condition_spans"):
             report[key]=result[key]
         for key,span in result["evidence"].items():

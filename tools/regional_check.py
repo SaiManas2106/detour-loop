@@ -110,16 +110,23 @@ def lost(rows, first, latest):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--captures", type=Path)
+    parser.add_argument("--current", action="store_true")
     args = parser.parse_args()
     rows = labels()
-    record = prose_audit.read("assistance-regions-first")
-    if args.captures and record["results"] != replay(args.captures, rows, reader.predict):
+    first = prose_audit.read("assistance-regions-first")
+    record = prose_audit.read("assistance-regions-retest") if args.current else first
+    predict = reader.predict if args.current else reader.predict_before_lists
+    if args.captures and record["results"] != replay(args.captures, rows, predict):
         raise ValueError("Predictions changed")
     summary = summarize(rows, record["results"])
     if summary != record["summary"]:
         raise ValueError("Results changed")
+    if lost(rows, first["results"], record["results"]):
+        raise ValueError("Existing correct IDs or warnings lost")
     for key, stats in summary.items():
         r = stats["all"]
+        if args.current and (r["extra"] or r["extra_affected"] or r["control_warnings"]):
+            raise ValueError("New false positive in " + key)
         print(key, r["n"], "passages, correct / extra / missed", r["correct"], r["extra"], r["missed"],
               "warnings", r["warnings"], "of", r["warnings"]+r["unflagged"], "false", r["control_warnings"])
 

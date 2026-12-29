@@ -4,6 +4,7 @@ import re
 import unicodedata
 
 import instruction_review
+import lift_lists
 import prose_review as base
 from status_board import outage_ids
 
@@ -45,12 +46,16 @@ def prepared(text):
 
 
 def contextualize(text):
-    value,spans=prepared(text)
+    normal = lift_lists.normalized(text)
+    value,spans=prepared(normal)
+    shared = {code: members for kind, members in lift_lists.enumerations(normal)
+              if kind == "instruction" for code in members}
     for m in base.contextualize(value):
-        if not spans:
+        if not spans and not shared:
             yield m
             continue
-        codes=((key,*spans.get((a,b),(a,b))) for key,a,b in m.codes)
+        original=((key,*spans.get((a,b),(a,b))) for key,a,b in m.codes)
+        codes={item for code in original for item in shared.get(code, [code])}
         yield replace(m,codes=tuple(sorted(codes,key=lambda x:x[1])))
 
 
@@ -138,10 +143,17 @@ def predict_before_board(text,weights):
     return data
 
 
-def predict(text,weights):
+def predict_before_lists(text,weights):
     data=predict_before_board(text,weights)
     for code,span in outage_ids(text):
         base.record_affected(data,code,span)
+    return data
+
+
+def predict(text, weights):
+    value = lift_lists.normalized(text)
+    data = predict_before_lists(value, weights)
+    lift_lists.extend(data, value, base.record_affected)
     return data
 
 
