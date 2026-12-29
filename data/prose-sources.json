@@ -1,0 +1,130 @@
+[
+  {
+    "id": "pt-alameda",
+    "agency": "Metropolitano de Lisboa",
+    "group": "work-program",
+    "place": "Alameda",
+    "url": "https://www.metrolisboa.pt/2023/09/05/alameda-recebe-elevadores-mais-modernos/",
+    "expected": [],
+    "listed": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "sha256": "9bdbd0a2b1bfbc403e3002575e623f216bbffc9ad78327e0f440625922d0ebf0",
+    "normalized": "1aa5f162bd2efc3ea7cde04412d824013019a8e172e02adb26fafcc691f598f6",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "pt-baixa-chiado",
+    "agency": "Metropolitano de Lisboa",
+    "group": "work-program",
+    "place": "Baixa-Chiado",
+    "url": "https://www.metrolisboa.pt/2024/03/04/estacao-baixa-chiado-recebe-elevadores-mais-modernos/",
+    "expected": [],
+    "listed": [
+      "1",
+      "2",
+      "3"
+    ],
+    "sha256": "7c7bfb98bbbb2864ec446b3cb50c58360ad14ffa84b992c03e8366b9eb43f101",
+    "normalized": "9203d8dd35bd730aa1a7e961d6472d06becda210980f3388349e4ee3c4fc287f",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "kr-connection",
+    "agency": "Hangang Plus Plus",
+    "group": "passage-closure",
+    "place": "Jayang station connection",
+    "url": "https://j-bug.co.kr/bbs/common/view.asp?category=1&show_idx=17&table=bbs_notice",
+    "expected": [
+      "3",
+      "4"
+    ],
+    "sha256": "fc06e473a6730948bfe097fe53c843dc54e5af0503643c5e26bd55e4f432e248",
+    "normalized": "bcb7f185ae17e0025bf1df27e2a93473838447d7388a6864f6ed55167f013a82",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "us-connection",
+    "agency": "Battery Park City Authority",
+    "group": "passage-closure",
+    "place": "Oculus and PATH",
+    "url": "https://bpca.ny.gov/community/oculus-overnight-closures/",
+    "expected": [
+      "23"
+    ],
+    "operator": "Port Authority of New York and New Jersey",
+    "sha256": "c359193d808c289541da50b00d21b2d1df524f924eed24c635a8bb8c060da88a",
+    "normalized": "d900d351ea18172faac96ad3ccdf2226498c6557c269a278d59bb87528f4a61e",
+    "review": [
+      "prior operator or possible affiliate",
+      "verify issuing operator",
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "kr-hillside",
+    "agency": "Busan Dong-gu",
+    "group": "municipal-indexed",
+    "place": "Public inclined lift",
+    "url": "https://www.bsdonggu.go.kr/board/view.donggu?boardId=BBS_0000023&dataSid=5012521&paging=ok&startPage=262",
+    "expected": [],
+    "listed": [
+      "1"
+    ],
+    "sha256": "811b1181148e3927b8aa48099cb2cfba43c3074eb8e6d15bc0520328c23d766f",
+    "normalized": "5a876f9d96d92bdc139804f6d394846bbe24e7ea51044c787de38df3aeb67c9a",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "rtd-en",
+    "agency": "Regional Transportation District (Denver)",
+    "group": "repeated-indexed",
+    "place": "Denver RTD",
+    "url": "https://app.rtd-denver.com/route/T/schedule",
+    "expected": [
+      "28"
+    ],
+    "listed": [
+      "29"
+    ],
+    "sha256": "b2c74c84d959ec0355922d07f3a0653bbdcc5073f03ed0a94ce4e1de93101c9d",
+    "normalized": "a9d73c61a628487f0a20599f746676679ced4dd06db2bc67eee389b95f418ee7",
+    "review": [
+      "prior operator or possible affiliate",
+      "prior host",
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "rtd-zh",
+    "agency": "Regional Transportation District (Denver)",
+    "group": "repeated-indexed",
+    "place": "Denver RTD",
+    "url": "https://app.rtd-denver.com/zh/route/E/schedule?branch=E&direction=Northbound&serviceType=2",
+    "expected": [
+      "28"
+    ],
+    "listed": [
+      "29"
+    ],
+    "sha256": "63f728505f8a7895c2bf98627634c54d73a56210772751533b10ab53ff9c9173",
+    "normalized": "93506c47df7f664f7500c9da75f22c7be688c11fe2fd80db43245069c3a25bc8",
+    "review": [
+      "prior operator or possible affiliate",
+      "prior host",
+      "outside direct operator outages"
+    ]
+  }
+]
