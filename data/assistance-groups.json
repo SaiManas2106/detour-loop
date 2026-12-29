@@ -1,0 +1,383 @@
+[
+  {
+    "id": "hiyoshi",
+    "agency": "Yokohama City Transportation Bureau",
+    "station": "Hiyoshi",
+    "url": "https://www.city.yokohama.lg.jp/kotsu/sub/kouji/ev_esc.files/0196_20261207.pdf",
+    "section": "new",
+    "family": "hiyoshi",
+    "expected": [],
+    "affected": [
+      "1"
+    ],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "operator-outage",
+    "src": "direct",
+    "sha256": "8da608f2004572db0f150a61691e9f72a6e11930b9cf3e8d95626728917f6e41",
+    "normalized": "68f8f8324762f5bba598a9144e353b3d82e6f069384f7b9851ff06ac8ec4a830",
+    "review": []
+  },
+  {
+    "id": "turin",
+    "agency": "Gruppo Torinese Trasporti",
+    "station": "Turin Metro",
+    "url": "https://t.me/s/gttavvisi?before=10262",
+    "section": "new",
+    "family": "turin",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [
+      "lato via Cernaia"
+    ],
+    "staff": [],
+    "goods": [],
+    "group": "operator-outage",
+    "src": "direct",
+    "sha256": "a50a5042fc7a0d5ef8db82c74634debf7f50c4d6d8e274039a95621d375bcc35",
+    "normalized": "5832c593f68b2f53769f5d6ea2c99372dca221bc4edafa4e628be79e2d0487fa",
+    "review": []
+  },
+  {
+    "id": "kyoto",
+    "agency": "Kyoto Municipal Transportation Bureau",
+    "station": "Subway network",
+    "url": "https://www.city.kyoto.lg.jp/kotsu/page/0000218070.html",
+    "section": "new",
+    "family": "kyoto",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "operator-outage",
+    "src": "direct",
+    "sha256": "25886c04f02b0b817b9b7c434237127f87ed4bf2a08a9b62999ba1eee990bdb9",
+    "normalized": "df50ed53302f5f5e2060c87a52dead6de5666955095db2ac2268ea8e2dd3b9b8",
+    "review": []
+  },
+  {
+    "id": "staff-policy",
+    "agency": "Constitution High School",
+    "station": "Staff rule",
+    "url": "https://constitutionhs.philasd.org/wp-content/uploads/sites/252/2024/09/24_25-Constitution-High-School-Parent-Student-Handbook.pdf#page=19",
+    "section": "staff",
+    "family": "staff-policy",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "staff",
+    "src": "indexed",
+    "sha256": "25f5f22ca318464eb5127f0b0888855aab2e04755a54c6ed5a2624d1240b9aaa",
+    "normalized": "63185efb40c5ab3b82272a5f0b7a5aab9a035e9475a5b464db65b5d19b203226",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "hamamatsucho",
+    "agency": "Tokyo Metropolitan Industrial Trade Center",
+    "station": "Backstage",
+    "url": "https://www.sanbo.metro.tokyo.lg.jp/hamamatsucho/outline/",
+    "section": "freight",
+    "family": "hamamatsucho",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "group": "freight",
+    "src": "direct",
+    "sha256": "d37454e7e90a52c3dc75b2a0573e2007f76626fe65ca07c4ce7fcd4c157f0dc8",
+    "normalized": "78432c53469b80345c5e07ca74e5e6002ff9b84df6e9e4f931d757148b891341",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "hall",
+    "agency": "Hokutopia",
+    "station": "Loading area",
+    "url": "https://www.hokutopia.jp/usage-guidance/reservation",
+    "section": "freight",
+    "family": "hall",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [
+      "7",
+      "9",
+      "12"
+    ],
+    "group": "freight",
+    "src": "indexed",
+    "sha256": "22088d3b35cc94a2ebfaff2d2ef4780dd003d4aa35ca797df109e3d67749f143",
+    "normalized": "586fcbc5c9241b98ac3bd890c752972f789362536cc3bf4931637e0a126603b9",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "taichung",
+    "agency": "Taichung City Red Cross",
+    "station": "Building B",
+    "url": "https://webredcross.sino1.com.tw/UpLoad/114%E5%B9%B4EMT1%E7%B0%A1%E7%AB%A0_20250609151819.pdf#page=5",
+    "section": "visitor-guide",
+    "family": "taichung",
+    "expected": [
+      "7",
+      "8"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "transcribed",
+    "sha256": "83d7a3804fc5aec4973a9d26943d206b5339eb4ff2bbedd99721b1b679fc86de",
+    "normalized": "89b41489c1a49ebd8d746f21dead78225ef9d80c6b81397f3d6e68e16a238c8e",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "wanfang",
+    "agency": "Bread of Life Christian Church in Taipei",
+    "station": "Wan Fang Hospital",
+    "url": "https://int.bolcc.tw/MediaFiles/2023health/Wanfang/%E8%90%AC%E8%8A%B3%E9%86%AB%E9%99%A2112%E5%B9%B4%E5%8F%97%E6%AA%A2%E9%A0%88%E7%9F%A5.pdf#page=1",
+    "section": "visitor-guide",
+    "family": "wanfang",
+    "expected": [
+      "1",
+      "3"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "87a8e65d25610f893a80b66e4c2186a7e7a567e1dceea6550dbf7c4667d40324",
+    "normalized": "9dd0c7f02c2f0f865b429f668bbab21c51fe8eaadabc20836a5bf00c40cc1336",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "mackay",
+    "agency": "Mackay Memorial Hospital",
+    "station": "Medical center",
+    "url": "https://www.mmh.org.tw/departmain.php?depid=69",
+    "section": "visitor-guide",
+    "family": "mackay",
+    "expected": [
+      "22",
+      "23",
+      "24"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "indexed",
+    "sha256": "1eab60b8f1c99f7ee1ca6103bd58b87989bb98cd5f74f589c8551d8d88c9adda",
+    "normalized": "0e5b1731b85c704048304081aa2d3fdc7e5249dd7362b043eb2c41835805f3c0",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "sinchon",
+    "agency": "Hyundai Department Store",
+    "station": "Sinchon",
+    "url": "https://www.ehyundai.com/newCulture/CT/CT050100_M.do?branchCd=B00127000",
+    "section": "visitor-guide",
+    "family": "sinchon",
+    "expected": [
+      "5"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "indexed",
+    "sha256": "cdb8c540f5284c1d649aa41127a0fe01adeb173eae1d6a2d68d956863d7f95c3",
+    "normalized": "b2b324d14e9649d00bf22b21e76a213c25fa23935d64bedcc6b935fdf7ec74a4",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "garak",
+    "agency": "Superchart",
+    "station": "Garak Market",
+    "url": "https://superchart.com/en/%40restaurant-clock/garak-market-hoetjip-minnow-mulhoe-naraesusan/",
+    "section": "visitor-guide",
+    "family": "garak",
+    "expected": [
+      "1",
+      "2"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "indexed",
+    "sha256": "8729eb08eae3eff2d0fab1861b2d93b6e830167ccb20ed81cf0534dce5f42f85",
+    "normalized": "a4f2a4fc392f0fe1bc840242f5f0b8ca91606eced923c169896cac5a4c0d9a7c",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "manhattan",
+    "agency": "Lyons medical practice",
+    "station": "Manhattan office",
+    "url": "https://www.camillalyonsmd.com/directions.html",
+    "section": "visitor-guide",
+    "family": "manhattan",
+    "expected": [
+      "1",
+      "2"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "indexed",
+    "sha256": "901a71ffe5c0b04c6b70f45638a0452d4deae5f497d063d7a677db592a73c1eb",
+    "normalized": "bac843cd50a7a210e5cce248ef2ae447ab312aec2d51f17cf4da807bb0142e99",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "cambridge",
+    "agency": "University of Cambridge",
+    "station": "English Faculty Library",
+    "url": "https://libguides.cam.ac.uk/english/access",
+    "section": "location",
+    "family": "cambridge",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [
+      "main Faculty building"
+    ],
+    "staff": [],
+    "goods": [],
+    "group": "location",
+    "src": "indexed",
+    "sha256": "ae767eeb46cc75269f80b91f29eb22d67f37d40b319d5ed3473f67a32caccd7a",
+    "normalized": "4f28beab29eb2c81d5de12c415e187a00d206b3910a035a516ed3601ba9107ed",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "richmond",
+    "agency": "Museum of Richmond",
+    "station": "Museum access",
+    "url": "https://www.museumofrichmond.com/wp-content/uploads/Victorians-in-Richmond-Curriculum-Links.pdf#page=11",
+    "section": "location",
+    "family": "richmond",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [
+      "lobby"
+    ],
+    "staff": [],
+    "goods": [],
+    "group": "location",
+    "src": "direct",
+    "sha256": "4c4b29e79d5f1df05fe8a6e12c36cd67cf8f751feae8ca95c8cb90777ef7063e",
+    "normalized": "2bca0e774a339b3b3b8b45054a6222a59a91a9d5868aa9c0cd7772134b3d6e95",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "sanchong",
+    "agency": "New Taipei Municipal San-Chung High School",
+    "station": "Access card",
+    "url": "https://www3.schs.ntpc.edu.tw/var/file/0/1000/attach/12/pta_826_9159262_80640.pdf#page=1",
+    "section": "access",
+    "family": "sanchong",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "access",
+    "src": "direct",
+    "sha256": "8fdf9f4f85e4d1ed94cbfe881a352144f6ce82bdd181cdee32df2cc51dc9448e",
+    "normalized": "7886187dbc471ebfe6b73041685c1f72a846e2e64916b234d49880269d3083e7",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "escort",
+    "agency": "Taipei Veterans General Hospital",
+    "station": "Escort management",
+    "url": "https://wd.vghtpe.gov.tw/PAOffice/files/%E5%A4%A7%E4%BA%8B%E8%A8%98/%E8%87%BA%E5%8C%97%E6%A6%AE%E6%B0%91%E7%B8%BD%E9%86%AB%E9%99%A2106%E5%B9%B49%E6%9C%88%E4%BB%BD%E5%A4%A7%E4%BA%8B%E8%A8%98.pdf#page=32",
+    "section": "access",
+    "family": "escort",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "access",
+    "src": "direct",
+    "sha256": "3a5fc9a3e13d84345820651cf9f2c5053015c567c59b6015504e7d0829bc868e",
+    "normalized": "ff16f3b5131028daf4fac45d561a819e1dc6fbe8e072938c215e580be9b7353b",
+    "review": [
+      "outside direct operator outages"
+    ]
+  }
+]
