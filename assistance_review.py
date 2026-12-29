@@ -228,10 +228,14 @@ def predict_context(text, weights):
     return predict_scoped(text, weights, contextual=True)
 
 
-def predict(text, weights):
+def predict_groups(text, weights):
     result = predict_context(text, weights)
     instruction_groups.apply(text, result, base.record_affected)
     return result
+
+
+def predict(text, weights):
+    return predict_groups(text, weights)
 
 
 def changed_support(text,draft,source,target):

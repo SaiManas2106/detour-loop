@@ -8,7 +8,7 @@ sys.path.insert(0, str(ROOT))
 
 from tools.contexts_check import check, audit, reader, transfer
 
-VERSIONS = (("before", reader.predict_context), ("current", reader.predict))
+VERSIONS = (("before", reader.predict_context), ("current", reader.predict_groups))
 
 
 def full_round(rows, results, folder):
