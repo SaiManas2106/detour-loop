@@ -1,0 +1,161 @@
+{
+  "features": [
+    "access",
+    "action",
+    "crew",
+    "escort",
+    "fault",
+    "freight",
+    "gate",
+    "inventory",
+    "prohibition",
+    "request",
+    "return",
+    "substitute",
+    "uncertain"
+  ],
+  "roles": [
+    "other",
+    "ride",
+    "closed",
+    "goods",
+    "staff"
+  ],
+  "tree": {
+    "cue": "freight",
+    "yes": {
+      "counts": {
+        "goods": 44
+      }
+    },
+    "no": {
+      "cue": "fault",
+      "yes": {
+        "cue": "return",
+        "yes": {
+          "counts": {
+            "other": 4
+          }
+        },
+        "no": {
+          "cue": "uncertain",
+          "yes": {
+            "counts": {
+              "other": 4
+            }
+          },
+          "no": {
+            "counts": {
+              "closed": 48
+            }
+          }
+        }
+      },
+      "no": {
+        "cue": "crew",
+        "yes": {
+          "cue": "escort",
+          "yes": {
+            "counts": {
+              "ride": 12
+            }
+          },
+          "no": {
+            "counts": {
+              "staff": 44
+            }
+          }
+        },
+        "no": {
+          "cue": "action",
+          "yes": {
+            "cue": "prohibition",
+            "yes": {
+              "counts": {
+                "other": 18
+              }
+            },
+            "no": {
+              "cue": "uncertain",
+              "yes": {
+                "counts": {
+                  "other": 5
+                }
+              },
+              "no": {
+                "cue": "return",
+                "yes": {
+                  "counts": {
+                    "other": 2
+                  }
+                },
+                "no": {
+                  "counts": {
+                    "ride": 58
+                  }
+                }
+              }
+            }
+          },
+          "no": {
+            "cue": "substitute",
+            "yes": {
+              "cue": "uncertain",
+              "yes": {
+                "counts": {
+                  "other": 3
+                }
+              },
+              "no": {
+                "counts": {
+                  "ride": 10
+                }
+              }
+            },
+            "no": {
+              "counts": {
+                "other": 40
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "vector": {
+    "tree": {
+      "n": 292,
+      "errors": 4,
+      "correct_ride": 76,
+      "extra_ride": 0,
+      "staff_to_ride": 0,
+      "missed_ride": 4
+    },
+    "rules": {
+      "n": 292,
+      "errors": 0,
+      "correct_ride": 80,
+      "extra_ride": 0,
+      "staff_to_ride": 0,
+      "missed_ride": 0
+    }
+  },
+  "family_and_vector": {
+    "tree": {
+      "n": 292,
+      "errors": 75,
+      "correct_ride": 47,
+      "extra_ride": 0,
+      "staff_to_ride": 0,
+      "missed_ride": 33
+    },
+    "rules": {
+      "n": 292,
+      "errors": 0,
+      "correct_ride": 80,
+      "extra_ride": 0,
+      "staff_to_ride": 0,
+      "missed_ride": 0
+    }
+  }
+}

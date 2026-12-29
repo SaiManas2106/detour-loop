@@ -189,6 +189,7 @@ def main():
         ("role follow-up", [*PYTHON, "tools/roles_check.py", "--fresh"]),
         ("clause training", [*PYTHON, "tools/train_clauses.py"]),
         ("clause input overlap", [*PYTHON, "tools/clause_novelty.py"]),
+        ("audience models", [*PYTHON, "tools/train_audience.py"]),
         ("clause transfer", [*PYTHON, "tools/clause_check.py"]),
         ("clause follow-up", [*PYTHON, "tools/clause_check.py", "--fresh"]),
         ("reuse decisions", [*PYTHON, "tools/carryover.py"]),

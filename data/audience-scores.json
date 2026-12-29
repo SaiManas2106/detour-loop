@@ -1,0 +1,38 @@
+{
+  "vector": {
+    "previous": {
+      "n": 292,
+      "errors": 4,
+      "correct_ride": 76,
+      "extra_ride": 0,
+      "staff_to_ride": 0,
+      "missed_ride": 4
+    },
+    "guarded": {
+      "n": 292,
+      "errors": 0,
+      "correct_ride": 80,
+      "extra_ride": 0,
+      "staff_to_ride": 0,
+      "missed_ride": 0
+    }
+  },
+  "family_and_vector": {
+    "previous": {
+      "n": 292,
+      "errors": 63,
+      "correct_ride": 55,
+      "extra_ride": 14,
+      "staff_to_ride": 14,
+      "missed_ride": 25
+    },
+    "guarded": {
+      "n": 292,
+      "errors": 30,
+      "correct_ride": 59,
+      "extra_ride": 0,
+      "staff_to_ride": 0,
+      "missed_ride": 21
+    }
+  }
+}
