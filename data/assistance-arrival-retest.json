@@ -1,0 +1,1139 @@
+{
+  "before": [
+    {
+      "id": "newport",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "centrale",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "montreal",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "classroom",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "1"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "osakaw",
+      "recommendations": {},
+      "affected": [
+        {
+          "id": "1",
+          "span": [
+            41,
+            42
+          ]
+        }
+      ],
+      "proposals": [
+        "1"
+      ],
+      "warned": [
+        "1"
+      ],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "kurobe",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "13"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "maryland",
+      "recommendations": {
+        "2": [
+          24,
+          25
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "2"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "bartlett",
+      "recommendations": {
+        "1": [
+          119,
+          120
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "1"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "therapy",
+      "recommendations": {
+        "2": [
+          41,
+          42
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "2"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "asia",
+      "recommendations": {
+        "2": [
+          108,
+          109
+        ],
+        "7": [
+          43,
+          44
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "2",
+        "7"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "arts",
+      "recommendations": {
+        "4": [
+          171,
+          172
+        ],
+        "5": [
+          174,
+          175
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "4",
+        "5"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": true,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": [
+        {
+          "id": "4",
+          "span": [
+            24,
+            25
+          ]
+        },
+        {
+          "id": "5",
+          "span": [
+            27,
+            28
+          ]
+        }
+      ]
+    },
+    {
+      "id": "studio",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "7",
+        "8"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "wedding",
+      "recommendations": {
+        "22": [
+          16,
+          18
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "20",
+        "21",
+        "22"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "suwon",
+      "recommendations": {
+        "1": [
+          38,
+          39
+        ],
+        "2": [
+          40,
+          41
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "1",
+        "2"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "maon",
+      "recommendations": {
+        "5": [
+          44,
+          45
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "5"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "ori",
+      "recommendations": {
+        "5": [
+          23,
+          24
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "5"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "visit",
+      "recommendations": {
+        "4": [
+          28,
+          29
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "4"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "shindorim",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "uta",
+      "recommendations": {
+        "1": [
+          23,
+          24
+        ],
+        "2": [
+          26,
+          27
+        ]
+      },
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "tsubasa",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [
+        {
+          "id": "1",
+          "span": [
+            41,
+            42
+          ]
+        }
+      ],
+      "staff": []
+    },
+    {
+      "id": "tokyotoc",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "sunsky",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [
+        {
+          "id": "4",
+          "span": [
+            19,
+            20
+          ]
+        }
+      ],
+      "staff": []
+    },
+    {
+      "id": "hibiya",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [
+        {
+          "id": "K1",
+          "span": [
+            64,
+            66
+          ]
+        }
+      ],
+      "staff": []
+    },
+    {
+      "id": "kent",
+      "recommendations": {
+        "2": [
+          115,
+          116
+        ]
+      },
+      "affected": [
+        {
+          "id": "1",
+          "span": [
+            33,
+            34
+          ]
+        }
+      ],
+      "proposals": [
+        "1",
+        "2"
+      ],
+      "warned": [
+        "1"
+      ],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "paley",
+      "recommendations": {
+        "3": [
+          80,
+          81
+        ],
+        "4": [
+          87,
+          88
+        ]
+      },
+      "affected": [
+        {
+          "id": "2",
+          "span": [
+            29,
+            30
+          ]
+        }
+      ],
+      "proposals": [
+        "2",
+        "3",
+        "4"
+      ],
+      "warned": [
+        "2"
+      ],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    }
+  ],
+  "current": [
+    {
+      "id": "newport",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [
+        [
+          45,
+          378
+        ]
+      ],
+      "held": true,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "centrale",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": true,
+      "available": [],
+      "locations": [
+        {
+          "span": [
+            324,
+            347
+          ],
+          "digest": "75569a451d615396e3449a8a9dfe49f8f6860be1cd9f9d3f6a7fd810aa6fbd17"
+        }
+      ],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "montreal",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [
+        [
+          0,
+          77
+        ]
+      ],
+      "held": true,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "classroom",
+      "recommendations": {},
+      "affected": [
+        {
+          "id": "1",
+          "span": [
+            34,
+            35
+          ]
+        }
+      ],
+      "proposals": [
+        "1"
+      ],
+      "warned": [
+        "1"
+      ],
+      "conditions": [],
+      "held": true,
+      "available": [
+        {
+          "id": "2",
+          "span": [
+            149,
+            150
+          ]
+        }
+      ],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "osakaw",
+      "recommendations": {},
+      "affected": [
+        {
+          "id": "1",
+          "span": [
+            41,
+            42
+          ]
+        }
+      ],
+      "proposals": [
+        "1"
+      ],
+      "warned": [
+        "1"
+      ],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "kurobe",
+      "recommendations": {},
+      "affected": [
+        {
+          "id": "13",
+          "span": [
+            10,
+            12
+          ]
+        }
+      ],
+      "proposals": [
+        "13"
+      ],
+      "warned": [
+        "13"
+      ],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "maryland",
+      "recommendations": {
+        "2": [
+          24,
+          25
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "2"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "bartlett",
+      "recommendations": {
+        "1": [
+          119,
+          120
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "1"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "therapy",
+      "recommendations": {
+        "2": [
+          41,
+          42
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "2"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "asia",
+      "recommendations": {
+        "2": [
+          108,
+          109
+        ],
+        "7": [
+          43,
+          44
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "2",
+        "7"
+      ],
+      "warned": [],
+      "conditions": [
+        [
+          0,
+          81
+        ],
+        [
+          82,
+          132
+        ]
+      ],
+      "held": true,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "arts",
+      "recommendations": {
+        "4": [
+          171,
+          172
+        ],
+        "5": [
+          174,
+          175
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "4",
+        "5"
+      ],
+      "warned": [],
+      "conditions": [
+        [
+          0,
+          17
+        ],
+        [
+          136,
+          188
+        ]
+      ],
+      "held": true,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "studio",
+      "recommendations": {
+        "7": [
+          15,
+          16
+        ],
+        "8": [
+          19,
+          20
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "7",
+        "8"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "wedding",
+      "recommendations": {
+        "20": [
+          6,
+          8
+        ],
+        "21": [
+          11,
+          13
+        ],
+        "22": [
+          16,
+          18
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "20",
+        "21",
+        "22"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "suwon",
+      "recommendations": {
+        "1": [
+          38,
+          39
+        ],
+        "2": [
+          40,
+          41
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "1",
+        "2"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "maon",
+      "recommendations": {
+        "5": [
+          44,
+          45
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "5"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "ori",
+      "recommendations": {
+        "5": [
+          23,
+          24
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "5"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "visit",
+      "recommendations": {
+        "4": [
+          28,
+          29
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "4"
+      ],
+      "warned": [],
+      "conditions": [
+        [
+          0,
+          45
+        ]
+      ],
+      "held": true,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "shindorim",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "uta",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "tsubasa",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [
+        [
+          0,
+          54
+        ]
+      ],
+      "held": true,
+      "available": [],
+      "locations": [],
+      "goods": [
+        {
+          "id": "1",
+          "span": [
+            41,
+            42
+          ]
+        }
+      ],
+      "staff": []
+    },
+    {
+      "id": "tokyotoc",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "sunsky",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [
+        {
+          "id": "4",
+          "span": [
+            19,
+            20
+          ]
+        }
+      ],
+      "staff": []
+    },
+    {
+      "id": "hibiya",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [
+        {
+          "id": "K1",
+          "span": [
+            64,
+            66
+          ]
+        }
+      ],
+      "staff": [
+        {
+          "id": "K2",
+          "span": [
+            16,
+            18
+          ]
+        }
+      ]
+    },
+    {
+      "id": "kent",
+      "recommendations": {
+        "2": [
+          115,
+          116
+        ]
+      },
+      "affected": [
+        {
+          "id": "1",
+          "span": [
+            33,
+            34
+          ]
+        }
+      ],
+      "proposals": [
+        "1",
+        "2"
+      ],
+      "warned": [
+        "1"
+      ],
+      "conditions": [
+        [
+          95,
+          197
+        ]
+      ],
+      "held": true,
+      "available": [],
+      "locations": [
+        {
+          "span": [
+            132,
+            162
+          ],
+          "digest": "1831281e3f3df8a60ef4b7cd19975bb075f957c4f814ae3a389d2f5461a88cde"
+        }
+      ],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "paley",
+      "recommendations": {
+        "3": [
+          80,
+          81
+        ],
+        "4": [
+          87,
+          88
+        ]
+      },
+      "affected": [
+        {
+          "id": "2",
+          "span": [
+            29,
+            30
+          ]
+        }
+      ],
+      "proposals": [
+        "2",
+        "3",
+        "4"
+      ],
+      "warned": [
+        "2"
+      ],
+      "conditions": [
+        [
+          47,
+          89
+        ]
+      ],
+      "held": true,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    }
+  ]
+}

@@ -17,6 +17,7 @@ import lift_roles
 import clause_reader
 import handoff_reader
 import audience_role
+import approach_reader
 import prose_review as base
 from status_board import outage_ids
 
@@ -265,7 +266,9 @@ def predict_handoff(text, weights, *, choose=audience_role.select):
 
 
 def predict(text, weights, *, choose=audience_role.select):
-    return predict_handoff(text, weights, choose=choose)
+    result = predict_handoff(text, weights, choose=choose)
+    approach_reader.apply(text, result, base.record_affected)
+    return result
 
 
 def changed_support(text,draft,source,target):
@@ -331,5 +334,13 @@ def compare_draft(text,draft,source,target):
         outcome["places"] = dict(source=left, draft=right, omitted=omitted)
         if outcome["status"] not in ("hold", "changed"):
             outcome["status"] = "changed" if left and right and left != right else "manual"
+    approaches = approach_reader.compare(source, target)
+    if approaches:
+        outcome["approaches"] = approaches
+        outcome["hold"] = True
+        if approaches["status"] in ("missing", "changed") and outcome["status"] != "hold":
+            outcome["status"] = "changed"
+        elif outcome["status"] == "same" and approaches["status"] == "uncertain":
+            outcome["status"] = "manual"
     outcome["movement_review"]=manual
     return outcome

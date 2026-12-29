@@ -127,7 +127,7 @@ def inspect(text, draft=None, lift_ids=None):
                 marks.append(mark)
     return dict(marks=sorted(marks, key=lambda x: x["span"]), work_windows=periods,
                 qualified=data.get("qualified", []), status_limits=data.get("status_limits", []),
-                availability=data.get("availability", []), access_points=points,
+                availability=data.get("availability", []), access_points=points, approaches=data.get("approaches", []),
                 movements=movements, steps=data["steps"], prose=prose,
                 support=sorted(data["support"]),missing_support=missing_support,changed_support=changed_support,
                 affected=sorted({m["id"] for m in data["affected"]}),
