@@ -1,0 +1,179 @@
+[
+  {
+    "id": "cal-3",
+    "group": "development",
+    "draft_sha256": "2d59130994056776bd66efa1751213b953e63e1a680c72b6ceb76956f5bd886a",
+    "before": {
+      "copy": {
+        "status": "same",
+        "source": [
+          "1",
+          "2"
+        ],
+        "draft": [
+          "1",
+          "2"
+        ],
+        "omitted": []
+      },
+      "cut": {
+        "status": "manual",
+        "source": [
+          "1",
+          "2"
+        ],
+        "draft": [
+          "1",
+          "2"
+        ],
+        "omitted": []
+      }
+    },
+    "current": {
+      "copy": {
+        "status": "same",
+        "source": [
+          "1",
+          "2"
+        ],
+        "draft": [
+          "1",
+          "2"
+        ],
+        "omitted": []
+      },
+      "cut": {
+        "status": "manual",
+        "source": [
+          "1",
+          "2"
+        ],
+        "draft": [
+          "1",
+          "2"
+        ],
+        "omitted": [
+          "1",
+          "2"
+        ]
+      }
+    }
+  },
+  {
+    "id": "southern",
+    "group": "follow-up",
+    "draft_sha256": "ef93f0715c4c9888bba4742f1b2263fa3aabbd168a3fa6a736c4999c954540d8",
+    "before": {
+      "copy": {
+        "status": "manual",
+        "source": [],
+        "draft": [],
+        "omitted": []
+      },
+      "cut": {
+        "status": "manual",
+        "source": [],
+        "draft": [],
+        "omitted": []
+      }
+    },
+    "current": {
+      "copy": {
+        "status": "manual",
+        "source": [],
+        "draft": [],
+        "omitted": []
+      },
+      "cut": {
+        "status": "manual",
+        "source": [],
+        "draft": [],
+        "omitted": []
+      }
+    }
+  },
+  {
+    "id": "pima",
+    "group": "follow-up",
+    "draft_sha256": "19369cb16c622addf787ce1043b19d412c8207ee8ed73b9df95b477bd8066f30",
+    "before": {
+      "copy": {
+        "status": "same",
+        "source": [
+          "2"
+        ],
+        "draft": [
+          "2"
+        ],
+        "omitted": []
+      },
+      "cut": {
+        "status": "same",
+        "source": [
+          "2"
+        ],
+        "draft": [
+          "2"
+        ],
+        "omitted": []
+      }
+    },
+    "current": {
+      "copy": {
+        "status": "same",
+        "source": [
+          "2"
+        ],
+        "draft": [
+          "2"
+        ],
+        "omitted": []
+      },
+      "cut": {
+        "status": "manual",
+        "source": [
+          "2"
+        ],
+        "draft": [
+          "2"
+        ],
+        "omitted": [
+          "2"
+        ]
+      }
+    }
+  },
+  {
+    "id": "asakura",
+    "group": "follow-up",
+    "draft_sha256": "8a0c449e884facb64235086474f09f1ab53204a4f1ae104dae41c963fa9aaf56",
+    "before": {
+      "copy": {
+        "status": "manual",
+        "source": [],
+        "draft": [],
+        "omitted": []
+      },
+      "cut": {
+        "status": "manual",
+        "source": [],
+        "draft": [],
+        "omitted": []
+      }
+    },
+    "current": {
+      "copy": {
+        "status": "manual",
+        "source": [],
+        "draft": [],
+        "omitted": []
+      },
+      "cut": {
+        "status": "manual",
+        "source": [],
+        "draft": [],
+        "omitted": []
+      }
+    }
+  }
+]

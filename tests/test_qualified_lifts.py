@@ -1,8 +1,10 @@
 import unittest
+from copy import deepcopy
 
 import assistance_review as reader
 import notice_demo
 from tools import qualifier_check as bench
+from tools import omission_check
 
 
 class Qualifications(unittest.TestCase):
@@ -153,3 +155,21 @@ class Qualifications(unittest.TestCase):
             stats = bench.regional.measure(fresh)
             self.assertIsNone(stats["precision"])
             self.assertIsNone(stats["recall"])
+
+    def test_exact_copies_and_omissions_are_separate(self):
+        cases = bench.audit.read("assistance-omissions")
+        counts = omission_check.verify(cases)
+        self.assertEqual(dict(sources=3, caught=1, false_alarm=0), counts["follow-up", "current"])
+        self.assertEqual(0, counts["follow-up", "before"]["caught"])
+        self.assertEqual(dict(sources=1, caught=1, false_alarm=0), counts["development", "current"])
+        broken = deepcopy(cases)
+        broken[0]["current"]["cut"]["omitted"] = ["999"]
+        with self.assertRaises(ValueError):
+            omission_check.verify(broken)
+        with self.assertRaises(ValueError):
+            omission_check.verify(cases[1:])
+
+    def test_familiar_boston_source_links_are_preserved(self):
+        for result in omission_check.boston().values():
+            self.assertEqual((132, 188, 132, 0, 0, 0), tuple(result[k] for k in (
+                "n", "correct", "warnings", "extra", "missed", "control_warnings")))
