@@ -220,6 +220,23 @@ const assert=require('node:assert/strict');
      await p.waitForSelector('#liftFinding');
      assert.match(await p.innerText('#liftFinding'),/goods.*Hold/);
    }
+   await p.selectOption('#noticeChoice','16');
+   assert.match(await p.innerText('#stepFinding'),/Check lift step 2/);
+   assert.equal(await p.locator('#stepFinding .atChange').count(),2);
+   assert.equal(await p.locator('#noticeResult .suggested').count(),0);
+   await p.locator('#noticeCheck').screenshot({path:path.join(dir,'steps-'+surface+'-'+p.viewportSize().width+'.png')});
+   await p.selectOption('#draftVariant','1');
+   assert.match(await p.innerText('#stepFinding'),/Check lift step 3/);
+   await p.selectOption('#draftVariant','2');
+   assert.match(await p.innerText('#stepFinding'),/platform references changed[\s\S]*6\/7.*3\/4/);
+   await p.selectOption('#draftVariant','3');
+   assert.match(await p.innerText('#stepFinding'),/steps match[\s\S]*Hold for review/);
+   if(!p.url().startsWith('file:')){
+     await p.fill('#noticeDraft','Do not take the lift down.');
+     await p.locator('#noticeRead').click();
+     await p.waitForSelector('#stepFinding');
+     assert.match(await p.innerText('#stepFinding'),/manually/);
+   }
    await p.selectOption('#noticeChoice','12');
    assert.equal(await p.locator('#noticeResult mark.affected').innerText(),'３');
    assert.equal(await p.locator('#noticeResult .suggested').innerText(),'７');

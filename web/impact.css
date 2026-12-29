@@ -198,6 +198,11 @@
 #draftPreview{white-space:pre-wrap;overflow-wrap:anywhere}
 .pathDiff{background:white;border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
 .pathDiff h3,.pathDiff p{margin:0 0 8px}
+.stepStrip{display:grid;grid-template-columns:52px 1fr;gap:8px;align-items:center;font-size:14px;margin:9px 0}
+.stepStrip>div{display:flex;flex-wrap:wrap;gap:5px}
+.stepStrip span{color:#145c58;background:#e4f3f0;padding:5px;border-radius:6px;min-width:60px;font-weight:650;text-align:center}
+.stepStrip span.atChange{color:#8f3411;background:#fff0d9;box-shadow:inset 0 0 0 1px #bb592c}
+@media(max-width:480px){.stepStrip{display:block}.stepStrip>div{margin-top:5px}}
 .pathDiff p{line-height:1.55;font-size:14px}
 .pathDiff table{width:100%;table-layout:fixed;margin:14px 0;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
 .pathDiff caption{text-align:left;font-weight:650;margin-bottom:6px}

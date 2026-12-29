@@ -147,6 +147,7 @@ def main():
         ("updated recommendations", [*PYTHON, "tools/update_readings.py"]),
         ("boundary timing", [*PYTHON, "tools/revision_audit.py"]),
         ("editor prompts", [*PYTHON, "tools/attention.py"]),
+        ("unnumbered lift steps", [*PYTHON, "tools/steps_audit.py"]),
         ("hourly workload", [*PYTHON, "tools/workload.py"]),
         ("draft workload", [*PYTHON, "tools/impact.py"]),
         ("replay", [*PYTHON, "tools/replay.py"]),

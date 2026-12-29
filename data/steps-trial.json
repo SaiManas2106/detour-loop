@@ -1,0 +1,504 @@
+[
+  {
+    "journey": 1,
+    "edit": "original",
+    "step": null,
+    "source_ids": [],
+    "draft_ids": [],
+    "result": {
+      "hold": true,
+      "status": "same",
+      "first": null,
+      "source": [
+        "down",
+        "up",
+        "down"
+      ],
+      "draft": [
+        "down",
+        "up",
+        "down"
+      ],
+      "source_platforms": [
+        "2/3",
+        "2/3"
+      ],
+      "draft_platforms": [
+        "2/3",
+        "2/3"
+      ]
+    }
+  },
+  {
+    "journey": 1,
+    "edit": "spacing",
+    "step": null,
+    "source_ids": [],
+    "draft_ids": [],
+    "result": {
+      "hold": true,
+      "status": "same",
+      "first": null,
+      "source": [
+        "down",
+        "up",
+        "down"
+      ],
+      "draft": [
+        "down",
+        "up",
+        "down"
+      ],
+      "source_platforms": [
+        "2/3",
+        "2/3"
+      ],
+      "draft_platforms": [
+        "2/3",
+        "2/3"
+      ]
+    }
+  },
+  {
+    "journey": 1,
+    "edit": "reverse",
+    "step": 1,
+    "source_ids": [],
+    "draft_ids": [],
+    "result": {
+      "hold": true,
+      "status": "different",
+      "first": 1,
+      "source": [
+        "down",
+        "up",
+        "down"
+      ],
+      "draft": [
+        "up",
+        "up",
+        "down"
+      ],
+      "source_platforms": [
+        "2/3",
+        "2/3"
+      ],
+      "draft_platforms": [
+        "2/3",
+        "2/3"
+      ]
+    }
+  },
+  {
+    "journey": 1,
+    "edit": "omit",
+    "step": 1,
+    "source_ids": [],
+    "draft_ids": [],
+    "result": {
+      "hold": true,
+      "status": "different",
+      "first": 1,
+      "source": [
+        "down",
+        "up",
+        "down"
+      ],
+      "draft": [
+        "up",
+        "down"
+      ],
+      "source_platforms": [
+        "2/3",
+        "2/3"
+      ],
+      "draft_platforms": [
+        "2/3",
+        "2/3"
+      ]
+    }
+  },
+  {
+    "journey": 1,
+    "edit": "reverse",
+    "step": 2,
+    "source_ids": [],
+    "draft_ids": [],
+    "result": {
+      "hold": true,
+      "status": "different",
+      "first": 2,
+      "source": [
+        "down",
+        "up",
+        "down"
+      ],
+      "draft": [
+        "down",
+        "down",
+        "down"
+      ],
+      "source_platforms": [
+        "2/3",
+        "2/3"
+      ],
+      "draft_platforms": [
+        "2/3",
+        "2/3"
+      ]
+    }
+  },
+  {
+    "journey": 1,
+    "edit": "omit",
+    "step": 2,
+    "source_ids": [],
+    "draft_ids": [],
+    "result": {
+      "hold": true,
+      "status": "different",
+      "first": 2,
+      "source": [
+        "down",
+        "up",
+        "down"
+      ],
+      "draft": [
+        "down",
+        "down"
+      ],
+      "source_platforms": [
+        "2/3",
+        "2/3"
+      ],
+      "draft_platforms": [
+        "2/3"
+      ]
+    }
+  },
+  {
+    "journey": 1,
+    "edit": "reverse",
+    "step": 3,
+    "source_ids": [],
+    "draft_ids": [],
+    "result": {
+      "hold": true,
+      "status": "different",
+      "first": 3,
+      "source": [
+        "down",
+        "up",
+        "down"
+      ],
+      "draft": [
+        "down",
+        "up",
+        "up"
+      ],
+      "source_platforms": [
+        "2/3",
+        "2/3"
+      ],
+      "draft_platforms": [
+        "2/3",
+        "2/3"
+      ]
+    }
+  },
+  {
+    "journey": 1,
+    "edit": "omit",
+    "step": 3,
+    "source_ids": [],
+    "draft_ids": [],
+    "result": {
+      "hold": true,
+      "status": "different",
+      "first": 3,
+      "source": [
+        "down",
+        "up",
+        "down"
+      ],
+      "draft": [
+        "down",
+        "up"
+      ],
+      "source_platforms": [
+        "2/3",
+        "2/3"
+      ],
+      "draft_platforms": [
+        "2/3"
+      ]
+    }
+  },
+  {
+    "journey": 2,
+    "edit": "original",
+    "step": null,
+    "source_ids": [],
+    "draft_ids": [],
+    "result": {
+      "hold": true,
+      "status": "same",
+      "first": null,
+      "source": [
+        "up",
+        "down",
+        "up"
+      ],
+      "draft": [
+        "up",
+        "down",
+        "up"
+      ],
+      "source_platforms": [
+        "1",
+        "2/3",
+        "2/3",
+        "1"
+      ],
+      "draft_platforms": [
+        "1",
+        "2/3",
+        "2/3",
+        "1"
+      ]
+    }
+  },
+  {
+    "journey": 2,
+    "edit": "spacing",
+    "step": null,
+    "source_ids": [],
+    "draft_ids": [],
+    "result": {
+      "hold": true,
+      "status": "same",
+      "first": null,
+      "source": [
+        "up",
+        "down",
+        "up"
+      ],
+      "draft": [
+        "up",
+        "down",
+        "up"
+      ],
+      "source_platforms": [
+        "1",
+        "2/3",
+        "2/3",
+        "1"
+      ],
+      "draft_platforms": [
+        "1",
+        "2/3",
+        "2/3",
+        "1"
+      ]
+    }
+  },
+  {
+    "journey": 2,
+    "edit": "reverse",
+    "step": 1,
+    "source_ids": [],
+    "draft_ids": [],
+    "result": {
+      "hold": true,
+      "status": "different",
+      "first": 1,
+      "source": [
+        "up",
+        "down",
+        "up"
+      ],
+      "draft": [
+        "down",
+        "down",
+        "up"
+      ],
+      "source_platforms": [
+        "1",
+        "2/3",
+        "2/3",
+        "1"
+      ],
+      "draft_platforms": [
+        "1",
+        "2/3",
+        "2/3",
+        "1"
+      ]
+    }
+  },
+  {
+    "journey": 2,
+    "edit": "omit",
+    "step": 1,
+    "source_ids": [],
+    "draft_ids": [],
+    "result": {
+      "hold": true,
+      "status": "different",
+      "first": 1,
+      "source": [
+        "up",
+        "down",
+        "up"
+      ],
+      "draft": [
+        "down",
+        "up"
+      ],
+      "source_platforms": [
+        "1",
+        "2/3",
+        "2/3",
+        "1"
+      ],
+      "draft_platforms": [
+        "1",
+        "2/3",
+        "1"
+      ]
+    }
+  },
+  {
+    "journey": 2,
+    "edit": "reverse",
+    "step": 2,
+    "source_ids": [],
+    "draft_ids": [],
+    "result": {
+      "hold": true,
+      "status": "different",
+      "first": 2,
+      "source": [
+        "up",
+        "down",
+        "up"
+      ],
+      "draft": [
+        "up",
+        "up",
+        "up"
+      ],
+      "source_platforms": [
+        "1",
+        "2/3",
+        "2/3",
+        "1"
+      ],
+      "draft_platforms": [
+        "1",
+        "2/3",
+        "2/3",
+        "1"
+      ]
+    }
+  },
+  {
+    "journey": 2,
+    "edit": "omit",
+    "step": 2,
+    "source_ids": [],
+    "draft_ids": [],
+    "result": {
+      "hold": true,
+      "status": "different",
+      "first": 2,
+      "source": [
+        "up",
+        "down",
+        "up"
+      ],
+      "draft": [
+        "up",
+        "up"
+      ],
+      "source_platforms": [
+        "1",
+        "2/3",
+        "2/3",
+        "1"
+      ],
+      "draft_platforms": [
+        "1",
+        "2/3",
+        "2/3",
+        "1"
+      ]
+    }
+  },
+  {
+    "journey": 2,
+    "edit": "reverse",
+    "step": 3,
+    "source_ids": [],
+    "draft_ids": [],
+    "result": {
+      "hold": true,
+      "status": "different",
+      "first": 3,
+      "source": [
+        "up",
+        "down",
+        "up"
+      ],
+      "draft": [
+        "up",
+        "down",
+        "down"
+      ],
+      "source_platforms": [
+        "1",
+        "2/3",
+        "2/3",
+        "1"
+      ],
+      "draft_platforms": [
+        "1",
+        "2/3",
+        "2/3",
+        "1"
+      ]
+    }
+  },
+  {
+    "journey": 2,
+    "edit": "omit",
+    "step": 3,
+    "source_ids": [],
+    "draft_ids": [],
+    "result": {
+      "hold": true,
+      "status": "different",
+      "first": 3,
+      "source": [
+        "up",
+        "down",
+        "up"
+      ],
+      "draft": [
+        "up",
+        "down"
+      ],
+      "source_platforms": [
+        "1",
+        "2/3",
+        "2/3",
+        "1"
+      ],
+      "draft_platforms": [
+        "1",
+        "2/3",
+        "2/3"
+      ]
+    }
+  }
+]

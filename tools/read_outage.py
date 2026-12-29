@@ -97,6 +97,9 @@ def read(text, method):
         if result["paths"] or result["condition_spans"]:
             report["review"]="Hold for verification. Keep each direction separate and check the access conditions."
         report["goods"]=result["goods"]
+        report["steps"]=result["steps"]
+        if result["steps"]:
+            report["review"]="Check each lift movement in one direction at a time. Platform references cannot identify a lift."
         if result["goods"]:
             report["review"]="Keep goods instructions separate. Verify passenger wording against the source."
         report["maintenance"]=result["maintenance"]

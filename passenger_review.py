@@ -3,6 +3,8 @@ import re
 import unicodedata
 
 import access_reader as base
+import lift_steps
+import location_reader
 
 load=base.load
 parse_ids=base.parse_ids
@@ -34,6 +36,27 @@ def goods_instruction(text,mention):
     return bool(BEFORE.search(prefix) or AFTER.match(text[b:b+140]))
 
 
+def nearby_exits(text,source):
+    """Keep exits beside recommended, numbered lifts even without a location fallback."""
+    seen={tuple(p["span"]) for p in source["places"]}
+    for key in source["model"]:
+        a,b=source["evidence"][key]
+        left=re.split(r"[.;!?\n]",text[max(0,a-160):a])[-1]
+        right=re.split(r"[.;!?\n]",text[b:b+160],maxsplit=1)[0]
+        if not ACTION.search(left) or location_reader.EN_VETO.search(left+right):
+            continue
+        # A nearby exit is a place only. Ignore ranges, mixed actions, and
+        # partial matches such as 'exit 3-4' or 'exit 2 in an emergency'.
+        if not re.fullmatch(r"\s+(?:at|near|beside|next to)\s+exits?\s+\d{1,3}[a-z]?"
+                            r"(?:\s*(?:/|,|and|or)\s*\d{1,3}[a-z]?){0,6}\s*",right,re.I):
+            continue
+        for item in location_reader.places(text,[(b,b+len(right))]):
+            span=tuple(item["span"])
+            if span not in seen:
+                seen.add(span)
+                yield item
+
+
 def predict(text,weights):
     goods=[]
     def is_goods(source,mention):
@@ -56,6 +79,8 @@ def predict(text,weights):
         if tuple(item["span"]) in offsets:
             item["reason"]="goods"
     result["goods"]=goods
+    result["places"]=sorted([*result["places"],*nearby_exits(text,result)],key=lambda p:p["span"])
+    result["steps"]=lift_steps.extract(text)
     return result
 
 

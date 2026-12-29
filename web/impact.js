@@ -424,6 +424,23 @@ function exitVerdict(c){
       ${c.rows.map(r=>`<tr class="${r.same?'':'changed'}"><th scope="row">${esc(r.direction)}</th><td>${ids(r.source)}</td><td>${ids(r.draft)}<small>${r.same?'Matches':manual?'Check':'Changed'}</small></td></tr>`).join('')}</tbody></table>`:''}
       <p class="pathHold"><b>Hold for review.</b> ${missing}</p></section>`;
  };
+ const stepFinding=(steps,c)=>{
+    const movement=s=>s==='up'?'↑ Up':'↓ Down';
+    const line=values=>values.map((s,i)=>`<span class="${c?.first===i+1?'atChange':''}">${movement(s)}</span>`).join('');
+    if(steps.manual||c?.status==='manual')return '<section id="stepFinding" class="pathDiff"><h2>Check the instructions manually</h2><p>A step is unclear, missing or conditional. Compare one journey at a time. Check warnings and any other lifts mentioned.</p></section>';
+    const title=!c?'Read the lift steps in order':c.first?'Check lift step '+c.first:
+      c.status==='platforms'?'The platform references changed':'The up and down steps match';
+    const lead=!c?'Each movement below comes from an explicit instruction.':
+      c.first?(c.draft.length===c.source.length?'The movement first differs at this step.':
+        'The notice has '+c.source.length+' movements. The draft has '+c.draft.length+'. Check the first difference and everything after it.'):
+      c.status==='platforms'?'The movements match. Check which platforms the draft names.':'These movements alone cannot establish the route.';
+    const platforms=values=>values.map(esc).join(', ')||'None found';
+    const examples=c?.status==='platforms'?`<p><b>Platform references</b> · Notice ${platforms(c.source_platforms)} · Draft ${platforms(c.draft_platforms)}</p>`:'';
+    return `<section class="pathDiff" id="stepFinding"><h2>${title}</h2><p>${lead}</p>
+        <div class="stepStrip"><b>Notice</b><div>${line(steps.moves.map(x=>x.move))}</div></div>
+        ${c?`<div class="stepStrip"><b>Draft</b><div>${line(c.draft)}</div></div>`:''}
+        ${examples}<p class="pathHold"><b>Hold for review.</b> Compare one journey at a time. Check the boarding point, destination and access conditions. Platform numbers do not identify lifts.</p></section>`;
+ };
  const draw=(text,output)=>{
     const chars=Array.from(text);
     let at=0, html='';
@@ -437,7 +454,9 @@ function exitVerdict(c){
     const described=output.marks.some(m=>m.role==='location');
     const title=output.goods?.length?'Separate goods and passenger use':output.copied?.maintenance?.length?'Check the lift named in the work notice':output.copied?.affected?.length?'Check the unavailable lift in the draft':output.conflicts.length?'Check the same lift in both fields':output.paths?.length?'Check the lifts for each direction':output.conditions?.length?'Check access conditions':output.suggested.length?'Check the suggested IDs':described?'A lift is described without an ID':'No recommendation identified';
     const result=$('#noticeResult');
-    result.innerHTML=`${output.directions?compareDirections(output.directions)+'<span class="sourceLabel">Original notice</span>':`<h2>${title}</h2>`}<p class="original">${html}${esc(chars.slice(at).join(''))}</p>
+    const checks=(output.directions?compareDirections(output.directions):'')+
+      (output.steps?stepFinding(output.steps,output.movements):'');
+    result.innerHTML=`${checks?checks+'<span class="sourceLabel">Original notice</span>':`<h2>${title}</h2>`}<p class="original">${html}${esc(chars.slice(at).join(''))}</p>
       ${output.conflicts.length?`<p><b>Affected and suggested</b> · ${esc(output.conflicts.join(', '))}. Hold for verification.</p>`:''}
       ${output.affected?.length&&!output.conflicts.length?`<p><b>Reported unavailable in this text</b> · ${output.affected.map(esc).join(', ')}</p>`:''}
      ${output.goods?.length?`<p><b>Named for moving goods</b> · ${output.goods.map(esc).join(', ')}. This instruction does not establish passenger access.</p>`:''}
@@ -485,7 +504,7 @@ function exitVerdict(c){
              $('#draftPreview').textContent=sample?.text||'';
              $('#draftOriginal').hidden=!sample;
           }
-          draw(entry.text,sample?{...entry.result,directions:sample.comparison}:entry.result);
+          draw(entry.text,sample?{...entry.result,directions:sample.comparison,movements:sample.movements}:entry.result);
        };
        templates.onchange=()=>{if(templates.value!=='custom'){templates.querySelector('option[value="custom"]')?.remove();showDraft()}};
        choice.onchange=()=>{

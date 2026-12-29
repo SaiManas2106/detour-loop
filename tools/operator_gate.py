@@ -168,8 +168,8 @@ def main():
     if args.batch:
         import sys
         sys.path.insert(0,str(DATA.parent))
-        from tools import purpose_audit
-        prior,_=purpose_audit.audit()
+        from tools import steps_audit
+        prior,_=steps_audit.audit()
         rows=screen_batch(prior,json.loads(args.batch.read_bytes()))
     for r in rows:
         print(r["id"],r["operator"],", ".join(r["review"]) or "check provenance manually")

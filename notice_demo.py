@@ -2,6 +2,7 @@
 from functools import lru_cache
 
 import copy_reader
+import lift_steps
 import passenger_review
 
 EXAMPLES = (
@@ -21,6 +22,7 @@ EXAMPLES = (
     ("Direction without a lift ID", "2. Prendre l’ascenseur direction Jardin."),
     ("Two directions, staff required", "L’ascensore n. 12 è fuori servizio.\nDirezione Porto: utilizzare l’ascensore 8 e poi prendere l’ascensore 15.\nDirezione Parco: utilizzare l’ascensore 8 e poi prendere l’ascensore 16.\nGli ascensori 15 e 16 sono utilizzabili solo con assistenza. Per usarli, contattare il personale."),
     ("Goods and passengers", "Lift 20 is unavailable. Use lift 31 for deliveries only. Passengers should use lift 45."),
+    ("Three lifts, no lift numbers", "Take the lift down to the arcade.\nFollow signs for platforms 6/7 and take the lift up to the bridge.\nTake the lift down to the river exit."),
 )
 
 
@@ -38,6 +40,7 @@ def inspect(text, draft=None, lift_ids=None):
     check = None
     copied = None
     directions = None
+    movements = None
     if lift_ids is not None:
         copied=passenger_review.compare(data,copy_reader.parse_ids(lift_ids))
     marks.extend(dict(span=x["span"], role="track", id=x["id"]) for x in data["track_leads"])
@@ -46,7 +49,8 @@ def inspect(text, draft=None, lift_ids=None):
             raise ValueError("Supply one short draft.")
         draft_data=passenger_review.predict(draft,_load())
         directions=passenger_review.compare_directions(data,draft_data)
-        if directions is None or data["places"]:
+        movements=lift_steps.compare(data["steps"],draft_data["steps"])
+        if (directions is None and movements is None) or data["places"] or draft_data["places"]:
             check=copy_reader.compare_exits(data,draft_data)
     marks.extend(dict(span=x["span"], role="goods", id=x["id"]) for x in data["goods"])
     for item in data["warnings"]:
@@ -68,6 +72,7 @@ def inspect(text, draft=None, lift_ids=None):
         if mark not in marks:
             marks.append(mark)
     return dict(marks=sorted(marks, key=lambda x: x["span"]),
+                movements=movements, steps=data["steps"],
                 affected=sorted({m["id"] for m in data["affected"]}),
                 directions=directions, goods=sorted({m["id"] for m in data["goods"]}),
                 paths=data["paths"], assisted=data["assisted"], conditions=data["condition_spans"],
@@ -97,6 +102,14 @@ def fixtures():
             for label,lines in variants:
                 draft="\n".join(lines)
                 entry["drafts"].append(dict(name=label,text=draft,comparison=inspect(text,draft)["directions"]))
+        if result["steps"] and not result["steps"]["manual"]:
+            first,mid,last=text.splitlines()
+            variants=(("Missing middle step",first+"\n"+last),
+                      ("Reversed last step","\n".join((first,mid,last.replace("down","up")))),
+                      ("Different platforms",text.replace("6/7","3/4")),
+                      ("Original steps",text))
+            entry["drafts"]=[dict(name=label,text=draft,movements=inspect(text,draft)["movements"])
+                             for label,draft in variants]
         examples.append(entry)
     return examples
 
