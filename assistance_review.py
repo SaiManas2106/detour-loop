@@ -242,10 +242,14 @@ def predict_layout(text, weights):
     return result
 
 
-def predict(text, weights):
+def predict_roles(text, weights):
     result = predict_layout(text, weights)
     lift_roles.apply(text, result, base.record_affected)
     return result
+
+
+def predict(text, weights):
+    return predict_roles(text, weights)
 
 
 def changed_support(text,draft,source,target):

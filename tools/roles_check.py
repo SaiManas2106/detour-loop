@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT))
 from tools import role_cases
 from tools.layout_check import HISTORY, audit, check, evaluate, notice_layout_cases, reader, subset
 
-VERSIONS = (("before", reader.predict_layout), ("current", reader.predict))
+VERSIONS = (("before", reader.predict_layout), ("current", reader.predict_roles))
 
 
 def archive(folder):
