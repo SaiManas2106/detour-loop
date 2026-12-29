@@ -208,3 +208,9 @@ An [overlap audit](../tools/clause_novelty.py) exposed a weakness hidden by the 
 The [frozen reader](https://github.com/SaiManas2106/detour-loop/commit/ad7df93) follows changes in audience and repeated lifts across a short set of instructions. We [registered 25 passages](handoff-followup.md) before scoring. On 22 new publishers, correct passenger IDs rose from 9 to 13 with two extras in both versions. Six of 11 positive passages matched every annotated field, up from four. All six access conditions were missed.
 
 The [field comparison](handoff.md) identifies which changes mattered, including where simple rules tied the learned selector. The standalone report now shows the staff and passenger occurrences separately, with an explicit review message when a unit serves both purposes.
+
+### December 29 · Keeping the lift tied to its starting point
+
+The [earlier comparison](arrival-plan.md) could detect swapped IDs. It treated dropped approach labels and harmless line reordering alike. The [interactive example](arrival.md) shows those decisions separately on desktop and phone. In 72 fictional comparisons, the desk explained 36 changes or omissions and recognized 36 preserved assignments. All retained human review.
+
+We [registered the next 16 passages](arrival-followup.md) after freezing the reader. Both versions found the same six of seven passenger IDs at ten new publishers and missed all five conditions. The revised desktop and offline views show the limitation. For paragraphs with unresolved entrances, a separate local check highlights the words an editor should compare. This was added after the field test and receives no credit in it.

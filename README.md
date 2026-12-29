@@ -12,19 +12,30 @@ Detour Loop is a personal review agent for that editor. It follows the instructi
 
 Run `python -B tools/replay.py` with Python 3.11+ and open `artifacts/Detour-Loop.html`. The interactive replay runs offline without credentials.
 
-1. **Review desk.** Open the two Maverick sources at 05:05. Hold two specific instructions, check an ambiguous third line and leave the fare information alone. Advance to 08:00 and then 10:15. An estimate expiring proves nothing about service. Only the later update supplies shuttle wording.
-2. **Impact.** Switch from **Revised shortlist** to **Original top two**. See the overlooked courtyard sentence. Change the station to Assembly or count only explicit directions and watch the results change.
-3. **Test notices.** Change “use” to “do not use” to break a loop. Open **Inspect one notice with the local AI** for 29 saved examples. Start with **Which lifts are for freight?** and **Which lobby?** to see a [delivery error, a missing card and a changed entrance](docs/layout.md). Try **Passenger, staff or freight?** to see why [an editor would hold three different drafts](docs/passengers.md). Choose **Same lifts, different passengers** to [catch a swap that preserves every ID](docs/access.md). You can also check [conditions](docs/qualifiers.md), [alternating closure dates](docs/windows.md) and [multiple closures](docs/regions.md). Run `python app.py` locally to check fresh text on your computer.
+1. **Review desk.** Open both Maverick sources at 05:05. Hold two specific instructions, check an ambiguous third line and leave the fare information alone. Advance to 08:00 and 10:15. Only the later update supplies shuttle wording.
+2. **Quick tour → Check two starting points.** A fictional bulletin sends tram riders to the car park lift. Try **Remove labels**, **Reorder lines** and **Restore wording**. The numbers stay the same. [See the assignments and the real-world misses](docs/arrival.md).
+3. **Impact.** Switch from **Revised shortlist** to **Original top two**. See the overlooked courtyard sentence. Change the station to Assembly or count only explicit directions and watch the results change.
 
 ![Two archived directions pointing back to each other, with two draft holds and a separate wording check](docs/review-desk.png)
 
-**New evidence.** On the same [22 new publishers](docs/handoff.md), the reader recovered 13 of 17 intended passenger lift IDs, up from 9. Both versions made two extra suggestions. Three Korean guides account for the gain. All six conditions were missed. Neither new transit notice named a replacement lift. When the same lift appears in passenger and staff directions, the local tool now shows each occurrence separately.
+**What an editor gains.** In [72 controlled edits](docs/arrival.md), the earlier comparison left 36 cases uncertain. The new one distinguishes 18 missing starting points from 18 harmless reorderings. It still requires a person to check every draft. No human time saving has been measured.
+
+**Where it fails.** On [ten new publishers](docs/arrival-followup.md), both readers found six of seven passenger IDs with no extra suggestions. Both missed all five access conditions. The one new transit operator gave no numbered replacement. The [phone view](docs/arrival-mobile.png) shows what the editor checks.
+
+<details>
+<summary>Explore more examples and previous field results</summary>
+
+**Test notices.** Change “use” to “do not use” to break a loop. Open **Inspect one notice with the local AI** for 29 saved examples. Start with **Which lifts are for freight?** and **Which lobby?** to see a [delivery error, a missing card and a changed entrance](docs/layout.md). Try **Passenger, staff or freight?** to see why [an editor would hold three different drafts](docs/passengers.md). Choose **Same lifts, different passengers** to [catch a swap that preserves every ID](docs/access.md). You can also check [conditions](docs/qualifiers.md), [alternating closure dates](docs/windows.md) and [multiple closures](docs/regions.md). Run `python app.py` locally to check fresh text on your computer.
+
+On [22 publishers from the previous round](docs/handoff.md), the reader recovered 13 of 17 intended passenger lift IDs, up from 9. Both versions made two extra suggestions. Three Korean guides account for the gain. All six conditions were missed. Neither new transit notice named a replacement lift. When the same lift appears in passenger and staff directions, the local tool now shows each occurrence separately.
 
 In a previous round on [17 new publishers](docs/clause-transfer.md), the local reader found 7 of 21 intended passenger lift IDs with 4 extra, up from 6 with 4 extra. The gain came from one parking guide. It missed all seven conditions. The two transit controls offered a shuttle or taxi. Neither named a numbered replacement. A simple cue comparison matched the learned model. Keep a person responsible for every decision.
 
 Two [earlier tests](docs/layout.md) found significant gaps in multilingual notices. The readers had identical passenger ID scores within each comparison. The first mixed sample yielded 6 correct, 6 extra and 4 missed IDs. The second yielded 1 correct, 2 extra and 17 missed. Neither included a qualifying numbered replacement from a new transit operator. The desk now shows unlabelled numbers in context for manual review.
 
 In the [earlier test on 16 passages](docs/passengers.md), the local reader recovered four complete passenger lists out of six, up from two. The later development retest recovered all 12 intended IDs, seven freight labels, six conditions and three places on those same passages.
+
+</details>
 
 ## Would you reuse last week's paragraph?
 
@@ -93,6 +104,7 @@ Both studies use historical Boston notices. They assess the review workflow at a
 
 | Question | Observed result | Where it applies |
 |---|---|---|
+| Did a copy edit change who takes each lift? | [36 changed or incomplete drafts, 36 preserved assignments](docs/arrival.md) | Six fictional patterns. Every lift number still appeared. Free-form paragraphs can require a manual check. |
 | Which lines appear first? | [12 of 22 shown](docs/impact.md), including two ambiguous lines displaced by search ranking | Five known fictional drafts. A simple local rule tied this result. All lines remain inspectable. |
 | When would a check catch the overlap? | [14 of 19 on the hour, 18 at publication, 19 with planned starts](docs/recheck.md) | Immediate checks on selected bounded pairs. With five minutes of response delay, the last policy caught 16. |
 | Does timing reduce false alarms? | [15 extra flags fell to zero](docs/confirm-results.md), with 24/25 relevant links found | 32 selected historical pairs. Time-aware number matching tied the first review. |

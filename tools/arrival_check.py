@@ -52,6 +52,28 @@ def archive(folder):
     return changes
 
 
+def field_limits(rows, scores):
+    """Expose the dependence on one interpretation without changing the registered labels."""
+    observed = scores["current"]
+    selected = [(r, o) for r, o in zip(rows, observed, strict=True) if unseen(r)]
+    positives = [(r, o) for r, o in selected if r["expected"]]
+    complete = []
+    for row, output in positives:
+        m = check.measure([row], [output])
+        if (not any(m[k] for k in ("extra", "missed", "unflagged", "extra_affected", "control_warnings"))
+                and not any(sum(m[k][1:]) for k in ("conditional", "available", "locations", "goods", "staff"))):
+            complete.append(row["id"])
+    print("New positive passages matching all scored fields", len(complete), "of", len(positives), complete)
+    for title, alternate in (
+        ("Omit the disputed hospital paragraph", [(r, o) for r, o in selected if r["id"] != "outreach"]),
+        ("Treat directions to lift 1 as a landmark",
+         [(dict(r, expected=["2"]) if r["id"] == "outreach" else r, o) for r, o in selected]),
+    ):
+        pairs = [(set(r["expected"]), set(o["recommendations"])) for r, o in alternate]
+        print(title, "correct / extra / missed", sum(len(a & b) for a, b in pairs),
+              sum(len(b - a) for a, b in pairs), sum(len(a - b) for a, b in pairs))
+
+
 def run(fresh=False, folder=None, history=None, record=False):
     rows = check.fresh(arrival=fresh, handoff=True)
     name = "assistance-arrival-" + ("results" if fresh else "retest")
@@ -75,6 +97,7 @@ def run(fresh=False, folder=None, history=None, record=False):
             ("New numbered transit", lambda r: unseen(r) and r["section"] == "new" and bool(r["expected"])),
         ):
             subset(rows, scores, label, fn)
+        field_limits(rows, scores)
         for group in sorted({r["section"] for r in rows}):
             subset(rows, scores, group, lambda r: r["section"] == group)
         return

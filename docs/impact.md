@@ -2,6 +2,10 @@
 
 An editor sees two separate problems. A draft can mention the wrong lift without giving its number. A search can also retrieve a perfectly unrelated sentence. The useful question is how much text the editor sees **and** what the shortlist misses. [Study plan](impact-plan.md) · [Line-level results](../data/impact.json) · [Original labels](retrieval.md)
 
+## When the same numbers lead different ways
+
+Choose **Quick tour → Check two starting points**. A tram rider and a driver have different instructions. Removing the labels changes what the reader can do. Moving the lines intact preserves both assignments. The earlier comparison referred both edits for manual interpretation. The [new comparison](arrival.md) explains the difference in all 36 such scripted cases. Every draft still needs human review. Timing and human decision accuracy remain open questions.
+
 ## When the words stay the same
 
 In **Impact**, toggle **Skip unchanged withdrawals in the comparison**. The [two-year audit](attention.md) counts full reads separately from timing checks. **244 transitions** had no new publication to trigger review. The benefit in text prompts depends heavily on the existing workflow.
