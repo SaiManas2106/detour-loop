@@ -653,6 +653,30 @@ function exitVerdict(c){
       <p class="mini">Hold for a date check. Verify the draft’s dates and the latest notice before copying a lift number.</p>
     </section>`;
  };
+ // A visual cross-check only. Never feed unclassified numbers back as IDs.
+ const reviewNumbers=(text,draft,marks)=>{
+    if(!/[\p{Script=Han}\p{Script=Hangul}\p{Script=Katakana}\p{Script=Hiragana}]/u.test(text+(draft||'')))return '';
+    const chars=Array.from(text);
+    const covered=new Set();
+    for(const {span:[a,b],id} of marks){
+       if(id!=null)for(let i=a;i<b;i++)covered.add(i);
+    }
+    const unmarked=[];
+    for(let i=0;i<chars.length;){
+       if(!/\p{Nd}/u.test(chars[i])){i++;continue;}
+       const start=i;
+       while(i<chars.length&&/\p{Nd}/u.test(chars[i]))i++;
+       if(!chars.slice(start,i).some((_,j)=>!covered.has(start+j)))continue;
+       const left=Math.max(0,start-16),right=Math.min(chars.length,i+16);
+       unmarked.push(`<li>${left?'…':''}${esc(chars.slice(left,start).join(''))}<strong>${esc(chars.slice(start,i).join(''))}</strong>${esc(chars.slice(i,right).join(''))}${right<chars.length?'…':''}</li>`);
+    }
+    return `<section id="manualNumberReview">
+      <b>Verify the numbers in the original language</b>
+      <p>The reader can miss lift numbers in lists and mistake delivery instructions for passenger directions. Check access rules, dates and locations before sharing.</p>
+      ${unmarked.length?`<details><summary>Check numbers without an ID label (${unmarked.length})</summary>
+       <p>These may include floors, times and exits. Read each line in context.</p>
+       <ul>${unmarked.join('')}</ul></details>`:''}</section>`;
+ };
  const draw=(text,output,proof,draft='')=>{
     const chars=Array.from(text);
     const periods=output.work_windows||[];
@@ -689,7 +713,7 @@ function exitVerdict(c){
        <p>These details alone do not authorize a detour.</p></section>`:'')+
        (output.status_limits?.length?`<section class="exitFinding" id="statusScope">
        <b>Verify the restriction before naming a closed lift</b>${snippets(output.status_limits)}</section>`:'');
-    result.innerHTML=`${checks||bounds?checks+bounds+'<span class="sourceLabel">Original notice</span>':`<h2>${title}</h2>`}<p class="original">${html}${esc(chars.slice(at).join(''))}</p>
+    result.innerHTML=`${reviewNumbers(text,draft,output.marks)}${checks||bounds?checks+bounds+'<span class="sourceLabel">Original notice</span>':`<h2>${title}</h2>`}<p class="original">${html}${esc(chars.slice(at).join(''))}</p>
       ${output.conflicts.length?`<p><b>Affected and suggested</b> · ${esc(output.conflicts.join(', '))}. Hold for verification.</p>`:''}
       ${output.affected?.length&&!output.conflicts.length&&!output.prose?`<p><b>Reported unavailable in this text</b> · ${output.affected.map(esc).join(', ')}</p>`:''}
      ${output.staff?.length?`<p><b>Staff or contractors</b> · ${output.staff.map(esc).join(', ')}. Confirm who can use this lift.</p>`:''}

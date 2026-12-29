@@ -162,7 +162,12 @@
 .exitRows small{color:#40566a;font-size:13px;font-weight:650}
 .exitRows span{background:#def1ed;color:#14514a;padding:3px 10px;font-size:14px;font-weight:650;display:inline-block;border-radius:6px;margin-right:6px}
 .exitRows span.attention{background:#fbd7ae;color:#73300d}
-#exitVerdict,.exitFinding{font-weight:650;background:#fff3e5;color:#863907;padding:12px 16px;border-radius:10px;margin-bottom:8px}
+#exitVerdict,.exitFinding,#manualNumberReview{font-weight:650;background:#fff3e5;color:#863907;padding:12px 16px;border-radius:10px;margin-bottom:8px}
+#manualNumberReview p,#manualNumberReview ul{font-weight:400;margin:8px 0}
+#manualNumberReview ul{padding-left:18px;overflow-wrap:anywhere}
+#manualNumberReview li{margin-top:5px}
+#manualNumberReview li strong{text-decoration:underline;text-underline-offset:2px}
+#manualNumberReview summary{cursor:pointer}
 #exitVerdict.same{background:#e2f2ef;color:#114d45}
 #noticeResult mark.map{background:#ebdafa;color:#4f2d74}
 #noticeDraft{font-size:15px;margin-top:3px}

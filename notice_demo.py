@@ -41,6 +41,10 @@ EXAMPLES = (
      "Lift 17 is closed. Staff must use lift 21. Use lift 31 to transport supplies. "
      "Passengers should use lift 04 with a staff escort."),
     ("Shared lift numbers in Chinese", "館內８號電梯暫停使用。請改搭７、９號電梯。"),
+    ("Which lifts are for freight?",
+     "Freight elevators\nLift 08 | Lift 12\nPassenger lifts\nUse lift 04 with a valid access card."),
+    ("Which lobby?",
+     "If you need step-free access, use the lift in the lobby by platform 4."),
 )
 
 
@@ -224,6 +228,14 @@ def fixtures(proof=None,instructions=None,groups=None):
             variants = (("Recommend the closed lift", "Use lift 8."),
                         ("Drop one alternative", "Use lift 7."),
                         ("Keep both alternatives", "Use lift 7 or lift 9."))
+        elif name=="Which lifts are for freight?":
+            variants = (("Send riders to a freight lift", "Use lift 08."),
+                        ("Drop the card requirement", "Use lift 04."),
+                        ("Keep the full instruction", text))
+        elif name=="Which lobby?":
+            variants = (("Change the platform", text.replace("platform 4", "platform 6")),
+                        ("Drop the access condition", "Use the lift in the lobby by platform 4."),
+                        ("Keep the original wording", text))
         if variants:
             entry["drafts"]=[dict(name=label,text=draft,reading=inspect(text,draft))
                              for label,draft in variants]
