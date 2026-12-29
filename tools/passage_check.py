@@ -12,11 +12,14 @@ import assistance_review as reader
 from tools import operator_gate, prose_audit as audit, regional_check as regional
 
 
-def labels():
+def labels(confirm=False):
     prior, _ = audit.audit()
     for name in ("sources", "transfer", "dsb", "regions", "boundaries", "translation"):
         operator_gate.screen_batch(prior, audit.read("assistance-" + name))
     rows = audit.read("assistance-passages")
+    if confirm:
+        operator_gate.screen_batch(prior, rows)
+        rows = audit.read("assistance-confirmation")
     for item, grade in zip(rows, operator_gate.screen_batch(prior, rows), strict=True):
         if item["review"] != grade["review"] or (item["section"] == "new") != (not grade["review"]):
             raise ValueError("Check prior exposure for " + item["id"])
@@ -51,10 +54,7 @@ def kent(first, second, predict, weights):
     return comparisons
 
 
-def replay(folder, rows, predict):
-    weights = reader.load()
-    texts = dict(captured(folder, "passages29.json", rows))
-    before = dict(captured(folder, "regional29.json", audit.read("assistance-regions")))
+def readings(rows, texts, predict, weights):
     results = []
     for label in rows:
         t = texts[label["id"]]
@@ -63,7 +63,22 @@ def replay(folder, rows, predict):
         if any(not 0 <= a < b <= len(t) for a, b in result["descriptions"]):
             raise ValueError("Check highlight bounds")
         results.append(result)
+    return results
+
+
+def replay(folder, rows, predict):
+    weights = reader.load()
+    texts = dict(captured(folder, "passages29.json", rows))
+    before = dict(captured(folder, "regional29.json", audit.read("assistance-regions")))
+    results = readings(rows, texts, predict, weights)
     return dict(results=results, kent=kent(before["sea-2"], texts["st-kent"], predict, weights))
+
+
+def confirmation(folder, rows):
+    texts = dict(captured(folder, "confirmation29.json", rows))
+    weights = reader.load()
+    return {name: readings(rows, texts, predict, weights) for name, predict in
+            (("before", reader.predict_before_letters), ("current", reader.predict))}
 
 
 def covered(rows, results):
@@ -109,11 +124,32 @@ def report(rows, record):
     print("Kent", decisions(record["kent"]))
 
 
+def check_confirmation(folder):
+    rows = labels(confirm=True)
+    record = audit.read("assistance-confirmation-results")
+    if folder and record != confirmation(folder, rows):
+        raise ValueError("Check frozen follow-up against private captures")
+    for version in ("before", "current"):
+        observed = record[version]
+        stats = regional.measure(list(zip(rows, observed, strict=True)))
+        print(version, "IDs correct, extra, missed", stats["correct"], stats["extra"], stats["missed"],
+              "warnings, lost, false", stats["warnings"], stats["unflagged"], stats["extra_affected"],
+              "locations", covered(rows, observed))
+    if (regional.lost(rows, record["before"], record["current"]) or
+            set(covered(rows, record["before"])) - set(covered(rows, record["current"]))):
+        raise ValueError("Check regression on the five fresh readings")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--captures", type=Path)
-    parser.add_argument("--current", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--current", action="store_true")
+    mode.add_argument("--confirmation", action="store_true")
     args = parser.parse_args()
+    if args.confirmation:
+        check_confirmation(args.captures)
+        sys.exit()
     rows = labels()
     first = audit.read("assistance-passages-first")
     record = audit.read("assistance-passages-retest") if args.current else first

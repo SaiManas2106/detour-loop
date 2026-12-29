@@ -1,0 +1,144 @@
+{
+  "before": [
+    {
+      "id": "dx-1",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "descriptions": []
+    },
+    {
+      "id": "ll-1",
+      "recommendations": {
+        "B": [
+          58,
+          59
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "B",
+        "C"
+      ],
+      "warned": [],
+      "descriptions": []
+    },
+    {
+      "id": "khm-1",
+      "recommendations": {
+        "B": [
+          54,
+          55
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "A",
+        "B"
+      ],
+      "warned": [],
+      "descriptions": []
+    },
+    {
+      "id": "yk-1",
+      "recommendations": {
+        "B": [
+          75,
+          76
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "A",
+        "B"
+      ],
+      "warned": [],
+      "descriptions": []
+    },
+    {
+      "id": "os-1",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "descriptions": [
+        [
+          0,
+          30
+        ]
+      ]
+    }
+  ],
+  "current": [
+    {
+      "id": "dx-1",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "descriptions": []
+    },
+    {
+      "id": "ll-1",
+      "recommendations": {
+        "B": [
+          58,
+          59
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "B",
+        "C"
+      ],
+      "warned": [],
+      "descriptions": []
+    },
+    {
+      "id": "khm-1",
+      "recommendations": {
+        "B": [
+          54,
+          55
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "A",
+        "B"
+      ],
+      "warned": [],
+      "descriptions": []
+    },
+    {
+      "id": "yk-1",
+      "recommendations": {
+        "B": [
+          75,
+          76
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "A",
+        "B"
+      ],
+      "warned": [],
+      "descriptions": []
+    },
+    {
+      "id": "os-1",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "descriptions": [
+        [
+          0,
+          30
+        ]
+      ]
+    }
+  ]
+}
