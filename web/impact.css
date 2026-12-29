@@ -312,3 +312,77 @@
 #proseFinding td small{display:inline-block;margin:0 0 0 6px;font-size:12px}
 #draftOriginal[open] #draftPreview{background:#f6f7f8;border-radius:8px;line-height:1.65;padding:12px 14px}
 @media(max-width:500px){#proseFinding td small{display:block;margin:2px 0 0}#proseFinding th:first-child{width:42%}}
+/* Side-by-side bulletin review, also used in the local free-text result. */
+.proofTools{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px}
+#openArrival{min-height:32px}
+#arrivalDemo{width:778px;max-width:96vw;max-height:94dvh;padding:0;background:#fff;overscroll-behavior:contain}
+.arrivalHead{background:var(--nav);color:white;padding:17px 28px 22px}
+.arrivalHead .upper{color:#a7e1d7;letter-spacing:.11em}
+#arrivalClose{color:white;border-radius:50%;font:26px/1 system-ui;background:#ffffff16;width:36px;height:36px}
+#arrivalClose:hover{background:#ffffff30}
+.arrivalHead h2{color:white;font-size:clamp(22px,3vw,30px);line-height:1.15;letter-spacing:-.035em;margin:4px 0 7px}
+.arrivalHead p{color:#d1e2ee;font-size:15px;margin:0}
+.arrivalBody{padding:18px 28px 21px}
+#arrivalOptions{display:flex;gap:4px;border-radius:11px;background:#edf2f3;padding:4px}
+#arrivalOptions button{flex:1;padding:8px 3px;line-height:1.25;font-size:14px;color:#425969;border-radius:8px}
+#arrivalOptions button:hover{background:#dce7eb}
+#arrivalOptions [aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 5px #0e233b25}
+.arrivalPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin:19px 0 14px}
+.arrivalPair h3,.arrivalCompare span{font-size:11px;text-transform:uppercase;letter-spacing:.09em;color:var(--sub);font-weight:700}
+.arrivalPair p{margin:4px 0 0;white-space:pre-line;font-size:15px;line-height:1.8}
+.arrivalPair strong,.arrivalTable b{font:600 .96em var(--mono);letter-spacing:-.025em}
+.arrivalCompare{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:11px 0;font-size:14px}
+.arrivalCompare strong{color:var(--sub)}
+.arrivalDecision{border-left:4px solid var(--accent);border-radius:0 9px 9px 0;padding:13px 15px;background:#fef2eb}
+.arrivalDecision h3{font-size:19px;color:#993416;letter-spacing:-.025em;line-height:1.25}
+.arrivalDecision p{font-size:15px;margin:4px 0 0}
+.arrivalDecision.retained{border-color:var(--teal);background:#eff8f5}
+.arrivalDecision.retained h3{color:var(--teal)}
+table.arrivalTable{width:100%;margin:12px 0;border-collapse:collapse;line-height:1.3}
+table.arrivalTable th,table.arrivalTable td{padding:9px 8px;text-align:left;border-bottom:1px solid var(--line);font-size:14px;overflow-wrap:anywhere}
+table.arrivalTable thead th{color:var(--sub);font-size:12px;font-weight:600;background:white}
+table.arrivalTable tbody th{font-weight:600}
+table.arrivalTable :is(th,td):last-child{text-align:right}
+.routeTag{display:inline-block;color:var(--teal);background:#e5f4ed;padding:4px 8px;border-radius:6px;font-size:12px;font-weight:700}
+.routeTag.altered{background:#ffede3;color:#963519}
+.arrivalAction{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
+.arrivalAction button{flex:none;padding:10px 15px;font-size:14px}
+#arrivalEvidence{font-size:13px;color:var(--sub);margin-top:12px}
+#arrivalEvidence summary{color:var(--blue);font-weight:600;width:fit-content}
+@media(max-width:740px){
+ .arrivalHead{padding:12px 17px 16px}
+ .arrivalHead p,.arrivalPair p,.arrivalDecision p{font-size:14px}
+ .arrivalBody{padding:13px 16px 16px}
+ .arrivalPair{grid-template-columns:1fr;margin:14px 0;gap:12px}
+ .arrivalPair p{line-height:1.52;margin-top:3px}
+ #arrivalOptions button{font-size:13px;padding-block:6px;min-height:40px}
+ .arrivalAction{align-items:flex-start;flex-direction:column;gap:8px}
+ .arrivalAction p{font-size:13px;margin:0}
+ .arrivalAction button{width:100%;justify-content:center}
+ .arrivalDecision{padding:10px 12px}
+ .arrivalDecision h3{font-size:17px}
+ .arrivalCompare{padding:8px 0;font-size:13px}
+ table.arrivalTable :is(th,td){padding:8px 3px;font-size:13px}
+ table.arrivalTable tbody th{width:32%}
+ table.arrivalTable b{font-size:12px}
+ table.arrivalTable .routeTag{padding:4px;font-size:11px}
+}
+@media(max-width:360px){
+ .arrivalBody{padding-inline:10px}
+ .arrivalHead .upper{letter-spacing:.03em}
+ .arrivalPair p{font-size:13px}
+ table.arrivalTable :is(th,td){font-size:12px}
+}
+#arrivalEvidence{border:0;border-top:1px solid var(--line);border-radius:0;padding-top:9px}
+#arrivalEvidence summary{display:flex;align-items:center;gap:6px;min-height:32px}
+#arrivalEvidence summary:before{content:'+';font:600 16px var(--mono)}
+#arrivalEvidence[open] summary:before{content:'−'}
+.entryReview{padding:14px 16px;margin:12px 0;color:var(--ink);border:1px solid #e1ca99;border-radius:10px;background:#fffbef;font-size:14px;overflow-wrap:anywhere}
+.entryReview h3{margin:12px 0 2px;color:#6b542b;font-size:12px;text-transform:uppercase;letter-spacing:.07em}
+.entryReview mark{color:#543800;background:#ffdf91;padding:0 2px;border-radius:3px}
+.entryReview p{margin:5px 0 9px}
+@media(max-width:740px){
+ #arrivalDemo{max-height:96dvh}
+ .arrivalBody{padding-block:11px 12px}
+ #arrivalEvidence{padding-top:4px;margin-top:8px}
+}

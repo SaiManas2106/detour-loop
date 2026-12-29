@@ -412,6 +412,23 @@ const assert=require('node:assert/strict');
    assert.match(await p.innerText('#noticeResult'),/Hold for review/);
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),p.viewportSize().width);
    if(surface==='local'){
+     await p.fill('#noticeText','From the east gate: Take lift 51.\nOn foot: Take lift 17.');
+     await p.fill('#noticeDraft','On foot: Take lift 51.\nFrom the east gate: Take lift 17.');
+     await p.locator('#noticeRead').click();
+     await p.waitForSelector('#proseFinding .arrivalTable');
+     assert.match(await p.innerText('#proseFinding'),/switches the lifts/);
+     assert.deepEqual(await p.locator('#proseFinding .routeTag').allTextContents(),['Changed','Changed']);
+     await p.fill('#noticeText','🚈 From the side gate, take lift 08. From the front gate, take lift 21. <img src=x>');
+     await p.fill('#noticeDraft','Take lift 08 or lift 21.');
+     await p.locator('#noticeRead').click();
+     await p.waitForSelector('#entryFinding');
+     assert.deepEqual(await p.locator('#entryFinding mark').allTextContents(),['From the side gate','From the front gate']);
+     assert.equal(await p.locator('#noticeResult img').count(),0);
+     await p.fill('#noticeText','Lift B7 is operational and available.');
+     await p.fill('#noticeDraft','');
+     await p.locator('#noticeRead').click();
+     await p.waitForSelector('#availabilityFinding');
+     assert.match(await p.innerText('#availabilityFinding'),/Lift B7 is operational/);
      await p.fill('#noticeText','🚇 <img src=x> 출입구 ０６ / 13층');
      await p.fill('#noticeDraft','');
      await p.locator('#noticeRead').click();
@@ -796,6 +813,43 @@ const assert=require('node:assert/strict');
      assert.match(await p.innerText('#drafts .secondLook'),/No hold was added/);
    }
  }
+ async function arrival(){
+   const surface=p.url().startsWith('file:')?'portable':'local';
+   const modal=p.locator('#arrivalDemo');
+   const option=p.locator('#arrivalOptions button');
+   const fits=async()=>assert.equal(await modal.evaluate(el=>el.scrollWidth<=el.clientWidth),true);
+   await p.locator('#openArrival').click();
+   await p.waitForSelector('#arrivalRepair');
+   assert.equal(await option.first().getAttribute('aria-pressed'),'true');
+   assert.match(await modal.innerText(),/Same lift IDs/);
+   assert.deepEqual(await modal.locator('tbody td b').allTextContents(),['Lift 08','Lift 21','Lift 21','Lift 08']);
+   await fits();
+   await modal.screenshot({path:path.join(dir,'arrival-'+surface+'-'+p.viewportSize().width+'.png')});
+   await option.nth(1).click();
+   assert.deepEqual(await modal.locator('.routeTag').allTextContents(),['No match','No match']);
+   await option.nth(2).click();
+   assert.deepEqual(await modal.locator('.routeTag').allTextContents(),['Same','Same']);
+   assert.match(await p.innerText('#arrivalResult'),/lines changed order/);
+   await p.locator('#arrivalRepair').press('Enter');
+   assert.match(await p.innerText('#arrivalResult'),/assignments are restored/);
+   assert.match(await p.innerText('#arrivalResult'),/Hold for review/);
+   assert.equal(await p.evaluate(()=>document.activeElement.id),'arrivalRepair');
+   await p.locator('#arrivalRepair').press('Enter');
+   assert.equal(await option.first().getAttribute('aria-pressed'),'true');
+   await p.locator('#arrivalEvidence summary').click();
+   assert.match(await p.innerText('#arrivalEvidence'),/72 fictional drafts/);
+   assert.match(await p.innerText('#arrivalEvidence'),/missed all five access conditions/);
+   assert.deepEqual(await p.locator('#arrivalLimit mark').allTextContents(),['via the west gate','using the east entrance']);
+   await fits();
+   await p.keyboard.press('Escape');
+   assert.equal(await modal.isVisible(),false);
+   assert.equal(await p.evaluate(()=>document.activeElement.id),'openArrival');
+   await p.locator('#help').click();await p.locator('#tryArrival').click();
+   await p.waitForSelector('#arrivalRepair');
+   assert.equal(await p.locator('#guide').isVisible(),false);
+   await p.locator('#arrivalClose').click();
+   assert.equal(await p.evaluate(()=>document.activeElement.id),'help');
+ }
  async function tour(){
    await p.locator('#help').click();
    assert.equal(await p.locator('#guide').isVisible(),true);
@@ -822,7 +876,7 @@ const assert=require('node:assert/strict');
    await p.waitForSelector('#breakCycle');await p.locator('#reviewTab').click();
    await p.evaluate(()=>window.scrollTo(0,0));
  }
- await shot('desk');await verifyImpact();await tour();
+ await shot('desk');await arrival();await verifyImpact();await tour();
  await tryLab();
  await p.locator('#copyToLab').click();
  assert.match(await p.locator('#verdict').innerText(),/965 → 966 → 965/);
@@ -853,6 +907,7 @@ const assert=require('node:assert/strict');
  assert.equal(await p.locator('#recent details[open] mark').count(),3);
  await p.locator('#reviewTab').click();
  await p.setViewportSize({width:390,height:844});
+ await arrival();
  for(const v of ['assembly','chinatown','quincy-adams','wonderland','maverick']){
    await p.selectOption('#cases',v);await loaded();
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),390);
@@ -868,19 +923,20 @@ const assert=require('node:assert/strict');
    assert.equal(await p.locator('#edit').isVisible(),false);
    assert.equal(await p.locator('#check').isVisible(),false);
    assert.equal(await p.locator('#mode').innerText(),'Replay · Pinecone');
-   await shot('portable-mobile');await verifyImpact();await tour();
+   await shot('portable-mobile');await arrival();await verifyImpact();await tour();
    for(const width of [320,375,430,768,820,960,1024,1280,1536]){
      await p.setViewportSize({width,height:890});
      assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);
      await p.locator('#help').click();
      assert.equal(await p.evaluate(()=>document.querySelector('#guide').scrollWidth<=document.querySelector('#guide').clientWidth),true);
      await p.locator('.dismiss').click();
+     if(width===320)await arrival();
      assert.equal(await p.locator('#guide').isVisible(),false);
    }
    await p.setViewportSize({width:390,height:844});
    await tryLab(true);
    await p.setViewportSize({width:1366,height:940});
-   await shot('portable');await verifyImpact();
+   await shot('portable');await arrival();await verifyImpact();
    await p.locator('#prev').click();await loaded();
    assert.match(await p.locator('#drafts .candidate').innerText(),/courtyard lift/);
    await p.locator('#drafts .candidate summary').click();

@@ -8,6 +8,7 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import assistance_review
+import entry_review
 import location_reader
 import context_reader
 import notice_reader
@@ -141,6 +142,9 @@ def read(text, method):
             report["review"] = ("Hold for review. The same ID appears in an affected field and a recommendation. "
                                 "Check both source positions. Do not rely on this as travel guidance.")
     if method == "copy":
+        report["entry_review"] = entry_review.unresolved(text, result)
+        if report["entry_review"]:
+            report["review"] += " Hold for review. Match each starting point to the original lift instruction by hand."
         restricted = {r["id"] for r in report["staff"] + report["goods"]}
         report["shared_purpose_ids"] = sorted(restricted.intersection(report["recommended_ids"]))
         if report["shared_purpose_ids"]:

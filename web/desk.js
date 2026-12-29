@@ -168,7 +168,7 @@ function render(s){
  explainUpdate(s);
  draw(s);
  const items=proofCards(s);
- $('#proof').innerHTML=items+`<button id="copyToLab" class="link">Test an edited copy →</button>`;
+ $('#proof').innerHTML=items+`<div class="proofTools"><button id="copyToLab" class="link">Test an edited copy →</button><button id="openArrival" class="link">Check two starting points →</button></div>`;
  $('#copyToLab').onclick=()=>openLab(s);
  $('#evidence').innerHTML=s.notices.map(n=>source(n,s)).join('');
  $('#action').innerHTML=`<h2>${esc(s.title)}</h2><p>${esc(s.why)}</p>`+(s.revision?`<blockquote><strong>Source wording · review before use</strong><br>${esc(s.revision)}<br><small>${s.notices.map(n=>'#'+esc(n.id)).join(' / ')}</small></blockquote>`:'');

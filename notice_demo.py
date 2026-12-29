@@ -4,6 +4,7 @@ from functools import lru_cache
 import copy_reader
 import assistance_review as reader
 import lift_steps
+import entry_review
 
 EXAMPLES = (
     ("Conflicting advice", "Affected equipment: Elevator 29\nDetour: Please use elevator 29."),
@@ -72,6 +73,7 @@ def inspect(text, draft=None, lift_ids=None):
     directions = None
     movements = None
     prose = None
+    entries = dict(notice=entry_review.unresolved(text, data), draft=[])
     missing_support = []
     changed_support = []
     if lift_ids is not None:
@@ -81,6 +83,8 @@ def inspect(text, draft=None, lift_ids=None):
         if not isinstance(draft,str) or not draft.strip() or len(draft)>1600:
             raise ValueError("Supply one short draft.")
         draft_data=reader.predict(draft,_load())
+        if text != draft:
+            entries["draft"] = entry_review.unresolved(draft, draft_data)
         missing_support=sorted(data["support"].keys()-draft_data["support"].keys())
         changed_support=reader.changed_support(text,draft,data["support"],draft_data["support"])
         directions=reader.compare_directions(data,draft_data)
@@ -127,7 +131,8 @@ def inspect(text, draft=None, lift_ids=None):
                 marks.append(mark)
     return dict(marks=sorted(marks, key=lambda x: x["span"]), work_windows=periods,
                 qualified=data.get("qualified", []), status_limits=data.get("status_limits", []),
-                availability=data.get("availability", []), access_points=points, approaches=data.get("approaches", []),
+                availability=entry_review.availability(text, data), access_points=points,
+                approaches=data.get("approaches", []), entry_review=entries,
                 movements=movements, steps=data["steps"], prose=prose,
                 support=sorted(data["support"]),missing_support=missing_support,changed_support=changed_support,
                 affected=sorted({m["id"] for m in data["affected"]}),
@@ -140,6 +145,21 @@ def inspect(text, draft=None, lift_ids=None):
                 copied=copied, tracks=data["track_leads"],
                 update=bool(data["update_spans"]), comparison=check, places=data["places"],
                 suggested=data["model"], conflicts=[r["id"] for r in data["conflicts"]])
+
+
+def arrival_demo(scores):
+    """Use the ordinary notice reader for each saved comparison."""
+    from tools.arrival_cases import cases
+    sample = next(cases())
+    drafts = []
+    for name, draft, _ in sample["edits"]:
+        finding = inspect(sample["source"], draft)["prose"]
+        drafts.append(dict(name=name, text=draft, check=finding["approaches"], hold=finding["hold"]))
+    paragraph = ("Visitors entering via the west gate should take lift 08. "
+                 "If using the east entrance, take lift 21.")
+    observed = inspect(paragraph)
+    return dict(source=sample["source"], drafts=drafts, scores=scores,
+                paragraph=dict(text=paragraph, hints=observed["entry_review"]["notice"]))
 
 
 def prose_evidence(initial,latest,controls):

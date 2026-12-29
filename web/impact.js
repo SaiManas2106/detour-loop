@@ -551,8 +551,114 @@ function exitVerdict(c){
       ${message?'<p>'+message+'</p>':''}${changed?'<p>Compare '+changed+' with the original notice.</p>':''}
       <p class="pathHold"><b>Hold for review.</b> Verify the equipment, assistance and restrictions with the operator.</p></section>`;
  };
+ const entryPhrases=(body,rows)=>{
+    const chars=Array.from(body);
+    const spans=rows.map(r=>r.cue);
+    const sentences=new Map(rows.map(r=>[r.context.join(),r.context]));
+    return [...sentences.values()].map(([start,end])=>{
+       let at=start,line='';
+       for(const [a,b] of spans){
+          if(a<at||b>end)continue;
+          line+=esc(chars.slice(at,a).join(''))+`<mark>${esc(chars.slice(a,b).join(''))}</mark>`;
+          at=b;
+       }
+       return `<p>${line}${esc(chars.slice(at,end).join(''))}</p>`;
+    }).join('');
+ };
+ const unresolvedEntries=(data,notice,draft)=>{
+    if(!data?.notice.length&&!data?.draft.length)return '';
+    const evidence=(label,body,rows)=>rows.length?`<h3>${label}</h3>${entryPhrases(body,rows)}`:'';
+    return `<section class="entryReview" id="entryFinding">
+       <b>Match the starting points by hand</b>
+       <p>These passages mention different ways in. Check which lift belongs to each before sharing the draft.</p>
+       ${evidence('Notice',notice,data.notice)}${evidence('Draft',draft,data.draft)}
+       <strong>Hold for review.</strong> The reader could not verify these assignments.</section>`;
+ };
+ const approachTable=check=>{
+    const ids=row=>row.length?row.map(k=>`<b>Lift ${esc(k)}</b>`).join(' · '):'Unclear';
+    const rows=check.rows.map(r=>{
+       const changed=JSON.stringify(r.source)!==JSON.stringify(r.draft);
+       const label=!r.draft.length?'No match':changed?'Changed':'Same';
+       return `<tr><th scope="row">${esc(r.label)}</th><td>${ids(r.source)}</td>
+          <td>${ids(r.draft)}</td><td><span class="routeTag ${changed?'altered':''}">${label}</span></td></tr>`;
+    }).join('');
+    return `<table class="arrivalTable" aria-label="Lift assignments by starting point">
+       <thead><tr><th scope="col">Starting point</th><th scope="col">Notice</th><th scope="col">Draft</th><th scope="col">Result</th></tr></thead>
+       <tbody>${rows}</tbody></table>`;
+ };
+ const arrivalMessage=check=>({
+    changed:['The draft switches the lifts','Restore the lift assigned to each starting point.'],
+    missing:['Check the missing starting points','A list of lifts alone cannot tell riders which one to take.'],
+    uncertain:['Compare each starting point by hand','The labels are ambiguous or changed. Check both versions against the source.'],
+    matched:['The starting points still match','Check the rest of the wording, access conditions and service status separately.']
+ })[check.status];
+ const example=$('#arrivalDemo');
+ let arrivalData;
+ function previewArrival(index){
+    const sample=arrivalData.drafts[index], check=sample.check;
+    const [title,why]=arrivalMessage(check);
+    const line=body=>esc(body).replace(/\blift (\d+)\b/gi,'<strong>lift $1</strong>');
+    const fix=index===3;
+    const detail=index===0?'A rider at the tram stop would be sent to lift 21. The notice assigns that lift to the car park.':
+       index===2?'The lines changed order. Each starting point still leads to the same lift.':
+       fix?'Both instructions now match the original. An editor still needs to confirm the notice is current.':why;
+    for(const button of $('#arrivalOptions').children){
+       button.setAttribute('aria-pressed',String(Number(button.dataset.edit)===index));
+    }
+    $('#arrivalResult').innerHTML=`<div class="arrivalPair"><div><h3>Original notice</h3><p>${line(arrivalData.source)}</p></div>
+       <div><h3>${fix?'Restored draft':'Bulletin draft'}</h3><p>${line(sample.text)}</p></div></div>
+       <div class="arrivalCompare"><span>Number check</span><strong>${check.same_ids?'Same lift IDs':'Different lift IDs'}</strong></div>
+       <div class="arrivalDecision ${check.status==='matched'?'retained':''}">
+         <h3>${fix?'The original assignments are restored':title}</h3><p>${detail}</p>
+       </div>${approachTable(check)}
+       <div class="arrivalAction"><p><b>Hold for review.</b> Confirm with the operator before sharing.</p>
+         <button class="primary" id="arrivalRepair">${fix?'Replay swap':'Restore wording'}</button></div>`;
+    $('#arrivalRepair').onclick=()=>{
+       previewArrival(fix?0:3);
+       $('#arrivalRepair').focus({preventScroll:true});
+    };
+ }
+ async function startArrival(){
+    stop();
+    if($('#guide').open)$('#guide').close();
+    $('#arrivalResult').textContent='Loading the comparison…';
+    $('#arrivalOptions').replaceChildren();
+    const evidence=$('#arrivalEvidence');
+    evidence.hidden=true;
+    evidence.open=false;
+    example.showModal();
+    example.scrollTop=0;
+    try{
+       arrivalData=(studyData || await dataset('research')).arrival_demo;
+       if(arrivalData.drafts.some(d=>!d.hold))throw Error('Missing editorial hold');
+       const scores=arrivalData.scores, total=group=>Object.values(group).reduce((a,b)=>a+b,0);
+       $('#arrivalOptions').innerHTML=['Swap lifts','Remove labels','Reorder lines'].map((t,i)=>
+          `<button type="button" data-edit="${i}">${t}</button>`).join('');
+       for(const button of $('#arrivalOptions').children)button.onclick=()=>previewArrival(Number(button.dataset.edit));
+       evidence.querySelector('p').textContent=`All ${scores.id_sets_equal} fictional drafts kept the same lift numbers. The reader flagged all ${total(scores.changes)} swaps or omissions and recognized all ${total(scores.preserved)} preserved assignments. These edits use ${scores.patterns} patterns with three number pairs each. This tests the comparison only. No time savings or live route checks were measured.`;
+       const para=arrivalData.paragraph;
+       $('#arrivalLimit').innerHTML=`<div class="entryReview"><b>Try the same problem in a paragraph</b>
+          ${entryPhrases(para.text,para.hints)}
+          <strong>Check by hand.</strong> The reader can mark possible starting points here. It cannot verify the assignments.</div>
+          <p>On ten new publishers, six suggested IDs were correct and one was missed. The reader missed all five access conditions. Only one publisher was a transit operator, and its notice named no replacement ID.</p>`;
+       evidence.hidden=false;
+       previewArrival(0);
+    }catch{
+       $('#arrivalResult').textContent='This comparison is unavailable. Check the original assignments manually.';
+    }
+ }
+ $('#tryArrival').onclick=startArrival;
+ document.addEventListener('click',e=>{if(e.target.closest('#openArrival'))startArrival()});
  const proseFinding=(c,text,draft)=>{
-    if(c.assignment&&!c.audiences&&!c.places&&!c.qualifier?.omitted?.length)return assignmentFinding(c.assignment,text,draft);
+    const priority=c.blocked.length||c.disputed.length||c.contrary.length||c.staff?.length||c.goods?.length||
+        c.reversed_status.length||c.changed_outage||c.changed_cautions.length||c.audiences||c.places;
+    if(c.approaches&&!priority&&c.approaches.same_ids){
+       const [title,why]=arrivalMessage(c.approaches);
+       const table=c.approaches.status==='uncertain'?'':approachTable(c.approaches);
+       return `<section class="pathDiff" id="proseFinding"><h2>${title}</h2><p>${why}</p>
+          ${table}<p class="pathHold"><b>Hold for review.</b> Confirm the instructions with the operator before sharing.</p></section>`;
+    }
+    if(c.assignment&&!priority&&!c.qualifier?.omitted?.length)return assignmentFinding(c.assignment,text,draft);
     const ids=items=>items.map(esc).join(', ')||'Unclear';
     const name=items=>(items.length===1?'lift ':'lifts ')+ids(items);
     const loc=c.places;
@@ -697,6 +803,7 @@ function exitVerdict(c){
     const snippets=spans=>[...new Set(spans.map(([a,b])=>chars.slice(a,b).join('').trim()))]
       .map(s=>`<p>${esc(s)}</p>`).join('');
     const checks=(periods.length?periodPanel(periods,chars):'')+
+      unresolvedEntries(output.entry_review,text,draft)+
       (output.directions?compareDirections(output.directions):'')+
       (output.prose?proseFinding(output.prose,text,draft):'')+
       (output.support?.length?supportFinding(output):'')+

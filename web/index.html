@@ -26,8 +26,20 @@
   <ol><li><b>Follow the arrows.</b> Each arrow means one notice recommends the other lift. Open the source to check the original wording.</li>
       <li><b>Step through time.</b> See which sentences to hold and why an expired estimate doesn't prove a lift works.</li>
       <li><b>Challenge the result.</b> Change a direction to a warning in Test notices. Compare the links before and after.</li></ol>
-  <div class="guideActions"><button id="tourStart" class="primary">Play Maverick</button><button id="tourTry" class="plain">Try my own edit</button><button id="tryCopy" class="plain">Catch a lift swap</button></div>
+  <div class="guideActions"><button id="tourStart" class="primary">Play Maverick</button><button id="tourTry" class="plain">Try my own edit</button><button id="tryCopy" class="plain">Catch a lift swap</button><button id="tryArrival" class="plain">Check two starting points</button></div>
   <p class="mini">Historical records from MassDOT. Sample bulletin text is invented. This tool cannot verify a route or publish a notice.</p>
+</dialog>
+<dialog id="arrivalDemo" aria-labelledby="arrivalTitle">
+  <div class="arrivalHead">
+    <form method="dialog" class="row"><span class="upper">Draft check · Fictional example</span><button aria-label="Close starting point comparison" id="arrivalClose">×</button></form>
+    <h2 id="arrivalTitle">Which lift should each rider take?</h2>
+    <p>Compare a bulletin with the original notice before sharing it.</p>
+  </div>
+  <div class="arrivalBody">
+    <div id="arrivalOptions" role="group" aria-label="Choose a draft"></div>
+    <div id="arrivalResult" aria-live="polite" aria-atomic="true"></div>
+    <details id="arrivalEvidence"><summary>What did it catch and where can it fail?</summary><p></p><div id="arrivalLimit"></div></details>
+  </div>
 </dialog>
 <main class="bound" id="review" tabindex="-1">
   <div id="fault" role="alert" hidden></div>

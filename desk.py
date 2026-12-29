@@ -64,9 +64,10 @@ def recorded_station_search():
 def public_studies():
     from archive_check import example
     from station_watch import overview
-    from notice_demo import fixtures, exit_examples, copy_demo, archive_demo, prose_evidence, group_evidence
+    from notice_demo import fixtures, exit_examples, copy_demo, archive_demo, prose_evidence, group_evidence, arrival_demo
     studies={k:read(k+'.json') for k in STUDIES if (DATA/(k+'.json')).is_file()}
     studies["station_watch"]=overview(read("station-index.json")["stations"],read("station-retest.json"))
+    studies["arrival_demo"]=arrival_demo(read("arrival-edits.json"))
     studies["copy_demo"]=copy_demo(read("copy-sources.json"),read("copy-decisions.json"))
     studies["copy_demo"]["archive"]=archive_demo(
         read("swap-status.json"),read("swap-scale.json"),read("swap-paired.json"))

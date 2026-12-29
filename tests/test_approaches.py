@@ -92,3 +92,38 @@ class ApproachReview(unittest.TestCase):
         row = self.read("作業員はB6号機（大）を利用し、他のエレベーターは利用しないでください。")
         self.assertEqual(["B6"], [r["id"] for r in row["staff"]])
         self.assertFalse(row["model"])
+
+    def test_unbound_origins_are_hints_only(self):
+        text = "🚈 Via the west entrance, take lift 23. If using the riverside gate, take lift 54."
+        row = notice_demo.inspect(text, "Take either lift 23 or lift 54.")
+        hints = row["entry_review"]["notice"]
+        self.assertEqual(["Via the west entrance", "using the riverside gate"],
+                         [text[slice(*r["cue"])] for r in hints])
+        self.assertFalse(row["entry_review"]["draft"])
+        self.assertEqual(self.read(text)["model"], row["suggested"])
+        self.assertFalse(row["approaches"])
+        report = read_outage.read(text, "copy")
+        self.assertIn("by hand", report["review"])
+        self.assertEqual(hints, report["entry_review"])
+        reverse = notice_demo.inspect("Take lift 23 or lift 54.", text)
+        self.assertEqual(hints, reverse["entry_review"]["draft"])
+
+    def test_bound_and_repeated_places_do_not_request_reconciliation(self):
+        for text in ("From the garage: Take lift 08.\nFrom the bus stop: Take lift 21.",
+                     "Use lift 42. Arrive at the north gate. Return via the NORTH GATE.",
+                     "Via the gate, take the stairs. Return through the garage."):
+            with self.subTest(text=text):
+                self.assertFalse(notice_demo.inspect(text)["entry_review"]["notice"])
+
+    def test_availability_has_readable_context_in_both_display_modes(self):
+        text = "Lift 12 is inoperable.\nLift B7 is operational and available."
+        item = notice_demo.inspect(text)["availability"][0]
+        self.assertEqual(text.splitlines()[1], text[slice(*item["context"])])
+        self.assertEqual("B7", text[slice(*item["span"])])
+
+    def test_portable_example_contains_only_checked_answers(self):
+        report = notice_demo.arrival_demo({})
+        self.assertEqual(["changed", "missing", "matched", "matched"],
+                         [d["check"]["status"] for d in report["drafts"]])
+        self.assertTrue(all(d["hold"] for d in report["drafts"]))
+        self.assertEqual(2, len(report["paragraph"]["hints"]))
