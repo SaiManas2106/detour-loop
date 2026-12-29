@@ -1,0 +1,251 @@
+[
+  {
+    "id": "southern",
+    "agency": "Transport Victoria",
+    "station": "Southern Cross",
+    "url": "https://transport.vic.gov.au/disruptions/disruptions-information/article/southern-cross-station-temporary-pedestrian-access-changes-from-september-2026-until-late-2027",
+    "section": "transport-authority",
+    "family": "southern",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "group": "transport-authority",
+    "src": "direct",
+    "sha256": "d105a29930498ea027e42c85679c20d9af6de844742e20b6d1c32971bbb10434",
+    "normalized": "2ef98400adb4c47e00b453669c6a12aee12164bfe37d9b68e84fe606245c428d",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "newbridge",
+    "agency": "Iarnród Éireann",
+    "station": "Newbridge",
+    "url": "https://www.irishrail.ie/en-ie/train-timetables/live-departure-train-times?HWAI%3DJS%21ajax=yes&HWAI%3DJS%21js=yes&key=Athy",
+    "section": "new",
+    "family": "newbridge",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "group": "operator-outage",
+    "src": "direct",
+    "sha256": "1b1a715a603b4360a45db9d1e63ddb663c99c161e9df55f2181523c798691fcc",
+    "normalized": "c6b817fe26cc166c4ce128b51ac723ac593547730e45763d5a058080c4c9ed17",
+    "review": []
+  },
+  {
+    "id": "metrocentre",
+    "agency": "Northern Trains",
+    "station": "Metrocentre",
+    "url": "https://www.northernrailway.co.uk/journey-planner/metrocentre-to-london-cannon-street",
+    "section": "journey-planner",
+    "family": "metrocentre",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "group": "journey-planner",
+    "src": "direct",
+    "sha256": "30df8944fa97c0cdcbe6ad888e2b7703bb377c4e691b70457c73c635b98ff8ce",
+    "normalized": "57802b63566300976386dc70c36676396652dc95fc6441f0532dfb34252daf10",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "patco",
+    "agency": "Port Authority Transit Corporation",
+    "station": "General accessibility policy",
+    "url": "https://www.ridepatco.org/about/ada.html",
+    "section": "assistance-policy",
+    "family": "patco",
+    "expected": [],
+    "affected": [],
+    "condition": null,
+    "available": [],
+    "group": "assistance-policy",
+    "src": "direct",
+    "sha256": "1703aa12ee6002c2ae8bf54cc904893df0af24ca337dbb8ddc64d8215f615ef3",
+    "normalized": "975dab5954cb57c512a304d73b318040f5fe8835a1c2090efc9d74ab845211dc",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "liberty",
+    "agency": "Trenton Parking Authority",
+    "station": "Liberty Commons Garage",
+    "url": "https://tpanj.com/2022Docs/2021Minutes/pdf/August%2026%2C%202021%20Minutes.pdf#page=2",
+    "section": "garage",
+    "family": "liberty",
+    "expected": [],
+    "affected": [
+      "1"
+    ],
+    "condition": false,
+    "available": [],
+    "group": "garage",
+    "src": "direct",
+    "sha256": "7d7c65122f3be6f7f58041d91f89dae9a97271e17f13dfd54f2af38922551a75",
+    "normalized": "dd1ce89ac2cd0f0d741b83fb01a5ca2318cfa2936db5f73f43171a4c5945feaf",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "ps1",
+    "agency": "California State University San Marcos",
+    "station": "Parking Structure I",
+    "url": "https://workrequest.csusm.edu/elevator/status.php",
+    "section": "garage",
+    "family": "ps1",
+    "expected": [],
+    "affected": [
+      "1"
+    ],
+    "condition": false,
+    "available": [],
+    "group": "garage",
+    "src": "direct",
+    "sha256": "eb7540a4f6a538a18d39ab718fdd70c9159f9388bef0e3f0d480abf4894d829e",
+    "normalized": "556cfb7319cbf1f11b40e659eaa18b813645af8971e8f3a324783f6ae75bc6bb",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "dupont",
+    "agency": "Public Storage Canada",
+    "station": "Toronto A Building",
+    "url": "https://publicstoragecanada.com/self-storage-toronto/914-dupont-street/",
+    "section": "storage",
+    "family": "dupont",
+    "expected": [],
+    "affected": [
+      "1"
+    ],
+    "condition": false,
+    "available": [
+      "2"
+    ],
+    "group": "storage",
+    "src": "direct",
+    "sha256": "a2b4ac4463c7966f816dc41960d12a5ec6de1a34e5c69720a82712dc147e5c43",
+    "normalized": "fdb1b9edb50e1ce2c2daa0db2ad9341658ba9fee9c686904201740cd6bfa235b",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "uw-1",
+    "agency": "University of Waterloo",
+    "station": "Burt Matthews Hall",
+    "url": "https://uwaterloo.ca/daily-bulletin/2020-08-25",
+    "section": "campus",
+    "family": "uw-1",
+    "expected": [],
+    "affected": [
+      "1"
+    ],
+    "condition": false,
+    "available": [],
+    "group": "campus",
+    "src": "direct",
+    "sha256": "30afb7b426a93286f1b6b5f9cb13e653e5382ce0b56d0126eefcd3b2f7761d00",
+    "normalized": "866f77a84f9061aa00dc7d3835bc03ee78247d8b165e6942b690e4027e509207",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "uw-2",
+    "agency": "University of Waterloo",
+    "station": "Doug Wright Engineering",
+    "url": "https://uwaterloo.ca/daily-bulletin/2020-08-25",
+    "section": "campus",
+    "family": "uw-2",
+    "expected": [],
+    "affected": [
+      "1-1",
+      "1-2"
+    ],
+    "condition": false,
+    "available": [],
+    "group": "campus",
+    "src": "direct",
+    "sha256": "7bf452a537d1e7d543d96e4dd6c67c88a368f5cc755747db00088d8912f15d6f",
+    "normalized": "580996b32a06d2232bfbdcae1f88ea9564c68770e5e5ceb07b2ece9771a24fee",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "pima",
+    "agency": "HonorHealth",
+    "station": "Pima Center",
+    "url": "https://www.honorhealth.com/locations/specialty-care/orthopedics/pima-center",
+    "section": "conditional-replacement",
+    "family": "pima",
+    "expected": [
+      "2"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "group": "conditional-replacement",
+    "src": "direct",
+    "sha256": "a6ff4adf356cc79bf11b839a07dd2781ddedc4a752d34f6b2311a8a494468041",
+    "normalized": "4e047f3f07ca63ec8a5647585e93a40d61369f4155a925d252b91ea6a4984938",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "asakura",
+    "agency": "Asakura Kensei Hospital",
+    "station": "Health checkup floor",
+    "url": "https://www.a-kensei.jp/kenshin/map/en",
+    "section": "audience",
+    "family": "asakura",
+    "expected": [
+      "1",
+      "2"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "group": "audience",
+    "src": "direct",
+    "sha256": "28e68c7c73871ddd4effd0321ca5023db0ec0d5f584fab074f2a6105ce45c741",
+    "normalized": "a788bd9cf25f7e250ee75f0e8f5af5cf68609ab3698e92bdfacec8d787e83ac9",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "quay",
+    "agency": "Traffic Delays",
+    "station": "South Quay",
+    "url": "https://www.trafficdelays.co.uk/south-quay-lift-disruption-tfl-station-access-updates/",
+    "section": "secondary",
+    "family": "quay",
+    "expected": [],
+    "affected": [
+      "1"
+    ],
+    "condition": false,
+    "available": [],
+    "group": "secondary",
+    "src": "secondary",
+    "operator": "TfL",
+    "sha256": "abf0b919e4914dad4d53615eb4852245e2943951b0ab5104f707bd8619c6f1d2",
+    "normalized": "7240f99937e501041d0946151b4a868e3859ed92ca0a6368d8ddef6476cbaf1f",
+    "review": [
+      "prior operator or possible affiliate",
+      "verify issuing operator",
+      "outside direct operator outages"
+    ]
+  }
+]

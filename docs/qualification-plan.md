@@ -1,0 +1,23 @@
+# Fresh sources after the conditional instruction change
+
+The extraction rules were frozen at [8ff469a](https://github.com/SaiManas2106/detour-loop/commit/8ff469a). A separate [draft comparison fix](https://github.com/SaiManas2106/detour-loop/commit/7c5a14a) retained the earlier direction audit. It does not change any extraction or ID check in this study. Lock the [new labels](../data/assistance-qualification.json) before either reader runs on this batch. See the [earlier plan](qualifiers-plan.md).
+
+On December 29, 2026, we collected 12 passages from 11 publishers on purpose, with one AI-assisted interpretation. The two Waterloo items share a bulletin. The controls include station numbers, restrictions, a conditional alternative during construction, an availability statement and different audience instructions. This is a challenge set. Do not estimate prevalence from it. Keep raw text local. A search index can retain notices after an agency takes them down.
+
+| Source | Passage and labels |
+|---|---|
+| [Irish Rail](https://www.irishrail.ie/en-ie/train-timetables/live-departure-train-times?HWAI%3DJS%21ajax=yes&HWAI%3DJS%21js=yes&key=Athy) | Newbridge heading and June–July 2025 disruption text, once. 1 refers to the platform. This is the new direct rail operator row. |
+| [Northern](https://www.northernrailway.co.uk/journey-planner/metrocentre-to-london-cannon-street) | Metrocentre lift disruption sentence from the journey planner. 1 is a platform. Keep separate because a shared national feed is possible. |
+| [Transport Victoria](https://transport.vic.gov.au/disruptions/disruptions-information/article/southern-cross-station-temporary-pedestrian-access-changes-from-september-2026-until-late-2027) | The date and two bullets on the Bourke Street Concourse closure at Southern Cross, without bullet markers. A conditional substitute lift at platforms 5A–6A, no equipment ID. Count a missed condition even if there is no false ID. Authority notice. |
+| [PATCO](https://www.ridepatco.org/about/ada.html) | First sentence of the accommodation policy for an unavailable lift. No named units. A transportation request policy outside the conditional lift direction metric. |
+| [Trenton Parking Authority](https://tpanj.com/2022Docs/2021Minutes/pdf/August%2026%2C%202021%20Minutes.pdf#page=2) | Sentence under Liberty Commons on page 2. Unit 1 offline. Unit 2 needs work but is not stated to be down. Meeting minutes. |
+| [Cal State San Marcos](https://workrequest.csusm.edu/elevator/status.php) | All four PS1 status rows in display order, vertical bars between columns. Only 1 withdrawn. Other entries are ordinary status rows without a recommendation. |
+| [Public Storage Canada](https://publicstoragecanada.com/self-storage-toronto/914-dupont-street/) | First three sentences of the archived Toronto modernization notice. 1 withdrawn and 2 described as available. Score availability separately, as on the garage retest. |
+| [Waterloo](https://uwaterloo.ca/daily-bulletin/2020-08-25) | Two shutdown bullets for different buildings, without the marker. 1 is affected in BMH. 1-1 and 1-2 are distinct unit labels in DWE. Never give partial credit for a prefix. |
+| [HonorHealth](https://www.honorhealth.com/locations/specialty-care/orthopedics/pima-center) | Final two sentences of the Pima Center entrance directions. Recommend 2 only if 1 is unavailable during construction. No assertion that 1 is currently closed. Other clinic pages repeat it and are excluded. |
+| [Asakura Kensei Hospital](https://www.a-kensei.jp/kenshin/map/en) | Two audience-specific instructions. Circled 1 and 2 are recommendations for different groups, one conditional passage. No outage. |
+| [Traffic Delays](https://www.trafficdelays.co.uk/south-quay-lift-disruption-tfl-station-access-updates/) | South Quay update, without the site label. Lift 1 affected beside platform 1. This is a third-party account of a familiar operator. |
+
+HonorHealth and the PS1 rows were checked on the primary pages. The remaining captures use indexed passages, including the two dynamic travel alerts and an expired storage bulletin. Treat them as historical observations only. No account data, volunteer answers or operator metadata enter the reader.
+
+Compute per-passage recommended IDs, exact affected-ID warnings, extra restrictions, explicit availability and a condition hold with a source excerpt. For a conditional passage require evidence and a hold even if a copy contains every recommended ID. Keep the two facility recommendations for different audiences separate from the construction fallback. Report the first-party transit denominator separately. Score both versions once, preserve all failures and freeze these results.
