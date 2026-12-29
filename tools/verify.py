@@ -182,6 +182,7 @@ def main():
         ("passenger context", [*PYTHON, "tools/contexts_check.py"]),
         ("context follow-up", [*PYTHON, "tools/contexts_check.py", "--fresh"]),
         ("grouped instructions", [*PYTHON, "tools/group_check.py"]),
+        ("group follow-up", [*PYTHON, "tools/group_check.py", "--fresh"]),
         ("reuse decisions", [*PYTHON, "tools/carryover.py"]),
         ("review schedules", [*PYTHON, "tools/recheck.py"]),
         ("hourly workload", [*PYTHON, "tools/workload.py"]),

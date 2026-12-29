@@ -72,3 +72,19 @@ class InstructionGroupTests(unittest.TestCase):
         self.assertEqual([13, 0, 0, 1], [scores[k] for k in ("correct", "extra", "missed", "warnings")])
         self.assertEqual([3, 0, 0], scores["conditional"])
         self.assertEqual([3, 0, 0], scores["goods"])
+
+    def test_final_sources_keep_incomplete_lists_and_missed_conditions(self):
+        rows = check.fresh(groups=True)
+        self.assertEqual([[], [], []], [r["expected"] for r in rows if r["section"] == "new"])
+        current = audit.read("assistance-groups-results")["current"]
+        previous = audit.read("assistance-groups-baseline")
+        check.compare(rows, {"before": previous, "current": current})
+        for observations, outcomes, lists in [(previous, [5, 0, 7], 2), (current, [8, 0, 4], 4)]:
+            metrics = check.measure(rows, observations)
+            self.assertEqual(outcomes, [metrics[k] for k in ("correct", "extra", "missed")])
+            self.assertEqual(lists, sum(bool(r["expected"]) and set(r["expected"]) == set(o["recommendations"])
+                                        for r, o in zip(rows, observations, strict=True)))
+        self.assertEqual([0, 0, 6], metrics["conditional"])
+        self.assertEqual([0, 0, 3], metrics["locations"])
+        self.assertEqual([0, 0, 7], metrics["goods"])
+        self.assertEqual(1, metrics["unflagged"])

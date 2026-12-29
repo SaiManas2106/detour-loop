@@ -11,6 +11,23 @@ from tools.contexts_check import check, audit, reader, transfer
 VERSIONS = (("before", reader.predict_context), ("current", reader.predict))
 
 
+def full_round(rows, results, folder):
+    """Keep the original baseline and measure completeness per positive passage."""
+    outputs = dict(before=audit.read("assistance-groups-baseline"), current=results["current"])
+    if folder:
+        original = (("before", reader.predict_before_purpose),)
+        if check.replay(rows, folder, "groups29.json", original)["before"] != outputs["before"]:
+            raise ValueError("Check original baseline")
+    for version, observations in outputs.items():
+        if [r["id"] for r in rows] != [o["id"] for o in observations]:
+            raise ValueError("Passage order mismatch")
+        positive = [(set(r["expected"]), set(o["recommendations"]))
+                    for r, o in zip(rows, observations) if r["expected"]]
+        print(version, sum(a == b for a, b in positive), "complete of", len(positive), "positive passages")
+    check.report(rows, outputs, "Full round")
+    return outputs
+
+
 def run(fresh=False, folder=None, history=None):
     rows = check.fresh(followup=True, groups=fresh)
     scores = audit.read("assistance-groups-" + ("results" if fresh else "retest"))
@@ -20,6 +37,7 @@ def run(fresh=False, folder=None, history=None):
             raise ValueError("Check replay of " + source)
     check.report(rows, scores, "All sources" if fresh else "Development")
     if fresh:
+        full_round(rows, scores, folder)
         check.report(*transfer(rows, scores), "Mixed transfer")
         for section in sorted({r["section"] for r in rows}):
             ix = [i for i, row in enumerate(rows) if row["section"] == section]
