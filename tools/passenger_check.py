@@ -17,7 +17,8 @@ VERSIONS = (("before", reader.predict_before_purpose), ("current", reader.predic
 
 def fresh(*, followup=False, groups=False, layout=False, roles=False, clauses=False, handoff=False,
           arrival=False, paragraphs=False, scope=False, conditions=False, multilingual=False, linked=False,
-          assistance=False, advice=False, cues=False, nordic=False, priority=False):
+          assistance=False, advice=False, cues=False, nordic=False, priority=False, detours=False):
+    priority = priority or detours
     nordic = nordic or priority
     cues = cues or nordic
     advice = advice or cues
@@ -88,6 +89,9 @@ def fresh(*, followup=False, groups=False, layout=False, roles=False, clauses=Fa
     if priority:
         operator_gate.screen_batch(known, rows)
         rows = audit.read("assistance-priority")
+    if detours:
+        operator_gate.screen_batch(known, rows)
+        rows = audit.read("assistance-detours")
     for label, check in zip(rows, operator_gate.screen_batch(known, rows), strict=True):
         if label["review"] != check["review"] or (label["section"] == "new") != (not check["review"]):
             raise ValueError("Check prior exposure for " + label["id"])

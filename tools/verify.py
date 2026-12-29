@@ -213,6 +213,7 @@ def main():
         ("passenger cues", [*PYTHON, "tools/cues_check.py", "--fresh"]),
         ("Scandinavian assistance", [*PYTHON, "tools/nordic_check.py"]),
         ("Norwegian and outage triage", [*PYTHON, "tools/priority_check.py"]),
+        ("Outage controls", [*PYTHON, "tools/priority_check.py", "--detours"]),
         ("Busan reciprocal pairs", [*PYTHON, "tools/busan.py"]),
         ("arrival regression", [*PYTHON, "tools/arrival_check.py"]),
         ("arrival follow-up", [*PYTHON, "tools/arrival_check.py", "--fresh"]),

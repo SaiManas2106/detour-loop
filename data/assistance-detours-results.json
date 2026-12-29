@@ -1,0 +1,220 @@
+{
+  "scores": {
+    "before": [
+      {
+        "id": "furuset",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "lindeberg",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "retur",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "helsfyr",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "brynseng",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "liceu",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "albany",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [
+          "6"
+        ],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      }
+    ],
+    "current": [
+      {
+        "id": "furuset",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "lindeberg",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "retur",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "helsfyr",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "brynseng",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "liceu",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "albany",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [
+          "6"
+        ],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      }
+    ]
+  },
+  "prompts": {
+    "before": {
+      "furuset": null,
+      "lindeberg": [
+        13,
+        22
+      ],
+      "retur": null,
+      "helsfyr": null,
+      "brynseng": null,
+      "liceu": null,
+      "albany": null
+    },
+    "current": {
+      "furuset": null,
+      "lindeberg": [
+        13,
+        22
+      ],
+      "retur": null,
+      "helsfyr": null,
+      "brynseng": null,
+      "liceu": null,
+      "albany": null
+    }
+  }
+}

@@ -14,16 +14,18 @@ from tools import advice_check
 from tools.nordic_check import audit, reader, check, evaluate, template, unseen
 
 NEW = "priority-field-20261229.json"
+DETOURS = "detours-field-20261229.json"
 VERSIONS = (("before", reader.predict_nordic), ("current", reader.predict))
 CUES = {"before": nordic_access.cue, "current": passenger_priority.cue}
 EARLIER = ("multilingual", "linked", "actions", "advice", "cues", "nordic")
 
 
-def screen(folder, rows):
-    pending = [row for batch in EARLIER[2:] for row in audit.read("assistance-" + batch)]
+def screen(folder, rows, capture=NEW):
+    prior = EARLIER[2:] + (("priority",) if capture == DETOURS else ())
+    pending = [row for batch in prior for row in audit.read("assistance-" + batch)]
     _, older = advice_check.previous(folder)
     seen = {template(t) for t in older} | {r["pattern"] for r in pending}
-    for r, (_, text) in zip(rows, check.captured(folder, NEW, rows), strict=True):
+    for r, (_, text) in zip(rows, check.captured(folder, capture, rows), strict=True):
         if template(text) != r["pattern"] or r["pattern"] in seen:
             raise ValueError("Check capture or template " + r["id"])
         seen.add(r["pattern"])
@@ -89,6 +91,47 @@ def alternating(rows, scores):
                   "assignments unverified, excluded from metrics")
 
 
+def preserved(rows, folder, record, capture, title):
+    if folder:
+        screen(folder, rows, capture)
+        result = observations(rows, dict(check.captured(folder, capture, rows)))
+        if record:
+            guard(rows, result)
+            with (ROOT / "data" / (title + ".json")).open("x", encoding="utf-8", newline="\n") as out:
+                json.dump(result, out, ensure_ascii=False, indent=2)
+                out.write("\n")
+        if result != audit.read(title):
+            raise ValueError("Readings changed")
+    result = audit.read(title)
+    guard(rows, result)
+    return result
+
+
+def detours(folder=None, record=False):
+    """Keep the one Oslo cluster, a metro closure and a board record separate."""
+    rows = check.fresh(detours=True)
+    groups = {"reported": ("reprint", "reprint"), "metro": ("new", "direct"),
+              "airport": ("record", "direct")}
+    if {r["mode"] for r in rows} != set(groups) or len({r["pattern"] for r in rows}) != len(rows):
+        raise ValueError("Check supplementary groups")
+    for r in rows:
+        if (groups[r["mode"]] != (r["section"], r["src"]) or r["expected"] or
+                not unseen(r) or bool(r["reported_substitute"]) != (r["mode"] == "airport")
+                or set(r["affected"]) & set(r["reported_substitute"])):
+            raise ValueError("Check supplementary control " + r["id"])
+    result = preserved(rows, folder, record, DETOURS, "assistance-detours-results")
+    for name in groups:
+        selected, data = select(rows, result, lambda r: r["mode"] == name)
+        for version, decisions in data["scores"].items():
+            counts = check.measure(selected, decisions)
+            print(name, version, "passages", counts["n"], "incidents or clusters",
+                  len({r["family"] for r in selected}), "false recommendations", counts["extra"],
+                  "warnings", counts["warnings"], "unflagged", counts["unflagged"],
+                  "extra outage IDs", counts["extra_affected"], "availability labels", counts["available"][1])
+        if name == "reported":
+            print("Quoted Norwegian guidance", json.dumps(measure(selected, data)))
+
+
 def run(folder=None, record=False):
     rows = check.fresh(priority=True)
     for row in rows:
@@ -101,19 +144,7 @@ def run(folder=None, record=False):
     for field in ("agency", "pattern", "sha256", "id"):
         if len({r[field] for r in rows}) != len(rows):
             raise ValueError("Repeated source or template")
-    title = "assistance-priority-results"
-    if folder:
-        screen(folder, rows)
-        result = observations(rows, dict(check.captured(folder, NEW, rows)))
-        if record:
-            guard(rows, result)
-            with (ROOT / "data" / (title + ".json")).open("x", encoding="utf-8", newline="\n") as out:
-                json.dump(result, out, ensure_ascii=False, indent=2)
-                out.write("\n")
-        if result != audit.read(title):
-            raise ValueError("Readings changed")
-    result = audit.read(title)
-    guard(rows, result)
+    result = preserved(rows, folder, record, NEW, "assistance-priority-results")
     for label, fn in (("Norwegian", lambda r: r["mode"] in ("surface", "air")),
                       ("Surface", lambda r: r["mode"] == "surface"),
                       ("Transit outages", lambda r: r["section"] == "new"),
@@ -136,11 +167,15 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--captures", type=Path)
     cli.add_argument("--record", action="store_true")
-    cli.add_argument("--development", action="store_true")
+    group = cli.add_mutually_exclusive_group()
+    group.add_argument("--development", action="store_true")
+    group.add_argument("--detours", action="store_true")
     args = cli.parse_args()
     if (args.record or args.development) and not args.captures:
         cli.error("--record and --development require --captures")
     if args.development:
         development(args.captures)
+    elif args.detours:
+        detours(args.captures, args.record)
     else:
         run(args.captures, args.record)
