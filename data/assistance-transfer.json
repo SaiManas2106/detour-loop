@@ -1,0 +1,80 @@
+[
+  {
+    "id": "odakyu-s",
+    "agency": "Odakyu Electric Railway",
+    "station": "Shonandai",
+    "group": "operator-outage",
+    "url": "https://oerhost-origin.jp/support/eeles400000005fa-att/elevator-kouji240802.pdf#page=1",
+    "expected": [],
+    "cues": [
+      "device",
+      "staff"
+    ],
+    "sha256": "e930e0c904ef30662550cb1cceded7f11017b8aa3a00b0b8fff08fc4db1485a1",
+    "normalized": "e5ceba7983c22c2e666c0e1851736e3968066263a98c811f53f8395d82a767a8",
+    "review": []
+  },
+  {
+    "id": "odakyu-n",
+    "agency": "Odakyu Electric Railway",
+    "station": "Odakyu Nagayama",
+    "group": "operator-outage",
+    "url": "https://oerhost-origin.jp/support/h3de7600000061mw-att/nagayama-elevator250707.pdf#page=1",
+    "expected": [],
+    "cues": [
+      "device",
+      "staff"
+    ],
+    "sha256": "dcbcff113818fbd43d4721ca83475fc8bbf56b82ca20edb91bd4d8c174a3d894",
+    "normalized": "e94e1889b20e688683d79e09a6650cc3f5ca89ee90856b23216d21f552f24f76",
+    "review": []
+  },
+  {
+    "id": "seibu-k",
+    "agency": "Seibu Railway",
+    "station": "Koku-koen",
+    "group": "operator-outage",
+    "url": "https://www.seiburailway.jp/file.jsp?id=23675#page=1",
+    "expected": [],
+    "cues": [
+      "device",
+      "staff",
+      "duration",
+      "capacity",
+      "dimensions"
+    ],
+    "sha256": "066d5711b63f1367d40edc3d18bf0841737e4b209d75e17eb5abbeac8f46217c",
+    "normalized": "069fce4b5dd451062eeb0c94186bc4381d02b01500426b8d88aaea27f781031c",
+    "review": []
+  },
+  {
+    "id": "seibu-t",
+    "agency": "Seibu Railway",
+    "station": "Tamagawa-josui",
+    "group": "operator-outage",
+    "url": "https://www.seiburailway.jp/file.jsp?id=23680#page=1",
+    "expected": [],
+    "cues": [
+      "device",
+      "staff",
+      "duration",
+      "capacity",
+      "dimensions"
+    ],
+    "sha256": "dd26addee7e5c2d73055708a6d7cb167a2cf64e4c93634766a890363ec434030",
+    "normalized": "05314b28ed0791441409ec613d625a094bed88ccbb0b8c2f2fd4bf5b3b5e0557",
+    "review": []
+  },
+  {
+    "id": "seibu-n",
+    "agency": "Seibu Railway",
+    "station": "Nerima",
+    "group": "operator-outage",
+    "url": "https://www.seiburailway.jp/file.jsp?railway%2Fstation%2Ffile%2F20241217_nerima_ev.pdf=#page=1",
+    "expected": [],
+    "cues": [],
+    "sha256": "95c5fed31379a5e084db4bed87d3c2bf221f229cf06c1ab2e371fcb93dfb6a44",
+    "normalized": "326558332e8fa5aa976ad88bb1b376b18ed2cda85280dcfc080a0f73485b678e",
+    "review": []
+  }
+]

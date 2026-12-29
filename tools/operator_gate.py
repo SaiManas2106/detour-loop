@@ -11,6 +11,8 @@ DATA = Path(__file__).resolve().parents[1]/"data"
 # Previous sources identified by directory IDs or archived by a third party.
 # This map is evaluation metadata only. The reader never sees it.
 FAMILIES = (
+    ("Odakyu Electric Railway","Odakyu","小田急電鉄株式会社","小田急電鉄"),
+    ("Seibu Railway","Seibu","西武鉄道株式会社","西武鉄道"),
     ("Sagami Railway","Sotetsu","Sotetsu Railway","Sagami Railway Co., Ltd.","相模鉄道株式会社","相模鉄道"),
     ("Kobe City Transportation Bureau","Kobe Municipal Subway","Kobe City Subway","神戸市交通局"),
     ("Metropolitano de Lisboa","Metro de Lisboa","Lisbon Metro","Metropolitano de Lisboa E.P.E."),
@@ -176,6 +178,7 @@ def main():
         from tools import prose_audit
         prior,_=prose_audit.audit()
         screen_batch(prior,prose_audit.read("assistance-sources"))
+        screen_batch(prior,prose_audit.read("assistance-transfer"))
         rows=screen_batch(prior,json.loads(args.batch.read_bytes()))
     for r in rows:
         print(r["id"],r["operator"],", ".join(r["review"]) or "check provenance manually")
