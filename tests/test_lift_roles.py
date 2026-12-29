@@ -71,3 +71,19 @@ class LiftRoleTests(unittest.TestCase):
         m = check.measure(rows, new["current"])
         self.assertEqual([11, 1, 1, 6, 2],
                          [m[k] for k in ("correct", "extra", "missed", "warnings", "unflagged")])
+
+    def test_followup_does_not_count_prior_publishers_or_escalators_as_rail_lifts(self):
+        labels = check.fresh(roles=True)
+        results = audit.read("assistance-roles-results")
+        self.assertFalse(any(r["section"] == "new" for r in labels))
+        keep = [i for i, r in enumerate(labels) if r["section"] not in ("prior", "related")]
+        self.assertEqual(17, len(keep))
+        self.assertEqual({"hotta", "education"}, {r["id"] for r in labels if r["section"] == "prior"})
+        self.assertEqual(5, sum(len(r["expected"]) for r in labels if r["section"] == "escalator-outage"))
+        check.compare(labels, results)
+        for readings in results.values():
+            m = check.measure([labels[i] for i in keep], [readings[i] for i in keep])
+            self.assertEqual([1, 2, 17], [m[key] for key in ("correct", "extra", "missed")])
+            self.assertEqual([2, 0, 2], m["goods"])
+            self.assertEqual([0, 0, 6], m["conditional"])
+            self.assertEqual([1, 0, 1], m["locations"])

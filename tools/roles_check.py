@@ -33,7 +33,7 @@ def run(fresh=False, folder=None, history=None):
     rows = check.fresh(layout=not fresh, roles=fresh)
     scores = audit.read("assistance-roles-" + ("results" if fresh else "retest"))
     if folder:
-        src = "roles29.json" if fresh else "layout29.json"
+        src = "role-followup29.json" if fresh else "layout29.json"
         if check.replay(rows, folder, src, VERSIONS) != scores:
             raise ValueError("Check replay of " + src)
     evaluate(rows, scores, "All sources" if fresh else "Development")
