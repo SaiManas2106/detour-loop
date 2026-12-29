@@ -87,6 +87,8 @@ def public_studies():
     from detour_steps import scenario
     studies["busan"] = scenario(read("busan.json"))
     studies["busan"]["integrity"] = read("busan-review.json")
+    from draft_shift import exercise
+    studies["shift"] = exercise()
     studies["timing"]=read("revision-results.json")["all"]
     studies["changed_ids"]=read("revision-examples.json")
     studies["revision_scores"]=read("revision-readings.json")["metrics"]

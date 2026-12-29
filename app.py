@@ -11,6 +11,7 @@ ASSETS={'/':('index.html','text/html'),'/desk.css':('desk.css','text/css'),
         '/draft_trial.js':('draft_trial.js','text/javascript'),'/draft_trial.css':('draft_trial.css','text/css'),
         '/depth.js':('depth.js','text/javascript'),'/depth.css':('depth.css','text/css'),
         '/busan.js':('busan.js','text/javascript'),'/busan.css':('busan.css','text/css'),
+        '/shift.js':('shift.js','text/javascript'),'/shift.css':('shift.css','text/css'),
         '/impact.js':('impact.js','text/javascript'),'/impact.css':('impact.css','text/css'),
         '/inspect.js':('inspect.js','text/javascript'),'/lab.js':('lab.js','text/javascript'),
         '/desk.js':('desk.js','text/javascript'),'/mark.svg':('mark.svg','image/svg+xml')}

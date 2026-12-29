@@ -15,6 +15,8 @@
   <script defer src="/depth.js"></script>
   <link rel="stylesheet" href="/busan.css">
   <script defer src="/busan.js"></script>
+  <link rel="stylesheet" href="/shift.css">
+  <script defer src="/shift.js"></script>
 </head>
 <body>
 <a class="skip" href="#review">Skip to review</a>
@@ -32,7 +34,30 @@
       <li><b>Challenge the result.</b> Change a direction to a warning in Test notices. Compare the links before and after.</li></ol>
   <div class="guideActions"><button id="tourStart" class="primary">Play Maverick</button><button id="tourTry" class="plain">Try my own edit</button><button id="tryCopy" class="plain">Catch a lift swap</button><button id="tryArrival" class="plain">Check two starting points</button><button id="tryDepth" class="plain" aria-haspopup="dialog">Find the missing step</button></div>
   <button id="tryBusan" class="busanLaunch" aria-haspopup="dialog">Test two Busan outages <span aria-hidden="true">→</span></button>
+  <button id="tryShift" aria-haspopup="dialog">Review five drafts <span aria-hidden="true">→</span></button>
   <p class="mini">MassDOT history and Busan contingency plans. Sample bulletin text is invented. This tool cannot verify a route or publish a notice.</p>
+</dialog>
+<dialog id="shiftDialog" aria-labelledby="shiftTitle">
+  <div class="shiftHead">
+    <form method="dialog"><button id="shiftClose" aria-label="Close draft review">×</button></form>
+    <div class="upper">Editor exercise · Fictional notices</div>
+    <h2 id="shiftTitle">Can this draft move on?</h2>
+    <p>Compare the wording. Hold a draft if it loses a condition or suggests an unverified lift.</p>
+  </div>
+  <div id="shiftContent" hidden>
+    <div class="shiftNav">
+      <label for="shiftSelect" id="shiftIndex"></label><select id="shiftSelect"></select>
+    </div>
+    <div id="shiftPair"></div>
+    <div id="shiftDecide" role="group" aria-label="Your editorial decision">
+      <button class="plain" id="shiftPass">Wording matches</button>
+      <button class="primary" id="shiftHold">Hold for review</button>
+    </div>
+    <div id="shiftResponse" role="status" aria-atomic="true"></div>
+    <div id="shiftWork"></div>
+    <p class="shiftNote">Prepared examples with English explanations. Your choices stay in this window. A wording match cannot confirm a working route.</p>
+  </div>
+  <p id="shiftError" role="alert" hidden>Draft review could not load. Close and reopen this example.</p>
 </dialog>
 <dialog id="busanDialog" aria-labelledby="busanTitle">
   <div class="busanHead">

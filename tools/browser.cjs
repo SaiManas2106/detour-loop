@@ -984,7 +984,35 @@ const assert=require('node:assert/strict');
    await p.keyboard.press('Escape');
    assert.equal(await p.evaluate(()=>document.activeElement.id),'help');
  }
+ async function shiftReview(){
+   const dlg=p.locator('#shiftDialog'), pick=p.locator('#shiftSelect');
+   const tag=(p.url().startsWith('file:')?'portable':'local')+'-'+p.viewportSize().width;
+   await p.locator('#help').click();
+   await p.locator('#tryShift').click();
+   await pick.waitFor({state:'visible'});
+   assert.equal(await pick.locator('option').count(),5);
+   assert.match(await p.innerText('#shiftWork'),/2 of 4 issues.*4 of 4 issues/s);
+   await p.locator('#shiftHold').press('Enter');
+   assert.match(await p.innerText('#shiftResponse'),/ID lists match.*Restore.*03/s);
+   await dlg.screenshot({path:path.join(dir,'shift-'+tag+'.png')});
+   await p.locator('#shiftFix').click();
+   assert.equal(await pick.inputValue(),'2');
+   await p.locator('#shiftPass').click();
+   assert.match(await p.innerText('#shiftResponse'),/Wording matches/);
+   for(const [i,proof] of [[1,/lists differ.*lift 18/s],[3,/lists match.*crew/s],[4,/operator.*82/s]]){
+     await pick.selectOption(String(i));
+     await p.locator('#shiftHold').click();
+     assert.match(await p.innerText('#shiftResponse'),proof);
+     assert.equal(await dlg.evaluate(el=>el.scrollWidth<=el.clientWidth),true);
+   }
+   await p.locator('#shiftNext').press('Enter');
+   assert.equal(await pick.inputValue(),'0');
+   assert.match(await p.innerText('#shiftResponse'),/Restore/);
+   await p.keyboard.press('Escape');
+   assert.equal(await p.evaluate(()=>document.activeElement.id),'help');
+ }
  async function arrival(){
+   await shiftReview();
    await busan();
    await depth();
    const surface=p.url().startsWith('file:')?'portable':'local';
