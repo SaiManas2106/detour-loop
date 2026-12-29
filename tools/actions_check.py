@@ -12,7 +12,7 @@ from tools.linked_check import audit, reader, check, evaluate, subset, template,
 
 
 NEW = "actions-field-20261229.json"
-VERSIONS = (("before", reader.predict_linked), ("current", reader.predict))
+VERSIONS = (("before", reader.predict_linked), ("current", reader.predict_actions))
 
 
 def previous(folder):
@@ -21,11 +21,13 @@ def previous(folder):
     return count + 1, set(samples).union(recent.values())
 
 
-def screen(folder, rows):
-    _, earlier = previous(folder)
-    seen = {template(t) for t in earlier} | {r["pattern"] for r in check.fresh(linked=True)}
+def screen(folder, rows, *, filename=NEW, history=previous, pending=None):
+    _, earlier = history(folder)
+    if pending is None:
+        pending = check.fresh(linked=True)
+    seen = {template(t) for t in earlier} | {r["pattern"] for r in pending}
     owners = set()
-    for r, (_, text) in zip(rows, check.captured(folder, NEW, rows), strict=True):
+    for r, (_, text) in zip(rows, check.captured(folder, filename, rows), strict=True):
         owner = check.operator_gate.key(r["agency"])
         if (not unseen(r) or r["src"] != "direct" or r["pattern"] != template(text)
                 or owner in owners or r["pattern"] in seen):
@@ -34,12 +36,12 @@ def screen(folder, rows):
         seen.add(r["pattern"])
 
 
-def archive(folder):
-    count, texts = previous(folder)
+def archive(folder, *, history=previous, versions=VERSIONS):
+    count, texts = history(folder)
     weights = reader.load()
     changes = 0
     for t in texts:
-        a, b = [fn(t, weights) for _, fn in VERSIONS]
+        a, b = [fn(t, weights) for _, fn in versions]
         if a == b:
             continue
         changes += 1
