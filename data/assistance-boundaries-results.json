@@ -1,0 +1,454 @@
+{
+  "before": {
+    "results": [
+      {
+        "id": "la-1",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": []
+      },
+      {
+        "id": "la-4",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": []
+      },
+      {
+        "id": "la-5",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": []
+      },
+      {
+        "id": "la-6",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": []
+      },
+      {
+        "id": "la-7",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": []
+      },
+      {
+        "id": "la-8",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": []
+      },
+      {
+        "id": "db-2",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": []
+      },
+      {
+        "id": "db-6",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": []
+      },
+      {
+        "id": "metra-0",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": []
+      },
+      {
+        "id": "metra-1",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": []
+      },
+      {
+        "id": "metra-2",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": []
+      },
+      {
+        "id": "la-9",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": []
+      }
+    ],
+    "summary": {
+      "new/Los Angeles County Metropolitan Transportation Authority": {
+        "all": {
+          "n": 6,
+          "correct": 0,
+          "extra": 0,
+          "missed": 0,
+          "exact": 6,
+          "precision": null,
+          "recall": null,
+          "precision_interval": null,
+          "recall_interval": null,
+          "warnings": 0,
+          "unflagged": 0,
+          "extra_affected": 0,
+          "control_warnings": 0,
+          "controls": 0
+        },
+        "first": {
+          "n": 2,
+          "correct": 0,
+          "extra": 0,
+          "missed": 0,
+          "exact": 2,
+          "precision": null,
+          "recall": null,
+          "precision_interval": null,
+          "recall_interval": null,
+          "warnings": 0,
+          "unflagged": 0,
+          "extra_affected": 0,
+          "control_warnings": 0,
+          "controls": 0
+        }
+      },
+      "new/DB InfraGO": {
+        "all": {
+          "n": 2,
+          "correct": 0,
+          "extra": 0,
+          "missed": 0,
+          "exact": 2,
+          "precision": null,
+          "recall": null,
+          "precision_interval": null,
+          "recall_interval": null,
+          "warnings": 0,
+          "unflagged": 0,
+          "extra_affected": 0,
+          "control_warnings": 0,
+          "controls": 0
+        },
+        "first": {
+          "n": 1,
+          "correct": 0,
+          "extra": 0,
+          "missed": 0,
+          "exact": 1,
+          "precision": null,
+          "recall": null,
+          "precision_interval": null,
+          "recall_interval": null,
+          "warnings": 0,
+          "unflagged": 0,
+          "extra_affected": 0,
+          "control_warnings": 0,
+          "controls": 0
+        }
+      },
+      "repost/Metra": {
+        "all": {
+          "n": 3,
+          "correct": 0,
+          "extra": 0,
+          "missed": 0,
+          "exact": 3,
+          "precision": null,
+          "recall": null,
+          "precision_interval": null,
+          "recall_interval": null,
+          "warnings": 0,
+          "unflagged": 0,
+          "extra_affected": 0,
+          "control_warnings": 0,
+          "controls": 0
+        },
+        "first": {
+          "n": 3,
+          "correct": 0,
+          "extra": 0,
+          "missed": 0,
+          "exact": 3,
+          "precision": null,
+          "recall": null,
+          "precision_interval": null,
+          "recall_interval": null,
+          "warnings": 0,
+          "unflagged": 0,
+          "extra_affected": 0,
+          "control_warnings": 0,
+          "controls": 0
+        }
+      },
+      "repost/Los Angeles County Metropolitan Transportation Authority": {
+        "all": {
+          "n": 1,
+          "correct": 0,
+          "extra": 0,
+          "missed": 0,
+          "exact": 1,
+          "precision": null,
+          "recall": null,
+          "precision_interval": null,
+          "recall_interval": null,
+          "warnings": 0,
+          "unflagged": 0,
+          "extra_affected": 0,
+          "control_warnings": 0,
+          "controls": 0
+        },
+        "first": {
+          "n": 1,
+          "correct": 0,
+          "extra": 0,
+          "missed": 0,
+          "exact": 1,
+          "precision": null,
+          "recall": null,
+          "precision_interval": null,
+          "recall_interval": null,
+          "warnings": 0,
+          "unflagged": 0,
+          "extra_affected": 0,
+          "control_warnings": 0,
+          "controls": 0
+        }
+      }
+    }
+  },
+  "current": {
+    "results": [
+      {
+        "id": "la-1",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": []
+      },
+      {
+        "id": "la-4",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": []
+      },
+      {
+        "id": "la-5",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": []
+      },
+      {
+        "id": "la-6",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": []
+      },
+      {
+        "id": "la-7",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": []
+      },
+      {
+        "id": "la-8",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": []
+      },
+      {
+        "id": "db-2",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": []
+      },
+      {
+        "id": "db-6",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": []
+      },
+      {
+        "id": "metra-0",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": []
+      },
+      {
+        "id": "metra-1",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": []
+      },
+      {
+        "id": "metra-2",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": []
+      },
+      {
+        "id": "la-9",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": []
+      }
+    ],
+    "summary": {
+      "new/Los Angeles County Metropolitan Transportation Authority": {
+        "all": {
+          "n": 6,
+          "correct": 0,
+          "extra": 0,
+          "missed": 0,
+          "exact": 6,
+          "precision": null,
+          "recall": null,
+          "precision_interval": null,
+          "recall_interval": null,
+          "warnings": 0,
+          "unflagged": 0,
+          "extra_affected": 0,
+          "control_warnings": 0,
+          "controls": 0
+        },
+        "first": {
+          "n": 2,
+          "correct": 0,
+          "extra": 0,
+          "missed": 0,
+          "exact": 2,
+          "precision": null,
+          "recall": null,
+          "precision_interval": null,
+          "recall_interval": null,
+          "warnings": 0,
+          "unflagged": 0,
+          "extra_affected": 0,
+          "control_warnings": 0,
+          "controls": 0
+        }
+      },
+      "new/DB InfraGO": {
+        "all": {
+          "n": 2,
+          "correct": 0,
+          "extra": 0,
+          "missed": 0,
+          "exact": 2,
+          "precision": null,
+          "recall": null,
+          "precision_interval": null,
+          "recall_interval": null,
+          "warnings": 0,
+          "unflagged": 0,
+          "extra_affected": 0,
+          "control_warnings": 0,
+          "controls": 0
+        },
+        "first": {
+          "n": 1,
+          "correct": 0,
+          "extra": 0,
+          "missed": 0,
+          "exact": 1,
+          "precision": null,
+          "recall": null,
+          "precision_interval": null,
+          "recall_interval": null,
+          "warnings": 0,
+          "unflagged": 0,
+          "extra_affected": 0,
+          "control_warnings": 0,
+          "controls": 0
+        }
+      },
+      "repost/Metra": {
+        "all": {
+          "n": 3,
+          "correct": 0,
+          "extra": 0,
+          "missed": 0,
+          "exact": 3,
+          "precision": null,
+          "recall": null,
+          "precision_interval": null,
+          "recall_interval": null,
+          "warnings": 0,
+          "unflagged": 0,
+          "extra_affected": 0,
+          "control_warnings": 0,
+          "controls": 0
+        },
+        "first": {
+          "n": 3,
+          "correct": 0,
+          "extra": 0,
+          "missed": 0,
+          "exact": 3,
+          "precision": null,
+          "recall": null,
+          "precision_interval": null,
+          "recall_interval": null,
+          "warnings": 0,
+          "unflagged": 0,
+          "extra_affected": 0,
+          "control_warnings": 0,
+          "controls": 0
+        }
+      },
+      "repost/Los Angeles County Metropolitan Transportation Authority": {
+        "all": {
+          "n": 1,
+          "correct": 0,
+          "extra": 0,
+          "missed": 0,
+          "exact": 1,
+          "precision": null,
+          "recall": null,
+          "precision_interval": null,
+          "recall_interval": null,
+          "warnings": 0,
+          "unflagged": 0,
+          "extra_affected": 0,
+          "control_warnings": 0,
+          "controls": 0
+        },
+        "first": {
+          "n": 1,
+          "correct": 0,
+          "extra": 0,
+          "missed": 0,
+          "exact": 1,
+          "precision": null,
+          "recall": null,
+          "precision_interval": null,
+          "recall_interval": null,
+          "warnings": 0,
+          "unflagged": 0,
+          "extra_affected": 0,
+          "control_warnings": 0,
+          "controls": 0
+        }
+      }
+    }
+  }
+}

@@ -163,6 +163,8 @@ def main():
         ("board retest", [*PYTHON, "tools/board_check.py", "--current"]),
         ("regional first", [*PYTHON, "tools/regional_check.py"]),
         ("regional retest", [*PYTHON, "tools/regional_check.py", "--current"]),
+        ("regional follow-up", [*PYTHON, "tools/regional_check.py", "--holdout"]),
+        ("role rotations", [*PYTHON, "tools/list_challenge.py"]),
         ("review schedules", [*PYTHON, "tools/recheck.py"]),
         ("hourly workload", [*PYTHON, "tools/workload.py"]),
         ("draft workload", [*PYTHON, "tools/impact.py"]),

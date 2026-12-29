@@ -1,0 +1,26 @@
+[
+  {
+    "id": "kh-tw",
+    "agency": "Kaohsiung Armed Forces General Hospital",
+    "station": "Military Medical Building",
+    "url": "https://802.mnd.gov.tw/articles/115-6-11-1000-1230-1-5",
+    "section": "adjacent",
+    "family": "shared-list",
+    "expected": [
+      "6",
+      "7"
+    ],
+    "affected": [
+      "5"
+    ],
+    "src": "indexed",
+    "group": "non-transit",
+    "sha256": "6053a7a5738642aadd70b894aaf50da343e5740a36890dff7d89632151a62a78",
+    "normalized": "0e3c31e83b766467d2b50f213672e69116b52c8e2ccfc13a4099c40c11495cdf",
+    "review": [
+      "prior operator or possible affiliate",
+      "prior host",
+      "outside direct operator outages"
+    ]
+  }
+]
