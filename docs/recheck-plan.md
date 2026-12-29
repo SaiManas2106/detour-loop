@@ -1,0 +1,16 @@
+# When would an editor see the warning?
+
+These two checks start from [ccd8c8f](https://github.com/SaiManas2106/detour-loop/commit/ccd8c8f). Keep them separate. Neither estimates time saved by a person.
+
+## A new operator with track numbers
+
+Take every row under the current elevator outage heading on [DSB’s status page](https://www.dsb.dk/trafikinformation/elevatorer/) in the December 29 capture. Prepend that heading and one newline to each row. Omit page formatting. Stop before escalators. There are 12 rows, nine stations and no offered substitute. The two København Syd rows have explicit affected IDs, one abbreviated. Track numbers, dates and locations cannot identify a recommended lift. Record which numbers the local reader presents as recommendations, which it identifies as affected, and whether it explicitly warns about proposing those affected IDs. Test all rows, with no supplied facility or station. A single AI reading supplied these [labels and digests](../data/assistance-dsb.json). A control-only test cannot measure recall on replacements.
+
+## Comparison of review schedules on the known Boston archive
+
+Use the [pinned MassDOT archive](incidence.md) from January 1, 2019 through December 27, 2026 UTC. This is a new timing comparison on a familiar source. Some data and templates recur in development. Keep the whole interval together so a December publication can overlap a January change.
+
+1. Use the existing independent [numeric reference screen](../tools/scan_archive.py) with matching facility and heading, known starts and explicit ends on both sides. Retain every unordered pair of different alert IDs with at least one cross-reference. Keep the **first continuous window** per pair, merging adjacent revisions only while the same facilities remain involved and there is still a reference. Report reciprocal windows separately. Distinct alert IDs may describe the same incident. Possible, open-ended overlaps merit review but are outside these timing counts.
+2. Run the existing English desk on the original records as of each change in those windows. Hide later versions and future withdrawal times. Record disagreement with the independent screen. A reference is a prompt to inspect a pair, not proof that the advice conflicts. Include misses in the denominator. The screen cannot label precision and does not check all possible false alarms.
+3. Compare opportunities to see a desk flag if the editor checks on the hour, every 30, 15 or 5 minutes, on either notice’s publication, or on publication and known starts. Include delayed checks at 1, 5 and 15 minutes after the latter triggers. Use half-open windows and count a review right at the end as missed. Sweep every whole-minute offset of the fixed schedules. Report first-flag delays for captured windows and the count missed, including the zero-delay assumption. Never infer service restoration or when anyone actually read a notice.
+4. Save times, identifiers and desk outcomes for independent offline arithmetic. Check replay against the local archive. Expose a next-check time computed only from currently visible notices, never later publications. An editor needs to recheck the original at that time or on an earlier change. Nothing here automatically publishes a route, runs a background poll or contacts riders.

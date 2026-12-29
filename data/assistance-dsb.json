@@ -1,0 +1,138 @@
+[
+  {
+    "id": "dsb-01",
+    "agency": "DSB",
+    "station": "Gentofte",
+    "group": "operator-outage",
+    "url": "https://www.dsb.dk/trafikinformation/elevatorer/",
+    "expected": [],
+    "affected": [],
+    "sha256": "236cc378b23d418962f61b1d8f8fcdc77719320097daaa72084afe6e0e2a907b",
+    "normalized": "8011f7e06e98a8ccf1bc053d04bd972422a6633b65651d450bc500fbbc8bed7c"
+  },
+  {
+    "id": "dsb-02",
+    "agency": "DSB",
+    "station": "Gentofte",
+    "group": "operator-outage",
+    "url": "https://www.dsb.dk/trafikinformation/elevatorer/",
+    "expected": [],
+    "affected": [],
+    "sha256": "427d3f0d41d5743f9a767933a36050c002e0fe1fda3d1ff0d215457cb187704f",
+    "normalized": "f44d68268465e1a46ce3eeb566b6a00d53672b287310b8fe9bcd6f512e62edef"
+  },
+  {
+    "id": "dsb-03",
+    "agency": "DSB",
+    "station": "Herlev",
+    "group": "operator-outage",
+    "url": "https://www.dsb.dk/trafikinformation/elevatorer/",
+    "expected": [],
+    "affected": [],
+    "sha256": "c03602d12633161655345f4abee15c2709a62a93dca8f167767a6bf2b71c5cb4",
+    "normalized": "8b0f3929e2feabf060f6389f8438a6938e91de09d741b8cf373cee1f6c6b3e1f"
+  },
+  {
+    "id": "dsb-04",
+    "agency": "DSB",
+    "station": "Jerne",
+    "group": "operator-outage",
+    "url": "https://www.dsb.dk/trafikinformation/elevatorer/",
+    "expected": [],
+    "affected": [],
+    "sha256": "da70bc14927f7bd9e828aac09539c7895e78df5d813dddc0e737505a83c8ad6e",
+    "normalized": "8b619674f52e22ad1356dea47482b7871d7a2eb7d6b7df5623af8dcd3e1c31dd"
+  },
+  {
+    "id": "dsb-05",
+    "agency": "DSB",
+    "station": "København Syd",
+    "group": "operator-outage",
+    "url": "https://www.dsb.dk/trafikinformation/elevatorer/",
+    "expected": [],
+    "affected": [
+      "2"
+    ],
+    "sha256": "44eeb0bfe9f1698bb0e6afb1aeae2f8b6f0d509278246cfe6f1c3e72d45cb8bb",
+    "normalized": "1664d95660ee6ae2bc72c7836e04f2266c04e6ff60364db18ef0a7dddd5cca49"
+  },
+  {
+    "id": "dsb-06",
+    "agency": "DSB",
+    "station": "København Syd",
+    "group": "operator-outage",
+    "url": "https://www.dsb.dk/trafikinformation/elevatorer/",
+    "expected": [],
+    "affected": [
+      "6"
+    ],
+    "sha256": "3cdb68508603fd329a5a9d117ec04f4525c44f307dd53fb5eaf890859cd4aaef",
+    "normalized": "4b25b0d444e7e338e0b0bd335f38624986628de50f3b19482f863204bd927991"
+  },
+  {
+    "id": "dsb-07",
+    "agency": "DSB",
+    "station": "Kokkedal",
+    "group": "operator-outage",
+    "url": "https://www.dsb.dk/trafikinformation/elevatorer/",
+    "expected": [],
+    "affected": [],
+    "sha256": "aa5621efc64d360924e0894026548acbf2f91415318ecfe5797fce3239204e72",
+    "normalized": "81f84a7ecf6e4eb37b7bcc4d9a77ba4539b925cdac3c804270166fb7e5460826"
+  },
+  {
+    "id": "dsb-08",
+    "agency": "DSB",
+    "station": "Tårnby",
+    "group": "operator-outage",
+    "url": "https://www.dsb.dk/trafikinformation/elevatorer/",
+    "expected": [],
+    "affected": [],
+    "sha256": "911f54784d18902f1b1c27349f59ff9c546a87bb2fb3d1c0258216abb341034b",
+    "normalized": "6e441e4045720c419681ac09ffbafaade796fb349c1c62b1eb10aca0b0ef9590"
+  },
+  {
+    "id": "dsb-09",
+    "agency": "DSB",
+    "station": "Valby",
+    "group": "operator-outage",
+    "url": "https://www.dsb.dk/trafikinformation/elevatorer/",
+    "expected": [],
+    "affected": [],
+    "sha256": "b02e0bbafc647754b51b2bd470a235407333bdebd75c45e36e6c6041129841c0",
+    "normalized": "40d2059224562e06179a02c7f5890fbca5cbbde7a9c5f18b76d1c3aea1256dde"
+  },
+  {
+    "id": "dsb-10",
+    "agency": "DSB",
+    "station": "Viby J",
+    "group": "operator-outage",
+    "url": "https://www.dsb.dk/trafikinformation/elevatorer/",
+    "expected": [],
+    "affected": [],
+    "sha256": "a95c5d62d65c65065be9b3c72b7e0ebffb9c5c700e9d71a4ec101997d518415c",
+    "normalized": "cfa845e0b209ab50efc73adffd5e40ca1361931313592fc9c2d7bdd5fae2c770"
+  },
+  {
+    "id": "dsb-11",
+    "agency": "DSB",
+    "station": "Østerport",
+    "group": "operator-outage",
+    "url": "https://www.dsb.dk/trafikinformation/elevatorer/",
+    "expected": [],
+    "affected": [],
+    "sha256": "04c26328a362166e8f5187103ca72c43f06bd796c491b943dbc12547198e2ba0",
+    "normalized": "9526d29d128a98ffcb2c6a0e57e5ad7fd73a8f0f0d4e7c288e5ad86fe50d5322"
+  },
+  {
+    "id": "dsb-12",
+    "agency": "DSB",
+    "station": "Østerport",
+    "group": "operator-outage",
+    "url": "https://www.dsb.dk/trafikinformation/elevatorer/",
+    "expected": [],
+    "affected": [],
+    "sha256": "3a9beb349e132f2ebda3f1f7624513a7573b58cdfd11abf3f6ef436f8ba9f245",
+    "normalized": "d9da0a06440d2d215b0835cc5cd5da916d69dbb65be7ce96be2450d45702697b"
+  }
+]
