@@ -174,10 +174,14 @@ def predict_before_windows(text, weights):
     return data
 
 
-def predict(text, weights):
+def predict_before_qualifiers(text, weights):
     data = predict_before_windows(text, weights)
     work_windows.apply(text, data, base.record_affected)
     return data
+
+
+def predict(text, weights):
+    return predict_before_qualifiers(text, weights)
 
 
 def changed_support(text,draft,source,target):

@@ -96,7 +96,7 @@ def confirmation(folder):
     report = audit.read("assistance-revision-results")
     if regional.lost(rows, report["before"], report["current"]):
         raise ValueError("Check prior correct links and warnings")
-    for name, predict in (("before", reader.predict_before_windows), ("current", reader.predict)):
+    for name, predict in (("before", reader.predict_before_windows), ("current", reader.predict_before_qualifiers)):
         if folder and report[name] != follow_up(folder, rows, predict):
             raise ValueError("Confirm the source and reading for " + name)
         for key, group in regional.summarize(rows, report[name]).items():
@@ -108,10 +108,9 @@ def confirmation(folder):
                 print(name, item["id"], "marked condition", bool(obs["conditions"]), "hold", obs["hold"])
 
 
-def regression(folder):
+def archived(folder, extra=()):
     """Private, offline snapshot comparison. No text or participant output."""
     import json
-    from collections import Counter
 
     # Only the historical notice collections. One vote per text, no scores
     # inferred from unlabeled rows and no new works examples included here.
@@ -124,6 +123,7 @@ def regression(folder):
         "location-holdout", "location-probe", "location-verify", "roles29", "steps28",
         "dsb29", "jp-transfer29", "assistance29", "confirmation29", "entrances29",
         "passages29", "regional29", "transfer29", "kaohsiung29"))
+    paths.extend(folder / name for name in extra)
     examples = set()
     for path in paths:
         items = json.loads(path.read_bytes())
@@ -134,15 +134,22 @@ def regression(folder):
             if not isinstance(text, str) or not text.strip() or len(text) > 16000:
                 raise ValueError(f"Check input in {path.name}")
             examples.add(text)
+    return len(paths), examples
+
+
+def regression(folder):
+    from collections import Counter
+
+    count, examples = archived(folder)
     weights = reader.load()
     changes = Counter()
     for text in sorted(examples):
         before = reader.predict_before_windows(text, weights)
-        after = reader.predict(text, weights)
+        after = reader.predict_before_qualifiers(text, weights)
         for key in before.keys() | after.keys():
             if before.get(key) != after.get(key):
                 changes[key] += 1
-    print(len(paths), "archived files,", len(examples), "distinct earlier texts, field changes", dict(changes))
+    print(count, "archived files,", len(examples), "distinct earlier texts, field changes", dict(changes))
     if changes:
         raise ValueError("Check differences on the earlier captures before release")
 
@@ -163,7 +170,7 @@ if __name__ == "__main__":
     rows = labels()
     first = audit.read("assistance-windows-first")
     selected = audit.read("assistance-windows-retest") if args.current else first
-    predict = reader.predict if args.current else reader.predict_before_windows
+    predict = reader.predict_before_qualifiers if args.current else reader.predict_before_windows
     if args.captures and selected != replay(args.captures, rows, predict):
         raise ValueError("Check the readings and source digests")
     stats(rows, first, selected)
