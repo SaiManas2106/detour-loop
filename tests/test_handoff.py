@@ -1,7 +1,7 @@
 import unittest
 
 import audience_role
-from tools import handoff_check as bench
+from tools import handoff_check as bench, read_outage
 
 
 class HandoffTest(unittest.TestCase):
@@ -30,6 +30,23 @@ class HandoffTest(unittest.TestCase):
         row = self.read("Staff only:\nDo not take lift 6.\nTake lift 7.")
         self.assertFalse(row["model"])
         self.assertEqual(["7"], [h["id"] for h in row["staff"]])
+
+    def test_cli_separates_reused_ids_and_does_not_hide_roles(self):
+        body = "Staff only: Take lift 08. Then transfer to elevator 4.\nPassengers:\nTake lift 08."
+        out = read_outage.read(body, "copy")
+        self.assertEqual(["08"], out["recommended_ids"])
+        self.assertEqual(["08"], out["shared_purpose_ids"])
+        self.assertEqual(["08", "4"], [r["id"] for r in out["staff"]])
+        self.assertEqual({"08": [body.rindex("08"), body.rindex("08")+2]}, out["recommendation_spans"])
+        self.assertIn("Hold for review", out["review"])
+        self.assertFalse(read_outage.read("Use lift 7.", "copy")["shared_purpose_ids"])
+
+    def test_cli_keeps_restrictions_and_locations_available_to_the_editor(self):
+        out = read_outage.read("With staff assistance:\nTake lift 7.", "copy")
+        self.assertEqual(["7"], out["qualified"][0]["ids"])
+        text = "An alternative elevator is available in the Pine Hill mall."
+        out = read_outage.read(text, "copy")
+        self.assertEqual("Pine Hill mall", text[slice(*out["access_points"][0]["place"])])
 
     def test_no_propagation_through_table_or_break(self):
         for separator in ("", "Wing B", "Date | Elevator"):

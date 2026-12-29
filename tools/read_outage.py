@@ -89,6 +89,11 @@ def read(text, method):
         report["warnings"] = result["warnings"]
     if method == "copy":
         report["affected"]=result["affected"]
+        # Candidate evidence can contain several mentions of the same ID.
+        # Keep the actual passenger occurrence distinct from a work instruction.
+        report["recommendation_spans"] = {k: result["evidence"][k] for k in result["model"]}
+        for field in ("staff", "qualified", "purpose_limits", "access_points"):
+            report[field] = result.get(field, [])
         if result.get("work_windows"):
             report["work_windows"] = result["work_windows"]
         if result.get("explicit_forms"):
@@ -135,6 +140,14 @@ def read(text, method):
         if result["conflicts"]:
             report["review"] = ("Hold for review. The same ID appears in an affected field and a recommendation. "
                                 "Check both source positions. Do not rely on this as travel guidance.")
+    if method == "copy":
+        restricted = {r["id"] for r in report["staff"] + report["goods"]}
+        report["shared_purpose_ids"] = sorted(restricted.intersection(report["recommended_ids"]))
+        if report["shared_purpose_ids"]:
+            report["review"] += (" Hold for review. The same lift appears in passenger and work directions."
+                                 " Check which occurrence applies to the draft.")
+        elif report["staff"]:
+            report["review"] += " Keep staff instructions separate from passenger directions."
     return report
 
 
