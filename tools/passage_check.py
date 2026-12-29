@@ -133,7 +133,7 @@ def check_confirmation(folder):
         observed = record[version]
         stats = regional.measure(list(zip(rows, observed, strict=True)))
         print(version, "IDs correct, extra, missed", stats["correct"], stats["extra"], stats["missed"],
-              "warnings, lost, false", stats["warnings"], stats["unflagged"], stats["extra_affected"],
+              "warnings, missed, false", stats["warnings"], stats["unflagged"], stats["extra_affected"],
               "locations", covered(rows, observed))
     if (regional.lost(rows, record["before"], record["current"]) or
             set(covered(rows, record["before"])) - set(covered(rows, record["current"]))):

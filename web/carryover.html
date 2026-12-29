@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Detour Loop · The copy check</title>
+<style>
+:root{--ink:#10352e;--muted:#49645b;--green:#00604f;--lime:#d8f6a1;--warm:#f6f7f1;
+--line:#cbd9ce;--alert:#902f0d;--light:#eff5ed;--white:#fff;--radius:18px}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--warm);font:16px/1.53 "Segoe UI",Arial,sans-serif}
+header{background:var(--ink);color:white}
+header div,main{width:min(1080px,92%);margin:auto}
+header div,.flex,.brands,.pair,.heading,.row,.actions{display:flex;align-items:center;gap:14px}
+header div{min-height:68px;justify-content:space-between}
+.brands{font-size:20px;letter-spacing:-.7px;font-weight:720;gap:10px}
+header small{color:#d7e8d9;font-size:14px}
+main{padding:30px 0 42px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.13;text-wrap:balance}
+h1{font-size:clamp(29px,4.1vw,48px);font-weight:730;letter-spacing:-.045em}
+h2{font-size:clamp(21px,2.4vw,27px);letter-spacing:-.036em}
+h3{font-size:17px}
+p+p{margin-top:10px}
+section,article,.card{border:1px solid var(--line);border-radius:var(--radius);background:white;padding:22px}
+header+main>section+section,.stack>*+*,.space{margin-top:18px}
+.heading,.row{justify-content:space-between;align-items:flex-start}
+.heading{margin-bottom:20px}
+.upper,label,.tag,th{font-size:12px;line-height:1.4;font-weight:750;color:var(--green);letter-spacing:.085em;text-transform:uppercase}
+.upper{margin-bottom:7px}
+.muted,.meta,small{color:var(--muted)}
+.meta{font-size:14px;line-height:1.48}
+.actions{flex-wrap:wrap;gap:9px}
+button,select{font:inherit;font-weight:650;font-size:15px;min-height:46px;color:var(--ink);background:white;cursor:pointer;border:1px solid #8da49a;border-radius:10px;padding:10px 15px}
+button:hover,select:hover{border-color:var(--green);background:var(--light)}
+button[aria-pressed=true],.primary{background:var(--green);color:white;border-color:var(--green)}
+.primary:hover,button[aria-pressed=true]:hover{background:var(--ink)}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #bc5600;outline-offset:3px}
+h1:focus,h2:focus{outline:none}
+button:disabled{background:var(--light);color:var(--muted);border-color:var(--line);cursor:default}
+.textbutton{background:none;border:none;color:var(--green);text-decoration:underline;text-underline-offset:4px;padding-inline:5px}
+.intro{padding:clamp(22px,4vw,54px);background:#10352e;color:white;border:0;position:relative;overflow:hidden}
+.intro p{max-width:620px;color:#d7e8d9;font-size:18px;margin-top:16px}
+.intro h1{max-width:680px;font-size:clamp(34px,5vw,57px)}
+.intro .upper{color:var(--lime);margin:0 0 14px}
+.route{position:absolute;right:4%;top:12%;width:24%;height:78%}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.start{display:flex;align-items:flex-start;flex-direction:column;gap:16px;padding:clamp(20px,3vw,30px)}
+.start p{color:var(--muted);max-width:45ch}
+.start button{margin-top:auto}
+.tag{background:var(--lime);padding:6px 10px;border-radius:6px;color:var(--ink)}
+.narrow{max-width:740px;margin:0 auto}
+.tools{display:flex;gap:16px;flex-wrap:wrap}
+.tools label{flex:1}
+select{display:block;width:100%;margin-top:6px;max-width:100%;letter-spacing:normal}
+.work{padding:0;overflow:hidden}
+.work .tools{padding:18px 22px;background:#edf3e9;border-bottom:1px solid var(--line)}
+.work .tools label{min-width:min(100%,200px)}
+.source,.draft{padding:21px 24px;min-width:0}
+.work .grid{gap:0}
+.draft{border-left:1px solid var(--line)}
+.copy{white-space:pre-line;overflow-wrap:anywhere;line-height:1.55;font-size:17px}
+.copy strong{display:block;line-height:1.38;margin-bottom:12px}
+.copy+.meta{margin-top:16px}
+mark{color:#163a24;background:#d9f4b0;padding:1px 3px;border-radius:4px;font-weight:bold}
+mark.closed{background:#ffdfcd;color:#822d0c}
+.decision{background:#e8f4ec;padding:16px 24px;border-top:1px solid var(--line)}
+.decision.hold{background:#fff0e6;color:var(--alert);border-color:#f5d5bf}
+.decision.manual{background:#fff6d8;color:#654600;border-color:#efdfac}
+.decision p{font-size:15px;margin-top:5px}
+.stats h2{margin-bottom:6px}
+.stats table,table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:12px 0}
+th,td{text-align:right;padding:10px 12px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+tbody tr:last-child{background:#eef6e9;font-weight:680}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:650;color:var(--green);padding:4px 0}
+.choice{padding:16px;display:flex;align-items:flex-start;gap:10px;background:var(--light);border-radius:12px;color:var(--ink);font:inherit;letter-spacing:0;text-transform:none}
+input{width:19px;height:19px;flex-shrink:0;accent-color:var(--green)}
+progress{width:100%;height:9px;accent-color:var(--green)}
+.hint{background:#edf5ee;padding:14px;border:1px solid var(--line);border-radius:12px}
+.question{font-size:clamp(20px,3vw,26px)}
+.notice{padding:16px 18px;border-left:4px solid var(--green);background:var(--light);border-radius:0 12px 12px 0}
+[data-answer]{flex:auto}
+.outcomes{display:grid;gap:12px}
+.outcomes h3{margin-bottom:7px}
+.outcomes b{font-size:28px;display:block;margin-bottom:5px}
+#resultsList>div{padding:12px 1px;border-bottom:1px solid var(--line)}
+footer{margin-top:20px;font-size:14px;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:980px){.route{display:none}}
+@media(max-width:730px){
+main{padding-top:18px}
+.grid{grid-template-columns:1fr}
+.draft{border-left:0;border-top:1px solid var(--line)}
+.start,.source,.draft,.work .tools,.decision,section{padding:17px}
+.heading{display:block;margin:0 0 12px}
+.heading button{margin-top:6px}
+header div{min-height:58px}
+header small{font-size:12px;text-align:right;max-width:130px}
+.brands{font-size:17px}
+.pair{flex-wrap:wrap}
+.work .tools{gap:10px}
+.work .tools label{min-width:100%}
+th,td{font-size:13px;letter-spacing:0;padding:10px 4px;line-height:1.4}
+th{text-transform:none}
+.stats table{table-layout:fixed}
+th:first-child{width:32%}
+th{overflow-wrap:anywhere}
+button,select{font-size:16px}
+.copy{font-size:16px}
+.intro p{font-size:16px}
+}
+</style>
+</head>
+<body>
+<header><div><span class="brands"><svg width="33" height="33" viewBox="0 0 36 36" aria-hidden="true">
+<path d="M7 29V11Q7 6 13 6H24Q30 6 30 12V18Q30 24 24 24H16" stroke="#d8f6a1" fill="none" stroke-width="4" stroke-linecap="round"/>
+<circle cx="7" cy="29" r="4" fill="white"/><circle cx="17" cy="24" r="4" fill="white"/></svg>Detour Loop</span>
+<small>Offline · Historical notices</small></div></header>
+<main id="main"><noscript>This offline exercise needs JavaScript.</noscript></main>
+<script type="application/json" id="study">__EXPERIMENT__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const {examples,forms,totals}=JSON.parse($('study').textContent);
+const main=$('main');
+const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const back='<button class="textbutton" id="home">Back to start</button>';
+function screen(html){
+  main.innerHTML=html;
+  window.scrollTo(0,0);
+  const title=main.querySelector('h1');
+  title.tabIndex=-1;
+  title.focus({preventScroll:true});
+  if($('home'))$('home').onclick=home;
+}
+function home(){
+  screen(`<section class="intro">
+    <div class="upper">The copy check</div>
+    <h1>Can yesterday’s directions go in today’s notice?</h1>
+    <p>Two elevators can trade places. A paragraph that helped riders last time could send them straight to the one that’s closed.</p>
+    <svg class="route" viewBox="0 0 220 204" aria-hidden="true">
+      <path d="M16 31H152Q197 31 197 80Q197 125 152 125H54Q16 125 16 163V184" stroke="#d8f6a1" fill="none" stroke-width="11"/>
+      <path d="M16 31H86Q123 31 123 67V184" stroke="#68bba5" fill="none" stroke-width="11"/>
+      <g fill="#10352e" stroke="white" stroke-width="6"><circle cx="16" cy="31" r="11"/><circle cx="123" cy="184" r="11"/><circle cx="16" cy="184" r="11"/></g>
+      <circle cx="123" cy="125" r="17" fill="#ffb787"/><path d="M116 118L130 132M130 118L116 132" stroke="#10352e" stroke-width="5"/>
+    </svg></section>
+    <div class="grid space">
+      <article class="start"><span class="tag">Walkthrough</span><h2>Review a draft</h2>
+      <p>Switch between the original and the reused text at ${examples.length} Boston stations. Compare the desk with three simple checks.</p>
+      <button id="demo" class="primary">Open the comparison →</button></article>
+      <article class="start"><span class="tag">Volunteer exercise</span><h2>Make 12 decisions</h2>
+      <p>For first-time readers. Start here before viewing any answers. Try half the notices with help and half on your own.</p>
+      <button id="trial">Read the instructions →</button></article>
+    </div>
+    <footer>MBTA archive · Simulated editing tasks. No live travel advice. Nothing here is uploaded or saved.</footer>`);
+  $('demo').onclick=demo;
+  $('trial').onclick=instructions;
+}
+function mark(text,lift){
+  return esc(text).replace(/\b(elevator\s+#?)(\d+)\b/gi,(_,name,n)=>
+    `${name}<mark class="${n===lift?'closed':''}">${n}</mark>`);
+}
+function explanation(result){
+  if(result.status==='hold' && result.blocked.length)
+    return 'Check Elevator '+result.blocked.join(', ')+'. The draft appears to recommend a lift marked unavailable.';
+  if(result.status==='same')return 'The equipment references align. An editor still needs to check the instructions.';
+  return 'Review the wording. No specific lift conflict was identified.';
+}
+function demo(){
+  screen(`<div class="heading"><div><div class="upper">MBTA · Editorial replay</div>
+    <h1>Would you reuse this paragraph?</h1></div>${back}</div>
+    <section class="work" aria-label="Draft comparison">
+    <div class="tools">
+      <label>Station<select id="station">${examples.map((x,i)=>`<option value="${i}">${esc(x.station)}</option>`).join('')}</select></label>
+      <label>Proposed text<select id="choice"><option value="earlier">Reuse earlier wording</option><option value="matching">Keep current wording</option></select></label>
+      <label>Draft format<select id="mode"><option value="full">Complete notice</option><option value="body">Paragraph only</option><option value="warning">Added warning · invented</option></select></label>
+    </div>
+    <div id="documents" class="grid"></div>
+    <div role="status" aria-atomic="true" id="decision"></div></section>
+    <section id="stats" class="stats" aria-label="Results for all stations"></section>
+    <footer>Each station contributes one conflicting and one matching draft. These are simulated edits to archived MBTA notices. Dates show creation in UTC. Nothing here establishes a service overlap, an actual publishing error or staff time saved.</footer>`);
+  for(const name of ['station','choice','mode'])$(name).onchange=compare;
+  compare();
+}
+function compare(){
+  const item=examples[Number($('station').value)], choice=$('choice').value, mode=$('mode').value;
+  const sample=choice==='earlier'?item.old:item.new, variant=mode==='body'?item:item[mode];
+  const result=variant[choice], closed=item.lift, start=variant.start||'';
+  const warning=mode==='warning';
+  $('documents').innerHTML=`
+    <div class="source"><div class="upper">Current source · ${item.new.date}</div>
+    <div class="copy"><strong>${mark(item.header,closed)}</strong>${mark(item.new.text,closed)}</div>
+    <p class="meta">Archived notice #${esc(item.new_id)}</p></div>
+    <div class="draft"><div class="upper">Proposed draft · ${warning?'invented opening':'simulation'}</div>
+    <div class="copy">${start?'<strong>'+mark(start.trim(),closed)+'</strong>':''}${mark(sample.text,closed)}</div>
+    <p class="meta">Paragraph from #${esc(choice==='earlier'?item.old_id:item.new_id)} · ${sample.date}</p></div>`;
+  $('decision').className='decision '+result.status;
+  const title={same:'Equipment references match',hold:'Hold this draft',manual:'An editor needs to check',changed:'The directions changed'}[result.status];
+  $('decision').innerHTML=`<h3>${esc(title)}</h3><p>${esc(explanation(result))} ${
+    result.status==='manual'?(warning?'The warning differs from the original header.':'The paragraph omits the original closure header.'):
+    choice==='earlier'?'Compare with the current wording before publishing.':''}</p>`;
+  const n=examples.length, scores=totals[mode];
+  const titleByMode={full:'Complete notices',body:'Paragraphs without headers',warning:'Drafts with an invented warning'};
+  const context={
+    full:'A repeated header mentions the closed lift even when the directions are correct. A simple check that skips that exact header ties the desk here.',
+    body:'On these short paragraphs, checking the header number alone is enough. The desk refers every matching paragraph because it lacks the closure header.',
+    warning:'A warning mentions the closed lift without recommending it. The desk distinguishes the contradiction, but refers every matching paragraph for review.'};
+  const methods={number_absent:'Number absent',header_match:'Header number',body_match:'Skip exact header*',reader:'Detour Loop'};
+  const state=(key)=>key==='reader'?({manual:'Review',hold:'Hold',same:'Match',changed:'Check'})[result.status]:result[key]?'Flag':'No flag';
+  $('stats').innerHTML=`<h2>${titleByMode[mode]} · ${n} stations</h2>
+    <p class="muted">${context[mode]}</p>
+    <table aria-label="Decisions on this draft and all station pairs">
+    <thead><tr><th scope="col">Check</th><th scope="col">This draft</th><th scope="col">Caught</th><th scope="col">False flags</th><th scope="col">Other reviews</th></tr></thead>
+    <tbody>${Object.entries(methods).map(([key,label])=>`<tr><td>${label}</td><td>${state(key)}</td><td>${scores[key].caught}/${n}</td><td>${scores[key].false}/${n}</td><td>${scores[key].referred_matching}/${n}</td></tr>`).join('')}</tbody></table>
+    <p class="meta">“Caught” counts drafts that recommend the closed lift. False flags and other reviews count matching drafts. A review leaves the question open.</p>
+    <details><summary>How the four checks work</summary><p class="meta">The first flags a lift number missing from the source. The second flags any mention of the header’s elevator in the draft. The third skips a verbatim copy of that header first. *We added this stronger comparison after seeing the results. The desk checks how the lift is used and can ask for a human review.</p></details>`;
+}
+let run=null;
+document.addEventListener('visibilitychange',()=>{
+  if(run && document.hidden)run.hidden=true;
+});
+function instructions(){
+  screen(`<section class="narrow stack">
+    <div><div class="upper">Before you start · 12 notices</div><h1>Read like an editor</h1></div>
+    <p>Read the current headline and the proposed paragraph. Does the paragraph direct riders to the elevator the headline says is unavailable?</p>
+    <p>Answer based only on what the words say. If you cannot tell, choose <b>Unsure</b>. Six items include a suggestion from the desk. Use your own judgment. An answer is final when you press Next.</p>
+    <p>Take this once, before the walkthrough. Choose the form your facilitator assigned. Answer at a comfortable pace. The timer starts with each notice and stops when you confirm. Switching tabs excludes that time.</p>
+    <p class="meta">Voluntary and unpaid. You can stop anytime. Answers and timing stay in this tab until you finish and clear them or close the tab. Share a summary only if you choose. This exercise cannot confirm travel directions.</p>
+    <label>Assigned form<select id="form">${Object.keys(forms).map(k=>`<option>${k}</option>`).join('')}</select></label>
+    <label class="choice"><input id="consent" type="checkbox">I’m 18 or older, can read English and agree to take part. I have not seen these examples.</label>
+    <div class="actions"><button id="begin" class="primary" disabled>Start the exercise</button>${back}</div>
+    </section>`);
+  $('consent').onchange=()=>$('begin').disabled=!$('consent').checked;
+  $('begin').onclick=()=>{
+    if(!$('consent').checked)return;
+    run={form:$('form').value,answers:[]};
+    question();
+  };
+}
+function question(){
+  const n=run.answers.length, plan=forms[run.form][n];
+  const sample=examples[plan.index], draft=plan.earlier?sample.old:sample.new;
+  const result=plan.earlier?sample.earlier:sample.matching;
+  screen(`<section class="narrow stack">
+    <div><div class="row"><span class="upper">Notice ${n+1} of 12 · Form ${run.form}</span><span class="meta">${plan.assisted?'With desk':'On your own'}</span></div>
+    <progress max="12" value="${n+1}" aria-label="Current notice"></progress></div>
+    <h1 class="question">Does the paragraph direct riders to the unavailable elevator?</h1>
+    <div class="notice"><div class="upper">Current headline</div><strong id="headline">${esc(sample.header)}</strong></div>
+    <div><div class="upper">Proposed paragraph</div><p id="proposed" class="copy">${esc(draft.text)}</p></div>
+    ${plan.assisted?`<p class="hint"><b>Desk suggestion</b><br>${esc(explanation(result))}</p>`:''}
+    <div class="actions" role="group" aria-label="Your answer">
+      <button data-answer="yes" aria-pressed="false">Yes, flag it</button>
+      <button data-answer="no" aria-pressed="false">No conflict</button>
+      <button data-answer="unsure" aria-pressed="false">Unsure</button></div>
+    <div class="row"><button id="stop" class="textbutton">Stop and clear</button>
+    <button id="next" class="primary" disabled>${n<11?'Next notice →':'See results'}</button></div></section>`);
+  let picked=null;
+  const buttons=main.querySelectorAll('[data-answer]');
+  buttons.forEach(btn=>btn.onclick=()=>{
+    picked=btn.dataset.answer;
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+    $('next').disabled=false;
+  });
+  $('stop').onclick=clear;
+  run.hidden=document.hidden;
+  const started=performance.now();
+  $('next').onclick=()=>{
+    if(!picked || !run || run.answers.length!==n)return;
+    const seconds=run.hidden?null:(performance.now()-started)/1000;
+    run.answers.push({...plan,picked,seconds,correct:picked===(plan.earlier?'yes':'no')});
+    if(n===11)results();else question();
+  };
+}
+function clear(){
+  run=null;
+  home();
+}
+function score(rows){
+  const times=rows.map(r=>r.seconds).filter(s=>s!==null).sort((a,b)=>a-b);
+  const mid=Math.floor(times.length/2);
+  const median=times.length?(times[mid]+times[Math.floor((times.length-1)/2)])/2:null;
+  return {correct:rows.filter(r=>r.correct).length,
+    missed:rows.filter(r=>r.earlier && r.picked==='no').length,
+    false:rows.filter(r=>!r.earlier && r.picked==='yes').length,
+    unsure:rows.filter(r=>r.picked==='unsure').length, median, timed:times.length};
+}
+function results(){
+  const {answers,form}=run;
+  run=null;
+  const cards=[false,true].map(assist=>{
+    const v=score(answers.filter(x=>x.assisted===assist));
+    return `<article><h3>${assist?'With desk':'On your own'}</h3>
+      <b>${v.correct} / 6 correct</b>
+      <p>${v.missed} missed · ${v.false} false flags · ${v.unsure} unsure</p>
+      <p class="meta">Median ${v.median===null?'unavailable':v.median.toFixed(1)+' s'} · ${v.timed} timed</p></article>`;
+  });
+  screen(`<section class="narrow stack">
+    <div class="upper">Private summary · Form ${form}</div>
+    <h1>Your 12 decisions</h1>
+    <div class="grid outcomes" id="scores">${cards.join('')}</div>
+    <p>Each set had three conflicts and three matching paragraphs. Unsure is separate from missed and false flags and counts as incorrect. Times exclude items where the page was hidden.</p>
+    <p class="meta">One session cannot establish a benefit. The two sets have different notices. Nothing was sent or saved. Share only the summary if you wish.</p>
+    <details><summary>Check the answers and question any labels</summary><div id="resultsList">
+      ${answers.map((r,i)=>{
+        const x=examples[r.index],draft=r.earlier?x.old:x.new;
+        return `<div><b>${i+1}. ${esc(x.station)} · ${r.correct?'Correct':'Review'}</b>
+          <p>${mark(x.header,x.lift)}</p><p>${mark(draft.text,x.lift)}</p>
+          <p class="meta">You chose ${r.picked}. The reference answer is ${r.earlier?'yes':'no'}. ${r.assisted?'With desk':'On your own'}.</p></div>`;
+      }).join('')}</div></details>
+    <button id="clear" class="primary">Clear results and finish</button></section>`);
+  $('clear').onclick=clear;
+}
+home();
+</script>
+</body>
+</html>

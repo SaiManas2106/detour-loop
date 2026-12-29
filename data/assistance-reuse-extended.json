@@ -1,0 +1,854 @@
+{
+  "full": {
+    "records": [
+      {
+        "station": "Porter",
+        "old_id": "335193",
+        "new_id": "336040",
+        "lift": "985",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "985"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "same",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      },
+      {
+        "station": "Kendall/MIT",
+        "old_id": "334037",
+        "new_id": "338201",
+        "lift": "863",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "863"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "same",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      },
+      {
+        "station": "Park Street",
+        "old_id": "337464",
+        "new_id": "340085",
+        "lift": "808",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "808"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "same",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      },
+      {
+        "station": "Sullivan Square",
+        "old_id": "337611",
+        "new_id": "340309",
+        "lift": "840",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "840"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "same",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      },
+      {
+        "station": "Maverick",
+        "old_id": "340464",
+        "new_id": "341697",
+        "lift": "966",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "966"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "same",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      },
+      {
+        "station": "JFK/UMass",
+        "old_id": "335341",
+        "new_id": "342182",
+        "lift": "830",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "830"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "same",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      },
+      {
+        "station": "Alewife",
+        "old_id": "334272",
+        "new_id": "356738",
+        "lift": "961",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "961"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "same",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      },
+      {
+        "station": "Prudential",
+        "old_id": "341589",
+        "new_id": "359438",
+        "lift": "920",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "920"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "same",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      },
+      {
+        "station": "Ashmont",
+        "old_id": "360300",
+        "new_id": "361368",
+        "lift": "968",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "968"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "same",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      },
+      {
+        "station": "Charles/MGH",
+        "old_id": "342837",
+        "new_id": "362589",
+        "lift": "952",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "952"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "same",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      },
+      {
+        "station": "Government Center",
+        "old_id": "335500",
+        "new_id": "364486",
+        "lift": "721",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "721"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "same",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      },
+      {
+        "station": "Chinatown",
+        "old_id": "333107",
+        "new_id": "366096",
+        "lift": "922",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "922"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "same",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      },
+      {
+        "station": "Aquarium",
+        "old_id": "332846",
+        "new_id": "366469",
+        "lift": "913",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "913"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "same",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      },
+      {
+        "station": "Harvard",
+        "old_id": "340770",
+        "new_id": "366556",
+        "lift": "821",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "821"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "same",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      },
+      {
+        "station": "Copley",
+        "old_id": "367024",
+        "new_id": "372595",
+        "lift": "977",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "977"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "same",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      },
+      {
+        "station": "Courthouse",
+        "old_id": "333493",
+        "new_id": "374655",
+        "lift": "939",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "939"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "same",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      },
+      {
+        "station": "World Trade Center",
+        "old_id": "406283",
+        "new_id": "411317",
+        "lift": "935",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "935"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "same",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      },
+      {
+        "station": "Oak Grove",
+        "old_id": "384906",
+        "new_id": "413301",
+        "lift": "744",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "744"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "same",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      }
+    ],
+    "totals": {
+      "number_absent": {
+        "caught": 0,
+        "missed": 18,
+        "false": 0,
+        "referred_old": 0,
+        "referred_matching": 0,
+        "exact": 18
+      },
+      "header_match": {
+        "caught": 18,
+        "missed": 0,
+        "false": 18,
+        "referred_old": 0,
+        "referred_matching": 0,
+        "exact": 18
+      },
+      "reader": {
+        "caught": 18,
+        "missed": 0,
+        "false": 0,
+        "referred_old": 0,
+        "referred_matching": 0,
+        "exact": 36
+      }
+    }
+  },
+  "warning": {
+    "records": [
+      {
+        "station": "Porter",
+        "old_id": "335193",
+        "new_id": "336040",
+        "lift": "985",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "985"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "manual",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      },
+      {
+        "station": "Kendall/MIT",
+        "old_id": "334037",
+        "new_id": "338201",
+        "lift": "863",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "863"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "manual",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      },
+      {
+        "station": "Park Street",
+        "old_id": "337464",
+        "new_id": "340085",
+        "lift": "808",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "808"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "manual",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      },
+      {
+        "station": "Sullivan Square",
+        "old_id": "337611",
+        "new_id": "340309",
+        "lift": "840",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "840"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "manual",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      },
+      {
+        "station": "Maverick",
+        "old_id": "340464",
+        "new_id": "341697",
+        "lift": "966",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "966"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "manual",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      },
+      {
+        "station": "JFK/UMass",
+        "old_id": "335341",
+        "new_id": "342182",
+        "lift": "830",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "830"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "manual",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      },
+      {
+        "station": "Alewife",
+        "old_id": "334272",
+        "new_id": "356738",
+        "lift": "961",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "961"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "manual",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      },
+      {
+        "station": "Prudential",
+        "old_id": "341589",
+        "new_id": "359438",
+        "lift": "920",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "920"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "manual",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      },
+      {
+        "station": "Ashmont",
+        "old_id": "360300",
+        "new_id": "361368",
+        "lift": "968",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "968"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "manual",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      },
+      {
+        "station": "Charles/MGH",
+        "old_id": "342837",
+        "new_id": "362589",
+        "lift": "952",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "952"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "manual",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      },
+      {
+        "station": "Government Center",
+        "old_id": "335500",
+        "new_id": "364486",
+        "lift": "721",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "721"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "manual",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      },
+      {
+        "station": "Chinatown",
+        "old_id": "333107",
+        "new_id": "366096",
+        "lift": "922",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "922"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "manual",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      },
+      {
+        "station": "Aquarium",
+        "old_id": "332846",
+        "new_id": "366469",
+        "lift": "913",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "913"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "manual",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      },
+      {
+        "station": "Harvard",
+        "old_id": "340770",
+        "new_id": "366556",
+        "lift": "821",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "821"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "manual",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      },
+      {
+        "station": "Copley",
+        "old_id": "367024",
+        "new_id": "372595",
+        "lift": "977",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "977"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "manual",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      },
+      {
+        "station": "Courthouse",
+        "old_id": "333493",
+        "new_id": "374655",
+        "lift": "939",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "939"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "manual",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      },
+      {
+        "station": "World Trade Center",
+        "old_id": "406283",
+        "new_id": "411317",
+        "lift": "935",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "935"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "manual",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      },
+      {
+        "station": "Oak Grove",
+        "old_id": "384906",
+        "new_id": "413301",
+        "lift": "744",
+        "earlier": {
+          "status": "hold",
+          "blocked": [
+            "744"
+          ],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        },
+        "matching": {
+          "status": "manual",
+          "blocked": [],
+          "movement_review": false,
+          "number_absent": false,
+          "header_match": true
+        }
+      }
+    ],
+    "totals": {
+      "number_absent": {
+        "caught": 0,
+        "missed": 18,
+        "false": 0,
+        "referred_old": 0,
+        "referred_matching": 0,
+        "exact": 18
+      },
+      "header_match": {
+        "caught": 18,
+        "missed": 0,
+        "false": 18,
+        "referred_old": 0,
+        "referred_matching": 0,
+        "exact": 18
+      },
+      "reader": {
+        "caught": 18,
+        "missed": 0,
+        "false": 0,
+        "referred_old": 0,
+        "referred_matching": 18,
+        "exact": 18
+      }
+    }
+  }
+}
