@@ -206,6 +206,8 @@ def main():
         ("multilingual field check", [*PYTHON, "tools/multilingual_check.py", "--fresh"]),
         ("linked access", [*PYTHON, "tools/linked_check.py"]),
         ("linked access field check", [*PYTHON, "tools/linked_check.py", "--fresh"]),
+        ("passenger support checks", [*PYTHON, "tools/actions_check.py"]),
+        ("direct assistance check", [*PYTHON, "tools/actions_check.py", "--fresh"]),
         ("Busan reciprocal pairs", [*PYTHON, "tools/busan.py"]),
         ("arrival regression", [*PYTHON, "tools/arrival_check.py"]),
         ("arrival follow-up", [*PYTHON, "tools/arrival_check.py", "--fresh"]),
