@@ -177,6 +177,7 @@ def main():
         ("omission decisions", [*PYTHON, "tools/omission_check.py"]),
         ("access points", [*PYTHON, "tools/access_check.py"]),
         ("access follow-up", [*PYTHON, "tools/access_check.py", "--fresh"]),
+        ("passenger uses", [*PYTHON, "tools/passenger_check.py"]),
         ("reuse decisions", [*PYTHON, "tools/carryover.py"]),
         ("review schedules", [*PYTHON, "tools/recheck.py"]),
         ("hourly workload", [*PYTHON, "tools/workload.py"]),

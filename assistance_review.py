@@ -9,6 +9,7 @@ import lift_lists
 import work_windows
 import qualified_lifts
 import access_evidence
+import passenger_scope
 import prose_review as base
 from status_board import outage_ids
 
@@ -20,6 +21,14 @@ compare_directions=base.compare_directions
 
 def compare(source, draft):
     result = base.compare(source, draft)
+    if source.get("purpose_limits"):
+        copied = sorted({m["id"] for m in source.get("staff", [])} & set(draft))
+        if copied:
+            result.update(staff=copied, hold=True)
+            if result["status"] in ("manual", "same"):
+                result["status"] = "check"
+        if any(not entry["ids"] for entry in source["purpose_limits"]):
+            result.update(hold=True, conditions=True)
     if source.get("status_limits") or source.get("availability") or source.get("access_points"):
         result.update(hold=True, conditions=True)
     return result
@@ -201,7 +210,13 @@ def predict_before_purpose(text, weights):
 
 
 def predict(text, weights):
-    return predict_before_purpose(text, weights)
+    result = predict_before_purpose(text, weights)
+    if any(key.translate(qualified_lifts.WIDE) != key for key in result["model"]):
+        # Rerun with one-for-one digit folding so a single occurrence cannot
+        # survive a purpose exclusion under a second, full-width key.
+        result = predict_before_purpose(text.translate(qualified_lifts.WIDE), weights)
+    passenger_scope.apply(text, result, base.record_affected)
+    return result
 
 
 def changed_support(text,draft,source,target):
@@ -229,6 +244,15 @@ def compare_draft(text,draft,source,target):
 
     outcome=instruction_review.compare(text,draft,assignment_view(source),assignment_view(target),
                                        contextualize=contextualize)
+    if source.get("purpose_limits") or target.get("purpose_limits"):
+        for kind in ("staff", "goods"):
+            ids = {x["id"] for row in (source, target) for x in row.get(kind, [])}
+            flagged = sorted(ids.intersection(target["model"]))
+            if flagged:
+                outcome[kind] = flagged
+                outcome["status"] = "hold"
+        if outcome["status"] == "same":
+            outcome["status"] = "manual"
     if source.get("qualified") or target.get("qualified"):
         def guarded(row):
             return {k for hit in row.get("qualified", []) for k in hit["ids"]}
