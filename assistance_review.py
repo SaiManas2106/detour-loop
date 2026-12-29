@@ -324,8 +324,12 @@ def predict_nordic(text, weights, *, choose=audience_role.select):
     return nordic_access.apply(text, predict_advice(text, weights, choose=choose))
 
 
-def predict(text, weights, *, choose=audience_role.select):
+def predict_priority(text, weights, *, choose=audience_role.select):
     return passenger_priority.apply(text, predict_nordic(text, weights, choose=choose))
+
+
+def predict(text, weights, *, choose=audience_role.select):
+    return passenger_priority.routes(text, predict_priority(text, weights, choose=choose))
 
 
 def changed_support(text,draft,source,target):

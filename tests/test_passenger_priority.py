@@ -7,6 +7,47 @@ from tools import read_outage
 
 
 class TestPassengerPriority(unittest.TestCase):
+    def test_scoped_travel_advice_preserves_requirement_and_modality(self):
+        examples = (
+            ("🚉 Hvis du trenger heis, kan du gå via gaten.", "trenger heis", "kan du gå via"),
+            ("Reisande med nedsett rørsleevne må ta bussen her.", "nedsett rørsleevne", "må ta bussen"),
+            ("Heisbrukere kan ta banen vestover.", "Heisbrukere", "kan ta banen"),
+            ("Rullestolbrukere bes benytte inngang øst.", "Rullestolbrukere", "bes benytte inngang"),
+            ("Er du avhengig av heisen, bruk linje 55.", "avhengig av heisen", "bruk linje"),
+            ("Har du behov for trinnfri adkomst, bør du gå av her.", "behov for trinnfri adkomst", "bør du gå av"),
+        )
+        for text, audience, action in examples:
+            with self.subTest(text=text):
+                result = notice_demo.inspect(text)
+                hit = next(i for i in result["advice"] if i["reason"] == "route")
+                self.assertEqual(text[slice(*hit["audience"])], audience)
+                self.assertEqual(text[slice(*hit["action"])], action)
+                self.assertFalse(result["passenger_cue"] or result["suggested"])
+                self.assertEqual(result["advice"], read_outage.read(text, "copy")["advice"])
+
+    def test_route_checks_reject_nonpassengers_and_sentence_breaks(self):
+        for text in ("Ansatte med behov for heis må ta toget i stedet.",
+                     "Trenger du heis? Du kan ta bussen.",
+                     "Kunder med behov for heis bør ikke gå via broen.",
+                     "Vi trenger heis til varelevering og må gå via bakdøren.",
+                     "Behov for heis. Alle kan ta toget.",
+                     "Her er rullestol og rampe. Linje 12 stopper her.",
+                     "Heisbrukere kan bestille kaffe.",
+                     "Det er plass for rullestol, mens alle andre kan ta bussen.",
+                     "Dersom du trenger hjelp, kan du ta toget.",
+                     "Rullestolbrukere har reservert plass på bussen.",
+                     "Reisande som treng heis skal ikkje ta ferga."):
+            with self.subTest(text=text):
+                self.assertFalse([x for x in notice_demo.inspect(text)["advice"] if x["reason"] == "route"])
+
+    def test_route_check_never_replaces_existing_lift_decisions(self):
+        text = "Lift 06 is closed. Take lift 08. Med behov for heis må du ta linje 13."
+        weights = reader.load()
+        old, revised = reader.predict_priority(text, weights), reader.predict(text, weights)
+        self.assertTrue(any(x["reason"] == "route" for x in revised["advice"]))
+        for k in ("model", "affected", "evidence"):
+            self.assertEqual(old[k], revised[k])
+
     def test_scoped_evidence_is_printed_and_not_a_lift_id(self):
         for body, need, action, reason in (
                 ("🚄 Bestill assistanse\nDu må sende inn skjemaet minst 10 timer før avgang.",

@@ -117,3 +117,52 @@ def apply(text, row):
                                                 audience=source.span(need), action=current.span(action)))
     row["condition_spans"].sort()
     return row
+
+
+# A lift can be the passenger's requirement without being the object of the
+# instruction. Keep the route verb in the same sentence as the requirement.
+ROUTE_NEED = words(
+    r"(?:behov for|trenger|treng|avhengig(?:e)? av|bruk(?:er|ar)(?:e|ar|ane|ne)? av) "
+    r"(?:(?:en|ein|å bruke|å bruke en) )?(?:(?:trappefri|trinnfri) (?:adkomst|tilgang)|heis(?:en)?)|"
+    r"heisbruk(?:er|ar)(?:e|ar|ane|ne)?|(?:el)?rullestol(?:en|ar|er|bruk(?:er|ar)(?:e|ar|ane|ne)?)?|"
+    r"(?:nedsatt|nedsett|redusert) (?:mobilitet|rørsleevne|bevegelighet|funksjonsevne)")
+TRAVEL = (
+    r"(?:ta|bruke?|benytt(?:e|a)?|nytt(?:e|a)?|følg(?:e|je)?) (?:en |et |ei |ein |den |neste |andre |annen |annan )?"
+    r"(?:linj[ea]\w*|buss(?:en)?|(?:t-?)?ban(?:en|a)|tog(?:et)?|trikk(?:en)?|spor(?:et)?|"
+    r"plattform\w*|heis(?:en)?|inngang\w*|utgang\w*|tilkomst\w*|rampe\w*|omvei\w*|omveg\w*|"
+    r"holdeplass\w*|stoppestad\w*|rute\w*|gate\w*|dør(?:en|a)?|ferg(?:e|a|en)|båt(?:en)?)|"
+    r"(?:gå|stige?|køyre|kjøre|reis(?:e|a)?|fortsett(?:e)?|bli med) "
+    r"(?:av|på|over|til|mot|via|videre|vidare|tilbake|gjennom|toget|bussen|banen)")
+MODAL_TRAVEL = words(
+    r"(?:må|kan|skal|bør|bes|vert bedne om|anbefales|blir bedt om) "
+    r"(?:(?:du|de|dere|ein|man|også|heller|i stedet|i staden|eventuelt|å) ){0,3}(?:" + TRAVEL + r")")
+REQUEST_TRAVEL = words(r"(?:vennligst |ver venleg å )?(?:" + TRAVEL + r")")
+NON_PUBLIC = words(
+    r"vare\w*|gods\w*|frakt\w*|driftsperson\w*|ansatt\w*|tilsett\w*|personalet|"
+    r"tekniker\w*|sjåfør\w*|montør\w*|opplæring|levering\w*|bagasje\w*|nødetat\w*|billetter?|"
+    r"alle andre|øvrige|andre reisende|andre reisande|mens|medan|derimot")
+
+
+def routes(text, row):
+    if not ROUTE_NEED.search(text):
+        return row
+    for part, _ in parts(text.replace("\u00a0", " ")):
+        s = part.text
+        if NON_PUBLIC.search(s) or not (need := ROUTE_NEED.search(s)):
+            continue
+        action = MODAL_TRAVEL.search(s, need.end())
+        if not action:
+            action = REQUEST_TRAVEL.search(s, need.end())
+            if not action or s[need.end():action.start()].rstrip()[-1:] not in (",", ":"):
+                continue
+        if action.start() - need.end() > 80 or any(
+                a <= part.left and b >= part.right - 1 for a, b in row["condition_spans"]):
+            continue
+        # This is an instruction about the route. An adjacent line or exit
+        # number must never supply a passenger lift ID.
+        span = [part.left, part.right]
+        guard(row, span, [])
+        row.setdefault("advice", []).append(dict(span=span, reason="route", adjacent=False,
+                                                audience=part.span(need), action=part.span(action)))
+    row["condition_spans"].sort()
+    return row
