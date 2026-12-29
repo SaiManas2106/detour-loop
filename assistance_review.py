@@ -6,6 +6,7 @@ import unicodedata
 import instruction_review
 import letter_directions
 import lift_lists
+import work_windows
 import prose_review as base
 from status_board import outage_ids
 
@@ -167,9 +168,15 @@ def predict_before_letters(text, weights):
     return data
 
 
-def predict(text, weights):
+def predict_before_windows(text, weights):
     data = predict_before_letters(text, weights)
     letter_directions.apply(text, data, base.record_affected)
+    return data
+
+
+def predict(text, weights):
+    data = predict_before_windows(text, weights)
+    work_windows.apply(text, data, base.record_affected)
     return data
 
 

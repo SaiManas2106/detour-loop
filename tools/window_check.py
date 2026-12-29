@@ -75,12 +75,57 @@ def stats(rows, first, current):
           assignments(rows, current["documents"]))
 
 
+def regression(folder):
+    """Private, offline snapshot comparison. No text or participant output."""
+    import json
+    from collections import Counter
+
+    # Only the historical notice collections. One vote per text, no scores
+    # inferred from unlabeled rows and no new works examples included here.
+    paths = []
+    for pattern in ("outage*/*/blind.json", "outage*/*/rows.json", "operator9/*/blind.json",
+                    "operator9/*/rows.json", "dec28*/rows.json", "step8operator/rows.json"):
+        paths.extend(sorted(folder.glob(pattern)))
+    paths.extend(folder / (name + ".json") for name in (
+        "context-development", "context-transfer", "controls18", "copy-confirm", "copy-sources",
+        "location-holdout", "location-probe", "location-verify", "roles29", "steps28",
+        "dsb29", "jp-transfer29", "assistance29", "confirmation29", "entrances29",
+        "passages29", "regional29", "transfer29", "kaohsiung29"))
+    examples = set()
+    for path in paths:
+        items = json.loads(path.read_bytes())
+        if not isinstance(items, list):
+            raise ValueError(f"Check collection {path.name}")
+        for item in items:
+            text = item if isinstance(item, str) else item.get("text")
+            if not isinstance(text, str) or not text.strip() or len(text) > 16000:
+                raise ValueError(f"Check input in {path.name}")
+            examples.add(text)
+    weights = reader.load()
+    changes = Counter()
+    for text in sorted(examples):
+        before = reader.predict_before_windows(text, weights)
+        after = reader.predict(text, weights)
+        for key in before.keys() | after.keys():
+            if before.get(key) != after.get(key):
+                changes[key] += 1
+    print(len(paths), "archived files,", len(examples), "distinct earlier texts, field changes", dict(changes))
+    if changes:
+        raise ValueError("Check differences on the earlier captures before release")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--captures", type=Path)
+    parser.add_argument("--current", action="store_true")
+    parser.add_argument("--history", type=Path, help="Compare prior local, private notice snapshots")
     args = parser.parse_args()
     rows = labels()
     first = audit.read("assistance-windows-first")
-    if args.captures and first != replay(args.captures, rows, reader.predict):
-        raise ValueError("Check the first readings and source digests")
-    stats(rows, first, first)
+    selected = audit.read("assistance-windows-retest") if args.current else first
+    predict = reader.predict if args.current else reader.predict_before_windows
+    if args.captures and selected != replay(args.captures, rows, predict):
+        raise ValueError("Check the readings and source digests")
+    stats(rows, first, selected)
+    if args.history:
+        regression(args.history)

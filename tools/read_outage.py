@@ -89,6 +89,8 @@ def read(text, method):
         report["warnings"] = result["warnings"]
     if method == "copy":
         report["affected"]=result["affected"]
+        if result.get("work_windows"):
+            report["work_windows"] = result["work_windows"]
         if result.get("explicit_forms"):
             report["explicit_forms"] = result["explicit_forms"]
             report["review"] = "Verify each indicated letter, direction and service period in the original."
@@ -128,6 +130,8 @@ def read(text, method):
                                     for m in groups]
     if method in ("copy","location", "context", "notice", "map", "bulletin"):
         report["conflicts"] = result["conflicts"]
+        if result.get("work_windows"):
+            report["review"] = "Hold for verification. Read each dated instruction separately and check for revised dates."
         if result["conflicts"]:
             report["review"] = ("Hold for review. The same ID appears in an affected field and a recommendation. "
                                 "Check both source positions. Do not rely on this as travel guidance.")

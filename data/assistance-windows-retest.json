@@ -1,0 +1,257 @@
+{
+  "documents": [
+    {
+      "id": "cj-plan",
+      "recommendations": {
+        "5": [
+          239,
+          240
+        ],
+        "6": [
+          185,
+          186
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "5",
+        "6"
+      ],
+      "warned": [],
+      "windows": [
+        {
+          "closed": "5",
+          "closed_span": [
+            141,
+            142
+          ],
+          "use": "6",
+          "use_span": [
+            185,
+            186
+          ],
+          "date_spans": [
+            [
+              153,
+              162
+            ],
+            [
+              163,
+              173
+            ]
+          ],
+          "span": [
+            125,
+            190
+          ]
+        },
+        {
+          "closed": "6",
+          "closed_span": [
+            197,
+            198
+          ],
+          "use": "5",
+          "use_span": [
+            239,
+            240
+          ],
+          "date_spans": [
+            [
+              209,
+              217
+            ],
+            [
+              218,
+              227
+            ]
+          ],
+          "span": [
+            192,
+            244
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cj-update",
+      "recommendations": {
+        "5": [
+          174,
+          175
+        ]
+      },
+      "affected": [
+        {
+          "id": "6",
+          "span": [
+            119,
+            120
+          ]
+        }
+      ],
+      "proposals": [
+        "5",
+        "6"
+      ],
+      "warned": [
+        "6"
+      ],
+      "windows": [
+        {
+          "closed": "6",
+          "closed_span": [
+            119,
+            120
+          ],
+          "use": "5",
+          "use_span": [
+            174,
+            175
+          ],
+          "date_spans": [
+            [
+              136,
+              151
+            ]
+          ],
+          "span": [
+            114,
+            180
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nt-road",
+      "recommendations": {
+        "10": [
+          103,
+          105
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "10"
+      ],
+      "warned": [],
+      "windows": []
+    },
+    {
+      "id": "yg-works",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "1",
+        "2"
+      ],
+      "warned": [],
+      "windows": []
+    },
+    {
+      "id": "cg-freight",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "windows": []
+    },
+    {
+      "id": "cts-works",
+      "recommendations": {},
+      "affected": [
+        {
+          "id": "5",
+          "span": [
+            112,
+            113
+          ]
+        }
+      ],
+      "proposals": [
+        "5"
+      ],
+      "warned": [
+        "5"
+      ],
+      "windows": []
+    }
+  ],
+  "clauses": [
+    {
+      "id": "cj-plan-1",
+      "recommendations": {
+        "6": [
+          60,
+          61
+        ]
+      },
+      "affected": [
+        {
+          "id": "5",
+          "span": [
+            16,
+            17
+          ]
+        }
+      ],
+      "proposals": [
+        "5",
+        "6"
+      ],
+      "warned": [
+        "5"
+      ]
+    },
+    {
+      "id": "cj-plan-2",
+      "recommendations": {
+        "5": [
+          47,
+          48
+        ]
+      },
+      "affected": [
+        {
+          "id": "6",
+          "span": [
+            5,
+            6
+          ]
+        }
+      ],
+      "proposals": [
+        "5",
+        "6"
+      ],
+      "warned": [
+        "6"
+      ]
+    },
+    {
+      "id": "cj-update-1",
+      "recommendations": {
+        "5": [
+          60,
+          61
+        ]
+      },
+      "affected": [
+        {
+          "id": "6",
+          "span": [
+            5,
+            6
+          ]
+        }
+      ],
+      "proposals": [
+        "5",
+        "6"
+      ],
+      "warned": [
+        "6"
+      ]
+    }
+  ]
+}
