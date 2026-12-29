@@ -11,7 +11,7 @@ from tools import scope_check as prior
 from tools.scope_check import audit, reader, check, evaluate, subset, template, unseen
 
 NEW = "conditions-field-20261229.json"
-VERSIONS = (("before", reader.predict_restrictions), ("current", reader.predict))
+VERSIONS = (("before", reader.predict_restrictions), ("current", reader.predict_access_notes))
 
 
 def screen(folder, rows):

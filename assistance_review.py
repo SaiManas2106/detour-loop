@@ -9,6 +9,7 @@ import lift_lists
 import work_windows
 import qualified_lifts
 import access_instructions
+import multilingual_review
 import access_evidence
 import passenger_scope
 import passenger_context
@@ -293,8 +294,13 @@ def predict_restrictions(text, weights, *, choose=audience_role.select):
     return instruction_scope.verify_context(text, result)
 
 
-def predict(text, weights, *, choose=audience_role.select):
+def predict_access_notes(text, weights, *, choose=audience_role.select):
     return access_instructions.apply(text, predict_restrictions(text, weights, choose=choose))
+
+
+def predict(text, weights, *, choose=audience_role.select):
+    row = predict_access_notes(text, weights, choose=choose)
+    return multilingual_review.apply(text, row, base.record_affected)
 
 
 def changed_support(text,draft,source,target):

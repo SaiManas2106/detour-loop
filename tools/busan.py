@@ -133,7 +133,7 @@ def summarize(records, truth):
     fit = {pattern(r.steps) for r in train}
     unseen = [r for r in test if pattern(r.steps) not in fit]
     weights = reader.load()
-    raw = {s: set(reader.predict(s, weights)["model"]) for s in sorted({r.steps for r in records})}
+    raw = {s: set(reader.predict_access_notes(s, weights)["model"]) for s in sorted({r.steps for r in records})}
     majority = sum(truth[r.row][1] == "ALT_ELV" for r in train) * 2 >= len(train)
     scores = {name: measure(rows, truth, raw, majority)
               for name, rows in (("development", train), ("test", test), ("different", unseen))}
