@@ -48,7 +48,7 @@ def observe(row, text, predict, weights, *, printed_key=None):
             raise ValueError("Invalid condition excerpt")
     for hit in out["available"]:
         found = unicodedata.normalize("NFKC", text[slice(*hit["span"])]).upper()
-        if found != hit["id"]:
+        if found != hit["id"] and not (printed_key and printed_key(found) == hit["id"]):
             raise ValueError("Check availability label")
     return out
 

@@ -16,14 +16,14 @@ CUTS = {"cal-3": [(79, 135)], "pima": [(74, 128)], "southern": [(144, 169)],
 VERSIONS = (("before", reader.predict_before_qualifiers), ("current", reader.predict_before_access))
 
 
-def boston():
+def boston(versions=VERSIONS):
     rows, texts = [], {}
     for key, text, affected, expected in audit.cases(Counter()):
         rows.append(dict(id=key, expected=expected, affected=[affected]))
         texts[key] = text
     scores = {}
     weights = reader.load()
-    for version, predict in VERSIONS:
+    for version, predict in versions:
         scores[version] = [regional.observe(r, texts[r["id"]], predict, weights) for r in rows]
     if regional.lost(rows, scores["before"], scores["current"]):
         raise ValueError("Check prior correct Boston recommendations or warnings")

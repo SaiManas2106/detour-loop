@@ -1,0 +1,472 @@
+{
+  "before": [
+    {
+      "id": "southern",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "newbridge",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "metrocentre",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "patco",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "liberty",
+      "recommendations": {},
+      "affected": [
+        {
+          "id": "1",
+          "span": [
+            10,
+            11
+          ]
+        }
+      ],
+      "proposals": [
+        "1"
+      ],
+      "warned": [
+        "1"
+      ],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "ps1",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "1"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "dupont",
+      "recommendations": {
+        "2": [
+          211,
+          212
+        ]
+      },
+      "affected": [
+        {
+          "id": "1",
+          "span": [
+            157,
+            158
+          ]
+        }
+      ],
+      "proposals": [
+        "1"
+      ],
+      "warned": [
+        "1"
+      ],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "uw-1",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "1"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "uw-2",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "1-1",
+        "1-2"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "pima",
+      "recommendations": {
+        "2": [
+          148,
+          149
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "2"
+      ],
+      "warned": [],
+      "conditions": [
+        [
+          74,
+          149
+        ]
+      ],
+      "held": true,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "asakura",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "1",
+        "2"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "quay",
+      "recommendations": {},
+      "affected": [
+        {
+          "id": "1",
+          "span": [
+            49,
+            50
+          ]
+        }
+      ],
+      "proposals": [
+        "1"
+      ],
+      "warned": [
+        "1"
+      ],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    }
+  ],
+  "current": [
+    {
+      "id": "southern",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [
+        [
+          144,
+          248
+        ]
+      ],
+      "held": true,
+      "available": [],
+      "locations": [
+        {
+          "span": [
+            192,
+            210
+          ],
+          "digest": "01971aeb89376f996d90849de26c028002e1d488736e8b850261bad2296f7eba"
+        }
+      ]
+    },
+    {
+      "id": "newbridge",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "metrocentre",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "patco",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "liberty",
+      "recommendations": {},
+      "affected": [
+        {
+          "id": "1",
+          "span": [
+            10,
+            11
+          ]
+        }
+      ],
+      "proposals": [
+        "1"
+      ],
+      "warned": [
+        "1"
+      ],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "ps1",
+      "recommendations": {},
+      "affected": [
+        {
+          "id": "1",
+          "span": [
+            97,
+            98
+          ]
+        }
+      ],
+      "proposals": [
+        "1"
+      ],
+      "warned": [
+        "1"
+      ],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "dupont",
+      "recommendations": {},
+      "affected": [
+        {
+          "id": "1",
+          "span": [
+            157,
+            158
+          ]
+        }
+      ],
+      "proposals": [
+        "1"
+      ],
+      "warned": [
+        "1"
+      ],
+      "conditions": [],
+      "held": true,
+      "available": [
+        {
+          "id": "2",
+          "span": [
+            211,
+            212
+          ],
+          "context": [
+            183,
+            279
+          ]
+        }
+      ],
+      "locations": []
+    },
+    {
+      "id": "uw-1",
+      "recommendations": {},
+      "affected": [
+        {
+          "id": "1",
+          "span": [
+            9,
+            10
+          ]
+        }
+      ],
+      "proposals": [
+        "1"
+      ],
+      "warned": [
+        "1"
+      ],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "uw-2",
+      "recommendations": {},
+      "affected": [
+        {
+          "id": "1-1",
+          "span": [
+            10,
+            13
+          ]
+        },
+        {
+          "id": "1-2",
+          "span": [
+            18,
+            21
+          ]
+        }
+      ],
+      "proposals": [
+        "1-1",
+        "1-2"
+      ],
+      "warned": [
+        "1-1",
+        "1-2"
+      ],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "pima",
+      "recommendations": {
+        "2": [
+          148,
+          149
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "2"
+      ],
+      "warned": [],
+      "conditions": [
+        [
+          74,
+          149
+        ]
+      ],
+      "held": true,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "asakura",
+      "recommendations": {
+        "1": [
+          65,
+          66
+        ],
+        "2": [
+          129,
+          130
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "1",
+        "2"
+      ],
+      "warned": [],
+      "conditions": [
+        [
+          0,
+          66
+        ],
+        [
+          68,
+          130
+        ]
+      ],
+      "held": true,
+      "available": [],
+      "locations": []
+    },
+    {
+      "id": "quay",
+      "recommendations": {},
+      "affected": [
+        {
+          "id": "1",
+          "span": [
+            49,
+            50
+          ]
+        }
+      ],
+      "proposals": [
+        "1"
+      ],
+      "warned": [
+        "1"
+      ],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": []
+    }
+  ]
+}

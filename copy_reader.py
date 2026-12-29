@@ -129,6 +129,6 @@ def parse_ids(text):
     if not text.strip():
         return []
     parts = [s.strip().upper() for s in unicodedata.normalize("NFKC",text).split(",")]
-    if len(parts)>16 or any(not re.fullmatch(r"[A-Z]{0,5}\d{1,6}[A-Z]?",s) for s in parts):
-        raise ValueError("Use simple lift IDs with digits, separated by commas.")
-    return parts
+    if len(parts)>16 or any(not re.fullmatch(r"(?:[A-Z]{1,5}-?\d{1,6}[A-Z]?|\d{1,6}[A-Z]?|\d{1,5}-\d{1,5})",s) for s in parts):
+        raise ValueError("Use printed lift IDs separated by commas, such as 1-02, B-07 or 09.")
+    return [re.sub(r"(?<=[A-Z])-(?=\d)", "", s) for s in parts]

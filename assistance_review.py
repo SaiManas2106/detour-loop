@@ -8,6 +8,7 @@ import letter_directions
 import lift_lists
 import work_windows
 import qualified_lifts
+import access_evidence
 import prose_review as base
 from status_board import outage_ids
 
@@ -19,7 +20,7 @@ compare_directions=base.compare_directions
 
 def compare(source, draft):
     result = base.compare(source, draft)
-    if source.get("status_limits") or source.get("availability"):
+    if source.get("status_limits") or source.get("availability") or source.get("access_points"):
         result.update(hold=True, conditions=True)
     return result
 
@@ -194,7 +195,9 @@ def predict_before_access(text, weights):
 
 
 def predict(text, weights):
-    return predict_before_access(text, weights)
+    result = predict_before_access(text, weights)
+    access_evidence.apply(text, result, base.record_affected)
+    return result
 
 
 def changed_support(text,draft,source,target):
@@ -231,10 +234,25 @@ def compare_draft(text,draft,source,target):
                           for hit in row.get("qualified", []))
         different = instructions(text, source) != instructions(draft, target)
         outcome["qualifier"] = dict(omitted=sorted(missing), different=different)
+        a = access_evidence.audiences(text, source)
+        b = access_evidence.audiences(draft, target)
+        switched = [dict(label=k, source=a[k], draft=b[k]) for k in sorted(a.keys() & b.keys()) if a[k] != b[k]]
+        if switched:
+            outcome["audiences"] = switched
+            if outcome["status"] != "hold":
+                outcome["status"] = "changed"
         if outcome["status"] == "same" and different:
             outcome["status"] = "manual"
     if outcome["status"] == "same" and any(
             r.get(k) for r in (source, target) for k in ("status_limits", "availability")):
         outcome["status"] = "manual"
+    if source.get("access_points") or target.get("access_points"):
+        def places(row, limited=False):
+            return sorted(p["key"] for p in row.get("access_points", []) if not limited or p["restriction"])
+        left, right = places(source), places(target)
+        omitted = sorted((set(places(source, True)) & set(right)) - set(places(target, True)))
+        outcome["places"] = dict(source=left, draft=right, omitted=omitted)
+        if outcome["status"] not in ("hold", "changed"):
+            outcome["status"] = "changed" if left and right and left != right else "manual"
     outcome["movement_review"]=manual
     return outcome
