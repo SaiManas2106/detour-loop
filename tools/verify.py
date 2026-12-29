@@ -210,6 +210,7 @@ def main():
         ("direct assistance check", [*PYTHON, "tools/actions_check.py", "--fresh"]),
         ("passenger context replay", [*PYTHON, "tools/advice_check.py"]),
         ("new passenger context", [*PYTHON, "tools/advice_check.py", "--fresh"]),
+        ("passenger cues", [*PYTHON, "tools/cues_check.py", "--fresh"]),
         ("Busan reciprocal pairs", [*PYTHON, "tools/busan.py"]),
         ("arrival regression", [*PYTHON, "tools/arrival_check.py"]),
         ("arrival follow-up", [*PYTHON, "tools/arrival_check.py", "--fresh"]),
