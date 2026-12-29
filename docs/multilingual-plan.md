@@ -1,0 +1,11 @@
+# Which words change the lift an editor can recommend?
+
+December 29, 2026 · [Starting reader](https://github.com/SaiManas2106/detour-loop/commit/5ae6c5e) · [Last 16 passages](conditions-results.md)
+
+The existing unstructured reader is the baseline. Its last 16 passages and all earlier material are development data. The separate Korean route table is outside this test. Do not feed any operator, place name, source label, answer or route category into the reader.
+
+1. Improve the handling of translated ride commands, lists, audience and access restrictions. Preserve printed offsets and negative controls for mixed units, works, private use and numbers referring to levels or exits. Check for lost correct suggestions and unavailable warnings. Recheck historical text and controlled changes separately.
+2. Freeze before collecting additional examples. Seek previously unseen transit operators in multiple languages, including direct service outages and non-incident instructions. Also look for venue guides with printed passenger lift IDs. Prioritize direct sources and label excerpts separately. Screen known operators, aliases, parent networks, domains, text and templates. Record labels, provenance and hashes before scoring every registered passage. Keep thresholds fixed and show false positives.
+3. Score literal passenger IDs once per passage, complete positive lists, unavailable warnings, access conditions and false holds. Break out direct transit outages, other guidance and the subset with numbered alternatives. Show results after withholding any repeated number templates. Compare new and previous versions on identical inputs. The 95% goal is precision on unseen transit outages with no recall loss. Give raw counts when evidence is thin and no estimate if denominators are missing.
+4. Keep independent annotation separate from programmed reference labels. Require comparable source versions and agreement before scoring against human judgments. Mark uncertainty, skips and conflicts explicitly. Never publish responses, participant identifiers or original private snapshots.
+5. For the editor demonstration, show what the same ID list can hide. Compare the treatment of correct, incomplete and contradictory drafts. Report workload and decision counts without inferring incident rates or time savings from scripted actions.
