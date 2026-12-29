@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Which lines support the bulletin? · Detour Loop</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#122f40;--teal:#08675f;--sub:#4c6575;--rule:#d3dfe1}
+body{margin:0;color:var(--ink);background:#eff4f4;font:16px/1.53 system-ui,-apple-system,sans-serif}
+header{background:#102e40;color:white;border-bottom:4px solid #78cdb9}
+nav,main{max-width:852px;margin:auto;padding:20px}
+nav,.flex{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+nav strong{font-size:20px;letter-spacing:-.7px}nav b{color:#92ddca}
+nav span,.label{font:600 12px/1.4 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:1.2px}
+nav span{color:#b4d7de}.label{color:var(--teal)}
+main{padding-block:30px}
+article{background:white;border:1px solid var(--rule);border-radius:16px;box-shadow:0 6px 25px #17364b09;padding:clamp(16px,4vw,36px)}
+h1{font-size:clamp(23px,3.8vw,32px);line-height:1.22;letter-spacing:-.035em;margin:12px 0 16px}
+h1:focus{outline:none}
+p{margin:10px 0}
+.intro{font-size:18px}
+details,aside{color:var(--sub);padding:16px;background:#eff6f5;border-radius:10px;margin:17px 0}
+button,label{font:inherit;cursor:pointer;line-height:1.4;border-radius:10px;display:flex;align-items:center;gap:12px;padding:12px 15px;border:1px solid #b7c9cd;background:white;color:var(--ink);min-height:48px}
+button{color:var(--teal);font-weight:650;justify-content:center}button:hover,label:hover{border-color:var(--teal)}
+button.cta{background:var(--ink);color:white;border-color:transparent}button.cta:hover{background:#175068}
+:focus-visible,label:focus-within{outline:3px solid #b55322;outline-offset:3px}
+input{width:20px;height:20px;flex:none;margin:0;accent-color:var(--teal)}
+label:has(:checked){background:#e8f7f3;border-color:var(--teal);box-shadow:inset 4px 0 var(--teal)}
+.actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:18px}
+.actions button{flex:1}
+.bar{display:flex;gap:4px;width:135px}.bar i{display:block;flex:1;height:6px;border-radius:5px;background:#d9e3e5}.bar .now{background:var(--teal)}
+.hint,footer,small{font-size:14px;color:var(--sub)}
+fieldset{padding:0;border:0;margin:20px 0 0;min-width:0}
+legend{font-size:15px;font-weight:700;padding:0 0 9px}
+#lines{display:grid;gap:9px}
+#more{width:100%;margin:12px 0;border-style:dashed}
+.other{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.other label{flex:1 1 200px}
+#bar{padding:16px 0 0;border-top:1px solid var(--rule)}
+#warning{color:#922f0d;font-weight:650}
+footer{padding:17px 4px}.extras{color:var(--teal);font-weight:650;font-size:14px;margin:10px 0 2px}
+[hidden]{display:none!important}
+@media(max-width:550px){body{font-size:15px}main{padding:14px 10px}nav{padding:13px 15px;gap:5px}nav span,.label{font-size:11px}.bar{width:80px}label,button{padding:10px}.intro{font-size:16px}.actions{gap:9px}.hint{font-size:13px}#bar button{width:100%}.other{gap:7px}h1{font-size:21px}}
+</style></head>
+<body>
+<header><nav><strong>Detour <b>Loop</b></strong><span>Private editor exercise</span></nav></header>
+<main><article id="card">
+<span class="label">6 questions · fictional stations</span>
+<h1>Which lines support the bulletin?</h1>
+<p class="intro">Imagine you’re checking directions before they go into a station bulletin. Choose every line needed to answer the question, leaving out unrelated details.</p>
+<aside><strong>Some drafts may be missing a fact.</strong>
+<p>Sometimes you’ll see two suggestions first. They can be wrong or incomplete. You can always open the other ten lines.</p>
+<p>Choose “No complete answer” if the draft lacks a fact, or “Unsure” if you can’t decide. Work at your own pace.</p></aside>
+<p class="hint">Voluntary for adults reading English. This page times each question while visible and records choices and list openings in memory. There is no sign-in or automatic upload. Finish to see the option to save a file for private review. Close the tab to stop.</p>
+<p class="hint">Use the form you were assigned. Complete only one form and skip the exercise if you already know the answers.</p>
+<div class="actions"><button data-form="A" class="cta">Start form A</button><button data-form="B" class="cta">Start form B</button></div>
+</article><footer>Historical search replay · Fictional information only. No live travel guidance.</footer></main>
+<script id="exercise" type="application/json">__EXERCISE__</script>
+<script>
+'use strict';
+const $=q=>document.querySelector(q),card=$('#card'),test=JSON.parse($('#exercise').textContent);
+let form, answers=[], current, opened, running=false, elapsed=0, startTime=null;
+function pause(){
+ if(startTime!==null)elapsed+=performance.now()-startTime;
+ startTime=null;
+}
+function resume(){
+ if(running&&!document.hidden&&startTime===null)startTime=performance.now();
+}
+document.addEventListener('visibilitychange',()=>document.hidden?pause():resume());
+window.addEventListener('pagehide',pause);window.addEventListener('pageshow',resume);
+function title(){
+ const h=$('h1');h.tabIndex=-1;h.focus({preventScroll:true});window.scrollTo(0,0);
+}
+function append(ids){
+ for(const n of ids){
+  const label=document.createElement('label'),check=document.createElement('input');
+  check.type='checkbox';check.name='line';check.value=n;label.append(check,document.createTextNode(current.lines[n]));
+  $('#lines').append(label);
+ }
+}
+function picks(){return [...document.querySelectorAll('input[name=line]:checked')].map(e=>Number(e.value))}
+function choice(){return document.querySelector('input[name=other]:checked')?.value}
+function update(event){
+ if(event.target.name==='other')document.querySelectorAll('input[name=line]').forEach(x=>x.checked=false);
+ if(event.target.name==='line')document.querySelectorAll('input[name=other]').forEach(x=>x.checked=false);
+ $('#warning').hidden=true;
+ $('#selection').textContent=choice()?(choice()==='absent'?'No complete answer':'Unsure'):picks().length+' selected';
+}
+function render(){
+ const i=answers.length;
+ current=test.tasks[i];opened=false;
+ const pair=(i+Number(form==='A'))%2===1;
+ card.innerHTML='<div class="flex"><span class="label" id="step"></span><span class="bar" aria-hidden="true"></span></div>'+
+  '<h1></h1><p class="hint">Choose all the lines needed. Check for missing details.</p>'+
+  '<fieldset><legend id="scope"></legend><div id="lines"></div></fieldset>'+
+  '<button id="more" type="button">Open the other 10 lines</button>'+
+  '<div class="other"><label><input type="radio" name="other" value="absent">No complete answer</label>'+
+  '<label><input type="radio" name="other" value="unsure">Unsure</label></div>'+
+  '<p id="warning" role="alert" hidden>Choose a line, “No complete answer” or “Unsure”.</p>'+
+  '<div class="flex" id="bar"><small id="selection" role="status">0 selected</small><button class="cta" id="save">Confirm answer</button></div>';
+ $('#step').textContent=current.station+' · '+(i+1)+' of '+test.tasks.length;
+ $('.bar').innerHTML=test.tasks.map((_,k)=>k<=i?'<i class="now"></i>':'<i></i>').join('');
+ $('h1').textContent=current.question;
+ $('#scope').textContent=pair?'Two suggestions · 12 lines available':'All 12 draft lines';
+ const all=current.lines.map((_,k)=>k);
+ append(pair?current.pair:all);
+ $('#more').hidden=!pair;
+ $('#more').onclick=()=>{
+  opened=true;$('#more').hidden=true;
+  const note=document.createElement('div');note.className='extras';note.textContent='Other draft lines';
+  $('#lines').append(note);
+  append(all.filter(n=>!current.pair.includes(n)));
+  $('#scope').textContent='All 12 lines · suggestions first';
+  $('#lines').querySelectorAll('input')[2].focus();
+ };
+ card.onchange=update;
+ $('#save').onclick=()=>{
+  if(!choice()&&!picks().length){$('#warning').hidden=false;return}
+  pause();running=false;
+  answers.push({step:i,choice:choice()||'lines',picked:picks(),opened,ms:Math.round(elapsed)});
+  card.onchange=null;
+  if(answers.length===test.tasks.length){finish();return}
+  card.innerHTML='<span class="label">Timer paused</span><h1>Answer recorded</h1><p>Take a break if you need one.</p><div class="actions"><button id="next" class="cta"></button></div>';
+  $('#next').textContent='Start question '+(i+2)+' of '+test.tasks.length;$('#next').onclick=render;title();
+ };
+ title();elapsed=0;running=true;resume();
+}
+function finish(){
+ card.innerHTML='<span class="label">Six answers recorded</span><h1>Thank you for checking the drafts.</h1>'+
+  '<p>Nothing has been sent. You can close the tab to discard the answers.</p>'+
+  '<p>The optional file contains the form, question positions, choices, list openings and active times. Share it privately only if you agreed to do so.</p>'+
+  '<div class="actions"><button id="download" class="cta">Save private answers</button><button id="clear">Discard answers</button></div>';
+ title();
+ $('#download').onclick=()=>{
+   const blob=new Blob([JSON.stringify({release:test.release,form,answers})],{type:'application/json'});
+   const link=document.createElement('a');link.download='detour-evidence-'+form+'.json';link.href=URL.createObjectURL(blob);
+   link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+ };
+ $('#clear').onclick=()=>{
+  answers=[];current=null;card.innerHTML='<h1>Answers cleared from this page</h1><p>Any file you already downloaded stays on your device. You can close this tab.</p>';title();
+ };
+}
+document.querySelectorAll('[data-form]').forEach(b=>b.onclick=()=>{form=b.dataset.form;render()});
+</script></body></html>
