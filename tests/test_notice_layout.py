@@ -90,3 +90,16 @@ class NoticeLayoutTests(unittest.TestCase):
         self.assertEqual([7, 0, 0], scores["goods"])
         self.assertEqual([6, 0, 0], scores["conditional"])
         self.assertEqual([3, 0, 0], scores["locations"])
+
+    def test_first_layout_followup_keeps_the_misses_and_separates_domains(self):
+        labels = check.fresh(layout=True)
+        results = audit.read("assistance-layout-results")
+        self.assertEqual(19, len(labels))
+        self.assertFalse(any(r["expected"] for r in labels if r["section"] == "new"))
+        included = [i for i, r in enumerate(labels) if r["section"] not in ("prior", "related")]
+        self.assertEqual(16, len(included))
+        self.assertEqual(3, sum(len(r["expected"]) for r in labels if r["section"] == "campus-outage"))
+        check.compare(labels, results)
+        for readings in results.values():
+            m = check.measure([labels[i] for i in included], [readings[i] for i in included])
+            self.assertEqual([6, 6, 4], [m[key] for key in ("correct", "extra", "missed")])

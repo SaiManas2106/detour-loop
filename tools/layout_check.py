@@ -50,6 +50,7 @@ def run(fresh=False, folder=None, history=None):
             raise ValueError("Check replay of " + src)
     evaluate(rows, scores, "All sources" if fresh else "Development")
     if fresh:
+        subset(rows, scores, "New publishers, mixed", lambda r: r["section"] not in ("prior", "related"))
         for section in sorted({r["section"] for r in rows}):
             subset(rows, scores, section, lambda r: r["section"] == section)
         subset(rows, scores, "New direct operators with numbered alternatives",
