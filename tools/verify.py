@@ -183,6 +183,7 @@ def main():
         ("context follow-up", [*PYTHON, "tools/contexts_check.py", "--fresh"]),
         ("grouped instructions", [*PYTHON, "tools/group_check.py"]),
         ("group follow-up", [*PYTHON, "tools/group_check.py", "--fresh"]),
+        ("layout and access", [*PYTHON, "tools/layout_check.py"]),
         ("reuse decisions", [*PYTHON, "tools/carryover.py"]),
         ("review schedules", [*PYTHON, "tools/recheck.py"]),
         ("hourly workload", [*PYTHON, "tools/workload.py"]),

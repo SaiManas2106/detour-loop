@@ -12,6 +12,7 @@ import access_evidence
 import passenger_scope
 import passenger_context
 import instruction_groups
+import notice_layout
 import prose_review as base
 from status_board import outage_ids
 
@@ -235,7 +236,9 @@ def predict_groups(text, weights):
 
 
 def predict(text, weights):
-    return predict_groups(text, weights)
+    result = predict_groups(text, weights)
+    notice_layout.apply(text, result, base.record_affected)
+    return result
 
 
 def changed_support(text,draft,source,target):
