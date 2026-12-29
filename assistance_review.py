@@ -257,11 +257,15 @@ def predict_clauses(text, weights):
     return result
 
 
-def predict(text, weights, *, choose=audience_role.select):
+def predict_handoff(text, weights, *, choose=audience_role.select):
     result = predict_roles(text, weights)
     clause_reader.apply(text, result, base.record_affected, choose=choose)
     handoff_reader.apply(text, result, base.record_affected, choose=choose)
     return result
+
+
+def predict(text, weights, *, choose=audience_role.select):
+    return predict_handoff(text, weights, choose=choose)
 
 
 def changed_support(text,draft,source,target):

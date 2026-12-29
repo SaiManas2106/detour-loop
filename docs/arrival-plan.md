@@ -1,0 +1,7 @@
+# Which lift belongs to which starting point?
+
+The [previous reader](https://github.com/SaiManas2106/detour-loop/commit/5e3f6b9) missed every condition in its [last field sample](handoff.md). Keep those 25 passages as development material. The new reader must preserve each correct passenger ID and closure warning. Check landmarks, shortened lists, visitor restrictions, mixed staff and passenger directions and boundaries between routes. Recheck the archive and freeze before new collection.
+
+On the [72 planned edits](../tools/arrival_cases.py), all lift number sets match. The existing text comparison found 18/18 swaps, called the 18 omissions and 18 harmless reorderings uncertain, and matched 18/18 unchanged drafts. Every outcome kept human review. Measure whether an explicit comparison of starting points and IDs now separates changed from preserved associations on those same edits. Also check ambiguous, repeated and missing headings. These are six invented patterns, three number rotations and four edits. Measure the editor's decision support without inferring time saved.
+
+Show the evidence in a short interactive example on both the live local desk and offline replay. Keep the existing Boston incident and the earlier Sprite record unchanged. Register new real passages before reading them with either version. Report source confidence, previous operators, independent numbered replacements and real limitations separately.

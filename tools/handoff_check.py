@@ -13,8 +13,8 @@ import clause_model
 from tools import clause_check as prior, handoff_cases
 from tools.clause_check import audit, check, evaluate, reader, subset, template, unseen
 
-VERSIONS = (("before", reader.predict_clauses), ("rules", partial(reader.predict, choose=rules)),
-            ("current", reader.predict))
+VERSIONS = (("before", reader.predict_clauses), ("rules", partial(reader.predict_handoff, choose=rules)),
+            ("current", reader.predict_handoff))
 NEW = "handoff-field-20261229.json"
 
 
@@ -41,7 +41,7 @@ def archive(folder):
     changes = {}
     for text in sorted(texts):
         old = reader.predict_clauses(text, weights)
-        new = reader.predict(text, weights)
+        new = reader.predict_handoff(text, weights)
         if old != new:
             keys = sorted(k for k in set(old) | set(new) if old.get(k) != new.get(k))
             if keys != ["access_points"] or any(
@@ -102,7 +102,7 @@ def run(fresh=False, folder=None, history=None, record=False):
     if fresh:
         print("Exploratory paired checks", sensitivity(rows, scores))
         if folder:
-            baseline = partial(reader.predict, choose=clause_model.classify)
+            baseline = partial(reader.predict_handoff, choose=clause_model.classify)
             extra = check.replay(rows, folder, NEW, (("previous_selector", baseline),))
             print("Same parser, previous selector identical", extra["previous_selector"] == scores["current"])
         for label, fn in (
