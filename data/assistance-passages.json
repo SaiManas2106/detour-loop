@@ -1,0 +1,294 @@
+[
+  {
+    "id": "kk-1",
+    "agency": "Keikyu",
+    "station": "Keikyu Higashi-kanagawa",
+    "url": "https://www.keikyu.co.jp/report/2026/report2026100601.html",
+    "section": "new",
+    "family": "works",
+    "expected": [],
+    "affected": [],
+    "src": "direct",
+    "group": "operator-outage",
+    "locator": [
+      259,
+      269
+    ],
+    "sha256": "40f717a24e151b6f151db88412d26e4a723b3eebfcf3e3195e4ba92ca325fa33",
+    "normalized": "d096917a98642e3c032930f539851b2d9dca2b46be0ffa1d22d3da15bcd6c62f",
+    "review": []
+  },
+  {
+    "id": "kk-2",
+    "agency": "Keikyu",
+    "station": "Kanazawa-hakkei",
+    "url": "https://www.keikyu.co.jp/report/2021/post_277.html",
+    "section": "new",
+    "family": "changed-gates",
+    "expected": [],
+    "affected": [],
+    "src": "direct",
+    "group": "operator-outage",
+    "locator": [
+      182,
+      198
+    ],
+    "sha256": "49d8cfa4e65f758b3df8ec83e388014c572d2dc7958ae73f213ce4272fcb8dc6",
+    "normalized": "1ddd9af497b99895258e10c501c13f1cfb84df8b0dc91e1bb64e4d6a28a04995",
+    "review": []
+  },
+  {
+    "id": "kh-1",
+    "agency": "Keihan Electric Railway",
+    "station": "Hirakatashi",
+    "url": "https://www.keihan.co.jp/traffic/station/stationinfo/pdf/090.pdf#page=1",
+    "section": "other-outage",
+    "family": "escalator",
+    "expected": [],
+    "affected": [],
+    "src": "pdf-text",
+    "group": "other-outage",
+    "locator": [
+      90,
+      101
+    ],
+    "sha256": "0e1950f2d813f270c719691693956f24fdc2bafd879db824b8c86fe673d7c818",
+    "normalized": "f5aae84f42c66c92a950625e35473e0d8125a914c036ca4d410abf478dc35888",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "ng-1",
+    "agency": "Nagoya Railroad",
+    "station": "Meitetsu Nagoya",
+    "url": "https://www.meitetsu.co.jp/train/centrair/station_1201/",
+    "section": "rail-guide",
+    "family": "west-gate",
+    "expected": [
+      "A",
+      "B"
+    ],
+    "affected": [],
+    "src": "direct",
+    "group": "rail-guide",
+    "locator": [],
+    "sha256": "d522b9c7ff32d4203f6b5e3fec05fc16f8346bf933607d22658c40e9fd1a01b7",
+    "normalized": "7dbe2b1f49f435513794fdd8f9a0484c707e11a47246e8ab3a3afb6b7dae5842",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "ng-2",
+    "agency": "Nagoya Railroad",
+    "station": "Meitetsu Nagoya",
+    "url": "https://www.meitetsu.co.jp/train/centrair/station_1201/",
+    "section": "rail-guide",
+    "family": "west-gate",
+    "expected": [
+      "A",
+      "C"
+    ],
+    "affected": [],
+    "src": "direct",
+    "group": "rail-guide",
+    "locator": [],
+    "sha256": "8c18cfe4ad710b494aedb47f0f346c417d98f7438ad46b36e3214274579a3663",
+    "normalized": "84495e51c79da558308fdb3c8dbfadf14519199ac3eedc564840b659d5ebe661",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "rd-1",
+    "agency": "Redi",
+    "station": "Kalasatama",
+    "url": "https://www.redi.fi/en/info/arrival/",
+    "section": "facility-guide",
+    "family": "metro",
+    "expected": [
+      "C",
+      "D"
+    ],
+    "affected": [],
+    "src": "direct",
+    "group": "facility-guide",
+    "locator": [],
+    "sha256": "08d6fff521d2f791a1e4e0897de6d45b7546f640e4de1f2fe3509e68784f6a39",
+    "normalized": "cea73433637ed8ee3aa6f84461abd43add54849e30e2239a686d75ed70fe449c",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "rd-2",
+    "agency": "Redi",
+    "station": "Kalasatama",
+    "url": "https://www.redi.fi/en/info/arrival/",
+    "section": "facility-guide",
+    "family": "bus",
+    "expected": [
+      "A",
+      "C"
+    ],
+    "affected": [],
+    "src": "direct",
+    "group": "facility-guide",
+    "locator": [],
+    "sha256": "52012c603ae904745b01c95594af05568d076fa9deb29d2bdcbc416ef0c6f34e",
+    "normalized": "171ed28a02a048cecef785107544a8d74c1c0a80d048fc2151234e4bbb0b4a20",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "rd-3",
+    "agency": "Redi",
+    "station": "Kalasatama",
+    "url": "https://www.redi.fi/info/nain-saavut/",
+    "section": "facility-guide",
+    "family": "metro",
+    "expected": [
+      "C",
+      "D"
+    ],
+    "affected": [],
+    "src": "direct",
+    "group": "facility-guide",
+    "locator": [],
+    "sha256": "c0007825abf14aef5a0df17d04dd8733a2bd5e527013b8791594ce9e78c14d90",
+    "normalized": "eeb2fb594169bf7e917d46673066fa75b7a18dc5b073bf69f2311d72f0cc0917",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "rd-4",
+    "agency": "Redi",
+    "station": "Kalasatama",
+    "url": "https://www.redi.fi/info/nain-saavut/",
+    "section": "facility-guide",
+    "family": "bus",
+    "expected": [
+      "A",
+      "C"
+    ],
+    "affected": [],
+    "src": "direct",
+    "group": "facility-guide",
+    "locator": [],
+    "sha256": "de774cdea0855cd8fd94800967e69c50c4dd13849a5f402bc1d11cfc32e9fadb",
+    "normalized": "1037d793c0fcb9b361e167b6f5a18edb82b5f198c7b6ad8bc89e7fd26e0e7b26",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "mg-1",
+    "agency": "Meguro City",
+    "station": "Main building",
+    "url": "https://www.city.meguro.tokyo.jp/chiikihoken/kosodatekyouiku/ninshin/sikasodan.html",
+    "section": "municipal",
+    "family": "works",
+    "expected": [
+      "B"
+    ],
+    "affected": [],
+    "src": "indexed",
+    "group": "municipal",
+    "locator": [],
+    "sha256": "cee51eb200228ac50b75c57c9d57b31d08b6bca9b1c401138bc842f52add6b8e",
+    "normalized": "eb8f4df904964c168340079d97332ee2b53c14fbb77e2c3d92490153dc0afc45",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "sj-1",
+    "agency": "Tokyo Metropolitan Government",
+    "station": "Shinjuku west plaza",
+    "url": "https://www.shinjuku-kojiinfo.metro.tokyo.lg.jp/author/author21232/equipment_01.html",
+    "section": "municipal",
+    "family": "retired",
+    "expected": [],
+    "affected": [
+      "B"
+    ],
+    "src": "indexed",
+    "group": "municipal",
+    "locator": [],
+    "sha256": "eb45c64aa7a3b1e7419dd62fb154575388aa0e5626dfcd7c2c12a37b1a869675",
+    "normalized": "1c49272ff2cf7e7319e3dec8e48d32c3e8a7e0201e30e4549a9e0dc1897e0093",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "yg-1",
+    "agency": "Yonago City",
+    "station": "Yonago Station underpass",
+    "url": "https://www.city.yonago.lg.jp/item/57989.htm",
+    "section": "municipal",
+    "family": "escalator",
+    "expected": [],
+    "affected": [],
+    "src": "indexed",
+    "group": "municipal",
+    "locator": [
+      80,
+      95
+    ],
+    "sha256": "99103ac2e4d094070d9f04b0e9edf3a9ee999b1aedf833fba83b69279c1f5d00",
+    "normalized": "a9f9abffb2cf6221feedd3ac6f7035ec3651396ebb3047dc67cef5d8310ee7cd",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "st-kent",
+    "agency": "Sound Transit",
+    "station": "Kent",
+    "url": "https://www.transit.land/routes/r-c23j-sline?entityId=SNDR_TL&feedOnestopId=f-c23-soundtransit&feedVersionSha1=2bb4b4dc15f670fc58f0ecdd55bd6e32a7317a47",
+    "section": "repost",
+    "family": "garage",
+    "expected": [
+      "1"
+    ],
+    "affected": [
+      "2"
+    ],
+    "src": "indexed",
+    "group": "repost",
+    "locator": [],
+    "sha256": "5e2f0c5d49aa20a06fad13c66daecd48fe77e8d04a7cef27f15b51afb359c8e7",
+    "normalized": "ad6d8a94a677ffdfd5750d3e7c70cf5cda26461044c9da1de825dc95478c50d8",
+    "review": [
+      "prior operator or possible affiliate",
+      "prior host",
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "nj-1",
+    "agency": "The Morgan at Provost Square",
+    "station": "Residential tower",
+    "url": "https://pleasenomorgan.com/2019/04/",
+    "section": "secondary",
+    "family": "floor-range",
+    "expected": [
+      "1"
+    ],
+    "affected": [
+      "2"
+    ],
+    "src": "indexed",
+    "group": "secondary",
+    "locator": [],
+    "sha256": "edd5a961e53db15e169c53bdf7cfc0a1875ed76ffd35607baa8925d2fcccef72",
+    "normalized": "2c494fb9b1b1b6adc7c2deef53e04e9db5ea23b168ce53d3c4e2c52e2800b407",
+    "review": [
+      "outside direct operator outages"
+    ]
+  }
+]
