@@ -5,7 +5,7 @@ import copy_reader
 import assistance_review as reader
 import lift_steps
 import entry_review
-from passenger_priority import cue as passenger_cue
+from norwegian_actions import cue as passenger_cue
 
 EXAMPLES = (
     ("Conflicting advice", "Affected equipment: Elevator 29\nDetour: Please use elevator 29."),
@@ -122,7 +122,8 @@ def inspect(text, draft=None, lift_ids=None):
             marks.append(dict(span=span, role="affected", id=item["id"]))
     marks.extend(dict(span=x["span"], role="affected", id=x["id"]) for x in data["maintenance"])
     for item in data["affected"]:
-        if not data["paths"] and not prose and (not copied or item["id"] not in copied["affected"]):
+        if (not data["paths"] and not prose and not ("号機" in text and "エレベータ" in text)
+                and (not copied or item["id"] not in copied["affected"])):
             continue
         mark=dict(span=item["span"], role="affected", id=item["id"])
         if mark not in marks:

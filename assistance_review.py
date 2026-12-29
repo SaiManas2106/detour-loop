@@ -15,6 +15,8 @@ import support_actions
 import advice_context
 import nordic_access
 import passenger_priority
+import japanese_works
+import norwegian_actions
 import access_evidence
 import passenger_scope
 import passenger_context
@@ -328,8 +330,14 @@ def predict_priority(text, weights, *, choose=audience_role.select):
     return passenger_priority.apply(text, predict_nordic(text, weights, choose=choose))
 
 
-def predict(text, weights, *, choose=audience_role.select):
+def predict_routes(text, weights, *, choose=audience_role.select):
     return passenger_priority.routes(text, predict_priority(text, weights, choose=choose))
+
+
+def predict(text, weights, *, choose=audience_role.select):
+    row = predict_routes(text, weights, choose=choose)
+    norwegian_actions.apply(text, row)
+    return japanese_works.apply(text, row, base.record_affected)
 
 
 def changed_support(text,draft,source,target):

@@ -823,6 +823,7 @@ function exitVerdict(c){
     const advice=(output.advice||[]).map(hit=>{
        const verify=hit.reason==='signal'?'Preserve the instruction for signalling the driver.':
          hit.reason==='secure'?'Verify the wheelchair securement instruction.':
+         hit.reason==='arrival'?'Preserve when the passenger is asked to arrive.':
          hit.reason==='boarding'?'Check who must assist with boarding.':
          hit.reason==='route'?'Check who the travel recommendation applies to.':
          'Check whether advance notice is required or preferred.';

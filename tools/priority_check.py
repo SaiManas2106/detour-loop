@@ -18,7 +18,7 @@ DETOURS = "detours-field-20261229.json"
 TRAVEL = "travel-field-20261229.json"
 VERSIONS = (("before", reader.predict_nordic), ("current", reader.predict_priority))
 CUES = {"before": nordic_access.cue, "current": passenger_priority.cue}
-ROUTES = (("before", reader.predict_priority), ("current", reader.predict))
+ROUTES = (("before", reader.predict_priority), ("current", reader.predict_routes))
 ROUTE_CUES = dict.fromkeys(CUES, passenger_priority.cue)
 EARLIER = ("multilingual", "linked", "actions", "advice", "cues", "nordic")
 
