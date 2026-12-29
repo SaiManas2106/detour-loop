@@ -6,6 +6,8 @@ Review date · December 28, 2026 · Fly event page and submission form rechecked
 
 Choose **Why timing matters**. [One loop lasted 11 minutes and 26 seconds](recheck.md) and began after both notices were already published. Invite judges to change the response delay. Across the 19 selected pairs, the gain over immediate publication checks is one additional pair. With a five-minute delay, regular five-minute checks do better. This demonstrates why prompt review matters and how the comparison can reverse.
 
+If a judge asks why searching for numbers is insufficient, select **Test notices → Inspect one notice with the local AI → Two lifts closed together**. The notice mentions 18 because that lift is unavailable. The draft recommends it. Change the draft to **Keep the location only**. The editor still needs the operator to identify the lift. The [archive retest](regions.md) caught six more scripted conflicts and gave no false outage warnings on three recommended IDs from one passage. This is a useful check on specificity. No staff time saving has been measured.
+
 Back at Maverick, advance to 08:00. Point to the expired estimate before opening [the workload comparison](attention.md). **244 scheduled starts or expiries occurred without a new publication** in the Boston replay. Show the difference in full-text prompts for both years with unchanged withdrawals excluded. Keep the [missing-step example](steps.md) ready if a judge asks about notices without equipment numbers.
 
 ## What the competition requires
