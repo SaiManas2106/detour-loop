@@ -1,0 +1,420 @@
+[
+  {
+    "id": "ath-196",
+    "agency": "STASY",
+    "station": "Ειρήνη",
+    "url": "https://www.stasy.gr/elevators/",
+    "section": "new",
+    "family": "mixed-status",
+    "expected": [],
+    "affected": [],
+    "src": "direct",
+    "group": "operator-outage",
+    "sha256": "b708af1638a285e86b4985f4ef95bab8c40a591835af7816b7f21bfa9bd0fffc",
+    "normalized": "3ccb777e8efa4171db78359080625a5b201e80f40acc7b220f2eb725ba979d3a",
+    "review": []
+  },
+  {
+    "id": "ath-218",
+    "agency": "STASY",
+    "station": "Πευκάκια",
+    "url": "https://www.stasy.gr/elevators/",
+    "section": "new",
+    "family": "mixed-status",
+    "expected": [],
+    "affected": [],
+    "src": "direct",
+    "group": "operator-outage",
+    "sha256": "8e144720bba4f87197a841734d52164b58f44ee0c29776af975fa7bc7cde6868",
+    "normalized": "bb0f824662480f968d6525e6c55368f019e18b235057f28d1d1a7fc24af398cf",
+    "review": []
+  },
+  {
+    "id": "ath-290",
+    "agency": "STASY",
+    "station": "Μοναστηράκι",
+    "url": "https://www.stasy.gr/elevators/",
+    "section": "new",
+    "family": "mixed-status",
+    "expected": [],
+    "affected": [],
+    "src": "direct",
+    "group": "operator-outage",
+    "sha256": "b229030df8b821afb7045c8191ecffc8f5f3c93a231490446cd9254f72707a52",
+    "normalized": "bcc268c67fce7ac2efe786d31beae48a9f73137d58d26742da1a3e82bdf52d2e",
+    "review": []
+  },
+  {
+    "id": "ath-305",
+    "agency": "STASY",
+    "station": "Πετράλωνα",
+    "url": "https://www.stasy.gr/elevators/",
+    "section": "new",
+    "family": "mixed-status",
+    "expected": [],
+    "affected": [],
+    "src": "direct",
+    "group": "operator-outage",
+    "sha256": "e5927393b0fa53f7ad295c728362e89b8e981bc2634db543c87613efc2a1c6a6",
+    "normalized": "caae88e8fe375338d7ea2b4a2cd542949f93a70b24245b83d4c20ee32f4c04f7",
+    "review": []
+  },
+  {
+    "id": "ath-345",
+    "agency": "STASY",
+    "station": "Πειραιάς",
+    "url": "https://www.stasy.gr/elevators/",
+    "section": "new",
+    "family": "mixed-status",
+    "expected": [],
+    "affected": [],
+    "src": "direct",
+    "group": "operator-outage",
+    "sha256": "b36fdc131b5dea5dfe8bf6b89cd5573ff1a6486180fa8b74a4d8bd2613bf5c75",
+    "normalized": "d038cc84e783d2d413d47d60cc00fd1b624c89d176197ae9e1b6380ce5a4a7df",
+    "review": []
+  },
+  {
+    "id": "ath-602",
+    "agency": "STASY",
+    "station": "Κεραμεικός",
+    "url": "https://www.stasy.gr/elevators/",
+    "section": "new",
+    "family": "mixed-status",
+    "expected": [],
+    "affected": [],
+    "src": "direct",
+    "group": "operator-outage",
+    "sha256": "79465125c32927b54f50cc8935773286092c2c40933f0b0366f3452db928c18d",
+    "normalized": "88c1b9d6116e577eace0f40171cab6bbf2582d051f6f425da3967844e6e3038e",
+    "review": []
+  },
+  {
+    "id": "vie-U2",
+    "agency": "Wiener Linien",
+    "station": "Rathaus",
+    "url": "https://www.wienerlinien.at/betriebsinfo?future=true",
+    "section": "new",
+    "family": "detour-U2",
+    "expected": [],
+    "affected": [],
+    "src": "indexed",
+    "group": "operator-outage",
+    "sha256": "705da12d775e82466f6203a71401b8c4f7c1c2c389fda28d1a16d2fb714a0c74",
+    "normalized": "184fac2ec3bf22faf3cd546d02f63bbd86807d63999b9a5e1e02e0245bfe5004",
+    "review": []
+  },
+  {
+    "id": "vie-U4",
+    "agency": "Wiener Linien",
+    "station": "Pilgramgasse",
+    "url": "https://www.wienerlinien.at/betriebsinfo?future=true",
+    "section": "new",
+    "family": "detour-U4",
+    "expected": [],
+    "affected": [],
+    "src": "indexed",
+    "group": "operator-outage",
+    "sha256": "791a336195628ba1cfbc681e947fd019322cdac36227aa1383b882e09d1ec87b",
+    "normalized": "1f514a9fa484ac44d2f2cff87c22e3fbcd64c63c351b4c2d6c24d19e89aed2c8",
+    "review": []
+  },
+  {
+    "id": "tai-1",
+    "agency": "Taipei Rapid Transit Corporation",
+    "station": "Zhongxiao Fuxing",
+    "url": "https://dtdo.gov.taipei/News_Content.aspx?n=F49D72A99FF01E6D&s=AD358C959C4CEC95&sms=EF042250E10B7F6C",
+    "section": "repost",
+    "family": "works",
+    "expected": [],
+    "affected": [
+      "1",
+      "2",
+      "3"
+    ],
+    "src": "indexed",
+    "group": "repost",
+    "sha256": "bb76cd5b5fe87601bf516c2431e5b91406b14b0eacf7e4fae3eba77bac14ffc5",
+    "normalized": "f23ef5805f38c1fcd9f7ed643a3001d0b9bc030fc267f1e3ea93797163378783",
+    "review": [
+      "prior operator or possible affiliate",
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "kel-1",
+    "agency": "Chang Gung Memorial Hospital",
+    "station": "Keelung",
+    "url": "https://www.cgmh.org.tw/tw/News/Info/A/202608140041",
+    "section": "adjacent",
+    "family": "floor",
+    "expected": [
+      "3",
+      "4",
+      "5",
+      "6"
+    ],
+    "affected": [
+      "1",
+      "2",
+      "7",
+      "8"
+    ],
+    "src": "indexed",
+    "group": "non-transit",
+    "sha256": "e42cbc25a9b5730685e0e0b7d314bfc8866892ef42dd2868a3c85a13e0ae9634",
+    "normalized": "2470b75472dca9a0caf3159b080a4f88d860b428ffef4c921cc909988880b789",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "sea-1",
+    "agency": "Sound Transit",
+    "station": "Puyallup",
+    "url": "https://www.soundtransit.org/ride-with-us/service-alerts/puyallup-station-garage-elevator-1-has-returned-to-service-elevator-2",
+    "section": "known",
+    "family": "posted-adjacent",
+    "expected": [],
+    "affected": [
+      "2"
+    ],
+    "src": "indexed",
+    "group": "operator-outage",
+    "sha256": "5f5906361c116880cbd79b3a69e9c48fd1c2ea64d64ec13bb76f9698f94d1e53",
+    "normalized": "a1707be33e033bca9c1e3f31159b90240c49fab86d110d5d56f26afb29e7190c",
+    "review": [
+      "prior operator or possible affiliate",
+      "prior host"
+    ]
+  },
+  {
+    "id": "sea-2",
+    "agency": "Sound Transit",
+    "station": "Kent",
+    "url": "https://www.soundtransit.org/ride-with-us/service-alerts/kent-station-garage-elevator-1-unavailable-until-further-notice-due-to",
+    "section": "known",
+    "family": "posted-numbered",
+    "expected": [
+      "2"
+    ],
+    "affected": [
+      "1"
+    ],
+    "src": "indexed",
+    "group": "operator-outage",
+    "sha256": "96dd818fd7162e6183120c0a929f5393b37c243a55940d08ba8249c7615e5290",
+    "normalized": "a801cd242dff15b0bfcd52ec4449e01f22174b17062374e8fad13b97585d2021",
+    "review": [
+      "prior operator or possible affiliate",
+      "prior host"
+    ]
+  },
+  {
+    "id": "sea-3",
+    "agency": "Sound Transit",
+    "station": "Beacon Hill",
+    "url": "https://www.soundtransit.org/ride-with-us/service-alerts/beacon-hill-station-elevator-2-unavailable-until-further-notice-due-to",
+    "section": "known",
+    "family": "posted-adjacent",
+    "expected": [],
+    "affected": [
+      "2"
+    ],
+    "src": "indexed",
+    "group": "operator-outage",
+    "sha256": "e1f3fd5961729de15c4001b0dd0696f14b8f953a3e30f289f755163ac3b0bc1d",
+    "normalized": "58a5531fbaa2e53adee2d1ee401f70846033bfd60d1d9f5c2228117c3d6733dc",
+    "review": [
+      "prior operator or possible affiliate",
+      "prior host"
+    ]
+  },
+  {
+    "id": "arch-23391",
+    "agency": "Sound Transit",
+    "station": "Judkins Park",
+    "url": "https://stlive.net/alert/23391",
+    "section": "archive",
+    "family": "detour-Judkins Park",
+    "expected": [],
+    "affected": [
+      "3",
+      "4"
+    ],
+    "src": "indexed",
+    "group": "operator-outage",
+    "sha256": "eb59a123ba5a2b4de27b4f2b12c76cc61dc8d98cc5a10292bebe565f6400d00b",
+    "normalized": "2ef5c184f552c110c077d95d49dbc292597efa9e12a5ae41d7765a9110d0ddce",
+    "review": [
+      "prior operator or possible affiliate",
+      "prior host"
+    ]
+  },
+  {
+    "id": "arch-23186",
+    "agency": "Sound Transit",
+    "station": "Mountlake Terrace",
+    "url": "https://stlive.net/alert/23186",
+    "section": "archive",
+    "family": "detour-Mountlake Terrace",
+    "expected": [],
+    "affected": [],
+    "src": "indexed",
+    "group": "operator-outage",
+    "sha256": "488b1326f2ed5b18926c52172d715a76f3bf8a3f87768daaf1c9acb9d34b9778",
+    "normalized": "7cec75b4042db33ec52cc01b24385ce7eaa81793377ee6966bf92103e1e18ec4",
+    "review": [
+      "prior operator or possible affiliate",
+      "prior host"
+    ]
+  },
+  {
+    "id": "arch-23431",
+    "agency": "Sound Transit",
+    "station": "Mount Baker",
+    "url": "https://stlive.net/alert/23431",
+    "section": "archive",
+    "family": "detour-Mount Baker",
+    "expected": [],
+    "affected": [
+      "1"
+    ],
+    "src": "indexed",
+    "group": "operator-outage",
+    "sha256": "533b8fc37cd8a8b9151e49b04d920dde3e390a29d2cfea95721690eb8dfdde54",
+    "normalized": "1090b36c2b8e6a0d531d5ec5fe741d2d99833a6c67f219d3d1e2b326af928e0b",
+    "review": [
+      "prior operator or possible affiliate",
+      "prior host"
+    ]
+  },
+  {
+    "id": "arch-21568",
+    "agency": "Sound Transit",
+    "station": "Symphony",
+    "url": "https://stlive.net/alert/21568",
+    "section": "archive",
+    "family": "detour-Symphony",
+    "expected": [],
+    "affected": [
+      "502",
+      "504"
+    ],
+    "src": "indexed",
+    "group": "operator-outage",
+    "sha256": "d320744378a018ac7b8453ae8d8e12adc7e9765b609a34fb36439355a1d02562",
+    "normalized": "091bdc561a00b703d12fc846dca28b27c98831fa6b276816cddcce1ab0ea70b7",
+    "review": [
+      "prior operator or possible affiliate",
+      "prior host"
+    ]
+  },
+  {
+    "id": "arch-23280",
+    "agency": "Sound Transit",
+    "station": "Shoreline North",
+    "url": "https://stlive.net/alert/23280",
+    "section": "archive",
+    "family": "detour-Shoreline North",
+    "expected": [
+      "1",
+      "2",
+      "3"
+    ],
+    "affected": [],
+    "src": "indexed",
+    "group": "operator-outage",
+    "sha256": "20181434ccd2e8c835c52b37a3d01df9036831f46aee23faae007596e948f33d",
+    "normalized": "9d86c6ac43629073202a3d88f6190321a083808b7cddcb476470ca2dca347eab",
+    "review": [
+      "prior operator or possible affiliate",
+      "prior host"
+    ]
+  },
+  {
+    "id": "arch-22843",
+    "agency": "Sound Transit",
+    "station": "Symphony",
+    "url": "https://stlive.net/alert/22843",
+    "section": "archive",
+    "family": "detour-Symphony",
+    "expected": [],
+    "affected": [
+      "506"
+    ],
+    "src": "indexed",
+    "group": "operator-outage",
+    "sha256": "225813cc7386a9737a3246f910a579fe247e623583080fe4f7513645c2e344c0",
+    "normalized": "ea6a0b95c66bfd3214feb22d2683f4688246d204dc9c22bc158f632cdb01f1eb",
+    "review": [
+      "prior operator or possible affiliate",
+      "prior host"
+    ]
+  },
+  {
+    "id": "arch-22929",
+    "agency": "Sound Transit",
+    "station": "Northgate",
+    "url": "https://stlive.net/alert/22929",
+    "section": "archive",
+    "family": "detour-Northgate",
+    "expected": [],
+    "affected": [
+      "1",
+      "2"
+    ],
+    "src": "indexed",
+    "group": "operator-outage",
+    "sha256": "dd0f53f5d857ea4c6ea16acae8fd4f1d860cf6518a3fc905455c368c836be9a5",
+    "normalized": "eddaa089491e3a526831ab3c4dc83cb14e9c33d53e5abbfba75464559b73e01a",
+    "review": [
+      "prior operator or possible affiliate",
+      "prior host"
+    ]
+  },
+  {
+    "id": "arch-21224",
+    "agency": "Sound Transit",
+    "station": "Beacon Hill",
+    "url": "https://stlive.net/alert/21224",
+    "section": "archive",
+    "family": "detour-Beacon Hill",
+    "expected": [],
+    "affected": [],
+    "src": "indexed",
+    "group": "operator-outage",
+    "sha256": "889b66026e8e1ea3a373679ee1de71fd9e8e1be17e48f1cb5b0008eefa9e8e7d",
+    "normalized": "6efb3a7d75a7d6436f639be4063119e90193b91d72c83af86df3f7dd5514d49a",
+    "review": [
+      "prior operator or possible affiliate",
+      "prior host"
+    ]
+  },
+  {
+    "id": "ott-1",
+    "agency": "OC Transpo",
+    "station": "Rideau",
+    "url": "https://otranspo.ca/en/alerts/31e34265b6dbef9df7e342ca8c0b1e7e",
+    "section": "repost",
+    "family": "transfer",
+    "expected": [
+      "01",
+      "03",
+      "04"
+    ],
+    "affected": [
+      "02",
+      "2"
+    ],
+    "src": "indexed",
+    "group": "repost",
+    "sha256": "fdfd931917a57b95f8ce8a76dc0e43c18899ff41643948142dcf7ffe0384abab",
+    "normalized": "b192d66836c42bb7855deac9df51e5af0b2a8cb5ae796c4905cc86ac7cee9c2b",
+    "review": [
+      "prior operator or possible affiliate",
+      "prior host",
+      "outside direct operator outages"
+    ]
+  }
+]
