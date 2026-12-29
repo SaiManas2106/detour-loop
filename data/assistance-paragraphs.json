@@ -1,0 +1,463 @@
+[
+  {
+    "id": "festival",
+    "agency": "University of Manitoba",
+    "station": "Prairie Theatre Exchange",
+    "url": "https://umanitoba.ca/st-pauls-college/sites/st-pauls-college/files/2026-04/know-before-you-go-the-herons-journey.pdf#page=1",
+    "section": "venue-outage",
+    "family": "festival",
+    "expected": [
+      "4",
+      "6"
+    ],
+    "affected": [
+      "5"
+    ],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "venue-outage",
+    "src": "transcribed",
+    "sha256": "7b9d4b7b494bcc007b8f18b8c02d81d0a852b4d37a27a8a8c20f5a8d9d156caf",
+    "normalized": "9d1c6821528919842e48d252deb1ff487326a320da4ecb509f549dcd1609a1c6",
+    "pattern": "88b3baaea9060884ea7869954bfa21609c3169c8c24ac22d10b7e91ee8159c08",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "jordan",
+    "agency": "Minor Lab, University of Virginia",
+    "station": "Jordan Hall",
+    "url": "https://minorlab.org/static/pdf/pinn_hall_directions.pdf#page=3",
+    "section": "visitor-guide",
+    "family": "jordan",
+    "expected": [
+      "1",
+      "2"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "transcribed",
+    "sha256": "33d59e971a2882b3ecfb76dee7a25d12e6ce9ffa9669bd1b0810131f59bf5c0c",
+    "normalized": "7fb2e89f41cb15846f5c96d10603e3870ced558f38e8d44df592d46f58205b7f",
+    "pattern": "cf457678538dc9664c54c0b30c0637cc2671aba20f7b0241ef43422a3e9750ca",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "pauls",
+    "agency": "St. Paul’s Hospital Vancouver",
+    "station": "Providence Building",
+    "url": "https://www.stpaulsmaternity.ca/wp-content/uploads/2022/02/Jul-2017-Having-Your-Baby-at-S-Pauls-Hospital.pdf#page=4",
+    "section": "visitor-guide",
+    "family": "pauls",
+    "expected": [
+      "3",
+      "4",
+      "5"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "transcribed",
+    "sha256": "e4cb42f58a1b764541a3a2b579ab3735a2a9c81e513f290e1327dbda5f584385",
+    "normalized": "e8c5d517a9b5f2aeb23557ef01f8d42edd60f5407c6c908b4ded21cbd1da3452",
+    "pattern": "3787000c1b112fed70de1a56cc54015de3c72868af58084c5d461b9d3e1a4bb5",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "gallery",
+    "agency": "MMCGME Services",
+    "station": "Union Depot Veterans Gallery",
+    "url": "https://www.mmcgmeservices.org/uploads/4/2/2/3/42234941/directions_for_interior_event_spaces_at_the_union_depot.pdf#page=1",
+    "section": "visitor-guide",
+    "family": "gallery",
+    "expected": [
+      "4",
+      "6"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "transcribed",
+    "sha256": "598e3ba8a6c10e8f2341929c2d5f1239a0cf8fcd8d5a9a9a54a2b0050e44a653",
+    "normalized": "c5fff39dd9a5e773eb4c6313a19f3fcd5953aa70df362b116b0654a11e8fcea4",
+    "pattern": "0824028885e52784f8dcc8501a9c136216bb1c7c9ac5bb9b2f73a56df1c306c1",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "peoria",
+    "agency": "University of Illinois Springfield",
+    "station": "Peoria",
+    "url": "https://www.uis.edu/peoria/contact",
+    "section": "visitor-guide",
+    "family": "peoria",
+    "expected": [
+      "5"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "5563a4c1173558421493b96f5901ae271936d0d8b092ca6201afcc92e56a06ec",
+    "normalized": "a3a88b3f3179488389c0c3411989953663f60bbf6f59678089768c22fe4169e0",
+    "pattern": "34871bc979d377125079eb3f27dc568865d7f0a62bcdd7ccb733eb09be627a1a",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "nexus",
+    "agency": "Memorial University of Newfoundland",
+    "station": "Science Building",
+    "url": "https://www.hss.mun.ca/nexus/uploads/media_item/42/media_file/cb79f4708772feac1253859f0b16fcf9.pdf#page=10",
+    "section": "visitor-guide",
+    "family": "nexus",
+    "expected": [
+      "1",
+      "2"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "indexed",
+    "sha256": "931b94a497f5050bab93adc723809a35f6348af30e874964884e66b4a85fa62e",
+    "normalized": "1b585519d96c2b435714182b806c01ac8265ef51395b0bc237474fb640747966",
+    "pattern": "6bb17a57ff3ba3dee7e82aa506f2ef387801dbe3222e32b6ba866fa2b60ddcdc",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "laundry",
+    "agency": "Grand Plaza Serviced Apartments",
+    "station": "Laundrette",
+    "url": "https://grand-plaza.co.uk/this-week-only-10-discounts-on-fridays/",
+    "section": "visitor-guide",
+    "family": "laundry",
+    "expected": [
+      "2"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "9c1bf1b8040eee5cffd6ab6515d8d5ce0e7e1846135a68a1dca90113fd1ecd67",
+    "normalized": "ba3563ef4d84b35d72c0f449216ed560910f36aaa34ef021471b382286ac8a80",
+    "pattern": "f61a48d720745d208427f24c52d0d72f5eca80ea1f8e559edd3cba453e010f4d",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "retail",
+    "agency": "BikiWax",
+    "station": "Mississauga",
+    "url": "https://www.bikiwax.com/mississauga/",
+    "section": "visitor-guide",
+    "family": "retail",
+    "expected": [
+      "5"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "1f7ef3f33c2e42d6ae3877696ebdd8f8c2da472f731de25e18c1ddeacebbfedd",
+    "normalized": "9811e82cbe500d05ded26b91dc528d43540f55d1d7b91dfe2b37fe3492d2ba89",
+    "pattern": "af9e873dbc9b4346ad837d2d7917964c0fb35e7d3ebb0f4a5f8c6a1fd0b454cc",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "airport",
+    "agency": "Rhode Island Airport Corporation",
+    "station": "Badge office map",
+    "url": "https://flyri.com/riac/badging/",
+    "section": "visitor-guide",
+    "family": "airport",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "indexed",
+    "sha256": "9c1c127157d94bd64fc2bdf98aae077be9cf6656a5c40485bf2c44a266510bf2",
+    "normalized": "973cc41ea0ddcad159f9a756f69276f8a73e0c1e05f1f770c290a995fb99cc29",
+    "pattern": "6b8e15c6c8dec993cfbf98e056a3017a87fcb5956cae4f8f6bf442a56c8835de",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "skoyen",
+    "agency": "Livetrafikk",
+    "station": "Skøyen",
+    "url": "https://livetrafikk.no/vestfold-telemark/avvik",
+    "section": "aggregator",
+    "family": "skoyen",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "aggregator",
+    "src": "direct",
+    "sha256": "33c7342da0d0f5926d2702b408c59376beadb1765fc048efe534f30d6ca44ac3",
+    "normalized": "a88028f3a98f6139f7e69dfd74b8c85ba9d251fd224522a8091a6650ea3743a5",
+    "pattern": "fa6d0c3a7515ad802b01775b6e4c67ce0413380e627a9fff9ce2608bf3bf988c",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "nuremberg",
+    "agency": "VAG Verkehrs-Aktiengesellschaft Nürnberg",
+    "station": "Service commitment",
+    "url": "https://www.vag.de/fileadmin/user_upload/06_dokumente/Services/Serviceversprechen_2023.pdf#page=2",
+    "section": "contingency",
+    "family": "nuremberg",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "contingency",
+    "src": "indexed",
+    "sha256": "f5950e3e2a66ee7f6c2a35b58d8aa206e83f3304807fea80236d0f6ab7b88ec5",
+    "normalized": "a595c29aad7b018ca29d2b33f8a0632134b2c8826687dfa4faf3b9215c870863",
+    "pattern": "a595c29aad7b018ca29d2b33f8a0632134b2c8826687dfa4faf3b9215c870863",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "conference",
+    "agency": "Washington State Society for Healthcare Engineering",
+    "station": "Providence St Peter Hospital",
+    "url": "https://wsshe.org/wp-content/uploads/2019/12/WSSHE-Training-Directions-and-Map-to-PSPH.pdf#page=1",
+    "section": "visitor-guide",
+    "family": "conference",
+    "expected": [
+      "3",
+      "4"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "indexed",
+    "sha256": "ed86575661243a671f8f6a8d8f0433d3131598576fcb37d70b37772feeed5f48",
+    "normalized": "3ffc966fd008b3d980c440aa9289a74f29fe8cc4ef1b5e1a67c8dc455d3572f6",
+    "pattern": "a57bae294a83ea0239c0fa79f3cdf2c443081cb83c985889064b6e33ac1cb5f8",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "canterbury",
+    "agency": "TransPennine Express",
+    "station": "Canterbury East",
+    "url": "https://www.tpexpress.co.uk/travelling-with-us/station-information/canterbury-east",
+    "section": "related",
+    "family": "canterbury",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "shared-feed",
+    "src": "direct",
+    "sha256": "9264b7eacb065ca495b6366860d2bcd1ca13f637c6aae33d8a1bfd4750f1c7fb",
+    "normalized": "60780630e20e3ebe73a2b149e68176b168760b091b1a12f10ad6945132454f79",
+    "pattern": "97b6ce0357cbee6e961dfd5ed5194840617f9aa96cab13dc1474c7394b64f456",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "rail-platform",
+    "agency": "EFA",
+    "station": "Dedensen/Gümmer",
+    "url": "https://efa.de/efaws2/default/XSLT_ADDINFO_REQUEST?filterDateValid=29-12-2026&filterDateValidComponentsActive=1&filterLineList=1&filterShowList=1&filterShowPlaceList=1&itdLPxx_version=text&language=en",
+    "section": "related",
+    "family": "rail-platform",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "shared-feed",
+    "src": "direct",
+    "sha256": "0f10fe407044cc2b538ca184e031e56258dff6055c0fa457e367bb464b99a853",
+    "normalized": "998ca3a2d0d3fbde7c287971f65f6297da23818db78339b937c910f50390e01e",
+    "pattern": "7102409278a2ad47e2eb3257bb789fc8df3a07b16849adddec0c89c6cd872e27",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "walking",
+    "agency": "Dry Cold Productions",
+    "station": "Prairie Theatre Exchange",
+    "url": "https://www.drycoldproductions.ca/tickets",
+    "section": "related",
+    "family": "walking",
+    "expected": [
+      "4"
+    ],
+    "affected": [
+      "5"
+    ],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "venue-outage",
+    "src": "direct",
+    "sha256": "f4f6bb2a3caf9ce6dd56a88db2989a32b66cf7c6c9ebc3b3f19b90bede6b191d",
+    "normalized": "77d90b2a8115313183e16a680c08d475d7320cc21b2987b1b6da3633031e4756",
+    "pattern": "0095326738343dd3dbc9763055b29c2340e5063265d00a553127e7d960b984ce",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "parkade",
+    "agency": "Prairie Theatre Exchange",
+    "station": "Portage Place",
+    "url": "https://www.pte.mb.ca/files/file/637572aa3be73/Prairie-Theatre-Exchange-Venue-Guide-compressed.pdf#page=3",
+    "section": "related",
+    "family": "parkade",
+    "expected": [
+      "6"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [
+      "near the Carlton Street entrance"
+    ],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "transcribed",
+    "sha256": "3d7b7be48e9e792d5b8cc89ae365684006adbecd9992e7a2920b1936e4a3c434",
+    "normalized": "e010a65fe19af403018123244bf2a852f4abf381f57a75e898830aa434d3342e",
+    "pattern": "12f91f5b0133c3ec6c88ca28ef73d42b73de04769cc4a711f0916f06202c81d8",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "dock",
+    "agency": "Union Depot",
+    "station": "Event deliveries",
+    "url": "https://www.uniondepot.org/wp-content/uploads/2020/01/Union-Depot-Event-Guidebook-2020-2.pdf#page=10",
+    "section": "related",
+    "family": "dock",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [
+      "5",
+      "6"
+    ],
+    "group": "freight",
+    "src": "transcribed",
+    "sha256": "e1e7059cbab20098142d3224a8abb29c11f4bd05d985480feb450294f95648d6",
+    "normalized": "8ac50fbd89daa9c3d4b400866c8dc3f9a61d4e8883fa1c2452f426da2ae1fd0f",
+    "pattern": "17daecab90ca676312b507ea0aa15f7b6898065a46c5d197a2c1bf4e6074971b",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "shoreline",
+    "agency": "Sound Transit",
+    "station": "Shoreline North",
+    "url": "https://stlive.net/alert/22529",
+    "section": "related",
+    "family": "shoreline",
+    "expected": [
+      "1",
+      "G1",
+      "G2"
+    ],
+    "affected": [
+      "2"
+    ],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "repost",
+    "src": "indexed",
+    "sha256": "19b5105fd1245fd16b9a83e8d76a59d58649c47c0f982e79ac14383147df1c5a",
+    "normalized": "34dcecf798ff70f27b0c06098b6072d2d2d6e2fb8582f9d169b0616c56742396",
+    "pattern": "4575cc2ec1c7ce4a799b4e690f1e0038391b304808adb47a569a8e22d3b3f67f",
+    "review": [
+      "prior operator or possible affiliate",
+      "prior host",
+      "repeated passage",
+      "outside direct operator outages"
+    ]
+  }
+]
