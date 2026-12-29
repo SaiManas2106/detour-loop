@@ -11,6 +11,7 @@ import qualified_lifts
 import access_instructions
 import multilingual_review
 import linked_access
+import support_actions
 import access_evidence
 import passenger_scope
 import passenger_context
@@ -304,8 +305,12 @@ def predict_multilingual(text, weights, *, choose=audience_role.select):
     return multilingual_review.apply(text, row, base.record_affected)
 
 
-def predict(text, weights, *, choose=audience_role.select):
+def predict_linked(text, weights, *, choose=audience_role.select):
     return linked_access.apply(text, predict_multilingual(text, weights, choose=choose))
+
+
+def predict(text, weights, *, choose=audience_role.select):
+    return support_actions.apply(text, predict_linked(text, weights, choose=choose))
 
 
 def changed_support(text,draft,source,target):

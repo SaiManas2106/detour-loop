@@ -143,6 +143,9 @@ def read(text, method):
                                 "Check both source positions. Do not rely on this as travel guidance.")
     if method == "copy":
         report["entry_review"] = entry_review.unresolved(text, result)
+        if result.get("substitute_check"):
+            report["substitute_check"] = result["substitute_check"]
+            report["review"] += " Hold the proposed substitute. Verify passenger authorization and limits."
         if report["entry_review"]:
             report["review"] += " Hold for review. Match each starting point to the original lift instruction by hand."
         restricted = {r["id"] for r in report["staff"] + report["goods"]}

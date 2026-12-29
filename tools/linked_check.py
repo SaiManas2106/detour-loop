@@ -12,7 +12,7 @@ from tools.multilingual_check import audit, reader, check, evaluate, subset, tem
 
 
 NEW = "linked-field-20261229.json"
-VERSIONS = (("before", reader.predict_multilingual), ("current", reader.predict))
+VERSIONS = (("before", reader.predict_multilingual), ("current", reader.predict_linked))
 
 
 def previous(folder):

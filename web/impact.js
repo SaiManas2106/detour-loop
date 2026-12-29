@@ -819,7 +819,10 @@ function exitVerdict(c){
     const separateConditions=output.conditions?.filter(([a,b])=>![...periods,...qualified].some(w=>w.span[0]===a&&w.span[1]===b));
     const snippets=spans=>[...new Set(spans.map(([a,b])=>chars.slice(a,b).join('').trim()))]
       .map(s=>`<p>${esc(s)}</p>`).join('');
-    const checks=workFinding(output.review_only,text,draft)+
+    const checks=(output.substitute_check?.length?'<section class="exitFinding" id="substituteAlert">'+
+      '<b>Hold the proposed substitute</b>'+snippets(output.substitute_check.map(q=>q.span))+
+      '<p>The same instruction mentions restricted use. Ask the operator who may ride, which floors it serves and when the exception applies.</p></section>':'')+
+      workFinding(output.review_only,text,draft)+
       (periods.length?periodPanel(periods,chars):'')+
       unresolvedEntries(output.entry_review,text,draft)+
       (output.directions?compareDirections(output.directions):'')+

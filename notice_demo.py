@@ -150,7 +150,7 @@ def inspect(text, draft=None, lift_ids=None):
                 if comparison.get("status") == "same":
                     comparison["status"] = "manual"
     return dict(marks=sorted(marks, key=lambda x: x["span"]), work_windows=periods,
-                review_only=review_only,
+                review_only=review_only, substitute_check=data.get("substitute_check", []),
                 qualified=data.get("qualified", []), status_limits=data.get("status_limits", []),
                 availability=entry_review.availability(text, data), access_points=points,
                 approaches=data.get("approaches", []), entry_review=entries,
