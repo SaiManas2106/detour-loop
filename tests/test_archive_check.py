@@ -58,4 +58,7 @@ class ArchiveCheckTest(unittest.TestCase):
         self.assertEqual(result["conflicts"], [])
         mark, = result["marks"]
         self.assertEqual(mark["role"], "location")
-        self.assertEqual(text[slice(*mark["span"])], "Use the other lift near platform 1")
+        self.assertEqual(text[slice(*mark["span"])], "platform 1")
+        point, = result["access_points"]
+        self.assertEqual(point["place"], mark["span"])
+        self.assertEqual(text[slice(*point["span"])], "Use the other lift near platform 1")

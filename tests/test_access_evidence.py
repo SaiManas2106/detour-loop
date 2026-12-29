@@ -2,6 +2,7 @@ import unittest
 
 import assistance_review as reader
 import copy_reader
+import notice_demo
 from tools import access_check as check
 
 
@@ -83,6 +84,16 @@ class AccessTests(unittest.TestCase):
         self.assertEqual([42, 0, 0], scores["conditional"])
         self.assertEqual([30, 0, 0], scores["locations"])
         self.assertEqual([6, 0, 0], scores["available"])
+
+    def test_exact_marks_win_over_sentence_highlighting(self):
+        examples = dict(notice_demo.EXAMPLES)
+        a = examples["Where is the alternative lift?"]
+        report = notice_demo.inspect(a, a.replace("platforms 4A to 4B", "platform 6"))
+        self.assertEqual(["platform 6"], report["prose"]["places"]["draft_print"])
+        self.assertEqual(["7-01", "7-02", "platforms 4A to 4B"],
+                         [a[slice(*r["span"])] for r in report["marks"]])
+        b = examples["Same lifts, different passengers"]
+        self.assertEqual(["①", "⑫"], [b[slice(*r["span"])] for r in notice_demo.inspect(b)["marks"]])
 
     def test_retest_and_omissions(self):
         rows = check.earlier()

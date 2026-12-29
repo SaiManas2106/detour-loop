@@ -32,6 +32,11 @@ EXAMPLES = (
      "北側（19號）電梯將於2027年3月5日至3月8日停用，請改搭南側（07號）電梯。"),
     ("Same lift, missing condition",
      "Elevator 08 is offline. Use elevator 27 only if a station attendant is present."),
+    ("Where is the alternative lift?",
+     "Lifts 7-01 and 7-02 in North Hall are offline. "
+     "If you need step-free access, use the lift at platforms 4A to 4B and walk to platform 6."),
+    ("Same lifts, different passengers",
+     "Passengers with luggage: Use lift ①.\nPassengers needing assistance: Use lift ⑫."),
 )
 
 
@@ -44,7 +49,14 @@ def inspect(text, draft=None, lift_ids=None):
     if not isinstance(text, str) or not text.strip() or len(text) > 1600:
         raise ValueError("Supply one short notice.")
     data = reader.predict(text, _load())
-    marks = [dict(span=span, role="location", id=None) for span in data["description_spans"]]
+    points = data.get("access_points", [])
+    # A broad description can cover an entire sentence. It must not hide
+    # a more specific entity when the renderer consumes spans in order.
+    exact = [p["place"] for p in points]
+    equipment = [data["evidence"][key] for key in data["model"]]
+    broad = [[i, j] for i, j in data["description_spans"]
+             if not any(i < b and j > a for a, b in exact + equipment)]
+    marks = [dict(span=span, role="location", id=None) for span in broad + exact]
     marks.extend(dict(span=x["span"], role="map", id=x["id"]) for x in data["map_leads"])
     check = None
     copied = None
@@ -66,10 +78,15 @@ def inspect(text, draft=None, lift_ids=None):
         movements=lift_steps.compare(data["steps"],draft_data["steps"])
         places = data["places"] or draft_data["places"]
         explicit=any(row[k] for row in (data,draft_data)
-                     for k in ("model","affected","maintenance","goods","warnings","availability","status_limits")
+                     for k in ("model","affected","maintenance","goods","warnings","availability","status_limits","access_points")
                      if k in row)
         if directions is None and (explicit or (not places and not data["steps"] and not data["support"])):
             prose=reader.compare_draft(text,draft,data,draft_data)
+            if "places" in prose:
+                # Show what the editor can see, including original case and leading zeros.
+                for field, body, rows in (("source", text, points), ("draft", draft, draft_data.get("access_points", []))):
+                    prose["places"][field + "_print"] = [
+                        body[slice(*r["place"])] for r in sorted(rows, key=lambda p: p["key"])]
         if places:
             check=copy_reader.compare_exits(data,draft_data)
     marks.extend(dict(span=x["span"], role="goods", id=x["id"]) for x in data["goods"])
@@ -99,7 +116,7 @@ def inspect(text, draft=None, lift_ids=None):
                 marks.append(mark)
     return dict(marks=sorted(marks, key=lambda x: x["span"]), work_windows=periods,
                 qualified=data.get("qualified", []), status_limits=data.get("status_limits", []),
-                availability=data.get("availability", []),
+                availability=data.get("availability", []), access_points=points,
                 movements=movements, steps=data["steps"], prose=prose,
                 support=sorted(data["support"]),missing_support=missing_support,changed_support=changed_support,
                 affected=sorted({m["id"] for m in data["affected"]}),
@@ -180,6 +197,15 @@ def fixtures(proof=None,instructions=None,groups=None):
                         ("Condition changed", text.replace("a station attendant is present", "the side gate is open")),
                         ("Original condition kept", text),
                         ("Closed lift copied", "Use elevator 08."))
+        elif name=="Where is the alternative lift?":
+            variants = (("Walking destination used as lift location", text.replace("platforms 4A to 4B", "platform 6")),
+                        ("Access condition omitted", text.replace("If you need step-free access, u", "U")),
+                        ("Closed lift copied", "Use lift 7-02."),
+                        ("Location and condition kept", text))
+        elif name=="Same lifts, different passengers":
+            variants = (("Passenger groups swapped", text.translate(str.maketrans("①⑫", "⑫①"))),
+                        ("Passenger groups omitted", "Use lift ①. Use lift ⑫."),
+                        ("Same instructions in reverse order", "\n".join(reversed(text.splitlines()))))
         if variants:
             entry["drafts"]=[dict(name=label,text=draft,reading=inspect(text,draft))
                              for label,draft in variants]

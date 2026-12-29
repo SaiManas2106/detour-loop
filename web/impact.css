@@ -300,6 +300,8 @@
 #proseProof summary{color:var(--blue);font-weight:620}
 #proseFinding td{font-size:16px;font-weight:650}
 #proseFinding th:first-child{width:39%}
+#proseFinding th,#proseFinding td{overflow-wrap:anywhere}
+#proseFinding table[aria-label="Lift locations and IDs"] td{font-size:14px;line-height:1.45}
 #proseFinding .changed td:last-child{padding-left:9px}
 #proseFinding td small{display:inline-block;margin:0 0 0 6px;font-size:12px}
 #draftOriginal[open] #draftPreview{background:#f6f7f8;border-radius:8px;line-height:1.65;padding:12px 14px}

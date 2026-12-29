@@ -551,30 +551,41 @@ function exitVerdict(c){
       <p class="pathHold"><b>Hold for review.</b> Verify the equipment, assistance and restrictions with the operator.</p></section>`;
  };
  const proseFinding=(c,text,draft)=>{
-    if(c.assignment)return assignmentFinding(c.assignment,text,draft);
+    if(c.assignment&&!c.audiences&&!c.places&&!c.qualifier?.omitted?.length)return assignmentFinding(c.assignment,text,draft);
     const ids=items=>items.map(esc).join(', ')||'Unclear';
     const name=items=>(items.length===1?'lift ':'lifts ')+ids(items);
+    const loc=c.places;
+    const moved=loc&&JSON.stringify(loc.source)!==JSON.stringify(loc.draft);
     const [title,why]=c.blocked.length?
       ['Check '+name(c.blocked)+' in the draft','The draft recommends a lift the notice lists as unavailable.']:
       c.disputed.length?['Conflicting instructions','The same passage recommends and rules out '+name(c.disputed)+'.']:
       c.contrary.length?['Check the restriction on '+name(c.contrary),'A warning, work notice or goods instruction calls the passenger recommendation into question.']:
       c.reversed_status.length?['Check '+name(c.reversed_status),'The draft lists a recommended lift as unavailable.']:
+      c.audiences?['The draft changes who uses each lift','Check the lift assigned to each passenger group. The table shows the changed assignments.']:
+      moved&&loc.source.length&&loc.draft.length?['The draft moves the lift','Check where passengers enter the lift. A walking destination can be a different platform.']:
+      moved?['Verify the lift location','One passage lacks a matching lift location. Check the original directions before adding or dropping a place.']:
+      loc?.omitted.length?['Check the missing access condition','The lift location matches. The draft appears to drop a restriction on who can use it or when.']:
       c.status==='changed'?['The lift numbers changed','Check which lift is out of service and which one passengers should use.']:
       c.changed_cautions.length?['Check the restrictions','The warnings, work details or goods instructions differ. Read both passages before using the draft.']:
       c.qualifier?.omitted?.length?['Check the missing condition','Both passages name '+name(c.qualifier.omitted)+'. The draft appears to drop a restriction on its use.']:
       c.qualifier?.different?['The condition may have changed','Check who can use the lift and when. A change in wording can change access.']:
+      loc?['Verify the replacement with the operator','The lift location matches. Confirm the full directions and access conditions.']:
       c.qualifier&&c.status==='same'?['The draft keeps the condition','The lift numbers and conditional wording match. Confirm that the restriction still applies.']:
       c.status==='same'?['The lift IDs match','Check the destination, order and any restrictions separately.']:
       c.source_affected.length>1&&!c.source.length&&!c.draft.length?
       ['Verify the replacement with the operator','No replacement ID was identified in either passage. Check which lift passengers should use before sharing the draft.']:
       ['Compare the wording manually','A lift number is unclear, or an instruction needs more context.'];
-    const row=(label,left,right)=>{
-       const differs=left.join(',')!==right.join(',');
-       return `<tr class="${differs?'changed':''}"><th scope="row">${label}</th><td>${ids(left)}</td><td>${ids(right)}${differs?'<small>Check</small>':''}</td></tr>`;
+    const row=(label,left,right,differs=JSON.stringify(left)!==JSON.stringify(right))=>{
+       return `<tr class="${differs?'changed':''}"><th scope="row">${esc(label)}</th><td>${ids(left)}</td><td>${ids(right)}${differs?'<small>Check</small>':''}</td></tr>`;
     };
+    const heading=c.audiences?'Passengers':loc?'Lift detail':'Lift role';
+    const affected=(!c.audiences&&!loc)||c.source_affected.length||c.draft_affected.length?
+      row('Unavailable',c.source_affected,c.draft_affected):'';
+    const alternatives=c.audiences?c.audiences.map(a=>row(a.label[0].toUpperCase()+a.label.slice(1),[a.source],[a.draft])).join(''):
+      loc&&!c.source.length&&!c.draft.length?'':row('Use instead',c.source,c.draft);
     return `<section class="pathDiff" id="proseFinding"><h2>${title}</h2><p>${why}</p>
-        <table aria-label="Lift IDs by role"><thead><tr><th scope="col">Lift role</th><th scope="col">Notice</th><th scope="col">Draft</th></tr></thead>
-        <tbody>${row('Unavailable',c.source_affected,c.draft_affected)}${row('Use instead',c.source,c.draft)}</tbody></table>
+        <table aria-label="${c.audiences?'Lift by passenger group':loc?'Lift locations and IDs':'Lift IDs by role'}"><thead><tr><th scope="col">${heading}</th><th scope="col">Notice</th><th scope="col">Draft</th></tr></thead>
+        <tbody>${affected}${alternatives}${loc?row('Lift location',loc.source_print,loc.draft_print,moved):''}</tbody></table>
         <p class="pathHold"><b>Hold for review.</b> Confirm the instructions with the operator before sharing.</p></section>`;
  };
  const stepFinding=(steps,c)=>{
@@ -662,7 +673,10 @@ function exitVerdict(c){
       (output.prose?proseFinding(output.prose,text,draft):'')+
       (output.support?.length?supportFinding(output):'')+
       (output.steps?stepFinding(output.steps,output.movements):'');
-    const bounds=(qualified.length?`<section class="exitFinding" id="conditionFinding">
+    const bounds=(output.access_points?.length&&!output.prose?.places?`<section class="exitFinding" id="accessFinding">
+       <b>Lift location to verify</b>${snippets(output.access_points.map(q=>q.place))}
+       <p>Keep this place separate from lift IDs and onward destinations.</p></section>`:'')+
+       (qualified.length?`<section class="exitFinding" id="conditionFinding">
        <b>${output.prose?'Condition in the source':'Conditional instruction · hold for review'}</b>
        ${snippets(qualified.map(q=>q.span))}
        </section>`:'')+
@@ -677,7 +691,7 @@ function exitVerdict(c){
      ${output.goods?.length?`<p><b>Named for moving goods</b> · ${output.goods.map(esc).join(', ')}. This instruction does not establish passenger access.</p>`:''}
      ${output.maintenance?.length?`<p><b>Named in the work notice</b> · ${esc(output.maintenance.join(', '))}. ${output.maintenance.some(id=>output.suggested.includes(id))?'This ID also appears in a recommendation. Hold for verification.':'Verify the work dates and the alternative separately.'}</p>`:''}
      ${output.spacing_repaired?'<p class="mini">The reader treated a damaged space as whitespace. Check the original numbers above.</p>':''}
-     ${described?'<p><b>Check which lift this means.</b> The highlighted description needs a station record or confirmation from the operator.</p>':''}
+     ${described&&!output.prose?.places?'<p><b>Check which lift this means.</b> The highlighted description needs a station record or confirmation from the operator.</p>':''}
       ${map.length?`<p><b>Map labels to verify</b> · ${map.map(esc).join(', ')}. These share the location named in the notice.</p>`:''}
       ${output.places?.length?`<p><b>Places in the directions</b> · ${output.places.map(x=>(x.kind==='exit'?'Exit ':'')+esc(x.key)).join(', ')}</p>`:''}
       ${output.update?'<p><b>Restoration wording found.</b> Check whether an update supersedes the earlier direction.</p>':''}
@@ -692,7 +706,7 @@ function exitVerdict(c){
       ${output.comparison?`<p class="exitFinding"><b>Exit check</b> · ${exitVerdict(output.comparison)}</p>`:''}
       ${warnings.length?`<p><b>Explicit warnings</b> · ${esc(warnings.join(', '))}</p>`:''}
       ${periods.length||output.paths?.length||output.prose?'':`<p><b>${qualified.length?'Check conditions before using these IDs':described?'Suggested IDs':'Suggested by the text'}</b> · ${esc(output.suggested.join(', ')||'None detected')}</p>`}
-      ${proof?proofNote(proof):'<p class="mini">Check who can use the lift, when and under what conditions. A matching number cannot confirm access.</p>'}`;
+      ${proof?proofNote(proof):'<p class="mini">Confirm passenger use, registration and hours in the source. A matching number can also refer to freight or staff access.</p>'}`;
     if(periods.length){
        const picker=$('#traceLift');
        picker.onchange=()=>result.querySelectorAll('.traceRole').forEach((el,i)=>{
