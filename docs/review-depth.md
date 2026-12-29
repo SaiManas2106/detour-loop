@@ -6,6 +6,8 @@ An editor at the fictional Forge station must explain how to reach platform 4. T
 
 Run `python -B tools/replay.py`, open `artifacts/Detour-Loop.html` and choose **Quick tour → Find the missing step**. Press **Show a third line**. Then switch **First review** to **Combine both pairs**. Finally select **Try a missing fact**. No line in the draft supplies the adult fare. A human must ask for it.
 
+Before treating 23 fewer suggestions as a gain, open **What if I open the rest?** The [follow-up comparison](evidence-trial.md) includes lines read when an answer is incomplete or missing. A separate private exercise measures whether a reader recognizes the gap.
+
 ![The first two search results at Forge omit lift D, which the recorded search ranked third](review-depth.png)
 
 ## What changes in the queue?

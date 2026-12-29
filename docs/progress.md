@@ -220,3 +220,9 @@ We [registered the next 16 passages](arrival-followup.md) after freezing the rea
 The [recorded search comparison](review-depth.md) lets an editor inspect all 85 questions and six different lists. On the follow-up set the combined pairs covered all 27 answerable questions with 23 fewer lines than always opening three. Pinecone tied at the same list size per question. Two earlier examples still lacked evidence. The demo shows both missing facts and questions no draft can answer.
 
 After a [development retest](paragraphs.md), we registered 18 more passages and preserved both readers’ first results. On twelve new publishers, both had 13 correct IDs, one extra and three misses. Only one of six access conditions triggered a hold. A later local safeguard caught four extra suggestions across three passages, including two related sources. It changed no suggestions on 1,021 earlier texts. This check still needs fresh evaluation.
+
+### December 29 · Which steps depend on access?
+
+The [frozen revision](instruction-results.md) recovered three additional IDs and flagged five additional conditions on 18 familiar passages. The same test on 22 newly collected passages yielded no improvement. The two new transit outage notices named no alternative lift ID. Later checks separate sign codes and credential requirements. The [54 scripted changes](../tools/scope_stress.py) are regression tests.
+
+The [business exercise](evidence-trial.md) now models reading the rest of the draft. The 23-line advantage over starting with three falls to 12 on 45 fictional questions under selective checking and to zero under full review. Two counterbalanced forms let volunteers check six decisions privately. No human performance claim follows from scripted checks.

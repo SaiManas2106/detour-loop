@@ -6,6 +6,8 @@ An editor sees two separate problems. A draft can mention the wrong lift without
 
 Choose **Quick tour → Find the missing step**. In the [recorded search comparison](review-depth.md), the first two Forge results leave a passenger in the ticket hall. A third line completes the route. Across 45 fictional questions that extra search depth recovers two complete answers and adds 43 unrelated lines. Combining the top two results from each search cuts 23 of those unrelated lines. Opening the same number per question in Pinecone order produces the same coverage. Earlier questions expose two misses even with three lines. The 18 unanswered follow-up questions stay in the reading count.
 
+**Count the work after the first search.** Choose **What if I open the rest?** In the [selective review scenario](evidence-trial.md) an editor catches every missing step and checks every unanswered question. Combined results expose 285 lines, starting with two exposes 290 and starting with three exposes 297. Reading all drafts exposes 540 in every approach. The six-question human exercise records errors, expansions and active time so a quicker mistake cannot count as a productivity win.
+
 ## When the same numbers lead different ways
 
 Choose **Quick tour → Check two starting points**. A tram rider and a driver have different instructions. Removing the labels changes what the reader can do. Moving the lines intact preserves both assignments. The earlier comparison referred both edits for manual interpretation. The [new comparison](arrival.md) explains the difference in all 36 such scripted cases. Every draft still needs human review. Timing and human decision accuracy remain open questions.

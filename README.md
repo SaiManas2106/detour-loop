@@ -18,14 +18,14 @@ Run `python -B tools/replay.py` with Python 3.11+ and open `artifacts/Detour-Loo
 
 ![Two archived directions pointing back to each other, with two draft holds and a separate wording check](docs/review-desk.png)
 
-**What an editor gains.** In [45 fictional follow-up questions](docs/review-depth.md), two search results covered all the required lines for 25 of 27 answerable questions. Combining two short lists covered 27 of 27 with 112 lines shown, compared with 135 for always opening three. Pinecone alone tied that result when given the same list lengths. Two answers on the earlier set still lacked evidence. No human time saving has been measured.
+**What an editor gains.** In [45 fictional questions](docs/review-depth.md), two search results covered every required line for 25 of 27 answerable questions. Combining two short lists covered 27 of 27 with 112 lines shown, compared with 135 for always opening three. Pinecone alone tied at the same list lengths. Choose **What if I open the rest?** When an editor spots every gap and checks every unsupported question, the difference falls to [12 lines, 285 versus 297](docs/evidence-trial.md). Checking all drafts erases the difference. Human time savings remain unmeasured.
 
-**Where it fails.** On [12 new publishers](docs/paragraphs.md) the frozen reader found 13 of 16 passenger IDs, suggested one lift under renovation and held only one of six conditions. A later check flags work and delivery instructions for the editor. Its performance on fresh text is unverified. No new transit agency in this group named a numbered replacement.
+**Where it fails.** On [20 new publishers](docs/instruction-results.md), both frozen readers found 12 of 16 passenger IDs with one extra and held only one of 12 access conditions. The two new transit outage notices named no numbered replacement, so transit precision remains unknown. Later checks separate a garage sign from the lift ID and flag a required access card. Those repairs still need a fresh test.
 
 <details>
 <summary>Explore more examples and previous field results</summary>
 
-**Earlier comparisons.** Review [72 controlled edits](docs/arrival.md), the [earlier field results](docs/arrival-followup.md) and the [phone layout](docs/arrival-mobile.png). In **Impact**, switch from **Revised shortlist** to **Original top two** to see a missed courtyard sentence.
+**Earlier comparisons.** See the [earlier renovation error and delivery check](docs/paragraphs.md). Review [72 controlled edits](docs/arrival.md), the [earlier field results](docs/arrival-followup.md) and the [phone layout](docs/arrival-mobile.png). In **Impact**, switch from **Revised shortlist** to **Original top two** to see a missed courtyard sentence.
 
 **Test notices.** Change “use” to “do not use” to break a loop. Open **Inspect one notice with the local AI** for 29 saved examples. Start with **Which lifts are for freight?** and **Which lobby?** to see a [delivery error, a missing card and a changed entrance](docs/layout.md). Try **Passenger, staff or freight?** to see why [an editor would hold three different drafts](docs/passengers.md). Choose **Same lifts, different passengers** to [catch a swap that preserves every ID](docs/access.md). You can also check [conditions](docs/qualifiers.md), [alternating closure dates](docs/windows.md) and [multiple closures](docs/regions.md). Run `python app.py` locally to check fresh text on your computer.
 
