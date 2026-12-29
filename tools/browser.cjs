@@ -136,6 +136,7 @@ const assert=require('node:assert/strict');
      assert.equal(await p.locator('#noticeResult img,#conditionFinding,#adviceFinding').count(),0);
      for(const [text,reason] of [
        ['Bruk knappen ved døren hvis du har rullestol.',/signalling the driver/],
+       ['Dersom du trenger heis, kan du gå via hagen.',/travel recommendation applies to/],
        ['Rullestoler må festes før avgang.',/wheelchair securement/]
      ]){
        await p.fill('#noticeText',text);

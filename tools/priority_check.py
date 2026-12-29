@@ -18,6 +18,8 @@ DETOURS = "detours-field-20261229.json"
 TRAVEL = "travel-field-20261229.json"
 VERSIONS = (("before", reader.predict_nordic), ("current", reader.predict_priority))
 CUES = {"before": nordic_access.cue, "current": passenger_priority.cue}
+ROUTES = (("before", reader.predict_priority), ("current", reader.predict))
+ROUTE_CUES = dict.fromkeys(CUES, passenger_priority.cue)
 EARLIER = ("multilingual", "linked", "actions", "advice", "cues", "nordic")
 
 
@@ -133,6 +135,35 @@ def detours(folder=None, record=False):
             print("Quoted Norwegian guidance", json.dumps(measure(selected, data)))
 
 
+def travel(folder=None, record=False, development=False):
+    """Keep Oslo development cases and different types of fresh guidance separate."""
+    if development:
+        for batch in (*EARLIER, "priority", "detours"):
+            rows = audit.read("assistance-" + batch)
+            captures = dict(check.captured(folder, batch + "-field-20261229.json", rows))
+            pairs = observations(rows, captures, ROUTES, ROUTE_CUES)
+            counts = guard(rows, pairs)
+            if counts["lost"] or counts["current"]["extra"] > counts["before"]["extra"]:
+                raise ValueError("Check route referral regression in " + batch)
+            print(batch, len(rows), "development passages", counts["before"]["holds"],
+                  "to", counts["current"]["holds"], "correct holds,", counts["gained"],
+                  "new referrals, zero lost")
+        return
+    rows = check.fresh(travel=True)
+    if (any(not unseen(r) or r["src"] != "direct" or r["section"] != "guidance" for r in rows)
+            or any(len({r[k] for r in rows}) != len(rows) for k in ("agency", "id", "pattern"))
+            or {r["mode"] for r in rows} != {"transport", "manual", "venue"}):
+        raise ValueError("Check Norwegian follow-up eligibility")
+    data = preserved(rows, folder, record, TRAVEL, "assistance-travel-results",
+                     versions=ROUTES, prompts=ROUTE_CUES)
+    for mode in ("transport", "manual", "venue"):
+        group, report = select(rows, data, lambda r: r["mode"] == mode)
+        print(mode, json.dumps(measure(group, report)))
+        for name, results in report["scores"].items():
+            counts = check.measure(group, results)
+            print(name, "extra IDs", counts["extra"], "extra closures", counts["extra_affected"])
+
+
 def run(folder=None, record=False):
     rows = check.fresh(priority=True)
     for row in rows:
@@ -169,12 +200,17 @@ if __name__ == "__main__":
     cli.add_argument("--captures", type=Path)
     cli.add_argument("--record", action="store_true")
     group = cli.add_mutually_exclusive_group()
-    group.add_argument("--development", action="store_true")
+    cli.add_argument("--development", action="store_true")
     group.add_argument("--detours", action="store_true")
+    group.add_argument("--travel", action="store_true")
     args = cli.parse_args()
     if (args.record or args.development) and not args.captures:
         cli.error("--record and --development require --captures")
-    if args.development:
+    if args.development and (args.record or args.detours):
+        cli.error("--development conflicts with --record and --detours")
+    if args.travel:
+        travel(args.captures, args.record, args.development)
+    elif args.development:
         development(args.captures)
     elif args.detours:
         detours(args.captures, args.record)

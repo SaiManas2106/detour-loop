@@ -5,7 +5,7 @@ const path=require('node:path');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const folder=path.resolve('artifacts');
-const source=['multilingual','linked','actions','advice','cues','nordic','priority'].map(k=>path.join(folder,k+'-field-20261229.json'));
+const source=['multilingual','linked','actions','advice','cues','nordic','priority','travel'].map(k=>path.join(folder,k+'-field-20261229.json'));
 const url=pathToFileURL(path.join(folder,'Field-review.html')).href;
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,headless:true});
@@ -63,7 +63,7 @@ const url=pathToFileURL(path.join(folder,'Field-review.html')).href;
    }
    await page.close();
   }
-  assert.equal(n,115);
+  assert.equal(n,126);
   const nor=await browser.newPage({offline:true,viewport:{width:360,height:800}});
   nor.setDefaultTimeout(5000);
   const orders=[];
@@ -73,7 +73,7 @@ const url=pathToFileURL(path.join(folder,'Field-review.html')).href;
    assert.equal(await nor.inputValue('#lang'),'no');
    await nor.selectOption('#slot',slot);
    await nor.check('#agree');
-   await nor.setInputFiles('#files',source.at(-1));
+   await nor.setInputFiles('#files',source.find(f=>path.basename(f).startsWith('priority-')));
    await nor.click('#start');
    await nor.waitForSelector('#progress');
    const passages=[];
@@ -89,6 +89,6 @@ const url=pathToFileURL(path.join(folder,'Field-review.html')).href;
   assert.ok(orders[0].every((v,i)=>v===orders[1][11-i]),'Check reversed presentation order');
   await nor.close();
   assert.deepEqual(errors,[]);
-  console.log('Offline forms passed. 115 source versions, 12 languages, three widths, tamper rejection, reversed Norwegian sessions and private export.');
+  console.log('Offline forms passed. 126 source versions, 12 languages, three widths, tamper rejection, reversed Norwegian sessions and private export.');
  }finally{await browser.close()}
 })().catch(err=>{console.error(err.message.slice(0,250));process.exitCode=1});
