@@ -37,6 +37,8 @@ Three of the four links come from **one university project**. The fourth is a [p
 
 ## How well did it transfer?
 
+This section preserves the original measurements. A [later conditional instruction check](qualifiers.md) retested the same material and reported a separate follow-up.
+
 After the change we [locked four more sources](revision-plan.md) before prediction. [Both versions produced the same readings](../data/assistance-revision-results.json). The follow-up was kept out of the fix. All labels were AI-assisted and lack independent human adjudication.
 
 | Source | Result on the follow-up |

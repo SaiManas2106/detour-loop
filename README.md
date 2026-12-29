@@ -14,7 +14,7 @@ Run `python -B tools/replay.py` with Python 3.11+ and open `artifacts/Detour-Loo
 
 1. **Review desk.** Open the two Maverick sources at 05:05. Hold two specific instructions, check an ambiguous third line and leave the fare information alone. Advance to 08:00 and then 10:15. An estimate expiring proves nothing about service. Only the later update supplies shuttle wording.
 2. **Impact.** Switch from **Revised shortlist** to **Original top two**. See the overlooked courtyard sentence. Change the station to Assembly or count only explicit directions and watch the results change.
-3. **Test notices.** Change “use” to “do not use” to break a loop. Open **Inspect one notice with the local AI** for 22 saved examples. Choose **Alternating closure dates** and trace lift 07. [See how a revised schedule reversed nine days of advice](docs/windows.md). In **Two lifts closed together**, switch the proposed replacement and [compare the warnings](docs/regions.md). Run `python app.py` locally to check fresh text on your computer.
+3. **Test notices.** Change “use” to “do not use” to break a loop. Open **Inspect one notice with the local AI** for 23 saved examples. Choose **Same lift, missing condition**. Change the draft and [check what the matching numbers hide](docs/qualifiers.md). Try [Alternating closure dates](docs/windows.md) or [Two lifts closed together](docs/regions.md) for other failure cases. Run `python app.py` locally to check fresh text on your computer.
 
 ![Two archived directions pointing back to each other, with two draft holds and a separate wording check](docs/review-desk.png)
 
