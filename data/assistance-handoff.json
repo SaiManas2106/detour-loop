@@ -1,0 +1,635 @@
+[
+  {
+    "id": "newport",
+    "agency": "Transport for Wales",
+    "station": "Newport",
+    "url": "https://qr.tfw.wales/places/stations/newport",
+    "section": "new",
+    "family": "newport",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "operator-outage",
+    "src": "indexed",
+    "sha256": "18593c0d5192b4a8f586c8e3a26e48c9ce0a65393eed425d2fc5ca594bcbf03c",
+    "normalized": "e9efb687fa924a9bded5e153883dfba5d09e2ba7034b5b370620728316836753",
+    "pattern": "83c6ac899d076b0db54dd16f58245692e50d8fe4629307529e096eff8a971db4",
+    "review": []
+  },
+  {
+    "id": "centrale",
+    "agency": "Compagnie des Transports Strasbourgeois",
+    "station": "Gare Centrale",
+    "url": "https://cts-strasbourg.eu/en/move/infos-trafic/disruption-details/?line=A",
+    "section": "new",
+    "family": "centrale",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [
+      "de l’autre côté du quai"
+    ],
+    "staff": [],
+    "goods": [],
+    "group": "operator-outage",
+    "src": "indexed",
+    "sha256": "886840e8e2ad22fbaad377162bf461a8c533f3e4b7a42e9d657edce835db438c",
+    "normalized": "219aafb85e1f3d21f48de4957013342396adb4a34c0e600e7e7ab12fccdc5df0",
+    "pattern": "219aafb85e1f3d21f48de4957013342396adb4a34c0e600e7e7ab12fccdc5df0",
+    "review": []
+  },
+  {
+    "id": "montreal",
+    "agency": "Société de transport de Montréal",
+    "station": "Métro exit contingency",
+    "url": "https://www.stm.info/guide-reseau/conseils-trajet/ascenseurs-metro",
+    "section": "operator-guide",
+    "family": "montreal",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "operator-guide",
+    "src": "direct",
+    "sha256": "c4e85787cb4bf1a4a4335e66813ec7bee4f4b95c6648aeee2c1aaa00a2eff0b7",
+    "normalized": "03bb56441f5c813ab6c1c3e416b96bf62a2859894d9404dae6c64997bf12995f",
+    "pattern": "15798bda99ce23f9a19043f53fdc04892741634b48d0e6def972d2ba19117fcc",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "classroom",
+    "agency": "Virginia Tech",
+    "station": "Classroom Building",
+    "url": "https://news.vt.edu/notices/facilities/2026/10/27-03.html",
+    "section": "campus-outage",
+    "family": "classroom",
+    "expected": [],
+    "affected": [
+      "1"
+    ],
+    "condition": false,
+    "available": [
+      "2"
+    ],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "campus-outage",
+    "src": "direct",
+    "sha256": "a114be597ed89b639da8b4e07be2bc5c57a576315bcae5493f5e403e8809a911",
+    "normalized": "845ccd1a8b131224f687fcf9b37dd553b5b1893947596455c30e2afa45581592",
+    "pattern": "89d41534bd533c6436404bdcbe9367e1f090a58da275d7e2be6c27e974917445",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "osakaw",
+    "agency": "Osaka City Nishi Ward",
+    "station": "Community centre",
+    "url": "https://www.city.osaka.lg.jp/nishi/page/0000182796.html",
+    "section": "facility-outage",
+    "family": "osakaw",
+    "expected": [],
+    "affected": [
+      "1"
+    ],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "facility-outage",
+    "src": "direct",
+    "sha256": "ae3237c68d87fd6d89b48bc0bd75d5f229af5299e7115e296bd73280d8903ec5",
+    "normalized": "54cc8850dbbc72031b3bf56e31bb629c60b5452f2ad76ee0a9fe4a00d638144a",
+    "pattern": "ae3381912fabdb32b9bd9a5cb11c777f76afa5d049f48f7879d4af4e94851f09",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "kurobe",
+    "agency": "Kurobe City Hospital",
+    "station": "West ward",
+    "url": "https://med-kurobe.jp/media/R7.2_topic_.pdf#page=1",
+    "section": "facility-outage",
+    "family": "kurobe",
+    "expected": [],
+    "affected": [
+      "13"
+    ],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "facility-outage",
+    "src": "indexed",
+    "sha256": "7e37ba723be28b0dacf5c0df715387c2212c80ae75a8988589ae6e6550aaf259",
+    "normalized": "0e211b3e7886c9654443148ab4e529e28c8e77819cff4fcc3b63a8d78c2b23e7",
+    "pattern": "3312e908c2eb63cdae919b5e88c72b3d6b68c6e39465e6fb8d5223fb70c944b6",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "maryland",
+    "agency": "University of Maryland",
+    "station": "Advising event",
+    "url": "https://ugst.umd.edu/advisorevents/ALN.html",
+    "section": "visitor-guide",
+    "family": "maryland",
+    "expected": [
+      "2"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "9004b2653c5f5524cf8bde876db464db631fbc5c7451d709410fdeea74c3c3da",
+    "normalized": "115c5c5410e871e4f818d7d07dc34425ee34e5d44c86aa3e093cc64fa3d1ac8d",
+    "pattern": "a94920331447c6aadab7f58ab834eabac1a368178bca11c81c5241f196dc211a",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "bartlett",
+    "agency": "University of Northern Iowa",
+    "station": "Bartlett Hall",
+    "url": "https://hsp.uni.edu/come-visit-us",
+    "section": "visitor-guide",
+    "family": "bartlett",
+    "expected": [
+      "1"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "777b3e9da813dc70e9c985e0c16d70078984921c78c629af660efa959761c43e",
+    "normalized": "f5634e3888bf61f72bb32af4f42680d10e9d7ca2a1edef69a13a3a00abaa36df",
+    "pattern": "ba39572487162ea1011c717e66c36743482c8cfd67e882b6dcc984c4cfc529a9",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "therapy",
+    "agency": "Yuanrung Hospital",
+    "station": "Sixth floor",
+    "url": "https://yuanrung.com.tw/ys-tw/article/75",
+    "section": "visitor-guide",
+    "family": "therapy",
+    "expected": [
+      "2"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "5d53f69219e8fa689395cd1fc0483ed588e0c5f62893d93d7c93cd85bc3c8d81",
+    "normalized": "dbe3c7620debc9c8dbe7bd36b7ed936a364d3ee1593615c71f6c47eba0fee248",
+    "pattern": "f847853f28c086082be4766634d2ec960bb14a843d56ecd4d2750f96e4f7e37f",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "asia",
+    "agency": "Asia Culture Center",
+    "station": "Exhibition",
+    "url": "https://www.acc.go.kr/main/exhibition.do?PID=0204&action=Read&bnkey=EM_0000007769",
+    "section": "visitor-guide",
+    "family": "asia",
+    "expected": [
+      "2",
+      "7"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "3ced79b77bdf9f2254c295a5a847941a1733775e22f26a8b6b516f2c1ded26c3",
+    "normalized": "5e504b8959acca8bb5d55cb865e7c2d2b900a87906a44a1c0ab1055ef6e314b1",
+    "pattern": "7f88fa386c0f3e5c48e95f5b7cc1c25476765297c969d26fbebadca827d7a20a",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "arts",
+    "agency": "Eland Retail",
+    "station": "Culture centre",
+    "url": "https://www.elandretail.com/m/culture/culture19.do?boardId=181&pageNo=97",
+    "section": "visitor-guide",
+    "family": "arts",
+    "expected": [
+      "4",
+      "5"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "34de502cc2270383fe88208f88e8656034ca35b481a4e3824c36e4a5794efee6",
+    "normalized": "50432be129e4016c47176254fc5b240fcc5aed868f2482a4ad13adf77a02ff79",
+    "pattern": "97bc2b4f26a7cd90f3904456cc665ec15156f385d786aec011c8c4c23c8d798a",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "studio",
+    "agency": "Won Studio",
+    "station": "Studio directions",
+    "url": "https://www.wonstudio.co.kr/31",
+    "section": "visitor-guide",
+    "family": "studio",
+    "expected": [
+      "7",
+      "8"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "909f857eaa4ace74bbec3e8af8ef34232c44acf1fb24f850bb3dd4747d1ef715",
+    "normalized": "f5d23d36831f967ac200894f1a718f4f2296c5bbc78f0bd84043e6531ccf76c0",
+    "pattern": "76e152616d524ac7f752c3df04d2cbccb51531d23d671f1438592a4b15bbfd6f",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "wedding",
+    "agency": "Sopoong Convention",
+    "station": "Wedding hall",
+    "url": "https://sopoongwedding.co.kr/location/%EC%86%8C%ED%92%8D%EC%BB%A8%EB%B2%A4%EC%85%98_%EC%95%BD%EB%8F%84.pdf#page=1",
+    "section": "visitor-guide",
+    "family": "wedding",
+    "expected": [
+      "20",
+      "21",
+      "22"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "indexed",
+    "sha256": "39a38fdc079b0cdc280858f83826f32145ed6a1c6492074ff45ab2409318e767",
+    "normalized": "4c1a02b627b43137bf645356eeb82458144ac7c8b58f1d80bd846e08ad0e98a6",
+    "pattern": "99934f66b3c2b9b39a611dcd10abc8ff1bf1e45006dee3c330da32cc1d3de4fe",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "suwon",
+    "agency": "Lotte Culture Center",
+    "station": "Suwon",
+    "url": "https://culture.lotteshopping.com/community/notice/view.do?notcSeqno=990",
+    "section": "visitor-guide",
+    "family": "suwon",
+    "expected": [
+      "1",
+      "2"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "indexed",
+    "sha256": "75ac7c96bd15ae5cdfa1d333dea539d0000521a1cd139571a31a09b0813ea948",
+    "normalized": "e20c984e02cf25f03244ad1ea9f901bf48e38f7593584e022b65fa579fa578bb",
+    "pattern": "3e909e950aba7c6d44c28d341c53abf39fd7b8f77e77fe0cfbceabea799843ed",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "maon",
+    "agency": "Maon Culture Center",
+    "station": "Parking approach",
+    "url": "https://www.maonculture.com/branches?branch=%EA%B2%80%EB%8B%A8%EC%A0%90",
+    "section": "visitor-guide",
+    "family": "maon",
+    "expected": [
+      "5"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "indexed",
+    "sha256": "42218b70fbcae9aedec9633fc4fdd868250aa099cc8ad6ee818d5dce3cbcd88d",
+    "normalized": "4c66974f2f9c8bff0d966e99ac984c7bde3daff21b353632a62b4089004786df",
+    "pattern": "f7b8fbe47a44022301cac05a2f4b4be6e260e990fb250372746b92025097b220",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "ori",
+    "agency": "CGV",
+    "station": "Ori",
+    "url": "https://cgv.co.kr/cnm/bzplcCgv/0004001",
+    "section": "visitor-guide",
+    "family": "ori",
+    "expected": [
+      "5"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "indexed",
+    "sha256": "0f0da7a741dab71ce16892e7d78a1eac44c1315a1d13247eb37880a49b69a989",
+    "normalized": "b12c4aab0c059b6e08c4ef2565292384b220d52b7949c85b61b578bd96354b58",
+    "pattern": "2fe81650272c28a90c94ea4c74a395fdb8298ee076173c0cca048b0d76af6601",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "visit",
+    "agency": "Korea Institute for Military Affairs",
+    "station": "Building reception",
+    "url": "https://www.kima.re.kr/5.html?Table=ins_bbs1&mode=view&page=3&s=1&section=&uid=759",
+    "section": "visitor-guide",
+    "family": "visit",
+    "expected": [
+      "4"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "5b7a3f106a67eb339c470f8632b33d3eceeaa3d4b052cdc280d1b3f1bfaf1c0f",
+    "normalized": "c32b7bd0628f581b45b2200d55a11afd969cc064284614b43877fa4a70547ca9",
+    "pattern": "42dc87d8132ab04e21930b19770d2630d36c9297aaca050ff24aa270717848a3",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "shindorim",
+    "agency": "CineQ",
+    "station": "Sindorim",
+    "url": "https://www.cineq.co.kr/Theater/Location?TheaterCode=1001",
+    "section": "station-guide",
+    "family": "shindorim",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "station-guide",
+    "src": "direct",
+    "sha256": "982f2f2875042419f910ac1c1b8375fa55d51fbf50caa6844626f318ae5e941a",
+    "normalized": "ab45863bb88e86d4d30955d1e99319dd87ce97f4cb261c06678cf3b130bb4f3e",
+    "pattern": "04393d9808041b6e62b703215132b171a934e9b5115e4c8128229d31036323fd",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "uta",
+    "agency": "Uta Mall",
+    "station": "Garage kiosks",
+    "url": "https://utamall.co.kr/page_Glfc50",
+    "section": "facility",
+    "family": "uta",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "facility",
+    "src": "direct",
+    "sha256": "c7ad0aa975e34756edf42bbbd54d3fe8ecc9db9066b164385340cd78c52a4768",
+    "normalized": "2c4502f1443564baf39c7ad45ccedca9cef2b966b38934394a6938d71b01b1fd",
+    "pattern": "fea39e4a5efda7cf230346769f3eb44eae45a79008b78897ddee0c07be676c41",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "tsubasa",
+    "agency": "NPO TSUBASA",
+    "station": "Event loading",
+    "url": "https://aichousai.jimdofree.com/hannyusyutu/",
+    "section": "freight",
+    "family": "tsubasa",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [
+      "1"
+    ],
+    "group": "freight",
+    "src": "direct",
+    "sha256": "cbafe05455a03e76cea11bb07663827c8b932ca9ded2bdda6a253db262a3ecb3",
+    "normalized": "3fa759fcd4452b205aaf28c71eb03ed5a5240a12ee63baf6aa3cb0ab67dbb63b",
+    "pattern": "05d02eedba0ae2a17e8c170ffa51c11c2e79c617f4e6ad0b0b5be54c9055633f",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "tokyotoc",
+    "agency": "TOC Exhibition Hall",
+    "station": "Platform access",
+    "url": "https://www.saiji2.toc.co.jp/building/use_policy/",
+    "section": "freight",
+    "family": "tokyotoc",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "freight",
+    "src": "direct",
+    "sha256": "9147f4ddd8dc758fb68b9da3f4973b681eb9c44dcd3a9aa057e7ef9f0459a3d3",
+    "normalized": "10b18c5e4f35426675296193d53783e73da5b250d46ebf491e42a07124f2ded7",
+    "pattern": "35c9aafa45d7893081d0f1b6e5aac2cf507f11f21d56238265c6ae98b3da64e9",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "sunsky",
+    "agency": "Sun Sky Room",
+    "station": "Load in",
+    "url": "https://www.sunskyroom.jp/pdf/nab_terms.pdf#page=4",
+    "section": "freight",
+    "family": "sunsky",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [
+      "4"
+    ],
+    "group": "freight",
+    "src": "indexed",
+    "sha256": "a12f90dd539c1785570aee0aa11ff6f71412b23856a7ef39d63f976e843cbb4e",
+    "normalized": "cf112567abbf05e5ddfa0ca5c1577fa0cfdb25d462061f29976297817b8b00b1",
+    "pattern": "0aed1ec68c090e2deefd2df9a79f53aeff0530a9029e6993c1f687c046fc4e5f",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "hibiya",
+    "agency": "Hibiya Mitsui Conference",
+    "station": "Loading instructions",
+    "url": "https://www.hibiya.tokyo-midtown.com/assets/sp/pdf/conference/download/law/d_02.pdf#page=33",
+    "section": "related",
+    "family": "hibiya",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [
+      "K2"
+    ],
+    "goods": [
+      "K1"
+    ],
+    "group": "freight",
+    "src": "indexed",
+    "operator": "Mitsui Fudosan",
+    "sha256": "ad693c4c2f7717dfac5d947f06a27194e4bdb5706188beb6fc9d933ba1fc063f",
+    "normalized": "c87ddeeb576ad601c825389f2d29a82e7f40553edab225ac8d88e56d1a000c37",
+    "pattern": "0176824c63f36249993e0191c721a8c965a151427560d42ceff268f5b6d5d480",
+    "review": [
+      "prior operator or possible affiliate",
+      "verify issuing operator",
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "kent",
+    "agency": "Sound Transit",
+    "station": "Kent Station Garage",
+    "url": "https://www.soundtransit.org/ride-with-us/service-alerts/kent-station-garage-elevator-1-unavailable-until-further-notice-due-to",
+    "section": "prior",
+    "family": "kent",
+    "expected": [
+      "2"
+    ],
+    "affected": [
+      "1"
+    ],
+    "condition": true,
+    "available": [],
+    "locations": [
+      "northeast corner of the garage"
+    ],
+    "staff": [],
+    "goods": [],
+    "group": "operator-outage",
+    "src": "indexed",
+    "sha256": "ac04afa022f0a470d3da62fa3da446f685774f09287fc152845329d8c5c703fc",
+    "normalized": "f9b1611eee1290173be800a9940558d4bccb4208b53fd930470c93ed1fc4f10a",
+    "pattern": "af8991a61698ba328ba6f25e704e1da783c607c9a97a646fc57f791b41cc782d",
+    "review": [
+      "prior operator or possible affiliate",
+      "prior host"
+    ]
+  },
+  {
+    "id": "paley",
+    "agency": "Temple University",
+    "station": "Paley Library",
+    "url": "https://sites.temple.edu/librarynews/2005/03/25/paley_library_e_1/",
+    "section": "prior",
+    "family": "paley",
+    "expected": [
+      "3",
+      "4"
+    ],
+    "affected": [
+      "2"
+    ],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "campus-outage",
+    "src": "direct",
+    "sha256": "55201de08ff6f360a6d4cf03e13f2faae2d4732ccb160c8d066fba375b8763d4",
+    "normalized": "04b572228c61458e70dbc286742d464d6ec3f7d844288db9f9982c11a242a2bf",
+    "pattern": "9f5dab0fa3f7d4ed32e5d4cd6eae7f87a810323dc9e055f4ce9cef40c36be69b",
+    "review": [
+      "prior host",
+      "outside direct operator outages"
+    ]
+  }
+]
