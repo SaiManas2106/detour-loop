@@ -57,6 +57,10 @@
     }
     const selected=calculate(method.value);
     const third=calculate('third'), combined=calculate('combined');
+    const s=scores[method.value];
+    $('#depthRisk').textContent='Trusting the first list would leave '+(s.partial+s.miss+s.absent)+
+      ' questions without enough evidence. Partial answers '+s.partial+' · missed entirely '+s.miss+
+      ' · absent from the draft '+s.absent+'.';
     $('#depthCost').innerHTML=`<p><strong>${selected.lines} / ${scores.all.lines} lines</strong><br>
       ${scores[method.value].lines} at first, then ${selected.extra} more across ${selected.checks} questions.</p>
       <p>${all?'Every approach ends up showing the whole draft.':

@@ -13,6 +13,8 @@
   <script defer src="/impact.js"></script>
   <link rel="stylesheet" href="/depth.css">
   <script defer src="/depth.js"></script>
+  <link rel="stylesheet" href="/busan.css">
+  <script defer src="/busan.js"></script>
 </head>
 <body>
 <a class="skip" href="#review">Skip to review</a>
@@ -29,7 +31,36 @@
       <li><b>Step through time.</b> See which sentences to hold and why an expired estimate doesn't prove a lift works.</li>
       <li><b>Challenge the result.</b> Change a direction to a warning in Test notices. Compare the links before and after.</li></ol>
   <div class="guideActions"><button id="tourStart" class="primary">Play Maverick</button><button id="tourTry" class="plain">Try my own edit</button><button id="tryCopy" class="plain">Catch a lift swap</button><button id="tryArrival" class="plain">Check two starting points</button><button id="tryDepth" class="plain" aria-haspopup="dialog">Find the missing step</button></div>
-  <p class="mini">Historical records from MassDOT. Sample bulletin text is invented. This tool cannot verify a route or publish a notice.</p>
+  <button id="tryBusan" class="busanLaunch" aria-haspopup="dialog">Test two Busan outages <span aria-hidden="true">→</span></button>
+  <p class="mini">MassDOT history and Busan contingency plans. Sample bulletin text is invented. This tool cannot verify a route or publish a notice.</p>
+</dialog>
+<dialog id="busanDialog" aria-labelledby="busanTitle">
+  <div class="busanHead">
+    <form method="dialog" class="row"><span class="upper">Busan · Simulated failures</span>
+      <button id="busanClose" aria-label="Close Busan example">×</button></form>
+    <h2 id="busanTitle">What if the backup lift also fails?</h2>
+    <p>These are real contingency plans. Choose which lifts to mark out of service.</p>
+  </div>
+  <div id="busanBody" hidden>
+    <div class="busanFields">
+      <label>Station and lift pair<select id="busanStation"></select></label>
+      <label>Passenger journey<select id="busanLeg"></select></label>
+    </div>
+    <div id="busanChoice" role="group" aria-label="Simulated lifts out of service">
+      <button type="button" aria-pressed="true" data-mode="0">First lift</button>
+      <button type="button" aria-pressed="false" data-mode="1">Both lifts</button>
+      <button type="button" aria-pressed="false" data-mode="2">Second lift</button>
+    </div>
+    <div id="busanReview" aria-live="polite" aria-atomic="true"></div>
+    <div class="busanStats" id="busanStats"></div>
+    <details id="busanSource"><summary>Check the planning records</summary>
+      <div id="busanRows"></div>
+      <p>These numbers count data rows, starting at 1 after the header. Each plan assumes one lift fails.
+      This simulation cannot tell us whether two failures happened or whether another route is accessible.</p>
+      <a href="https://www.data.go.kr/data/15151579/fileData.do" target="_blank" rel="noopener noreferrer">Busan Transportation Corporation · Open data ↗</a>
+    </details>
+  </div>
+  <p id="busanError" role="alert" hidden>The planning data could not be loaded. Close the example and try again.</p>
 </dialog>
 <dialog id="depthDialog" aria-labelledby="depthTitle">
   <div class="depthHead">
@@ -66,6 +97,7 @@
         <div id="depthResult" aria-live="polite"></div>
         <details id="depthSecond">
           <summary>What if I open the rest?</summary>
+            <p id="depthRisk" aria-live="polite"></p>
           <p>Assume the editor always spots incomplete evidence and checks every unanswered question.</p>
           <div id="depthCost" aria-live="polite"></div>
           <label><input type="checkbox" id="depthEvery"> Double-check every question</label>

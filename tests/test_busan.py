@@ -1,8 +1,9 @@
 from dataclasses import replace
+import json
 import unittest
 
-from detour_steps import Step, read_steps, dependencies, check_pair
-from tools.busan import counts, development, pattern, audit_pairs
+from detour_steps import Step, read_steps, dependencies, check_pair, scenario
+from tools.busan import counts, development, pattern, audit_pairs, REPORT, verify
 
 
 class BusanTest(unittest.TestCase):
@@ -57,3 +58,16 @@ class BusanTest(unittest.TestCase):
         self.assertEqual(pattern("2호기 이용"), pattern("４호기 이용."))
         self.assertIsNone(counts([(set(), set())])["recall"])
         self.assertIsNone(counts([({"1"}, set())])["precision"])
+
+    def test_published_results_and_all_review_outcomes(self):
+        report = json.loads(REPORT.read_bytes())
+        verify(report)
+        actual = scenario(report)
+        self.assertEqual((932, 74, 84), (actual["rows"], actual["stations"], len(actual["pairs"])))
+        self.assertEqual(168, sum(len(p["directions"]) for p in actual["pairs"]))
+        for pair in actual["pairs"]:
+            self.assertEqual([[], pair["equipment"], []], [s["hold"] for s in pair["outcomes"]])
+            self.assertEqual([False, True, False], [s["cycle"] for s in pair["outcomes"]])
+            for item in pair["directions"]:
+                self.assertEqual(2, len(item["rows"]))
+                self.assertTrue(all(1 <= i <= actual["rows"] for i in item["rows"]))

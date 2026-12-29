@@ -853,12 +853,14 @@ const assert=require('node:assert/strict');
    assert.equal(await p.locator('#depthQuestion option').count(),45);
    assert.match(await p.innerText('#depthCase'),/rank 3.*lift D/s);
    assert.match(await p.innerText('#depthResult'),/25 complete · 2 partial/);
+   assert.match(await p.textContent('#depthRisk'),/20 questions.*Partial answers 2.*draft 18/);
    assert.equal(await modal.evaluate(el=>el.scrollWidth<=el.clientWidth),true);
    await modal.screenshot({path:path.join(dir,'depth-'+surface+'-'+width+'.png')});
    await p.locator('#depthMore').press('Enter');
    assert.equal(await p.locator('#depthCase li').count(),3);
    assert.match(await p.innerText('#depthCase'),/All required lines/);
    assert.match(await p.innerText('#depthResult'),/27 complete · 0 partial/);
+   assert.match(await p.textContent('#depthRisk'),/18 questions.*Partial answers 0/);
    assert.match(await p.innerText('.depthCompare'),/23 fewer lines.*ties.*27 complete/);
    await p.locator('#depthSecond summary').click();
    assert.match(await p.innerText('#depthCost'),/297 \/ 540 lines.*285 lines/s);
@@ -919,7 +921,64 @@ const assert=require('node:assert/strict');
    await p.keyboard.press('Escape');
    assert.equal(await p.evaluate(()=>document.activeElement.id),'help');
  }
+ async function busan(){
+   const modal=p.locator('#busanDialog'), primary=p.locator('#busanChoice button');
+   const width=p.viewportSize().width, portable=p.url().startsWith('file:');
+   await p.locator('#help').click();
+   await p.locator('#tryBusan').press('Enter');
+   await p.waitForSelector('#busanBody');
+   assert.equal(await p.locator('#busanStation option').count(),84);
+   assert.equal(await p.locator('#busanLeg option').count(),2);
+   assert.match(await p.innerText('#busanReview'),/Verify lift 2/);
+   assert.equal(await p.locator('.busanHold').count(),0);
+   await primary.nth(1).press('Enter');
+   assert.equal(await p.locator('.busanHold').count(),2);
+   assert.match(await p.innerText('#busanReview'),/Hold both instructions/);
+   assert.match(await p.innerText('#busanStats'),/932.*84.*74/);
+   assert.equal(await modal.evaluate(el=>el.scrollWidth<=el.clientWidth),true);
+   await modal.screenshot({path:path.join(dir,'busan-'+(portable?'portable':'local')+'-'+width+'.png')});
+   await p.locator('#busanSource summary').click();
+   assert.match(await p.innerText('#busanRows'),/Row 1 · E-0095-01 → E-0095-02/);
+   await p.selectOption('#busanLeg','1');
+   assert.match(await p.innerText('#busanRows'),/Row 2 · E-0095-01 → E-0095-02/);
+   await primary.last().click();
+   assert.match(await p.innerText('#busanReview'),/Verify lift 1/);
+   if(width===320&&portable){
+     const n=await p.evaluate(()=>{
+       let cases=0;
+       const change=(selector,i)=>{
+         const el=document.querySelector(selector);
+         el.selectedIndex=i;
+         el.dispatchEvent(new Event('change'));
+       };
+       const buttons=document.querySelectorAll('#busanChoice button');
+       const root=document.querySelector('#busanDialog');
+       recording.research.busan.pairs.forEach((pair,i)=>{
+         change('#busanStation',i);
+         pair.directions.forEach((direction,j)=>{
+           change('#busanLeg',j);
+           buttons.forEach((btn,idx)=>{
+             btn.click();
+             const cards=Array.from(root.querySelectorAll('.busanCard'));
+             if(btn.getAttribute('aria-pressed')!=='true'||root.scrollWidth>root.clientWidth||
+                root.querySelectorAll('.busanHold').length!==(idx===1?2:0)||
+                cards.some((card,k)=>!card.innerText.includes('Row '+direction.rows[k])||
+                  !card.innerText.includes('Use lift '+pair.units[1-k])||
+                  card.classList.contains('busanIdle')!==(idx!==1&&idx!==k*2)))
+               throw Error('Busan review disagreement '+i+' '+j+' '+idx);
+             cases++;
+           });
+         });
+       });
+       return cases;
+     });
+     assert.equal(n,504);
+   }
+   await p.keyboard.press('Escape');
+   assert.equal(await p.evaluate(()=>document.activeElement.id),'help');
+ }
  async function arrival(){
+   await busan();
    await depth();
    const surface=p.url().startsWith('file:')?'portable':'local';
    const modal=p.locator('#arrivalDemo');

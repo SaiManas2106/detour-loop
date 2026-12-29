@@ -92,3 +92,15 @@ def check_pair(left, right, unavailable):
     directed = [(a, b) for a, b in ((left, right), (right, left)) if a in unavailable]
     return {"instructions": directed, "cycle": engine.has_cycle(directed),
             "hold": [a for a, b in directed if b in unavailable]}
+
+
+def scenario(report):
+    """Keep the editor example independent of the full text or live services."""
+    pairs = []
+    for pair in report["pairs"]:
+        a, b = pair["equipment"]
+        outcomes = [check_pair(a, b, down) for down in ([a], [a, b], [b])]
+        pairs.append(dict(pair, outcomes=outcomes))
+    rows = sum(report["scores"][part]["rows"] for part in ("development", "test"))
+    return dict(pairs=pairs, rows=rows, stations=report["station_names"],
+                unresolved=len(report["rejected"]), resolved=report["resolved"])
