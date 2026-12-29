@@ -18,7 +18,9 @@ Run `python -B tools/replay.py` with Python 3.11+ and open `artifacts/Detour-Loo
 
 ![Two archived directions pointing back to each other, with two draft holds and a separate wording check](docs/review-desk.png)
 
-**New evidence.** The [latest two tests](docs/layout.md) found significant gaps in multilingual notices. The readers had identical passenger ID scores within each comparison. The first mixed sample yielded 6 correct, 6 extra and 4 missed IDs. The second yielded 1 correct, 2 extra and 17 missed. Neither included a qualifying numbered replacement from a new transit operator. The desk now shows unlabelled numbers in context for manual review. Keep an editor in control of every decision.
+**New evidence.** On [17 new publishers](docs/clause-transfer.md), the local reader found 7 of 21 intended passenger lift IDs with 4 extra, up from 6 with 4 extra. The gain came from one parking guide. It missed all seven conditions. The two transit controls offered a shuttle or taxi. Neither named a numbered replacement. A simple cue comparison matched the learned model. Keep a person responsible for every decision.
+
+The [preceding two tests](docs/layout.md) found significant gaps in multilingual notices. The readers had identical passenger ID scores within each comparison. The first mixed sample yielded 6 correct, 6 extra and 4 missed IDs. The second yielded 1 correct, 2 extra and 17 missed. Neither included a qualifying numbered replacement from a new transit operator. The desk now shows unlabelled numbers in context for manual review.
 
 In the [earlier test on 16 passages](docs/passengers.md), the local reader recovered four complete passenger lists out of six, up from two. The later development retest recovered all 12 intended IDs, seven freight labels, six conditions and three places on those same passages.
 

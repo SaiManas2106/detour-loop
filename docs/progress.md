@@ -196,3 +196,9 @@ We [froze the third reader](https://github.com/SaiManas2106/detour-loop/commit/b
 The [first revision](https://github.com/SaiManas2106/detour-loop/commit/32b4725) kept table headings with their rows, separated destinations from lift locations and retained access requirements. The [first independent follow-up](layout-followup.md) exposed false passenger suggestions on goods and worker instructions. It also exposed two missed campus outages. We preserved the [original scores](../data/assistance-layout-results.json).
 
 The [second revision](https://github.com/SaiManas2106/detour-loop/commit/113704e) improved those same passages and kept the printed identifier in a prior alias conflict. On the [next 17 new publishers](roles-followup.md) both versions found only 1 of 18 intended passenger IDs, with two extra. The [review guide](layout.md) shows those limitations and the new [phone exercise](layout-mobile.png). The editor can inspect unlabelled numbers in context. No manual cue counts as an automatic result.
+
+### December 29 · Checking what transfers across publishers
+
+The [reader](https://github.com/SaiManas2106/detour-loop/commit/4333f9c) now connects a lift to its own heading and action. The [first comparison](clause-transfer.md) recovered one more of 21 passenger IDs on 17 new publishers, with four extra and no change to the number of complete lists. All seven conditions were missed. Neither transit control named a substitute lift. The cue baseline matched all recorded readings.
+
+An [overlap audit](../tools/clause_novelty.py) exposed a weakness hidden by the shared vocabulary. Withholding entire families and matching classifier inputs together produced 63 errors in 292 authored phrases. Fourteen were staff instructions read as passenger directions. The original measurements remain in the history. We fixed a separate regression in closure and range handling and verified the same saved field predictions.
