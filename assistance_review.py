@@ -1,6 +1,7 @@
 """Surface staff instructions and keep equipment comparison separate from movement review."""
 from dataclasses import replace
 import re
+import unicodedata
 
 import instruction_review
 import prose_review as base
@@ -82,7 +83,7 @@ def support(text):
     return result
 
 
-def predict(text,weights):
+def predict_first(text,weights):
     if not isinstance(text,str) or not text.strip() or len(text)>16000:
         raise ValueError("Provide one nonempty notice up to 16,000 characters.")
     value,spans=prepared(text)
@@ -95,6 +96,53 @@ def predict(text,weights):
         evidence.update(tuple(s) for s in result["condition_spans"])
         result["condition_spans"]=[list(s) for s in sorted(evidence)]
     return result
+
+
+def normalized(s):
+    return "".join(unicodedata.normalize("NFKC",s).casefold().split())
+
+
+def predict(text,weights):
+    """Keep staff, load, size and timing excerpts separate. Do not interpret eligibility."""
+    data=predict_first(text,weights)
+    rows=data["support"]
+    if not rows:
+        return data
+    points=rows["stairlift"]
+    evidence={tuple(s) for s in data["condition_spans"]}
+    for line in re.finditer(r"[^。\n！？]+[。！？]?",text):
+        if not any(start<=line.end()+240 and end>=line.start()-240 for start,end in points):
+            continue
+        fragment=normalized(line[0])
+        span=list(line.span())
+        tags=[]
+        if re.search(r"警備員|案内員|介助員|担当者",fragment):
+            tags.append("staff")
+        if re.search(r"積載量|耐荷重|荷重|重量|重さ",fragment) and re.search(r"\d(?:kg|キロ)",fragment):
+            tags.append("capacity")
+        if re.search(r"幅|長さ|奥行|寸法|サイズ",fragment) and re.search(r"\d(?:[cm]m|センチ|ミリ)",fragment):
+            tags.append("dimensions")
+        if (re.search(r"\d+(?:分|時間|秒)",fragment) and re.search(r"機器|準備|昇降|所要|介助",fragment)
+                and re.search(r"要し|要す|かか|所要|程度|ほど|約",fragment)):
+            tags.append("duration")
+        for key in tags:
+            if span not in rows.setdefault(key,[]):
+                rows[key].append(span)
+            evidence.add(tuple(span))
+        if "limit" in rows and span in rows["limit"] and ("dimensions" in tags or "capacity" in tags):
+            rows["limit"].remove(span)
+            if not rows["limit"]:
+                del rows["limit"]
+    data["condition_spans"]=[list(s) for s in sorted(evidence)]
+    return data
+
+
+def changed_support(text,draft,source,target):
+    """Compare the original wording, retaining units, qualifiers and source offsets."""
+    def clauses(t,spans):
+        return sorted(normalized(t[a:b]) for a,b in spans)
+    return sorted(k for k in source.keys()&target.keys()
+                  if clauses(text,source[k])!=clauses(draft,target[k]))
 
 
 def compare_draft(text,draft,source,target):

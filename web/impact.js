@@ -467,10 +467,15 @@ function exitVerdict(c){
         <p class="pathHold"><b>Hold for review.</b> Check each direction before sharing.</p></section>`;
  };
  const supportFinding=output=>{
-    const names={staff:'staff assistance',limit:'equipment limits',stairlift:'the stairlift'};
+    const names={staff:'staff assistance',limit:'equipment limits',stairlift:'the stairlift',
+      dimensions:'size restrictions',capacity:'the load limit',duration:'the time estimate'};
     const missing=output.missing_support.map(k=>names[k]).join(', ');
-    return `<section class="pathDiff" id="supportFinding"><h2>${missing?'Check what the draft leaves out':'Check the stairlift instructions'}</h2>
-      <p>${missing?'The reader could not confirm these details in the draft. Check '+missing+'.':'Read the original wording about access and any restrictions.'}</p>
+    const changed=output.changed_support.map(k=>names[k]).join(', ');
+    const title=missing?'Check what the draft leaves out':changed?'The stairlift wording changed':'Check the stairlift instructions';
+    const message=missing?'The reader could not confirm these details in the draft. Check '+missing+'.':
+      changed?'':'Read the original wording about access and any restrictions.';
+    return `<section class="pathDiff" id="supportFinding"><h2>${title}</h2>
+      ${message?'<p>'+message+'</p>':''}${changed?'<p>Compare '+changed+' with the original notice.</p>':''}
       <p class="pathHold"><b>Hold for review.</b> Verify the equipment, assistance and restrictions with the operator.</p></section>`;
  };
  const proseFinding=(c,text,draft)=>{

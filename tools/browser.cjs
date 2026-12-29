@@ -294,11 +294,15 @@ const assert=require('node:assert/strict');
      assert.equal(await p.locator('#noticeResult img,#instructionProof').count(),0);
    }
    await p.selectOption('#noticeChoice','19');
-   assert.match(await p.innerText('#supportFinding'),/equipment limits, staff assistance/);
+   assert.match(await p.innerText('#supportFinding'),/load limit, the time estimate, staff assistance/);
    await p.selectOption('#draftVariant','1');
    assert.doesNotMatch(await p.innerText('#supportFinding'),/staff assistance/);
    await p.selectOption('#draftVariant','2');
    assert.match(await p.innerText('#supportFinding'),/Check the stairlift/);
+   await p.selectOption('#draftVariant','3');
+   assert.match(await p.innerText('#supportFinding'),/wording changed[\s\S]*load limit/);
+   await p.locator('#noticeResult .exitFinding summary').click();
+   assert.match(await p.innerText('#noticeResult .exitFinding'),/145kg/);
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),p.viewportSize().width);
    await p.selectOption('#noticeChoice','12');
    assert.equal(await p.locator('#noticeResult mark.affected').innerText(),'３');

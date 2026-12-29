@@ -25,7 +25,7 @@ EXAMPLES = (
     ("Three lifts, no lift numbers", "Take the lift down to the arcade.\nFollow signs for platforms 6/7 and take the lift up to the bridge.\nTake the lift down to the river exit."),
     ("Same numbers, wrong lift", "Lift 12 is unavailable. Use lift 37 to reach the concourse."),
     ("Right lifts, wrong directions", "Lift 56 is unavailable.\nTo exit, take lift 23 to the bridge. Then take lift 41 to the street.\nTo board, take lift 41 to the bridge. Then take lift 23 to the platform."),
-    ("A stairlift with staff assistance", "エレベーターの点検中は階段昇降機をご利用ください。操作は駅係員が行います。重量制限があります。"),
+    ("A stairlift with staff assistance", "エレベーターの点検中は階段昇降機をご利用ください。操作は駅係員が行います。準備に約８分かかります。積載量は145kg以下です。"),
 )
 
 
@@ -46,6 +46,7 @@ def inspect(text, draft=None, lift_ids=None):
     movements = None
     prose = None
     missing_support = []
+    changed_support = []
     if lift_ids is not None:
         copied=reader.compare(data,copy_reader.parse_ids(lift_ids))
     marks.extend(dict(span=x["span"], role="track", id=x["id"]) for x in data["track_leads"])
@@ -54,6 +55,7 @@ def inspect(text, draft=None, lift_ids=None):
             raise ValueError("Supply one short draft.")
         draft_data=reader.predict(draft,_load())
         missing_support=sorted(data["support"].keys()-draft_data["support"].keys())
+        changed_support=reader.changed_support(text,draft,data["support"],draft_data["support"])
         directions=reader.compare_directions(data,draft_data)
         movements=lift_steps.compare(data["steps"],draft_data["steps"])
         places = data["places"] or draft_data["places"]
@@ -84,7 +86,7 @@ def inspect(text, draft=None, lift_ids=None):
             marks.append(mark)
     return dict(marks=sorted(marks, key=lambda x: x["span"]),
                 movements=movements, steps=data["steps"], prose=prose,
-                support=sorted(data["support"]),missing_support=missing_support,
+                support=sorted(data["support"]),missing_support=missing_support,changed_support=changed_support,
                 affected=sorted({m["id"] for m in data["affected"]}),
                 directions=directions, goods=sorted({m["id"] for m in data["goods"]}),
                 paths=data["paths"], assisted=data["assisted"], conditions=data["condition_spans"],
@@ -134,8 +136,9 @@ def fixtures(proof=None,instructions=None):
                       ("Unclear rewrite",header+"\nUse lifts 23 and 41 as needed."))
         elif name=="A stairlift with staff assistance":
             variants=(("Staff and limits omitted",text.partition("。")[0]+"。"),
-                      ("Limits omitted",text.rsplit("。",2)[0]+"。"),
-                      ("Original wording",text))
+                      ("Load limit omitted",text.rsplit("。",2)[0]+"。"),
+                      ("Original wording",text),
+                      ("Load limit changed",text.replace("145kg","165kg")))
         if variants:
             entry["drafts"]=[dict(name=label,text=draft,reading=inspect(text,draft))
                              for label,draft in variants]

@@ -157,6 +157,8 @@ def main():
         ("instruction retest", [*PYTHON, "tools/instruction_audit.py","--current"]),
         ("assistance first", [*PYTHON, "tools/assistance_audit.py"]),
         ("assistance retest", [*PYTHON, "tools/assistance_audit.py","--current"]),
+        ("condition transfer", [*PYTHON, "tools/condition_transfer.py"]),
+        ("condition retest", [*PYTHON, "tools/condition_transfer.py","--current"]),
         ("hourly workload", [*PYTHON, "tools/workload.py"]),
         ("draft workload", [*PYTHON, "tools/impact.py"]),
         ("replay", [*PYTHON, "tools/replay.py"]),

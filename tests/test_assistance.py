@@ -20,9 +20,30 @@ class AssistanceTests(TestCase):
 
     def test_missing_stairlift_is_not_an_id(self):
         s="駅員の操作による階段昇降機。幅800mmまで。"
-        self.assertEqual(inspect(s,"駅に到着。")["missing_support"],["limit","staff","stairlift"])
+        self.assertEqual(inspect(s,"駅に到着。")["missing_support"],["dimensions","staff","stairlift"])
         self.assertFalse(inspect(s)["suggested"])
-        self.assertEqual(read_outage.read(s,"copy")["support"]["limit"],[[s.index("幅"),len(s)]])
+        self.assertEqual(read_outage.read(s,"copy")["support"]["dimensions"],[[s.index("幅"),len(s)]])
+
+    def test_numeric_changes_keep_support_topics_and_original_evidence(self):
+        source="操作は警備員にお申し出ください。階段昇降機を使います。積載量１４５㎏以下。幅65cmまで。準備に約８分かかります。"
+        draft=source.replace("１４５㎏","156 kg").replace("65cm","６５ｃｍ").replace("８分","12分")
+        out=inspect(source,draft)
+        self.assertFalse(out["missing_support"])
+        self.assertEqual(out["changed_support"],["capacity","duration"])
+        self.assertEqual(out["support"],["capacity","dimensions","duration","staff","stairlift"])
+        self.assertFalse(out["suggested"])
+        self.assertIn("積載量１４５㎏以下。",[source[a:b] for a,b in out["conditions"]])
+        self.assertEqual(inspect(source,source.replace("積載量１４５㎏以下。",""))["missing_support"],["capacity"])
+
+    def test_distinguish_clock_readings_and_alternate_transport_time(self):
+        self.assertEqual(inspect("階段昇降機。バスで約１５分かかります。閉鎖は８時５０分。")["support"],["stairlift"])
+        self.assertFalse(inspect("警備員にお尋ねください。荷重70kgまで。準備には約6分。")["support"])
+        self.assertFalse(inspect("階段昇降機は利用できません。")["suggested"])
+
+    def test_measurement_change_remains_a_manual_question(self):
+        notice="階段昇降機を設置。重量100kg以下。"
+        self.assertEqual(inspect(notice,notice.replace("以下","以上"))["changed_support"],["capacity"])
+        self.assertEqual(inspect(notice,notice.replace("100kg","１００ ㎏"))["changed_support"],[])
 
     def test_multiple_pairs_both_orders_leading_zeros_and_original_spans(self):
         for left,right in (("071","W2"),("8","V602"),("31","AB089")):

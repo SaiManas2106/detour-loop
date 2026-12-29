@@ -33,7 +33,7 @@ def topics(text):
     return sorted(k for k,rx in tests.items() if re.search(rx,normalized))
 
 
-def evaluate(folder,rows,reader):
+def evaluate(folder,rows,predict):
     texts=json.loads((folder/"jp-transfer29.json").read_bytes())
     results=[]
     for text,label in zip(texts,rows,strict=True):
@@ -41,7 +41,7 @@ def evaluate(folder,rows,reader):
                 prose_audit.role_audit.fingerprint(dict(text=text))!=label["normalized"] or
                 topics(text)!=sorted(label["cues"])):
             raise ValueError("Check original "+label["id"])
-        result=reader.predict(text,reader.load())
+        result=predict(text,assistance_review.load())
         spans=result["condition_spans"]
         if not all(0<=a<b<=len(text) for a,b in spans):
             raise ValueError("Invalid source evidence")
@@ -77,10 +77,8 @@ def main():
     if args.record and not args.captures:
         parser.error("Provide source captures")
     if args.captures:
-        reader=assistance_review
-        if args.current:
-            import condition_review as reader
-        observed=evaluate(args.captures,rows,reader)
+        predict=assistance_review.predict if args.current else assistance_review.predict_first
+        observed=evaluate(args.captures,rows,predict)
         if args.record:
             with (ROOT/"data"/(name+".json")).open("x",encoding="utf-8",newline="\n") as f:
                 json.dump(observed,f,indent=2)
