@@ -268,6 +268,38 @@ const assert=require('node:assert/strict');
      await p.waitForFunction(()=>document.activeElement?.id==='noticeText');
      assert.equal(await p.inputValue('#noticeDraft'),sentence);
    }
+   await p.selectOption('#noticeChoice','17');
+   await p.locator('#tryDirections').click();
+   assert.equal(await p.inputValue('#noticeChoice'),'18');
+   assert.match(await p.innerText('#assignmentFinding'),/switched two instructions/);
+   assert.deepEqual(await p.locator('.assignmentRow mark').allTextContents(),['23','41']);
+   assert.match(await p.locator('.assignmentRow.edited').innerText(),/To exit, take lift 41/);
+   assert.deepEqual(await p.locator('#instructionProof tbody td').allTextContents(),['43 / 73','23 / 62','73 / 73','0 / 62']);
+   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),p.viewportSize().width);
+   await p.locator('#noticeCheck').screenshot({path:path.join(dir,'assignment-'+surface+'-'+p.viewportSize().width+'.png')});
+   await p.selectOption('#draftVariant','1');
+   assert.match(await p.innerText('#assignmentFinding'),/A lift changed/);
+   await p.selectOption('#draftVariant','2');
+   assert.match(await p.innerText('#assignmentFinding'),/assignments match[\s\S]*Hold for review/);
+   await p.selectOption('#draftVariant','3');
+   assert.match(await p.innerText('#assignmentFinding'),/manually/);
+   if(surface==='local'){
+     const src='🚇 Take elevator 42 to the plaza. Take elevator 32 to the bridge. Then take the lift down to the train. <img src=x>';
+     await p.fill('#noticeText',src);
+     await p.fill('#noticeDraft',src.replace('42','XX').replace('32','42').replace('XX','32'));
+     await p.locator('#noticeRead').click();
+     await p.waitForSelector('#assignmentFinding');
+     assert.deepEqual(await p.locator('.assignmentRow mark').allTextContents(),['42','32']);
+     assert.match(await p.innerText('#stepFinding'),/manually/);
+     assert.equal(await p.locator('#noticeResult img,#instructionProof').count(),0);
+   }
+   await p.selectOption('#noticeChoice','19');
+   assert.match(await p.innerText('#supportFinding'),/equipment limits, staff assistance/);
+   await p.selectOption('#draftVariant','1');
+   assert.doesNotMatch(await p.innerText('#supportFinding'),/staff assistance/);
+   await p.selectOption('#draftVariant','2');
+   assert.match(await p.innerText('#supportFinding'),/Check the stairlift/);
+   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),p.viewportSize().width);
    await p.selectOption('#noticeChoice','12');
    assert.equal(await p.locator('#noticeResult mark.affected').innerText(),'３');
    assert.equal(await p.locator('#noticeResult .suggested').innerText(),'７');

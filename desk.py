@@ -71,7 +71,8 @@ def public_studies():
     studies["copy_demo"]["archive"]=archive_demo(
         read("swap-status.json"),read("swap-scale.json"),read("swap-paired.json"))
     studies["reader_examples"]=fixtures(prose_evidence(
-        read("prose-first.json"),read("prose-retest.json"),read("paraphrases-first.json")))
+        read("prose-first.json"),read("prose-retest.json"),read("paraphrases-first.json")),
+        instructions=read("instruction-retest.json"))
     places = read("role-retest.json")["location-holdout"]["retest"]
     source = next(s for x,s in zip(read("location-holdout.json"),places,strict=True) if x["id"]=="fresh22-7")
     studies["exit_examples"]=exit_examples(source)

@@ -98,7 +98,9 @@ def compare(text,draft,source,target,*,contextualize=prose_review.contextualize)
     if ("" not in differences and
             Counter(p.content() for p in left.values())==Counter(p.content() for p in right.values())):
         k=differences[0]
-        return report("direction",left[k],right[k])
+        a,b=left[k],right[k]
+        index=next((i for i,(x,y) in enumerate(zip(a.slots,b.slots)) if x!=y),None)
+        return report("direction",a,b,index)
     for key in differences:
         a,b=left[key],right[key]
         if a.shape!=b.shape or a.ambiguous or b.ambiguous:

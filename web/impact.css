@@ -226,6 +226,21 @@
 #noticeCheck .iReaderGrid label.mini{display:block;color:#415969;font-weight:600;margin:12px 0}
 #noticeCheck .iReaderGrid textarea{font-weight:400;font-size:15px;line-height:1.55;color:var(--ink);margin-top:5px}
 #proseFinding{margin:0}
+#noticeResult #assignmentFinding,#noticeResult #supportFinding{margin-top:0}
+.assignmentRow{display:grid;grid-template-columns:58px 1fr;gap:8px;font-size:14px;line-height:1.55;border-top:1px solid var(--line);padding:11px 6px}
+.assignmentRow b{font-size:13px;color:var(--sub)}
+.assignmentRow.edited{background:#fff5e9;margin-bottom:12px}
+#noticeResult .assignmentRow.edited mark{background:#ffcfac;color:#762e04}
+#instructionProof{border-top:1px solid #cadada;padding-top:12px;margin-top:12px;font-size:14px}
+#instructionProof h3{margin:0;font-size:15px}
+#instructionProof p{margin:5px 0;color:#415969}
+#instructionProof table{width:100%;margin:8px 0;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#instructionProof th,#instructionProof td{font-size:13px;padding:7px;text-align:right;border-top:1px solid #cddcde}
+#instructionProof th:first-child{text-align:left}
+#instructionProof tr:last-child td{font-weight:700;color:#0c6151}
+#instructionProof summary,#tryDirections{color:var(--blue);font-weight:620}
+#tryDirections{min-height:36px;text-align:left}
+@media(max-width:500px){.assignmentRow{display:block}.assignmentRow b{display:block;margin-bottom:4px}#instructionProof th,#instructionProof td{padding:7px 3px}}
 #proseProof{margin-top:15px;padding-top:14px;border-top:1px solid #cadada;font-size:14px}
 #proseProof h3{margin:0;font-size:15px}
 #proseProof p{margin:6px 0}

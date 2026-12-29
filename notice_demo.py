@@ -24,6 +24,8 @@ EXAMPLES = (
     ("Goods and passengers", "Lift 20 is unavailable. Use lift 31 for deliveries only. Passengers should use lift 45."),
     ("Three lifts, no lift numbers", "Take the lift down to the arcade.\nFollow signs for platforms 6/7 and take the lift up to the bridge.\nTake the lift down to the river exit."),
     ("Same numbers, wrong lift", "Lift 12 is unavailable. Use lift 37 to reach the concourse."),
+    ("Right lifts, wrong directions", "Lift 56 is unavailable.\nTo exit, take lift 23 to the bridge. Then take lift 41 to the street.\nTo board, take lift 41 to the bridge. Then take lift 23 to the platform."),
+    ("A stairlift with staff assistance", "エレベーターの点検中は階段昇降機をご利用ください。操作は駅係員が行います。重量制限があります。"),
 )
 
 
@@ -109,17 +111,32 @@ def prose_evidence(initial,latest,controls):
                              for r in edits))
 
 
-def fixtures(proof=None):
+def fixtures(proof=None,instructions=None):
     examples=[]
     for name,text in EXAMPLES:
         result=inspect(text)
         entry=dict(name=name,text=text,result=result)
+        variants=()
         if name=="Same numbers, wrong lift":
             entry["proof"]=proof
             variants=(("Swapped lift roles","Lift 37 is unavailable. Use lift 12 to reach the concourse."),
                       ("Copied the outage","Lift 12 is unavailable. Use lift 12 to reach the concourse."),
                       ("No replacement ID","Lift 12 is unavailable. Ask staff for help."),
                       ("Corrected wording","Lift 12 is unavailable. Take lift 37 to reach the concourse."))
+        elif name=="Right lifts, wrong directions":
+            header,out,back=text.splitlines()
+            if instructions:
+                entry["proof"]=dict(kind="instructions",sequence=instructions["numeric"],desk=instructions["desk"])
+            variants=(("Boarding and exit labels switched",text.replace("To exit,","To board,",1)
+                        .replace("\nTo board, take lift 41","\nTo exit, take lift 41")),
+                      ("Exit lifts reversed","\n".join((header,out.replace("23","41").replace("41 to the street","23 to the street"),back))),
+                      ("Whole paragraphs moved","\n".join((header,back,out))),
+                      ("Unclear rewrite",header+"\nUse lifts 23 and 41 as needed."))
+        elif name=="A stairlift with staff assistance":
+            variants=(("Staff and limits omitted",text.partition("。")[0]+"。"),
+                      ("Limits omitted",text.rsplit("。",2)[0]+"。"),
+                      ("Original wording",text))
+        if variants:
             entry["drafts"]=[dict(name=label,text=draft,reading=inspect(text,draft))
                              for label,draft in variants]
         if result["paths"]:

@@ -445,7 +445,36 @@ function exitVerdict(c){
       ${c.rows.map(r=>`<tr class="${r.same?'':'changed'}"><th scope="row">${esc(r.direction)}</th><td>${ids(r.source)}</td><td>${ids(r.draft)}<small>${r.same?'Matches':manual?'Check':'Changed'}</small></td></tr>`).join('')}</tbody></table>`:''}
       <p class="pathHold"><b>Hold for review.</b> ${missing}</p></section>`;
  };
- const proseFinding=c=>{
+ const assignmentFinding=(a,source,draft)=>{
+    const section=(text,[from,to],mark)=>{
+       const chars=Array.from(text);
+       if(!mark)return esc(chars.slice(from,to).join('').trim());
+       const [start,end]=mark;
+       const left=Math.max(from,start-96),right=Math.min(to,end+102);
+       return (left>from?'…':'')+esc(chars.slice(left,start).join(''))+
+         '<mark>'+esc(chars.slice(start,end).join(''))+'</mark>'+
+         esc(chars.slice(end,right).join(''))+(right<to?'…':'');
+    };
+    const title={direction:'The draft switched two instructions',position:'A lift changed within this instruction',
+        aligned:'The lift assignments match',uncertain:'Compare these directions manually'}[a.kind];
+    const why={direction:'The same lift numbers appear in both versions. The draft puts the original directions under a different heading.',
+        position:'Both versions name the same lifts. Check the first changed reference below.',
+        aligned:'The identified lifts stayed with the same wording. Verify the destination and any restrictions.',
+        uncertain:'The list of lifts matches, but the wording has changed or the order is unclear.'}[a.kind];
+    return `<section class="pathDiff" id="assignmentFinding"><h2>${title}</h2><p>${why}</p>
+        ${a.notice?`<div class="assignmentRow"><b>Notice</b><div>${section(source,a.notice,a.left)}</div></div>
+        <div class="assignmentRow edited"><b>Draft</b><div>${section(draft,a.draft,a.right)}</div></div>`:''}
+        <p class="pathHold"><b>Hold for review.</b> Check each direction before sharing.</p></section>`;
+ };
+ const supportFinding=output=>{
+    const names={staff:'staff assistance',limit:'equipment limits',stairlift:'the stairlift'};
+    const missing=output.missing_support.map(k=>names[k]).join(', ');
+    return `<section class="pathDiff" id="supportFinding"><h2>${missing?'Check what the draft leaves out':'Check the stairlift instructions'}</h2>
+      <p>${missing?'The reader could not confirm these details in the draft. Check '+missing+'.':'Read the original wording about access and any restrictions.'}</p>
+      <p class="pathHold"><b>Hold for review.</b> Verify the equipment, assistance and restrictions with the operator.</p></section>`;
+ };
+ const proseFinding=(c,text,draft)=>{
+    if(c.assignment)return assignmentFinding(c.assignment,text,draft);
     const ids=items=>items.map(esc).join(', ')||'Unclear';
     const name=items=>(items.length===1?'lift ':'lifts ')+ids(items);
     const [title,why]=c.blocked.length?
@@ -483,12 +512,19 @@ function exitVerdict(c){
         ${c?`<div class="stepStrip"><b>Draft</b><div>${line(c.draft)}</div></div>`:''}
         ${examples}<p class="pathHold"><b>Hold for review.</b> Compare one journey at a time. Check the boarding point, destination and access conditions. Platform numbers do not identify lifts.</p></section>`;
  };
- const proofNote=p=>`<section id="proseProof"><h3>Would a number search catch this?</h3>
+ const proofNote=p=>p.kind==='instructions'?`<section id="instructionProof"><h3>Which changes need an editor’s attention?</h3>
+    <p>Scripted edits to 35 archived Boston notices · Retest</p>
+    <table aria-label="Controlled edit results"><thead><tr><th>Method</th><th>Errors caught</th><th>False alarms</th></tr></thead><tbody>
+      ${[['Number order',p.sequence],['Detour Loop',p.desk]].map(([name,d])=>`<tr><th scope="row">${name}</th><td>${esc(d.change_flagged||0)} / ${esc(d.change)}</td><td>${esc(d.control_flagged||0)} / ${esc(d.control)}</td></tr>`).join('')}
+    </tbody></table>
+    <details><summary>What counts as a false alarm?</summary><p>A valid draft triggered a discrepancy. Moving a complete boarding paragraph is fine if it keeps its instructions. One ambiguous edit was set aside. All drafts still need editorial review.</p></details></section>`:
+    `<section id="proseProof"><h3>Would a number search catch this?</h3>
     <p>We swapped lift roles in copies of ${esc(p.n)} Boston notices. Checking the printed numbers caught <b>${esc(p.printed)}</b>. Checking the instructions caught <b>${esc(p.caught)}</b>.</p>
     <details><summary>How we tested the drafts</summary>
     <p>We edited copies. Every swap kept the same numbers. The previous reader also distinguished ${esc(p.previous)} swaps. The new comparison shows the editor exactly what changed.</p>
-    <p>In a separate test, we changed “elevator” to “lift” and “unavailable” to “out of service.” Both roles still matched in ${esc(p.matching)} of ${esc(p.n)} drafts. These tests use familiar wording from one operator.</p></details></section>`;
- const draw=(text,output,proof)=>{
+    <p>In a separate test, we changed “elevator” to “lift” and “unavailable” to “out of service.” Both roles still matched in ${esc(p.matching)} of ${esc(p.n)} drafts. These tests use familiar wording from one operator.</p></details>
+    <button class="link" id="tryDirections">Try a harder swap with matching lift IDs →</button></section>`;
+ const draw=(text,output,proof,draft='')=>{
     const chars=Array.from(text);
     let at=0, html='';
     for(const {span:[a,b],role} of output.marks){
@@ -502,8 +538,9 @@ function exitVerdict(c){
     const title=output.goods?.length?'Separate goods and passenger use':output.copied?.maintenance?.length?'Check the lift named in the work notice':output.copied?.affected?.length?'Check the unavailable lift in the draft':output.conflicts.length?'Check the same lift in both fields':output.paths?.length?'Check the lifts for each direction':output.conditions?.length?'Check access conditions':output.suggested.length?'Check the suggested IDs':described?'A lift is described without an ID':'No recommendation identified';
     const result=$('#noticeResult');
     const checks=(output.directions?compareDirections(output.directions):'')+
-      (output.steps?stepFinding(output.steps,output.movements):'')+
-      (output.prose?proseFinding(output.prose):'');
+      (output.prose?proseFinding(output.prose,text,draft):'')+
+      (output.support?.length?supportFinding(output):'')+
+      (output.steps?stepFinding(output.steps,output.movements):'');
     result.innerHTML=`${checks?checks+'<span class="sourceLabel">Original notice</span>':`<h2>${title}</h2>`}<p class="original">${html}${esc(chars.slice(at).join(''))}</p>
       ${output.conflicts.length?`<p><b>Affected and suggested</b> · ${esc(output.conflicts.join(', '))}. Hold for verification.</p>`:''}
       ${output.affected?.length&&!output.conflicts.length&&!output.prose?`<p><b>Reported unavailable in this text</b> · ${output.affected.map(esc).join(', ')}</p>`:''}
@@ -549,13 +586,20 @@ function exitVerdict(c){
           if(local){
              $('#noticeText').value=entry.text;
              $('#noticeDraft').value=sample?.text||'';
+             $('#noticeText').rows=$('#noticeDraft').rows=entry.proof?.kind==='instructions'?5:3;
              $('#liftDraft').value='';
           }else{
              $('#draftPreview').textContent=sample?.text||'';
              $('#draftOriginal').hidden=!sample;
              $('#draftOriginal').open=!!sample?.reading;
           }
-          draw(entry.text,sample?.reading || (sample?{...entry.result,directions:sample.comparison,movements:sample.movements}:entry.result),sample?.reading&&entry.proof);
+          draw(entry.text,sample?.reading || (sample?{...entry.result,directions:sample.comparison,movements:sample.movements}:entry.result),sample?.reading&&entry.proof,sample?.text);
+          if($('#tryDirections'))$('#tryDirections').onclick=()=>{
+             choice.value=String(entries.findIndex(e=>e.proof?.kind==='instructions'));
+             choice.onchange();
+             panel.scrollIntoView({block:'start'});
+             templates.focus({preventScroll:true});
+          };
        };
        templates.onchange=()=>{if(templates.value!=='custom'){templates.querySelector('option[value="custom"]')?.remove();showDraft()}};
        choice.onchange=()=>{
@@ -592,7 +636,7 @@ function exitVerdict(c){
                    throw Error();
                 }
                 const data=await r.json();
-                if(id===ticket)draw(text,data);
+                if(id===ticket)draw(text,data,undefined,draft);
              }catch{if(id===ticket)$('#noticeResult').textContent='Check unavailable. Review this text manually.'}
           };
        }
