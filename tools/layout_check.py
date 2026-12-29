@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT))
 from tools import notice_layout_cases
 from tools.group_check import check, audit, reader
 
-VERSIONS = (("before", reader.predict_groups), ("current", reader.predict))
+VERSIONS = (("before", reader.predict_groups), ("current", reader.predict_layout))
 HISTORY = ("windows29.json", "revision29.json", "qualification29.json", "access29.json",
            "passenger29.json", "contexts29.json")
 
@@ -67,7 +67,7 @@ def run(fresh=False, folder=None, history=None):
     if history:
         files, texts = check.archived(history, HISTORY)
         weights = reader.load()
-        changes = sum(reader.predict_groups(t, weights) != reader.predict(t, weights) for t in texts)
+        changes = sum(reader.predict_groups(t, weights) != reader.predict_layout(t, weights) for t in texts)
         print(files, "files", len(texts), "distinct earlier texts", changes, "differences")
         if changes:
             raise ValueError("Review earlier archive changes")

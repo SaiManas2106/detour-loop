@@ -13,6 +13,7 @@ import passenger_scope
 import passenger_context
 import instruction_groups
 import notice_layout
+import lift_roles
 import prose_review as base
 from status_board import outage_ids
 
@@ -235,9 +236,15 @@ def predict_groups(text, weights):
     return result
 
 
-def predict(text, weights):
+def predict_layout(text, weights):
     result = predict_groups(text, weights)
     notice_layout.apply(text, result, base.record_affected)
+    return result
+
+
+def predict(text, weights):
+    result = predict_layout(text, weights)
+    lift_roles.apply(text, result, base.record_affected)
     return result
 
 
