@@ -12,15 +12,18 @@ from tools import access_check as bench, passenger_cases
 from tools.access_check import audit, reader, operator_gate, regional, archived, captured
 from tools.omission_check import boston
 
-VERSIONS = (("before", reader.predict_before_purpose), ("current", reader.predict))
+VERSIONS = (("before", reader.predict_before_purpose), ("current", reader.predict_scoped))
 
 
-def fresh():
+def fresh(*, followup=False):
     known, _ = audit.audit()
     for batch in ("sources", "transfer", "dsb", "regions", "boundaries", "translation",
                   "passages", "confirmation", "entrances", "windows", "revision", "qualification", "access"):
         operator_gate.screen_batch(known, audit.read("assistance-" + batch))
     rows = audit.read("assistance-passenger")
+    if followup:
+        operator_gate.screen_batch(known, rows)
+        rows = audit.read("assistance-contexts")
     for label, check in zip(rows, operator_gate.screen_batch(known, rows), strict=True):
         if label["review"] != check["review"] or (label["section"] == "new") != (not check["review"]):
             raise ValueError("Check prior exposure for " + label["id"])
@@ -47,21 +50,21 @@ def observe(row, text, predict, weights):
     return out
 
 
-def evaluate(rows, text):
+def evaluate(rows, text, versions=VERSIONS):
     weights = reader.load()
-    return {name: [observe(r, text[r["id"]], predict, weights) for r in rows] for name, predict in VERSIONS}
+    return {name: [observe(r, text[r["id"]], predict, weights) for r in rows] for name, predict in versions}
 
 
-def replay(rows, folder, name):
-    return evaluate(rows, dict(captured(folder, name, rows)))
+def replay(rows, folder, name, versions=VERSIONS):
+    return evaluate(rows, dict(captured(folder, name, rows)), versions)
 
 
-def synthetic(make=passenger_cases.cases):
+def synthetic(make=passenger_cases.cases, versions=VERSIONS):
     rows = list(make())
     texts = {r["id"]: r["text"] for r in rows}
     if len(set(texts.values())) != len(rows):
         raise ValueError("Duplicate fictional input")
-    return rows, evaluate(rows, texts)
+    return rows, evaluate(rows, texts, versions)
 
 
 def measure(rows, observations):

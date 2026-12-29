@@ -10,6 +10,7 @@ import work_windows
 import qualified_lifts
 import access_evidence
 import passenger_scope
+import passenger_context
 import prose_review as base
 from status_board import outage_ids
 
@@ -209,14 +210,21 @@ def predict_before_purpose(text, weights):
     return result
 
 
-def predict(text, weights):
+def predict_scoped(text, weights, *, contextual=False):
     result = predict_before_purpose(text, weights)
     if any(key.translate(qualified_lifts.WIDE) != key for key in result["model"]):
         # Rerun with one-for-one digit folding so a single occurrence cannot
         # survive a purpose exclusion under a second, full-width key.
         result = predict_before_purpose(text.translate(qualified_lifts.WIDE), weights)
-    passenger_scope.apply(text, result, base.record_affected)
+    if contextual:
+        passenger_context.apply(text, result, base.record_affected)
+    else:
+        passenger_scope.apply(text, result, base.record_affected)
     return result
+
+
+def predict(text, weights):
+    return predict_scoped(text, weights, contextual=True)
 
 
 def changed_support(text,draft,source,target):

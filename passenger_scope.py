@@ -219,7 +219,7 @@ def multilingual(data, s, offset):
                 suggest(data, ids(*hit.span("ids")))
 
 
-def apply(text, data, record):
+def apply(text, data, record, *, boundary=BOUNDARY):
     plain = ABBR.sub(lambda m: m[0][:-1] + " ", text.translate(WIDE).replace("\u00a0", " "))
     other = []
     for part in SENTENCE.finditer(plain):
@@ -230,7 +230,7 @@ def apply(text, data, record):
             continue
         s = sentence.rstrip(".!;。！；")
         offset = part.start() + len(part[0]) - len(part[0].lstrip())
-        split = [m for m in BOUNDARY.finditer(s) if EN.search(s, 0, m.start())]
+        split = [m for m in boundary.finditer(s) if EN.search(s, 0, m.start())]
         for a, b in zip([0] + [m.end() for m in split], [m.start() for m in split] + [len(s)]):
             english(data, s[a:b], offset + a, bool(split), other)
         if split and not re.search(r"\b(?:closed|offline|unavailable|out of service|down)\b", s, re.I):
