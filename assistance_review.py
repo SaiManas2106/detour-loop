@@ -208,12 +208,27 @@ def compare_draft(text,draft,source,target):
     if manual:
         source=dict(source,steps=None)
         target=dict(target,steps=None)
-    outcome=instruction_review.compare(text,draft,source,target,contextualize=contextualize)
+    def assignment_view(row):
+        # A separate guard must not cause an early manual return before the
+        # existing direction and position comparison has examined both texts.
+        spans = [q["span"] for q in row.get("qualified", [])]
+        if not spans:
+            return row
+        return dict(row, condition_spans=[s for s in row["condition_spans"] if s not in spans])
+
+    outcome=instruction_review.compare(text,draft,assignment_view(source),assignment_view(target),
+                                       contextualize=contextualize)
     if source.get("qualified") or target.get("qualified"):
         def guarded(row):
             return {k for hit in row.get("qualified", []) for k in hit["ids"]}
         missing = (guarded(source) & set(target["model"])) - guarded(target)
-        outcome["qualifier"] = dict(omitted=sorted(missing))
+        def instructions(body, row):
+            return sorted(instruction_review.words(body[slice(*hit["span"])])
+                          for hit in row.get("qualified", []))
+        different = instructions(text, source) != instructions(draft, target)
+        outcome["qualifier"] = dict(omitted=sorted(missing), different=different)
+        if outcome["status"] == "same" and different:
+            outcome["status"] = "manual"
     if outcome["status"] == "same" and any(
             r.get(k) for r in (source, target) for k in ("status_limits", "availability")):
         outcome["status"] = "manual"

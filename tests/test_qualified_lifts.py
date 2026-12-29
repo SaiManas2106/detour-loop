@@ -32,9 +32,29 @@ class Qualifications(unittest.TestCase):
                                ("Use lift 04. If the gate opens, use lift 55.", ["04"])):
             result = reader.compare_draft(text, draft, source, self.read(draft))
             self.assertEqual(omitted, result["qualifier"]["omitted"])
-            self.assertNotEqual("same", result["status"])
+            self.assertTrue(result["hold"])
+            self.assertEqual(draft != text, result["qualifier"]["different"])
+            if omitted:
+                self.assertNotEqual("same", result["status"])
         draft = "Take lift 20."
         self.assertEqual(["20"], reader.compare_draft(text, draft, source, self.read(draft))["blocked"])
+
+    def test_conditional_review_does_not_mask_an_assignment_swap(self):
+        s = "If exiting the train, take lift 08 down, then lift 19 to the street."
+        d = s.replace("08 down", "19 down").replace("19 to", "08 to")
+        original = self.read(s)
+        swap = reader.compare_draft(s, d, original, self.read(d))
+        self.assertEqual("changed", swap["status"])
+        self.assertTrue(swap["hold"])
+        self.assertTrue(reader.compare(original, ["08", "19"])["hold"])
+        same = reader.compare_draft(s, s, original, original)
+        self.assertTrue(same["hold"])
+        self.assertEqual("same", same["status"])
+        a = "Use lift 71 only if a staff member is present."
+        b = a.replace("a staff member", "a visitor")
+        different = reader.compare_draft(a, b, self.read(a), self.read(b))
+        self.assertEqual("manual", different["status"])
+        self.assertTrue(different["qualifier"]["different"])
 
     def test_no_false_outage_from_following_qualifier(self):
         for cue in ("only when", "only if", "unless", "if"):
