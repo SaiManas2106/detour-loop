@@ -18,6 +18,7 @@ import clause_reader
 import handoff_reader
 import audience_role
 import approach_reader
+import paragraph_reader
 import prose_review as base
 from status_board import outage_ids
 
@@ -265,9 +266,15 @@ def predict_handoff(text, weights, *, choose=audience_role.select):
     return result
 
 
-def predict(text, weights, *, choose=audience_role.select):
+def predict_arrival(text, weights, *, choose=audience_role.select):
     result = predict_handoff(text, weights, choose=choose)
     approach_reader.apply(text, result, base.record_affected)
+    return result
+
+
+def predict(text, weights, *, choose=audience_role.select):
+    result = predict_arrival(text, weights, choose=choose)
+    paragraph_reader.apply(text, result, base.record_affected)
     return result
 
 

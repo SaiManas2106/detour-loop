@@ -15,7 +15,8 @@ from tools.omission_check import boston
 VERSIONS = (("before", reader.predict_before_purpose), ("current", reader.predict_scoped))
 
 
-def fresh(*, followup=False, groups=False, layout=False, roles=False, clauses=False, handoff=False, arrival=False):
+def fresh(*, followup=False, groups=False, layout=False, roles=False, clauses=False, handoff=False, arrival=False, paragraphs=False):
+    arrival = arrival or paragraphs
     handoff = handoff or arrival
     clauses = clauses or handoff
     roles = roles or clauses
@@ -46,6 +47,9 @@ def fresh(*, followup=False, groups=False, layout=False, roles=False, clauses=Fa
     if arrival:
         operator_gate.screen_batch(known, rows)
         rows = audit.read("assistance-arrival")
+    if paragraphs:
+        operator_gate.screen_batch(known, rows)
+        rows = audit.read("assistance-paragraphs")
     for label, check in zip(rows, operator_gate.screen_batch(known, rows), strict=True):
         if label["review"] != check["review"] or (label["section"] == "new") != (not check["review"]):
             raise ValueError("Check prior exposure for " + label["id"])

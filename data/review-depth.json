@@ -1,0 +1,3905 @@
+{
+  "test": {
+    "summary": {
+      "hybrid": {
+        "lines": 80,
+        "useful": 32,
+        "extra": 48,
+        "complete": 22,
+        "partial": 3,
+        "miss": 0,
+        "absent": 15,
+        "unsupported_lines": 30
+      },
+      "local": {
+        "lines": 80,
+        "useful": 29,
+        "extra": 51,
+        "complete": 19,
+        "partial": 5,
+        "miss": 1,
+        "absent": 15,
+        "unsupported_lines": 30
+      },
+      "third": {
+        "lines": 120,
+        "useful": 33,
+        "extra": 87,
+        "complete": 23,
+        "partial": 2,
+        "miss": 0,
+        "absent": 15,
+        "unsupported_lines": 45
+      },
+      "combined": {
+        "lines": 97,
+        "useful": 33,
+        "extra": 64,
+        "complete": 23,
+        "partial": 2,
+        "miss": 0,
+        "absent": 15,
+        "unsupported_lines": 38
+      },
+      "matched": {
+        "lines": 97,
+        "useful": 33,
+        "extra": 64,
+        "complete": 23,
+        "partial": 2,
+        "miss": 0,
+        "absent": 15,
+        "unsupported_lines": 38
+      },
+      "all": {
+        "lines": 480,
+        "useful": 35,
+        "extra": 445,
+        "complete": 25,
+        "partial": 0,
+        "miss": 0,
+        "absent": 15,
+        "unsupported_lines": 180
+      }
+    },
+    "cases": [
+      {
+        "id": "glenQ01",
+        "station": "glen",
+        "expected": [
+          "glen02"
+        ],
+        "choices": {
+          "hybrid": [
+            "glen02",
+            "glen01"
+          ],
+          "local": [
+            "glen02",
+            "glen01"
+          ],
+          "third": [
+            "glen02",
+            "glen01",
+            "glen06"
+          ],
+          "combined": [
+            "glen02",
+            "glen01"
+          ],
+          "matched": [
+            "glen02",
+            "glen01"
+          ],
+          "all": [
+            "glen02",
+            "glen01",
+            "glen06",
+            "glen04",
+            "glen11",
+            "glen10",
+            "glen09",
+            "glen05",
+            "glen08",
+            "glen03",
+            "glen07",
+            "glen12"
+          ]
+        }
+      },
+      {
+        "id": "glenQ02",
+        "station": "glen",
+        "expected": [],
+        "choices": {
+          "hybrid": [
+            "glen03",
+            "glen04"
+          ],
+          "local": [
+            "glen03",
+            "glen04"
+          ],
+          "third": [
+            "glen03",
+            "glen04",
+            "glen08"
+          ],
+          "combined": [
+            "glen03",
+            "glen04"
+          ],
+          "matched": [
+            "glen03",
+            "glen04"
+          ],
+          "all": [
+            "glen03",
+            "glen04",
+            "glen08",
+            "glen02",
+            "glen09",
+            "glen11",
+            "glen10",
+            "glen01",
+            "glen12",
+            "glen06",
+            "glen07",
+            "glen05"
+          ]
+        }
+      },
+      {
+        "id": "glenQ03",
+        "station": "glen",
+        "expected": [
+          "glen10",
+          "glen11"
+        ],
+        "choices": {
+          "hybrid": [
+            "glen11",
+            "glen10"
+          ],
+          "local": [
+            "glen11",
+            "glen10"
+          ],
+          "third": [
+            "glen11",
+            "glen10",
+            "glen03"
+          ],
+          "combined": [
+            "glen11",
+            "glen10"
+          ],
+          "matched": [
+            "glen11",
+            "glen10"
+          ],
+          "all": [
+            "glen11",
+            "glen10",
+            "glen03",
+            "glen04",
+            "glen02",
+            "glen09",
+            "glen07",
+            "glen01",
+            "glen12",
+            "glen08",
+            "glen06",
+            "glen05"
+          ]
+        }
+      },
+      {
+        "id": "glenQ04",
+        "station": "glen",
+        "expected": [
+          "glen05"
+        ],
+        "choices": {
+          "hybrid": [
+            "glen05",
+            "glen07"
+          ],
+          "local": [
+            "glen05",
+            "glen07"
+          ],
+          "third": [
+            "glen05",
+            "glen07",
+            "glen10"
+          ],
+          "combined": [
+            "glen05",
+            "glen07"
+          ],
+          "matched": [
+            "glen05",
+            "glen07"
+          ],
+          "all": [
+            "glen05",
+            "glen07",
+            "glen10",
+            "glen02",
+            "glen01",
+            "glen03",
+            "glen11",
+            "glen08",
+            "glen06",
+            "glen04",
+            "glen12",
+            "glen09"
+          ]
+        }
+      },
+      {
+        "id": "glenQ05",
+        "station": "glen",
+        "expected": [],
+        "choices": {
+          "hybrid": [
+            "glen07",
+            "glen02"
+          ],
+          "local": [
+            "glen07",
+            "glen05"
+          ],
+          "third": [
+            "glen07",
+            "glen02",
+            "glen04"
+          ],
+          "combined": [
+            "glen07",
+            "glen02",
+            "glen05"
+          ],
+          "matched": [
+            "glen07",
+            "glen02",
+            "glen04"
+          ],
+          "all": [
+            "glen07",
+            "glen02",
+            "glen04",
+            "glen06",
+            "glen12",
+            "glen05",
+            "glen01",
+            "glen10",
+            "glen09",
+            "glen11",
+            "glen08",
+            "glen03"
+          ]
+        }
+      },
+      {
+        "id": "glenQ06",
+        "station": "glen",
+        "expected": [
+          "glen08",
+          "glen09"
+        ],
+        "choices": {
+          "hybrid": [
+            "glen08",
+            "glen04"
+          ],
+          "local": [
+            "glen08",
+            "glen02"
+          ],
+          "third": [
+            "glen08",
+            "glen04",
+            "glen11"
+          ],
+          "combined": [
+            "glen08",
+            "glen04",
+            "glen02"
+          ],
+          "matched": [
+            "glen08",
+            "glen04",
+            "glen11"
+          ],
+          "all": [
+            "glen08",
+            "glen04",
+            "glen11",
+            "glen02",
+            "glen10",
+            "glen09",
+            "glen03",
+            "glen06",
+            "glen07",
+            "glen12",
+            "glen01",
+            "glen05"
+          ]
+        }
+      },
+      {
+        "id": "glenQ07",
+        "station": "glen",
+        "expected": [],
+        "choices": {
+          "hybrid": [
+            "glen12",
+            "glen05"
+          ],
+          "local": [
+            "glen12",
+            "glen02"
+          ],
+          "third": [
+            "glen12",
+            "glen05",
+            "glen11"
+          ],
+          "combined": [
+            "glen12",
+            "glen05",
+            "glen02"
+          ],
+          "matched": [
+            "glen12",
+            "glen05",
+            "glen11"
+          ],
+          "all": [
+            "glen12",
+            "glen05",
+            "glen11",
+            "glen04",
+            "glen07",
+            "glen01",
+            "glen02",
+            "glen03",
+            "glen09",
+            "glen06",
+            "glen10",
+            "glen08"
+          ]
+        }
+      },
+      {
+        "id": "glenQ08",
+        "station": "glen",
+        "expected": [
+          "glen06"
+        ],
+        "choices": {
+          "hybrid": [
+            "glen06",
+            "glen10"
+          ],
+          "local": [
+            "glen06",
+            "glen11"
+          ],
+          "third": [
+            "glen06",
+            "glen10",
+            "glen03"
+          ],
+          "combined": [
+            "glen06",
+            "glen10",
+            "glen11"
+          ],
+          "matched": [
+            "glen06",
+            "glen10",
+            "glen03"
+          ],
+          "all": [
+            "glen06",
+            "glen10",
+            "glen03",
+            "glen11",
+            "glen05",
+            "glen12",
+            "glen07",
+            "glen02",
+            "glen08",
+            "glen01",
+            "glen09",
+            "glen04"
+          ]
+        }
+      },
+      {
+        "id": "summitQ01",
+        "station": "summit",
+        "expected": [],
+        "choices": {
+          "hybrid": [
+            "summit09",
+            "summit10"
+          ],
+          "local": [
+            "summit09",
+            "summit10"
+          ],
+          "third": [
+            "summit09",
+            "summit10",
+            "summit11"
+          ],
+          "combined": [
+            "summit09",
+            "summit10"
+          ],
+          "matched": [
+            "summit09",
+            "summit10"
+          ],
+          "all": [
+            "summit09",
+            "summit10",
+            "summit11",
+            "summit12",
+            "summit01",
+            "summit03",
+            "summit08",
+            "summit06",
+            "summit02",
+            "summit04",
+            "summit07",
+            "summit05"
+          ]
+        }
+      },
+      {
+        "id": "summitQ02",
+        "station": "summit",
+        "expected": [
+          "summit01",
+          "summit02"
+        ],
+        "choices": {
+          "hybrid": [
+            "summit01",
+            "summit02"
+          ],
+          "local": [
+            "summit01",
+            "summit02"
+          ],
+          "third": [
+            "summit01",
+            "summit02",
+            "summit05"
+          ],
+          "combined": [
+            "summit01",
+            "summit02"
+          ],
+          "matched": [
+            "summit01",
+            "summit02"
+          ],
+          "all": [
+            "summit01",
+            "summit02",
+            "summit05",
+            "summit04",
+            "summit06",
+            "summit03",
+            "summit11",
+            "summit12",
+            "summit10",
+            "summit07",
+            "summit08",
+            "summit09"
+          ]
+        }
+      },
+      {
+        "id": "summitQ03",
+        "station": "summit",
+        "expected": [
+          "summit07",
+          "summit08"
+        ],
+        "choices": {
+          "hybrid": [
+            "summit08",
+            "summit07"
+          ],
+          "local": [
+            "summit07",
+            "summit08"
+          ],
+          "third": [
+            "summit08",
+            "summit07",
+            "summit12"
+          ],
+          "combined": [
+            "summit08",
+            "summit07"
+          ],
+          "matched": [
+            "summit08",
+            "summit07"
+          ],
+          "all": [
+            "summit08",
+            "summit07",
+            "summit12",
+            "summit04",
+            "summit03",
+            "summit05",
+            "summit10",
+            "summit02",
+            "summit11",
+            "summit09",
+            "summit01",
+            "summit06"
+          ]
+        }
+      },
+      {
+        "id": "summitQ04",
+        "station": "summit",
+        "expected": [
+          "summit06"
+        ],
+        "choices": {
+          "hybrid": [
+            "summit06",
+            "summit03"
+          ],
+          "local": [
+            "summit06",
+            "summit03"
+          ],
+          "third": [
+            "summit06",
+            "summit03",
+            "summit10"
+          ],
+          "combined": [
+            "summit06",
+            "summit03"
+          ],
+          "matched": [
+            "summit06",
+            "summit03"
+          ],
+          "all": [
+            "summit06",
+            "summit03",
+            "summit10",
+            "summit02",
+            "summit04",
+            "summit07",
+            "summit12",
+            "summit05",
+            "summit11",
+            "summit08",
+            "summit01",
+            "summit09"
+          ]
+        }
+      },
+      {
+        "id": "summitQ05",
+        "station": "summit",
+        "expected": [],
+        "choices": {
+          "hybrid": [
+            "summit08",
+            "summit04"
+          ],
+          "local": [
+            "summit06",
+            "summit08"
+          ],
+          "third": [
+            "summit08",
+            "summit04",
+            "summit05"
+          ],
+          "combined": [
+            "summit08",
+            "summit04",
+            "summit06"
+          ],
+          "matched": [
+            "summit08",
+            "summit04",
+            "summit05"
+          ],
+          "all": [
+            "summit08",
+            "summit04",
+            "summit05",
+            "summit07",
+            "summit06",
+            "summit11",
+            "summit12",
+            "summit01",
+            "summit09",
+            "summit03",
+            "summit02",
+            "summit10"
+          ]
+        }
+      },
+      {
+        "id": "summitQ06",
+        "station": "summit",
+        "expected": [
+          "summit05"
+        ],
+        "choices": {
+          "hybrid": [
+            "summit04",
+            "summit05"
+          ],
+          "local": [
+            "summit04",
+            "summit05"
+          ],
+          "third": [
+            "summit04",
+            "summit05",
+            "summit03"
+          ],
+          "combined": [
+            "summit04",
+            "summit05"
+          ],
+          "matched": [
+            "summit04",
+            "summit05"
+          ],
+          "all": [
+            "summit04",
+            "summit05",
+            "summit03",
+            "summit07",
+            "summit11",
+            "summit01",
+            "summit10",
+            "summit02",
+            "summit12",
+            "summit06",
+            "summit08",
+            "summit09"
+          ]
+        }
+      },
+      {
+        "id": "summitQ07",
+        "station": "summit",
+        "expected": [
+          "summit12"
+        ],
+        "choices": {
+          "hybrid": [
+            "summit12",
+            "summit11"
+          ],
+          "local": [
+            "summit06",
+            "summit12"
+          ],
+          "third": [
+            "summit12",
+            "summit11",
+            "summit09"
+          ],
+          "combined": [
+            "summit12",
+            "summit11",
+            "summit06"
+          ],
+          "matched": [
+            "summit12",
+            "summit11",
+            "summit09"
+          ],
+          "all": [
+            "summit12",
+            "summit11",
+            "summit09",
+            "summit01",
+            "summit06",
+            "summit08",
+            "summit02",
+            "summit03",
+            "summit10",
+            "summit04",
+            "summit07",
+            "summit05"
+          ]
+        }
+      },
+      {
+        "id": "summitQ08",
+        "station": "summit",
+        "expected": [],
+        "choices": {
+          "hybrid": [
+            "summit03",
+            "summit02"
+          ],
+          "local": [
+            "summit06",
+            "summit03"
+          ],
+          "third": [
+            "summit03",
+            "summit02",
+            "summit10"
+          ],
+          "combined": [
+            "summit03",
+            "summit02",
+            "summit06"
+          ],
+          "matched": [
+            "summit03",
+            "summit02",
+            "summit10"
+          ],
+          "all": [
+            "summit03",
+            "summit02",
+            "summit10",
+            "summit07",
+            "summit06",
+            "summit12",
+            "summit01",
+            "summit04",
+            "summit11",
+            "summit09",
+            "summit05",
+            "summit08"
+          ]
+        }
+      },
+      {
+        "id": "pierQ01",
+        "station": "pier",
+        "expected": [
+          "pier04"
+        ],
+        "choices": {
+          "hybrid": [
+            "pier04",
+            "pier03"
+          ],
+          "local": [
+            "pier04",
+            "pier03"
+          ],
+          "third": [
+            "pier04",
+            "pier03",
+            "pier02"
+          ],
+          "combined": [
+            "pier04",
+            "pier03"
+          ],
+          "matched": [
+            "pier04",
+            "pier03"
+          ],
+          "all": [
+            "pier04",
+            "pier03",
+            "pier02",
+            "pier07",
+            "pier01",
+            "pier09",
+            "pier11",
+            "pier10",
+            "pier06",
+            "pier05",
+            "pier08",
+            "pier12"
+          ]
+        }
+      },
+      {
+        "id": "pierQ02",
+        "station": "pier",
+        "expected": [
+          "pier05",
+          "pier06"
+        ],
+        "choices": {
+          "hybrid": [
+            "pier05",
+            "pier04"
+          ],
+          "local": [
+            "pier04",
+            "pier05"
+          ],
+          "third": [
+            "pier05",
+            "pier04",
+            "pier12"
+          ],
+          "combined": [
+            "pier05",
+            "pier04"
+          ],
+          "matched": [
+            "pier05",
+            "pier04"
+          ],
+          "all": [
+            "pier05",
+            "pier04",
+            "pier12",
+            "pier06",
+            "pier02",
+            "pier09",
+            "pier11",
+            "pier01",
+            "pier08",
+            "pier10",
+            "pier07",
+            "pier03"
+          ]
+        }
+      },
+      {
+        "id": "pierQ03",
+        "station": "pier",
+        "expected": [],
+        "choices": {
+          "hybrid": [
+            "pier12",
+            "pier11"
+          ],
+          "local": [
+            "pier12",
+            "pier11"
+          ],
+          "third": [
+            "pier12",
+            "pier11",
+            "pier10"
+          ],
+          "combined": [
+            "pier12",
+            "pier11"
+          ],
+          "matched": [
+            "pier12",
+            "pier11"
+          ],
+          "all": [
+            "pier12",
+            "pier11",
+            "pier10",
+            "pier01",
+            "pier02",
+            "pier06",
+            "pier05",
+            "pier07",
+            "pier04",
+            "pier09",
+            "pier08",
+            "pier03"
+          ]
+        }
+      },
+      {
+        "id": "pierQ04",
+        "station": "pier",
+        "expected": [
+          "pier01"
+        ],
+        "choices": {
+          "hybrid": [
+            "pier01",
+            "pier02"
+          ],
+          "local": [
+            "pier01",
+            "pier06"
+          ],
+          "third": [
+            "pier01",
+            "pier02",
+            "pier09"
+          ],
+          "combined": [
+            "pier01",
+            "pier02",
+            "pier06"
+          ],
+          "matched": [
+            "pier01",
+            "pier02",
+            "pier09"
+          ],
+          "all": [
+            "pier01",
+            "pier02",
+            "pier09",
+            "pier06",
+            "pier03",
+            "pier07",
+            "pier08",
+            "pier05",
+            "pier11",
+            "pier10",
+            "pier12",
+            "pier04"
+          ]
+        }
+      },
+      {
+        "id": "pierQ05",
+        "station": "pier",
+        "expected": [],
+        "choices": {
+          "hybrid": [
+            "pier04",
+            "pier03"
+          ],
+          "local": [
+            "pier03",
+            "pier04"
+          ],
+          "third": [
+            "pier04",
+            "pier03",
+            "pier12"
+          ],
+          "combined": [
+            "pier04",
+            "pier03"
+          ],
+          "matched": [
+            "pier04",
+            "pier03"
+          ],
+          "all": [
+            "pier04",
+            "pier03",
+            "pier12",
+            "pier10",
+            "pier09",
+            "pier06",
+            "pier02",
+            "pier08",
+            "pier05",
+            "pier01",
+            "pier11",
+            "pier07"
+          ]
+        }
+      },
+      {
+        "id": "pierQ06",
+        "station": "pier",
+        "expected": [
+          "pier11"
+        ],
+        "choices": {
+          "hybrid": [
+            "pier11",
+            "pier12"
+          ],
+          "local": [
+            "pier11",
+            "pier12"
+          ],
+          "third": [
+            "pier11",
+            "pier12",
+            "pier10"
+          ],
+          "combined": [
+            "pier11",
+            "pier12"
+          ],
+          "matched": [
+            "pier11",
+            "pier12"
+          ],
+          "all": [
+            "pier11",
+            "pier12",
+            "pier10",
+            "pier06",
+            "pier02",
+            "pier08",
+            "pier07",
+            "pier03",
+            "pier09",
+            "pier04",
+            "pier01",
+            "pier05"
+          ]
+        }
+      },
+      {
+        "id": "pierQ07",
+        "station": "pier",
+        "expected": [
+          "pier07",
+          "pier08"
+        ],
+        "choices": {
+          "hybrid": [
+            "pier08",
+            "pier07"
+          ],
+          "local": [
+            "pier08",
+            "pier10"
+          ],
+          "third": [
+            "pier08",
+            "pier07",
+            "pier10"
+          ],
+          "combined": [
+            "pier08",
+            "pier07",
+            "pier10"
+          ],
+          "matched": [
+            "pier08",
+            "pier07",
+            "pier10"
+          ],
+          "all": [
+            "pier08",
+            "pier07",
+            "pier10",
+            "pier02",
+            "pier01",
+            "pier11",
+            "pier03",
+            "pier04",
+            "pier06",
+            "pier09",
+            "pier05",
+            "pier12"
+          ]
+        }
+      },
+      {
+        "id": "pierQ08",
+        "station": "pier",
+        "expected": [],
+        "choices": {
+          "hybrid": [
+            "pier10",
+            "pier08"
+          ],
+          "local": [
+            "pier10",
+            "pier08"
+          ],
+          "third": [
+            "pier10",
+            "pier08",
+            "pier07"
+          ],
+          "combined": [
+            "pier10",
+            "pier08"
+          ],
+          "matched": [
+            "pier10",
+            "pier08"
+          ],
+          "all": [
+            "pier10",
+            "pier08",
+            "pier07",
+            "pier05",
+            "pier12",
+            "pier11",
+            "pier03",
+            "pier06",
+            "pier01",
+            "pier04",
+            "pier09",
+            "pier02"
+          ]
+        }
+      },
+      {
+        "id": "canalQ01",
+        "station": "canal",
+        "expected": [],
+        "choices": {
+          "hybrid": [
+            "canal01",
+            "canal02"
+          ],
+          "local": [
+            "canal01",
+            "canal06"
+          ],
+          "third": [
+            "canal01",
+            "canal02",
+            "canal11"
+          ],
+          "combined": [
+            "canal01",
+            "canal02",
+            "canal06"
+          ],
+          "matched": [
+            "canal01",
+            "canal02",
+            "canal11"
+          ],
+          "all": [
+            "canal01",
+            "canal02",
+            "canal11",
+            "canal04",
+            "canal08",
+            "canal12",
+            "canal03",
+            "canal09",
+            "canal06",
+            "canal05",
+            "canal07",
+            "canal10"
+          ]
+        }
+      },
+      {
+        "id": "canalQ02",
+        "station": "canal",
+        "expected": [
+          "canal08"
+        ],
+        "choices": {
+          "hybrid": [
+            "canal08",
+            "canal02"
+          ],
+          "local": [
+            "canal08",
+            "canal02"
+          ],
+          "third": [
+            "canal08",
+            "canal02",
+            "canal06"
+          ],
+          "combined": [
+            "canal08",
+            "canal02"
+          ],
+          "matched": [
+            "canal08",
+            "canal02"
+          ],
+          "all": [
+            "canal08",
+            "canal02",
+            "canal06",
+            "canal03",
+            "canal10",
+            "canal05",
+            "canal07",
+            "canal12",
+            "canal11",
+            "canal04",
+            "canal01",
+            "canal09"
+          ]
+        }
+      },
+      {
+        "id": "canalQ03",
+        "station": "canal",
+        "expected": [
+          "canal02",
+          "canal03"
+        ],
+        "choices": {
+          "hybrid": [
+            "canal02",
+            "canal03"
+          ],
+          "local": [
+            "canal03",
+            "canal02"
+          ],
+          "third": [
+            "canal02",
+            "canal03",
+            "canal06"
+          ],
+          "combined": [
+            "canal02",
+            "canal03"
+          ],
+          "matched": [
+            "canal02",
+            "canal03"
+          ],
+          "all": [
+            "canal02",
+            "canal03",
+            "canal06",
+            "canal04",
+            "canal01",
+            "canal05",
+            "canal11",
+            "canal07",
+            "canal12",
+            "canal08",
+            "canal09",
+            "canal10"
+          ]
+        }
+      },
+      {
+        "id": "canalQ04",
+        "station": "canal",
+        "expected": [
+          "canal09",
+          "canal10"
+        ],
+        "choices": {
+          "hybrid": [
+            "canal10",
+            "canal09"
+          ],
+          "local": [
+            "canal10",
+            "canal11"
+          ],
+          "third": [
+            "canal10",
+            "canal09",
+            "canal11"
+          ],
+          "combined": [
+            "canal10",
+            "canal09",
+            "canal11"
+          ],
+          "matched": [
+            "canal10",
+            "canal09",
+            "canal11"
+          ],
+          "all": [
+            "canal10",
+            "canal09",
+            "canal11",
+            "canal12",
+            "canal06",
+            "canal05",
+            "canal03",
+            "canal07",
+            "canal08",
+            "canal02",
+            "canal04",
+            "canal01"
+          ]
+        }
+      },
+      {
+        "id": "canalQ05",
+        "station": "canal",
+        "expected": [
+          "canal06"
+        ],
+        "choices": {
+          "hybrid": [
+            "canal06",
+            "canal12"
+          ],
+          "local": [
+            "canal06",
+            "canal08"
+          ],
+          "third": [
+            "canal06",
+            "canal12",
+            "canal08"
+          ],
+          "combined": [
+            "canal06",
+            "canal12",
+            "canal08"
+          ],
+          "matched": [
+            "canal06",
+            "canal12",
+            "canal08"
+          ],
+          "all": [
+            "canal06",
+            "canal12",
+            "canal08",
+            "canal05",
+            "canal10",
+            "canal01",
+            "canal02",
+            "canal04",
+            "canal07",
+            "canal03",
+            "canal11",
+            "canal09"
+          ]
+        }
+      },
+      {
+        "id": "canalQ06",
+        "station": "canal",
+        "expected": [],
+        "choices": {
+          "hybrid": [
+            "canal07",
+            "canal08"
+          ],
+          "local": [
+            "canal07",
+            "canal01"
+          ],
+          "third": [
+            "canal07",
+            "canal08",
+            "canal01"
+          ],
+          "combined": [
+            "canal07",
+            "canal08",
+            "canal01"
+          ],
+          "matched": [
+            "canal07",
+            "canal08",
+            "canal01"
+          ],
+          "all": [
+            "canal07",
+            "canal08",
+            "canal01",
+            "canal12",
+            "canal04",
+            "canal06",
+            "canal11",
+            "canal03",
+            "canal05",
+            "canal10",
+            "canal02",
+            "canal09"
+          ]
+        }
+      },
+      {
+        "id": "canalQ07",
+        "station": "canal",
+        "expected": [
+          "canal12"
+        ],
+        "choices": {
+          "hybrid": [
+            "canal12",
+            "canal02"
+          ],
+          "local": [
+            "canal02",
+            "canal12"
+          ],
+          "third": [
+            "canal12",
+            "canal02",
+            "canal11"
+          ],
+          "combined": [
+            "canal12",
+            "canal02"
+          ],
+          "matched": [
+            "canal12",
+            "canal02"
+          ],
+          "all": [
+            "canal12",
+            "canal02",
+            "canal11",
+            "canal06",
+            "canal09",
+            "canal05",
+            "canal03",
+            "canal10",
+            "canal07",
+            "canal08",
+            "canal04",
+            "canal01"
+          ]
+        }
+      },
+      {
+        "id": "canalQ08",
+        "station": "canal",
+        "expected": [],
+        "choices": {
+          "hybrid": [
+            "canal11",
+            "canal04"
+          ],
+          "local": [
+            "canal11",
+            "canal04"
+          ],
+          "third": [
+            "canal11",
+            "canal04",
+            "canal08"
+          ],
+          "combined": [
+            "canal11",
+            "canal04"
+          ],
+          "matched": [
+            "canal11",
+            "canal04"
+          ],
+          "all": [
+            "canal11",
+            "canal04",
+            "canal08",
+            "canal05",
+            "canal06",
+            "canal09",
+            "canal02",
+            "canal07",
+            "canal03",
+            "canal10",
+            "canal12",
+            "canal01"
+          ]
+        }
+      },
+      {
+        "id": "orchardQ01",
+        "station": "orchard",
+        "expected": [
+          "orchard08",
+          "orchard09"
+        ],
+        "choices": {
+          "hybrid": [
+            "orchard07",
+            "orchard09"
+          ],
+          "local": [
+            "orchard07",
+            "orchard08"
+          ],
+          "third": [
+            "orchard07",
+            "orchard09",
+            "orchard08"
+          ],
+          "combined": [
+            "orchard07",
+            "orchard09",
+            "orchard08"
+          ],
+          "matched": [
+            "orchard07",
+            "orchard09",
+            "orchard08"
+          ],
+          "all": [
+            "orchard07",
+            "orchard09",
+            "orchard08",
+            "orchard06",
+            "orchard11",
+            "orchard05",
+            "orchard10",
+            "orchard01",
+            "orchard03",
+            "orchard02",
+            "orchard12",
+            "orchard04"
+          ]
+        }
+      },
+      {
+        "id": "orchardQ02",
+        "station": "orchard",
+        "expected": [
+          "orchard12"
+        ],
+        "choices": {
+          "hybrid": [
+            "orchard12",
+            "orchard05"
+          ],
+          "local": [
+            "orchard09",
+            "orchard05"
+          ],
+          "third": [
+            "orchard12",
+            "orchard05",
+            "orchard01"
+          ],
+          "combined": [
+            "orchard12",
+            "orchard05",
+            "orchard09"
+          ],
+          "matched": [
+            "orchard12",
+            "orchard05",
+            "orchard01"
+          ],
+          "all": [
+            "orchard12",
+            "orchard05",
+            "orchard01",
+            "orchard09",
+            "orchard04",
+            "orchard08",
+            "orchard07",
+            "orchard11",
+            "orchard06",
+            "orchard02",
+            "orchard10",
+            "orchard03"
+          ]
+        }
+      },
+      {
+        "id": "orchardQ03",
+        "station": "orchard",
+        "expected": [],
+        "choices": {
+          "hybrid": [
+            "orchard09",
+            "orchard03"
+          ],
+          "local": [
+            "orchard04",
+            "orchard03"
+          ],
+          "third": [
+            "orchard09",
+            "orchard03",
+            "orchard02"
+          ],
+          "combined": [
+            "orchard09",
+            "orchard03",
+            "orchard04"
+          ],
+          "matched": [
+            "orchard09",
+            "orchard03",
+            "orchard02"
+          ],
+          "all": [
+            "orchard09",
+            "orchard03",
+            "orchard02",
+            "orchard05",
+            "orchard04",
+            "orchard01",
+            "orchard07",
+            "orchard06",
+            "orchard12",
+            "orchard08",
+            "orchard10",
+            "orchard11"
+          ]
+        }
+      },
+      {
+        "id": "orchardQ04",
+        "station": "orchard",
+        "expected": [
+          "orchard04"
+        ],
+        "choices": {
+          "hybrid": [
+            "orchard04",
+            "orchard06"
+          ],
+          "local": [
+            "orchard04",
+            "orchard06"
+          ],
+          "third": [
+            "orchard04",
+            "orchard06",
+            "orchard10"
+          ],
+          "combined": [
+            "orchard04",
+            "orchard06"
+          ],
+          "matched": [
+            "orchard04",
+            "orchard06"
+          ],
+          "all": [
+            "orchard04",
+            "orchard06",
+            "orchard10",
+            "orchard02",
+            "orchard01",
+            "orchard05",
+            "orchard03",
+            "orchard11",
+            "orchard12",
+            "orchard07",
+            "orchard08",
+            "orchard09"
+          ]
+        }
+      },
+      {
+        "id": "orchardQ05",
+        "station": "orchard",
+        "expected": [],
+        "choices": {
+          "hybrid": [
+            "orchard07",
+            "orchard09"
+          ],
+          "local": [
+            "orchard09",
+            "orchard04"
+          ],
+          "third": [
+            "orchard07",
+            "orchard09",
+            "orchard06"
+          ],
+          "combined": [
+            "orchard07",
+            "orchard09",
+            "orchard04"
+          ],
+          "matched": [
+            "orchard07",
+            "orchard09",
+            "orchard06"
+          ],
+          "all": [
+            "orchard07",
+            "orchard09",
+            "orchard06",
+            "orchard04",
+            "orchard05",
+            "orchard08",
+            "orchard03",
+            "orchard01",
+            "orchard12",
+            "orchard10",
+            "orchard11",
+            "orchard02"
+          ]
+        }
+      },
+      {
+        "id": "orchardQ06",
+        "station": "orchard",
+        "expected": [
+          "orchard01"
+        ],
+        "choices": {
+          "hybrid": [
+            "orchard01",
+            "orchard02"
+          ],
+          "local": [
+            "orchard01",
+            "orchard02"
+          ],
+          "third": [
+            "orchard01",
+            "orchard02",
+            "orchard12"
+          ],
+          "combined": [
+            "orchard01",
+            "orchard02"
+          ],
+          "matched": [
+            "orchard01",
+            "orchard02"
+          ],
+          "all": [
+            "orchard01",
+            "orchard02",
+            "orchard12",
+            "orchard09",
+            "orchard06",
+            "orchard11",
+            "orchard05",
+            "orchard03",
+            "orchard10",
+            "orchard07",
+            "orchard08",
+            "orchard04"
+          ]
+        }
+      },
+      {
+        "id": "orchardQ07",
+        "station": "orchard",
+        "expected": [
+          "orchard10",
+          "orchard11"
+        ],
+        "choices": {
+          "hybrid": [
+            "orchard10",
+            "orchard11"
+          ],
+          "local": [
+            "orchard10",
+            "orchard11"
+          ],
+          "third": [
+            "orchard10",
+            "orchard11",
+            "orchard06"
+          ],
+          "combined": [
+            "orchard10",
+            "orchard11"
+          ],
+          "matched": [
+            "orchard10",
+            "orchard11"
+          ],
+          "all": [
+            "orchard10",
+            "orchard11",
+            "orchard06",
+            "orchard08",
+            "orchard07",
+            "orchard02",
+            "orchard01",
+            "orchard03",
+            "orchard04",
+            "orchard05",
+            "orchard12",
+            "orchard09"
+          ]
+        }
+      },
+      {
+        "id": "orchardQ08",
+        "station": "orchard",
+        "expected": [],
+        "choices": {
+          "hybrid": [
+            "orchard11",
+            "orchard10"
+          ],
+          "local": [
+            "orchard11",
+            "orchard10"
+          ],
+          "third": [
+            "orchard11",
+            "orchard10",
+            "orchard09"
+          ],
+          "combined": [
+            "orchard11",
+            "orchard10"
+          ],
+          "matched": [
+            "orchard11",
+            "orchard10"
+          ],
+          "all": [
+            "orchard11",
+            "orchard10",
+            "orchard09",
+            "orchard07",
+            "orchard08",
+            "orchard06",
+            "orchard04",
+            "orchard05",
+            "orchard02",
+            "orchard12",
+            "orchard01",
+            "orchard03"
+          ]
+        }
+      }
+    ]
+  },
+  "follow": {
+    "summary": {
+      "hybrid": {
+        "lines": 90,
+        "useful": 34,
+        "extra": 56,
+        "complete": 25,
+        "partial": 2,
+        "miss": 0,
+        "absent": 18,
+        "unsupported_lines": 36
+      },
+      "local": {
+        "lines": 90,
+        "useful": 33,
+        "extra": 57,
+        "complete": 24,
+        "partial": 3,
+        "miss": 0,
+        "absent": 18,
+        "unsupported_lines": 36
+      },
+      "third": {
+        "lines": 135,
+        "useful": 36,
+        "extra": 99,
+        "complete": 27,
+        "partial": 0,
+        "miss": 0,
+        "absent": 18,
+        "unsupported_lines": 54
+      },
+      "combined": {
+        "lines": 112,
+        "useful": 36,
+        "extra": 76,
+        "complete": 27,
+        "partial": 0,
+        "miss": 0,
+        "absent": 18,
+        "unsupported_lines": 43
+      },
+      "matched": {
+        "lines": 112,
+        "useful": 36,
+        "extra": 76,
+        "complete": 27,
+        "partial": 0,
+        "miss": 0,
+        "absent": 18,
+        "unsupported_lines": 43
+      },
+      "all": {
+        "lines": 540,
+        "useful": 36,
+        "extra": 504,
+        "complete": 27,
+        "partial": 0,
+        "miss": 0,
+        "absent": 18,
+        "unsupported_lines": 216
+      }
+    },
+    "cases": [
+      {
+        "id": "elmR01",
+        "station": "elm",
+        "expected": [
+          "elm02"
+        ],
+        "choices": {
+          "hybrid": [
+            "elm02",
+            "elm01"
+          ],
+          "local": [
+            "elm02",
+            "elm01"
+          ],
+          "third": [
+            "elm02",
+            "elm01",
+            "elm12"
+          ],
+          "combined": [
+            "elm02",
+            "elm01"
+          ],
+          "matched": [
+            "elm02",
+            "elm01"
+          ],
+          "all": [
+            "elm02",
+            "elm01",
+            "elm12",
+            "elm04",
+            "elm08",
+            "elm07",
+            "elm05",
+            "elm03",
+            "elm06",
+            "elm10",
+            "elm09",
+            "elm11"
+          ]
+        }
+      },
+      {
+        "id": "elmR02",
+        "station": "elm",
+        "expected": [],
+        "choices": {
+          "hybrid": [
+            "elm07",
+            "elm10"
+          ],
+          "local": [
+            "elm07",
+            "elm10"
+          ],
+          "third": [
+            "elm07",
+            "elm10",
+            "elm06"
+          ],
+          "combined": [
+            "elm07",
+            "elm10"
+          ],
+          "matched": [
+            "elm07",
+            "elm10"
+          ],
+          "all": [
+            "elm07",
+            "elm10",
+            "elm06",
+            "elm02",
+            "elm08",
+            "elm05",
+            "elm12",
+            "elm11",
+            "elm04",
+            "elm03",
+            "elm09",
+            "elm01"
+          ]
+        }
+      },
+      {
+        "id": "elmR03",
+        "station": "elm",
+        "expected": [
+          "elm06",
+          "elm08"
+        ],
+        "choices": {
+          "hybrid": [
+            "elm08",
+            "elm06"
+          ],
+          "local": [
+            "elm08",
+            "elm06"
+          ],
+          "third": [
+            "elm08",
+            "elm06",
+            "elm07"
+          ],
+          "combined": [
+            "elm08",
+            "elm06"
+          ],
+          "matched": [
+            "elm08",
+            "elm06"
+          ],
+          "all": [
+            "elm08",
+            "elm06",
+            "elm07",
+            "elm10",
+            "elm05",
+            "elm11",
+            "elm04",
+            "elm12",
+            "elm03",
+            "elm09",
+            "elm02",
+            "elm01"
+          ]
+        }
+      },
+      {
+        "id": "elmR04",
+        "station": "elm",
+        "expected": [
+          "elm10"
+        ],
+        "choices": {
+          "hybrid": [
+            "elm10",
+            "elm07"
+          ],
+          "local": [
+            "elm10",
+            "elm08"
+          ],
+          "third": [
+            "elm10",
+            "elm07",
+            "elm08"
+          ],
+          "combined": [
+            "elm10",
+            "elm07",
+            "elm08"
+          ],
+          "matched": [
+            "elm10",
+            "elm07",
+            "elm08"
+          ],
+          "all": [
+            "elm10",
+            "elm07",
+            "elm08",
+            "elm06",
+            "elm12",
+            "elm03",
+            "elm11",
+            "elm09",
+            "elm04",
+            "elm02",
+            "elm05",
+            "elm01"
+          ]
+        }
+      },
+      {
+        "id": "elmR05",
+        "station": "elm",
+        "expected": [],
+        "choices": {
+          "hybrid": [
+            "elm04",
+            "elm03"
+          ],
+          "local": [
+            "elm04",
+            "elm10"
+          ],
+          "third": [
+            "elm04",
+            "elm03",
+            "elm11"
+          ],
+          "combined": [
+            "elm04",
+            "elm03",
+            "elm10"
+          ],
+          "matched": [
+            "elm04",
+            "elm03",
+            "elm11"
+          ],
+          "all": [
+            "elm04",
+            "elm03",
+            "elm11",
+            "elm12",
+            "elm09",
+            "elm10",
+            "elm02",
+            "elm05",
+            "elm06",
+            "elm08",
+            "elm07",
+            "elm01"
+          ]
+        }
+      },
+      {
+        "id": "larchR01",
+        "station": "larch",
+        "expected": [],
+        "choices": {
+          "hybrid": [
+            "larch09",
+            "larch08"
+          ],
+          "local": [
+            "larch09",
+            "larch02"
+          ],
+          "third": [
+            "larch09",
+            "larch08",
+            "larch04"
+          ],
+          "combined": [
+            "larch09",
+            "larch08",
+            "larch02"
+          ],
+          "matched": [
+            "larch09",
+            "larch08",
+            "larch04"
+          ],
+          "all": [
+            "larch09",
+            "larch08",
+            "larch04",
+            "larch11",
+            "larch02",
+            "larch05",
+            "larch10",
+            "larch12",
+            "larch07",
+            "larch03",
+            "larch06",
+            "larch01"
+          ]
+        }
+      },
+      {
+        "id": "larchR02",
+        "station": "larch",
+        "expected": [
+          "larch09"
+        ],
+        "choices": {
+          "hybrid": [
+            "larch09",
+            "larch08"
+          ],
+          "local": [
+            "larch02",
+            "larch09"
+          ],
+          "third": [
+            "larch09",
+            "larch08",
+            "larch12"
+          ],
+          "combined": [
+            "larch09",
+            "larch08",
+            "larch02"
+          ],
+          "matched": [
+            "larch09",
+            "larch08",
+            "larch12"
+          ],
+          "all": [
+            "larch09",
+            "larch08",
+            "larch12",
+            "larch06",
+            "larch03",
+            "larch01",
+            "larch10",
+            "larch02",
+            "larch07",
+            "larch04",
+            "larch05",
+            "larch11"
+          ]
+        }
+      },
+      {
+        "id": "larchR03",
+        "station": "larch",
+        "expected": [],
+        "choices": {
+          "hybrid": [
+            "larch11",
+            "larch06"
+          ],
+          "local": [
+            "larch11",
+            "larch12"
+          ],
+          "third": [
+            "larch11",
+            "larch06",
+            "larch12"
+          ],
+          "combined": [
+            "larch11",
+            "larch06",
+            "larch12"
+          ],
+          "matched": [
+            "larch11",
+            "larch06",
+            "larch12"
+          ],
+          "all": [
+            "larch11",
+            "larch06",
+            "larch12",
+            "larch02",
+            "larch01",
+            "larch04",
+            "larch10",
+            "larch03",
+            "larch09",
+            "larch07",
+            "larch05",
+            "larch08"
+          ]
+        }
+      },
+      {
+        "id": "larchR04",
+        "station": "larch",
+        "expected": [
+          "larch06",
+          "larch07"
+        ],
+        "choices": {
+          "hybrid": [
+            "larch07",
+            "larch06"
+          ],
+          "local": [
+            "larch07",
+            "larch06"
+          ],
+          "third": [
+            "larch07",
+            "larch06",
+            "larch11"
+          ],
+          "combined": [
+            "larch07",
+            "larch06"
+          ],
+          "matched": [
+            "larch07",
+            "larch06"
+          ],
+          "all": [
+            "larch07",
+            "larch06",
+            "larch11",
+            "larch05",
+            "larch03",
+            "larch04",
+            "larch02",
+            "larch09",
+            "larch08",
+            "larch01",
+            "larch12",
+            "larch10"
+          ]
+        }
+      },
+      {
+        "id": "larchR05",
+        "station": "larch",
+        "expected": [
+          "larch01"
+        ],
+        "choices": {
+          "hybrid": [
+            "larch01",
+            "larch02"
+          ],
+          "local": [
+            "larch01",
+            "larch06"
+          ],
+          "third": [
+            "larch01",
+            "larch02",
+            "larch06"
+          ],
+          "combined": [
+            "larch01",
+            "larch02",
+            "larch06"
+          ],
+          "matched": [
+            "larch01",
+            "larch02",
+            "larch06"
+          ],
+          "all": [
+            "larch01",
+            "larch02",
+            "larch06",
+            "larch09",
+            "larch11",
+            "larch12",
+            "larch10",
+            "larch04",
+            "larch05",
+            "larch08",
+            "larch03",
+            "larch07"
+          ]
+        }
+      },
+      {
+        "id": "forgeR01",
+        "station": "forge",
+        "expected": [
+          "forge01",
+          "forge03"
+        ],
+        "choices": {
+          "hybrid": [
+            "forge01",
+            "forge02"
+          ],
+          "local": [
+            "forge01",
+            "forge03"
+          ],
+          "third": [
+            "forge01",
+            "forge02",
+            "forge03"
+          ],
+          "combined": [
+            "forge01",
+            "forge02",
+            "forge03"
+          ],
+          "matched": [
+            "forge01",
+            "forge02",
+            "forge03"
+          ],
+          "all": [
+            "forge01",
+            "forge02",
+            "forge03",
+            "forge05",
+            "forge04",
+            "forge12",
+            "forge07",
+            "forge08",
+            "forge06",
+            "forge11",
+            "forge10",
+            "forge09"
+          ]
+        }
+      },
+      {
+        "id": "forgeR02",
+        "station": "forge",
+        "expected": [
+          "forge10"
+        ],
+        "choices": {
+          "hybrid": [
+            "forge10",
+            "forge08"
+          ],
+          "local": [
+            "forge10",
+            "forge09"
+          ],
+          "third": [
+            "forge10",
+            "forge08",
+            "forge09"
+          ],
+          "combined": [
+            "forge10",
+            "forge08",
+            "forge09"
+          ],
+          "matched": [
+            "forge10",
+            "forge08",
+            "forge09"
+          ],
+          "all": [
+            "forge10",
+            "forge08",
+            "forge09",
+            "forge01",
+            "forge06",
+            "forge07",
+            "forge11",
+            "forge12",
+            "forge05",
+            "forge02",
+            "forge04",
+            "forge03"
+          ]
+        }
+      },
+      {
+        "id": "forgeR03",
+        "station": "forge",
+        "expected": [],
+        "choices": {
+          "hybrid": [
+            "forge08",
+            "forge10"
+          ],
+          "local": [
+            "forge08",
+            "forge10"
+          ],
+          "third": [
+            "forge08",
+            "forge10",
+            "forge09"
+          ],
+          "combined": [
+            "forge08",
+            "forge10"
+          ],
+          "matched": [
+            "forge08",
+            "forge10"
+          ],
+          "all": [
+            "forge08",
+            "forge10",
+            "forge09",
+            "forge07",
+            "forge01",
+            "forge04",
+            "forge06",
+            "forge12",
+            "forge02",
+            "forge03",
+            "forge11",
+            "forge05"
+          ]
+        }
+      },
+      {
+        "id": "forgeR04",
+        "station": "forge",
+        "expected": [],
+        "choices": {
+          "hybrid": [
+            "forge03",
+            "forge11"
+          ],
+          "local": [
+            "forge03",
+            "forge11"
+          ],
+          "third": [
+            "forge03",
+            "forge11",
+            "forge01"
+          ],
+          "combined": [
+            "forge03",
+            "forge11"
+          ],
+          "matched": [
+            "forge03",
+            "forge11"
+          ],
+          "all": [
+            "forge03",
+            "forge11",
+            "forge01",
+            "forge07",
+            "forge05",
+            "forge02",
+            "forge04",
+            "forge06",
+            "forge12",
+            "forge08",
+            "forge09",
+            "forge10"
+          ]
+        }
+      },
+      {
+        "id": "forgeR05",
+        "station": "forge",
+        "expected": [
+          "forge05"
+        ],
+        "choices": {
+          "hybrid": [
+            "forge05",
+            "forge12"
+          ],
+          "local": [
+            "forge05",
+            "forge10"
+          ],
+          "third": [
+            "forge05",
+            "forge12",
+            "forge10"
+          ],
+          "combined": [
+            "forge05",
+            "forge12",
+            "forge10"
+          ],
+          "matched": [
+            "forge05",
+            "forge12",
+            "forge10"
+          ],
+          "all": [
+            "forge05",
+            "forge12",
+            "forge10",
+            "forge06",
+            "forge11",
+            "forge07",
+            "forge03",
+            "forge01",
+            "forge09",
+            "forge08",
+            "forge02",
+            "forge04"
+          ]
+        }
+      },
+      {
+        "id": "marshR01",
+        "station": "marsh",
+        "expected": [
+          "marsh06"
+        ],
+        "choices": {
+          "hybrid": [
+            "marsh06",
+            "marsh11"
+          ],
+          "local": [
+            "marsh06",
+            "marsh04"
+          ],
+          "third": [
+            "marsh06",
+            "marsh11",
+            "marsh05"
+          ],
+          "combined": [
+            "marsh06",
+            "marsh11",
+            "marsh04"
+          ],
+          "matched": [
+            "marsh06",
+            "marsh11",
+            "marsh05"
+          ],
+          "all": [
+            "marsh06",
+            "marsh11",
+            "marsh05",
+            "marsh02",
+            "marsh04",
+            "marsh01",
+            "marsh07",
+            "marsh12",
+            "marsh03",
+            "marsh08",
+            "marsh10",
+            "marsh09"
+          ]
+        }
+      },
+      {
+        "id": "marshR02",
+        "station": "marsh",
+        "expected": [
+          "marsh09",
+          "marsh10"
+        ],
+        "choices": {
+          "hybrid": [
+            "marsh09",
+            "marsh10"
+          ],
+          "local": [
+            "marsh09",
+            "marsh10"
+          ],
+          "third": [
+            "marsh09",
+            "marsh10",
+            "marsh02"
+          ],
+          "combined": [
+            "marsh09",
+            "marsh10"
+          ],
+          "matched": [
+            "marsh09",
+            "marsh10"
+          ],
+          "all": [
+            "marsh09",
+            "marsh10",
+            "marsh02",
+            "marsh11",
+            "marsh01",
+            "marsh04",
+            "marsh06",
+            "marsh03",
+            "marsh07",
+            "marsh08",
+            "marsh05",
+            "marsh12"
+          ]
+        }
+      },
+      {
+        "id": "marshR03",
+        "station": "marsh",
+        "expected": [],
+        "choices": {
+          "hybrid": [
+            "marsh07",
+            "marsh11"
+          ],
+          "local": [
+            "marsh07",
+            "marsh11"
+          ],
+          "third": [
+            "marsh07",
+            "marsh11",
+            "marsh06"
+          ],
+          "combined": [
+            "marsh07",
+            "marsh11"
+          ],
+          "matched": [
+            "marsh07",
+            "marsh11"
+          ],
+          "all": [
+            "marsh07",
+            "marsh11",
+            "marsh06",
+            "marsh08",
+            "marsh10",
+            "marsh01",
+            "marsh03",
+            "marsh12",
+            "marsh05",
+            "marsh09",
+            "marsh02",
+            "marsh04"
+          ]
+        }
+      },
+      {
+        "id": "marshR04",
+        "station": "marsh",
+        "expected": [],
+        "choices": {
+          "hybrid": [
+            "marsh04",
+            "marsh10"
+          ],
+          "local": [
+            "marsh04",
+            "marsh10"
+          ],
+          "third": [
+            "marsh04",
+            "marsh10",
+            "marsh01"
+          ],
+          "combined": [
+            "marsh04",
+            "marsh10"
+          ],
+          "matched": [
+            "marsh04",
+            "marsh10"
+          ],
+          "all": [
+            "marsh04",
+            "marsh10",
+            "marsh01",
+            "marsh09",
+            "marsh08",
+            "marsh03",
+            "marsh02",
+            "marsh05",
+            "marsh12",
+            "marsh06",
+            "marsh11",
+            "marsh07"
+          ]
+        }
+      },
+      {
+        "id": "marshR05",
+        "station": "marsh",
+        "expected": [
+          "marsh03"
+        ],
+        "choices": {
+          "hybrid": [
+            "marsh03",
+            "marsh05"
+          ],
+          "local": [
+            "marsh03",
+            "marsh05"
+          ],
+          "third": [
+            "marsh03",
+            "marsh05",
+            "marsh01"
+          ],
+          "combined": [
+            "marsh03",
+            "marsh05"
+          ],
+          "matched": [
+            "marsh03",
+            "marsh05"
+          ],
+          "all": [
+            "marsh03",
+            "marsh05",
+            "marsh01",
+            "marsh07",
+            "marsh11",
+            "marsh10",
+            "marsh08",
+            "marsh02",
+            "marsh04",
+            "marsh06",
+            "marsh09",
+            "marsh12"
+          ]
+        }
+      },
+      {
+        "id": "glenR01",
+        "station": "glen",
+        "expected": [],
+        "choices": {
+          "hybrid": [
+            "glen11",
+            "glen10"
+          ],
+          "local": [
+            "glen11",
+            "glen10"
+          ],
+          "third": [
+            "glen11",
+            "glen10",
+            "glen03"
+          ],
+          "combined": [
+            "glen11",
+            "glen10"
+          ],
+          "matched": [
+            "glen11",
+            "glen10"
+          ],
+          "all": [
+            "glen11",
+            "glen10",
+            "glen03",
+            "glen06",
+            "glen02",
+            "glen01",
+            "glen08",
+            "glen07",
+            "glen04",
+            "glen12",
+            "glen09",
+            "glen05"
+          ]
+        }
+      },
+      {
+        "id": "glenR02",
+        "station": "glen",
+        "expected": [],
+        "choices": {
+          "hybrid": [
+            "glen12",
+            "glen05"
+          ],
+          "local": [
+            "glen12",
+            "glen02"
+          ],
+          "third": [
+            "glen12",
+            "glen05",
+            "glen04"
+          ],
+          "combined": [
+            "glen12",
+            "glen05",
+            "glen02"
+          ],
+          "matched": [
+            "glen12",
+            "glen05",
+            "glen04"
+          ],
+          "all": [
+            "glen12",
+            "glen05",
+            "glen04",
+            "glen07",
+            "glen10",
+            "glen02",
+            "glen11",
+            "glen03",
+            "glen06",
+            "glen01",
+            "glen08",
+            "glen09"
+          ]
+        }
+      },
+      {
+        "id": "glenR03",
+        "station": "glen",
+        "expected": [
+          "glen09"
+        ],
+        "choices": {
+          "hybrid": [
+            "glen09",
+            "glen03"
+          ],
+          "local": [
+            "glen09",
+            "glen04"
+          ],
+          "third": [
+            "glen09",
+            "glen03",
+            "glen08"
+          ],
+          "combined": [
+            "glen09",
+            "glen03",
+            "glen04"
+          ],
+          "matched": [
+            "glen09",
+            "glen03",
+            "glen08"
+          ],
+          "all": [
+            "glen09",
+            "glen03",
+            "glen08",
+            "glen04",
+            "glen11",
+            "glen02",
+            "glen10",
+            "glen12",
+            "glen01",
+            "glen06",
+            "glen07",
+            "glen05"
+          ]
+        }
+      },
+      {
+        "id": "glenR04",
+        "station": "glen",
+        "expected": [
+          "glen10",
+          "glen11"
+        ],
+        "choices": {
+          "hybrid": [
+            "glen10",
+            "glen11"
+          ],
+          "local": [
+            "glen03",
+            "glen11"
+          ],
+          "third": [
+            "glen10",
+            "glen11",
+            "glen02"
+          ],
+          "combined": [
+            "glen10",
+            "glen11",
+            "glen03"
+          ],
+          "matched": [
+            "glen10",
+            "glen11",
+            "glen02"
+          ],
+          "all": [
+            "glen10",
+            "glen11",
+            "glen02",
+            "glen03",
+            "glen04",
+            "glen06",
+            "glen07",
+            "glen09",
+            "glen01",
+            "glen05",
+            "glen08",
+            "glen12"
+          ]
+        }
+      },
+      {
+        "id": "glenR05",
+        "station": "glen",
+        "expected": [
+          "glen07"
+        ],
+        "choices": {
+          "hybrid": [
+            "glen07",
+            "glen06"
+          ],
+          "local": [
+            "glen07",
+            "glen05"
+          ],
+          "third": [
+            "glen07",
+            "glen06",
+            "glen11"
+          ],
+          "combined": [
+            "glen07",
+            "glen06",
+            "glen05"
+          ],
+          "matched": [
+            "glen07",
+            "glen06",
+            "glen11"
+          ],
+          "all": [
+            "glen07",
+            "glen06",
+            "glen11",
+            "glen10",
+            "glen01",
+            "glen02",
+            "glen05",
+            "glen08",
+            "glen04",
+            "glen09",
+            "glen03",
+            "glen12"
+          ]
+        }
+      },
+      {
+        "id": "summitR01",
+        "station": "summit",
+        "expected": [
+          "summit12"
+        ],
+        "choices": {
+          "hybrid": [
+            "summit12",
+            "summit11"
+          ],
+          "local": [
+            "summit12",
+            "summit11"
+          ],
+          "third": [
+            "summit12",
+            "summit11",
+            "summit09"
+          ],
+          "combined": [
+            "summit12",
+            "summit11"
+          ],
+          "matched": [
+            "summit12",
+            "summit11"
+          ],
+          "all": [
+            "summit12",
+            "summit11",
+            "summit09",
+            "summit01",
+            "summit06",
+            "summit02",
+            "summit10",
+            "summit03",
+            "summit08",
+            "summit05",
+            "summit04",
+            "summit07"
+          ]
+        }
+      },
+      {
+        "id": "summitR02",
+        "station": "summit",
+        "expected": [],
+        "choices": {
+          "hybrid": [
+            "summit09",
+            "summit10"
+          ],
+          "local": [
+            "summit09",
+            "summit10"
+          ],
+          "third": [
+            "summit09",
+            "summit10",
+            "summit12"
+          ],
+          "combined": [
+            "summit09",
+            "summit10"
+          ],
+          "matched": [
+            "summit09",
+            "summit10"
+          ],
+          "all": [
+            "summit09",
+            "summit10",
+            "summit12",
+            "summit01",
+            "summit11",
+            "summit06",
+            "summit08",
+            "summit02",
+            "summit03",
+            "summit07",
+            "summit05",
+            "summit04"
+          ]
+        }
+      },
+      {
+        "id": "summitR03",
+        "station": "summit",
+        "expected": [
+          "summit07",
+          "summit08"
+        ],
+        "choices": {
+          "hybrid": [
+            "summit08",
+            "summit07"
+          ],
+          "local": [
+            "summit08",
+            "summit07"
+          ],
+          "third": [
+            "summit08",
+            "summit07",
+            "summit12"
+          ],
+          "combined": [
+            "summit08",
+            "summit07"
+          ],
+          "matched": [
+            "summit08",
+            "summit07"
+          ],
+          "all": [
+            "summit08",
+            "summit07",
+            "summit12",
+            "summit06",
+            "summit05",
+            "summit01",
+            "summit11",
+            "summit04",
+            "summit09",
+            "summit02",
+            "summit10",
+            "summit03"
+          ]
+        }
+      },
+      {
+        "id": "summitR04",
+        "station": "summit",
+        "expected": [
+          "summit06"
+        ],
+        "choices": {
+          "hybrid": [
+            "summit06",
+            "summit05"
+          ],
+          "local": [
+            "summit06",
+            "summit05"
+          ],
+          "third": [
+            "summit06",
+            "summit05",
+            "summit04"
+          ],
+          "combined": [
+            "summit06",
+            "summit05"
+          ],
+          "matched": [
+            "summit06",
+            "summit05"
+          ],
+          "all": [
+            "summit06",
+            "summit05",
+            "summit04",
+            "summit03",
+            "summit07",
+            "summit11",
+            "summit12",
+            "summit02",
+            "summit01",
+            "summit10",
+            "summit08",
+            "summit09"
+          ]
+        }
+      },
+      {
+        "id": "summitR05",
+        "station": "summit",
+        "expected": [],
+        "choices": {
+          "hybrid": [
+            "summit11",
+            "summit06"
+          ],
+          "local": [
+            "summit06",
+            "summit11"
+          ],
+          "third": [
+            "summit11",
+            "summit06",
+            "summit12"
+          ],
+          "combined": [
+            "summit11",
+            "summit06"
+          ],
+          "matched": [
+            "summit11",
+            "summit06"
+          ],
+          "all": [
+            "summit11",
+            "summit06",
+            "summit12",
+            "summit04",
+            "summit09",
+            "summit05",
+            "summit01",
+            "summit08",
+            "summit07",
+            "summit03",
+            "summit02",
+            "summit10"
+          ]
+        }
+      },
+      {
+        "id": "pierR01",
+        "station": "pier",
+        "expected": [],
+        "choices": {
+          "hybrid": [
+            "pier12",
+            "pier11"
+          ],
+          "local": [
+            "pier12",
+            "pier11"
+          ],
+          "third": [
+            "pier12",
+            "pier11",
+            "pier10"
+          ],
+          "combined": [
+            "pier12",
+            "pier11"
+          ],
+          "matched": [
+            "pier12",
+            "pier11"
+          ],
+          "all": [
+            "pier12",
+            "pier11",
+            "pier10",
+            "pier06",
+            "pier01",
+            "pier03",
+            "pier09",
+            "pier05",
+            "pier08",
+            "pier02",
+            "pier04",
+            "pier07"
+          ]
+        }
+      },
+      {
+        "id": "pierR02",
+        "station": "pier",
+        "expected": [
+          "pier07",
+          "pier08"
+        ],
+        "choices": {
+          "hybrid": [
+            "pier07",
+            "pier08"
+          ],
+          "local": [
+            "pier08",
+            "pier07"
+          ],
+          "third": [
+            "pier07",
+            "pier08",
+            "pier10"
+          ],
+          "combined": [
+            "pier07",
+            "pier08"
+          ],
+          "matched": [
+            "pier07",
+            "pier08"
+          ],
+          "all": [
+            "pier07",
+            "pier08",
+            "pier10",
+            "pier11",
+            "pier01",
+            "pier04",
+            "pier02",
+            "pier06",
+            "pier03",
+            "pier09",
+            "pier05",
+            "pier12"
+          ]
+        }
+      },
+      {
+        "id": "pierR03",
+        "station": "pier",
+        "expected": [
+          "pier09"
+        ],
+        "choices": {
+          "hybrid": [
+            "pier09",
+            "pier06"
+          ],
+          "local": [
+            "pier09",
+            "pier12"
+          ],
+          "third": [
+            "pier09",
+            "pier06",
+            "pier07"
+          ],
+          "combined": [
+            "pier09",
+            "pier06",
+            "pier12"
+          ],
+          "matched": [
+            "pier09",
+            "pier06",
+            "pier07"
+          ],
+          "all": [
+            "pier09",
+            "pier06",
+            "pier07",
+            "pier12",
+            "pier02",
+            "pier03",
+            "pier01",
+            "pier05",
+            "pier11",
+            "pier08",
+            "pier10",
+            "pier04"
+          ]
+        }
+      },
+      {
+        "id": "pierR04",
+        "station": "pier",
+        "expected": [
+          "pier11"
+        ],
+        "choices": {
+          "hybrid": [
+            "pier11",
+            "pier10"
+          ],
+          "local": [
+            "pier11",
+            "pier02"
+          ],
+          "third": [
+            "pier11",
+            "pier10",
+            "pier02"
+          ],
+          "combined": [
+            "pier11",
+            "pier10",
+            "pier02"
+          ],
+          "matched": [
+            "pier11",
+            "pier10",
+            "pier02"
+          ],
+          "all": [
+            "pier11",
+            "pier10",
+            "pier02",
+            "pier06",
+            "pier08",
+            "pier03",
+            "pier09",
+            "pier12",
+            "pier01",
+            "pier07",
+            "pier05",
+            "pier04"
+          ]
+        }
+      },
+      {
+        "id": "pierR05",
+        "station": "pier",
+        "expected": [],
+        "choices": {
+          "hybrid": [
+            "pier06",
+            "pier02"
+          ],
+          "local": [
+            "pier06",
+            "pier12"
+          ],
+          "third": [
+            "pier06",
+            "pier02",
+            "pier01"
+          ],
+          "combined": [
+            "pier06",
+            "pier02",
+            "pier12"
+          ],
+          "matched": [
+            "pier06",
+            "pier02",
+            "pier01"
+          ],
+          "all": [
+            "pier06",
+            "pier02",
+            "pier01",
+            "pier09",
+            "pier12",
+            "pier05",
+            "pier10",
+            "pier11",
+            "pier07",
+            "pier08",
+            "pier04",
+            "pier03"
+          ]
+        }
+      },
+      {
+        "id": "canalR01",
+        "station": "canal",
+        "expected": [
+          "canal12"
+        ],
+        "choices": {
+          "hybrid": [
+            "canal12",
+            "canal11"
+          ],
+          "local": [
+            "canal12",
+            "canal11"
+          ],
+          "third": [
+            "canal12",
+            "canal11",
+            "canal10"
+          ],
+          "combined": [
+            "canal12",
+            "canal11"
+          ],
+          "matched": [
+            "canal12",
+            "canal11"
+          ],
+          "all": [
+            "canal12",
+            "canal11",
+            "canal10",
+            "canal09",
+            "canal01",
+            "canal06",
+            "canal08",
+            "canal04",
+            "canal02",
+            "canal03",
+            "canal05",
+            "canal07"
+          ]
+        }
+      },
+      {
+        "id": "canalR02",
+        "station": "canal",
+        "expected": [
+          "canal07"
+        ],
+        "choices": {
+          "hybrid": [
+            "canal07",
+            "canal08"
+          ],
+          "local": [
+            "canal08",
+            "canal07"
+          ],
+          "third": [
+            "canal07",
+            "canal08",
+            "canal04"
+          ],
+          "combined": [
+            "canal07",
+            "canal08"
+          ],
+          "matched": [
+            "canal07",
+            "canal08"
+          ],
+          "all": [
+            "canal07",
+            "canal08",
+            "canal04",
+            "canal12",
+            "canal01",
+            "canal06",
+            "canal11",
+            "canal09",
+            "canal10",
+            "canal03",
+            "canal02",
+            "canal05"
+          ]
+        }
+      },
+      {
+        "id": "canalR03",
+        "station": "canal",
+        "expected": [],
+        "choices": {
+          "hybrid": [
+            "canal08",
+            "canal07"
+          ],
+          "local": [
+            "canal01",
+            "canal08"
+          ],
+          "third": [
+            "canal08",
+            "canal07",
+            "canal01"
+          ],
+          "combined": [
+            "canal08",
+            "canal07",
+            "canal01"
+          ],
+          "matched": [
+            "canal08",
+            "canal07",
+            "canal01"
+          ],
+          "all": [
+            "canal08",
+            "canal07",
+            "canal01",
+            "canal04",
+            "canal12",
+            "canal06",
+            "canal11",
+            "canal03",
+            "canal05",
+            "canal10",
+            "canal02",
+            "canal09"
+          ]
+        }
+      },
+      {
+        "id": "canalR04",
+        "station": "canal",
+        "expected": [],
+        "choices": {
+          "hybrid": [
+            "canal01",
+            "canal02"
+          ],
+          "local": [
+            "canal01",
+            "canal02"
+          ],
+          "third": [
+            "canal01",
+            "canal02",
+            "canal08"
+          ],
+          "combined": [
+            "canal01",
+            "canal02"
+          ],
+          "matched": [
+            "canal01",
+            "canal02"
+          ],
+          "all": [
+            "canal01",
+            "canal02",
+            "canal08",
+            "canal11",
+            "canal03",
+            "canal04",
+            "canal09",
+            "canal10",
+            "canal07",
+            "canal12",
+            "canal05",
+            "canal06"
+          ]
+        }
+      },
+      {
+        "id": "canalR05",
+        "station": "canal",
+        "expected": [
+          "canal09",
+          "canal10"
+        ],
+        "choices": {
+          "hybrid": [
+            "canal10",
+            "canal11"
+          ],
+          "local": [
+            "canal11",
+            "canal09"
+          ],
+          "third": [
+            "canal10",
+            "canal11",
+            "canal09"
+          ],
+          "combined": [
+            "canal10",
+            "canal11",
+            "canal09"
+          ],
+          "matched": [
+            "canal10",
+            "canal11",
+            "canal09"
+          ],
+          "all": [
+            "canal10",
+            "canal11",
+            "canal09",
+            "canal08",
+            "canal06",
+            "canal04",
+            "canal12",
+            "canal05",
+            "canal02",
+            "canal03",
+            "canal07",
+            "canal01"
+          ]
+        }
+      },
+      {
+        "id": "orchardR01",
+        "station": "orchard",
+        "expected": [
+          "orchard08",
+          "orchard09"
+        ],
+        "choices": {
+          "hybrid": [
+            "orchard09",
+            "orchard08"
+          ],
+          "local": [
+            "orchard09",
+            "orchard10"
+          ],
+          "third": [
+            "orchard09",
+            "orchard08",
+            "orchard10"
+          ],
+          "combined": [
+            "orchard09",
+            "orchard08",
+            "orchard10"
+          ],
+          "matched": [
+            "orchard09",
+            "orchard08",
+            "orchard10"
+          ],
+          "all": [
+            "orchard09",
+            "orchard08",
+            "orchard10",
+            "orchard11",
+            "orchard07",
+            "orchard06",
+            "orchard04",
+            "orchard05",
+            "orchard01",
+            "orchard12",
+            "orchard02",
+            "orchard03"
+          ]
+        }
+      },
+      {
+        "id": "orchardR02",
+        "station": "orchard",
+        "expected": [],
+        "choices": {
+          "hybrid": [
+            "orchard09",
+            "orchard12"
+          ],
+          "local": [
+            "orchard09",
+            "orchard04"
+          ],
+          "third": [
+            "orchard09",
+            "orchard12",
+            "orchard05"
+          ],
+          "combined": [
+            "orchard09",
+            "orchard12",
+            "orchard04"
+          ],
+          "matched": [
+            "orchard09",
+            "orchard12",
+            "orchard05"
+          ],
+          "all": [
+            "orchard09",
+            "orchard12",
+            "orchard05",
+            "orchard01",
+            "orchard04",
+            "orchard10",
+            "orchard06",
+            "orchard02",
+            "orchard08",
+            "orchard07",
+            "orchard03",
+            "orchard11"
+          ]
+        }
+      },
+      {
+        "id": "orchardR03",
+        "station": "orchard",
+        "expected": [
+          "orchard11"
+        ],
+        "choices": {
+          "hybrid": [
+            "orchard10",
+            "orchard11"
+          ],
+          "local": [
+            "orchard10",
+            "orchard11"
+          ],
+          "third": [
+            "orchard10",
+            "orchard11",
+            "orchard02"
+          ],
+          "combined": [
+            "orchard10",
+            "orchard11"
+          ],
+          "matched": [
+            "orchard10",
+            "orchard11"
+          ],
+          "all": [
+            "orchard10",
+            "orchard11",
+            "orchard02",
+            "orchard06",
+            "orchard08",
+            "orchard01",
+            "orchard07",
+            "orchard03",
+            "orchard12",
+            "orchard05",
+            "orchard04",
+            "orchard09"
+          ]
+        }
+      },
+      {
+        "id": "orchardR04",
+        "station": "orchard",
+        "expected": [],
+        "choices": {
+          "hybrid": [
+            "orchard10",
+            "orchard11"
+          ],
+          "local": [
+            "orchard10",
+            "orchard11"
+          ],
+          "third": [
+            "orchard10",
+            "orchard11",
+            "orchard08"
+          ],
+          "combined": [
+            "orchard10",
+            "orchard11"
+          ],
+          "matched": [
+            "orchard10",
+            "orchard11"
+          ],
+          "all": [
+            "orchard10",
+            "orchard11",
+            "orchard08",
+            "orchard09",
+            "orchard03",
+            "orchard04",
+            "orchard05",
+            "orchard06",
+            "orchard07",
+            "orchard02",
+            "orchard01",
+            "orchard12"
+          ]
+        }
+      },
+      {
+        "id": "orchardR05",
+        "station": "orchard",
+        "expected": [
+          "orchard04"
+        ],
+        "choices": {
+          "hybrid": [
+            "orchard04",
+            "orchard05"
+          ],
+          "local": [
+            "orchard04",
+            "orchard08"
+          ],
+          "third": [
+            "orchard04",
+            "orchard05",
+            "orchard07"
+          ],
+          "combined": [
+            "orchard04",
+            "orchard05",
+            "orchard08"
+          ],
+          "matched": [
+            "orchard04",
+            "orchard05",
+            "orchard07"
+          ],
+          "all": [
+            "orchard04",
+            "orchard05",
+            "orchard07",
+            "orchard01",
+            "orchard03",
+            "orchard06",
+            "orchard09",
+            "orchard08",
+            "orchard02",
+            "orchard11",
+            "orchard10",
+            "orchard12"
+          ]
+        }
+      }
+    ]
+  }
+}
