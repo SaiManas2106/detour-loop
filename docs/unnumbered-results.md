@@ -2,7 +2,7 @@
 
 An [AMT metro notice in Genoa](https://www.amt.genova.it/amt/metropolitana-interventi-ascensori-stazione-di-dinegro-2/) described one lift outage at Dinegro in April 2021. Toward Brin, passengers were directed to 4 then 2. Toward Brignole, the sequence was 4 then 3. The notice limited who could use 2 and 3 and required assistance from staff. A draft can list 2, 3 and 4 and still omit every one of those distinctions.
 
-**Try it in Test notices → Inspect one notice with the local AI → Two directions, staff required.** In this invented example, the two directions share lift 8 and diverge to 15 and 16. The editor sees each sequence and can open the original restrictions. In the local server, enter `8,15,16` in the draft ID field. Even a matching set triggers a hold. The checker cannot determine whether a prose draft conveys the right eligibility or route. An editor verifies that against the source.
+**Try it in Test notices → Inspect one notice with the local AI → Two directions, staff required.** In this invented example, the two directions share lift 8 and diverge to 15 and 16. The editor sees each sequence and can open the original restrictions. In the local server, enter `8,15,16` in the draft ID field. Even a matching set triggers a hold. The [follow-up](purpose-results.md) compares explicitly labeled lift sequences in Italian. An editor verifies eligibility, route safety and other wording against the source.
 
 ## A new operator exposed a complete miss
 

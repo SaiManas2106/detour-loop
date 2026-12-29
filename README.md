@@ -14,15 +14,17 @@ Run `python -B tools/replay.py` with Python 3.11+ and open `artifacts/Detour-Loo
 
 1. **Review desk.** Open the two Maverick sources at 05:05. Hold two specific instructions, check an ambiguous third line and leave the fare information alone. Advance to 08:00 and then 10:15. An estimate expiring proves nothing about service. Only the later update supplies shuttle wording.
 2. **Impact.** Switch from **Revised shortlist** to **Original top two**. See the overlooked courtyard sentence. Change the station to Assembly or count only explicit directions and watch the results change.
-3. **Test notices.** Change “use” to “do not use” to break a loop. Open **Inspect one notice with the local AI** for fifteen saved examples. Run `python app.py` locally to check fresh text on your computer.
+3. **Test notices.** Change “use” to “do not use” to break a loop. Open **Inspect one notice with the local AI** for sixteen saved examples. Run `python app.py` locally to check fresh text on your computer.
 
 ![Two archived directions pointing back to each other, with two draft holds and a separate wording check](docs/review-desk.png)
 
 ## When every number matches and the draft still needs review
 
-In **Test notices → Inspect one notice with the local AI**, choose **Two directions, staff required**. The first lift is shared. The next lift depends on where the passenger is going. A flat list loses that distinction and the assistance requirement. The editor sees both sequences and a link to the original conditions.
+In **Test notices → Inspect one notice with the local AI**, choose **Two directions, staff required**. Compare **Swapped destinations**, **Missing assistance note** and **Corrected draft**. Lifts 8, 15 and 16 appear in all three. Check which second lift belongs to each destination and whether the draft keeps the instruction to ask for help. The editor makes the final decision.
 
-[Four Genoa notices](docs/unnumbered-results.md) exposed 12 missed recommendations on the first attempt at a new metro operator. The repair recovered all 12 on the same articles and held both restricted cases even with matching IDs. The 95% independent precision and preserved recall goal remains open. [Check the local reader](access_reader.py) with `python -B tools/read_outage.py --model copy` and a notice on standard input.
+On two previously seen Genoa notices, the comparison identified all four simulated changes to lift sequences and flagged none of the four unchanged sequences. The older checker already held all eight drafts. Editors can now see exactly which directions changed. [See the comparison](docs/direction-check.png) · [Review the experiment and two new rail operators](docs/purpose-results.md)
+
+[Four Genoa notices](docs/unnumbered-results.md) exposed 12 missed recommendations on the first attempt at a new metro operator. The repair recovered all 12 on the same articles and held both restricted cases even with matching IDs. The 95% independent precision and preserved recall goal remains open. [Check the local reader](passenger_review.py) with `python -B tools/read_outage.py --model copy` and a notice on standard input.
 
 ## Can you spot the wrong lift?
 
