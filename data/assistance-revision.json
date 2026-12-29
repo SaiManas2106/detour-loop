@@ -1,0 +1,253 @@
+[
+  {
+    "id": "wil-2",
+    "agency": "ChristianaCare",
+    "station": "Wilmington Hospital employee garage",
+    "url": "https://news.christianacare.org/2017/07/project-will-expand-wilmington-hospital-employee-parking-garage/",
+    "section": "availability",
+    "family": "single-day",
+    "expected": [
+      "2"
+    ],
+    "affected": [
+      "1"
+    ],
+    "group": "availability",
+    "src": "direct",
+    "sha256": "cdc139be3512c32ab548e54d4dfbe05b1fc2f6ddb41a7c1baf25a9f7240ff798",
+    "normalized": "42007614b9a921182787782985704d1bdf089ebc8d185ab688c954624f541e7f",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "cal-3",
+    "agency": "Westmount Place Calgary",
+    "station": "Freight policy",
+    "url": "https://www.westmountplacecalgary.org/category/policiesandprocedures/",
+    "section": "conditional",
+    "family": "freight-fallback",
+    "expected": [
+      "1",
+      "2"
+    ],
+    "affected": [],
+    "group": "conditional",
+    "src": "direct",
+    "sha256": "f1d49469b8975efa6e97c661ca67c6fbcec048069fda0ee57a17e3ce48540bc3",
+    "normalized": "a9a01d33b9027881f7de3fa38a34977c5a447ca7bb9f616800150c004392e756",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "pccu-zh",
+    "agency": "Chinese Culture University",
+    "station": "Daxiao Building",
+    "url": "https://ap2.pccu.edu.tw/post/content?NO=202591811318241&language=",
+    "section": "unnamed",
+    "family": "same-bulletin",
+    "expected": [],
+    "affected": [
+      "3",
+      "4"
+    ],
+    "group": "unnamed",
+    "src": "direct",
+    "sha256": "19273676f32aa6a440089d61a10a5eff04a57b8247e34817f0c5d6ded9dff2c4",
+    "normalized": "6b19dac1b2c2946188cf8b93063b1b8380032f129f98e896730a4a98db6d6e6a",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "pccu-en",
+    "agency": "Chinese Culture University",
+    "station": "Daxiao Building",
+    "url": "https://ap2.pccu.edu.tw/post/content?NO=202591811318241&language=",
+    "section": "unnamed",
+    "family": "same-bulletin",
+    "expected": [],
+    "affected": [
+      "3",
+      "4"
+    ],
+    "group": "unnamed",
+    "src": "direct",
+    "sha256": "8cf7bbc523ad7a7557a2596fe04e5ebadee4d242028798cbba7ffc91ed319276",
+    "normalized": "eb83677892db90864872ae1b1a131bf4068601af7e5042073cec71e82c24ae50",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "vvs-01",
+    "agency": "Verkehrs- und Tarifverbund Stuttgart",
+    "station": "Altbach",
+    "url": "https://www.vvs.de/verbindungen-und-mobilitaet/aktuelle-meldungen/aufzugsstoerungen",
+    "section": "association",
+    "family": "station-list",
+    "expected": [],
+    "affected": [],
+    "group": "association",
+    "src": "direct",
+    "sha256": "e74f852bf402534e5898008d15c2f01e6656f36d7b4677959852d086f08d5f5b",
+    "normalized": "571a82ae7f82da1736ce824ad1f54628d36df64775b6f162a72c65257e8862b3",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "vvs-02",
+    "agency": "Verkehrs- und Tarifverbund Stuttgart",
+    "station": "Degerloch Albstraße",
+    "url": "https://www.vvs.de/verbindungen-und-mobilitaet/aktuelle-meldungen/aufzugsstoerungen",
+    "section": "association",
+    "family": "station-list",
+    "expected": [],
+    "affected": [],
+    "group": "association",
+    "src": "direct",
+    "sha256": "f573bbd1672bedc6a37a93b97eacde85f49fc30f033b2ef04183ef66af1ea9bb",
+    "normalized": "caccec95985ee0365f8268507294af660d9f61f2ecafc7de93bd4f0e92eba0cb",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "vvs-03",
+    "agency": "Verkehrs- und Tarifverbund Stuttgart",
+    "station": "Kornwestheim",
+    "url": "https://www.vvs.de/verbindungen-und-mobilitaet/aktuelle-meldungen/aufzugsstoerungen",
+    "section": "association",
+    "family": "station-list",
+    "expected": [],
+    "affected": [],
+    "group": "association",
+    "src": "direct",
+    "sha256": "2b2eb2a7053a9222aaffc427fc493897cde67505eabdb0ebe35988e0517e10f0",
+    "normalized": "6c0cfb3d99760b0350987134b0943833d1055a04d0420859eb6920b3b5cbfcc5",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "vvs-04",
+    "agency": "Verkehrs- und Tarifverbund Stuttgart",
+    "station": "Merklingen",
+    "url": "https://www.vvs.de/verbindungen-und-mobilitaet/aktuelle-meldungen/aufzugsstoerungen",
+    "section": "association",
+    "family": "station-list",
+    "expected": [],
+    "affected": [],
+    "group": "association",
+    "src": "direct",
+    "sha256": "64a6f78d528153045c70377645d4d8718d10564a10d3587b2db5d743f3a8db72",
+    "normalized": "01f48b1db5028ca3c55fbd534990e5a3bbc15d508689d80f86a53eac0c0e0a22",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "vvs-05",
+    "agency": "Verkehrs- und Tarifverbund Stuttgart",
+    "station": "Schorndorf",
+    "url": "https://www.vvs.de/verbindungen-und-mobilitaet/aktuelle-meldungen/aufzugsstoerungen",
+    "section": "association",
+    "family": "station-list",
+    "expected": [],
+    "affected": [],
+    "group": "association",
+    "src": "direct",
+    "sha256": "fe19d69cada7279822e29a3e4e90d93cc0d7681a5cfb84ba8a9c6df510b2411d",
+    "normalized": "84b1103bae33f2b3bc269a77e3e31ac8dd084a782e1c62781c5ab3904a6ca326",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "vvs-06",
+    "agency": "Verkehrs- und Tarifverbund Stuttgart",
+    "station": "Schorndorf",
+    "url": "https://www.vvs.de/verbindungen-und-mobilitaet/aktuelle-meldungen/aufzugsstoerungen",
+    "section": "association",
+    "family": "station-list",
+    "expected": [],
+    "affected": [],
+    "group": "association",
+    "src": "direct",
+    "sha256": "cd5a436420a5ea4312315a118429ba3e9c545ada80be5d58cff31f57f578bc95",
+    "normalized": "c3fab275d312ff3c13f80c73524b872c91b62e12ac51f0ab5569a46caca297ff",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "vvs-07",
+    "agency": "Verkehrs- und Tarifverbund Stuttgart",
+    "station": "Tübingen Hauptbahnhof",
+    "url": "https://www.vvs.de/verbindungen-und-mobilitaet/aktuelle-meldungen/aufzugsstoerungen",
+    "section": "association",
+    "family": "station-list",
+    "expected": [],
+    "affected": [],
+    "group": "association",
+    "src": "direct",
+    "sha256": "5d8f9dde9bd513e3d3462cfafe895ef002dff79614f18a8febef51818b52e579",
+    "normalized": "3b5d02989295621dd9e26a4021e06aa352ce0755b0232b09594d0498c92c53c2",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "vvs-08",
+    "agency": "Verkehrs- und Tarifverbund Stuttgart",
+    "station": "Weilimdorf Löwen-Markt",
+    "url": "https://www.vvs.de/verbindungen-und-mobilitaet/aktuelle-meldungen/aufzugsstoerungen",
+    "section": "association",
+    "family": "station-list",
+    "expected": [],
+    "affected": [],
+    "group": "association",
+    "src": "direct",
+    "sha256": "4a3a341f6563d61d56ce2c5c93a5c8e84a15a1f52314354d1be7584e6dc4a35d",
+    "normalized": "7ef27805b20b850bbd2c4d1671a619d61688fd9405ef6d14601e083f99676411",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "vvs-09",
+    "agency": "Verkehrs- und Tarifverbund Stuttgart",
+    "station": "Wernau (N)",
+    "url": "https://www.vvs.de/verbindungen-und-mobilitaet/aktuelle-meldungen/aufzugsstoerungen",
+    "section": "association",
+    "family": "station-list",
+    "expected": [],
+    "affected": [],
+    "group": "association",
+    "src": "direct",
+    "sha256": "4e2d4ff77c365c74988355f8245daa6e423766b0f10ccf31c5eb746b16866ea9",
+    "normalized": "58eb2789a89e3b536c474735eb428858d85de87374ea522ffdb6fac379777222",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "vvs-10",
+    "agency": "Verkehrs- und Tarifverbund Stuttgart",
+    "station": "Wernau (N)",
+    "url": "https://www.vvs.de/verbindungen-und-mobilitaet/aktuelle-meldungen/aufzugsstoerungen",
+    "section": "association",
+    "family": "station-list",
+    "expected": [],
+    "affected": [],
+    "group": "association",
+    "src": "direct",
+    "sha256": "348c57b468775b202e9fb819cc7640a33f7848986b9455cb408ea334449bc71a",
+    "normalized": "2c32e00185cf0e30d43e64231a2ecab7159d8f87cdae8f8da02ac3be073ef972",
+    "review": [
+      "outside direct operator outages"
+    ]
+  }
+]
