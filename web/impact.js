@@ -155,6 +155,72 @@ function exitVerdict(c){
    };
    update();
  }
+ function showSchedules(study){
+   const {example,summary,eligible}=study;
+   const [first,live,gone]=example.points;
+   const span=s=>s>=60?Math.floor(s/60)+'m'+(s%60?' '+(s%60)+'s':''):s+'s';
+   const route=live.directions.map(pair=>pair.map(esc).join(' → '));
+   const start=first.next_review.start.join(', ');
+   const before=Object.keys(first.states).find(key=>first.states[key]==='active');
+   const open=()=>{
+      $('#timeHeading').focus({preventScroll:true});
+      $('#scheduleStudy').scrollIntoView({block:'start'});
+   };
+   $('#scheduleStudy').innerHTML=`
+    <div class="upper">${esc(example.station)} · ${day(first.at)} · Boston time</div>
+    <h2 tabindex="-1" id="timeHeading">A loop between two hourly checks</h2>
+    <div class="scheduleGrid">
+     <div class="scheduleStory">
+      <p>One notice was already active. The second was due to start in <b>${live.at-first.at} seconds</b>.</p>
+      <ol>
+       <li><time>${time(first.at)}</time><div><b>Second notice published</b>
+        <p>Lift ${esc(before)} points to ${esc(start)}. Recheck when the second outage starts.</p></div></li>
+       <li><time>${time(live.at)}</time><div><b>Hold both directions</b>
+        <div class="clockRoutes">${route.map(s=>`<strong>${s}</strong>`).join('')}</div>
+        <p>The windows now overlap. No new notice arrived.</p></div></li>
+       <li><time>${time(gone.at)}</time><div><b>Both notices withdrawn</b>
+        <p>The loop lasted ${span(gone.at-live.at)}. The next hourly check at ${time(Math.ceil(live.at/3600)*3600).slice(0,5)} would miss it. Verify service separately.</p></div></li>
+      </ol>
+      <div class="mini">MassDOT via MBTA LAMP · ${example.ids.map(id=>'#'+esc(id)).join(' / ')}</div>
+     </div>
+     <div class="scheduleCompare">
+      <h3>How often would a check catch it?</h3>
+      <p>Each filled segment is one historical pair caught. Change the response delay for the final row.</p>
+      <label class="loopSubset"><input type="checkbox" id="loopsOnly"> Only pairs pointing both ways</label>
+      <div class="scheduleChoices">
+       <label>Regular checks<select id="intervalSize">
+       <option value="60">Hourly</option><option value="30">Every 30 min</option>
+       <option value="15">Every 15 min</option><option value="5">Every 5 min</option></select></label>
+       <label>Response delay<select id="responseLag">
+       <option value="0">Immediate</option><option value="1">1 minute</option>
+       <option value="5">5 minutes</option><option value="15">15 minutes</option></select></label>
+      </div>
+      <div id="scheduleResult" aria-live="polite" aria-atomic="true"></div>
+     </div>
+    </div>
+    <details><summary>What the comparison measures</summary>
+    <p>From ${fmt(eligible)} eligible alerts with explicit ends, the number check found ${summary.all.windows} pairs with a cross-reference. The desk agreed on the directions in all ${summary.segment_count} selected segments. Only the first continuous overlap per pair counts. Several pairs share a disruption.</p>
+    <p>Scheduled checks align to the hour. The response delay applies to the last row only. It starts when either notice is published during the overlap or a known start makes the instructions overlap. A check at the end is too late. For two-way pairs both directions must still be present.</p>
+    <p>2019–2026 archive simulation. The result measures opportunities for review. It cannot establish reader response times, missed journeys or how an agency works. Open-ended notices require separate checks.</p></details>`;
+   function compare(){
+      const sample=$('#loopsOnly').checked?summary.reciprocal_at_start:summary.all;
+      const fixed=sample.fixed[$('#intervalSize').value];
+      const lag=Number($('#responseLag').value);
+      const name=$('#intervalSize').selectedOptions[0].textContent;
+      const row=(heading,score)=>`<div class="clockBar"><div><span>${heading}</span>
+       <b>${score.seen} / ${sample.windows}</b></div>
+       <div aria-hidden="true">${'<i></i>'.repeat(score.seen)}${'<i class="gap"></i>'.repeat(score.missed)}</div></div>`;
+      const later=sample.triggered[lag], gap=later.seen-fixed.seen;
+      const result=!gap?'Both schedules caught the same number.':`Checking on events caught ${Math.abs(gap)} ${gap>0?'more':'fewer'} than regular checks.`;
+      const range=fixed.min_seen===fixed.max_seen?fixed.min_seen:`${fixed.min_seen}–${fixed.max_seen}`;
+      $('#scheduleResult').innerHTML=row(name,fixed)+row('On publication only',sample.publication)+
+        row('Publication + scheduled start'+(lag?' · '+lag+'m later':''),later)+
+        `<p><b>${result}</b> Shifting the regular schedule by whole minutes gives ${range} of ${sample.windows}.</p>`;
+   }
+   for(const id of ['#loopsOnly','#intervalSize','#responseLag'])$(id).onchange=compare;
+   $('#timingJump').onclick=open;
+   compare();
+ }
  function show(studies,chosen){
    const {Boston:boston,"New York":ny}=studies.reader_retests;
    const data=studies.impact;
@@ -174,6 +240,7 @@ function exitVerdict(c){
      <div class="upper">Editorial workload · ${data.cases.length} stations</div>
      <h1 id="impactTitle" tabindex="-1">Which lines need a second look?</h1>
      <p>Compare the first review list against the same ${total} sample sentences. Then check exactly what each method missed.</p>
+     <button id="timingJump" class="link">See an 11-minute loop →</button>
      <button id="copyJump" class="link">Try a draft check →</button>
      <button id="watchJump" class="link">Compare Prague reports →</button>
      <button id="exitJump" class="link">Check an omitted exit →</button>
@@ -198,6 +265,7 @@ function exitVerdict(c){
     <ul id="queueLines"></ul>
     <button class="link" id="queueGo">Open this incident →</button>
    </section></div>
+   <section id="scheduleStudy" aria-labelledby="timeHeading"></section>
    <section id="promptProof" aria-labelledby="promptHeading">
     <div class="upper">Boston · Historical review log</div>
     <div class="promptTitle"><h2 id="promptHeading">When does the editor need to reread the text?</h2>
@@ -299,6 +367,7 @@ function exitVerdict(c){
    ${count?`<p>In six paired runs, median engine time went from ${elapsed(run.full_ms)} s to ${elapsed(run.cached_ms)} s on one laptop. Only text parsing was reused. The time windows and conflicts were always checked again. This excludes loading the archive, human work and network activity.</p>`:''}
    <p>Data provided by MassDOT. No claim of agency adoption, accessible routes, passenger impact or financial savings. Reproduce in the repository with <code>python -B tools/impact.py</code> and <code>python -B tools/workload.py</code> for the recorded totals.</p>
    </details></section>`;
+   showSchedules(studies.schedules);
    function showPrompts(){
      const skip=$('#skipWithdrawals').checked;
      $('#promptReport').innerHTML=Object.entries(studies.attention).map(([year,r])=>{
@@ -391,7 +460,8 @@ function exitVerdict(c){
    };
    update();
  }
- async function start(){
+ async function start(event){
+    const timing=event?.currentTarget?.id==='whyTime';
     const selected=station;
     view('impact');
     panel.textContent='Checking the recorded comparisons…';
@@ -400,11 +470,13 @@ function exitVerdict(c){
        const data=studyData || await dataset('research');
        if(panel.hidden)return;
        show(data,selected);
-       $('#impactTitle').focus({preventScroll:true});
+       if(timing)$('#timingJump').click();
+       else $('#impactTitle').focus({preventScroll:true});
     }catch{panel.textContent='The review comparison is unavailable. Check the recorded study files.'}
  }
  $('#impactTab').onclick=start;
  $('#compareQueue').onclick=start;
+ $('#whyTime').onclick=start;
 })();
 (() => {
  const panel=$('#noticeCheck'), dest=$('#noticeDemo');

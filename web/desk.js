@@ -159,6 +159,12 @@ function render(s){
   mode.className='mode off';
  }
  topStory(s);
+ const due=s.next_review;
+ $('#reviewDue').hidden=!due;
+ const when=due && (day(due.at)===day(s.at)?time(due.at):stamp(due.at));
+ const timing=due?[['start','starts'],['end','ends']].filter(([key])=>due[key].length)
+   .map(([key,verb])=>`${due[key].length>1?'Lifts':'Lift'} ${due[key].join(' & ')} · window ${verb}`).join(' / '):'';
+ $('#reviewDue span').textContent=due?`Recheck by ${when} or on a new update. ${timing}.`:'';
  explainUpdate(s);
  draw(s);
  const items=proofCards(s);

@@ -1,4 +1,46 @@
 #compareQueue{margin:0 0 12px}
+#reviewDue{margin:10px 0 0;padding-left:10px;border-left:3px solid #649897;color:#35575b;font-size:13px}
+#reviewDue .link{display:inline;padding:0;font-size:13px}
+#scheduleStudy{background:white;border:1px solid var(--line);border-radius:16px;margin:24px 0;padding:26px 28px;scroll-margin:20px}
+#scheduleStudy h2{font-size:clamp(23px,2.4vw,32px);line-height:1.2;margin:5px 0 16px}
+#scheduleStudy>.upper{color:var(--teal)}
+.scheduleGrid{display:grid;grid-template-columns:1fr 1.06fr;gap:32px;align-items:center}
+.scheduleStory>p{margin-top:0;font-size:16px}
+.scheduleStory ol{padding:0;margin:18px 0 12px;list-style:none}
+.scheduleStory li{display:flex;align-items:baseline;gap:14px}
+.scheduleStory li>div{position:relative;padding:0 0 17px 19px;border-left:2px solid #c7d6d7}
+.scheduleStory li:last-child>div{padding-bottom:0;border-color:transparent}
+.scheduleStory li>div:before{content:"";position:absolute;left:-7px;top:6px;border-radius:50%;width:8px;height:8px;background:#fff;border:2px solid #51767a}
+.scheduleStory li:nth-child(2)>div:before{background:#c64c26;border-color:#c64c26}
+.scheduleStory li p{margin:3px 0 0;color:var(--sub);font-size:14px}
+.scheduleStory time{font:600 14px var(--mono);color:var(--teal)}
+.clockRoutes{display:flex;gap:6px;flex-wrap:wrap;margin:5px 0}
+.clockRoutes strong{font:600 15px var(--mono);padding:4px 10px;border-radius:5px;background:#fff0e9;color:#9e3b1b}
+.scheduleCompare{background:var(--nav);color:white;padding:22px;border-radius:12px}
+.scheduleCompare h3{margin:0;color:white;font-size:19px;line-height:1.25}
+.scheduleCompare p{color:#d7e5ea;font-size:14px;margin:5px 0 8px}
+.loopSubset{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:14px}
+.loopSubset input{width:17px;height:17px;accent-color:#448a86;margin:0}
+.scheduleChoices{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:13px 0}
+.scheduleChoices label{font-size:13px;font-weight:600;color:#d7e5ea;min-width:0}
+.scheduleChoices select{display:block;color:var(--ink);font-size:14px;background:white;padding:6px 8px;border-radius:7px;width:100%;margin-top:5px;min-height:38px;border:0}
+.clockBar{margin-top:11px;font-size:14px}
+.clockBar>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.clockBar b{font:600 14px var(--mono);white-space:nowrap}
+.clockBar>div+div{gap:3px;margin-top:5px}
+.clockBar i{flex:1;height:10px;background:#69ddc5;border-radius:2px}
+.clockBar i.gap{background:#456075}
+#scheduleResult p{margin:15px 0 0;font-size:13px}
+#scheduleResult b{color:white}
+#scheduleStudy details{font-size:14px;color:var(--sub);margin-top:18px}
+#scheduleStudy summary{font-weight:600;color:var(--blue)}
+@media(max-width:850px){.scheduleGrid{grid-template-columns:1fr;gap:21px}}
+@media(max-width:560px){
+ #scheduleStudy{padding:18px 15px}.scheduleStory li{gap:11px}.scheduleStory li>div{padding-left:12px}
+ .scheduleStory time{font-size:13px}.scheduleCompare{padding:16px;margin:0 -6px}.scheduleChoices{gap:8px}
+ .scheduleChoices select{padding:6px;font-size:13px}.clockBar{font-size:13px}
+}
+@media(max-width:370px){.scheduleChoices{grid-template-columns:1fr}.clockRoutes strong{font-size:13px}}
 #promptProof{margin:24px 0;border-radius:16px;background:#102e41;color:#fff;padding:26px 28px}
 #promptProof .upper{color:#91ded2}
 #promptProof h2{color:#fff;margin:6px 0;font-size:clamp(20px,2.1vw,25px);line-height:1.2}
