@@ -226,3 +226,9 @@ After a [development retest](paragraphs.md), we registered 18 more passages and 
 The [frozen revision](instruction-results.md) recovered three additional IDs and flagged five additional conditions on 18 familiar passages. The same test on 22 newly collected passages yielded no improvement. The two new transit outage notices named no alternative lift ID. Later checks separate sign codes and credential requirements. The [54 scripted changes](../tools/scope_stress.py) are regression tests.
 
 The [business exercise](evidence-trial.md) now models reading the rest of the draft. The 23-line advantage over starting with three falls to 12 on 45 fictional questions under selective checking and to zero under full review. Two counterbalanced forms let volunteers check six decisions privately. No human performance claim follows from scripted checks.
+
+### December 29 · Can the backup fail too?
+
+The [free-text comparison](conditions-results.md) caught 13 of 14 conditions in development, up from two. It did not improve the first readings at 10 new publishers. We kept both results and added an [independent review sheet](field-review.md).
+
+[Busan’s operator-labelled plans](busan.md) supported a separate test on 72 reserved station names. The detour field reader matched all 641 category decisions. The strongest simple rule missed two related staff cases. The new simulation shows 84 pairs with source references, two cross-line questions and a [sensitivity check](../data/busan-review.json) for joins that ignore the journey.

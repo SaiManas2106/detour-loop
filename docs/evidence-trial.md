@@ -6,7 +6,7 @@
 
 A bulletin editor can waste time checking unrelated search results or overlook a restriction in a draft. Suppose the editor opens the whole draft whenever a suggestion lacks required evidence or the draft cannot answer the question. Count each newly exposed line once per question. That scenario requires perfect knowledge of when to expand. It estimates reading workload under an explicit assumption. It cannot establish time savings or accuracy by people.
 
-In the offline replay choose **Quick tour → Find the missing step → What if I open the rest?** Switch approaches or select **Double-check every question**. When every draft must be read in full the advantage disappears.
+In the offline replay choose **Quick tour → Find the missing step → What if I open the rest?** The first two results leave 20 of the 45 questions without enough evidence. Two answers are partial and 18 are absent from the draft. The third result completes both partial answers. Switch approaches or select **Double-check every question**. When every draft must be read in full the advantage disappears.
 
 | Questions | Starting list | Initially shown | Extra for missing evidence | Extra for no answer | Total shown | Always read all |
 |---|---|---:|---:|---:|---:|---:|

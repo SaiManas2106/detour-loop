@@ -3,6 +3,8 @@
 Adults (18+) can privately review six historical Boston notices. This exercise is
 for feedback only. It gives no current travel advice.
 
+The [independent source sheet](field-review.md) is for checking multilingual labels before revealing the predictions. It has no answer key.
+
 The [separate private evidence exercise](evidence-trial.md) measures draft review on fictional questions. Keep the forms, consent and results of the two studies separate.
 
 Run `python -B tools/build_volunteer.py` to recreate the single offline page at

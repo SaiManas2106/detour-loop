@@ -2,6 +2,10 @@
 
 An editor sees two separate problems. A draft can mention the wrong lift without giving its number. A search can also retrieve a perfectly unrelated sentence. The useful question is how much text the editor sees **and** what the shortlist misses. [Study plan](impact-plan.md) · [Line-level results](../data/impact.json) · [Original labels](retrieval.md)
 
+## What can I check before two lifts close?
+
+Choose **Quick tour → Test two Busan outages**. [Busan’s 932 contingency records](busan.md) contain 84 reciprocal pairs where each individual plan names the other lift. With both unavailable the editor should hold both instructions. The desk exposes the source rows and flags two pairs with conflicting line labels. Matching by station name and lift number alone would have added four unsupported candidates. These are potential review decisions. The dataset does not measure concurrent failures or harm prevented.
+
 ## How much should I open first?
 
 Choose **Quick tour → Find the missing step**. In the [recorded search comparison](review-depth.md), the first two Forge results leave a passenger in the ticket hall. A third line completes the route. Across 45 fictional questions that extra search depth recovers two complete answers and adds 43 unrelated lines. Combining the top two results from each search cuts 23 of those unrelated lines. Opening the same number per question in Pinecone order produces the same coverage. Earlier questions expose two misses even with three lines. The 18 unanswered follow-up questions stay in the reading count.
