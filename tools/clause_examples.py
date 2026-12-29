@@ -48,8 +48,46 @@ restoration other|Repaired, now available|復旧済|복구 완료|已修復
 """
 
 
-def samples():
-    for line in ROWS.strip().splitlines():
+# Cross equipment roles with several more formats. Do not rely on one
+# exclusive family to teach the model what a worker or a freight lift is.
+EXTRA = """
+headings ride|Which lift to use|乗車用エレベーター|탑승 엘리베이터|搭乘电梯
+headings goods|Loading bay lifts|搬出入エレベーター|물품 반입 엘리베이터|貨運升降機
+headings staff|For contractors|作業員用|관계자 전용|工作人員專用
+headings closed|Unavailable units|運休中の昇降機|운행 중단 대상|停用設備
+headings other|Floor guide|館内案内|안내도|楼层分布
+signs ride|Via lift 50|2号機に乗り換え|7호기 이용|改搭5號電梯
+signs goods|Deliveries via lift 12|貨物の搬出は4号機を使用|화물은 승강기 이용|裝卸請用貨梯
+signs staff|Employees via lift 12|従業員用4号機に乗車|직원 탑승|员工使用
+signs closed|Access closed|休止|사용 불가|暫停開放
+signs other|Do not board|利用禁止|사용 금지|請勿乘坐
+shifts ride|During the night take lift 6|夜間は代替機に乗車|야간 대체 승강기 이용|夜間請搭乘電梯
+shifts goods|Parcels after 6 use lift 12|夜間は搬入口の5号機を使用|야간 물품 반입 시 탑승|晚间运货使用货梯
+shifts staff|At night only staff take this lift|夜間のみ職員が利用|야간에는 직원 전용|夜間僅限員工使用
+shifts closed|Lift offline overnight|夜間運休|야간 운행 정지|夜間停用
+shifts other|Evening inspection complete|点検終了|야간 점검 완료|夜间检修完成
+works ride|Use the alternate lift during maintenance|点検期間中は代替機をご利用ください|공사 기간 중 대체 승강기 이용|检修期间请改用电梯
+works goods|During refit deliveries must use the loading dock|改修中は搬入口を使用願います|공사 중 자재 반입에는 3호기 이용|施工期間請使用貨梯
+works staff|Builders should use the east lift|工事業者は東側をご利用ください|공사 관계자는 동쪽 이용 바랍니다|維修員工請使用東側電梯
+works closed|Lift offline for inspection|点検中は運転停止|점검 중 운행 중지|检修停用
+works other|Repair complete, service resumed|改修完了、運転再開|보수 후 운행 재개|维修后恢复使用
+priority ride|Visitors can take this lift with staff assistance|来場者は職員同伴で乗車|방문객은 직원과 동행하여 이용|訪客須由員工陪同使用
+priority goods|Use this lift only for goods|荷物専用機をお使い下さい|화물 전용 승강기 사용|仅限货运使用
+priority staff|Service elevator reserved for workers|作業員専用機|작업자 전용 엘리베이터|工作人員專用電梯
+priority closed|Service lift out of order|機器故障|승강기 고장|電梯故障
+priority other|Priority for disabled visitors|車イス優先|휠체어 우선|輪椅優先
+dispatch ride|Riders are directed to use the north lift|北側の機器をご利用ください|북쪽 승강기를 이용하십시오|请乘坐北侧电梯
+dispatch goods|Please use the lift for shipping|搬出は左の機器をご利用ください|물품은 좌측 승강기를 이용하세요|貨物請搭乘左邊的電梯
+dispatch staff|Personnel please use the right lift|職員は右の機器にお乗りください|직원은 우측을 이용해 주세요|員工請搭乘右邊的電梯
+dispatch closed|Boarding unavailable|運転停止中|탑승 불가, 운행 중단|暫停搭乘
+dispatch other|Avoid using this lift|ご利用は避けてください|탑승하지 마십시오|禁止使用此电梯
+"""
+
+
+def samples(expanded=True):
+    for line in (ROWS + (EXTRA if expanded else "")).splitlines():
+        if not line.strip():
+            continue
         tags, *phrases = line.split("|")
         family, role = tags.split()
         for language, phrase in zip(LANGUAGES, phrases, strict=True):

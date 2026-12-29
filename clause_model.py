@@ -5,7 +5,7 @@ from math import exp
 from pathlib import Path
 import re
 
-WEIGHTS = Path(__file__).with_name("data") / "clause-weights.json"
+WEIGHTS = Path(__file__).with_name("data") / "clause-transfer.json"
 CLASSES = ("other", "ride", "closed", "goods", "staff")
 MIN_SCORE = 0.75
 # Match meanings, never literal equipment, station names, URLs or document IDs.

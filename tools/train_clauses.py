@@ -44,9 +44,13 @@ def folds(rows, dimension):
         yield key, train, test
 
 
-def cross_validate(rows, dimension):
+def cross_validate(rows, dimension, scored=None):
     errors = {}
+    allowed = set(rows if scored is None else scored)
     for key, train, test in folds(rows, dimension):
+        test = [r for r in test if r in allowed]
+        if not test:
+            continue
         w = fit(train)
         wrong = sum(cm.classify(cm.features(text), w) != y for _, _, text, y in test)
         errors[key] = [wrong, len(test)]
@@ -57,7 +61,8 @@ def rebuild():
     rows = list(samples())
     return dict(examples=len(rows), threshold=cm.MIN_SCORE, weights=fit(rows),
                 baseline_errors=sum(simple(cm.features(t)) != y for _, _, t, y in rows),
-                language_errors=cross_validate(rows, 1), family_errors=cross_validate(rows, 0))
+                language_errors=cross_validate(rows, 1), family_errors=cross_validate(rows, 0),
+                original_families=cross_validate(rows, 0, samples(expanded=False)))
 
 
 if __name__ == "__main__":
