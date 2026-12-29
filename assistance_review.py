@@ -288,7 +288,7 @@ def predict_instructions(text, weights, *, choose=audience_role.select):
 
 
 def predict(text, weights, *, choose=audience_role.select):
-    result = predict_instructions(text, weights, choose=choose)
+    result = predict_instructions(instruction_scope.reading_context(text), weights, choose=choose)
     return instruction_scope.verify_context(text, result)
 
 

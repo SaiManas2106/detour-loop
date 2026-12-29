@@ -113,15 +113,32 @@ def apply(text, result):
     return result
 
 
-# Post-study checks. A code in a quoted wayfinding sign can look just like
-# equipment. Retain the quote for review unless it names the lift itself.
+# Post-study checks. Restrict unquoted text to an explicit wayfinding
+# phrase with a printed code. A sign directing someone to a lift is valid.
 SIGN = re.compile(
-    r"""\b(?:signs?|signage|placard|label)\s+(?:(?:for|marked|reading|saying|labelled|labeled)\s+)?"""
-    r"""(?:"(?P<plain>[^"\n]{1,100})"|“(?P<curly>[^”\n]{1,100})”|‘(?P<single>[^’\n]{1,100})’)""", re.I)
-CREDENTIAL = re.compile(
-    r"\(\s*(?:(?:valid|active)\s+)?(?:swipe access|(?:key|access|swipe|security|entry)\s*card|"
-    r"(?:staff |security |access )?(?:pass|badge|fob))(?: access)?\s+(?:is\s+)?"
-    r"(?:required|needed|mandatory)\s*[.!]?\s*\)", re.I)
+    r"""\b(?:signs?|signage|placard|label)[ \t]+(?:(?:for|marked|reading|saying|labelled|labeled)[ \t]+)?"""
+    r"""(?:"(?P<plain>[^"\n]{1,100})"|“(?P<curly>[^”\n]{1,100})”|‘(?P<single>[^’\n]{1,100})’"""
+    r"""|(?:access to|exit to|entrance to)[ \t]+(?P<code>[a-z]{1,4}\d{1,5}(?:[-–][a-z]{1,4}\d{1,5})?)"""
+    r"""(?![\w/–-]))""", re.I)
+TOKEN = (r"(?:(?:valid|active) )?(?:swipe access|(?:key|access|swipe|security|entry)[ \t]*card|"
+         r"(?:staff |security |access )?(?:pass|badge|fob))(?: access)?")
+REQUIRED = rf"{TOKEN}[ \t]+(?:is[ \t]+)?(?:required|needed|mandatory)"
+CREDENTIAL = re.compile(rf"\([ \t]*{REQUIRED}[ \t]*[.!]?[ \t]*\)", re.I)
+FOLLOWING = re.compile(
+    rf"[.!][ \t]+(?:(?:an? )?{REQUIRED} to (?:access|operate|use|ride|board|take) this (?:lift|elevator)"
+    rf"|this (?:lift|elevator) requires (?:an? )?{TOKEN})[ \t]*(?=[.!]|\r?\n|$)", re.I)
+WAIVED = re.compile(
+    rf"[ \t]*{RIDE} #?{cr.UNIT} {FLOOR}[ \t]+"
+    rf"(?P<waiver>\([ \t]*no {REQUIRED}[ \t]*\))[ \t]*[.!]?[ \t]*", re.I)
+
+
+def reading_context(text):
+    """Keep offsets. A standalone waiver negates the credential, never the ride."""
+    hit = WAIVED.fullmatch(text.translate(cr.WIDE))
+    if not hit:
+        return text
+    a, b = hit.span("waiver")
+    return text[:a] + " " * (b - a) + text[b:]
 
 
 def verify_context(text, result):
@@ -136,7 +153,7 @@ def verify_context(text, result):
                 result["model"].remove(key)
                 result.setdefault("review_only", []).append(
                     dict(id=key, reason="sign", span=[a, b], proposal=[a, b], context=list(sign.span())))
-    for match in CREDENTIAL.finditer(value):
+    for match in (*CREDENTIAL.finditer(value), *FOLLOWING.finditer(value)):
         # A nearby credential can govern the destination rather than the
         # equipment. Hold the sentence so the editor can check the distinction.
         start = max(value.rfind(ch, 0, match.start()) for ch in ".!?;\n") + 1
@@ -144,8 +161,12 @@ def verify_context(text, result):
         actions = list(PUBLIC_ACTION.finditer(clause))
         if len(actions) != 1 or len(clause) > 240:
             continue
+        if match.re is FOLLOWING and len(list(cr.NOUN.finditer(clause))) != 1:
+            continue
         pos = start + actions[0].start()
         ids = [k for k in result["model"] if pos <= result["evidence"][k][0] < match.start()]
+        if match.re is FOLLOWING and len(ids) != 1:
+            continue
         if ids and not any(a <= pos and match.end() <= b for a, b in result["condition_spans"]):
             access.guard(result, [pos, match.end()], sorted(ids))
     result["condition_spans"].sort()

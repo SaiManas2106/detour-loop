@@ -1,9 +1,11 @@
 import unittest
 
 import assistance_review as reader
+import instruction_scope
 import notice_demo
 from tools import read_outage
 from tools import access_check
+from tools import scope_stress
 from tools.scope_check import shipped
 
 
@@ -108,3 +110,53 @@ class InstructionScopeTest(unittest.TestCase):
         for note in ("no key card required", "badge not required", "key card optional"):
             self.assertFalse(self.read(f"Take lift 08 ({note}).")["condition_spans"])
         self.assertFalse(self.read("Take lift 08. Parking (badge required).")["condition_spans"])
+
+    def test_explicit_following_requirement_stops_at_other_referents(self):
+        lead = "Take lift 83 to level 2."
+        for rule in ("This lift requires a security pass.", "An access card is needed to board this elevator."):
+            text = lead + " " + rule + " Take lift 09."
+            out = self.read(text)
+            item, = out["qualified"]
+            self.assertEqual(["83"], item["ids"])
+            self.assertIn(rule[:-1], text[slice(*item["span"])])
+            self.assertTrue(reader.compare(out, out["model"])["hold"])
+            comparison = notice_demo.inspect(text, lead + " Take lift 09.")
+            self.assertEqual(["83"], comparison["prose"]["qualifier"]["omitted"])
+        for other in (" A badge is required to use this exit.", " This lift requires no badge.",
+                      "\n\nThis elevator requires a badge.", " This lift requires a badge only after 6.",
+                      " A badge is not needed to ride this lift."):
+            self.assertFalse(self.read(lead + other)["condition_spans"])
+        self.assertFalse(self.read("Take lift 8 or lift 9. This lift requires a badge.")["condition_spans"])
+
+    def test_waiver_does_not_mask_any_other_instruction(self):
+        text = "Use elevator ０５ to level 2 (no access card required)."
+        out = self.read(text)
+        self.assertEqual(["05"], out["model"])
+        self.assertEqual("０５", text[slice(*out["evidence"]["05"])])
+        self.assertFalse(out["condition_spans"])
+        for s in ("Do not " + text, "For staff only. " + text, "Elevator 05 is closed. " + text,
+                  text + " Delivery only.", text.replace("required", "required after hours"),
+                  text.replace("no ", ""), text.replace("level 2", "lift 17")):
+            self.assertEqual(s, instruction_scope.reading_context(s))
+            self.assertEqual(reader.predict_instructions(s, self.weights)["model"], self.read(s)["model"])
+
+    def test_plain_sign_is_distinct_from_a_lift_direction(self):
+        text = "Follow the sign access to D3-M9 where you can take lift 08 to level 3."
+        out = self.read(text)
+        self.assertEqual(["08"], out["model"])
+        self.assertEqual("sign", out["review_only"][0]["reason"])
+        self.assertTrue(reader.compare(out, ["08"])["hold"])
+        for location in ("access to lift D3", "for elevator G7", "access to D3-09", "access to D3/M9"):
+            s = f"Follow the sign {location} where you can use lift 21."
+            self.assertEqual(reader.predict_instructions(s, self.weights)["model"], self.read(s)["model"])
+
+    def test_synthetic_wording_changes_keep_the_printed_lift(self):
+        examples = list(scope_stress.cases())
+        self.assertEqual(54, len({text for _, text, _, _ in examples}))
+        for category, text, key, required in examples:
+            with self.subTest(category=category, text=text):
+                result = self.read(text)
+                self.assertEqual([key], result["model"])
+                self.assertEqual(required, bool(result["condition_spans"]))
+                if required:
+                    self.assertTrue(reader.compare(result, [key])["hold"])
