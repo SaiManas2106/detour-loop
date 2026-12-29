@@ -1,11 +1,20 @@
-# A second test of equipment IDs and passenger actions
+# Cross-agency check and search changes
 
-December 29, 2026 in Sweden. [Starting reader](https://github.com/SaiManas2106/detour-loop/commit/44779c8) · [Earlier limits](priority-results.md) · [Norwegian misses](travel-results.md)
+Freeze the reader and comparator at [d4abe16](https://github.com/SaiManas2106/detour-loop/commit/d4abe166e891faa5602fda4541ce552472737315). No new agency predictions have been run. Boston and New York are already known. Source discovery has identified some potential examples, so record which records were used to design changes. Treat the first score from each previously unused source as the main finding.
 
-## Before changing the reader
+## Reference detection
 
-1. Preserve the last reader, including its optional checks. Use all previous passages for development only. Include new fictional failure cases. Test full-width numbers, leading zeroes, lists, changes of subject, work and reopening language, freight, staff, escalators and competing periods. For Norwegian, test actions before and after the access need, modal language, equipment descriptions, restrictions, booking and unrelated activities.
-2. Keep the candidate local and independent of publisher names, stop names, URLs and labels. Do not retrain on these examples. An optional prompt may be removed only when there is positive evidence of a description. No equipment decision should come from the prompt filter. Verify every previously caught instruction as well as all previous correct closure and replacement IDs. Count every lost positive irrespective of gains.
-3. Freeze the candidate before looking for fresh sources. Seek direct real transit outage notices from unused operators with explicit passenger directions to a printed, numbered substitute. A label, a lift merely in use, a platform number, a location and a work specification are insufficient. Retain true negative controls. Publish source links, eligibility, passage fingerprints and provisional labels before the first score. Check prior issuers, domains, aliases, normalized fingerprints and number-masked wording. Count each template and issuer only once in the main estimate.
-4. Report original transit directions separately from public works, venues, reprints and access guidance. Keep closure warnings, availability, precise passenger IDs and condition checks separate. Do not credit ambiguous rotating assignments as correct routes on the basis of an ID set. Check the effect of dropping one issuer. Empty denominators have no percentage. A small perfect score cannot establish the 95% target.
-5. Seek Norwegian guidance from additional publishers with both action and facility passages. Measure useful holds and optional prompts, unnecessary checks, misses, gains and losses. Report results by sector and retain any failures without tuning on these passages. Keep independent human review separate from project labels, simulated answers and the six-notice pilot.
+- Include original English agency directions and controls, keeping the complete notice when available. Preserve source, scope and label provenance. Remove duplicate wording. Do not copy restricted feed contents into Git. If only a snippet can be used, report that distinction.
+- Only supply notice text and, where provided by the source, the affected lift ID. Compare unique other numbered lifts recommended for any passenger. Exclude outages, location references, unnumbered recommendations, non-lift numbers and directions requiring future restoration. Separate regular wayfinding from outage alternatives. If an agency has only controls it can measure false flags, never recall.
+- Before running each batch, fix its sample and AI-assisted labels. Where volume permits, keep an additional group of locations out of development until the next version is fixed. Include failures, earlier and current predictions, precision, recall and actual denominators. Do not count follow-up corrections on known text as independent. Check source spans, the browser implementation and every existing regression set.
+- Target at least 95% observed precision, no reduction in recall or loss of previously correct links on the same samples. Show uncertainty for small samples. No claim about operational safety or accuracy in a different population.
+
+## Draft retrieval
+
+Retain the original hybrid rankings, including unsupported answers, on both collections of 20 questions. Revise the candidate selection for editor lookup using only query text, draft text and Pinecone results. No question IDs, station-specific overrides or labels. Do not alter the historic hold logic or make search responsible for clearance.
+
+Evaluate on an additional 30 questions written independently from the drafts without access to rankings or filter logic. No tuning on this set before scoring. Run the new questions through the actual private Pinecone connector. Compare the raw first two lines and at most two refined suggestions on identical hits. Report the number of answerable questions with a relevant result, unsupported questions with any result and the exact number of correct, extra and missed lines. Seek fewer unsupported suggestions without losing a successful question or relevant line. These questions are synthetic, separate from transfer to a new agency.
+
+## Voluntary testing
+
+A short public reading exercise measures interpretation and friction separately from the reader evaluation. It shows no software suggestions or reference answers. A response requires a voluntary private message. Do not publish individual replies, handles or response codes. A small convenience sample does not establish operational value.
