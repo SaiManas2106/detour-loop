@@ -76,6 +76,21 @@ class WorkPeriods(unittest.TestCase):
         self.assertFalse(list(work_windows.schedule("エスカレーターNo.09号機更新工事" + end)))
         self.assertFalse(list(work_windows.schedule(subject + "7月11日 エレベーターが使用不可となりません。")))
 
+    def test_follow_up_is_not_a_passenger_operator_estimate(self):
+        labels = check.labels(confirm=True)
+        report = check.audit.read("assistance-revision-results")
+        self.assertTrue(all("outside direct operator outages" in row["review"] for row in labels))
+        self.assertFalse(check.regional.lost(labels, report["before"], report["current"]))
+        measures = check.regional.summarize(labels, report["current"])
+        groups = {k.split("/")[0]: v["all"] for k, v in measures.items()}
+        self.assertEqual(4, len(groups))
+        self.assertEqual(10, groups["association"]["n"])
+        self.assertIsNone(groups["association"]["precision"])
+        self.assertEqual(0, groups["association"]["extra_affected"])
+        self.assertEqual(2, groups["conditional"]["correct"])
+        self.assertEqual(1, groups["availability"]["missed"])
+        self.assertEqual(4, groups["unnamed"]["unflagged"])
+
     def test_document_and_clause_counts_are_separate(self):
         labels = check.labels()
         first, retest = [check.audit.read("assistance-windows-" + k) for k in ("first", "retest")]

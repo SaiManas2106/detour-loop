@@ -10,12 +10,15 @@ sys.path.insert(0, str(ROOT))
 from tools.passage_check import captured, reader, regional, operator_gate, audit
 
 
-def labels():
+def labels(confirm=False):
     prior, _ = audit.audit()
     for name in ("sources", "transfer", "dsb", "regions", "boundaries", "translation",
                  "passages", "confirmation", "entrances"):
         operator_gate.screen_batch(prior, audit.read("assistance-" + name))
     rows = audit.read("assistance-windows")
+    if confirm:
+        operator_gate.screen_batch(prior, rows)
+        rows = audit.read("assistance-revision")
     for item, grade in zip(rows, operator_gate.screen_batch(prior, rows), strict=True):
         if item["review"] != grade["review"] or (item["section"] == "new") != (not grade["review"]):
             raise ValueError("Check prior exposure for " + item["id"])
@@ -75,6 +78,36 @@ def stats(rows, first, current):
           assignments(rows, current["documents"]))
 
 
+def follow_up(folder, rows, predict):
+    readings = []
+    weights = reader.load()
+    for label, (_, text) in zip(rows, captured(folder, "revision29.json", rows), strict=True):
+        record = regional.observe(label, text, predict, weights)
+        data = predict(text, weights)
+        record["conditions"] = data["condition_spans"]
+        if label["section"] == "conditional":
+            record["hold"] = reader.compare(data, label["expected"])["hold"]
+        readings.append(record)
+    return readings
+
+
+def confirmation(folder):
+    rows = labels(confirm=True)
+    report = audit.read("assistance-revision-results")
+    if regional.lost(rows, report["before"], report["current"]):
+        raise ValueError("Check prior correct links and warnings")
+    for name, predict in (("before", reader.predict_before_windows), ("current", reader.predict)):
+        if folder and report[name] != follow_up(folder, rows, predict):
+            raise ValueError("Confirm the source and reading for " + name)
+        for key, group in regional.summarize(rows, report[name]).items():
+            print(name, key, {k: group["all"][k] for k in (
+                "n", "correct", "extra", "missed", "warnings", "unflagged",
+                "extra_affected", "control_warnings")})
+        for item, obs in zip(rows, report[name], strict=True):
+            if item["section"] == "conditional":
+                print(name, item["id"], "marked condition", bool(obs["conditions"]), "hold", obs["hold"])
+
+
 def regression(folder):
     """Private, offline snapshot comparison. No text or participant output."""
     import json
@@ -117,9 +150,16 @@ def regression(folder):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--captures", type=Path)
-    parser.add_argument("--current", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--current", action="store_true")
+    mode.add_argument("--confirmation", action="store_true")
     parser.add_argument("--history", type=Path, help="Compare prior local, private notice snapshots")
     args = parser.parse_args()
+    if args.confirmation:
+        confirmation(args.captures)
+        if args.history:
+            regression(args.history)
+        sys.exit(0)
     rows = labels()
     first = audit.read("assistance-windows-first")
     selected = audit.read("assistance-windows-retest") if args.current else first
