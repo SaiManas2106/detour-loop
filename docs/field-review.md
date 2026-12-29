@@ -1,5 +1,7 @@
 # Independent source check
 
+For the later 40 passages use the [private two-reader form](field-panel.md). This earlier sheet remains separate.
+
 For an adult reviewer reading a language they know well. This is a private review of historical public notices. Please skip anything you cannot assess. Do not rely on these materials for travel. The project does not ask for your name, contact details or travel history.
 
 **Read only the linked source and section.** Do this before seeing any model outputs or reference labels. Where a page is unavailable or has changed, mark the row for verification. Reading a newer page can tell us something about wording but cannot confirm the archived passage. If the facilitator has a matching original, use it for the comparison.

@@ -232,3 +232,7 @@ The [business exercise](evidence-trial.md) now models reading the rest of the dr
 The [free-text comparison](conditions-results.md) caught 13 of 14 conditions in development, up from two. It did not improve the first readings at 10 new publishers. We kept both results and added an [independent review sheet](field-review.md).
 
 [Busan’s operator-labelled plans](busan.md) supported a separate test on 72 reserved station names. The detour field reader matched all 641 category decisions. The strongest simple rule missed two related staff cases. The new simulation shows 84 pairs with source references, two cross-line questions and a [sensitivity check](../data/busan-review.json) for joins that ignore the journey.
+
+The [first multilingual freeze](multilingual-results.md) recovered four missing Korean lift IDs in development and one ID in a new indexed caption. [The next freeze](linked-results.md) recovered three further IDs on one new guide. Access conditions remained the larger gap. The [assistance pass](actions-results.md) recovered six of ten previously missed conditions and just one of six on fresh operator pages. The [publisher sensitivity check](../tools/transfer_summary.py) shows why none of these gains supports a broad performance claim.
+
+The [five-draft exercise](draft-shift.md) turns one of those gaps into an editorial choice. Two extra reviews reveal two deleted instructions. The [private paired form](field-panel.md) separates first readings from later repairs and human disagreement from system errors.

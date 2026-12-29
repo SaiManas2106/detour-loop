@@ -8,14 +8,15 @@ Detour Loop is a personal review agent for that editor. It follows the instructi
 
 [View the desk](docs/review-desk.png) · [Read the 76-second tour](docs/walkthrough.md) · [Compare the shortlist](docs/impact.md) · [Verify the Sprite run](docs/verification.md) · [See the development history](docs/progress.md)
 
-## Try the decision in one minute
+## Try the editorial decisions
 
 Run `python -B tools/replay.py` with Python 3.11+ and open `artifacts/Detour-Loop.html`. The interactive replay runs offline without credentials.
 
 1. **Review desk.** Open both Maverick sources at 05:05. Hold two specific instructions, check an ambiguous third line and leave the fare information alone. Advance to 08:00 and 10:15. Only the later update supplies shuttle wording.
 2. **Quick tour → Test two Busan outages.** Select **Both lifts** and open the planning records. Rows 1 and 3 of a [real Korean contingency table](docs/busan.md) send riders back to each other. Switch one failure off. The remaining instruction needs verification. The failures are simulated.
-3. **Quick tour → Check two starting points.** A fictional bulletin sends tram riders to the car park lift. Try **Remove labels**, **Reorder lines** and **Restore wording**. The numbers stay the same. [See the assignments and the real-world misses](docs/arrival.md).
-4. **Quick tour → Find the missing step.** The first two search results leave the passenger in the ticket hall. Choose **Show a third line** to find lift D, then **Try a missing fact**. No search result gives the fare. [Compare the reading effort](docs/review-depth.md).
+3. **Quick tour → Review five drafts.** In the first Spanish draft, lift 03 is correct. The sentence no longer says who should use it. Choose **Hold for review**, then **See corrected wording**. The [five-draft exercise](docs/draft-shift.md) shows why an editor might accept two extra reviews.
+4. **Quick tour → Check two starting points.** A fictional bulletin sends tram riders to the car park lift. Try **Remove labels**, **Reorder lines** and **Restore wording**. The numbers stay the same. [See the assignments and the real-world misses](docs/arrival.md).
+5. **Quick tour → Find the missing step.** The first two search results leave the passenger in the ticket hall. Choose **Show a third line** to find lift D, then **Try a missing fact**. No search result gives the fare. [Compare the reading effort](docs/review-depth.md).
 
 ![Two archived directions pointing back to each other, with two draft holds and a separate wording check](docs/review-desk.png)
 
@@ -23,7 +24,15 @@ Run `python -B tools/replay.py` with Python 3.11+ and open `artifacts/Detour-Loo
 
 **What an editor gains.** In [45 fictional questions](docs/review-depth.md), two search results covered every required line for 25 of 27 answerable questions. Combining two short lists covered 27 of 27 with 112 lines shown, compared with 135 for always opening three. Pinecone alone tied at the same list lengths. Choose **What if I open the rest?** When an editor spots every gap and checks every unsupported question, the difference falls to [12 lines, 285 versus 297](docs/evidence-trial.md). Checking all drafts erases the difference. Human time savings remain unmeasured.
 
-**Where it fails.** On [10 unfamiliar publishers](docs/conditions-results.md), both frozen readers found five of nine passenger IDs with no extra suggestions. They held only one of seven access conditions. Neither new transit outage announcement named a numbered alternative. The [Busan result](docs/busan.md) applies to a structured planning field from one operator. Precision across independent free-text outages is still unknown.
+**How well does the reader transfer?** We froze each change, recorded its new sources and kept the first results. These are separate comparisons using project labels. None established 95% precision for numbered alternatives in new transit outages.
+
+| First reading | Previous → revised | What drove the gain |
+|---|---:|---|
+| [16 new publishers](docs/multilingual-results.md) | 8/13 → 9/13 passenger IDs | One indexed Korean caption |
+| [14 more publishers](docs/linked-results.md) | 4/13 → 7/13 passenger IDs | One indexed Korean route guide |
+| [10 new transport publishers](docs/actions-results.md) | 0/6 → 1/6 access conditions | One ferry policy. All four facility descriptions stayed clear. |
+
+Neither ID test added a false suggestion. Neither improved on direct sources alone. Run `python -B tools/transfer_summary.py` to remove each publisher in turn. Every gain disappears when a single source is left out. An editor still needs the original wording, especially for unnumbered alternatives and instructions split across sentences. The [private paired review form](docs/field-panel.md) separates disagreement, uncertainty and missing readings. Human validation is pending.
 
 <details>
 <summary>Explore more examples and previous field results</summary>
