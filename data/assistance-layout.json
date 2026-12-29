@@ -1,0 +1,469 @@
+[
+  {
+    "id": "imola",
+    "agency": "Rete Ferroviaria Italiana",
+    "station": "Imola",
+    "url": "https://www.rfi.it/it/news-e-media/comunicati-stampa-e-news/2026/8/14/rfi---stazione-di-imola--sara-anticipato-il-rinnovo-dell-ascenso.html",
+    "section": "new",
+    "family": "imola",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "operator-outage",
+    "src": "direct",
+    "sha256": "4a5ac99f816f4909380a646622f8db3c69286cd8eae03c9aa0074cf9bc0991f7",
+    "normalized": "508b48fc3e5d1446fe926a935ca499824eea0ac2a5dcf1c17a91eeb9de038000",
+    "review": []
+  },
+  {
+    "id": "narita",
+    "agency": "Keisei Electric Railway",
+    "station": "Narita Airport",
+    "url": "https://www.keisei.co.jp/keisei/rcrt_drv/cms/wp-content/uploads/2021/09/%E3%80%902021.12%E3%80%91%E3%82%A8%E3%83%AC%E3%83%99%E3%83%BC%E3%82%BF%E3%83%BC%E7%82%B9%E6%A4%9C%E8%A1%A8.pdf#page=3",
+    "section": "related",
+    "family": "narita",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "related-operator",
+    "src": "direct",
+    "sha256": "86e94717f4e33e6052eea3d5dd50614e1685494e6fc96a7e8a7857a63469f293",
+    "normalized": "8047071524d2a99d56d10c13d34d4b50a751c13622b8691ca7d6b50be212ca16",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "yorkgate",
+    "agency": "Belfast Live via inkl",
+    "station": "Yorkgate",
+    "url": "https://www.inkl.com/news/ni-railway-stations-lifts-to-be-out-of-action-due-to-refurbishment",
+    "section": "rail-report",
+    "family": "yorkgate",
+    "expected": [],
+    "affected": [
+      "1",
+      "2"
+    ],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "rail-report",
+    "src": "indexed",
+    "sha256": "c02fbc48d3f59c26cd6dc8cf1f1f06c7022bd7b94bdcea5763f5b2f8243e4884",
+    "normalized": "82bbcc13a660e67fe850482021b88a96feb6ecaae41dbf88d35e0d5689026ce8",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "anzhong",
+    "agency": "Nanjing University",
+    "station": "Anzhong Building",
+    "url": "https://mba.nju.edu.cn/62/f5/c11608a221941/page.htm",
+    "section": "campus-outage",
+    "family": "anzhong",
+    "expected": [
+      "8",
+      "9"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "campus-outage",
+    "src": "direct",
+    "sha256": "c83f3917cfdfe0f27c4d49b20eb386400724dfda60d44d7b8b88efe924129af8",
+    "normalized": "5e589afdce16d72f969c6c96f98f0f32d634ed231bf2f6029f5b1f467ef0d205",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "saebit",
+    "agency": "Kwangwoon University",
+    "station": "Saebit Hall",
+    "url": "https://www-1.kw.ac.kr/ko/life/notice.jsp?BoardMode=view&DUID=52766&searchKey=1&searchVal=&srCategoryId=&tpage=13",
+    "section": "campus-outage",
+    "family": "saebit",
+    "expected": [
+      "2"
+    ],
+    "affected": [
+      "1"
+    ],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "campus-outage",
+    "src": "indexed",
+    "sha256": "41e53c38d7222e1267baf4c92deff1a36e21d4f4a351e0a6261e7c3fcd889da0",
+    "normalized": "d926abed8c2a8a593ef5379eb8e72e9aef3c4dd99cbeb4fb0724cff82a7ba2bd",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "merchiston",
+    "agency": "Edinburgh Napier University",
+    "station": "Merchiston Campus",
+    "url": "https://my.napier.ac.uk/News-and-Events/News-Folders/Lift-replacement-at-Merchiston",
+    "section": "prior",
+    "family": "merchiston",
+    "expected": [
+      "39"
+    ],
+    "affected": [
+      "4"
+    ],
+    "condition": true,
+    "available": [],
+    "locations": [
+      "Music Block"
+    ],
+    "staff": [],
+    "goods": [],
+    "group": "campus-outage",
+    "src": "indexed",
+    "sha256": "802ddffbe40bbb4bd6ebfd431640e9a474d04ece441142dcacf542c5dc274257",
+    "normalized": "67d348de718253c46b079563f99ba898280a7a18cff0cf4615b968c706ab27be",
+    "review": [
+      "prior operator or possible affiliate",
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "clephan",
+    "agency": "De Montfort University",
+    "station": "Clephan Building",
+    "url": "https://www.dmu.ac.uk/current-students/student-news/2020/january/lift-replacement-update.aspx",
+    "section": "campus-control",
+    "family": "clephan",
+    "expected": [],
+    "affected": [
+      "2"
+    ],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "campus-control",
+    "src": "direct",
+    "sha256": "872124c19b2ff23253eee4f07279e5484ac5c18ec925d8bcd0ae7ccd5d2a1860",
+    "normalized": "071fd607feaa69466fbe7f02a04482c6d754a0b4fa71ec1b17bfddbdc2b6dae6",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "heartlife",
+    "agency": "Heart Life Hospital",
+    "station": "Main building",
+    "url": "https://www.heartlife.or.jp/wp-content/uploads/2025/04/asunaro_No121.pdf#page=14",
+    "section": "building-outage",
+    "family": "heartlife",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "building-outage",
+    "src": "direct",
+    "sha256": "d46f75fce521ef94eab9f4c676d3129a73991666346072a91e97524004eb7c58",
+    "normalized": "7b77331b05da02ad5fbdfb2ec6740431ede2aa24c415010ce5fb33e4f3aecfd3",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "medical",
+    "agency": "Yokohama Medical Center",
+    "station": "Power outage",
+    "url": "https://yokohama.hosp.go.jp/infomation/pdf/20201015_teiden.pdf#page=1",
+    "section": "building-outage",
+    "family": "medical",
+    "expected": [],
+    "affected": [
+      "4",
+      "5"
+    ],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "building-outage",
+    "src": "direct",
+    "sha256": "8167c992be5b9110ca314cf6dc6450aa7b9ba9045edb653c08acc5afbb490588",
+    "normalized": "249ffe4a1e74e7ba96d809fe8cf435d6a55a5962fb009b081fc9e68635a2d57c",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "shimin",
+    "agency": "Shimin Floor",
+    "station": "Loading bay",
+    "url": "https://www.shimin-floor.jp/hall/usage-guide/",
+    "section": "freight",
+    "family": "shimin",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [
+      "E5"
+    ],
+    "group": "freight",
+    "src": "direct",
+    "sha256": "8b26d35ca1920ea09facf4fd9986351ea2be87ef162312de3a3ab7fc4de71dee",
+    "normalized": "9500187261baf33c5e144a32dfaaed33e936090134e21b87fd27e862809e9af9",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "kasumi",
+    "agency": "Kasumigaseki Building",
+    "station": "Light parcels",
+    "url": "https://www.kasumigaseki36.com/liaison/download/vol_35.pdf#page=4",
+    "section": "freight",
+    "family": "kasumi",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [
+      "5"
+    ],
+    "group": "freight",
+    "src": "transcribed",
+    "sha256": "ee3139e7eb1585ed140ef6b34c9536114dde6319682318d7ff1030fe3cb712c5",
+    "normalized": "9131dc67419b39218dea4cb795d5125f4fd12cfdd7499337aeb765d87e5bf059",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "osaka",
+    "agency": "Osaka Ekimae Daiichi Building",
+    "station": "Freight",
+    "url": "https://www.1bld.com/dl/pdf/naiso_sekoukijun_b2f_b3f_11east_12f.pdf#page=22",
+    "section": "freight",
+    "family": "osaka",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [
+      "15",
+      "16"
+    ],
+    "group": "freight",
+    "src": "direct",
+    "sha256": "f271b4973151470cb1333963b4ff57a5e666e1c5808f3039ddd43c50b94d32f8",
+    "normalized": "50fc0e97c695d8c3581bb7396b165fe743fa5d4af186791672b4118d3119b72f",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "equus",
+    "agency": "Equus Perth",
+    "station": "Commercial fitout",
+    "url": "https://equusperth.com.au/wp-content/uploads/Equus-Commercial-Fitout-Guide.pdf#page=3",
+    "section": "contractors",
+    "family": "equus",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [
+      "1",
+      "2"
+    ],
+    "goods": [],
+    "group": "contractors",
+    "src": "indexed",
+    "sha256": "bcd7465c1a966d69262087a38e8264d46b40fb8f9dcc3311a8d9d8f9cd719350",
+    "normalized": "17084bdc7275d4652bb322fa0a37883fe119b2d22e95a7ce944eddea7ac1db61",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "guangzhou",
+    "agency": "Medlive",
+    "station": "Guangzhou conference",
+    "url": "https://meetings.medlive.cn/uploadfile/2016/0704/20160704143117_535717.pdf#page=4",
+    "section": "visitor-guide",
+    "family": "guangzhou",
+    "expected": [
+      "14",
+      "15"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "transcribed",
+    "sha256": "2a43df3791b905333c11bc63744d231ab2339615d008224f427cfcaf8f9539ad",
+    "normalized": "95b93af23c9d7dc74a0b8ff72cf45d10f025f6ac4b675d5c151c5d9d59866f58",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "mcg",
+    "agency": "University of Oxford alumni",
+    "station": "Melbourne Cricket Ground",
+    "url": "https://www.alumniweb.ox.ac.uk/balliol/file/Directions_MCG.pdf#page=1",
+    "section": "visitor-guide",
+    "family": "mcg",
+    "expected": [
+      "1",
+      "2",
+      "3"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "9c2d9ca43f6b142dbf9717e5bea1de2bfaf05d0f93b22a6ca6384f10e92f6e50",
+    "normalized": "6bc5ecac1037dd609b7fb4de53f2de3218240dd8d937dd2f0290021c4c32a6a0",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "cityu",
+    "agency": "City University of Hong Kong",
+    "station": "Academic Building",
+    "url": "https://www.cityu.edu.hk/searc/Resources/Event/Seminar_N.Balakrishnan_poster.pdf#page=1",
+    "section": "visitor-guide",
+    "family": "cityu",
+    "expected": [
+      "3"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "indexed",
+    "sha256": "0cab9b49ae114485be9d997917e31c8b19d4e513b6d95c1d79732e67fadf3428",
+    "normalized": "664494c19396482eb9e070bc4037b3a87e9447e56bc524a8ab439b5a8a476220",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "transfer",
+    "agency": "Guangzhou Bendibao",
+    "station": "Zhaoqing transfer",
+    "url": "https://gz.bendibao.com/news/202467/content350661.shtml",
+    "section": "rail-guide",
+    "family": "transfer",
+    "expected": [
+      "1"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "rail-guide",
+    "src": "indexed",
+    "sha256": "fa23a075ec30faa808a781ac8fa815b813f3c4625dabbdb3cb1853cef9ff0687",
+    "normalized": "fa23a075ec30faa808a781ac8fa815b813f3c4625dabbdb3cb1853cef9ff0687",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "foyer",
+    "agency": "CPEX Brisbane",
+    "station": "Yellow block",
+    "url": "https://www.cpexbrisbane.com.au/wp-content/uploads/2019/05/CPEXPReop-referral-pad.pdf#page=2",
+    "section": "visitor-guide",
+    "family": "foyer",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [
+      "main foyer (Yellow block)"
+    ],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "indexed",
+    "sha256": "6f7c40db9a677ac5b413f0d6b4aaa374cac95a2f067b7af988f30574c93235aa",
+    "normalized": "92dff8c7e3557bda2d29448ec3418ca2de64e7b7193d5e70b7bc89dc747ce74f",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "rtd",
+    "agency": "Regional Transportation District (Denver)",
+    "station": "Elevator 29",
+    "url": "https://www.transsee.ca/routeveh?a=rtd&r=153",
+    "section": "prior",
+    "family": "rtd",
+    "expected": [
+      "28"
+    ],
+    "affected": [
+      "29"
+    ],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "republished-outage",
+    "src": "indexed",
+    "sha256": "b2c74c84d959ec0355922d07f3a0653bbdcc5073f03ed0a94ce4e1de93101c9d",
+    "normalized": "a9d73c61a628487f0a20599f746676679ced4dd06db2bc67eee389b95f418ee7",
+    "review": [
+      "prior operator or possible affiliate",
+      "repeated passage",
+      "outside direct operator outages"
+    ]
+  }
+]
