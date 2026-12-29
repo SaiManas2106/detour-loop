@@ -1,0 +1,413 @@
+[
+  {
+    "id": "osaka-air",
+    "agency": "Osaka Monorail",
+    "station": "Osaka Airport",
+    "url": "https://www.osaka-monorail.co.jp/info/detail/573",
+    "section": "new",
+    "family": "osaka-air",
+    "expected": [],
+    "affected": [
+      "1",
+      "2"
+    ],
+    "condition": true,
+    "available": [
+      "1",
+      "2"
+    ],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "operator-outage",
+    "src": "direct",
+    "sha256": "742e69f5f05cae9b8057f12576ede2d2d6bd209728e8e91453dae0c1e76e6e77",
+    "normalized": "11e4c288c1450b9bbddf9c62dbfbfca37c5f8089418c4584804f98e9816766d1",
+    "pattern": "de07a2e181f8b70798634389ddb3e9ad3504fbf4066693d4c82da37049d99b73",
+    "review": []
+  },
+  {
+    "id": "toda",
+    "agency": "Toda City",
+    "station": "Toda-koen station west exit",
+    "url": "https://www.city.toda.saitama.jp/uploaded/attachment/83198.pdf#page=1",
+    "section": "municipal",
+    "family": "toda",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "municipal",
+    "src": "indexed",
+    "sha256": "55e0d876aa421bd2ee712649d653ffd61584d7921838da972fe5dff5a4422991",
+    "normalized": "010b250d9f3a9e2673a9f6b1fbb2e82c7f8e09561a3fcf14bfb6b154ee08ff93",
+    "pattern": "713a6309c7db38599fff46142e21f2ac01d832a17602e69d27588ad12b0f148c",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "outreach",
+    "agency": "Hammond-Henry Hospital",
+    "station": "Outreach Clinic",
+    "url": "https://www.hammondhenry.com/clinics/outreach-clinic",
+    "section": "visitor-guide",
+    "family": "outreach",
+    "expected": [
+      "1",
+      "2"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "bfdf2e64b21b1f9f4a15c6638e8117d59ae045c0f680df61806be7e44a6b038e",
+    "normalized": "323346238260a886e9a03d80446fc799d5843f054f245b11c3de9475c99c746d",
+    "pattern": "5b3ee9559517587c7ea5fad402483f13ce559768085b05e19b24c02c6048415e",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "theater",
+    "agency": "Walker Art Center",
+    "station": "McGuire Theater",
+    "url": "https://www.walkerart.org/visit/accessibility/",
+    "section": "visitor-guide",
+    "family": "theater",
+    "expected": [
+      "2"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "7197dd4b3e1e48fbde96752ccb2a778a3be37098e344c8447db2115c01bc3b08",
+    "normalized": "3931078d3fddbfa4363308b1cc2212aee12412280f01ad8b59f0b1d85844952d",
+    "pattern": "00205fe61b57f7bd40dcf54acd942e8066d76c6204447e6d35cc1fc6e39673af",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "illinois",
+    "agency": "Advocate Health",
+    "station": "Illinois Masonic Medical Center library",
+    "url": "https://library.aah.org/aboutus/locations/immc",
+    "section": "visitor-guide",
+    "family": "illinois",
+    "expected": [
+      "4"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "cc67a57c4cca81bb70519f3083bec51075377e536ee7b288e0651cceb8599090",
+    "normalized": "8192df78ed2f62cf553db8f982b3d28fcc683c7c1b2fa18410eb14a6e5b56cc2",
+    "pattern": "915f6e7dac14b29910d2ff21276c8dd19f95a04a50b44b690875f2ead9bfbb2b",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "commons",
+    "agency": "Princeton University",
+    "station": "Architecture and Systems Day",
+    "url": "https://princetoncomputerarch.github.io/",
+    "section": "visitor-guide",
+    "family": "commons",
+    "expected": [
+      "4"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "fda96d6b6a38c1cce82c631f57ee1e654f0ed9ea5ca59987272eeeb83e18f409",
+    "normalized": "d838ce3c39efc57b74a2a7ad150f6f85638c1837b314b7284ca54c4155a84c70",
+    "pattern": "8252b2acb0a2d8ab46ccb62d9f5ee9f76be2ed619e41d6669ccd31ab33d2d615",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "cliffside",
+    "agency": "Englewood Health",
+    "station": "Cliffside Park",
+    "url": "https://englewoodortho.com/wp-content/uploads/2022/01/Cliffside_Park_directions.pdf#page=1",
+    "section": "visitor-guide",
+    "family": "cliffside",
+    "expected": [
+      "4"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "transcribed",
+    "sha256": "d20dacad81eb9e56d5f5d584b07fdb4d0dfc72d91eca513194959507d6836447",
+    "normalized": "4701f377fd1093d422fe9c3ebcd7c620c697afce29ee9407faa1781c53afa7ec",
+    "pattern": "24802194f99f3ccad9ee8748e04e7f0c26f56d30cac65a1dc081e6f098b434f8",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "commons-garage",
+    "agency": "McKinlay Law Offices",
+    "station": "Columbus Commons garage",
+    "url": "https://www.mckinlaylawllc.com/contact/parking-and-directions/",
+    "section": "visitor-guide",
+    "family": "commons-garage",
+    "expected": [
+      "4"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "1809a3eb274c9d4a0e812e2aa277d2ea705efa97c3962c2b2f22295eec722f86",
+    "normalized": "e3a5ef867a66d6548297ef3678c57232c1c4965bd6148f0403b28be35534a93d",
+    "pattern": "9670975f1cd8795d4d64147c86376aceac8da5c0922733ab334e80f11ff2352b",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "calgary",
+    "agency": "Bike Hub Calgary",
+    "station": "Chinook Centre overpass",
+    "url": "https://yycbikehub.ca/hours-location/",
+    "section": "visitor-guide",
+    "family": "calgary",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [
+      "61 Ave walkway"
+    ],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "ae96ce70f33fa0ebf36caf33388741881cee8dd452e23680f033c464d6b83e34",
+    "normalized": "8af25b2d317b25d60ee2d12e238c1e202a2403b1a58d3d41bbc387918673aaec",
+    "pattern": "ef5591fcf062fef04b33e24883935a664dacb1649267c0078a53cb756b60541a",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "manitou",
+    "agency": "KWIC Walk-In Clinic",
+    "station": "Manitou Drive",
+    "url": "https://www.kwicwalkin.ca/",
+    "section": "visitor-guide",
+    "family": "manitou",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [
+      "near the Animal Hospital"
+    ],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "a1fd5b13edacc82e28bafc85f73df4e3a973c9b3425c55e82383c13912af64b7",
+    "normalized": "59fff0c12b1f784ec04e114ec08f18b70eff12f55095fff40b775d1f14c78d0c",
+    "pattern": "195bdc72562287af462790f6bd223cb11914711123375e7bac1fc33274beac7e",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "otsu",
+    "agency": "Otsu City, Construction Department, Road and River Management Division",
+    "station": "Biwako-hamaotsu",
+    "url": "https://www.city.otsu.lg.jp/machi/c/doro/69196.html",
+    "section": "prior",
+    "family": "otsu",
+    "expected": [
+      "4"
+    ],
+    "affected": [
+      "5"
+    ],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "operator-outage",
+    "src": "indexed",
+    "sha256": "582da774954adec56e320dab01c4af4512091e7b56441bde389ae9a0a8f1014f",
+    "normalized": "ab1f9cbbdee1342395d6c8d5734444b0cdad8b57cdd3c124219730fb8b1242b4",
+    "pattern": "47c4ccb3bc95a0df68adf0ca04d12a76e8074bfe45bf1ca7d0b2ed02bc567d7c",
+    "review": [
+      "prior operator or possible affiliate",
+      "prior host"
+    ]
+  },
+  {
+    "id": "loading",
+    "agency": "Uijeongbu Arts Center",
+    "station": "Uijeongbu station",
+    "url": "https://www.uac.or.kr/upfiles/DOCUM/document_22.pdf#page=8",
+    "section": "related",
+    "family": "loading",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [
+      "7"
+    ],
+    "group": "freight",
+    "src": "transcribed",
+    "sha256": "1ad7d8165fa5a294fe09c8ea777c4a8563d52db2cc323724fce972f457287ab3",
+    "normalized": "21c043e3c877397c982a9a323517277bff60a23dadc6b201bda5335a4b81a1ac",
+    "pattern": "77b696de5360e44947b1087cb7d60ddb88267f153ee98816b2b55bfa3a8bd1e0",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "madison",
+    "agency": "University of Wisconsin–Madison",
+    "station": "Wisconsin Water Library",
+    "url": "https://waterlibrary.wisc.edu/about/accessibility/",
+    "section": "related",
+    "family": "madison",
+    "expected": [
+      "2"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "bc0a8f02fd0686e98831e985355cd40da9b04204defe6f0a1fd2abd2782019a3",
+    "normalized": "c040ff26983c3cf4933f4b33751e60487925e3ac82ce7f5b2003d80a93056f8f",
+    "pattern": "e2e23987e62a21ca2a00319cbe14a209c23ff628178ca5f98f0e9eeb89f0ef5a",
+    "review": [
+      "prior operator or possible affiliate",
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "rogel",
+    "agency": "Michigan Medicine",
+    "station": "Rogel Cancer Center",
+    "url": "https://medschool.umich.edu/sites/default/files/2023-11/RadOnc_PatientHandbook_1.pdf#page=40",
+    "section": "related",
+    "family": "rogel",
+    "expected": [
+      "1",
+      "3"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "a9d305a07d28f6b04305bcdbbc04bf84bcf33372b7d05803019e7836d322edc4",
+    "normalized": "2ee552bf174ca37ce5fe49e8630f7411a226c87f543dad1a2665b9fb28ca0161",
+    "pattern": "7f19ee4f3829ef6b52b8ba592dcc2a08d22be9fb017688cf40256eb28837c5df",
+    "review": [
+      "prior operator or possible affiliate",
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "ulsan",
+    "agency": "Hyundai Department Store",
+    "station": "Ulsan Culture Center",
+    "url": "https://e-hyundai.com/newCulture/CT/CT050100_M.do?branchCd=B00129000",
+    "section": "related",
+    "family": "ulsan",
+    "expected": [
+      "5"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "indexed",
+    "sha256": "fd1641beb75134aa6d091e86db9f2235783372d7fb0394603c541d03a9677d72",
+    "normalized": "c4ce89143ae7d02e7e4f5cdb1108438830dd8f01bdd48456a780c83d9ea73041",
+    "pattern": "19ab7f712331634e029d660deca2bc9819637dc15e7c8b2b8a5a1c5c99578662",
+    "review": [
+      "prior operator or possible affiliate",
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "residents",
+    "agency": "Equus Perth",
+    "station": "South-facing apartments",
+    "url": "https://equusperth.com.au/wp-content/uploads/General-Information-Sheet.pdf#page=1",
+    "section": "related",
+    "family": "residents",
+    "expected": [
+      "4",
+      "5"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "indexed",
+    "sha256": "f2051ac5c0f215f837ed7f339ec36b8a07db4f02183190673ed93e0dada5b0be",
+    "normalized": "1062a4508d0c0a48a44c31fd3d6836a58b865d20c71aca3f089d71fd785b6f50",
+    "pattern": "4982135bcec8cc6aaff49f8b848d1ee086f085d7cecf0465c94f1d9bfda78953",
+    "review": [
+      "prior operator or possible affiliate",
+      "prior host",
+      "outside direct operator outages"
+    ]
+  }
+]
