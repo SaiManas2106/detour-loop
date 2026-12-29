@@ -1,0 +1,228 @@
+[
+  {
+    "id": "west-1",
+    "agency": "Sound Transit",
+    "url": "https://www.soundtransit.org/ride-with-us/service-alerts/elevator-outage-downtown-redmond-station-elevator-exit-b-serving-2",
+    "station": "Downtown Redmond",
+    "expected": [
+      [
+        "up"
+      ],
+      [
+        "down"
+      ]
+    ],
+    "sha256": [
+      "caeadaa5d55c39a6b6bb0a76331ba2edc6cff5c8e2a1132bdd2caf8d4bc234ef",
+      "6a34c5ae3be4cfca3a9775a9dfdd8799312f51ac1630cd115542c619dce71cda"
+    ],
+    "normalized": [
+      "147f1b029752f6274540e87ef3e2a3748e3b958a8b18beb924ce1d6c54932561",
+      "dcebb247ec9dc2ce75598adc5f6712830fa50c5681b4a0236a58c20a70215391"
+    ]
+  },
+  {
+    "id": "west-2",
+    "agency": "Sound Transit",
+    "url": "https://www.soundtransit.org/ride-with-us/service-alerts/mercer-island-station-elevator-2-unavailable-until-further-notice-due-3",
+    "station": "Mercer Island",
+    "expected": [
+      [
+        "down"
+      ],
+      [
+        "up"
+      ]
+    ],
+    "sha256": [
+      "00cdcaacb7596c87b5cde43e401398a530e7bb05820ff658389dcefb10e8bc11",
+      "63e95c918940c6a6b1a9fc1f98fa3ab8b65c6faf34f34d05fd34fb5305231ecf"
+    ],
+    "normalized": [
+      "8021c5b3dbc23c44118ee8f5f55d71237385eec3bb48be179d35b3395bf04c80",
+      "02e6a1a537fba253ff9ce0de5821f6650d624e5987505faa987806bde2ab0c99"
+    ]
+  },
+  {
+    "id": "west-3",
+    "agency": "Sound Transit",
+    "url": "https://www.soundtransit.org/ride-with-us/service-alerts/south-bellevue-station-elevator-1-unavailable-until-further-notice-6",
+    "station": "South Bellevue",
+    "expected": [
+      [
+        "up"
+      ],
+      [
+        "down"
+      ]
+    ],
+    "sha256": [
+      "ddf5ef2e21fc37f987725924e6597a2def3f700f16caccff6ea56adbdde939b0",
+      "23374113f31f13443be04a2885634edeeeb6d14c34d42dfc9dc22ce31fe8ee9f"
+    ],
+    "normalized": [
+      "69b1fa58c9ac8045885e6de4e2a430de84aee65ee116b5a3fb02da6f2b659d90",
+      "906725473dee648aec958a621802194635f8a3505297ce2a31b8afe43ba40300"
+    ]
+  },
+  {
+    "id": "west-4",
+    "agency": "Sound Transit",
+    "url": "https://www.soundtransit.org/ride-with-us/service-alerts/spring-district-station-elevator-3-unavailable-until-further-notice-2",
+    "station": "Spring District",
+    "expected": [
+      [
+        "down"
+      ],
+      [
+        "up"
+      ]
+    ],
+    "sha256": [
+      "6758e267657a4e2fffbf6977988049a092cc5bdad9cdddb67abed5302a264250",
+      "1376d4a7c94678de3a4ac38a812b8e76b92bfa096bbd58d4bddc1a77581bd3b5"
+    ],
+    "normalized": [
+      "e7d0dc63fabf4bc00f45644edb154d347ce245ed1f53bf309bb39a1af98b3717",
+      "717820b43bb634c88b805107edb7c102663b400b68afd3f25f909caee3934bf8"
+    ]
+  },
+  {
+    "id": "west-5",
+    "agency": "Sound Transit",
+    "url": "https://www.soundtransit.org/ride-with-us/service-alerts/elevator-outage-pioneer-square-station-elevator-near-exit-c-serving-19",
+    "station": "Pioneer Square",
+    "expected": [
+      [
+        "down",
+        "up",
+        "down"
+      ],
+      [
+        "up",
+        "up"
+      ]
+    ],
+    "sha256": [
+      "314db1964792a389cefbecfe2c647bc37a498495011bf3adcdf8502213a2e980",
+      "39226ce8b0100a8524abd21f4c15f872700c0437e8952c1389811cfb117c2f84"
+    ],
+    "normalized": [
+      "373e009821ae8386b8c780a28ad00d459842ea9e9ade2157fdafb3d796c979cd",
+      "27a55d771d448a8e1b4ad64a54c005beccd1e2d9d917b6ac662aa297ce26eba2"
+    ]
+  },
+  {
+    "id": "west-6",
+    "agency": "Sound Transit",
+    "url": "https://www.soundtransit.org/ride-with-us/service-alerts/spring-district-station-elevator-1-2-have-returned-to-service-elevator",
+    "station": "Spring District",
+    "expected": [
+      [
+        "down"
+      ],
+      [
+        "up"
+      ]
+    ],
+    "sha256": [
+      "6758e267657a4e2fffbf6977988049a092cc5bdad9cdddb67abed5302a264250",
+      "1376d4a7c94678de3a4ac38a812b8e76b92bfa096bbd58d4bddc1a77581bd3b5"
+    ],
+    "normalized": [
+      "e7d0dc63fabf4bc00f45644edb154d347ce245ed1f53bf309bb39a1af98b3717",
+      "717820b43bb634c88b805107edb7c102663b400b68afd3f25f909caee3934bf8"
+    ]
+  },
+  {
+    "id": "west-7",
+    "agency": "Sound Transit",
+    "url": "https://www.soundtransit.org/ride-with-us/service-alerts/federal-way-downtown-station-elevator-2-unavailable-until-further-22",
+    "station": "Federal Way Downtown",
+    "expected": [
+      [
+        "up"
+      ],
+      [
+        "down"
+      ]
+    ],
+    "sha256": [
+      "5821887124794369475377891bc10b7228b31b124812d204178a224630f2f651",
+      "23374113f31f13443be04a2885634edeeeb6d14c34d42dfc9dc22ce31fe8ee9f"
+    ],
+    "normalized": [
+      "cea589cb8d7fd3df13fc0922b2586868e08466d20312597176a95b4d2f60f734",
+      "906725473dee648aec958a621802194635f8a3505297ce2a31b8afe43ba40300"
+    ]
+  },
+  {
+    "id": "west-8",
+    "agency": "Sound Transit",
+    "url": "https://www.soundtransit.org/ride-with-us/service-alerts/south-bellevue-station-elevator-2-unavailable-until-further-notice-9",
+    "station": "South Bellevue",
+    "expected": [
+      [
+        "up"
+      ],
+      [
+        "down"
+      ]
+    ],
+    "sha256": [
+      "ddf5ef2e21fc37f987725924e6597a2def3f700f16caccff6ea56adbdde939b0",
+      "23374113f31f13443be04a2885634edeeeb6d14c34d42dfc9dc22ce31fe8ee9f"
+    ],
+    "normalized": [
+      "69b1fa58c9ac8045885e6de4e2a430de84aee65ee116b5a3fb02da6f2b659d90",
+      "906725473dee648aec958a621802194635f8a3505297ce2a31b8afe43ba40300"
+    ]
+  },
+  {
+    "id": "west-9",
+    "agency": "Sound Transit",
+    "url": "https://www.soundtransit.org/ride-with-us/service-alerts/spring-district-station-elevator-4-unavailable-until-further-notice-7",
+    "station": "Spring District",
+    "expected": [
+      [
+        "down"
+      ],
+      [
+        "up"
+      ]
+    ],
+    "sha256": [
+      "6758e267657a4e2fffbf6977988049a092cc5bdad9cdddb67abed5302a264250",
+      "1376d4a7c94678de3a4ac38a812b8e76b92bfa096bbd58d4bddc1a77581bd3b5"
+    ],
+    "normalized": [
+      "e7d0dc63fabf4bc00f45644edb154d347ce245ed1f53bf309bb39a1af98b3717",
+      "717820b43bb634c88b805107edb7c102663b400b68afd3f25f909caee3934bf8"
+    ]
+  },
+  {
+    "id": "west-10",
+    "agency": "Sound Transit",
+    "url": "https://www.soundtransit.org/ride-with-us/service-alerts/pioneer-square-station-elevator-702-unavailable-until-further-notice-16",
+    "station": "Pioneer Square",
+    "expected": [
+      [
+        "down",
+        "up",
+        "down"
+      ],
+      [
+        "up",
+        "up"
+      ]
+    ],
+    "sha256": [
+      "6328dcbeb5d9f8daf90f810ff1e4639bf3d95312b2056b83914c47af9e4a0e94",
+      "1633b465a187f0ee2f2f197ebcefc5e9560283edc254320976a0d380daa4f081"
+    ],
+    "normalized": [
+      "8ba66223788ab2a410b6aa5fa72a6264e1b41fff9bf938b4a50bef24c7326ee5",
+      "f86305dba55a1556972d4c935c1ac75c181a469953420f4fbe4feaaee30e1256"
+    ]
+  }
+]
