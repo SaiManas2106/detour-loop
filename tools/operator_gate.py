@@ -140,13 +140,17 @@ def screen_batch(prior,batch):
     seen=set()
     for r in batch:
         result=prior.screen(r)
+        # A passage can be identical to its own normalized form. Only compare
+        # with earlier rows, including matches across the two fingerprint types.
+        current=set()
         for tag in ("sha256","normalized"):
             if not isinstance(r.get(tag),str) or not re.fullmatch("[a-f0-9]{64}",r[tag]):
                 result["review"].append("check "+tag)
-            elif r[tag] in seen and "repeated passage" not in result["review"]:
-                result["review"].append("repeated passage")
             else:
-                seen.add(r[tag])
+                if r[tag] in seen and "repeated passage" not in result["review"]:
+                    result["review"].append("repeated passage")
+                current.add(r[tag])
+        seen.update(current)
         screened.append(result)
     for r in batch:
         prior.add(r)
