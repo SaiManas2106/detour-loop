@@ -57,7 +57,7 @@ def _load():
 def inspect(text, draft=None, lift_ids=None):
     if not isinstance(text, str) or not text.strip() or len(text) > 1600:
         raise ValueError("Supply one short notice.")
-    data = entry_review.editorial_screen(text, reader.predict(text, _load()))
+    data = reader.predict(text, _load())
     review_only = dict(notice=data.get("review_only", []), draft=[])
     points = data.get("access_points", [])
     # A broad description can cover an entire sentence. It must not hide
@@ -84,7 +84,7 @@ def inspect(text, draft=None, lift_ids=None):
     if draft is not None:
         if not isinstance(draft,str) or not draft.strip() or len(draft)>1600:
             raise ValueError("Supply one short draft.")
-        draft_data=entry_review.editorial_screen(draft, reader.predict(draft, _load()))
+        draft_data=reader.predict(draft, _load())
         review_only["draft"] = draft_data.get("review_only", [])
         if text != draft:
             entries["draft"] = entry_review.unresolved(draft, draft_data)

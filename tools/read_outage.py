@@ -73,8 +73,6 @@ def read(text, method):
         failed = False
     else:
         raise ValueError("Unknown method")
-    if method == "copy":
-        result = entry_review.editorial_screen(text, result)
     report = dict(method=method, recommended_ids=result["model"], failed=failed,
                   candidates=detail, source_spans=evidence,
                   offsets="Unicode code points, zero based, end exclusive",

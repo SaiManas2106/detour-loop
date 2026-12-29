@@ -12,7 +12,7 @@ class EditorialScreenTest(unittest.TestCase):
         for code in ("０１", "A8", "17"):
             text = f"🚉 Take lift {code}.\nLift {code} is currently under maintenance."
             with self.subTest(text=text):
-                raw = reader.predict(text, reader.load())
+                raw = reader.predict_paragraph(text, reader.load())
                 before = copy.deepcopy(raw)
                 screened = entry_review.editorial_screen(text, raw)
                 self.assertEqual(raw, before)

@@ -19,6 +19,7 @@ import handoff_reader
 import audience_role
 import approach_reader
 import paragraph_reader
+import instruction_scope
 import prose_review as base
 from status_board import outage_ids
 
@@ -40,6 +41,10 @@ def compare(source, draft):
             result.update(hold=True, conditions=True)
     if source.get("status_limits") or source.get("availability") or source.get("access_points"):
         result.update(hold=True, conditions=True)
+    if source.get("review_only"):
+        result["hold"] = True
+        if result["status"] == "same":
+            result["status"] = "manual"
     return result
 
 # The existing model reads (A15 or 02). Present a numeric-first pair in that
@@ -272,10 +277,14 @@ def predict_arrival(text, weights, *, choose=audience_role.select):
     return result
 
 
-def predict(text, weights, *, choose=audience_role.select):
+def predict_paragraph(text, weights, *, choose=audience_role.select):
     result = predict_arrival(text, weights, choose=choose)
     paragraph_reader.apply(text, result, base.record_affected)
     return result
+
+
+def predict(text, weights, *, choose=audience_role.select):
+    return instruction_scope.apply(text, predict_paragraph(text, weights, choose=choose))
 
 
 def changed_support(text,draft,source,target):
@@ -348,6 +357,10 @@ def compare_draft(text,draft,source,target):
         if approaches["status"] in ("missing", "changed") and outcome["status"] != "hold":
             outcome["status"] = "changed"
         elif outcome["status"] == "same" and approaches["status"] == "uncertain":
+            outcome["status"] = "manual"
+    if source.get("review_only") or target.get("review_only"):
+        outcome["hold"] = True
+        if outcome["status"] == "same":
             outcome["status"] = "manual"
     outcome["movement_review"]=manual
     return outcome

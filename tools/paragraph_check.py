@@ -11,7 +11,7 @@ from tools import arrival_check as prior, handoff_cases
 from tools.clause_check import column_cases, notice_layout_cases, role_cases
 from tools.clause_check import audit, check, evaluate, reader, subset, template, unseen
 
-VERSIONS = (("before", reader.predict_arrival), ("current", reader.predict))
+VERSIONS = (("before", reader.predict_arrival), ("current", reader.predict_paragraph))
 NEW = "paragraph-field-20261229.json"
 
 
@@ -38,7 +38,7 @@ def archive(folder):
     changes = {}
     for text in sorted(texts):
         old = reader.predict_arrival(text, weights)
-        new = reader.predict(text, weights)
+        new = reader.predict_paragraph(text, weights)
         if old != new:
             keys = sorted(k for k in set(old) | set(new) if old.get(k) != new.get(k))
             for key in keys:

@@ -197,6 +197,7 @@ def main():
         ("section follow-up", [*PYTHON, "tools/handoff_check.py", "--fresh"]),
         ("paragraph scope", [*PYTHON, "tools/paragraph_check.py"]),
         ("paragraph follow-up", [*PYTHON, "tools/paragraph_check.py", "--fresh"]),
+        ("instruction scope", [*PYTHON, "tools/scope_check.py"]),
         ("arrival regression", [*PYTHON, "tools/arrival_check.py"]),
         ("arrival follow-up", [*PYTHON, "tools/arrival_check.py", "--fresh"]),
         ("arrival edit comparison", [*PYTHON, "tools/arrival_edits.py"]),

@@ -37,7 +37,7 @@ def _loading_blocks(value):
 
 
 def editorial_screen(text, result):
-    """Withhold possible work instructions in the desk only. Preserve raw predictions."""
+    """Withhold possible work instructions. Preserve the underlying reading."""
     if not result["model"]:
         return result
     value = text.translate(cr.WIDE)
