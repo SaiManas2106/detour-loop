@@ -67,6 +67,23 @@ class LiftStepTests(unittest.TestCase):
             self.assertIsNone(steps.extract(t))
         self.assertIsNone(steps.compare(None,steps.extract(text)))
 
+    def test_landmark_between_equipment_and_movement(self):
+        for marker in ("near the red kiosk", "at Exit R (Harbor Rd & Wharf Way)", "beside gate 32"):
+            t=f"Ride the elevator {marker} down to the tram."
+            step,=steps.extract(t)["moves"]
+            a,b=step["span"]
+            self.assertEqual(step["move"],"down")
+            self.assertEqual(t[a:b],"down")
+        for marker in ("near the gate then walk", "beside a ramp leading", "at exit 2 and climb"):
+            self.assertTrue(steps.extract(f"Use the lift {marker} up the hill.")["manual"])
+
+    def test_adjacent_is_context_only_if_the_whole_line_is_clear(self):
+        for noun in ("nearby working lift", "other elevator", "adjacent in-service lift"):
+            text=f"1. Use the {noun}.\n2. Take the lift down."
+            self.assertEqual([x["move"] for x in steps.extract(text)["moves"]],["down"])
+            self.assertTrue(steps.extract("Never "+text)["manual"])
+        self.assertTrue(steps.extract("Use the other lift to reach the plaza. Take the lift down.")["manual"])
+
     def test_movements_do_not_suppress_id_or_exit_conflicts(self):
         s="Use lift 3 near exit 5. Take the lift down to the train."
         p=inspect(s,s.replace("5","6"),"7")

@@ -4,7 +4,16 @@ import re
 
 LIFT = r"(?:lift|elevator)s?"
 ACTION = re.compile(r"\b(?:take|use|ride)\s+(?:(?:the|a|an|another|next|other|passenger)\s+){0,3}"
-                    + LIFT + r"\s+(up|down)\b(?!\s+to\s+\d+\s+(?:people|passengers|persons|kg|lb)\b)", re.I)
+                    + LIFT + r"(?:[ \t]+(?:at|by|beside|near|next to|opposite|inside|outside)"
+                    r"[ \t]+(?P<place>[^.;!?\n:]{1,96}?))?\s+(?P<move>up|down)\b"
+                    r"(?!\s+to\s+\d+\s+(?:people|passengers|persons|kg|lb)\b)", re.I)
+# Only an explicit neighboring-lift direction standing on its own qualifies
+# as context. It is not a second vertical step or a verified working lift.
+CONTEXT = re.compile(r"(?:^|[.!?;\n])\s*(?:\d+[.)]\s*)?(?:please\s+)?(?:use|take)\s+"
+                     r"(?:the\s+)?(?:adjacent|nearby|neighboring|neighbouring|other)\s+"
+                     r"(?:(?:in[- ]service|available|working)\s+)?"+LIFT+r"(?=\s*(?:[.!?;\n]|$))",re.I)
+INTERVENING = re.compile(r"\b(?:go|walk|step|head|then|take|ride|turn|climb|stairs?|ramp|escalators?|"
+                         r"before|after|leading|going|and|out|up|down)\b",re.I)
 UNCERTAIN = re.compile(
     r"\b(?:not|never|avoid|cannot|don['’]t|can't|no|instead|except|unless|either|or|otherwise|"
     r"alternatively|if|unavailable|closed|broken|out of (?:order|service)|mustn['’]t)\b",re.I)
@@ -17,9 +26,11 @@ def extract(text):
     hits = list(ACTION.finditer(text))
     if not hits:
         return None
-    blocked = bool(UNCERTAIN.search(text)) or len(hits)!=len(OTHER_LIFT.findall(text))
+    context=list(CONTEXT.finditer(text))
+    blocked = (bool(UNCERTAIN.search(text)) or len(hits)+len(context)!=len(OTHER_LIFT.findall(text))
+               or any(INTERVENING.search(m["place"] or "") for m in hits))
     return dict(manual=blocked,
-                moves=[] if blocked else [dict(move=m[1].lower(),span=list(m.span(1))) for m in hits],
+                moves=[] if blocked else [dict(move=m["move"].lower(),span=list(m.span("move"))) for m in hits],
                 platforms=[re.sub(r"\s+", "", m[1]).upper() for m in PLATFORM.finditer(text)])
 
 

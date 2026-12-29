@@ -148,6 +148,8 @@ def main():
         ("boundary timing", [*PYTHON, "tools/revision_audit.py"]),
         ("editor prompts", [*PYTHON, "tools/attention.py"]),
         ("unnumbered lift steps", [*PYTHON, "tools/steps_audit.py"]),
+        ("movement transfer", [*PYTHON, "tools/step_transfer.py"]),
+        ("movement retest", [*PYTHON, "tools/step_transfer.py", "--current"]),
         ("hourly workload", [*PYTHON, "tools/workload.py"]),
         ("draft workload", [*PYTHON, "tools/impact.py"]),
         ("replay", [*PYTHON, "tools/replay.py"]),

@@ -24,6 +24,10 @@ def audit():
         expected=[] if label["group"]=="operator-outage" else ["outside direct operator outages"]
         if result["review"]!=expected:
             raise ValueError(f"Check exposure of {label['id']}")
+    for item in role_audit.read("steps-west"):
+        history.add(item)
+        history.hashes.update(item["sha256"])
+        history.hashes.update(item["normalized"])
     return history,rows
 
 

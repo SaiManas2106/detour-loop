@@ -91,5 +91,11 @@ if __name__=="__main__":
     result=role_audit.read(name)
     if args.current and result["controls"]!=role_audit.read("steps-west-first")["controls"]:
         raise ValueError("Earlier ID predictions changed")
-    for group,counts in score(result).items():
+    measured=score(result)
+    for group,counts in measured.items():
         print(group,counts)
+    if args.current:
+        if measured["all"]["exact"]!=20 or measured["all"]["extra_ids"] or measured["known_ids"]["exact"]!=62:
+            raise ValueError("Check movement or equipment regression")
+    elif measured["all"]["manual"]!=8 or measured["all"]["missed"]!=10:
+        raise ValueError("Original movement failures changed")
