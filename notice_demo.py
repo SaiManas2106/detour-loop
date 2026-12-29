@@ -3,7 +3,7 @@ from functools import lru_cache
 
 import copy_reader
 import lift_steps
-import passenger_review
+import prose_review
 
 EXAMPLES = (
     ("Conflicting advice", "Affected equipment: Elevator 29\nDetour: Please use elevator 29."),
@@ -23,6 +23,7 @@ EXAMPLES = (
     ("Two directions, staff required", "L’ascensore n. 12 è fuori servizio.\nDirezione Porto: utilizzare l’ascensore 8 e poi prendere l’ascensore 15.\nDirezione Parco: utilizzare l’ascensore 8 e poi prendere l’ascensore 16.\nGli ascensori 15 e 16 sono utilizzabili solo con assistenza. Per usarli, contattare il personale."),
     ("Goods and passengers", "Lift 20 is unavailable. Use lift 31 for deliveries only. Passengers should use lift 45."),
     ("Three lifts, no lift numbers", "Take the lift down to the arcade.\nFollow signs for platforms 6/7 and take the lift up to the bridge.\nTake the lift down to the river exit."),
+    ("Same numbers, wrong lift", "Lift 12 is unavailable. Use lift 37 to reach the concourse."),
 )
 
 
@@ -34,23 +35,29 @@ def _load():
 def inspect(text, draft=None, lift_ids=None):
     if not isinstance(text, str) or not text.strip() or len(text) > 1600:
         raise ValueError("Supply one short notice.")
-    data = passenger_review.predict(text, _load())
+    data = prose_review.predict(text, _load())
     marks = [dict(span=span, role="location", id=None) for span in data["description_spans"]]
     marks.extend(dict(span=x["span"], role="map", id=x["id"]) for x in data["map_leads"])
     check = None
     copied = None
     directions = None
     movements = None
+    prose = None
     if lift_ids is not None:
-        copied=passenger_review.compare(data,copy_reader.parse_ids(lift_ids))
+        copied=prose_review.compare(data,copy_reader.parse_ids(lift_ids))
     marks.extend(dict(span=x["span"], role="track", id=x["id"]) for x in data["track_leads"])
     if draft is not None:
         if not isinstance(draft,str) or not draft.strip() or len(draft)>1600:
             raise ValueError("Supply one short draft.")
-        draft_data=passenger_review.predict(draft,_load())
-        directions=passenger_review.compare_directions(data,draft_data)
+        draft_data=prose_review.predict(draft,_load())
+        directions=prose_review.compare_directions(data,draft_data)
         movements=lift_steps.compare(data["steps"],draft_data["steps"])
-        if (directions is None and movements is None) or data["places"] or draft_data["places"]:
+        places = data["places"] or draft_data["places"]
+        if directions is None and movements is None and not data["steps"] and (
+                not places or any(row[k] for row in (data,draft_data)
+                                  for k in ("model","affected","maintenance","goods","warnings"))):
+            prose=prose_review.compare_prose(data,draft_data)
+        if places or (directions is None and movements is None and prose is None):
             check=copy_reader.compare_exits(data,draft_data)
     marks.extend(dict(span=x["span"], role="goods", id=x["id"]) for x in data["goods"])
     for item in data["warnings"]:
@@ -66,13 +73,13 @@ def inspect(text, draft=None, lift_ids=None):
             marks.append(dict(span=span, role="affected", id=item["id"]))
     marks.extend(dict(span=x["span"], role="affected", id=x["id"]) for x in data["maintenance"])
     for item in data["affected"]:
-        if not data["paths"] and (not copied or item["id"] not in copied["affected"]):
+        if not data["paths"] and not prose and (not copied or item["id"] not in copied["affected"]):
             continue
         mark=dict(span=item["span"], role="affected", id=item["id"])
         if mark not in marks:
             marks.append(mark)
     return dict(marks=sorted(marks, key=lambda x: x["span"]),
-                movements=movements, steps=data["steps"],
+                movements=movements, steps=data["steps"], prose=prose,
                 affected=sorted({m["id"] for m in data["affected"]}),
                 directions=directions, goods=sorted({m["id"] for m in data["goods"]}),
                 paths=data["paths"], assisted=data["assisted"], conditions=data["condition_spans"],
@@ -88,6 +95,13 @@ def fixtures():
     for name,text in EXAMPLES:
         result=inspect(text)
         entry=dict(name=name,text=text,result=result)
+        if name=="Same numbers, wrong lift":
+            variants=(("Swapped lift roles","Lift 37 is unavailable. Use lift 12 to reach the concourse."),
+                      ("Copied the outage","Lift 12 is unavailable. Use lift 12 to reach the concourse."),
+                      ("No replacement ID","Lift 12 is unavailable. Ask staff for help."),
+                      ("Corrected wording","Lift 12 is unavailable. Take lift 37 to reach the concourse."))
+            entry["drafts"]=[dict(name=label,text=draft,reading=inspect(text,draft))
+                             for label,draft in variants]
         if result["paths"]:
             # The invented example has two destinations and a shared first lift.
             first,second,conditions=text.splitlines()[1:]
@@ -161,7 +175,7 @@ def archive_demo(status,scale,paired):
                       conflicts=row["conflict"],update_spans=row["updated"])
         examples.append(dict(title=title,alert=key,description=description,
                              affected=row["affected"],expected=row["after"],draft=draft,
-                             result=passenger_review.compare(source,draft),
+                             result=prose_review.compare(source,draft),
                              url="https://performancedata.mbta.com/",literal=True))
     all_rows = scale["all"]
     controls = paired["all"]

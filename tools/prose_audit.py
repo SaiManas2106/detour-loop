@@ -125,6 +125,24 @@ def summary(report):
     return groups
 
 
+def prior_readings(reader,private):
+    """Keep earlier claims separate. These checks overlap and are never pooled."""
+    from tools import status_audit
+    print("Prior readings unchanged",status_audit.regression(private,reader))
+    if private:
+        from tools import cross_agency
+        weights=reader.load()
+        for group in cross_agency.LOCKS:
+            count=links=0
+            for key,_,_,text,expected in cross_agency.inputs(group):
+                ids=reader.predict(text,weights)["model"]
+                if set(ids)!=set(expected) or ids!=frozen.predict(text,weights)["model"]:
+                    raise ValueError("Check prior reading "+str(key))
+                count+=1
+                links+=len(ids)
+            print(group,count,"prior cases,",links,"expected recommendations retained")
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--captures",type=Path)
@@ -156,13 +174,21 @@ def main():
             raise ValueError("Untraceable reading")
         print(p["id"],p["ids"],"affected",p["affected"],"works",p["maintenance"])
     if args.current:
+        prior_readings(reader,bool(args.captures))
         first=read("prose-first")
         for a,b,y in zip(first["readings"],result["readings"],rows,strict=True):
-            if (set(a["ids"]) & set(y["expected"]))-set(b["ids"]):
-                raise ValueError("Lost expected recommendation")
+            if a["id"]!=b["id"] or set(b["ids"])!=set(y["expected"]):
+                raise ValueError("Unexpected recommendation for "+y["id"])
+            if "listed" in y:
+                field="maintenance" if y["group"]=="work-program" else "affected"
+                if sorted(y["listed"])!=b[field]:
+                    raise ValueError("Unexpected "+field+" IDs for "+y["id"])
         for a,b in zip(first["edits"]["rows"],tested["rows"],strict=True):
-            if a["id"]!=b["id"] or (set(a["original"]["ids"])&set(a["expected"]))-set(b["original"]["ids"]):
-                raise ValueError("Lost an original Boston recommendation")
+            if a["id"]!=b["id"] or not b["original"]["exact"] or b["original"]["decision"]!="same":
+                raise ValueError("Original did not reproduce for "+b["id"])
+            for label in ("swapped","copied"):
+                if not b[label]["exact"] or b[label]["decision"]!="hold":
+                    raise ValueError("Check "+label+" draft for "+b["id"])
     print("Excluded",tested["excluded"])
     print(summary(tested))
 
