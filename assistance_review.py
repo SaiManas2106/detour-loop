@@ -13,6 +13,7 @@ import multilingual_review
 import linked_access
 import support_actions
 import advice_context
+import nordic_access
 import access_evidence
 import passenger_scope
 import passenger_context
@@ -314,8 +315,12 @@ def predict_actions(text, weights, *, choose=audience_role.select):
     return support_actions.apply(text, predict_linked(text, weights, choose=choose))
 
 
-def predict(text, weights, *, choose=audience_role.select):
+def predict_advice(text, weights, *, choose=audience_role.select):
     return advice_context.apply(text, predict_actions(text, weights, choose=choose))
+
+
+def predict(text, weights, *, choose=audience_role.select):
+    return nordic_access.apply(text, predict_advice(text, weights, choose=choose))
 
 
 def changed_support(text,draft,source,target):

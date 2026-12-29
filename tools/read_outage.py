@@ -8,7 +8,7 @@ import time
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import assistance_review
-from advice_context import passenger_cue
+from nordic_access import cue as passenger_cue
 import entry_review
 import location_reader
 import context_reader

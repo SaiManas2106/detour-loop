@@ -14,7 +14,7 @@ from tools.actions_check import audit, reader, check, evaluate, template, unseen
 
 
 NEW = "advice-field-20261229.json"
-VERSIONS = (("before", reader.predict_actions), ("current", reader.predict))
+VERSIONS = (("before", reader.predict_actions), ("current", reader.predict_advice))
 
 
 def previous(folder):
