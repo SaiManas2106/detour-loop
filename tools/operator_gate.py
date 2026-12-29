@@ -11,6 +11,9 @@ DATA = Path(__file__).resolve().parents[1]/"data"
 # Previous sources identified by directory IDs or archived by a third party.
 # This map is evaluation metadata only. The reader never sees it.
 FAMILIES = (
+    ("Metropolitano de Lisboa","Metro de Lisboa","Lisbon Metro","Metropolitano de Lisboa E.P.E."),
+    ("Hangang Plus Plus","Hangang Plus","한강플플","J-Bug"),
+    ("Regional Transportation District (Denver)","Denver RTD","RTD Denver"),
     ("Thameslink","Govia Thameslink Railway","GTR","Thameslink Railway","Govia Thameslink Railway Limited"),
     ("Taiwan Railway Corporation","Taiwan Railways Administration","Taiwan Railway","臺灣鐵路股份有限公司","國營臺灣鐵路股份有限公司"),
     ("Greater Anglia","Greater Anglia Railway"),
@@ -118,7 +121,7 @@ def history():
     prior=History()
     for path in sorted(DATA.glob("*.json")):
         # These rounds are replayed in order after the earlier evidence.
-        if path.name.startswith(("copy-", "feed-", "swap-", "direction-", "steps-")):
+        if path.name.startswith(("copy-", "feed-", "swap-", "direction-", "steps-", "prose-")):
             continue
         for r in records(json.loads(path.read_bytes())):
             prior.add(r)
@@ -168,8 +171,8 @@ def main():
     if args.batch:
         import sys
         sys.path.insert(0,str(DATA.parent))
-        from tools import steps_audit
-        prior,_=steps_audit.audit()
+        from tools import prose_audit
+        prior,_=prose_audit.audit()
         rows=screen_batch(prior,json.loads(args.batch.read_bytes()))
     for r in rows:
         print(r["id"],r["operator"],", ".join(r["review"]) or "check provenance manually")
