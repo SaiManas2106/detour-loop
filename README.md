@@ -18,6 +18,10 @@ Run `python -B tools/replay.py` with Python 3.11+ and open `artifacts/Detour-Loo
 
 ![Two archived directions pointing back to each other, with two draft holds and a separate wording check](docs/review-desk.png)
 
+## Why check before the next update?
+
+At Quincy Adams, two notices pointed to each other for **11 minutes and 26 seconds** between hourly checks. The second window began 13 seconds after publication. Choose **Why timing matters** on the opening screen to replay the sequence. Give the editor five minutes to respond, then compare with a regular five-minute check. [See the timeline](docs/schedule.png) · [Review the historical comparison and DSB test](docs/recheck.md)
+
 ## What earns another review?
 
 In **Impact**, try **When does the editor need to reread the text?** A [two-year Boston replay](docs/attention.md) found **244 scheduled starts or expiries without a new publication**. If an editor already skips unchanged withdrawals, the comparison shows four fewer full-text prompts in 2021 and 1,698 fewer in 2022. Change that assumption to see the effect. The comparison measures prompts. Human time savings remain unknown.
@@ -76,6 +80,7 @@ Both studies use historical Boston notices. They assess the review workflow at a
 | Question | Observed result | Where it applies |
 |---|---|---|
 | Which lines appear first? | [12 of 22 shown](docs/impact.md), including two ambiguous lines displaced by search ranking | Five known fictional drafts. A simple local rule tied this result. All lines remain inspectable. |
+| When would a check catch the overlap? | [14 of 19 on the hour, 18 at publication, 19 with planned starts](docs/recheck.md) | Immediate checks on selected bounded pairs. With five minutes of response delay, the last policy caught 16. |
 | Does timing reduce false alarms? | [15 extra flags fell to zero](docs/confirm-results.md), with 24/25 relevant links found | 32 selected historical pairs. Time-aware number matching tied the first review. |
 | Can repeated checks run faster? | [119.86 s to 4.76 s](data/workload.json) median engine time, identical output at 8,664 hourly observations | Six paired laptop runs on repeated archived wording. Human review time remains unmeasured. |
 
