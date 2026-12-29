@@ -105,13 +105,13 @@ def read(text):
     return links,down,routes,sorted(set(restricted)),sorted(conditions)
 
 
-def predict(text,weights):
-    result=previous.predict(text,weights)
-    result.update(paths=[],assisted=[],condition_spans=[])
+def predict(text,weights,*,additional_filter=None):
+    result=previous.predict(text,weights,additional_filter=additional_filter)
+    result.update(paths=[],assisted=[],condition_spans=[],instruction_mentions=[])
     if "ascensor" not in text.casefold():
         return result
     links,down,paths,assisted,conditions=read(text)
-    result.update(paths=paths,assisted=assisted,condition_spans=conditions)
+    result.update(paths=paths,assisted=assisted,condition_spans=conditions,instruction_mentions=links)
     result["affected"].extend(down)
     for m in links:
         key=m["id"]

@@ -1,10 +1,11 @@
 'use strict';
 function copyVerdict(c){
  const hold=c.affected?.length?' The draft names a lift reported unavailable ('+c.affected.map(esc).join(', ')+'). Hold for verification.':
+   c.goods?.length?' The draft names a lift mentioned for goods ('+c.goods.map(esc).join(', ')+'). Hold for verification.':
    c.maintenance?.length?' The draft names a lift in the work notice ('+c.maintenance.map(esc).join(', ')+'). Hold for verification.':
    c.conditions?' Hold for verification. The numbers alone cannot confirm which instructions apply.':
    c.hold?' Hold for source verification regardless of the list.':'';
- if((c.affected?.length||c.maintenance?.length)&&!c.source.length)return 'No numbered alternative was identified.'+hold;
+ if((c.affected?.length||c.goods?.length||c.maintenance?.length)&&!c.source.length)return 'No numbered alternative was identified.'+hold;
  if(c.status==='manual')return 'Review manually. No direct replacement IDs were found.'+hold;
  if(c.status==='same')return 'The lift IDs match.'+hold+' Check the rest of the wording.';
  return [c.missing.length?'Missing from the draft — '+c.missing.map(esc).join(', ')+'.':'',
@@ -377,6 +378,21 @@ function exitVerdict(c){
 (() => {
  const panel=$('#noticeCheck'), dest=$('#noticeDemo');
  let ticket=0;
+ const compareDirections=c=>{
+    const manual=c.status==='manual';
+    const changed=c.status==='different';
+    const title=manual?'Verify the destination names':changed?'The lift sequence changed':'The lift sequences match';
+    const why=manual?'Some directions were missing, repeated or unclear. Compare the original lines manually.':
+      changed&&c.same_ids?'The draft contains the same lift numbers. Check each destination before publishing.':
+      changed?'Check the changed steps against the original notice.':'The same destinations have the same lifts in order. Check the surrounding instructions too.';
+    const ids=items=>items.length?items.map(esc).join(' → '):'Unclear';
+    const missing=c.unconfirmed_assistance.length?'The draft does not confirm staff assistance for '+c.unconfirmed_assistance.map(esc).join(', ')+'.':
+      c.conditions&&!c.draft_conditions?'The original access conditions could not be confirmed in the draft.':'Verify the access conditions and source dates.';
+    return `<section class="pathDiff" id="directionFinding"><h2>${title}</h2><p>${why}</p>
+      ${c.rows.length?`<table><caption>Lift order by direction</caption><thead><tr><th scope="col">Toward</th><th scope="col">Notice</th><th scope="col">Draft</th></tr></thead><tbody>
+      ${c.rows.map(r=>`<tr class="${r.same?'':'changed'}"><th scope="row">${esc(r.direction)}</th><td>${ids(r.source)}</td><td>${ids(r.draft)}<small>${r.same?'Matches':manual?'Check':'Changed'}</small></td></tr>`).join('')}</tbody></table>`:''}
+      <p class="pathHold"><b>Hold for review.</b> ${missing}</p></section>`;
+ };
  const draw=(text,output)=>{
     const chars=Array.from(text);
     let at=0, html='';
@@ -388,11 +404,12 @@ function exitVerdict(c){
     const warnings=output.marks.filter(m=>m.role==='warning').map(m=>m.id);
     const map=output.marks.filter(m=>m.role==='map').map(m=>m.id);
     const described=output.marks.some(m=>m.role==='location');
-    const title=output.copied?.maintenance?.length?'Check the lift named in the work notice':output.copied?.affected?.length?'Check the unavailable lift in the draft':output.conflicts.length?'Check the same lift in both fields':output.paths?.length?'Check the lifts for each direction':output.conditions?.length?'Check access conditions':output.suggested.length?'Check the suggested IDs':described?'A lift is described without an ID':'No recommendation identified';
+    const title=output.goods?.length?'Separate goods and passenger use':output.copied?.maintenance?.length?'Check the lift named in the work notice':output.copied?.affected?.length?'Check the unavailable lift in the draft':output.conflicts.length?'Check the same lift in both fields':output.paths?.length?'Check the lifts for each direction':output.conditions?.length?'Check access conditions':output.suggested.length?'Check the suggested IDs':described?'A lift is described without an ID':'No recommendation identified';
     const result=$('#noticeResult');
-    result.innerHTML=`<h2>${title}</h2><p class="original">${html}${esc(chars.slice(at).join(''))}</p>
+    result.innerHTML=`${output.directions?compareDirections(output.directions)+'<span class="sourceLabel">Original notice</span>':`<h2>${title}</h2>`}<p class="original">${html}${esc(chars.slice(at).join(''))}</p>
       ${output.conflicts.length?`<p><b>Affected and suggested</b> · ${esc(output.conflicts.join(', '))}. Hold for verification.</p>`:''}
       ${output.affected?.length&&!output.conflicts.length?`<p><b>Reported unavailable in this text</b> · ${output.affected.map(esc).join(', ')}</p>`:''}
+     ${output.goods?.length?`<p><b>Named for moving goods</b> · ${output.goods.map(esc).join(', ')}. This instruction does not establish passenger access.</p>`:''}
      ${output.maintenance?.length?`<p><b>Named in the work notice</b> · ${esc(output.maintenance.join(', '))}. ${output.maintenance.some(id=>output.suggested.includes(id))?'This ID also appears in a recommendation. Hold for verification.':'Verify the work dates and the alternative separately.'}</p>`:''}
      ${output.spacing_repaired?'<p class="mini">The reader treated a damaged space as whitespace. Check the original numbers above.</p>':''}
      ${described?'<p><b>Check which lift this means.</b> The highlighted description needs a station record or confirmation from the operator.</p>':''}
@@ -400,7 +417,7 @@ function exitVerdict(c){
       ${output.places?.length?`<p><b>Places in the directions</b> · ${output.places.map(x=>(x.kind==='exit'?'Exit ':'')+esc(x.key)).join(', ')}</p>`:''}
       ${output.update?'<p><b>Restoration wording found.</b> Check whether an update supersedes the earlier direction.</p>':''}
       ${output.tracks?.length?`<p><b>Track references to verify</b> · ${output.tracks.map(x=>'Lift '+esc(x.id)+' and track '+esc(x.track)).join(', ')}. These are location clues only.</p>`:''}
-      ${output.paths?.length?`<div class="directions"><b>Keep each direction separate</b>
+      ${output.paths?.length&&!output.directions?`<div class="directions"><b>Keep each direction separate</b>
         ${output.paths.map(p=>`<div><span>Toward ${esc(p.direction)}</span><strong>${p.ids.map(esc).join(' → ')}</strong></div>`).join('')}
         <p class="mini">Arrows show the order printed in this notice. Verify each step before copying it.</p></div>`:''}
       ${output.conditions?.length?`<div class="exitFinding"><b>${output.assisted?.length?'Staff assistance indicated for '+output.assisted.map(esc).join(', '):'Check access conditions'}</b>
@@ -409,7 +426,7 @@ function exitVerdict(c){
       ${output.copied?`<p class="exitFinding" id="liftFinding"><b>Lift ID check</b> · ${copyVerdict(output.copied)}</p>`:''}
       ${output.comparison?`<p class="exitFinding"><b>Exit check</b> · ${exitVerdict(output.comparison)}</p>`:''}
       ${warnings.length?`<p><b>Explicit warnings</b> · ${esc(warnings.join(', '))}</p>`:''}
-      <p><b>${output.paths?.length?'All referenced alternatives, unordered':described?'Suggested IDs':'Suggested by the text'}</b> · ${esc(output.suggested.join(', ')||'None detected')}</p>
+      ${output.paths?.length?'':`<p><b>${described?'Suggested IDs':'Suggested by the text'}</b> · ${esc(output.suggested.join(', ')||'None detected')}</p>`}
       <p class="mini">Check the wording and current conditions. This reading never changes a decision or confirms that a lift works.</p>`;
  };
  panel.ontoggle=async()=>{
@@ -418,19 +435,45 @@ function exitVerdict(c){
        const entries=(studyData || await dataset('research')).reader_examples;
        const local=!recording && ['127.0.0.1','localhost'].includes(location.hostname);
        dest.innerHTML=`<div class="iReaderGrid"><div><label class="picker"><span class="upper">Invented example</span><select id="noticeChoice">${entries.map((e,i)=>`<option value="${i}">${esc(e.name)}</option>`).join('')}</select></label>
-       ${local?'<textarea id="noticeText" rows="3" maxlength="1600" aria-label="Standalone example text"></textarea><label class="mini">Compare exit numbers in a draft (optional)<textarea id="noticeDraft" rows="2" maxlength="1600" placeholder="Use the lifts near exits 2 and 9."></textarea></label><label class="mini">Lift IDs copied into the draft (optional)<input id="liftDraft" maxlength="160" placeholder="02, 07 or none" autocomplete="off"></label><button class="primary" id="noticeRead">Check wording</button>':''}
+       <div id="draftPicker" hidden><label class="picker"><span class="upper">Compare a draft</span><select id="draftVariant"></select></label>
+       ${local?'':'<details id="draftOriginal" hidden><summary>Read the draft</summary><p id="draftPreview"></p></details>'}</div>
+       ${local?'<textarea id="noticeText" rows="3" maxlength="1600" aria-label="Standalone example text"></textarea><label class="mini">Compare directions or exit numbers (optional)<textarea id="noticeDraft" rows="2" maxlength="1600" placeholder="Use the lifts near exits 2 and 9."></textarea></label><label class="mini">Lift IDs copied into the draft (optional)<input id="liftDraft" maxlength="160" placeholder="02, 07 or none" autocomplete="off"></label><button class="primary" id="noticeRead">Check wording</button>':''}
        <p class="mini">${local?'Checked by the Python reader on this computer. Use public text. Nothing is saved.':'Saved local model readings. Run the Python desk on your computer to check new text.'}</p>
        </div><div id="noticeResult" role="status" aria-live="polite"></div></div>`;
        const choice=$('#noticeChoice');
-       choice.onchange=()=>{
+       const picker=$('#draftPicker'),templates=$('#draftVariant');
+       const showDraft=()=>{
           ticket++;
           const entry=entries[+choice.value];
-          if(local){$('#noticeText').value=entry.text;$('#noticeDraft').value='';$('#liftDraft').value=''}
-          draw(entry.text,entry.result);
+          const sample=entry.drafts?.[+templates.value];
+          if(local){
+             $('#noticeText').value=entry.text;
+             $('#noticeDraft').value=sample?.text||'';
+             $('#liftDraft').value='';
+          }else{
+             $('#draftPreview').textContent=sample?.text||'';
+             $('#draftOriginal').hidden=!sample;
+          }
+          draw(entry.text,sample?{...entry.result,directions:sample.comparison}:entry.result);
+       };
+       templates.onchange=()=>{if(templates.value!=='custom'){templates.querySelector('option[value="custom"]')?.remove();showDraft()}};
+       choice.onchange=()=>{
+          const entry=entries[+choice.value];
+          picker.hidden=!entry.drafts;
+          templates.innerHTML='<option value="-1">Notice only</option>'+(entry.drafts||[]).map((d,i)=>`<option value="${i}">${esc(d.name)}</option>`).join('');
+          templates.value=entry.drafts?'0':'-1';
+          showDraft();
        };
        choice.onchange();
        if(local){
-          $('#liftDraft').oninput=$('#noticeDraft').oninput=$('#noticeText').oninput=()=>{ticket++;$('#noticeResult').textContent='Check the edited wording to see an updated reading.'};
+          $('#liftDraft').oninput=$('#noticeDraft').oninput=$('#noticeText').oninput=()=>{
+             ticket++;
+             if(!picker.hidden){
+                if(!templates.querySelector('option[value="custom"]'))templates.add(new Option('Edited text','custom'));
+                templates.value='custom';
+             }
+             $('#noticeResult').textContent='Check the edited wording to see an updated reading.';
+          };
           $('#noticeRead').onclick=async()=>{
              const text=$('#noticeText').value,draft=$('#noticeDraft').value,lifts=$('#liftDraft').value.trim(), id=++ticket;
              if(!text.trim()){$('#noticeResult').textContent='Enter one notice to check.';return}

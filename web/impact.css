@@ -170,3 +170,28 @@
 #noticeResult .directions strong{font-variant-numeric:tabular-nums;color:#103a36}
 #noticeResult .directions .mini,#noticeResult .exitFinding p{margin:8px 0 0;font-weight:400}
 #noticeResult .exitFinding details{margin-top:8px}
+#noticeResult mark.goods{background:#ffdfb1;color:#663009}
+#draftPicker{margin:14px 0}
+#draftPicker details{margin:12px 0;font-size:14px}
+#draftPreview{white-space:pre-wrap;overflow-wrap:anywhere}
+.pathDiff{background:white;border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}
+.pathDiff h3,.pathDiff p{margin:0 0 8px}
+.pathDiff p{line-height:1.55;font-size:14px}
+.pathDiff table{width:100%;table-layout:fixed;margin:14px 0;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.pathDiff caption{text-align:left;font-weight:650;margin-bottom:6px}
+.pathDiff th,.pathDiff td{padding:9px 5px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.pathDiff thead th{color:#42596a;font-size:13px}
+.pathDiff td small{display:block;color:#175a48;font-weight:620;margin-top:3px}
+.pathDiff .changed td:last-child{background:#ffecd9;color:#6d310b;font-weight:700}
+.pathDiff .changed td small{color:#873808}
+.pathDiff .pathHold{margin:0;border-left:3px solid #bd6726;padding-left:9px;color:#693711}
+@media(max-width:450px){.pathDiff{padding:10px}.pathDiff td,.pathDiff th{padding:8px 2px;font-size:13px}#noticeResult{padding:12px}}
+#noticeCheck .picker .upper{display:block;color:#435567}
+#noticeCheck details{border:none;background:transparent}
+#noticeCheck details summary,#noticeCheck>summary{display:flex;align-items:center;gap:8px;line-height:1.45;min-height:36px}
+#noticeCheck details summary::before,#noticeCheck>summary::before{content:"";width:6px;height:6px;flex-shrink:0;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg)}
+#noticeCheck details[open] summary::before,#noticeCheck[open]>summary::before{transform:rotate(45deg)}
+#noticeCheck .pathDiff h2{font-size:18px;margin:0 0 8px;letter-spacing:-.3px}
+#noticeCheck .sourceLabel{display:block;font-size:13px;font-weight:650;margin-top:18px}
+#noticeCheck #draftOriginal summary{font-weight:620;color:var(--blue)}
+#noticeResult .original{margin-top:7px}

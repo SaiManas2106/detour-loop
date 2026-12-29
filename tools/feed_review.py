@@ -114,6 +114,8 @@ def check(versions,reader,weights):
                          scope=scope(text),recommended=sorted(set(result["model"])),
                          conflict=bool(result["conflicts"] or set(result["model"]).intersection(
                          m["id"] for m in result.get("maintenance",[]))),updated=bool(result["update_spans"])))
+        if result.get("goods"):
+            rows[-1]["goods"]=True
         if result.get("paths") or result.get("condition_spans"):
             rows[-1]["conditions"]=True
     if not rows:
@@ -132,6 +134,8 @@ def review(snapshot,reader):
             reasons.append("Compare track or equipment numbers across entries")
         if item["recommendations_changed"]:
             reasons.append("Different recommended IDs")
+        if any(r.get("goods") for r in item["versions"]):
+            reasons.append("Separate goods handling from passenger instructions")
         if any(r.get("conditions") for r in item["versions"]):
             reasons.append("Keep directions separate and verify access conditions")
         if any(r["conflict"] or r["updated"] for r in item["versions"]):
@@ -145,12 +149,12 @@ def review(snapshot,reader):
 
 
 def main():
-    import access_reader
+    import passenger_review
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("snapshot",type=Path)
     args = parser.parse_args()
     try:
-        print(json.dumps(review(collect(args.snapshot),access_reader),indent=2))
+        print(json.dumps(review(collect(args.snapshot),passenger_review),indent=2))
     except (OSError,ValueError,TypeError,KeyError,AttributeError) as err:
         parser.exit(2,f"Cannot review this snapshot ({err}).\n")
 

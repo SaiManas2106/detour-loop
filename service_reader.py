@@ -56,11 +56,11 @@ def additional(text,existing,starts):
             yield [start,start+len(fragment)]
 
 
-def predict(text,weights):
+def predict(text,weights,*,additional_filter=None):
     work=[]
     def is_work(source,m):
         if not maintenance(source,m):
-            return False
+            return bool(additional_filter and additional_filter(source,m))
         key,a,b=m.codes[0]
         work.append(dict(id=key,span=[a,b]))
         return True

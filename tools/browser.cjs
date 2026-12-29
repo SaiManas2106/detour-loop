@@ -106,7 +106,7 @@ const assert=require('node:assert/strict');
  async function tryLab(mobile=false){
    await p.locator('#labTab').click();
    await p.waitForSelector('#labForms .labRow');
-   await p.locator('#noticeCheck summary').click();
+   await p.locator('#noticeCheck>summary').click();
    await p.waitForSelector('#noticeChoice');
    await p.selectOption('#noticeChoice','0');
    assert.match(await p.innerText('#noticeResult'),/Affected and suggested/);
@@ -169,6 +169,33 @@ const assert=require('node:assert/strict');
      assert.match(await p.innerText('#noticeResult .exitFinding'),/Same exit numbers/);
    }
    await p.selectOption('#noticeChoice','14');
+   assert.match(await p.innerText('#directionFinding'),/same lift numbers/);
+   assert.equal(await p.locator('#noticeResult .suggested').count(),4);
+   const surface=p.url().startsWith('file:')?'portable':'local';
+   await p.locator('#noticeCheck').screenshot({path:path.join(dir,'directions-'+surface+'-'+p.viewportSize().width+'.png')});
+   assert.equal(await p.locator('#directionFinding .changed').count(),2);
+   assert.match(await p.locator('#directionFinding .changed').first().innerText(),/Porto\s*8 → 15\s*8 → 16/);
+   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),p.viewportSize().width);
+   if(p.url().startsWith('file:')){
+     await p.locator('#draftOriginal summary').click();
+     assert.match(await p.innerText('#draftPreview'),/Porto: .*16/);
+   }else{
+     await p.locator('#noticeRead').click();
+     await p.waitForSelector('#directionFinding .changed');
+     assert.equal(await p.locator('#directionFinding .changed').count(),2);
+     await p.fill('#noticeDraft','Direzione <img src=x>: prendere l’ascensore 8.');
+     await p.locator('#noticeRead').click();
+     await p.waitForSelector('#directionFinding');
+     assert.equal(await p.locator('#noticeResult img').count(),0);
+     assert.match(await p.innerText('#directionFinding'),/Verify the destination/);
+   }
+   await p.selectOption('#draftVariant','1');
+   assert.match(await p.innerText('#directionFinding'),/does not confirm staff assistance for 15, 16/);
+   await p.selectOption('#draftVariant','2');
+   assert.match(await p.innerText('#directionFinding'),/sequences match/);
+   assert.equal(await p.locator('#directionFinding .changed').count(),0);
+   assert.match(await p.innerText('#directionFinding'),/Hold for review/);
+   await p.selectOption('#draftVariant','-1');
    const directions=p.locator('#noticeResult .directions>div');
    assert.equal(await directions.count(),2);
    assert.match(await directions.first().innerText(),/Porto\s*8 → 15/);
@@ -182,6 +209,16 @@ const assert=require('node:assert/strict');
      await p.locator('#noticeRead').click();
      await p.waitForSelector('#liftFinding');
      assert.match(await p.innerText('#liftFinding'),/IDs match.*Hold.*numbers alone/);
+   }
+   await p.selectOption('#noticeChoice','15');
+   assert.equal(await p.locator('#draftPicker').isVisible(),false);
+   assert.equal(await p.locator('#noticeResult mark.goods').innerText(),'31');
+   assert.equal(await p.locator('#noticeResult .suggested').innerText(),'45');
+   if(!p.url().startsWith('file:')){
+     await p.fill('#liftDraft','31');
+     await p.locator('#noticeRead').click();
+     await p.waitForSelector('#liftFinding');
+     assert.match(await p.innerText('#liftFinding'),/goods.*Hold/);
    }
    await p.selectOption('#noticeChoice','12');
    assert.equal(await p.locator('#noticeResult mark.affected').innerText(),'３');
@@ -205,7 +242,7 @@ const assert=require('node:assert/strict');
    await p.selectOption('#noticeChoice','6');
    assert.equal(await p.locator('#noticeResult .location').innerText(),'Only between 9.30 and 17.00, use the lift inside the market');
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),p.viewportSize().width);
-   await p.locator('#noticeCheck summary').click();
+   await p.locator('#noticeCheck>summary').click();
    await p.selectOption('#labCases','demo0');
    await p.locator('#resetLab').click();
    assert.equal(await p.locator('#labCases option').count()>=77,true);
