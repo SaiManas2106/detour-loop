@@ -398,6 +398,18 @@ const assert=require('node:assert/strict');
  async function verifyImpact(){
    await p.locator('#compareQueue').click();
    await p.waitForSelector('#queueSummary');
+   const log=p.locator('#promptReport article');
+   assert.equal(await log.count(),2);
+   assert.match(await log.first().innerText(),/4\s+fewer full-text/);
+   assert.match(await log.last().innerText(),/1,698\s+fewer full-text/);
+   await p.locator('#promptProof').screenshot({path:path.join(dir,'prompts-'+p.viewportSize().width+'.png')});
+   await p.locator('#skipWithdrawals').uncheck();
+   assert.match(await log.first().innerText(),/1,746\s+fewer full-text/);
+   assert.match(await log.last().innerText(),/3,492\s+fewer full-text/);
+   await log.first().locator('summary').click();
+   assert.match(await log.first().innerText(),/1,856 timing checks/);
+   await log.first().locator('summary').click();
+   await p.locator('#skipWithdrawals').check();
    assert.match(await p.innerText('#queueSummary'),/10 fewer lines[\s\S]*12 of 12/);
    assert.equal(await p.locator('#queueLines li').count(),6);
    assert.equal(await p.locator('#queueLines li.needed').count(),3);

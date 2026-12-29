@@ -146,6 +146,7 @@ def main():
         ("transfer and known cases", [*PYTHON, "tools/context_eval.py"]),
         ("updated recommendations", [*PYTHON, "tools/update_readings.py"]),
         ("boundary timing", [*PYTHON, "tools/revision_audit.py"]),
+        ("editor prompts", [*PYTHON, "tools/attention.py"]),
         ("hourly workload", [*PYTHON, "tools/workload.py"]),
         ("draft workload", [*PYTHON, "tools/impact.py"]),
         ("replay", [*PYTHON, "tools/replay.py"]),

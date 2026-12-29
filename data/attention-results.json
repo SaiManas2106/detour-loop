@@ -1,0 +1,140 @@
+{
+  "2021": {
+    "alerts": 1745,
+    "excluded": 7,
+    "counts": {
+      "points": 11244,
+      "read": 1792,
+      "events": 3649,
+      "published": 3538,
+      "first": 1745,
+      "updated_text": 47,
+      "unchanged_at_publication": 1746,
+      "unchanged_nonwithdrawn": 4,
+      "clock": 111,
+      "expiry": 79,
+      "both": 16,
+      "timing": 1856,
+      "log": 1
+    },
+    "first_examples": {
+      "timing": {
+        "id": "380793",
+        "at": 1609536212,
+        "lift": "876",
+        "published": true,
+        "previous": "open",
+        "state": "withdrawn",
+        "fields": [
+          "window",
+          "withdrawal",
+          "state"
+        ]
+      },
+      "clock": {
+        "id": "380934",
+        "at": 1610357400,
+        "lift": "908",
+        "published": false,
+        "previous": "scheduled",
+        "state": "active",
+        "fields": [
+          "state"
+        ]
+      },
+      "read": {
+        "id": "381300",
+        "at": 1612175335,
+        "lift": "847",
+        "published": true,
+        "previous": "active",
+        "state": "scheduled",
+        "fields": [
+          "wording",
+          "window",
+          "state"
+        ]
+      },
+      "log": {
+        "id": "383895",
+        "at": 1614366006,
+        "lift": "849",
+        "published": true,
+        "previous": "scheduled",
+        "state": "scheduled",
+        "fields": [
+          "metadata"
+        ]
+      }
+    },
+    "failures": []
+  },
+  "2022": {
+    "alerts": 1804,
+    "excluded": 4,
+    "counts": {
+      "points": 16830,
+      "read": 1841,
+      "events": 5466,
+      "published": 5333,
+      "first": 1804,
+      "updated_text": 37,
+      "unchanged_at_publication": 3492,
+      "unchanged_nonwithdrawn": 1698,
+      "clock": 133,
+      "expiry": 109,
+      "both": 17,
+      "timing": 1939,
+      "log": 1686
+    },
+    "first_examples": {
+      "timing": {
+        "id": "425235",
+        "at": 1641107371,
+        "lift": "821",
+        "published": true,
+        "previous": "open",
+        "state": "withdrawn",
+        "fields": [
+          "window",
+          "withdrawal",
+          "state"
+        ]
+      },
+      "read": {
+        "id": "426874",
+        "at": 1642008085,
+        "lift": "810",
+        "published": true,
+        "previous": "open",
+        "state": "open",
+        "fields": [
+          "wording"
+        ]
+      },
+      "log": {
+        "id": "427839",
+        "at": 1642772295,
+        "lift": "848",
+        "published": true,
+        "previous": "open",
+        "state": "open",
+        "fields": [
+          "metadata"
+        ]
+      },
+      "clock": {
+        "id": "427748",
+        "at": 1642715454,
+        "lift": "865",
+        "published": false,
+        "previous": "active",
+        "state": "elapsed",
+        "fields": [
+          "state"
+        ]
+      }
+    },
+    "failures": []
+  }
+}

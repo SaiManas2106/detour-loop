@@ -1,4 +1,26 @@
 #compareQueue{margin:0 0 12px}
+#promptProof{margin:24px 0;border-radius:16px;background:#102e41;color:#fff;padding:26px 28px}
+#promptProof .upper{color:#91ded2}
+#promptProof h2{color:#fff;margin:6px 0;font-size:clamp(20px,2.1vw,25px);line-height:1.2}
+#promptProof>p{margin:7px 0 0;color:#d9e8ef;max-width:96ch;line-height:1.55}
+.promptTitle,.promptRow{display:flex;align-items:center;justify-content:space-between;gap:6px 14px;flex-wrap:wrap}
+.promptTitle label{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:14px;min-height:36px}
+.promptTitle input{width:18px;height:18px;flex-shrink:0;accent-color:#58d4bd}
+#promptReport{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0 14px}
+#promptReport article{background:#fff;border-radius:12px;padding:18px 21px;color:#183547;line-height:1.5;font-size:14px}
+#promptReport p{margin:3px 0 8px}
+.promptRow>b{font-size:17px}
+.promptValue{font-size:32px;font-weight:750;color:#00665b;line-height:1.15;margin:14px 0 11px;font-variant-numeric:tabular-nums}
+.promptValue span{font-size:16px;display:inline-block}
+#promptReport meter{width:100%;height:14px;display:block;margin:4px 0 6px}
+#promptReport meter::-webkit-meter-bar{background:#e2ebe9;border:0}
+#promptReport meter::-webkit-meter-optimum-value{background:#087567}
+#promptReport .promptTime{border-top:1px solid var(--line);padding-top:12px;margin:12px 0 0}
+#promptReport details{padding:0 12px;margin:12px 0 0;background:#f6faf9}
+#promptReport summary{display:flex;justify-content:space-between;align-items:center;color:#07675c;font-weight:700;cursor:pointer;padding:10px 0;gap:8px}
+#promptReport summary::after{content:"＋";font-size:15px}
+#promptReport details[open] summary::after{content:"−"}
+@media(max-width:790px){#promptReport{grid-template-columns:1fr;gap:12px}#promptProof{padding:18px 15px}#promptReport article{padding:15px}.promptValue{font-size:27px}}
 .iIntro{display:flex;align-items:end;justify-content:space-between;gap:32px;margin:6px 0 26px}
 .iIntro .upper{color:var(--teal)}
 .iIntro h1{margin-top:9px}

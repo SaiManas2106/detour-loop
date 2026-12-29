@@ -39,3 +39,18 @@ def explain(before, after):
             changes.append(dict(id=key, lift=(b or a)["lift"], previous=a and a["state"],
                                 state=b and b["state"], fields=fields))
     return changes
+
+
+def task(fields):
+    """What needs a second look? Timing checks survive alongside changed wording."""
+    if fields == ["metadata"]:
+        return "log"
+    if fields and set(fields) <= {"state", "window", "withdrawal"}:
+        return "timing"
+    # Missing, new, ambiguous and unknown changes all require the original.
+    return "read"
+
+
+def queue(before, after):
+    """Preserve the complete list and reasons, including version-only changes."""
+    return [dict(change, task=task(change["fields"])) for change in explain(before, after)]

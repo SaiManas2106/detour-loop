@@ -140,7 +140,8 @@ function explainUpdate(s){
       const end=row?.impact_end??row?.end;
       labels.push(status[c.state]+(c.state==='elapsed' && end?' at '+time(end):''));
     }
-    return '<li><b>'+esc(c.lift?'Lift '+c.lift:'Source')+'</b> · #'+esc(c.id)+' — '+esc(labels.join(', '))+'</li>';
+    const action={read:'Read the source',timing:'Check timing',log:'Check the publication record'}[c.task]||'Read the source';
+    return '<li><b>'+action+' · '+esc(c.lift?'Lift '+c.lift:'Source')+'</b> · #'+esc(c.id)+' — '+esc(labels.join(', '))+'</li>';
  }).join('');
  const since=stamp(cases[s.station].times[s.step-1]);
  box.innerHTML='<details><summary>'+esc(title)+'</summary><p>Since '+esc(since)+' in Boston</p><ul>'+items+'</ul>'+

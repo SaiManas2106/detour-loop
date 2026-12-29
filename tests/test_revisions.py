@@ -1,7 +1,8 @@
 import unittest
 
 import engine
-from revisions import explain
+from revisions import explain, queue, task
+from tools import attention
 from tools import revision_audit
 
 
@@ -34,6 +35,34 @@ class RevisionTests(unittest.TestCase):
         self.assertEqual(explain(first, after * 2)[0]["fields"], ["ambiguous"])
         self.assertEqual(explain(first, [])[0]["fields"], ["missing"])
         self.assertEqual(explain([], first)[0]["fields"], ["appeared"])
+
+    def test_queue_retains_timing_alongside_edited_text(self):
+        first = engine.snapshot([self.row], 4)
+        new = [dict(first[0], modified=6, text="Revised", end=10)]
+        change, = queue(first, new)
+        self.assertEqual(change["task"], "read")
+        self.assertEqual(change["fields"], ["wording", "window"])
+        self.assertEqual(queue(first, [dict(first[0], modified=6)])[0]["task"], "log")
+        self.assertEqual(queue(first, engine.snapshot([self.row], 9))[0]["task"], "timing")
+        self.assertEqual(queue(first, first), [])
+
+    def test_uncertainty_never_goes_to_log(self):
+        for field in ("unknown", "missing", "ambiguous", "identity", "wording", "appeared"):
+            self.assertEqual(task([field]), "read")
+        self.assertEqual(task(["withdrawal","state"]), "timing")
+
+    def test_oracle_counts_withdrawal_with_new_wording(self):
+        # A rephrased withdrawal still needs the full text. A repeated version
+        # while active and a withdrawal without changed text go to other tasks.
+        rows = {"8":[[1,None,2,7,"20",1,1],[3,None,2,7,"20",1,1],[5,5,2,7,"20",1,2]],
+                "9":[[1,None,1,7,"20",2,3],[6,6,1,7,"20",2,3]]}
+        result = attention.evaluate(rows, 0, 10)
+        self.assertFalse(result["failures"])
+        c = result["counts"]
+        self.assertEqual((c["read"], c["timing"], c["log"]), (3,2,1))
+        self.assertEqual((c["clock"], c["both"]), (1,1))
+        self.assertEqual((c["unchanged_at_publication"], c["unchanged_nonwithdrawn"]), (2,1))
+        self.assertEqual(c["events"], c["published"] + c["clock"])
 
     def test_unresolved_schedules_are_never_confirmed_by_age(self):
         for start, end in ((4, None), (6, 3), (None, 0)):

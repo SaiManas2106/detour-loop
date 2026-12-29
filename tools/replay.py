@@ -87,7 +87,7 @@ def observations(trace):
             # Preserve the recorded action set and version. Report later policy separately.
             state["additional_review"] = additional(state, annotated)
             prior=results[station][-1]['notices'] if i else []
-            state['source_changes']=revisions.explain(prior, state['notices'])
+            state['source_changes']=revisions.queue(prior, state['notices'])
             results[station].append(state)
     return results
 

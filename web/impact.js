@@ -198,6 +198,15 @@ function exitVerdict(c){
     <ul id="queueLines"></ul>
     <button class="link" id="queueGo">Open this incident →</button>
    </section></div>
+   <section id="promptProof" aria-labelledby="promptHeading">
+    <div class="upper">Boston · Historical review log</div>
+    <div class="promptTitle"><h2 id="promptHeading">When does the editor need to reread the text?</h2>
+     <label><input id="skipWithdrawals" type="checkbox" checked> Skip unchanged withdrawals in the comparison</label>
+    </div>
+    <p>Compare a full read at each publication with a first read plus exact wording changes. Switch the assumption to see how much the result depends on the year.</p>
+    <div id="promptReport" aria-live="polite" aria-atomic="true"></div>
+    <p class="mini">The desk keeps timing checks and publication records visible. A text comparison at publication would find the same wording changes, but would miss the clock transitions. Counts measure review prompts. Human time savings are unknown.</p>
+   </section>
    <section id="copyProof" aria-labelledby="copyHeading">
     <div class="upper">Try an editorial decision · historical sources</div>
     <div class="exitTop"><h2 id="copyHeading" tabindex="-1">Would you flag this draft?</h2>
@@ -290,6 +299,28 @@ function exitVerdict(c){
    ${count?`<p>In six paired runs, median engine time went from ${elapsed(run.full_ms)} s to ${elapsed(run.cached_ms)} s on one laptop. Only text parsing was reused. The time windows and conflicts were always checked again. This excludes loading the archive, human work and network activity.</p>`:''}
    <p>Data provided by MassDOT. No claim of agency adoption, accessible routes, passenger impact or financial savings. Reproduce in the repository with <code>python -B tools/impact.py</code> and <code>python -B tools/workload.py</code> for the recorded totals.</p>
    </details></section>`;
+   function showPrompts(){
+     const skip=$('#skipWithdrawals').checked;
+     $('#promptReport').innerHTML=Object.entries(studies.attention).map(([year,r])=>{
+       const c=r.counts;
+       const repeats=skip?c.unchanged_nonwithdrawn:c.unchanged_at_publication;
+       const baseline=c.read+repeats;
+       return `<article><div class="promptRow"><b>${esc(year)}</b><span>${fmt(c.published)} published versions</span></div>
+        <div class="promptValue">${fmt(repeats)} <span>fewer full-text prompts</span></div>
+        <div class="promptRow"><span>Full text prompts</span><strong>${fmt(baseline)} → ${fmt(c.read)}</strong></div>
+        <meter aria-label="Share still requiring a full read in ${esc(year)}" min="0" max="${baseline}" value="${c.read}"></meter>
+        <p>${fmt(c.first)} first reads and ${fmt(c.updated_text)} wording changes.</p>
+        <p class="promptTime"><b>${fmt(c.clock)} changes without a new publication</b><br>${fmt(c.expiry)} estimates expired and ${fmt(c.clock-c.expiry)} scheduled windows began.</p>
+        <details><summary>Account for all ${fmt(c.events)} changes</summary>
+         <p>${fmt(c.read)} text reviews, ${fmt(c.timing)} timing checks and ${fmt(c.log)} publication-only updates. ${fmt(c.both)} wording edits also changed timing and count once under text.</p>
+         <p>${fmt(c.unchanged_at_publication-c.unchanged_nonwithdrawn)} withdrawals kept identical wording. The switch changes the comparison only. Every event remains in the log.</p>
+         <p>All ${fmt(c.points)} historical checks matched the SQL reference across ${fmt(r.alerts)} alerts. ${r.excluded} ambiguous alert IDs were excluded.</p>
+        </details>
+       </article>`;
+     }).join('');
+   }
+   $('#skipWithdrawals').onchange=showPrompts;
+   showPrompts();
    function compareCopy(){
       const choice=studies.exit_examples[+$('#exitChoice').value];
       const check=choice.result;
