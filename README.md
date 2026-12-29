@@ -14,7 +14,7 @@ Run `python -B tools/replay.py` with Python 3.11+ and open `artifacts/Detour-Loo
 
 1. **Review desk.** Open both Maverick sources at 05:05. Hold two specific instructions, check an ambiguous third line and leave the fare information alone. Advance to 08:00 and 10:15. Only the later update supplies shuttle wording.
 2. **Quick tour → Test two Busan outages.** Select **Both lifts** and open the planning records. Rows 1 and 3 of a [real Korean contingency table](docs/busan.md) send riders back to each other. Switch one failure off. The remaining instruction needs verification. The failures are simulated.
-3. **Quick tour → Review five drafts.** In the first Spanish draft, lift 03 is correct. The sentence no longer says who should use it. Choose **Hold for review**, then **See corrected wording**. The [five-draft exercise](docs/draft-shift.md) shows why an editor might accept two extra reviews.
+3. **Quick tour → Review five drafts.** In the first Spanish draft, lift 03 is correct. The sentence no longer says who should use it. Choose **Hold for review**, then **See corrected wording**. Open **Compare real passenger guidance** to [try five policies](docs/draft-shift.md) on 16 real Scandinavian passages. Eight optional checks find three more instructions. The other five check descriptions of facilities.
 4. **Quick tour → Check two starting points.** A fictional bulletin sends tram riders to the car park lift. Try **Remove labels**, **Reorder lines** and **Restore wording**. The numbers stay the same. [See the assignments and the real-world misses](docs/arrival.md).
 5. **Quick tour → Find the missing step.** The first two search results leave the passenger in the ticket hall. Choose **Show a third line** to find lift D, then **Try a missing fact**. No search result gives the fare. [Compare the reading effort](docs/review-depth.md).
 
@@ -31,8 +31,11 @@ Run `python -B tools/replay.py` with Python 3.11+ and open `artifacts/Detour-Loo
 | [16 new publishers](docs/multilingual-results.md) | 8/13 → 9/13 passenger IDs | One indexed Korean caption |
 | [14 more publishers](docs/linked-results.md) | 4/13 → 7/13 passenger IDs | One indexed Korean route guide |
 | [10 new transport publishers](docs/actions-results.md) | 0/6 → 1/6 access conditions | One ferry policy. All four facility descriptions stayed clear. |
+| [20 new transport publishers](docs/advice-results.md) | 4/14 → 7/14 access conditions | Two Portuguese sources and a Spanish coach service |
+| [19 more transport publishers](docs/cues-results.md) | 3/11 holds → 6/11 with optional prompts | The extra checks also flagged five controls. Plain keywords achieved the same coverage. |
+| [16 Scandinavian publishers](docs/nordic-results.md) | 0/11 → 6/11 access conditions | Six useful holds across three languages. Optional prompts surface three more instructions and five facility descriptions. |
 
-Neither ID test added a false suggestion. Neither improved on direct sources alone. Run `python -B tools/transfer_summary.py` to remove each publisher in turn. Every gain disappears when a single source is left out. An editor still needs the original wording, especially for unnumbered alternatives and instructions split across sentences. The [private paired review form](docs/field-panel.md) separates disagreement, uncertainty and missing readings. Human validation is pending.
+Neither ID test added a false suggestion. Neither improved on direct sources alone. Run `python -B tools/transfer_summary.py` to remove each publisher in turn. Both ID gains can disappear when one source is left out. The Scandinavian test retains five to six additional correct holds. These are separate first readings with different versions. The latest 55 passages contain no numbered substitutions. Editors still need the source, particularly when instructions span sentences. The [private paired review form](docs/field-panel.md) covers 95 passages in 12 languages and separates disagreement, uncertainty and missing readings. Independent human validation is pending.
 
 <details>
 <summary>Explore more examples and previous field results</summary>

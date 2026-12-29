@@ -236,3 +236,11 @@ The [free-text comparison](conditions-results.md) caught 13 of 14 conditions in 
 The [first multilingual freeze](multilingual-results.md) recovered four missing Korean lift IDs in development and one ID in a new indexed caption. [The next freeze](linked-results.md) recovered three further IDs on one new guide. Access conditions remained the larger gap. The [assistance pass](actions-results.md) recovered six of ten previously missed conditions and just one of six on fresh operator pages. The [publisher sensitivity check](../tools/transfer_summary.py) shows why none of these gains supports a broad performance claim.
 
 The [five-draft exercise](draft-shift.md) turns one of those gaps into an editorial choice. Two extra reviews reveal two deleted instructions. The [private paired form](field-panel.md) separates first readings from later repairs and human disagreement from system errors.
+
+### December 29 · What is an extra check worth?
+
+The [next 20 transport sources](advice-results.md) exposed a tradeoff. Linking a passenger need to a nearby action raised correct referrals from four to seven of 14. Simple keywords found all 14 at the cost of three unnecessary checks. An optional prompt leaves the automatic decision intact. On [19 different publishers](cues-results.md), eight extra checks found three more instructions. Five Swedish and Danish passages were still missed.
+
+We froze a Scandinavian check on invented examples before collecting [16 new sources](nordic-results.md). Six of 11 instructions now triggered holds, up from zero. The [interactive policy comparison](draft-shift.md#compare-real-passenger-guidance) shows the cost of surfacing three more. The two remaining Norwegian misses are reasons to continue the routine source check. We observed no time saving. None of the three assistance rounds supplied new numbered alternatives.
+
+Across all six rounds, a facilitator can check how many of the 95 versions still need a second reading without looking at the votes. The scorer distinguishes improvements from reversals on agreed answers. Software checks and public pilot codes cannot replace independent judgments on those sources.
