@@ -2,6 +2,7 @@
 from functools import lru_cache
 
 import copy_reader
+import instruction_review
 import lift_steps
 import prose_review
 
@@ -56,7 +57,7 @@ def inspect(text, draft=None, lift_ids=None):
         if directions is None and movements is None and not data["steps"] and (
                 not places or any(row[k] for row in (data,draft_data)
                                   for k in ("model","affected","maintenance","goods","warnings"))):
-            prose=prose_review.compare_prose(data,draft_data)
+            prose=instruction_review.compare(text,draft,data,draft_data)
         if places or (directions is None and movements is None and prose is None):
             check=copy_reader.compare_exits(data,draft_data)
     marks.extend(dict(span=x["span"], role="goods", id=x["id"]) for x in data["goods"])

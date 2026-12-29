@@ -94,6 +94,41 @@ def previous(text,draft,source,target):
     return prose_review.compare_prose(source,target)
 
 
+def paired_regression(rows):
+    """Run the actual desk on all previous controls, without using labels in the comparison."""
+    first=prose_audit.read("instruction-first")
+    for before,after in zip(first["rows"],rows,strict=True):
+        if any(before[k]!=after[k] for k in before if k!="status"):
+            raise ValueError("Different draft, label or extracted role")
+    from notice_demo import inspect
+    expected_checks={(r["id"],r["kind"]):r["status"] for r in rows}
+    for key,text,_,ids in prose_audit.cases(Counter()):
+        if len(set(ids))<2:
+            continue
+        for label,_,draft in edits(key,text,ids):
+            route=inspect(text,draft)["prose"]
+            if not route or not route["hold"] or route["status"]!=expected_checks[key,label]:
+                raise ValueError("Desk comparison differs from audit "+key+" "+label)
+    expected=prose_audit.read("prose-retest")["edits"]["rows"]
+    count=0
+    for row,(key,text,affected,ids) in zip(expected,prose_audit.cases(Counter()),strict=True):
+        if key!=row["id"]:
+            raise ValueError("Unpaired notice")
+        for variant,edit in (("original",{}),("swapped",{affected:ids[0],ids[0]:affected}),
+                             ("copied",{ids[0]:affected})):
+            draft=prose_audit.DIGITS.sub(lambda m:edit.get(m[0],m[0]),text)
+            check=inspect(text,draft)["prose"]
+            if not check or not check["hold"] or check["status"]!=row[variant]["decision"]:
+                raise ValueError("Prior decision changed "+key+" "+variant)
+            count+=1
+        for name,draft in paraphrases.drafts(text):
+            check=inspect(text,draft)["prose"]
+            if not check or check["status"]!="same" or check["draft"]!=sorted(set(ids)):
+                raise ValueError("Lost control "+key+" "+name)
+            count+=1
+    print("Prior desk checks retained",count)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--current",action="store_true")
@@ -112,6 +147,8 @@ def main():
             f.write("\n")
     if outcome!=prose_audit.read(name):
         raise ValueError("Draft results changed")
+    if args.current:
+        paired_regression(rows)
     print("Sequence",outcome["numeric"])
     for kind in sorted({r["kind"] for r in rows}):
         print(kind,summary([r for r in rows if r["kind"]==kind],"desk"))

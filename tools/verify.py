@@ -153,6 +153,8 @@ def main():
         ("prose first", [*PYTHON, "tools/prose_audit.py"]),
         ("prose retest", [*PYTHON, "tools/prose_audit.py", "--current"]),
         ("harmless rewording", [*PYTHON, "tools/paraphrases.py"]),
+        ("instruction first", [*PYTHON, "tools/instruction_audit.py"]),
+        ("instruction retest", [*PYTHON, "tools/instruction_audit.py","--current"]),
         ("hourly workload", [*PYTHON, "tools/workload.py"]),
         ("draft workload", [*PYTHON, "tools/impact.py"]),
         ("replay", [*PYTHON, "tools/replay.py"]),
