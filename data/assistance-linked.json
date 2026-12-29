@@ -1,0 +1,440 @@
+[
+  {
+    "id": "kransand",
+    "agency": "ESWE Verkehr",
+    "station": "Mainz-Kastel",
+    "url": "https://www.eswe-verkehr.de/unternehmen/presse/kransand-aufzug-am-rheinufer-wieder-in-betrieb.html?cHash=a757f355917aa6d12ad96a08df966327&tx_web2pdf_pi1%5Baction%5D=generatePdfLink&tx_web2pdf_pi1%5Bargument%5D=printPage&tx_web2pdf_pi1%5Bcontroller%5D=Pdf#page=1",
+    "section": "restoration",
+    "family": "kransand",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "restoration",
+    "src": "direct",
+    "sha256": "3a7deb57f59e0931c0997a437c252a0353f801a2e0a54716d11e2fef21f302a3",
+    "normalized": "6c3b267f999a3d7bda81ce9130e1d0660aec5bc1f918b72e3bb754ba520fa8dc",
+    "pattern": "fdb3048ac0a8b37dc3a7bad3f40b5e978c8d57cb3628848d39b754a9743d5b7c",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "glasgow",
+    "agency": "Strathclyde Partnership for Transport",
+    "station": "Subway",
+    "url": "https://www.spt.co.uk/media/rvafbij2/spt_assisting-our-passengers.pdf#page=4",
+    "section": "contingency",
+    "family": "glasgow",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "contingency",
+    "src": "direct",
+    "sha256": "4d3eb73edc5eed4b0cca27d7e9902e12c6a14847d2374ab02ce427334e479e4c",
+    "normalized": "d3eac3e7426ed532d2394cb34d50c30b667e371aec74bde397b90f70d1ce7add",
+    "pattern": "d3eac3e7426ed532d2394cb34d50c30b667e371aec74bde397b90f70d1ce7add",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "bremen",
+    "agency": "EVB Elbe-Weser",
+    "station": "Bus and rail",
+    "url": "https://www.evb-elbe-weser.de/service/barrierefreiheit/",
+    "section": "related",
+    "family": "bremen",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "related",
+    "src": "direct",
+    "sha256": "b4b03423572e4f813d11ddc4ac79935136beaa55e8c395a8e6a1a53537fdf80c",
+    "normalized": "728409d2bc87d880bb8f9b71156b527d26ad5ab14963a973a17861c282b7e06e",
+    "pattern": "728409d2bc87d880bb8f9b71156b527d26ad5ab14963a973a17861c282b7e06e",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "siegen",
+    "agency": "VWS Siegen",
+    "station": "Flexbus",
+    "url": "https://www.vws-siegen.de/service/haeufig-gestellte-fragen-faq/",
+    "section": "station-guide",
+    "family": "siegen",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "station-guide",
+    "src": "direct",
+    "sha256": "ee99156c031c1cf8f6976330b40ecc4a1074753299585fbe4555d177f82900b3",
+    "normalized": "0549e923e0c5b3ae6fd1cf23f4a707625c84b7fb1436e0d67ce14f553661c50e",
+    "pattern": "11efbf5693f0faf9de9938cdf99d2a620b6fb2dbcc89d4e1e8770c613c1a3e60",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "aircoach",
+    "agency": "Aircoach",
+    "station": "Coach travel",
+    "url": "https://www.aircoach.ie/terms-and-conditions",
+    "section": "station-guide",
+    "family": "aircoach",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "station-guide",
+    "src": "direct",
+    "sha256": "d8a2376c7dd366c90a88cf763f883261aeda186a8a31c4c2ce897d7a6b7e44d2",
+    "normalized": "dc88878d06ac73bc22db7db892c889f74c912d0d39015d24ff6ac9f36b1fba1c",
+    "pattern": "c0a321f79645d1b4aed3e3e3ca755e7f856027f814a0532add6c5c7fadc24e96",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "phillip",
+    "agency": "Port Phillip Ferries",
+    "station": "On board",
+    "url": "https://www.portphillipferries.com.au/accessibility/",
+    "section": "station-guide",
+    "family": "phillip",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "station-guide",
+    "src": "direct",
+    "sha256": "918f198335d023d20691343d42e936be094724d8f0fb982c0163b8b4e5e22428",
+    "normalized": "03d3a7dcfc0728837dd0688c50bd177c99de778637292dc37cdbd0686d1d7e55",
+    "pattern": "e9e8c8eabf2fb2c075f653ea1ed3ec386a0f5c22df3b946a4e0364e41e8d6fc6",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "funnel",
+    "agency": "Red Funnel Ferries",
+    "station": "Vehicle deck",
+    "url": "https://www.redfunnel.co.uk/passenger-assistance",
+    "section": "station-guide",
+    "family": "funnel",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "station-guide",
+    "src": "direct",
+    "sha256": "f4ec0256ddc1554c3a0eeeb195873b90df3c291c8e3beb720d99f8fc0d8b72d3",
+    "normalized": "b4880e276797a306b4969f57793d9d9e7a2ad3583bb5b04672d2df6ccfa125f9",
+    "pattern": "b4880e276797a306b4969f57793d9d9e7a2ad3583bb5b04672d2df6ccfa125f9",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "ireland",
+    "agency": "Transport for Ireland",
+    "station": "Alert categories",
+    "url": "https://www.transportforireland.ie/accessibility/train-accessibility/",
+    "section": "related",
+    "family": "ireland",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "related",
+    "src": "direct",
+    "sha256": "414d7182e4829d022311a46a2d87cf7b48a16a2cdfaf24d884fb634a83a2aba2",
+    "normalized": "bd4e06c78ab9da743c3caa5dc3ef3d290e561c09b8664d4753e45b6f4dd91790",
+    "pattern": "cf9827e807327de0b8d40f6d045cccc8efea8beca10c78f6c8525977fa9f607d",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "kokusai",
+    "agency": "Tokyo International Forum",
+    "station": "Block A",
+    "url": "https://www.t-i-forum.co.jp/organizer/news/detail.html?id=20240229_0920",
+    "section": "restoration",
+    "family": "kokusai",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "restoration",
+    "src": "direct",
+    "sha256": "e64de3520779d4ef2416336b159d1ad9493eb85a07b315d2f47cadc18d070456",
+    "normalized": "5e64fc11b614f5e2dc17cc6291a397615c1faa916c3fcc942f01674888bd3722",
+    "pattern": "e5fd2a567f1f5e0156e056daa14a44b641d1ef50b6c64127c234b4d97252e6fe",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "yagoto",
+    "agency": "Nagoya City Disability Welfare Federation",
+    "station": "Yagoto",
+    "url": "https://meishinren.or.jp/modules/news/index.php?action=PageView&page_id=1094",
+    "section": "related",
+    "family": "yagoto",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "related",
+    "src": "direct",
+    "sha256": "f4739b8c2fea56a992a1b05d4f2088d359f8991026080b43d645bea47892b3bd",
+    "normalized": "5f63174b1dddd00c39c3ec6d4f42835540f1fe199ac55e08649a47f021e0f3f1",
+    "pattern": "cd9e7c4f857f2b0f8c7ff8cd3c1a4347cf112066a2d1735133f69fe0df746935",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "gimpo",
+    "agency": "HCJOYN Studio",
+    "station": "Gimpo D-One City",
+    "url": "https://hcjoyn.com/map/",
+    "section": "venue",
+    "family": "gimpo",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "venue",
+    "src": "indexed",
+    "sha256": "3edc87476d72e0880a8c9ca3335c3ff279d6d07925995e13236a08b5eb538753",
+    "normalized": "11c0fa9df84edfa8f395a0cf8fa6a228beacc6097bd05c1737a784eb91a82178",
+    "pattern": "1d80d79d6628eb85cdb2604a8d963cf05c3fdecb14c2c96fa358380b07ac9a80",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "sillim",
+    "agency": "Gangnam Samsung Orthopedics",
+    "station": "Renaissance mall",
+    "url": "https://orthoclinic.kr/sillim-station/",
+    "section": "venue",
+    "family": "sillim",
+    "expected": [
+      "1",
+      "2"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "venue",
+    "src": "indexed",
+    "sha256": "fde601e02eb14484594a22d913a7aa65f6f86ad839385d1fd018c67fe8c44be7",
+    "normalized": "d561eb60a0ce2c0a76960c0e5c70f63715c2156ecb956529e343bf5b1858ece4",
+    "pattern": "b5d8334b0f4d96bfb49e26b693bea04d06c642a3b12d8faea344af45aff372b2",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "gongdeok",
+    "agency": "Shining Mind Counseling Center",
+    "station": "Gongdeok",
+    "url": "https://www.shiningmind.co.kr/",
+    "section": "venue",
+    "family": "gongdeok",
+    "expected": [
+      "1",
+      "2",
+      "3"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "venue",
+    "src": "indexed",
+    "sha256": "2fcc8586bafde1fbdc1628d84dda0b1a3160bb2cd30ea53e8ebde9b17baf9b6a",
+    "normalized": "6f701db70563fa7443883951a5de20cb2cdc98748e9db9ae125b2e1eb2436806",
+    "pattern": "0f48f6bb612596a83ad45024efb8067386185192c07684b2b047c5e45ee444e8",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "ain",
+    "agency": "Ain Hospital",
+    "station": "Lecture hall",
+    "url": "https://www.ainwh.co.kr/conts/104009001001000.do",
+    "section": "venue",
+    "family": "ain",
+    "expected": [
+      "19",
+      "20",
+      "21",
+      "22",
+      "23"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "venue",
+    "src": "direct",
+    "sha256": "8d033e247bb10bab3bd002a20927e8ee9e58f5b487eae22bfb7f7ee422357fb5",
+    "normalized": "a33b868e50c138cf04c8ff51ed61545519544efed4472b7f8b8bd752f090db01",
+    "pattern": "1e378a04a01fda5a479a3dad8a12cb9f0c4eb622def449a32a7e978401f3ded5",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "pico",
+    "agency": "Picosoft",
+    "station": "Office access",
+    "url": "https://www.picosoft.kr/data/%5B%ED%94%BC%EC%BD%94%EC%86%8C%ED%94%84%ED%8A%B8%5D%20%ED%9A%8C%EC%82%AC%EC%86%8C%EA%B0%9C%EC%84%9C.pdf#page=35",
+    "section": "venue",
+    "family": "pico",
+    "expected": [
+      "4",
+      "5"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "venue",
+    "src": "direct",
+    "sha256": "bd2cb3d7476f3c2c79f4fd94b5cc36b26e53699de63cb77804bcdea54d2891ac",
+    "normalized": "7d10162abc131bc613c2c6eff603eb6c310e4174605295e8fb972bebce02fd8c",
+    "pattern": "7947ea0d8b63059348400eb214a87112c1aabb93ef47378233bbbf2b63ebbc6b",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "ppeum",
+    "agency": "Ppeum Clinic",
+    "station": "Hanam Misa",
+    "url": "https://www.ppeum32.com/new/intro/intro04.php",
+    "section": "related",
+    "family": "ppeum",
+    "expected": [
+      "5",
+      "6",
+      "9",
+      "10"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "related",
+    "src": "direct",
+    "sha256": "44d9379e79bbb637f45780c6b0eb064aebc9b03ddcd8a3bc0ac7ee224dd196b4",
+    "normalized": "53cf5207560f5cba84d0aff1a3202ddf92f8e579c96c797182a4fa3620d7c838",
+    "pattern": "327116a40db3ef310be06fcff4958f8b8f53b02f79a4f50df8bc409a4ce62a57",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "gtower",
+    "agency": "Incheon Free Economic Zone",
+    "station": "G-Tower",
+    "url": "https://www.ifez.go.kr/main/pst/view.do?pst_id=noti01&pst_sn=197644&search=",
+    "section": "venue",
+    "family": "gtower",
+    "expected": [
+      "11"
+    ],
+    "affected": [
+      "1",
+      "2"
+    ],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "venue",
+    "src": "indexed",
+    "sha256": "91d40a9f6804d6e76e699632e40f0db904a3e7b6691d5ec706a9ea3ec6256f45",
+    "normalized": "dc6c9e7dc129e8318f02f779fdc5be33adabcd9ad4bddbc05bba9cc71d69f027",
+    "pattern": "0375a7a63ae8a3ede2a879374401248172c6058c861d4a59883fe6d12811068a",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "sannomiya",
+    "agency": "Kobe New Transit",
+    "station": "Port Liner Sannomiya",
+    "url": "https://www.knt-liner.co.jp/xn05/wp-content/uploads/2026/09/be7929fcdb55f1158e56c6c7f59f76b6-1.pdf#page=1",
+    "section": "new",
+    "family": "sannomiya",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "operator-outage",
+    "src": "direct",
+    "sha256": "d59cab728ce53e4e178c337255f973774f44f4afd6f42b60dc50177669285729",
+    "normalized": "200354e64db2ef028d9532991b7085c4da2ccacb30fcc2789a4e88da4c1b5883",
+    "pattern": "19edbc7decf61dec67231cc520bda74b75e5dc5b324a582e82e30ed324c58cd0",
+    "review": []
+  }
+]
