@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detour Loop | Independent reader</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui;background:#f2f6f7;color:#132d3d;margin:0}
+main{width:min(720px,94%);margin:24px auto}h1{font-size:clamp(23px,5vw,36px);line-height:1.2;margin:.35em 0}
+b{color:#086257}small,label{display:block;color:#355162;font-size:15px}label{font-weight:600;margin:14px 0}
+section{padding:clamp(16px,4vw,27px);background:white;border:1px solid #ccdbde;border-radius:16px;margin:12px 0}
+input,select,button{display:block;max-width:100%;margin-top:5px;font:inherit;border:1px solid #9db7bc;border-radius:8px;background:white;color:#132d3d;padding:10px;width:100%}
+input[type=checkbox]{display:inline;width:18px;height:18px;vertical-align:middle}
+button{color:white;background:#09675d;border:0;cursor:pointer;font-weight:600}button:disabled{background:#657985;cursor:default}
+button.alt{background:#e5efee;color:#07564d}*:focus-visible{outline:3px solid #ce6923;outline-offset:3px}
+#text{white-space:pre-wrap;overflow-wrap:anywhere;border-left:4px solid #088475;background:#eff8f5;padding:16px;margin:15px 0}
+div.row{display:flex;gap:12px;flex-wrap:wrap}div.row>*{flex:1 1 190px}
+#message{font-weight:600;color:#8e3617}
+</style></head>
+<body><main><b>DETOUR LOOP · INDEPENDENT REVIEW</b>
+<h1>What does this notice actually say?</h1>
+<p>Adult volunteers only. Historical passages for research. No live travel advice. Participation is optional. Skip any passage or close to discard everything.</p>
+<section id="setup">
+<label>Local source files supplied by the facilitator<input type="file" id="files" accept=".json" multiple></label>
+<div class="row"><label>Reader position<select id="slot"><option>A</option><option>B</option></select></label>
+<label>Language you read fluently<select id="lang"></select></label></div>
+<label><input type="checkbox" id="agree"> I am 18 or older. I agree to independent, unpaid review and private use of my selections in aggregate. I have not seen the proposed answers.</label>
+<button id="start">Check files and begin</button>
+</section>
+<section id="review" hidden>
+<b id="progress" tabindex="-1"></b>
+<div id="text"></div>
+<small>Enter only IDs as printed, separated by commas. Keep leading zeros. Omit floors, lines, aliases and ranges. Enter <b>none</b> if absent, or <b>?</b> if unsure. No names or comments.</small>
+<label>Which lifts are passengers explicitly directed to use?<input id="passenger" autocomplete="off" maxlength="120"></label>
+<label>Which lifts are explicitly out of service?<input id="closed" autocomplete="off" maxlength="120"></label>
+<label>Would dropping an access condition change who, when or which approach the advice applies to?
+<select id="condition"><option value="">Choose one</option><option value="yes">Yes</option><option value="no">No</option><option value="?">Unsure</option></select></label>
+<label>What would you do with these instructions?
+<select id="decision"><option value="">Choose one</option><option value="keep">Keep for normal editorial checks</option><option value="clarify">Ask for clarification</option><option value="hold">Withhold the instructions</option><option value="?">Unsure</option></select></label>
+<div class="row"><button id="skip" class="alt">Skip passage</button><button id="next">Record and continue</button></div>
+</section>
+<p id="message" role="alert"></p>
+<section id="done" hidden><h2 tabindex="-1" id="finish">Thank you</h2><p id="count"></p>
+<button id="save">Save private response</button></section>
+<small>Nothing is sent online. A saved file contains your choices, the reader position, a random session number and identifiers for the source versions. It excludes names, timestamps and passage text. Return it privately to the facilitator if you choose.</small>
+</main>
+<script>
+'use strict';
+const catalog=/*CATALOG*/{}, version=/*VERSION*/'';
+const at=id=>document.getElementById(id);
+const langNames=new Intl.DisplayNames(['en'],{type:'language'});
+for(const l of [...new Set(Object.values(catalog).map(r=>r.lang))].sort())at('lang').add(new Option(langNames.of(l),l));
+const fields=['passenger','closed','condition','decision'];
+const hex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+let deck=[],index=0,sheet;
+function display(){
+ at('message').textContent='';
+ if(index>=deck.length){
+  at('text').textContent='';
+  for(const id of fields)at(id).value='';
+  at('review').hidden=true;at('done').hidden=false;
+  const n=Object.keys(sheet.answers).length;
+  at('count').textContent=n+' recorded, '+(deck.length-n)+' skipped.';
+  at('save').disabled=!n;at('finish').focus();deck=[];return;
+ }
+ for(const id of fields)at(id).value='';
+ at('progress').textContent='Passage '+(index+1)+' of '+deck.length;
+ at('text').textContent=deck[index].text;
+ at('text').lang=deck[index].lang;
+ at('progress').focus();
+}
+at('start').onclick=async()=>{
+ if(!at('agree').checked){at('message').textContent='Please check eligibility and consent before beginning.';return}
+ at('start').disabled=true;
+ try{
+  const chosen=at('lang').value, slot=at('slot').value;
+  const files=[...at('files').files];
+  if(!files.length||files.length>3)throw Error();
+  const data=new Map();
+  for(const file of files){
+   if(file.size>500000||data.has(file.name)||!Object.values(catalog).some(r=>r.file===file.name))throw Error();
+   data.set(file.name,JSON.parse(await file.text()));
+  }
+  deck=[];
+  for(const [hash,meta] of Object.entries(catalog)){
+   if(meta.lang!==chosen||!data.has(meta.file))continue;
+   const sources=data.get(meta.file).filter(s=>s.id===meta.key);
+   if(sources.length!==1||typeof sources[0].text!=='string')throw Error();
+   const text=sources[0].text;
+   const observed=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))));
+   if(hash!==observed)throw Error();
+   deck.push({hash,text,lang:chosen});
+  }
+  if(!deck.length)throw Error();
+  if(slot==='B')deck.reverse();
+  sheet={version,slot,session:hex(crypto.getRandomValues(new Uint8Array(16))),answers:{}};
+  at('files').value='';at('setup').hidden=true;at('review').hidden=false;display();
+ }catch{
+  deck=[];at('message').textContent='No matching source version. Check the original file names, language and contents with the facilitator.';
+ }finally{at('start').disabled=false}
+};
+function codes(s){
+ const raw=s.normalize('NFKC').trim().toUpperCase();
+ if(raw==='NONE'||raw==='?')return raw.toLowerCase();
+ const arr=raw.split(',').map(p=>p.trim());
+ if(arr.length>15||new Set(arr).size!==arr.length||arr.some(p=>!(/^(?:(?:[A-Z]{1,4}-?)?\d{1,5}[A-Z]?|[A-Z])$/).test(p)))throw Error();
+ return arr.join(',');
+}
+at('next').onclick=()=>{
+ try{
+  const entry={passenger:codes(at('passenger').value),closed:codes(at('closed').value),
+               condition:at('condition').value,decision:at('decision').value};
+  if(!entry.condition||!entry.decision)throw Error();
+  sheet.answers[deck[index].hash]=entry;index++;display();
+ }catch{at('message').textContent='Complete all questions with IDs, none, a selection or ? for unsure.'}
+};
+at('skip').onclick=()=>{index++;display()};
+at('save').onclick=()=>{
+ const link=document.createElement('a');
+ link.download='detour-field-'+sheet.slot+'.json';
+ link.href=URL.createObjectURL(new Blob([JSON.stringify(sheet)],{type:'application/json'}));
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+};
+</script></body></html>
