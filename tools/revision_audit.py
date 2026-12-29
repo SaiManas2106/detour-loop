@@ -84,7 +84,7 @@ def previous_ids():
     return used
 
 
-def extract(path):
+def extract(path, first=FIRST, stop=STOP):
     import duckdb
     if not path.is_file() or any(ch in str(path) for ch in "*?[]"):
         raise ValueError("Provide the original local Parquet file.")
@@ -94,7 +94,7 @@ def extract(path):
         raise ValueError("Different source snapshot. Keep comparisons separate.")
     with duckdb.connect(":memory:", config=dict(threads=3, autoload_known_extensions=False,
                                                autoinstall_known_extensions=False)) as db:
-        raw = db.execute(EXTRACT, dict(file=str(path.resolve()), lo=FIRST, hi=STOP)).fetchall()
+        raw = db.execute(EXTRACT, dict(file=str(path.resolve()), lo=first, hi=stop)).fetchall()
     groups = defaultdict(list)
     for key, *row in raw:
         groups[key].append(row)
@@ -111,7 +111,7 @@ def extract(path):
                 prior=sorted(previous_ids().intersection(data)), rows=data)
 
 
-def oracle(rows):
+def oracle(rows, first=FIRST, stop=STOP):
     db = sqlite3.connect(":memory:")
     db.row_factory = sqlite3.Row
     try:
@@ -119,7 +119,7 @@ def oracle(rows):
                    "lift TEXT,head INTEGER,body INTEGER,PRIMARY KEY(id,pub))")
         db.executemany("INSERT INTO src VALUES (?,?,?,?,?,?,?,?)",
                        ([k, *r] for k, entries in rows.items() for r in entries))
-        yield from db.execute(REFERENCE, (FIRST, STOP))
+        yield from db.execute(REFERENCE, (first, stop))
     finally:
         db.close()
 
@@ -134,7 +134,7 @@ def expected_fields(r):
     return fields or (["metadata"] if r["prev"] != r["pub"] else [])
 
 
-def evaluate(data):
+def evaluate(data, first=FIRST, stop=STOP):
     all_ids = data["rows"]
     prior = set(data["prior"])
     if (len(all_ids) + len(data["excluded"]) != data["total"] or not prior <= all_ids.keys()
@@ -144,7 +144,7 @@ def evaluate(data):
     failures = []
     last = None
     clock_ids = set()
-    for r in oracle(all_ids):
+    for r in oracle(all_ids, first, stop):
         key, at = r["id"], r["at"]
         if key != last:
             last, before = key, []

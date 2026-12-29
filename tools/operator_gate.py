@@ -11,6 +11,10 @@ DATA = Path(__file__).resolve().parents[1]/"data"
 # Previous sources identified by directory IDs or archived by a third party.
 # This map is evaluation metadata only. The reader never sees it.
 FAMILIES = (
+    ("Thameslink","Govia Thameslink Railway","GTR","Thameslink Railway","Govia Thameslink Railway Limited"),
+    ("Taiwan Railway Corporation","Taiwan Railways Administration","Taiwan Railway","臺灣鐵路股份有限公司","國營臺灣鐵路股份有限公司"),
+    ("Greater Anglia","Greater Anglia Railway"),
+    ("Luas","TFI Luas","Dublin Luas"),
     ("Nankai","Nankai Electric Railway","南海電鉄"),
     ("Keio","Keio Corporation","Keio Railway","京王電鉄"),
     ("Taman Rasuna","Apartemen Taman Rasuna","Taman Rasuna Apartment"),
@@ -114,7 +118,7 @@ def history():
     prior=History()
     for path in sorted(DATA.glob("*.json")):
         # These rounds are replayed in order after the earlier evidence.
-        if path.name.startswith(("copy-", "feed-", "swap-", "direction-")):
+        if path.name.startswith(("copy-", "feed-", "swap-", "direction-", "steps-")):
             continue
         for r in records(json.loads(path.read_bytes())):
             prior.add(r)
