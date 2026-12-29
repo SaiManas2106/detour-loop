@@ -15,6 +15,8 @@ import instruction_groups
 import notice_layout
 import lift_roles
 import clause_reader
+import handoff_reader
+import audience_role
 import prose_review as base
 from status_board import outage_ids
 
@@ -255,8 +257,11 @@ def predict_clauses(text, weights):
     return result
 
 
-def predict(text, weights):
-    return predict_clauses(text, weights)
+def predict(text, weights, *, choose=audience_role.select):
+    result = predict_roles(text, weights)
+    clause_reader.apply(text, result, base.record_affected, choose=choose)
+    handoff_reader.apply(text, result, base.record_affected, choose=choose)
+    return result
 
 
 def changed_support(text,draft,source,target):

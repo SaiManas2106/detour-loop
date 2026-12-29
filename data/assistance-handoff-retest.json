@@ -1,0 +1,1312 @@
+{
+  "before": [
+    {
+      "id": "watt",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "vittoria",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "bascom",
+      "recommendations": {
+        "1": [
+          57,
+          58
+        ],
+        "2": [
+          9,
+          10
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "1"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "hsinchu",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "1"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "ocha",
+      "recommendations": {
+        "15": [
+          57,
+          59
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "10",
+        "11",
+        "12",
+        "15",
+        "8",
+        "9"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "wool",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "5"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "techno",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "5",
+        "7",
+        "8"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "rehab",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "busan",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "5",
+        "6"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "freight",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "nagara",
+      "recommendations": {
+        "2": [
+          31,
+          32
+        ],
+        "3": [
+          48,
+          49
+        ]
+      },
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "ikebukuro",
+      "recommendations": {
+        "25": [
+          59,
+          61
+        ]
+      },
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [
+        {
+          "id": "27",
+          "span": [
+            32,
+            34
+          ]
+        }
+      ],
+      "staff": []
+    },
+    {
+      "id": "westchina",
+      "recommendations": {
+        "8": [
+          24,
+          25
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "8"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "taipei",
+      "recommendations": {
+        "7": [
+          19,
+          20
+        ],
+        "8": [
+          23,
+          24
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "7",
+        "8"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "course",
+      "recommendations": {
+        "16": [
+          48,
+          50
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "14",
+        "16"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "lecture",
+      "recommendations": {
+        "5": [
+          35,
+          36
+        ],
+        "6": [
+          38,
+          39
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "5",
+        "6"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "osaka",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "1",
+        "2",
+        "3"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "jd",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "liverpool",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    }
+  ],
+  "rules": [
+    {
+      "id": "watt",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [
+        [
+          0,
+          148
+        ]
+      ],
+      "held": true,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "vittoria",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [
+        [
+          50,
+          231
+        ]
+      ],
+      "held": true,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "bascom",
+      "recommendations": {
+        "1": [
+          57,
+          58
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "1"
+      ],
+      "warned": [],
+      "conditions": [
+        [
+          0,
+          107
+        ]
+      ],
+      "held": true,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "hsinchu",
+      "recommendations": {},
+      "affected": [
+        {
+          "id": "1",
+          "span": [
+            11,
+            12
+          ]
+        }
+      ],
+      "proposals": [
+        "1"
+      ],
+      "warned": [
+        "1"
+      ],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "ocha",
+      "recommendations": {
+        "10": [
+          141,
+          143
+        ],
+        "11": [
+          144,
+          146
+        ],
+        "12": [
+          147,
+          149
+        ],
+        "15": [
+          57,
+          59
+        ],
+        "8": [
+          113,
+          114
+        ],
+        "9": [
+          115,
+          116
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "10",
+        "11",
+        "12",
+        "15",
+        "8",
+        "9"
+      ],
+      "warned": [],
+      "conditions": [
+        [
+          27,
+          82
+        ],
+        [
+          83,
+          172
+        ]
+      ],
+      "held": true,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "wool",
+      "recommendations": {
+        "5": [
+          8,
+          9
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "5"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "techno",
+      "recommendations": {
+        "5": [
+          21,
+          22
+        ],
+        "7": [
+          25,
+          26
+        ],
+        "8": [
+          29,
+          30
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "5",
+        "7",
+        "8"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "rehab",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "busan",
+      "recommendations": {
+        "5": [
+          34,
+          35
+        ],
+        "6": [
+          39,
+          40
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "5",
+        "6"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "freight",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [
+        {
+          "id": "7",
+          "span": [
+            52,
+            53
+          ]
+        }
+      ],
+      "staff": []
+    },
+    {
+      "id": "nagara",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [
+        {
+          "id": "2",
+          "span": [
+            31,
+            32
+          ]
+        },
+        {
+          "id": "3",
+          "span": [
+            48,
+            49
+          ]
+        }
+      ],
+      "staff": []
+    },
+    {
+      "id": "ikebukuro",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [
+        {
+          "id": "27",
+          "span": [
+            32,
+            34
+          ]
+        },
+        {
+          "id": "25",
+          "span": [
+            59,
+            61
+          ]
+        }
+      ],
+      "staff": []
+    },
+    {
+      "id": "westchina",
+      "recommendations": {
+        "8": [
+          24,
+          25
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "8"
+      ],
+      "warned": [],
+      "conditions": [
+        [
+          0,
+          40
+        ]
+      ],
+      "held": true,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "taipei",
+      "recommendations": {
+        "7": [
+          19,
+          20
+        ],
+        "8": [
+          23,
+          24
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "7",
+        "8"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "course",
+      "recommendations": {
+        "14": [
+          44,
+          46
+        ],
+        "16": [
+          48,
+          50
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "14",
+        "16"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "lecture",
+      "recommendations": {
+        "5": [
+          35,
+          36
+        ],
+        "6": [
+          38,
+          39
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "5",
+        "6"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "osaka",
+      "recommendations": {
+        "1": [
+          36,
+          37
+        ],
+        "2": [
+          38,
+          39
+        ],
+        "3": [
+          40,
+          41
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "1",
+        "2",
+        "3"
+      ],
+      "warned": [],
+      "conditions": [
+        [
+          0,
+          87
+        ]
+      ],
+      "held": true,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "jd",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [
+        [
+          0,
+          62
+        ]
+      ],
+      "held": true,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "liverpool",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": true,
+      "available": [],
+      "locations": [
+        {
+          "span": [
+            370,
+            385
+          ],
+          "digest": "c6fed937e0187f3c9a2c46e761d1d6ee42665348845f8499dd5d48d9f6f2e8f7"
+        }
+      ],
+      "goods": [],
+      "staff": []
+    }
+  ],
+  "current": [
+    {
+      "id": "watt",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [
+        [
+          0,
+          148
+        ]
+      ],
+      "held": true,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "vittoria",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [
+        [
+          50,
+          231
+        ]
+      ],
+      "held": true,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "bascom",
+      "recommendations": {
+        "1": [
+          57,
+          58
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "1"
+      ],
+      "warned": [],
+      "conditions": [
+        [
+          0,
+          107
+        ]
+      ],
+      "held": true,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "hsinchu",
+      "recommendations": {},
+      "affected": [
+        {
+          "id": "1",
+          "span": [
+            11,
+            12
+          ]
+        }
+      ],
+      "proposals": [
+        "1"
+      ],
+      "warned": [
+        "1"
+      ],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "ocha",
+      "recommendations": {
+        "10": [
+          141,
+          143
+        ],
+        "11": [
+          144,
+          146
+        ],
+        "12": [
+          147,
+          149
+        ],
+        "15": [
+          57,
+          59
+        ],
+        "8": [
+          113,
+          114
+        ],
+        "9": [
+          115,
+          116
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "10",
+        "11",
+        "12",
+        "15",
+        "8",
+        "9"
+      ],
+      "warned": [],
+      "conditions": [
+        [
+          27,
+          82
+        ],
+        [
+          83,
+          172
+        ]
+      ],
+      "held": true,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "wool",
+      "recommendations": {
+        "5": [
+          8,
+          9
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "5"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "techno",
+      "recommendations": {
+        "5": [
+          21,
+          22
+        ],
+        "7": [
+          25,
+          26
+        ],
+        "8": [
+          29,
+          30
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "5",
+        "7",
+        "8"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "rehab",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "busan",
+      "recommendations": {
+        "5": [
+          34,
+          35
+        ],
+        "6": [
+          39,
+          40
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "5",
+        "6"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "freight",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [
+        {
+          "id": "7",
+          "span": [
+            52,
+            53
+          ]
+        }
+      ],
+      "staff": []
+    },
+    {
+      "id": "nagara",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [
+        {
+          "id": "2",
+          "span": [
+            31,
+            32
+          ]
+        },
+        {
+          "id": "3",
+          "span": [
+            48,
+            49
+          ]
+        }
+      ],
+      "staff": []
+    },
+    {
+      "id": "ikebukuro",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [
+        {
+          "id": "27",
+          "span": [
+            32,
+            34
+          ]
+        },
+        {
+          "id": "25",
+          "span": [
+            59,
+            61
+          ]
+        }
+      ],
+      "staff": []
+    },
+    {
+      "id": "westchina",
+      "recommendations": {
+        "8": [
+          24,
+          25
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "8"
+      ],
+      "warned": [],
+      "conditions": [
+        [
+          0,
+          40
+        ]
+      ],
+      "held": true,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "taipei",
+      "recommendations": {
+        "7": [
+          19,
+          20
+        ],
+        "8": [
+          23,
+          24
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "7",
+        "8"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "course",
+      "recommendations": {
+        "14": [
+          44,
+          46
+        ],
+        "16": [
+          48,
+          50
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "14",
+        "16"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "lecture",
+      "recommendations": {
+        "5": [
+          35,
+          36
+        ],
+        "6": [
+          38,
+          39
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "5",
+        "6"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "osaka",
+      "recommendations": {
+        "1": [
+          36,
+          37
+        ],
+        "2": [
+          38,
+          39
+        ],
+        "3": [
+          40,
+          41
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "1",
+        "2",
+        "3"
+      ],
+      "warned": [],
+      "conditions": [
+        [
+          0,
+          87
+        ]
+      ],
+      "held": true,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "jd",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [
+        [
+          0,
+          62
+        ]
+      ],
+      "held": true,
+      "available": [],
+      "locations": [],
+      "goods": [],
+      "staff": []
+    },
+    {
+      "id": "liverpool",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": true,
+      "available": [],
+      "locations": [
+        {
+          "span": [
+            370,
+            385
+          ],
+          "digest": "c6fed937e0187f3c9a2c46e761d1d6ee42665348845f8499dd5d48d9f6f2e8f7"
+        }
+      ],
+      "goods": [],
+      "staff": []
+    }
+  ]
+}
