@@ -1,0 +1,473 @@
+[
+  {
+    "id": "soga",
+    "agency": "City of Chiba",
+    "station": "Soga Station",
+    "url": "https://www.city.chiba.jp/kensetsu/doboku/dobokukanri/20260813ooame_ev.html",
+    "section": "municipal-outage",
+    "family": "soga",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "municipal-outage",
+    "src": "direct",
+    "sha256": "b4b863f46fcaabe98040d72618dd4c9ec3fd58beca4e0d0505225dde06315403",
+    "normalized": "aa684c402c81a3b5cc28fb52259561cd75a96cd7eb7958b7c88acc8d4fcc677f",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "shinmaruko",
+    "agency": "City of Kawasaki",
+    "station": "Shinmaruko East Passage",
+    "url": "https://www.city.kawasaki.jp/templates/prs/530/0000181729.html",
+    "section": "municipal-outage",
+    "family": "shinmaruko",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [
+      "2"
+    ],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "municipal-outage",
+    "src": "indexed",
+    "sha256": "23fcc8c96c5e5c032593345ddb35b1a22f17ad6cca5b30b72bd47ee9e92b0138",
+    "normalized": "a5a75cf6a02d24dc61849a2a7ff8a97496f5e112909d40161e5f9d7609d1ff7e",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "hotta",
+    "agency": "Nagoya Transportation Bureau",
+    "station": "Hotta Station",
+    "url": "https://map.kotsu.city.nagoya.jp/rp/BARRIERFR/trp0003587.htm",
+    "section": "prior",
+    "family": "hotta",
+    "expected": [],
+    "affected": [
+      "1",
+      "2"
+    ],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "operator-outage",
+    "src": "direct",
+    "sha256": "84b9d187bc4906231b03501b0b91260106ad6a58074edd37ce5ca6ad231d44b2",
+    "normalized": "73c81061f641e0cc3059b132c42033bc338fe4b2181d2c0eb01da4ec1ebd8bb7",
+    "review": [
+      "prior operator or possible affiliate",
+      "prior host"
+    ]
+  },
+  {
+    "id": "sbs",
+    "agency": "SBS Transit",
+    "station": "DTL STV",
+    "url": "https://www.sbstransit.com.sg/Service/TrainInformation?Station=STV&TrainLine=DTL",
+    "section": "station-guide",
+    "family": "sbs",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "station-guide",
+    "src": "indexed",
+    "sha256": "963dee7895c2a4422615563e8d040dabab236320ffe0757486969f63703bf9cc",
+    "normalized": "ff8437cd5c51306e0b287b715a93dae037e5d85da3d928fe3fbfb6eb36913ffb",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "hongik",
+    "agency": "Hongdae Luggage",
+    "station": "Hongik University Station",
+    "url": "https://hongdaeluggage.com/zh-Hant/blog/hongdae-station-exit-guide/",
+    "section": "station-guide",
+    "family": "hongik",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [
+      "4號出口旁"
+    ],
+    "staff": [],
+    "goods": [],
+    "group": "station-guide",
+    "src": "indexed",
+    "sha256": "ad28f86ebf3f081b04a05e72ce76b33ef868f17ecd655d7694b5fa2aa49ebf26",
+    "normalized": "738318f1f3d45db8ba11191bbd40cb09719cd2f5dc2670985ac01ff058e221ab",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "education",
+    "agency": "Ewha Womans University",
+    "station": "Education Building B",
+    "url": "https://cmsfox.ewha.ac.kr/sse/notice/notice.do?articleNo=797213&mode=view",
+    "section": "prior",
+    "family": "education",
+    "expected": [
+      "2"
+    ],
+    "affected": [
+      "1"
+    ],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "campus-outage",
+    "src": "direct",
+    "sha256": "abfd7ab47ca0e8e326b3859df2be509819ab95464a8b0fdfb0431b39d16b1f66",
+    "normalized": "9a0ab0ed0f8448c37e57dad5a720f1e1357860e47e9cafde78736bd175a0283d",
+    "review": [
+      "prior operator or possible affiliate",
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "gallery",
+    "agency": "National Museum of Korea",
+    "station": "Exhibition hall",
+    "url": "https://www.museum.go.kr/MUSEUM/contents/M0601000000.do?arcId=19235&catCustomType=united&catId=128&cp=52&schM=view&sv=&unitedUse=",
+    "section": "escalator-outage",
+    "family": "gallery",
+    "expected": [
+      "P10",
+      "P11",
+      "P6",
+      "P7",
+      "P9"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "escalator-outage",
+    "src": "direct",
+    "sha256": "479c30472db9ae3f1f35dd80864b9bb98418c579548a75f757ed3a2eb44a9714",
+    "normalized": "7bf98f392a88fcfc841f72b909572aef9c660a400aae5e96f6aa76fd3e3a5f23",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "wushan",
+    "agency": "Guangdong Teachers College of Foreign Language and Arts",
+    "station": "Wushan Campus",
+    "url": "https://hqc.gtcfla.edu.cn/info/1050/3250.htm",
+    "section": "campus-outage",
+    "family": "wushan",
+    "expected": [],
+    "affected": [
+      "1",
+      "2",
+      "3"
+    ],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "campus-outage",
+    "src": "direct",
+    "sha256": "a37a46ffaddd5040ed86e231f0125d1b456b5c0b3b53c294a0380022f3cebdd7",
+    "normalized": "e40b584ab4613016a9ba691b3845e41cd43800ae5d14e7dad24ce034cf4d8ab4",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "load",
+    "agency": "Kudan Kaikan Terrace",
+    "station": "B2F",
+    "url": "https://kudan-tokyo.jp/access/carrying/",
+    "section": "freight",
+    "family": "load",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [
+      "C1"
+    ],
+    "group": "freight",
+    "src": "direct",
+    "sha256": "968fbf593b76770724a7deba6b8754331ea231a320b321d309cace8d1423a319",
+    "normalized": "ac724810150d7f54c1a489f8ae7a90d2779ad1589e0535fc0b525a32e00940cf",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "fukiage",
+    "agency": "Nagoya I Doll",
+    "station": "Fukiage Hall",
+    "url": "https://www.idollweb.net/dl/nagoya32/car.pdf#page=1",
+    "section": "freight",
+    "family": "fukiage",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [
+      "6"
+    ],
+    "group": "freight",
+    "src": "transcribed",
+    "sha256": "545b26e7f0b5dd18c996b65bf619125de50a37504cc017c026f9136e46e4b2ce",
+    "normalized": "107e59ae9ac93241600ce9d2ce418f889305d24c6516ad84a9d6ab644b84ffd9",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "terminal",
+    "agency": "Tokyo Big Sight",
+    "station": "Conference tower",
+    "url": "https://www.bigsight.jp/organizer/download/pdf/guidance_conference.pdf#page=8",
+    "section": "freight",
+    "family": "terminal",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [
+      "6"
+    ],
+    "group": "freight",
+    "src": "direct",
+    "sha256": "401548ccc35bb27e1f1fd108a2d37b39b18a94d7c11e8352029cab53a419ccb6",
+    "normalized": "193f6051ecf684d58a23d41dda4635b098740731fc4aceda645d53df9fc332eb",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "hall",
+    "agency": "Niigata Media Ship",
+    "station": "Nippo Hall",
+    "url": "https://niigata-mediaship.jp/wp-content/uploads/2022/03/%E6%97%A5%E5%A0%B1%E3%83%9B%E3%83%BC%E3%83%AB%E3%81%94%E5%88%A9%E7%94%A8%E3%82%AC%E3%82%A4%E3%83%89220401%E6%94%B9%E5%AE%9A.pdf#page=10",
+    "section": "freight",
+    "family": "hall",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [
+      "9"
+    ],
+    "group": "freight",
+    "src": "direct",
+    "sha256": "1680ed7868ad69dd4c97e53b210f2270814798bf88e327f22c3d651da4db7551",
+    "normalized": "91d52a2b08d3b646c172eb5f096f3a4f27945d0cf3105a48feef6cdbcffa5ba7",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "ranelagh",
+    "agency": "Ranelagh",
+    "station": "Appendix F",
+    "url": "https://ranelagh.org.au/wp-content/uploads/2016/12/Ranelagh-SP4680-Renovation-Guidelines-Jan-2018.pdf#page=18",
+    "section": "contractors",
+    "family": "ranelagh",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [
+      "2"
+    ],
+    "goods": [],
+    "group": "contractors",
+    "src": "direct",
+    "sha256": "0f426adcb914dedea9a907ccd42df7fb1b63bb40ecf009a0a0ae5e33b1753648",
+    "normalized": "cff1a42991787322a9ad1bd5f87fa1bcf0723b5b37f9463c4f540643a702c1b9",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "securities",
+    "agency": "Tokyo Shoken Kaikan",
+    "station": "East entrance",
+    "url": "https://www.ts-kaikan.co.jp/faq-hall/post-27.html",
+    "section": "visitor-guide",
+    "family": "securities",
+    "expected": [
+      "1"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "e0b3c440ff74da02462bad9802047090250d8cfb258ce547c5ef6762e2b83942",
+    "normalized": "a08834474c1d56965d8207e6293bb253890d434a976d1f81e126e73f05b52a99",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "sunmall",
+    "agency": "Studio Sunmall",
+    "station": "Sendai",
+    "url": "https://studio-sunmall.com/",
+    "section": "visitor-guide",
+    "family": "sunmall",
+    "expected": [
+      "1",
+      "2",
+      "3",
+      "4"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "e55ba33ef1cd694047bf3aa88271b51e2b1920e5cabe67648700215eff050aa3",
+    "normalized": "abb1c106355a8bdab77de6c1754b59766800a51071b6e4fe1c3d25a61bfb423e",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "observatory",
+    "agency": "Seoul Metropolitan Government",
+    "station": "Jeongdong Observatory",
+    "url": "https://www.seoul.go.kr/story/jeongdong/pc.html",
+    "section": "visitor-guide",
+    "family": "observatory",
+    "expected": [
+      "3"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "d3cd63977891aaec24e0f88db5f7d276aeff1392f4f670ef68caf001251e6156",
+    "normalized": "a69e01fb4e359dd2dacdf0dfdfcbc5da49b2fa14c13247915a269ab02513ea1a",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "parking",
+    "agency": "Spadium 24",
+    "station": "Entrance A",
+    "url": "https://www.spadium24.co.kr/bbs/faq.php?fm_id=1",
+    "section": "visitor-guide",
+    "family": "parking",
+    "expected": [
+      "6",
+      "7"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "a9e7d3949d12ff6b0fc5b562bd836f3ac702cd178f860100bdc4a6ca71f471f2",
+    "normalized": "3240fde64ec4ad41b0e288bea0cbc6f03e73b0e3b42b817982fd2fd8370edff7",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "yurakucho",
+    "agency": "Tokyo Kotsu Kaikan",
+    "station": "Exhibition hall",
+    "url": "https://www.kotsukaikan.co.jp/faqs/",
+    "section": "visitor-guide",
+    "family": "yurakucho",
+    "expected": [
+      "10",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "5e5fe6721d93ad9ccbc1e6e827f55992d90fe592af94d0ad42ad2498fb8e2792",
+    "normalized": "efa6e274d6030c8b45ca27ebb7600470c79e65c4d9440763676f6f4e36b52dbc",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "foyer",
+    "agency": "Acorn User Show",
+    "station": "Upper bars",
+    "url": "https://chrisacorns.computinghistory.org.uk/docs/Acorn/Shows/AcornUser1992Show.pdf#page=5",
+    "section": "visitor-guide",
+    "family": "foyer",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [
+      "foyer"
+    ],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "indexed",
+    "sha256": "535b2b6bbfe96279b96746d241a9e6e6762777ab22f3532b2f0fc99f5a93414c",
+    "normalized": "3044b8492086e8fec2beaa8f3f0a1f72e879435ac082b776248e764b9d28504a",
+    "review": [
+      "outside direct operator outages"
+    ]
+  }
+]
