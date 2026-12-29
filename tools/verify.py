@@ -169,6 +169,7 @@ def main():
         ("named alternatives retest", [*PYTHON, "tools/passage_check.py", "--current"]),
         ("named alternatives follow-up", [*PYTHON, "tools/passage_check.py", "--confirmation"]),
         ("entrance and identity checks", [*PYTHON, "tools/entrance_check.py"]),
+        ("works first", [*PYTHON, "tools/window_check.py"]),
         ("reuse decisions", [*PYTHON, "tools/carryover.py"]),
         ("review schedules", [*PYTHON, "tools/recheck.py"]),
         ("hourly workload", [*PYTHON, "tools/workload.py"]),

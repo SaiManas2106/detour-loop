@@ -1,0 +1,102 @@
+{
+  "documents": [
+    {
+      "id": "cj-plan",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "5",
+        "6"
+      ],
+      "warned": [],
+      "windows": []
+    },
+    {
+      "id": "cj-update",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "5",
+        "6"
+      ],
+      "warned": [],
+      "windows": []
+    },
+    {
+      "id": "nt-road",
+      "recommendations": {
+        "10": [
+          103,
+          105
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "10"
+      ],
+      "warned": [],
+      "windows": []
+    },
+    {
+      "id": "yg-works",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "1",
+        "2"
+      ],
+      "warned": [],
+      "windows": []
+    },
+    {
+      "id": "cg-freight",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "windows": []
+    },
+    {
+      "id": "cts-works",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "5"
+      ],
+      "warned": [],
+      "windows": []
+    }
+  ],
+  "clauses": [
+    {
+      "id": "cj-plan-1",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "5",
+        "6"
+      ],
+      "warned": []
+    },
+    {
+      "id": "cj-plan-2",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "5",
+        "6"
+      ],
+      "warned": []
+    },
+    {
+      "id": "cj-update-1",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "5",
+        "6"
+      ],
+      "warned": []
+    }
+  ]
+}
