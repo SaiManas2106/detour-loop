@@ -1,0 +1,110 @@
+[
+  {
+    "id": "dx-1",
+    "agency": "Dixi",
+    "station": "Tikkurila",
+    "url": "https://dixi.fi/ajankohtaista/",
+    "section": "facility",
+    "family": "maintenance",
+    "expected": [],
+    "affected": [],
+    "src": "direct",
+    "group": "facility",
+    "locator": [
+      349,
+      367
+    ],
+    "sha256": "5c9a3e33c25522a0d78dd6e257f89c56907d98643fe4c03f9b8245d953c8594f",
+    "normalized": "b0ab3b5277faa6176db48f0eb6ea407e3965782b1497f41f0302fb6ec2b9a1de",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "ll-1",
+    "agency": "Mitsui Fudosan",
+    "station": "LaLaport Tokyo Bay P2",
+    "url": "https://mitsui-shopping-park.com/lalaport/tokyo-bay/info/1605772.html",
+    "section": "facility",
+    "family": "parking",
+    "expected": [
+      "B"
+    ],
+    "affected": [
+      "C"
+    ],
+    "src": "direct",
+    "group": "facility",
+    "locator": [],
+    "sha256": "772ce09508fb7c716a140447bbf5652923504496521dce785070936360d3c54a",
+    "normalized": "9554534dd97817055daba7ce8289cbdd476d572189c577013b3f12c316dd49f3",
+    "review": [
+      "prior operator or possible affiliate",
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "khm-1",
+    "agency": "Konoha Mall Hashimoto",
+    "station": "Hashimoto",
+    "url": "https://konohamall.com/static/detail/qa",
+    "section": "guide",
+    "family": "hours",
+    "expected": [
+      "A",
+      "B"
+    ],
+    "affected": [],
+    "src": "direct",
+    "group": "guide",
+    "locator": [],
+    "sha256": "3cd306638128e898e622b45a0c90082e2a15e24830f6ae475a393f7a6537f061",
+    "normalized": "139afef11c492c7b1a406d4d5a6f57c5118194e3ba07557359ab9496c4c4bd12",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "yk-1",
+    "agency": "Rias Clinic Yokohama",
+    "station": "Yokohama Sky Building",
+    "url": "https://clinic.beauty.hotpepper.jp/H000720941/map/",
+    "section": "guide",
+    "family": "floor",
+    "expected": [
+      "B"
+    ],
+    "affected": [
+      "A"
+    ],
+    "src": "listing",
+    "group": "guide",
+    "locator": [],
+    "sha256": "4721372e8620889744d007f09aa97e1ffb9b4b10557d27fa4cfeadcba3101de3",
+    "normalized": "96ff0c6d79e39d2ac7a1349d62b2c7077f5b88f06c5e0257ce4000a91659ba9d",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "os-1",
+    "agency": "Kinki Regional Development Bureau",
+    "station": "Kitashinchi",
+    "url": "https://www.kkr.mlit.go.jp/plan/happyou/thesises/2021/ol9a8v000004bznv-att/aka-11.pdf#page=2",
+    "section": "public works",
+    "family": "sign",
+    "expected": [],
+    "affected": [],
+    "src": "sign in PDF",
+    "group": "public works",
+    "locator": [
+      7,
+      22
+    ],
+    "sha256": "e3c9769430f9d527a48ccc37995067b46935b138689d77eb3b96a79e34bbcbed",
+    "normalized": "84bda8c01216102db1b45bd3e224b924b5e6db55d0d8b34ccf3c21def61bfa47",
+    "review": [
+      "outside direct operator outages"
+    ]
+  }
+]
