@@ -202,3 +202,9 @@ The [second revision](https://github.com/SaiManas2106/detour-loop/commit/113704e
 The [reader](https://github.com/SaiManas2106/detour-loop/commit/4333f9c) now connects a lift to its own heading and action. The [first comparison](clause-transfer.md) recovered one more of 21 passenger IDs on 17 new publishers, with four extra and no change to the number of complete lists. All seven conditions were missed. Neither transit control named a substitute lift. The cue baseline matched all recorded readings.
 
 An [overlap audit](../tools/clause_novelty.py) exposed a weakness hidden by the shared vocabulary. Withholding entire families and matching classifier inputs together produced 63 errors in 292 authored phrases. Fourteen were staff instructions read as passenger directions. The original measurements remain in the history. We fixed a separate regression in closure and range handling and verified the same saved field predictions.
+
+### December 29 · Keeping passenger and work directions separate
+
+The [frozen reader](https://github.com/SaiManas2106/detour-loop/commit/ad7df93) follows changes in audience and repeated lifts across a short set of instructions. We [registered 25 passages](handoff-followup.md) before scoring. On 22 new publishers, correct passenger IDs rose from 9 to 13 with two extras in both versions. Six of 11 positive passages matched every annotated field, up from four. All six access conditions were missed.
+
+The [field comparison](handoff.md) identifies which changes mattered, including where simple rules tied the learned selector. The standalone report now shows the staff and passenger occurrences separately, with an explicit review message when a unit serves both purposes.
