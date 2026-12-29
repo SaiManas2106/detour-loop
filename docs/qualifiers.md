@@ -49,6 +49,10 @@ In the HonorHealth comparison both versions identified 2 in both passages. The e
 
 The change adds rules for explicit conditional phrases, paired subjects, offline wording and some floor-limited availability statements. It preserves source offsets. Model weights and thresholds stayed fixed. Matching an ID list cannot approve a draft. An editor must confirm dates, restrictions, context and the latest operator guidance.
 
+## Later comparison
+
+The [access study](access.md) revisited these familiar passages, kept this first score and collected a separate batch after the reader was frozen.
+
 ## Reproduce the checks
 
 ```text
