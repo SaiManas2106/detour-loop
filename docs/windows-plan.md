@@ -1,0 +1,18 @@
+# Can the same lift be closed and recommended on different dates?
+
+Freeze [4c15741](https://github.com/SaiManas2106/detour-loop/commit/4c15741) before scoring the [six passages](../data/assistance-windows.json). Use the existing source and fingerprint screen after the Sendai batch. Lock labels before any model runs. Use a single AI-assisted reading, no human adjudication. Retain the first version's results even if every example fails.
+
+## Units of evidence
+
+* Two first-party [works](https://dweb.cjcu.edu.tw/pcmd/news/19832) and [revision](https://dweb.cjcu.edu.tw/pcmd/news/20053?lang=zh-TW) notices from a previously untested university form one project. Use the title and directions through the last paragraph before contact details. Omit the decorative heading, join the wrapped second item on the revision and preserve internal punctuation. The original switches from 5 closed and 6 recommended to the reverse on different dates. The revision brings the second restriction forward. Use the three premarked clauses as a separate diagnostic. Do not count them as extra notices.
+* A New Taipei City street works official is quoted or paraphrased in a [press report](https://n.yam.com/Article/20120413380575) about an escalator outage in a passage to Banqiao station. Take the last paragraph. Only 10 is described as a lift. Exit numbers 3 and 12 are separate. Treat this as a secondary report and preserve the original wording for a reviewer.
+* The [Yingge school](https://www.ykvs.ntpc.edu.tw/p/406-1000-13071%2Cr180.php) lists units 1 and 2 as affected using a period as separator. Only a generic alternative is given. Use the heading and dates through the access advice. The [Chang Gung freight notice](https://www.cgu.edu.tw/generalaffairs/Subject/Detail/86186?nodeId=14070) only redirects by location. Keep title through both precautions. No passenger equipment label for the freight unit, and possible affiliation with a familiar hospital.
+* [New Chitose Airport](https://www.hokkaido-airports.com/ja/new-chitose/info/assets/docs/info-20261109.pdf) has one elevator affected in the historical schedule, No. 5. The switch between 8 and 9 concerns escalators. Use the title, opening sentence and first three table columns with wrap breaks joined and no repeated calendar, map or photo captions. The schedule describes past work. This is a separate airport control, outside the rail operator estimate.
+
+The campus pair was checked on the publisher's pages and the PDF against the rendered table. Other readings use indexed text. Fingerprints and exact offsets are public. Keep full text local. No publisher metadata, answers or URLs enter the reader.
+
+## Decisions and scoring
+
+Report every recommended (document, ID) link and every unconditional affected ID separately. For the original schedule both recommendations occur, but neither unit is unconditionally down across the plan. Check that the source distinguishes the two windows. On the update, only 6 is being withdrawn. On each premarked clause try the closed lift and the suggested lift as proposals. Count only a specific warning naming the wrong unit, with separate false warnings. Never derive current availability or select a service date automatically.
+
+Compare identical inputs before and after a repair. Retain all earlier correct links, controls and tracked warnings. Keep repairs separate from any new confirmation. No fitted model or threshold changes. For the 95% target require a nonempty set of correct positive, first-party passenger elevator outage recommendations from unfamiliar transit operators, with no recall loss. No item above can supply that positive denominator.

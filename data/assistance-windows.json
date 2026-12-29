@@ -1,0 +1,148 @@
+[
+  {
+    "id": "cj-plan",
+    "agency": "Chang Jung Christian University",
+    "station": "First teaching building",
+    "url": "https://dweb.cjcu.edu.tw/pcmd/news/19832",
+    "section": "campus",
+    "family": "rotation",
+    "expected": [
+      "5",
+      "6"
+    ],
+    "affected": [],
+    "group": "campus",
+    "src": "direct",
+    "windows": [
+      {
+        "closed": "5",
+        "use": "6",
+        "span": [
+          125,
+          191
+        ]
+      },
+      {
+        "closed": "6",
+        "use": "5",
+        "span": [
+          192,
+          245
+        ]
+      }
+    ],
+    "sha256": "804ec064deebc75e62829043c8b6f122d2f49b67dfa900889ff8a69ebe6ee0ab",
+    "normalized": "be4271c983698622b25a588882583ed128b464906f2fdd4f08f68e4ba551d24a",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "cj-update",
+    "agency": "Chang Jung Christian University",
+    "station": "First teaching building",
+    "url": "https://dweb.cjcu.edu.tw/pcmd/news/20053?lang=zh-TW",
+    "section": "campus",
+    "family": "rotation",
+    "expected": [
+      "5"
+    ],
+    "affected": [
+      "6"
+    ],
+    "group": "campus",
+    "src": "direct",
+    "windows": [
+      {
+        "closed": "6",
+        "use": "5",
+        "span": [
+          114,
+          181
+        ]
+      }
+    ],
+    "sha256": "411023ea6bb600a7b284336aa76e22f7b9ed8654a98837471b84f5d7f83e74fc",
+    "normalized": "2c181f236e3c9898f8226274d98fbbdd3d742bd16f589834b9f3ab2416afce4b",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "nt-road",
+    "agency": "New Taipei City maintenance office",
+    "station": "Banqiao Xinzhan Road",
+    "url": "https://n.yam.com/Article/20120413380575",
+    "section": "escalator-report",
+    "family": "nt-road",
+    "expected": [
+      "10"
+    ],
+    "affected": [],
+    "group": "escalator-report",
+    "src": "syndicated news",
+    "sha256": "45adf4c53e7ab2e172ada007ba99d716bdb50d380e0afc24708ca29d5426d982",
+    "normalized": "6cc1acd6f42864d8fade6e7ff0e73f060b4ed436ff9a43cfeebce6fb87a8fed1",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "yg-works",
+    "agency": "Yingge Vocational High School",
+    "station": "Teaching and ceramics buildings",
+    "url": "https://www.ykvs.ntpc.edu.tw/p/406-1000-13071%2Cr180.php",
+    "section": "campus",
+    "family": "yg-works",
+    "expected": [],
+    "affected": [
+      "1",
+      "2"
+    ],
+    "group": "campus",
+    "src": "indexed",
+    "sha256": "28ee74092c741853d588f3f0212c06c0d8080ceb5e18d967e166780c2094e319",
+    "normalized": "35833de4d80b187e67dd630d8b5690985f66778a9ffccc101d920845b5f4f70a",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "cg-freight",
+    "agency": "Chang Gung University",
+    "station": "Administration building",
+    "url": "https://www.cgu.edu.tw/generalaffairs/Subject/Detail/86186?nodeId=14070",
+    "section": "freight",
+    "family": "cg-freight",
+    "expected": [],
+    "affected": [],
+    "group": "freight",
+    "src": "indexed",
+    "affiliation": "Possible overlap with Chang Gung Memorial Hospital",
+    "sha256": "ee965a984b9ba15d392559b10df67973c6194df25683c73924e0a3ce58195b3b",
+    "normalized": "7dbcfbe15894fba9ed2d00cb95b7a88e6fc282cf627040127ead59a56ebaa065",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "cts-works",
+    "agency": "Hokkaido Airports",
+    "station": "New Chitose Airport domestic terminal",
+    "url": "https://www.hokkaido-airports.com/ja/new-chitose/info/assets/docs/info-20261109.pdf",
+    "section": "airport",
+    "family": "cts-works",
+    "expected": [],
+    "affected": [
+      "5"
+    ],
+    "group": "airport",
+    "src": "direct PDF schedule",
+    "file_sha256": "ac9f5a53b8d6ee2c8450f24a745e95b89c979dd086f9ed021f7a146a5c4ed816",
+    "sha256": "e39f804dbee57d29d599dbe0fbbd9e905dcfb8ccb5f7f6def0bdb6793745e2c7",
+    "normalized": "86b179d4b78d310dd8936ce0073d1ae762248d2866d6d6ac424d9eb57f6cc976",
+    "review": [
+      "outside direct operator outages"
+    ]
+  }
+]
