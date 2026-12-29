@@ -373,6 +373,26 @@ const assert=require('node:assert/strict');
    await p.selectOption('#draftVariant','2');
    assert.equal(await p.locator('#proseFinding .changed').count(),0);
    assert.match(await p.innerText('#noticeResult'),/Hold for review/);
+   await p.selectOption('#noticeChoice','25');
+   assert.match(await p.innerText('#proseFinding'),/Check staff access to lift 21/);
+   for(const [role,id] of [['staff','21'],['goods','31'],['affected','17'],['suggested','04']]){
+     assert.deepEqual(await p.locator('#noticeResult .original mark.'+role).allTextContents(),[id]);
+   }
+   await p.locator('#noticeCheck').screenshot({path:path.join(dir,'purpose-'+surface+'-'+p.viewportSize().width+'.png')});
+   await p.selectOption('#draftVariant','1');
+   assert.match(await p.innerText('#proseFinding'),/Check deliveries via lift 31/);
+   await p.selectOption('#draftVariant','2');
+   assert.match(await p.innerText('#proseFinding'),/missing condition/);
+   await p.selectOption('#draftVariant','3');
+   assert.match(await p.innerText('#noticeResult'),/Hold for review/);
+   await p.selectOption('#noticeChoice','26');
+   assert.match(await p.innerText('#proseFinding'),/Check lift 8 in the draft/);
+   assert.deepEqual(await p.locator('#noticeResult .original mark.suggested').allTextContents(),['７','９']);
+   await p.selectOption('#draftVariant','1');
+   assert.match(await p.innerText('#proseFinding'),/numbers changed/);
+   await p.selectOption('#draftVariant','2');
+   assert.match(await p.innerText('#noticeResult'),/Hold for review/);
+   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),p.viewportSize().width);
    if(surface==='local'){
      await p.fill('#noticeText','🚇 Visitors with <img src=x>: Use lift ⑫.');
      await p.fill('#noticeDraft','🚇 Visitors with <img src=x>: Use lift ①.');

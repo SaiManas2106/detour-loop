@@ -246,6 +246,7 @@
 #noticeResult .directions .mini,#noticeResult .exitFinding p{margin:8px 0 0;font-weight:400}
 #noticeResult .exitFinding details{margin-top:8px}
 #noticeResult mark.goods{background:#ffdfb1;color:#663009}
+#noticeResult mark.staff{background:#ebe1ff;color:#452678}
 #draftPicker{margin:14px 0}
 #draftPicker details{margin:12px 0;font-size:14px}
 #draftPreview{white-space:pre-wrap;overflow-wrap:anywhere}

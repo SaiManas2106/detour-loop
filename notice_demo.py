@@ -37,6 +37,10 @@ EXAMPLES = (
      "If you need step-free access, use the lift at platforms 4A to 4B and walk to platform 6."),
     ("Same lifts, different passengers",
      "Passengers with luggage: Use lift ①.\nPassengers needing assistance: Use lift ⑫."),
+    ("Passenger, staff or freight?",
+     "Lift 17 is closed. Staff must use lift 21. Use lift 31 to transport supplies. "
+     "Passengers should use lift 04 with a staff escort."),
+    ("Shared lift numbers in Chinese", "館內８號電梯暫停使用。請改搭７、９號電梯。"),
 )
 
 
@@ -54,6 +58,7 @@ def inspect(text, draft=None, lift_ids=None):
     # a more specific entity when the renderer consumes spans in order.
     exact = [p["place"] for p in points]
     equipment = [data["evidence"][key] for key in data["model"]]
+    equipment.extend(item["span"] for role in ("staff", "goods") for item in data.get(role, []))
     broad = [[i, j] for i, j in data["description_spans"]
              if not any(i < b and j > a for a, b in exact + equipment)]
     marks = [dict(span=span, role="location", id=None) for span in broad + exact]
@@ -78,7 +83,8 @@ def inspect(text, draft=None, lift_ids=None):
         movements=lift_steps.compare(data["steps"],draft_data["steps"])
         places = data["places"] or draft_data["places"]
         explicit=any(row[k] for row in (data,draft_data)
-                     for k in ("model","affected","maintenance","goods","warnings","availability","status_limits","access_points")
+                     for k in ("model", "affected", "maintenance", "goods", "warnings", "availability",
+                               "status_limits", "access_points", "purpose_limits")
                      if k in row)
         if directions is None and (explicit or (not places and not data["steps"] and not data["support"])):
             prose=reader.compare_draft(text,draft,data,draft_data)
@@ -90,6 +96,7 @@ def inspect(text, draft=None, lift_ids=None):
         if places:
             check=copy_reader.compare_exits(data,draft_data)
     marks.extend(dict(span=x["span"], role="goods", id=x["id"]) for x in data["goods"])
+    marks.extend(dict(span=x["span"], role="staff", id=x["id"]) for x in data.get("staff", []))
     for item in data["warnings"]:
         marks.append(dict(span=item["span"], role="warning", id=item["id"]))
     for code in data["model"]:
@@ -121,6 +128,8 @@ def inspect(text, draft=None, lift_ids=None):
                 support=sorted(data["support"]),missing_support=missing_support,changed_support=changed_support,
                 affected=sorted({m["id"] for m in data["affected"]}),
                 directions=directions, goods=sorted({m["id"] for m in data["goods"]}),
+                staff=sorted({m["id"] for m in data.get("staff", [])}),
+                purpose_limits=data.get("purpose_limits", []),
                 paths=data["paths"], assisted=data["assisted"], conditions=data["condition_spans"],
                 maintenance=sorted({m["id"] for m in data["maintenance"]}),
                 spacing_repaired=bool(data["spacing_repaired"]),
@@ -206,6 +215,15 @@ def fixtures(proof=None,instructions=None,groups=None):
             variants = (("Passenger groups swapped", text.translate(str.maketrans("①⑫", "⑫①"))),
                         ("Passenger groups omitted", "Use lift ①. Use lift ⑫."),
                         ("Same instructions in reverse order", "\n".join(reversed(text.splitlines()))))
+        elif name=="Passenger, staff or freight?":
+            variants = (("Use the staff lift", "Use lift 21."),
+                        ("Use the delivery lift", "Use lift 31."),
+                        ("Omit the escort", "Use lift 04."),
+                        ("Keep the staff escort", text))
+        elif name=="Shared lift numbers in Chinese":
+            variants = (("Recommend the closed lift", "Use lift 8."),
+                        ("Drop one alternative", "Use lift 7."),
+                        ("Keep both alternatives", "Use lift 7 or lift 9."))
         if variants:
             entry["drafts"]=[dict(name=label,text=draft,reading=inspect(text,draft))
                              for label,draft in variants]

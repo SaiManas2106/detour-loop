@@ -1,11 +1,12 @@
 'use strict';
 function copyVerdict(c){
  const hold=c.affected?.length?' The draft names a lift reported unavailable ('+c.affected.map(esc).join(', ')+'). Hold for verification.':
+   c.staff?.length?' The draft names a lift in a staff instruction ('+c.staff.map(esc).join(', ')+'). Hold for verification.':
    c.goods?.length?' The draft names a lift mentioned for goods ('+c.goods.map(esc).join(', ')+'). Hold for verification.':
    c.maintenance?.length?' The draft names a lift in the work notice ('+c.maintenance.map(esc).join(', ')+'). Hold for verification.':
    c.conditions?' Hold for verification. The numbers alone cannot confirm which instructions apply.':
    c.hold?' Hold for source verification regardless of the list.':'';
- if((c.affected?.length||c.goods?.length||c.maintenance?.length)&&!c.source.length)return 'No numbered alternative was identified.'+hold;
+ if((c.affected?.length||c.goods?.length||c.staff?.length||c.maintenance?.length)&&!c.source.length)return 'No numbered alternative was identified.'+hold;
  if(c.status==='manual')return 'Review manually. No direct replacement IDs were found.'+hold;
  if(c.status==='same')return 'The lift IDs match.'+hold+' Check the rest of the wording.';
  return [c.missing.length?'Missing from the draft — '+c.missing.map(esc).join(', ')+'.':'',
@@ -559,6 +560,8 @@ function exitVerdict(c){
     const [title,why]=c.blocked.length?
       ['Check '+name(c.blocked)+' in the draft','The draft recommends a lift the notice lists as unavailable.']:
       c.disputed.length?['Conflicting instructions','The same passage recommends and rules out '+name(c.disputed)+'.']:
+      c.staff?.length?['Check staff access to '+name(c.staff),'The draft uses a lift named for staff or contractors. Confirm passenger access with the operator.']:
+      c.goods?.length?['Check deliveries via '+name(c.goods),'The draft uses a lift named for moving goods. Confirm passenger access with the operator.']:
       c.contrary.length?['Check the restriction on '+name(c.contrary),'A warning, work notice or goods instruction calls the passenger recommendation into question.']:
       c.reversed_status.length?['Check '+name(c.reversed_status),'The draft lists a recommended lift as unavailable.']:
       c.audiences?['The draft changes who uses each lift','Check the lift assigned to each passenger group. The table shows the changed assignments.']:
@@ -566,8 +569,8 @@ function exitVerdict(c){
       moved?['Verify the lift location','One passage lacks a matching lift location. Check the original directions before adding or dropping a place.']:
       loc?.omitted.length?['Check the missing access condition','The lift location matches. The draft appears to drop a restriction on who can use it or when.']:
       c.status==='changed'?['The lift numbers changed','Check which lift is out of service and which one passengers should use.']:
-      c.changed_cautions.length?['Check the restrictions','The warnings, work details or goods instructions differ. Read both passages before using the draft.']:
       c.qualifier?.omitted?.length?['Check the missing condition','Both passages name '+name(c.qualifier.omitted)+'. The draft appears to drop a restriction on its use.']:
+      c.changed_cautions.length?['Check the restrictions','The warnings, work details or goods instructions differ. Read both passages before using the draft.']:
       c.qualifier?.different?['The condition may have changed','Check who can use the lift and when. A change in wording can change access.']:
       loc?['Verify the replacement with the operator','The lift location matches. Confirm the full directions and access conditions.']:
       c.qualifier&&c.status==='same'?['The draft keeps the condition','The lift numbers and conditional wording match. Confirm that the restriction still applies.']:
@@ -662,7 +665,8 @@ function exitVerdict(c){
     const warnings=output.marks.filter(m=>m.role==='warning').map(m=>m.id);
     const map=output.marks.filter(m=>m.role==='map').map(m=>m.id);
     const described=output.marks.some(m=>m.role==='location');
-    const title=output.goods?.length?'Separate goods and passenger use':output.copied?.maintenance?.length?'Check the lift named in the work notice':output.copied?.affected?.length?'Check the unavailable lift in the draft':output.conflicts.length?'Check the same lift in both fields':output.paths?.length?'Check the lifts for each direction':output.conditions?.length?'Check access conditions':output.suggested.length?'Check the suggested IDs':described?'A lift is described without an ID':'No recommendation identified';
+    const title=output.staff?.length?'Check who can use the lift':output.goods?.length?'Separate goods and passenger use':output.copied?.maintenance?.length?'Check the lift named in the work notice':output.copied?.affected?.length?'Check the unavailable lift in the draft':output.conflicts.length?'Check the same lift in both fields':output.paths?.length?'Check the lifts for each direction':output.conditions?.length?'Check access conditions':output.suggested.length?'Check the suggested IDs':described?'A lift is described without an ID':'No recommendation identified';
+    const unnamed=(output.purpose_limits||[]).filter(p=>!p.ids.length);
     const result=$('#noticeResult');
     const qualified=output.qualified||[];
     const separateConditions=output.conditions?.filter(([a,b])=>![...periods,...qualified].some(w=>w.span[0]===a&&w.span[1]===b));
@@ -688,7 +692,9 @@ function exitVerdict(c){
     result.innerHTML=`${checks||bounds?checks+bounds+'<span class="sourceLabel">Original notice</span>':`<h2>${title}</h2>`}<p class="original">${html}${esc(chars.slice(at).join(''))}</p>
       ${output.conflicts.length?`<p><b>Affected and suggested</b> · ${esc(output.conflicts.join(', '))}. Hold for verification.</p>`:''}
       ${output.affected?.length&&!output.conflicts.length&&!output.prose?`<p><b>Reported unavailable in this text</b> · ${output.affected.map(esc).join(', ')}</p>`:''}
+     ${output.staff?.length?`<p><b>Staff or contractors</b> · ${output.staff.map(esc).join(', ')}. Confirm who can use this lift.</p>`:''}
      ${output.goods?.length?`<p><b>Named for moving goods</b> · ${output.goods.map(esc).join(', ')}. This instruction does not establish passenger access.</p>`:''}
+     ${unnamed.length?`<section class="exitFinding"><b>Check passenger access before copying this instruction</b>${snippets(unnamed.map(p=>p.span))}</section>`:''}
      ${output.maintenance?.length?`<p><b>Named in the work notice</b> · ${esc(output.maintenance.join(', '))}. ${output.maintenance.some(id=>output.suggested.includes(id))?'This ID also appears in a recommendation. Hold for verification.':'Verify the work dates and the alternative separately.'}</p>`:''}
      ${output.spacing_repaired?'<p class="mini">The reader treated a damaged space as whitespace. Check the original numbers above.</p>':''}
      ${described&&!output.prose?.places?'<p><b>Check which lift this means.</b> The highlighted description needs a station record or confirmation from the operator.</p>':''}
@@ -702,7 +708,7 @@ function exitVerdict(c){
       ${separateConditions?.length?`<div class="exitFinding"><b>${output.assisted?.length?'Staff assistance indicated for '+output.assisted.map(esc).join(', '):'Check access conditions'}</b>
         <p>Hold for verification. Keep eligibility and contact instructions with the draft.</p>
         <details><summary>Read the conditions in the original</summary>${separateConditions.map(([a,b])=>`<p>${esc(chars.slice(a,b).join('').trim())}</p>`).join('')}</details></div>`:''}
-      ${output.copied?`<p class="exitFinding" id="liftFinding"><b>Lift ID check</b> · ${periods.length&&!output.copied.extra?.length&&!output.copied.affected?.length&&!output.copied.goods?.length&&!output.copied.maintenance?.length?'Hold for verification. Check the ID for the intended date.':copyVerdict(output.copied)}</p>`:''}
+      ${output.copied?`<p class="exitFinding" id="liftFinding"><b>Lift ID check</b> · ${periods.length&&!output.copied.extra?.length&&!output.copied.affected?.length&&!output.copied.goods?.length&&!output.copied.staff?.length&&!output.copied.maintenance?.length?'Hold for verification. Check the ID for the intended date.':copyVerdict(output.copied)}</p>`:''}
       ${output.comparison?`<p class="exitFinding"><b>Exit check</b> · ${exitVerdict(output.comparison)}</p>`:''}
       ${warnings.length?`<p><b>Explicit warnings</b> · ${esc(warnings.join(', '))}</p>`:''}
       ${periods.length||output.paths?.length||output.prose?'':`<p><b>${qualified.length?'Check conditions before using these IDs':described?'Suggested IDs':'Suggested by the text'}</b> · ${esc(output.suggested.join(', ')||'None detected')}</p>`}
