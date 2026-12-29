@@ -27,6 +27,9 @@ EXAMPLES = (
     ("Right lifts, wrong directions", "Lift 56 is unavailable.\nTo exit, take lift 23 to the bridge. Then take lift 41 to the street.\nTo board, take lift 41 to the bridge. Then take lift 23 to the platform."),
     ("A stairlift with staff assistance", "エレベーターの点検中は階段昇降機をご利用ください。操作は駅係員が行います。準備に約８分かかります。積載量は145kg以下です。"),
     ("Two lifts closed together", "Elevators 14 & 18 are out of service. Use the other lift near platform 4."),
+    ("Alternating closure dates",
+     "南側（07號）電梯將於2027年3月2日至3月4日停用，請改搭北側（19號）電梯。\n"
+     "北側（19號）電梯將於2027年3月5日至3月8日停用，請改搭南側（07號）電梯。"),
 )
 
 
@@ -85,7 +88,13 @@ def inspect(text, draft=None, lift_ids=None):
         mark=dict(span=item["span"], role="affected", id=item["id"])
         if mark not in marks:
             marks.append(mark)
-    return dict(marks=sorted(marks, key=lambda x: x["span"]),
+    periods = data.get("work_windows", [])
+    for window in periods:
+        for field, role in (("closed", "affected"), ("use", "suggested")):
+            mark = dict(span=window[field + "_span"], role=role, id=window[field])
+            if mark not in marks:
+                marks.append(mark)
+    return dict(marks=sorted(marks, key=lambda x: x["span"]), work_windows=periods,
                 movements=movements, steps=data["steps"], prose=prose,
                 support=sorted(data["support"]),missing_support=missing_support,changed_support=changed_support,
                 affected=sorted({m["id"] for m in data["affected"]}),

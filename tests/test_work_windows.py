@@ -2,6 +2,7 @@ from copy import deepcopy
 import unittest
 
 import assistance_review as reader
+import notice_demo
 from tools import read_outage, window_check as check
 import work_windows
 
@@ -75,6 +76,18 @@ class WorkPeriods(unittest.TestCase):
             self.assertFalse(list(work_windows.schedule(subject + middle + end)))
         self.assertFalse(list(work_windows.schedule("エスカレーターNo.09号機更新工事" + end)))
         self.assertFalse(list(work_windows.schedule(subject + "7月11日 エレベーターが使用不可となりません。")))
+
+    def test_desk_highlights_the_local_role_at_each_occurrence(self):
+        source = "🚇 " + dict(notice_demo.EXAMPLES)["Alternating closure dates"]
+        report = notice_demo.inspect(source, lift_ids="19")
+        self.assertTrue(report["copied"]["hold"])
+        self.assertEqual([], report["affected"])
+        self.assertEqual([("affected", "07"), ("suggested", "19"),
+                          ("affected", "19"), ("suggested", "07")],
+                         [(m["role"], source[slice(*m["span"])]) for m in report["marks"]])
+        self.assertEqual([["2027年3月2日", "3月4日"], ["2027年3月5日", "3月8日"]],
+                         [[source[slice(*d)] for d in w["date_spans"]] for w in report["work_windows"]])
+        self.assertEqual([], notice_demo.inspect("Use elevator 19.")["work_windows"])
 
     def test_follow_up_is_not_a_passenger_operator_estimate(self):
         labels = check.labels(confirm=True)

@@ -614,8 +614,31 @@ function exitVerdict(c){
     <p>We edited copies. Every swap kept the same numbers. The previous reader also distinguished ${esc(p.previous)} swaps. The new comparison shows the editor exactly what changed.</p>
     <p>In a separate test, we changed “elevator” to “lift” and “unavailable” to “out of service.” Both roles still matched in ${esc(p.matching)} of ${esc(p.n)} drafts. These tests use familiar wording from one operator.</p></details>
     <button class="link" id="tryDirections">Try a harder swap with matching lift IDs →</button></section>`;
+ const periodDate=(spans,chars)=>{
+    const printed=chars.slice(spans[0][0],spans[spans.length-1][1]).join('');
+    // Keep unfamiliar calendars and separators exactly as printed. No date arithmetic.
+    const parts=printed.split(/\s*(?:至|到)\s*/);
+    const parsed=parts.map(p=>p.match(/^(?:(20\d\d)年)?(\d{1,2})月(\d{1,2})日$/));
+    if(parts.length!==spans.length||parsed.some(d=>!d)||!parsed[0][1])return esc(printed);
+    const months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+    return parsed.map(([,year,month,day])=>`${+day} ${months[+month-1]}${year?' '+year:''}`).join(' to ');
+ };
+ const periodPanel=(periods,chars)=>{
+    const ids=[...new Set(periods.flatMap(w=>[w.use,w.closed]))];
+    return `<section id="workPeriods" aria-label="Work periods">
+      <label class="picker">Trace a lift across dates
+        <select id="traceLift">${ids.map(id=>`<option value="${esc(id)}">Lift ${esc(id)}</option>`).join('')}</select>
+      </label>
+      ${periods.map(w=>`<div class="periodRow">
+        <strong>${periodDate(w.date_spans,chars)}</strong>
+        <div><span class="traceRole"></span><span class="otherRole"></span></div>
+      </div>`).join('')}
+      <p class="mini">Hold for a date check. Verify the draft’s dates and the latest notice before copying a lift number.</p>
+    </section>`;
+ };
  const draw=(text,output,proof,draft='')=>{
     const chars=Array.from(text);
+    const periods=output.work_windows||[];
     let at=0, html='';
     for(const {span:[a,b],role} of output.marks){
        if(a<at||b>chars.length)continue;
@@ -627,7 +650,9 @@ function exitVerdict(c){
     const described=output.marks.some(m=>m.role==='location');
     const title=output.goods?.length?'Separate goods and passenger use':output.copied?.maintenance?.length?'Check the lift named in the work notice':output.copied?.affected?.length?'Check the unavailable lift in the draft':output.conflicts.length?'Check the same lift in both fields':output.paths?.length?'Check the lifts for each direction':output.conditions?.length?'Check access conditions':output.suggested.length?'Check the suggested IDs':described?'A lift is described without an ID':'No recommendation identified';
     const result=$('#noticeResult');
-    const checks=(output.directions?compareDirections(output.directions):'')+
+    const separateConditions=output.conditions?.filter(([a,b])=>!periods.some(w=>w.span[0]===a&&w.span[1]===b));
+    const checks=(periods.length?periodPanel(periods,chars):'')+
+      (output.directions?compareDirections(output.directions):'')+
       (output.prose?proseFinding(output.prose,text,draft):'')+
       (output.support?.length?supportFinding(output):'')+
       (output.steps?stepFinding(output.steps,output.movements):'');
@@ -645,14 +670,28 @@ function exitVerdict(c){
       ${output.paths?.length&&!output.directions?`<div class="directions"><b>Keep each direction separate</b>
         ${output.paths.map(p=>`<div><span>Toward ${esc(p.direction)}</span><strong>${p.ids.map(esc).join(' → ')}</strong></div>`).join('')}
         <p class="mini">Arrows show the order printed in this notice. Verify each step before copying it.</p></div>`:''}
-      ${output.conditions?.length?`<div class="exitFinding"><b>${output.assisted?.length?'Staff assistance indicated for '+output.assisted.map(esc).join(', '):'Check access conditions'}</b>
+      ${separateConditions?.length?`<div class="exitFinding"><b>${output.assisted?.length?'Staff assistance indicated for '+output.assisted.map(esc).join(', '):'Check access conditions'}</b>
         <p>Hold for verification. Keep eligibility and contact instructions with the draft.</p>
-        <details><summary>Read the conditions in the original</summary>${output.conditions.map(([a,b])=>`<p>${esc(chars.slice(a,b).join('').trim())}</p>`).join('')}</details></div>`:''}
-      ${output.copied?`<p class="exitFinding" id="liftFinding"><b>Lift ID check</b> · ${copyVerdict(output.copied)}</p>`:''}
+        <details><summary>Read the conditions in the original</summary>${separateConditions.map(([a,b])=>`<p>${esc(chars.slice(a,b).join('').trim())}</p>`).join('')}</details></div>`:''}
+      ${output.copied?`<p class="exitFinding" id="liftFinding"><b>Lift ID check</b> · ${periods.length&&!output.copied.extra?.length&&!output.copied.affected?.length&&!output.copied.goods?.length&&!output.copied.maintenance?.length?'Hold for verification. Check the ID for the intended date.':copyVerdict(output.copied)}</p>`:''}
       ${output.comparison?`<p class="exitFinding"><b>Exit check</b> · ${exitVerdict(output.comparison)}</p>`:''}
       ${warnings.length?`<p><b>Explicit warnings</b> · ${esc(warnings.join(', '))}</p>`:''}
-      ${output.paths?.length||output.prose?'':`<p><b>${described?'Suggested IDs':'Suggested by the text'}</b> · ${esc(output.suggested.join(', ')||'None detected')}</p>`}
-      ${proof?proofNote(proof):'<p class="mini">Check the wording and current conditions. This reading never changes a decision or confirms that a lift works.</p>'}`;
+      ${periods.length||output.paths?.length||output.prose?'':`<p><b>${described?'Suggested IDs':'Suggested by the text'}</b> · ${esc(output.suggested.join(', ')||'None detected')}</p>`}
+      ${proof?proofNote(proof):'<p class="mini">Check who can use the lift, when and under what conditions. A matching number cannot confirm access.</p>'}`;
+    if(periods.length){
+       const picker=$('#traceLift');
+       picker.onchange=()=>result.querySelectorAll('.traceRole').forEach((el,i)=>{
+          const w=periods[i], id=picker.value;
+          const role=w.closed===id?(w.use===id?'conflict':'affected'):w.use===id?'suggested':'not named here';
+          el.dataset.role=role;
+          el.textContent=`Lift ${id} · ${role}`;
+          el.nextElementSibling.textContent=[
+             w.closed!==id?`Lift ${w.closed} affected`:'',
+             w.use!==id?`Lift ${w.use} suggested`:''
+          ].filter(Boolean).join(' · ');
+       });
+       picker.onchange();
+    }
  };
  panel.ontoggle=async()=>{
     if(!panel.open||$('#noticeChoice'))return;

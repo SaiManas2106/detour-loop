@@ -232,6 +232,17 @@
 #noticeResult .directions{background:white;border-radius:8px;margin:12px 0;padding:14px}
 #noticeResult .directions>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 14px;border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
 #noticeResult .directions strong{font-variant-numeric:tabular-nums;color:#103a36}
+#workPeriods{padding:14px;background:white;border-radius:10px;margin-bottom:14px}
+#workPeriods .picker{width:100%;font-size:15px;font-weight:650}
+#workPeriods .picker select{width:100%;max-width:100%}
+.periodRow{display:grid;justify-items:start;gap:4px;padding-top:10px;margin-top:10px;border-top:1px solid var(--line);font-size:14px;font-variant-numeric:tabular-nums}
+.periodRow>strong{overflow-wrap:anywhere}
+.periodRow>div{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
+.otherRole{color:#48595c;font-size:13px}
+.traceRole{background:#e8eef5;color:#2d4960;padding:3px 8px;border-radius:5px;font-size:13px;font-weight:650}
+.traceRole[data-role="affected"],.traceRole[data-role="conflict"]{background:#ffdfca;color:#80300f}
+.traceRole[data-role="suggested"]{background:#c9eee4;color:#103a36}
+#workPeriods p.mini{margin:12px 0 0}
 #noticeResult .directions .mini,#noticeResult .exitFinding p{margin:8px 0 0;font-weight:400}
 #noticeResult .exitFinding details{margin-top:8px}
 #noticeResult mark.goods{background:#ffdfb1;color:#663009}
