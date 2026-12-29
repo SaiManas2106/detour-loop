@@ -826,6 +826,7 @@ function exitVerdict(c){
          hit.reason==='arrival'?'Preserve when the passenger is asked to arrive.':
          hit.reason==='boarding'?'Check who must assist with boarding.':
          hit.reason==='route'?'Check who the travel recommendation applies to.':
+         hit.reason==='mobility'?'Check the boarding requirement and who it applies to.':
          'Check whether advance notice is required or preferred.';
        return `<div><b>${hit.adjacent?'Read both sentences together':'Keep the passenger and the action together'}</b>
          <p><span>${literal(hit.audience)}</span> → <span>${literal(hit.action)}</span></p><p>${verify}</p></div>`;

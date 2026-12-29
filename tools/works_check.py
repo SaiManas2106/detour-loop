@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT))
 import norwegian_actions
 from tools import priority_check as p
 
-VERSIONS = (("before", p.reader.predict_routes), ("current", p.reader.predict))
+VERSIONS = (("before", p.reader.predict_routes), ("current", p.reader.predict_works))
 PROMPTS = {"before": p.passenger_priority.cue, "current": norwegian_actions.cue}
 
 
