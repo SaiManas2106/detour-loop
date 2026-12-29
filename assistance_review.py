@@ -342,10 +342,15 @@ def predict_works(text, weights, *, choose=audience_role.select):
     return japanese_works.apply(text, row, base.record_affected)
 
 
-def predict(text, weights, *, choose=audience_role.select):
+def predict_work_rows(text, weights, *, choose=audience_role.select):
     row = predict_works(text, weights, choose=choose)
     boarding_requests.apply(text, row)
     return work_rows.apply(text, row, base.record_affected)
+
+
+def predict(text, weights, *, choose=audience_role.select):
+    row = predict_work_rows(text, weights, choose=choose)
+    return work_rows.prohibit(text, row)
 
 
 def changed_support(text,draft,source,target):

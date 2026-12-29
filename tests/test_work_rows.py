@@ -74,6 +74,17 @@ class LayoutTest(unittest.TestCase):
             with self.subTest(s=s):
                 self.assertFalse(notice_demo.inspect(s)["advice"])
 
+    def test_prohibited_car_cannot_be_reintroduced_as_a_passenger_choice(self):
+        for stem in ("使用禁止のエレベーター（０７号機）", "一時利用不可のエレベーター９号機",
+                     "エレベーター（使用禁止の7号機）", "休止中のエレベーター（8号機）",
+                     "使用禁止のエレベーター１・２号機"):
+            with self.subTest(stem=stem):
+                source = stem + "をご利用ください。エレベーター３号機をご使用ください。"
+                row = self.parse(source)
+                self.assertEqual(["3"], row["model"])
+                self.assertTrue(reader.compare(row, ["3"])["hold"])
+        self.assertEqual(self.parse("エレベーター2号機は使用禁止のため、３号機をご利用ください。")["model"], ["3"])
+
     def test_swapped_ids_do_not_cancel_out_as_a_tie(self):
         rows = [dict(id=k, expected=[k], affected=[], condition=False) for k in ("3","4")]
         def observations(choice):

@@ -4,6 +4,7 @@ import re
 from access_evidence import guard
 from clause_reader import WIDE
 from japanese_works import DATE, LIFT, NONPUBLIC, OTHER, PARTIAL, units
+from qualified_lifts import unasserted
 
 
 LIFT_NAME = re.compile(LIFT, re.I)
@@ -92,4 +93,28 @@ def apply(text, data, record):
                 if not any(item["id"] == key for item in data["affected"]):
                     record(data, key, loc)
     data["condition_spans"].sort()
+    return data
+
+
+PROHIBITED = re.compile(
+    r"(?:(?:ご?利用|使用|運転|運行)(?:禁止|不可|中止|休止|停止)|(?:休止|故障|点検|停止)中)"
+    r"(?:中|となっている|されている)?(?:の)?\s*(?:(?:エレベータ[ー]?|昇降機|EV)\s*)?"
+    r"[（(【「 :]*(?:第|No\.?)? *$", re.I)
+
+
+def prohibit(text, data):
+    """A local prohibition wins over an imperative. Keep other units and the review hold."""
+    if not data["model"] or not LIFT_NAME.search(text):
+        return data
+    plain = text.translate(WIDE).replace("\u3000", " ")
+    for line in re.finditer(r"[^。\n！？!?；;]+", plain):
+        for item in units(line[0], line.start()):
+            if not PROHIBITED.search(line[0][:item.start]):
+                continue
+            vetoed = [(k, pos) for k, pos in item.pairs if k in data["model"] and data["evidence"].get(k) == pos]
+            if vetoed:
+                unasserted(data, vetoed)
+                span = list(line.span())
+                if span not in data.setdefault("status_limits", []):
+                    data["status_limits"].append(span)
     return data
