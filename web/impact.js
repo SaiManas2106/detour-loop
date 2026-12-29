@@ -241,6 +241,7 @@ function exitVerdict(c){
      <div class="upper">Editorial workload · ${data.cases.length} stations</div>
      <h1 id="impactTitle" tabindex="-1">Which lines need a second look?</h1>
      <p>Compare the first review list against the same ${total} sample sentences. Then check exactly what each method missed.</p>
+     <button id="depthJump" class="link" aria-haspopup="dialog">Find the missing step →</button>
      <button id="timingJump" class="link">See an 11-minute loop →</button>
      <button id="copyJump" class="link">Try a draft check →</button>
      <button id="watchJump" class="link">Compare Prague reports →</button>

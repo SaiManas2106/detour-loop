@@ -89,6 +89,7 @@ def public_studies():
     studies["revision_scores"]=read("revision-readings.json")["metrics"]
     if (DATA/'wide-test-scores.json').is_file():
         studies['wide'] = recorded_station_search()
+        studies['depth'] = read("review-depth.json")
     if (DATA/'lookup-final.json').is_file():
         from draft_match import select
         docs={d['id']:d for d in DRAFTS}

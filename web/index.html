@@ -11,6 +11,8 @@
   <script defer src="/lab.js"></script>
   <link rel="stylesheet" href="/impact.css">
   <script defer src="/impact.js"></script>
+  <link rel="stylesheet" href="/depth.css">
+  <script defer src="/depth.js"></script>
 </head>
 <body>
 <a class="skip" href="#review">Skip to review</a>
@@ -26,8 +28,47 @@
   <ol><li><b>Follow the arrows.</b> Each arrow means one notice recommends the other lift. Open the source to check the original wording.</li>
       <li><b>Step through time.</b> See which sentences to hold and why an expired estimate doesn't prove a lift works.</li>
       <li><b>Challenge the result.</b> Change a direction to a warning in Test notices. Compare the links before and after.</li></ol>
-  <div class="guideActions"><button id="tourStart" class="primary">Play Maverick</button><button id="tourTry" class="plain">Try my own edit</button><button id="tryCopy" class="plain">Catch a lift swap</button><button id="tryArrival" class="plain">Check two starting points</button></div>
+  <div class="guideActions"><button id="tourStart" class="primary">Play Maverick</button><button id="tourTry" class="plain">Try my own edit</button><button id="tryCopy" class="plain">Catch a lift swap</button><button id="tryArrival" class="plain">Check two starting points</button><button id="tryDepth" class="plain" aria-haspopup="dialog">Find the missing step</button></div>
   <p class="mini">Historical records from MassDOT. Sample bulletin text is invented. This tool cannot verify a route or publish a notice.</p>
+</dialog>
+<dialog id="depthDialog" aria-labelledby="depthTitle">
+  <div class="depthHead">
+    <form method="dialog" class="row"><span class="upper">Pinecone · Recorded search · Fictional drafts</span>
+      <button id="depthClose" aria-label="Close search comparison">×</button></form>
+    <h2 id="depthTitle">What would the editor miss?</h2>
+    <p>Try a shorter list. Check which facts disappear and how much text comes back when you widen it.</p>
+  </div>
+  <div class="depthBody">
+    <div class="depthControls">
+      <label>Question set<select id="depthSet"><option value="follow">45 follow-up questions</option><option value="test">40 questions at new stations</option></select></label>
+      <label>First review<select id="depthMethod">
+        <option value="hybrid">First two · Pinecone</option>
+        <option value="third">First three · Pinecone</option>
+        <option value="local">First two · Local BM25</option>
+        <option value="combined">Combine both pairs</option>
+        <option value="matched">Same list size · Pinecone</option>
+        <option value="all">Read all twelve</option>
+      </select></label>
+    </div>
+    <div class="depthGrid">
+      <section aria-label="One draft question">
+        <div class="depthPick">
+          <label for="depthQuestion" class="upper">Example</label>
+          <select id="depthQuestion"></select>
+          <button id="depthNext" aria-label="Next draft question">→</button>
+        </div>
+        <div id="depthCase" aria-live="polite"></div>
+        <div class="depthActions"><button class="primary" id="depthMore">Show a third line</button>
+          <button class="link" id="depthBlank">Try a missing fact</button></div>
+        <details id="depthFull"><summary>Inspect all 12 draft lines</summary><ol></ol></details>
+      </section>
+      <section class="depthTotals" aria-label="Across the full question set">
+        <div id="depthResult" aria-live="polite"></div>
+        <p class="depthCaveat">These counts measure lines shown and reference facts covered. They cannot establish time saved or confirm a route.</p>
+      </section>
+    </div>
+    <p id="depthError" role="alert" hidden></p>
+  </div>
 </dialog>
 <dialog id="arrivalDemo" aria-labelledby="arrivalTitle">
   <div class="arrivalHead">

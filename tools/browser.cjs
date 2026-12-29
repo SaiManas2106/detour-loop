@@ -804,6 +804,10 @@ const assert=require('node:assert/strict');
    assert.doesNotMatch(await p.innerText('#workspace'),/Wood Island/);
    await p.locator('#impactTab').click();
    await p.waitForSelector('#queueGo');
+   await p.locator('#depthJump').click();
+   await p.waitForSelector('#depthCase li');
+   await p.locator('#depthClose').click();
+   assert.equal(await p.evaluate(()=>document.activeElement.id),'depthJump');
    await p.locator('#queueGo').click();await loaded();
    assert.equal(await p.inputValue('#cases'),'maverick');
    if(p.url().startsWith('file:')){
@@ -813,7 +817,70 @@ const assert=require('node:assert/strict');
      assert.match(await p.innerText('#drafts .secondLook'),/No hold was added/);
    }
  }
+ async function depth(){
+   const surface=p.url().startsWith('file:')?'portable':'local';
+   const width=p.viewportSize().width;
+   const modal=p.locator('#depthDialog');
+   await p.locator('#help').click();
+   await p.locator('#tryDepth').click();
+   await p.waitForSelector('#depthCase li');
+   assert.equal(await p.inputValue('#depthQuestion'),'forgeR01');
+   assert.equal(await p.locator('#depthQuestion option').count(),45);
+   assert.match(await p.innerText('#depthCase'),/rank 3.*lift D/s);
+   assert.match(await p.innerText('#depthResult'),/25 complete · 2 partial/);
+   assert.equal(await modal.evaluate(el=>el.scrollWidth<=el.clientWidth),true);
+   await modal.screenshot({path:path.join(dir,'depth-'+surface+'-'+width+'.png')});
+   await p.locator('#depthMore').press('Enter');
+   assert.equal(await p.locator('#depthCase li').count(),3);
+   assert.match(await p.innerText('#depthCase'),/All required lines/);
+   assert.match(await p.innerText('#depthResult'),/27 complete · 0 partial/);
+   await p.locator('#depthBlank').click();
+   assert.match(await p.innerText('#depthCase'),/No answer in this draft/);
+   await p.locator('#depthFull summary').click();
+   assert.equal(await p.locator('#depthFull li:visible').count(),12);
+   await p.selectOption('#depthSet','test');
+   assert.equal(await p.locator('#depthQuestion option').count(),40);
+   assert.match(await p.innerText('#depthCase'),/rank 6.*21:00/s);
+   await p.selectOption('#depthMethod','combined');
+   assert.match(await p.innerText('#depthResult'),/97 \/ 480/);
+   assert.match(await p.innerText('#depthCase'),/rank 6/);
+   await p.selectOption('#depthMethod','all');
+   assert.match(await p.innerText('#depthResult'),/25 complete · 0 partial/);
+   assert.equal(await p.locator('#depthFull').isVisible(),false);
+   assert.equal(await p.locator('#depthCase li').count(),12);
+   await p.locator('#depthNext').click();
+   assert.notEqual(await p.inputValue('#depthQuestion'),'glenQ06');
+   if(width===320&&surface==='portable'){
+     const n=await p.evaluate(()=>{
+       let count=0;
+       const change=(id,key)=>{
+         const el=document.querySelector(id);el.value=key;el.dispatchEvent(new Event('change'));
+       };
+       for(const [split,report] of Object.entries(recording.research.depth)){
+         change('#depthSet',split);
+         for(const mode of Object.keys(report.summary)){
+           change('#depthMethod',mode);
+           for(const r of report.cases){
+             change('#depthQuestion',r.id);
+             const root=document.querySelector('#depthDialog');
+             const actual=root.querySelectorAll('#depthCase li').length;
+             const good=root.querySelectorAll('#depthCase .depthHit').length;
+             const selected=r.choices[mode];
+             if(actual!==selected.length||good!==r.expected.filter(k=>selected.includes(k)).length||
+                root.scrollWidth>root.clientWidth)throw Error('Incorrect or overflowing result '+r.id+' '+mode);
+             count++;
+           }
+         }
+       }
+       return count;
+     });
+     assert.equal(n,510);
+   }
+   await p.keyboard.press('Escape');
+   assert.equal(await p.evaluate(()=>document.activeElement.id),'help');
+ }
  async function arrival(){
+   await depth();
    const surface=p.url().startsWith('file:')?'portable':'local';
    const modal=p.locator('#arrivalDemo');
    const option=p.locator('#arrivalOptions button');
