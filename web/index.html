@@ -56,6 +56,24 @@
     <div id="shiftResponse" role="status" aria-atomic="true"></div>
     <div id="shiftWork"></div>
     <p class="shiftNote">Prepared examples with English explanations. Your choices stay in this window. A wording match cannot confirm a working route.</p>
+    <details id="shiftField">
+      <summary>Compare real passenger guidance</summary>
+      <section>
+        <div class="upper">First test · Scandinavia</div>
+        <h3>Which instructions reach the editor?</h3>
+        <p id="shiftSample"></p>
+        <label for="shiftPolicy">Choose a review policy</label>
+        <select id="shiftPolicy">
+          <option value="current">Condition holds</option>
+          <option value="combined">Holds and optional prompts</option>
+          <option value="keywords">Passenger keywords</option>
+          <option value="before">Previous condition check</option>
+          <option value="all">Check all passages</option>
+        </select>
+        <div id="shiftLoad" role="status" aria-atomic="true"></div>
+        <small>Provisional project labels. Every draft still needs a source check. Time savings haven’t been measured.</small>
+      </section>
+    </details>
   </div>
   <p id="shiftError" role="alert" hidden>Draft review could not load. Close and reopen this example.</p>
 </dialog>

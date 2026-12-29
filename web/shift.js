@@ -3,6 +3,32 @@
  const modal=$('#shiftDialog'), pick=$('#shiftSelect'), content=$('#shiftContent');
  const panel=$('#shiftResponse'), work=$('#shiftWork'), decide=$('#shiftDecide');
  let study, answers;
+ const policy=$('#shiftPolicy'), field=$('#shiftField');
+ function compareWork(){
+   const {methods,additional}=study.field;
+   const {seen,referred,caught,missed,extra}=methods[policy.value];
+   const total=caught+missed;
+   const descriptions=seen-total;
+   const words={
+     current:`The new check brings ${caught-methods.before.caught} more instructions to the editor. Look for an access need, an action and a time limit or obligation.`,
+     combined:`The ${additional.referred} optional checks uncover ${additional.caught} more instructions. The other ${additional.extra} describe facilities. Both remaining misses are Norwegian.`,
+     keywords:'A passenger term can describe a facility. It can also be absent when someone needs to arrange help.',
+     before:'Without the Scandinavian check, these instructions would rely on the editor reading the full source.',
+     all:'Checking every passage includes a Norwegian form heading and ferry arrangements missed by both automated checks.'
+   };
+   $('#shiftSample').textContent=`${seen} publishers · ${total} instructions and ${descriptions} descriptions. See how many extra checks each policy asks of an editor.`;
+   const segments=(cls,n)=>`<i class="${cls}"></i>`.repeat(n);
+   $('#shiftLoad').innerHTML=`<div class="shiftTotal"><strong>${referred} of ${seen}</strong> passages referred</div>
+     <div class="shiftBar" aria-hidden="true">${segments('found',caught)+segments('missed',missed)+segments('extra',extra)+segments('quiet',descriptions-extra)}</div>
+     <div class="shiftKeys">
+       <span><i class="found"></i>${caught} found</span><span><i class="missed"></i>${missed} missed</span>
+       <span><i class="extra"></i>${extra} unnecessary</span><span><i class="quiet"></i>${descriptions-extra} correctly skipped</span>
+     </div><p>${words[policy.value]}</p>`;
+ }
+ policy.onchange=compareWork;
+ field.ontoggle=()=>{
+   if(field.open&&modal.open)field.scrollIntoView({block:'nearest'});
+ };
  function next(){
    pick.selectedIndex=(pick.selectedIndex+1)%study.cases.length;
    render();
@@ -63,6 +89,9 @@
    modal.showModal();
    try{
      study=(studyData || await dataset('research')).shift;
+     field.open=false;
+     policy.value='current';
+     compareWork();
      answers=new Map();
      pick.replaceChildren(...study.cases.map((r,i)=>new Option(r.label,String(i))));
      pick.selectedIndex=0;

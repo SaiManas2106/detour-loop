@@ -250,6 +250,9 @@
 #workPeriods p.mini{margin:12px 0 0}
 #noticeResult .directions .mini,#noticeResult .exitFinding p{margin:8px 0 0;font-weight:400}
 #noticeResult .exitFinding details{margin-top:8px}
+#noticeResult #passengerCue{background:#edf4fd;color:#234661}
+#adviceFinding span{display:inline-block;background:#fff;border:1px solid #e8c197;padding:3px 7px;border-radius:6px;max-width:100%;overflow-wrap:anywhere}
+#adviceFinding div+div{margin-top:12px;border-top:1px solid #e8c197;padding-top:12px}
 #noticeResult mark.goods{background:#ffdfb1;color:#663009}
 #noticeResult mark.staff{background:#ebe1ff;color:#452678}
 #noticeResult mark.check{background:#ffe5a8;color:#5a3503;text-decoration:underline dotted;text-underline-offset:2px}

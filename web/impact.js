@@ -819,6 +819,14 @@ function exitVerdict(c){
     const separateConditions=output.conditions?.filter(([a,b])=>![...periods,...qualified].some(w=>w.span[0]===a&&w.span[1]===b));
     const snippets=spans=>[...new Set(spans.map(([a,b])=>chars.slice(a,b).join('').trim()))]
       .map(s=>`<p>${esc(s)}</p>`).join('');
+    const literal=span=>esc(chars.slice(...span).join(''));
+    const advice=(output.advice||[]).map(hit=>{
+       const verify=hit.reason==='boarding'?'Check who must assist with boarding.':
+         hit.reason==='route'?'Check who the travel recommendation applies to.':
+         'Check whether advance notice is required or preferred.';
+       return `<div><b>${hit.adjacent?'Read both sentences together':'Keep the passenger and the action together'}</b>
+         <p><span>${literal(hit.audience)}</span> → <span>${literal(hit.action)}</span></p><p>${verify}</p></div>`;
+    }).join('');
     const checks=(output.substitute_check?.length?'<section class="exitFinding" id="substituteAlert">'+
       '<b>Hold the proposed substitute</b>'+snippets(output.substitute_check.map(q=>q.span))+
       '<p>The same instruction mentions restricted use. Ask the operator who may ride, which floors it serves and when the exception applies.</p></section>':'')+
@@ -832,6 +840,11 @@ function exitVerdict(c){
     const bounds=(output.access_points?.length&&!output.prose?.places?`<section class="exitFinding" id="accessFinding">
        <b>Lift location to verify</b>${snippets(output.access_points.map(q=>q.place))}
        <p>Keep this place separate from lift IDs and onward destinations.</p></section>`:'')+
+       (advice?`<section class="exitFinding" id="adviceFinding">${advice}</section>`:'')+
+       (output.passenger_cue?`<section class="exitFinding" id="passengerCue">
+       <b>Optional check · passenger wording</b>
+       <p>Look near “${literal(output.passenger_cue)}” for booking, boarding or assistance instructions. This mention alone may just describe a facility.</p>
+       </section>`:'')+
        (qualified.length?`<section class="exitFinding" id="conditionFinding">
        <b>${output.prose?'Condition in the source':'Conditional instruction · hold for review'}</b>
        ${snippets(qualified.map(q=>q.span))}

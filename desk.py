@@ -89,6 +89,9 @@ def public_studies():
     studies["busan"]["integrity"] = read("busan-review.json")
     from draft_shift import exercise
     studies["shift"] = exercise()
+    from review_workload import workload
+    studies["shift"]["field"] = workload(read("assistance-nordic.json"),
+                                         read("assistance-nordic-results.json"))
     studies["timing"]=read("revision-results.json")["all"]
     studies["changed_ids"]=read("revision-examples.json")
     studies["revision_scores"]=read("revision-readings.json")["metrics"]

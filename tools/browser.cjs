@@ -124,6 +124,16 @@ const assert=require('node:assert/strict');
      assert.equal(await p.innerText('#noticeResult .suggested'),'8');
      assert.equal(await p.innerText('#noticeResult .warning'),'53');
      assert.equal(await p.locator('#noticeResult img').count(),0);
+     await p.fill('#noticeText','♿ Wheelchairs are available at the terminal. Let us know your needs when you book.');
+     await p.locator('#noticeRead').click();
+     await p.waitForSelector('#adviceFinding');
+     assert.match(await p.innerText('#adviceFinding'),/both sentences.*Wheelchairs.*Let us know.*advance notice/s);
+     assert.equal(await p.locator('#passengerCue').count(),0);
+     await p.fill('#noticeText','♿ Een rolstoel. <img src=x>');
+     await p.locator('#noticeRead').click();
+     await p.waitForSelector('#passengerCue');
+     assert.match(await p.innerText('#passengerCue'),/Optional check.*“rolstoel”/s);
+     assert.equal(await p.locator('#noticeResult img,#conditionFinding,#adviceFinding').count(),0);
    }
    await p.selectOption('#noticeChoice','7');
    assert.equal(await p.locator('#noticeResult .map').count(),2);
@@ -1008,6 +1018,22 @@ const assert=require('node:assert/strict');
    await p.locator('#shiftNext').press('Enter');
    assert.equal(await pick.inputValue(),'0');
    assert.match(await p.innerText('#shiftResponse'),/Restore/);
+   await p.locator('#shiftField summary').press('Enter');
+   await p.waitForSelector('#shiftPolicy');
+   assert.match(await p.innerText('#shiftSample'),/16 publishers.*11 instructions and 5 descriptions/);
+   assert.equal(await p.inputValue('#shiftPolicy'),'current');
+   for(const [key,n,good,missed,extra] of [
+     ['current',6,6,5,0],['combined',14,9,2,5],['keywords',12,7,4,5],['before',0,0,11,0],['all',16,11,0,5]
+   ]){
+     await p.selectOption('#shiftPolicy',key);
+     const out=await p.innerText('#shiftLoad');
+     for(const count of [n+' of 16',good+' found',missed+' missed',extra+' unnecessary'])assert.ok(out.includes(count));
+     assert.equal(await p.locator('#shiftLoad .shiftBar i').count(),16);
+     assert.equal(await p.locator('#shiftLoad .shiftBar i.found').count(),good);
+     assert.equal(await dlg.evaluate(el=>el.scrollWidth<=el.clientWidth),true);
+     if(key==='combined')assert.match(out,/8 optional checks.*3 more instructions.*Norwegian/s);
+   }
+   await p.locator('#shiftField summary').press('Enter');
    await p.keyboard.press('Escape');
    assert.equal(await p.evaluate(()=>document.activeElement.id),'help');
  }
