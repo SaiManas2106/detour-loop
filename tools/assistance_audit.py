@@ -117,7 +117,12 @@ def main():
             import assistance_review as reader
         outcomes=dict(japan=japanese(args.captures,reader,rows),us=grid(reader))
         if args.current:
-            prose_audit.prior_readings(reader,True)
+            # The contractor instruction now appears in the freight evidence.
+            # This expectation belongs to the archive only, never to the reader.
+            prose_audit.prior_readings(reader, True, relabels={
+                "us11-007": ("dcd41291f137906d40f6ea11e8ee545e6e7ffcb7023d9b5e6ea1b69c2e9f2ea1",
+                             1118, 1182, "goods")
+            })
             if prose_audit.passages(args.captures,reader,prose_audit.audit()[1])!=prose_audit.read("prose-retest")["readings"]:
                 raise ValueError("Lost a multilingual reading")
         if args.record:

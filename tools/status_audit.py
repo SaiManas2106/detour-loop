@@ -1,6 +1,7 @@
 """Reproduce the retest, new Boston selections and unchanged historical review signals."""
 import argparse
 from collections import Counter
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -90,18 +91,35 @@ def summary(readings):
     return result
 
 
-def regression(private=False,reader=revised):
+def check_relabel(text, old, current, expected):
+    """Verify a reviewed description moved intact to a specific non-passenger role."""
+    digest, start, end, kind = expected
+    span = [start, end]
+    moved = dict(kind=kind, span=span, ids=[])
+    if (hashlib.sha256(text.encode()).hexdigest() != digest
+            or old["description_spans"].count(span) != 1
+            or current.get("purpose_limits") != [moved]):
+        raise ValueError("Check approved description reclassification")
+    return dict(old, description_spans=[s for s in old["description_spans"] if s != span])
+
+
+def regression(private=False,reader=revised, *, relabels=None):
     weights = reader.load()
     old = [r for s in ("real-boston","real-whole","real-recent","real-network") for r in audit.read(s)]
     if private:
         old += copy_first.known()+audit.sources("copy-sources")+audit.sources("copy-confirm")
     signals = ("model","description_spans","warnings","conflicts","track_leads","places",
                "map_leads","update_spans")
+    pending = dict(relabels or {})
     for r in old:
         a = base.predict(r["text"],weights)
         b = reader.predict(r["text"],weights)
+        if r["id"] in pending:
+            a = check_relabel(r["text"], a, b, pending.pop(r["id"]))
         if any(a[k]!=b[k] for k in signals):
             raise ValueError("Earlier output changed for "+str(r["id"]))
+    if pending:
+        raise ValueError("Missing source for a reviewed role change")
     return len(old)
 
 

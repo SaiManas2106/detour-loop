@@ -125,10 +125,13 @@ def summary(report):
     return groups
 
 
-def prior_readings(reader,private):
+def prior_readings(reader,private, *, relabels=None):
     """Keep earlier claims separate. These checks overlap and are never pooled."""
     from tools import status_audit
-    print("Prior readings unchanged",status_audit.regression(private,reader))
+    count = status_audit.regression(private, reader, relabels=relabels)
+    print("Prior readings unchanged", count - len(relabels or {}))
+    if relabels:
+        print("Verified description role changes", len(relabels))
     if private:
         from tools import cross_agency
         weights=reader.load()
