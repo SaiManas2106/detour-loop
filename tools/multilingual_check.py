@@ -75,6 +75,11 @@ def run(fresh=False, folder=None, history=None, record=False):
             ("New direct", lambda r: unseen(r) and r["src"] == "direct"),
             ("New indexed", lambda r: unseen(r) and r["src"] == "indexed"),
             ("New transit", lambda r: r["section"] == "new"),
+            ("New network outage", lambda r: r["id"] == "capao"),
+            ("New numbered guidance", lambda r: unseen(r) and
+             any(any(c.isdigit() for c in code) for code in r["expected"])),
+            ("New direct numbered", lambda r: unseen(r) and r["src"] == "direct" and
+             any(any(c.isdigit() for c in code) for code in r["expected"])),
             ("New numbered transit", lambda r: r["section"] == "new" and
              any(any(c.isdigit() for c in code) for code in r["expected"])),
             ("Comparison only", lambda r: not unseen(r)),

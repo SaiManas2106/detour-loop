@@ -202,6 +202,8 @@ def main():
         ("instruction field check", [*PYTHON, "tools/scope_check.py", "--fresh"]),
         ("conditional access", [*PYTHON, "tools/conditions_check.py"]),
         ("conditional access field check", [*PYTHON, "tools/conditions_check.py", "--fresh"]),
+        ("multilingual free text", [*PYTHON, "tools/multilingual_check.py"]),
+        ("multilingual field check", [*PYTHON, "tools/multilingual_check.py", "--fresh"]),
         ("Busan reciprocal pairs", [*PYTHON, "tools/busan.py"]),
         ("arrival regression", [*PYTHON, "tools/arrival_check.py"]),
         ("arrival follow-up", [*PYTHON, "tools/arrival_check.py", "--fresh"]),
