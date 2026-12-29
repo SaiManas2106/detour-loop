@@ -1,0 +1,52 @@
+[
+  {
+    "id": "sd-dec",
+    "agency": "Sendai City Transportation Bureau",
+    "station": "Yakushido",
+    "url": "https://www.kotsu.city.sendai.jp/wp-content/uploads/2026/12/elevator-tenken_r0812-2.pdf#page=4",
+    "file_sha256": "c36e730ddfe678ac94674604a0fc48447c8d60a378ddf648c841363ebd00ca50",
+    "group": "operator-outage",
+    "section": "new",
+    "family": "repair footnote",
+    "expected": [],
+    "affected": [],
+    "src": "direct",
+    "locations": [
+      [
+        138,
+        150
+      ]
+    ],
+    "sha256": "00abef6a490e378cb7a1c1ee84708aae86a21a07e9d922219b16b806823fce77",
+    "normalized": "b966e4b68369794b58486e052e047c7bf3c6f59071d1ec4f89c2295fa81ab4f9",
+    "review": []
+  },
+  {
+    "id": "yu-ts",
+    "agency": "Yurikamome",
+    "station": "Takeshiba",
+    "url": "https://www.yurikamome.co.jp/company/news/03a37a708aed480a425aeac5f7de6d72_1.pdf#page=1",
+    "file_sha256": "4940bb0fafc343969476184dacc6d41e3ec69496dc66bec0cfe202c628f8d2e7",
+    "group": "escalator repairs",
+    "section": "escalator",
+    "family": "map callouts",
+    "expected": [],
+    "affected": [],
+    "src": "direct",
+    "locations": [
+      [
+        66,
+        82
+      ],
+      [
+        99,
+        110
+      ]
+    ],
+    "sha256": "80fc2138618c59db0ae0b7a91f99a0f0b39fb8a07a84dd541bf4bff7649f774b",
+    "normalized": "7e6f0bea6a4822042c88cfb005be6389ca5e2edc6392fa4179338b2c41e394b9",
+    "review": [
+      "outside direct operator outages"
+    ]
+  }
+]
