@@ -2,6 +2,14 @@
 
 An editor sees two separate problems. A draft can mention the wrong lift without giving its number. A search can also retrieve a perfectly unrelated sentence. The useful question is how much text the editor sees **and** what the shortlist misses. [Study plan](impact-plan.md) · [Line-level results](../data/impact.json) · [Original labels](retrieval.md)
 
+## When the words stay the same
+
+In **Impact**, toggle **Skip unchanged withdrawals in the comparison**. The [two-year audit](attention.md) counts full reads separately from timing checks. **244 transitions** had no new publication to trigger review. The benefit in text prompts depends heavily on the existing workflow.
+
+## When the route never names a lift number
+
+**Test notices → Inspect one notice with the local AI → Three lifts, no lift numbers** shows a missing vertical movement. The [second test](steps.md) preserves the eight passages initially deferred for manual review and reports repeated wording separately.
+
 ## When the draft names the lift that was out
 
 Choose **Impact → Try a draft check**. The first example shows how an editor could copy the right number from the wrong sentence. Across [36 scripted list checks](copy-decisions.md), a number search missed 18 of 27 changes. The previous reader deferred 12 decisions and flagged two unchanged lists. The revision resolved both types of error on retest. Four conflicting sources in the older collection still trigger holds even if the draft numbers agree.

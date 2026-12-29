@@ -1,8 +1,10 @@
 # Detour Loop at Hack-mas 2026
 
-Review date · December 28, 2026
+Review date · December 28, 2026 · Fly event page rechecked December 29
 
 **Lead with the editor’s decision.** At Maverick, one outage notice directs readers to lift 966. The notice for 966 points back to 965. An editor needs to know which lines to hold, what else remains usable in the draft and when to revisit the decision. Let judges see the original instructions before introducing the technology.
+
+For a second moment in the demo, advance to 08:00. Point to the expired estimate before opening [the workload comparison](attention.md). **244 scheduled starts or expiries occurred without a new publication** in the Boston replay. Show the difference in full-text prompts for both years with unchanged withdrawals excluded. Keep the [missing-step example](steps.md) ready if a judge asks about notices without equipment numbers.
 
 ## What the competition requires
 
