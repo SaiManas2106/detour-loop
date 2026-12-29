@@ -1,0 +1,459 @@
+[
+  {
+    "id": "capao",
+    "agency": "Motiva Trilhos",
+    "station": "Capão Redondo",
+    "url": "https://trilhos.motiva.com.br/linha-5-lilas/noticias/2026/dezembro/-motiva-revitaliza-elevador-da-estacao-capao-redondo--da-linha-5/",
+    "section": "new",
+    "family": "capao",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "operator-outage",
+    "src": "direct",
+    "sha256": "1943318cffb84a84844a7d166ebc7d73ff6d45e67e2e35b0ff78aadebcabab8c",
+    "normalized": "86e585b71b80d90bddb49a384c0da1f5b611a11a3371f06a923dca3111cd8626",
+    "pattern": "0c61029dd3e4797efb76a0c8fc52ecbcafb2605b0a36a946ede4060ea9f91ee9",
+    "review": []
+  },
+  {
+    "id": "hamburg",
+    "agency": "metronom Eisenbahngesellschaft",
+    "station": "Hamburg Hauptbahnhof",
+    "url": "https://www.der-metronom.de/aktuell/re3-rb31-re4-rb41-hamburg-hauptbahnhof-aufzug-gleis-7-8-ab-18-01-2027-ausser-betrieb/",
+    "section": "new",
+    "family": "hamburg",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "operator-outage",
+    "src": "direct",
+    "sha256": "7988400459485c532c423cc5ce63610969b20ce515344e8ffe9b35ca4c33fd2b",
+    "normalized": "a189aa0cf48ba0bc7454f429e77d6c9070520351de68f84be77c85c6737e59b7",
+    "pattern": "95649e7b1f8cbe5154dd104422a160ba741f46766f9d97098ec6a88d4cded51e",
+    "review": []
+  },
+  {
+    "id": "hertta",
+    "agency": "Kaupunkiliikenne Oy",
+    "station": "Herttoniemi",
+    "url": "https://kaupunkiliikenne.fi/metroasemat/herttoniemen-metroaseman-kunnostustyot-etenevat/",
+    "section": "related",
+    "family": "hertta",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "related",
+    "src": "direct",
+    "sha256": "fc032c0224440c00d9dce04ed3b52372d5842276a226d7336e9cf9640f334502",
+    "normalized": "0b28486cfb3672bf9e7d9a2d74b0ba7ae6cc1ee47ef6f6bf18acbdaf0c21818d",
+    "pattern": "e2baa5b0d88bbccf6925d876060a835ebd78fd68471a414f2fb2a26224884bb1",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "poststrasse",
+    "agency": "KVB",
+    "station": "Poststraße",
+    "url": "https://www.stadtwerkekoeln.de/fileadmin/_media/presse/PIs_2019/KVB_2019/KVB_2019_05_06_PM_-_Ertuechtigung_der_Aufzuege_Haltestelle_Poststrasse_-_13.05.-21.07.2019-Kopieren.pdf#page=1",
+    "section": "prior",
+    "family": "poststrasse",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "prior",
+    "src": "direct",
+    "sha256": "adb4da00fe48d84956489a4bd274ba1387cec4dc373edac7cf1620e422ce2fdc",
+    "normalized": "6dcf5dcf76f321b6468694d27106efe6b60d81d10052fd4c055349376b630c83",
+    "pattern": "0bb393821cba50a0249e26390658cbc8edffebee8bfcc9b6c955047e31a531a6",
+    "review": [
+      "prior operator or possible affiliate",
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "hande",
+    "agency": "Haninge kommun",
+    "station": "Handenterminalen",
+    "url": "https://www.haninge.se/aktuellt/2025/juni/avstangd-hiss-vid-handenterminalen/",
+    "section": "station-guide",
+    "family": "hande",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "station-guide",
+    "src": "indexed",
+    "sha256": "8074f50e726982fdc3fd2386f9524479ab80960d578d641f15f6417f204571d0",
+    "normalized": "b18651f6e2c9dda27ba7c6c8fd60887fd678a9e76d613c3c06931026034713e4",
+    "pattern": "313da6ec413dfb289e4c5c82f30f7d2776755ac29f10d6bc2435036b161058b6",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "seeland",
+    "agency": "Aare Seeland mobil",
+    "station": "Assisted boarding",
+    "url": "https://www.asmobil.ch/de/assets/uploads/files/oeffentlicher-verkehr/services/reisende-mit-handicap/230904-haltepunktmitautonomemzustieg-asmobil.pdf#page=1",
+    "section": "contingency",
+    "family": "seeland",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "contingency",
+    "src": "direct",
+    "sha256": "56016840296d29734894eb93f0799db7904413bdcb013c318ddaf5187ef35b47",
+    "normalized": "46ad4e17b88fe1b82404cc19ed11cdcec62c15ffce417070ebe297694e580c44",
+    "pattern": "46ad4e17b88fe1b82404cc19ed11cdcec62c15ffce417070ebe297694e580c44",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "utrecht",
+    "agency": "Utrecht University",
+    "station": "Minnaertgebouw",
+    "url": "https://www.uu.nl/minnaertgebouw",
+    "section": "venue",
+    "family": "utrecht",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "venue",
+    "src": "direct",
+    "sha256": "69aa709466910f6354c7d5448d11415af231712f885defd142a38bd2e5091568",
+    "normalized": "b74218355e4a2cfd0cf69125ccb2866a6f710a2489ae3b4cea011af270a1ac7e",
+    "pattern": "1dc4b1a2ba6738dee95dd73db16ecde7dbbb5f21cda7e9944d01f8a5fc0e33d4",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "radboud",
+    "agency": "Radboudumc",
+    "station": "Laboratory",
+    "url": "https://www.radboudumc.nl/patientenzorg/behandelingen/intra-uteriene-inseminatie-iui",
+    "section": "venue",
+    "family": "radboud",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "venue",
+    "src": "direct",
+    "sha256": "7bf705f467d81e55f40c5aee05f910279cc854ab83966bfb2990922ea0a1842b",
+    "normalized": "7ebdc11f51acc420ea5a7924f8decd176a3921bbf08b810e8a6ac9738a98770e",
+    "pattern": "53489470fb2d6b2656f6ff8141ab56787ed240b61f8bdcdd783f3f7e5fa1d81b",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "aix",
+    "agency": "Centre Hospitalier Intercommunal Aix-Pertuis",
+    "station": "Dermatology",
+    "url": "https://www.ch-aix.fr/wp-content/uploads/2014/11/CHIAP-Acces-Dermatologie-2022..pdf#page=1",
+    "section": "venue",
+    "family": "aix",
+    "expected": [
+      "A",
+      "B",
+      "C"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "venue",
+    "src": "direct",
+    "sha256": "be67656ebb533d31db81c23e21677fe234026839e3c6f4584235dc3088704a87",
+    "normalized": "9d2b3f846664f7db90fa70319ee28459d13ad555ba7e3e11aa1ee391ed154446",
+    "pattern": "1926c7358ab3924c4bb9698982619b00b68869b41a82e85ea0fe61e2b0b122aa",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "barcelona",
+    "agency": "DestinationBCN",
+    "station": "Atico",
+    "url": "https://www.destinationbcn.com/wp-content/uploads/2024/11/Apt-marimon-airbnb-sp.pdf#page=1",
+    "section": "venue",
+    "family": "barcelona",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "venue",
+    "src": "direct",
+    "sha256": "2e6acd8dafe8475aa705fcdb352472f5d1b811bbc5c0a8283cd86b74e5624986",
+    "normalized": "0a8092957e5807d8e5c55ce84198cae37a8771313b20656a5dfeb17884cd8b83",
+    "pattern": "550de0f1ee1b1bb35d924aa4fc879c81c39311b14e17124fecc2f89cf77ecb63",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "marseille",
+    "agency": "Musées de Marseille",
+    "station": "Musée d’Histoire",
+    "url": "https://musees.marseille.fr/personnes-en-situation-de-handicap?museum=frac",
+    "section": "venue",
+    "family": "marseille",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "venue",
+    "src": "direct",
+    "sha256": "7841534f3a821bdd0b5545237fb28bc913459927823bdc193c2e9c0d4c99119e",
+    "normalized": "9aa4c4aba3d8e6dda65918425f51419b3e4f1b665d5375dd806a36698edd31c5",
+    "pattern": "f73a919e33a914d7023abb3682ffecf149fed5e80617799eaf168554b4ac864d",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "sejong",
+    "agency": "Sejong Women’s Plaza",
+    "station": "Entrance and lobby",
+    "url": "https://sj-equity.or.kr/institution_map",
+    "section": "venue",
+    "family": "sejong",
+    "expected": [
+      "2",
+      "3"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "venue",
+    "src": "direct",
+    "sha256": "860d4d4fe4ff45b55f4005bc9b10229141d9469579c1408f7d9c50e0f8085500",
+    "normalized": "61fc8e750ffcd914b82e1ca40aaedb6fc87ec55aef07f06a56914a3eda2b59af",
+    "pattern": "c173e887a92015f4294313386450a3651fdf623379cd96b9bfc04a62402efd88",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "parkview",
+    "agency": "Bundang Well Orthopedics",
+    "station": "Office lobby",
+    "url": "https://wellclinic.net/sub/sub01_02.php",
+    "section": "venue",
+    "family": "parkview",
+    "expected": [
+      "1",
+      "2"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "venue",
+    "src": "direct",
+    "sha256": "7946d4ec2ce8d0babe992b9ba7ad1f67a994a35a4cc7ebb7df85fe7c3d313dfd",
+    "normalized": "f0b3ef34aeb21b9967816badb4958ad10e07d30d93ec5694ea23d7138d34d0b8",
+    "pattern": "c297831f83c3d3d3ebc6660edd57e8afc1af6219f2b804cfb0e461b9041cd4e0",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "gachon",
+    "agency": "Gachon University",
+    "station": "Gachon Hall",
+    "url": "https://www.gachon.ac.kr/bbs/buying/357/97357/download.do#page=1",
+    "section": "venue",
+    "family": "gachon",
+    "expected": [
+      "2",
+      "5"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "venue",
+    "src": "indexed",
+    "sha256": "95dd8648a2ffbadf352d20dd57507dfca288d6ebe01c5e88fbda82cde6349d95",
+    "normalized": "8eef11cfbb3bb505be52e81b31a011a98fb3987b5d79c6fa4f2d1174c3568889",
+    "pattern": "a480cddd258af908186133ccdd6f0d92e54692935dd33e22425bcb5540ac2f96",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "modu",
+    "agency": "Modu Art Theater",
+    "station": "Chungjeongno line 5",
+    "url": "https://www.moduarttheater.or.kr/community/ko/faq",
+    "section": "station-guide",
+    "family": "modu",
+    "expected": [
+      "1",
+      "2"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "station-guide",
+    "src": "indexed",
+    "sha256": "dc432d3a0a6b63677cd600b12e40e80e38270efdd5be2e749228f6119e149815",
+    "normalized": "d5741d9c8ecf499ded253c63829629e12d3291bf2b362425c7d569950cca1d05",
+    "pattern": "bf97188635f3a30a9b533991a5c36f6888963f77d7ecef193eb6b52793a81b55",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "gangnam",
+    "agency": "New N Dental",
+    "station": "Tongyeong building",
+    "url": "https://www.newndental.com/renewal-b/about/directions/subway",
+    "section": "venue",
+    "family": "gangnam",
+    "expected": [
+      "3"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "venue",
+    "src": "indexed",
+    "sha256": "862d87413ab4412bfc7d4379586c902665b9baddf2922bac8ff65d636fec3a16",
+    "normalized": "39c4e448e46529ad6cbcc68c24df65d1714481c09905f02ee66d94696c6e4c07",
+    "pattern": "fcaa777caf29ffd0ab38b5c7ba93200277409514b6696bd497ec1ef12d1db4fc",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "tower",
+    "agency": "KMALT",
+    "station": "Lotte World Tower B6",
+    "url": "https://kmalt.org/notic/2026-annual-conference-directions/",
+    "section": "related",
+    "family": "tower",
+    "expected": [
+      "F7",
+      "F8"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "related",
+    "src": "indexed",
+    "sha256": "3e1295c900561ba29becb0801071caf7b23f89a90a74fcdaea3976a04e502166",
+    "normalized": "a68b232256c263b24f0efa6309984d56fd9fa03d4c2f7790ff9eaa334ce87be4",
+    "pattern": "7423824e57cff60e315fd968c27b505c092ccc2d6d59456a9c97e852c4e7a44e",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "printing",
+    "agency": "Lala Printing",
+    "station": "Gasan",
+    "url": "https://lalaprinting.co.kr/",
+    "section": "venue",
+    "family": "printing",
+    "expected": [
+      "1"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "venue",
+    "src": "indexed",
+    "sha256": "fa0e3e448b4180f41ec4cf67d3326c1af6169b597642b802a4ba04d7bdc759c8",
+    "normalized": "4ff3bc332a7f0b8ff478d47a52662f34640fe49585ae32918dab532800c76062",
+    "pattern": "e0f5734cf6e3dc9f1d81db4bb02112c50751cbaea3c339c98134c3f56c944cc4",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "anam",
+    "agency": "Korea University Anam Hospital",
+    "station": "Connecting passage",
+    "url": "https://anam.kumc.or.kr/html/hospital-life.html",
+    "section": "venue",
+    "family": "anam",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "venue",
+    "src": "direct",
+    "sha256": "11b715eeabf8bf6da282091ef9d258cc623275c1fb6da471b206b8010ec990f5",
+    "normalized": "d5c26ef246e870d13f2653a8ce1d2c79a1ca7e8a20c24402b54c6e43da543583",
+    "pattern": "27240d8afbf7faec030541cb19cd0d75ba5ea59a10d9e0d3fa24c2f867cae3e5",
+    "review": [
+      "outside direct operator outages"
+    ]
+  }
+]
