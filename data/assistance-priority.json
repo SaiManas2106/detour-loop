@@ -1,0 +1,562 @@
+[
+  {
+    "id": "buss",
+    "agency": "FlixBus",
+    "station": "Advance seat request",
+    "url": "https://www.flixbus.no/service/reisende-med-funksjonsnedsettelse",
+    "section": "station-guide",
+    "family": "buss",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "station-guide",
+    "src": "direct",
+    "lang": "no",
+    "mode": "surface",
+    "sha256": "3fa4741ac04ccefbcaba2fad190bef1dba5a6e18d84e37b7875733b586468cd3",
+    "normalized": "3267b94ed79c06f506f67bc85f460630dc653e0b2f020ff6b13d79692d665903",
+    "pattern": "4aada4191784e52035817e95c69b704b8c614e118d1c647542e5876522bcff0b",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "ekspress",
+    "agency": "NOR-WAY Bussekspress",
+    "station": "Wheelchair notification",
+    "url": "https://www.nor-way.no/reiseinfo/rullestol-paa-bussen-og-spesielle-behov/",
+    "section": "station-guide",
+    "family": "ekspress",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "station-guide",
+    "src": "direct",
+    "lang": "no",
+    "mode": "surface",
+    "sha256": "025a3cea6872575e0fba5b626ce0b4ebe7ba3a92921403e60d1ca8071593fac4",
+    "normalized": "2b368ded0eec7e84244b29e4809fa31c23725c5957c2ba2e03a9a1c4c901f6a4",
+    "pattern": "a0477222de9bee09ee42cc864d095d2578d55ea905dd1468037fadd0c6da39bd",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "trond",
+    "agency": "AtB",
+    "station": "Wheelchair securement",
+    "url": "https://www.atb.no/tilgjengelighet/",
+    "section": "station-guide",
+    "family": "trond",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "station-guide",
+    "src": "direct",
+    "lang": "no",
+    "mode": "surface",
+    "sha256": "83210e19d99dac3d118b08c4b9785533344b62463706b48df39750fae443964e",
+    "normalized": "6758623bef163b1486a9b209ea2883d01291992fe08597335156e6af9f7fbfc8",
+    "pattern": "6758623bef163b1486a9b209ea2883d01291992fe08597335156e6af9f7fbfc8",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "rodne",
+    "agency": "Rødne",
+    "station": "Boat boarding and reservation",
+    "url": "https://rodne.no/ofte-stilte-sporsmal/er-batene-tilrettelagt-for-rullestol-barnevogn-og-lignende/",
+    "section": "station-guide",
+    "family": "rodne",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "station-guide",
+    "src": "direct",
+    "lang": "no",
+    "mode": "surface",
+    "sha256": "2e0c65e306e7eef0b9be70132394805918e699335b4d875904da992cad7acb37",
+    "normalized": "34437d6f238e834775ae6dc1431c6626e70f94378cc226d95dbee29cef20234a",
+    "pattern": "34437d6f238e834775ae6dc1431c6626e70f94378cc226d95dbee29cef20234a",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "norair",
+    "agency": "Norwegian Air Shuttle",
+    "station": "Assistance handoff",
+    "url": "https://www.norwegian.com/no/reiseinformasjon/spesielle-behov/rullestoler-og-andre-hjelpemidler/",
+    "section": "station-guide",
+    "family": "norair",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "station-guide",
+    "src": "direct",
+    "lang": "no",
+    "mode": "air",
+    "sha256": "19c2ca3fcc8fded29bca722a301becc030a17be5af504cf43fe49d7fcc087132",
+    "normalized": "dcf248ae242f38e7cede5a63f5371cd307c12bb9c67c1e333505d58bf6579f96",
+    "pattern": "084332b888e43a12dde1e4d79811d4d0d33acc6e2ac315f5cf9a0c82b0974718",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "sas",
+    "agency": "Scandinavian Airlines",
+    "station": "Mobility request window",
+    "url": "https://www.sas.no/reiseinfo/assistanse/rullestol",
+    "section": "station-guide",
+    "family": "sas",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "station-guide",
+    "src": "direct",
+    "lang": "no",
+    "mode": "air",
+    "sha256": "c9173136c0f98b2f92f192897b513033bb08d2d0dd26fb645284822e35153c50",
+    "normalized": "775700b77052e78bf29f6cf00b6fe699c13d12ae788dca03c890ddfcae8ac21e",
+    "pattern": "06e558846ae3a3a7d42d1d4aa510a99cde15b0517380b1ded78919596962e088",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "vy",
+    "agency": "Vy",
+    "station": "Train equipment",
+    "url": "https://www.vy.no/kundeservice/tilgjengelighet",
+    "section": "station-guide",
+    "family": "vy",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "station-guide",
+    "src": "direct",
+    "lang": "no",
+    "mode": "surface",
+    "sha256": "73d6fdb523b8cdd25dd192ee7371458d998ad4da613de731d9115f9e60b8f2d0",
+    "normalized": "a71ea78c608f0c7f475b84340cb5d59fb8618779e09a28a2e30edc75fbf87879",
+    "pattern": "a71ea78c608f0c7f475b84340cb5d59fb8618779e09a28a2e30edc75fbf87879",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "fram",
+    "agency": "FRAM Møre og Romsdal",
+    "station": "Bus and fast ferry access",
+    "url": "https://frammr.no/reise/tilgjengelegheit/",
+    "section": "station-guide",
+    "family": "fram",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "station-guide",
+    "src": "direct",
+    "lang": "no",
+    "mode": "surface",
+    "sha256": "6bc8b99f9509eb3ea3476df3036bbc8c3b579cc4728568e5f38881db04b09ecb",
+    "normalized": "9b8e1286b026e0b8cb58f4e79921b0237ca115ab192e7c3f806f2d0f724c6bbf",
+    "pattern": "9b8e1286b026e0b8cb58f4e79921b0237ca115ab192e7c3f806f2d0f724c6bbf",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "agder",
+    "agency": "Agder Kollektivtrafikk",
+    "station": "Bus equipment and call button",
+    "url": "https://www.akt.no/kundeservice/tips-og-rad-for-a-reise-med-akt/a-reise-med-funksjonsnedsettelser/",
+    "section": "station-guide",
+    "family": "agder",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "station-guide",
+    "src": "direct",
+    "lang": "no",
+    "mode": "surface",
+    "sha256": "f1b2e422e49f64c4819bdcbc612fcb734713bed690047a954489d23527c81054",
+    "normalized": "72755224a70e3321a1568f049102791dfe169652b7e9a2773c370eef295acd60",
+    "pattern": "72755224a70e3321a1568f049102791dfe169652b7e9a2773c370eef295acd60",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "oslex",
+    "agency": "OSL-ekspressen",
+    "station": "Bus ramps",
+    "url": "https://www.oslekspressen.no/pa-bussen/regler-og-fasiliteter/",
+    "section": "station-guide",
+    "family": "oslex",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "station-guide",
+    "src": "direct",
+    "lang": "no",
+    "mode": "surface",
+    "sha256": "03f6b508060e86c4737662f00a1503b70576eaaa811898bec53a61f17228466b",
+    "normalized": "4b8ad3b7bb4672fe5f500fa3ff696a8caf41b866806019bc1bf242846cc89e57",
+    "pattern": "4b8ad3b7bb4672fe5f500fa3ff696a8caf41b866806019bc1bf242846cc89e57",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "kolumbus",
+    "agency": "Kolumbus",
+    "station": "Fast ferry facilities",
+    "url": "https://www.kolumbus.no/om-kolumbus/universell-utforming/",
+    "section": "station-guide",
+    "family": "kolumbus",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "station-guide",
+    "src": "direct",
+    "lang": "no",
+    "mode": "surface",
+    "sha256": "dc3b419ccd2a8946a78232160adcecdf892623f89ee7bc24c098451982ffd4b6",
+    "normalized": "872885dc95caaa95296487d5d2715b13deccf6f487ecd798d82581b90e684b3f",
+    "pattern": "872885dc95caaa95296487d5d2715b13deccf6f487ecd798d82581b90e684b3f",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "skyss",
+    "agency": "Skyss",
+    "station": "Bus flex space",
+    "url": "https://www.skyss.no/reise/nyttig-reiseinformasjon",
+    "section": "station-guide",
+    "family": "skyss",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "station-guide",
+    "src": "direct",
+    "lang": "no",
+    "mode": "surface",
+    "sha256": "e5bb57592fcbe65fd48d919b983367cfd395492bef6c0bbca93a55711d265bb6",
+    "normalized": "5bec7b0c7fcac9ea332c155d2a400af2a441fc22dfd59883102f381a39f1239a",
+    "pattern": "5bec7b0c7fcac9ea332c155d2a400af2a441fc22dfd59883102f381a39f1239a",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "hewitt",
+    "agency": "Hotel Hewitt Koshien",
+    "station": "Hotel lift modernization",
+    "url": "https://hotel-hewitt.com/assets/pdf/hw-oshirase251102.pdf#page=1",
+    "section": "facility-outage",
+    "family": "hewitt",
+    "expected": [
+      "1",
+      "2"
+    ],
+    "affected": [
+      "3"
+    ],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "facility-outage",
+    "src": "direct",
+    "lang": "ja",
+    "mode": "facility",
+    "sha256": "c61cab28fc393de91d82c9aac7012ff00b2359c384a0b95c3308f766d9edca1d",
+    "normalized": "927efb772dbe576b82b42a76caea5d940ca3a38a22c358be59adeedda7eddf85",
+    "pattern": "df2207c773b409b6380ee474409b175e0b71510d0cd675ad9ba4fdf40197c4fc",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "sapporo",
+    "agency": "Hokkaido Municipal Employees Mutual Aid Association",
+    "station": "Parking and kitchen movements",
+    "url": "https://www.hokkaido-kyosai.jp/ckfinder/userfiles/files/2shiyosho-00.pdf#page=1",
+    "section": "facility-outage",
+    "family": "sapporo",
+    "expected": [
+      "3"
+    ],
+    "affected": [
+      "6",
+      "7"
+    ],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "facility-outage",
+    "src": "direct",
+    "lang": "ja",
+    "mode": "specification",
+    "sha256": "8e02c9423a367506f0f6c12ab1adf8554a3a2a7cb7edc0da5a75c585e67dbe00",
+    "normalized": "3c427000d2f038f7bc59112e27658cd99d27b93de7f22ca3bd03a58ecf6552f0",
+    "pattern": "9c99b443d071870788ddb72003016ec1fc567cfade5f98b96e354f471da391d8",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "chuo",
+    "agency": "Chuo City",
+    "station": "Tsukishima residents centre",
+    "url": "https://chuo-yoyaku.openreaf02.jp/index.php?op=info&sCode=000&seq=01&tDate=20260216&tTime=161332",
+    "section": "facility-outage",
+    "family": "chuo",
+    "expected": [],
+    "affected": [
+      "1",
+      "2"
+    ],
+    "condition": true,
+    "available": [
+      "2"
+    ],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "facility-outage",
+    "src": "direct",
+    "lang": "ja",
+    "mode": "facility",
+    "sha256": "b138dbd6dcab8db3469a1ee302ec10caad1eff89b1c84b025960a9a4d0be706f",
+    "normalized": "86852bc9251da46d9d76bd882be447521d508fa9e84aec6ca398168b1c8b744d",
+    "pattern": "0b2c9202e24fd6a03b7fc3479ce4f778c4e4ff86a339be661c53559a05998ea4",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "yao",
+    "agency": "City of Yao",
+    "station": "Municipal building work dates",
+    "url": "https://www.city.yao.osaka.jp/shisei/yaoshinoshoukai/1009258/1026525.html",
+    "section": "facility-outage",
+    "family": "yao",
+    "expected": [],
+    "affected": [
+      "4",
+      "5"
+    ],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "facility-outage",
+    "src": "direct",
+    "lang": "ja",
+    "mode": "facility",
+    "sha256": "45aca7e5e9ac1f3a924b4c3566613fbadbb6c8bc1f55150b81e908caba369f0b",
+    "normalized": "777fbd0c59f41a66fe16f3f58ef49124cb5e109fa3794f03ac2da87c910800bb",
+    "pattern": "10c17aa1b278ac81a8a74a74ab8895e072b74affab77f5f842b213b7a009b807",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "nanbu",
+    "agency": "Nanbu Tokushukai Hospital",
+    "station": "Backup power restriction",
+    "url": "https://www.nantoku.org/userfiles/files/autoupload/2023/09/1694134178.pdf#page=1",
+    "section": "facility-outage",
+    "family": "nanbu",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [
+      "1",
+      "3",
+      "4"
+    ],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "facility-outage",
+    "src": "direct",
+    "lang": "ja",
+    "mode": "facility",
+    "sha256": "c1ebe8997e72dc9b99d9862e2174c9b6e770a8794cea482b8a2c910e21f6958b",
+    "normalized": "5b089ffb936f5a7545897c3b9b2ada669eba32cbe6695484eff95721281f1593",
+    "pattern": "1640ec49a53a33abbce7a4db8d5a67366b57b2d56d60c27fe1d9830b15fe38e7",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "banff",
+    "agency": "Banff Park Lodge",
+    "station": "Service call",
+    "url": "https://www.banffparklodge.com/maintenance-alerts/",
+    "section": "facility-outage",
+    "family": "banff",
+    "expected": [],
+    "affected": [
+      "1"
+    ],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "facility-outage",
+    "src": "direct",
+    "lang": "en",
+    "mode": "facility",
+    "sha256": "3cb5cd68b998d1f98cdc21c43a1ba2d1b88e67520603768eb33a4f04909d4679",
+    "normalized": "fc57466ee9c3bedccaf0e584c556654db7dbb549f5272e192ef273cbc74dbf9f",
+    "pattern": "7b5c54d903c3a85b1ff818ae54982a352e2934ef8f8b08a0d74d558cdc6463a6",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "chofu",
+    "agency": "City of Chofu",
+    "station": "Tobitakyu footbridge schedule",
+    "url": "https://www.city.chofu.lg.jp/documents/16683/s20260205_00.pdf#page=4",
+    "section": "public-bridge",
+    "family": "chofu",
+    "expected": [],
+    "affected": [
+      "1",
+      "2",
+      "3"
+    ],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "public-bridge",
+    "src": "direct",
+    "lang": "ja",
+    "mode": "bridge",
+    "sha256": "3fa721222ff7cdd1901e40f7653621179d53a0890e3348d48bdb4e9f3431a89c",
+    "normalized": "94f38b8706c3a601cc117163bab0f1e29c70827c29b3e5c8602106a13a63d1f8",
+    "pattern": "405239b1745e332aebc6c6a341ab0fd70c1b6051338119cbb7741a2c86106d55",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "hara",
+    "agency": "City of Sagamihara",
+    "station": "Harataima station east and west passages",
+    "url": "https://sagamiharashi-shougai.com/wp/wp-content/uploads/2020/08/1f0ec964135414225a04041b320afbd8.pdf#page=1",
+    "section": "public-bridge",
+    "family": "hara",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "public-bridge",
+    "src": "reprint",
+    "lang": "ja",
+    "mode": "bridge",
+    "sha256": "ec4a551fbd9678921e086b38247516a0922a2c8f06d502f8212b4450ce0a75ff",
+    "normalized": "823d5c82c9e9e920870bd24c0bde4a33c8434c6017425e09df1e7d0604b6f31c",
+    "pattern": "66cabe521b866fff96077d28fa9f2c6dee48ef15e3776428331ce353488aee11",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "tobi",
+    "agency": "Tokyo Metropolitan Para Sports Training Center",
+    "station": "Tobitakyu footbridge directions",
+    "url": "https://tokyo-ptc.jp/news/%E3%80%902-24%EF%BD%9E3-16%E3%80%91%E9%A3%9B%E7%94%B0%E7%B5%A6%E3%82%B9%E3%82%BF%E3%82%B8%E3%82%A2%E3%83%A0%E5%89%8D%E6%AD%A9%E9%81%93%E6%A9%8B%E3%82%A8%E3%83%AC%E3%83%99%E3%83%BC%E3%82%BF%E3%83%BC/",
+    "section": "related",
+    "family": "tobi",
+    "expected": [
+      "1",
+      "2"
+    ],
+    "affected": [
+      "1",
+      "2",
+      "3"
+    ],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "related",
+    "src": "indexed",
+    "lang": "ja",
+    "mode": "associated",
+    "sha256": "8e8d545e7b0b68ffc89e5594b79eb7f2a07a1fd96db6cca222d0f831542254ce",
+    "normalized": "f8d99cada4c9ddc2c9be3561b30d5afe8c01e4184867b114fdfc2f1aa77df912",
+    "pattern": "7a8cac9a9aadc49d95b09069d83fe8b6a6978c78239d0892959077e79977d0ae",
+    "review": [
+      "outside direct operator outages"
+    ]
+  }
+]
