@@ -100,3 +100,17 @@ class PassengerTests(unittest.TestCase):
         self.assertEqual([9, 0, 0], [now[k] for k in ("correct", "extra", "missed")])
         self.assertEqual([4, 0, 0], now["locations"])
         self.assertEqual([4, 0, 0], now["conditional"])
+
+    def test_registered_first_pass_includes_misses(self):
+        rows = check.fresh()
+        results = check.audit.read("assistance-passenger-results")
+        check.compare(rows, results)
+        self.assertEqual(19, len(rows))
+        for key, extras in (("before", 4), ("current", 1)):
+            scores = check.measure(rows, results[key])
+            self.assertEqual([7, extras, 5], [scores[k] for k in ("correct", "extra", "missed")])
+            self.assertEqual(4, scores["unflagged"])
+            self.assertEqual([0, 0, 4], scores["conditional"])
+            self.assertEqual([2, 0, 0], scores["locations"])
+        self.assertEqual([2, 1, 0], check.measure(rows, results["current"])["staff"])
+        self.assertEqual([2, 0, 1], check.measure(rows, results["current"])["goods"])
