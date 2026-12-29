@@ -32,4 +32,4 @@ For an editorial lead the practical question is which issues to read first. Ever
 
 Open this section in **Quick tour → Review five drafts**. With both airlines included, three instructions move from optional prompts to holds. The six useful referrals stay in the queue and one unnecessary check disappears. Choose **Bus, rail and ferry only**. One of four instructions now gets a hold. The remaining three still rely on a human responding to an optional prompt.
 
-In either view, five of the six descriptions still trigger a prompt. The example shows which passages an editor can prioritize and how the publisher mix changes the result. It cannot measure time saved or the reliability of numbered replacements. The [recorded comparison](../data/assistance-priority-results.json) keeps the unrelated elevator notices separate.
+In either view, five of the six descriptions still trigger a prompt. The example shows which passages an editor can prioritize and how the publisher mix changes the result. It cannot measure time saved or the reliability of numbered replacements. The [field report](priority-results.md) keeps the unrelated elevator notices separate.

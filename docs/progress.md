@@ -244,3 +244,11 @@ The [next 20 transport sources](advice-results.md) exposed a tradeoff. Linking a
 We froze a Scandinavian check on invented examples before collecting [16 new sources](nordic-results.md). Six of 11 instructions now triggered holds, up from zero. The [interactive policy comparison](draft-shift.md#compare-real-passenger-guidance) shows the cost of surfacing three more. The two remaining Norwegian misses are reasons to continue the routine source check. We observed no time saving. None of the three assistance rounds supplied new numbered alternatives.
 
 Across all six rounds, a facilitator can check how many of the 95 versions still need a second reading without looking at the votes. The scorer distinguishes improvements from reversals on agreed answers. Software checks and public pilot codes cannot replace independent judgments on those sources.
+
+### December 29 · Which prompts can the editor trust?
+
+A [Norwegian assistance check](priority-results.md) surfaced three of six instructions as holds and left three for optional review. One fewer facility description entered the queue. Excluding two airlines leaves only one useful hold out of four instructions. The new comparison in **Review five drafts** lets an editor see both results.
+
+A second question was whether the same logic works on a detour for a rider who needs a lift. Only one of [five quoted Oslo passages](detour-controls.md) reached the editor initially. After adding checks for travel actions, all five produced a hold in development. On [eleven new publishers](travel-results.md), both additional holds involved building entrances. One caught an instruction the earlier queue missed. There was no improvement on the transport subset.
+
+The numbered outage evidence remains insufficient. The archive retains missed Japanese replacement IDs and the missed Albany warning. The [offline two-reader check](field-panel.md) now distinguishes useful and unnecessary prompts using only matched, definite independent judgments. The focused Norwegian session has twelve passages. We report no participant results from software checks.
