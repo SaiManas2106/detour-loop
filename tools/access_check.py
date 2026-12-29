@@ -21,8 +21,8 @@ def normalized(value):
 
 
 def printed_key(value):
-    # The existing language model canonicalizes K-08 to K08, but 1-08 stays intact.
-    return re.sub(r"(?<=[A-Z])-(?=\d)", "", value)
+    # Keep numeric compounds intact. The reader prints K-08 and CR 79 as K08 and CR79.
+    return re.sub(r"(?<!\w)([A-Z]{1,5})[- ](?=\d)", r"\1", value)
 
 
 def earlier():

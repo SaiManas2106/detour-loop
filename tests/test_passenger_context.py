@@ -62,3 +62,16 @@ class ContextTests(unittest.TestCase):
         self.assertEqual([4, 0, 0], scores["conditional"])
         self.assertEqual([2, 0, 0], scores["staff"])
         self.assertEqual([3, 0, 0], scores["goods"])
+
+    def test_second_check_excludes_prior_and_related_operators(self):
+        labels = check.check.fresh(followup=True)
+        rows, results = check.transfer(labels, check.audit.read("assistance-contexts-results"))
+        self.assertEqual(13, len(rows))
+        self.assertEqual([[]], [r["expected"] for r in rows if r["section"] == "new"])
+        self.assertEqual([r["id"] for r in rows], [r["id"] for r in results["current"]])
+        check.check.compare(rows, results)
+        for key, extras in [("before", 2), ("current", 1)]:
+            scores = check.check.measure(rows, results[key])
+            self.assertEqual([6, extras, 6], [scores[k] for k in ("correct", "extra", "missed")])
+        key = check.check.bench.printed_key
+        self.assertEqual(["AB04", "1-04", "2 4"], [key(x) for x in ("AB 04", "1-04", "2 4")])

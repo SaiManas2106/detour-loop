@@ -1,5 +1,7 @@
 # Second passenger access check
 
+Scoring note added after registration. The first replay stopped at the prior operator because the evidence covers a space between the printed prefix and digits. Both versions already return the same compact identifier. We changed its label from CR 79 to CR79 and extended the offset check to accept the printed separator. The original source hash, prediction code, group and all other labels are unchanged.
+
 [First batch](passenger-followup.md) · [Reader frozen at 7c0c2d6](https://github.com/SaiManas2106/detour-loop/commit/7c0c2d6) · [Labels and fingerprints](../data/assistance-contexts.json)
 
 December 29, 2026. We selected 15 new passages and recorded the following decisions before running the frozen readers. Eight direct excerpts and seven indexed excerpts, with one AI-assisted interpretation and no independent adjudication. Source availability and page text can change. These are historical language examples. Use the hashes to check reproductions.

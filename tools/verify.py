@@ -180,6 +180,7 @@ def main():
         ("passenger uses", [*PYTHON, "tools/passenger_check.py"]),
         ("passenger follow-up", [*PYTHON, "tools/passenger_check.py", "--fresh"]),
         ("passenger context", [*PYTHON, "tools/contexts_check.py"]),
+        ("context follow-up", [*PYTHON, "tools/contexts_check.py", "--fresh"]),
         ("reuse decisions", [*PYTHON, "tools/carryover.py"]),
         ("review schedules", [*PYTHON, "tools/recheck.py"]),
         ("hourly workload", [*PYTHON, "tools/workload.py"]),

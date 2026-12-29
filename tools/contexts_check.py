@@ -12,6 +12,11 @@ from tools.passenger_check import reader, regional, audit
 VERSIONS = (("before", reader.predict_scoped), ("current", reader.predict))
 
 
+def transfer(rows, scores):
+    indices = [i for i, row in enumerate(rows) if row["section"] not in ("prior", "related")]
+    return [rows[i] for i in indices], {k: [v[i] for i in indices] for k, v in scores.items()}
+
+
 def run(fresh=False, folder=None, history=None):
     rows = check.fresh(followup=fresh)
     scores = audit.read("assistance-contexts-" + ("results" if fresh else "retest"))
@@ -19,8 +24,9 @@ def run(fresh=False, folder=None, history=None):
         source = "contexts29.json" if fresh else "passenger29.json"
         if check.replay(rows, folder, source, VERSIONS) != scores:
             raise ValueError("Check replay of " + source)
-    check.report(rows, scores, "Unseen" if fresh else "Development")
+    check.report(rows, scores, "All including known operator" if fresh else "Development")
     if fresh:
+        check.report(*transfer(rows, scores), "Mixed transfer")
         for name, result in scores.items():
             for section in sorted({r["section"] for r in rows}):
                 group = [(r, o) for r, o in zip(rows, result, strict=True) if r["section"] == section]
