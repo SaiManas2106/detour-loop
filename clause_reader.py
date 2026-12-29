@@ -22,6 +22,9 @@ SUFFIX = re.compile(rf"(?<![a-z0-9])(?P<ids>{SERIES})\s*(?P<tag>号機|호기|[�
 PREFIX = re.compile(rf"{LIFT}\s*[:#(]?\s*(?P<ids>{SERIES})(?![a-z0-9]|[ \t]*[-–—~〜/]|[ \t]*[階층号號年月日時])", re.I)
 CELL = re.compile(rf"\s*#?(?P<ids>{SERIES})\s*", re.I)
 RANGE = re.compile(r"\d\s*(?:[号號]機?|호기)?\s*(?:[-–—~〜/]|\bto\b|から|至|부터)\s*[a-z]*\d", re.I)
+RANGE_TAIL = re.compile(r"\s*(?:[至到]|から|부터|[-–—~〜/])\s*[a-z]*\d", re.I)
+NEGATED_FAULT = re.compile(r"並未|并未|沒有|没有|未曾|不會|不会|不曾|尚未|未(?=停|暫|暂|關|关)|"
+                           r"(?:し|では)ない|ませんでした|하지\s*않|아니[다었며]")
 PERIOD = re.compile(r"\b(?:dates?|times?|periods?|windows?|departures?|hours?)\b|運休期間|時間|日付|日期|時[間段]|기간|일자|시간", re.I)
 SENTENCE = re.compile(r"[^.!?;\n。！？；]+[.!?;。！？；]?")
 # Mentions of availability or terms of use alone are not directions to ride.
@@ -68,6 +71,8 @@ def groups(seg, *, bare=False):
     if len(matches) != 1:
         return []
     hit = matches[0]
+    if "tag" in hit.groupdict() and RANGE_TAIL.match(seg.text[hit.end():]):
+        return []
     a, b = hit.span("ids")
     if (NON_UNIT.match(seg.text[b:]) or
             any(m.start() < b and m.end() > a for m in RANGE.finditer(seg.text))):
@@ -76,6 +81,17 @@ def groups(seg, *, bare=False):
         return []
     offset = seg.start + a
     return [(access.key(n[0]), access.absolute(offset, n.span())) for n in TOKEN.finditer(hit["ids"])]
+
+
+def local_fault(s):
+    """Keep punctuation inside an ID list, but never borrow a later subject's outage."""
+    hit = SUFFIX.search(s)
+    if not hit:
+        return False
+    left = re.split(r"[,、]", s[:hit.start()])[-1]
+    right = re.split(r"[,、]", s[hit.end():], maxsplit=1)[0]
+    local = left + hit[0] + right
+    return bool(model.PATTERNS["fault"].search(local)) and not NEGATED_FAULT.search(local)
 
 
 def emit(data, record, pairs, role, span, limited):
@@ -180,7 +196,7 @@ def interpret(seg, context, data, record, choose):
         # A tool-free condition on a work crew is not a general invitation.
         if re.search(r"\b(?:can|may|must|should)\s+(?:use|take|ride|board)\b", s, re.I) and "escort" not in keys:
             # Isolate the audience from a negated description of what they carry.
-            audience = re.split(r"\b(?:are not carrying|without|who are not|may|must|can|should)\b", s, 1, flags=re.I)[0]
+            audience = re.split(r"\b(?:are not carrying|without|who are not|may|must|can|should)\b", s, maxsplit=1, flags=re.I)[0]
             occupational = choose(model.features(audience))
             if occupational == "staff":
                 emit(data, record, pairs, occupational, seg.span, limited)
@@ -204,7 +220,7 @@ def interpret(seg, context, data, record, choose):
     elif role == "closed":
         if ("return" in keys or "uncertain" in keys or not NOUN.search(s)
                 or PARTIAL.search(s) or COMMAND.search(s)
-                or not SUFFIX.search(s)):
+                or not local_fault(s)):
             return
         limited = False
     else:

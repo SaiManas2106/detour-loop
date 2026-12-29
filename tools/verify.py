@@ -233,4 +233,7 @@ def main():
 
 
 if __name__ == "__main__":
+    # Preserve failures containing multilingual source text on legacy Windows terminals.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")
     raise SystemExit(main())

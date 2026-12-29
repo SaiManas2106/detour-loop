@@ -149,3 +149,16 @@ class ClauseTransfer(unittest.TestCase):
         strict = stats["family_and_vector"]
         self.assertEqual(63, strict["errors"])
         self.assertEqual(14, strict["confusion"]["staff to ride"])
+
+    def test_only_a_fault_on_the_same_subject_can_add_a_warning(self):
+        for text in ("7、9号电梯更新，前方出口暂停使用。", "17、19號電梯並未暫停使用。",
+                     "전용 엘리베이터 2호기 정비, 출구 이용 중단", "乗客用エレベーター1号機は点検中、別の設備は休止中。"):
+            with self.subTest(text=text):
+                self.assertFalse(self.read(text)["affected"])
+        for text, expected in (("14,15,16号电梯暂停使用。", {"14", "15", "16"}),
+                               ("关于停用地下2、4号电梯的通知", {"2", "4"})):
+            self.assertEqual(expected, {r["id"] for r in self.read(text)["affected"]})
+
+    def test_tail_range_is_not_a_complete_list(self):
+        for text in ("请改搭7、9号电梯到12号。", "請改搭8、14號電梯至20號。"):
+            self.assertFalse(self.read(text)["model"])
