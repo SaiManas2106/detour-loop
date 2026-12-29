@@ -187,6 +187,8 @@ def main():
         ("layout follow-up", [*PYTHON, "tools/layout_check.py", "--fresh"]),
         ("role regression", [*PYTHON, "tools/roles_check.py"]),
         ("role follow-up", [*PYTHON, "tools/roles_check.py", "--fresh"]),
+        ("clause training", [*PYTHON, "tools/train_clauses.py"]),
+        ("clause transfer", [*PYTHON, "tools/clause_check.py"]),
         ("reuse decisions", [*PYTHON, "tools/carryover.py"]),
         ("review schedules", [*PYTHON, "tools/recheck.py"]),
         ("hourly workload", [*PYTHON, "tools/workload.py"]),

@@ -14,6 +14,7 @@ import passenger_context
 import instruction_groups
 import notice_layout
 import lift_roles
+import clause_reader
 import prose_review as base
 from status_board import outage_ids
 
@@ -249,7 +250,9 @@ def predict_roles(text, weights):
 
 
 def predict(text, weights):
-    return predict_roles(text, weights)
+    result = predict_roles(text, weights)
+    clause_reader.apply(text, result, base.record_affected)
+    return result
 
 
 def changed_support(text,draft,source,target):
