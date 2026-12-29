@@ -10,6 +10,7 @@
 
  function review(){
    const pair=current(), state=pair.outcomes[mode], ids=pair.equipment;
+   const flags=ids.filter(id=>study.integrity.line_labels[id]);
    const proof=pair.directions[leg.selectedIndex], [a,b]=pair.units;
    const path=state.cycle?[a,b,a]:mode===0?[a,b]:[b,a];
    choices.forEach((button,i)=>{
@@ -27,8 +28,9 @@
        <small><span lang="ko">${esc(to)}호기 이용</span> · Row ${proof.rows[i]}</small>
      </div>`;
    }).join('');
-   const heading=state.cycle?'Hold both instructions':'Verify lift '+(mode===0?b:a)+' before copying';
-   const message=state.cycle?
+   const heading=state.cycle?'Hold both instructions':flags.length?'Check the equipment identity':
+     'Verify lift '+(mode===0?b:a)+' before copying';
+   const message=flags.length?'This pair includes a lift listed on multiple lines. Verify the line and equipment with the operator before relying on either instruction.':state.cycle?
      'Each plan sends riders to the other failed lift. Ask the operator for an independent alternative before publishing.':
      'Only one plan applies. The table cannot confirm that its backup is running. Select Both lifts to test the conflict.';
    $('#busanReview').innerHTML=`<div class="busanCards">${statements}</div>
@@ -39,6 +41,9 @@
    $('#busanRows').innerHTML=`<p>Line ${esc(pair.line)}, station ${esc(pair.station)} · <span lang="ko">${esc(pair.name)}</span><br>
      ${esc(journey(proof.leg))}</p>`+ids.map((id,i)=>
        `<div>Row ${proof.rows[i]} · ${esc(id)} → ${esc(ids[1-i])}</div>`).join('')+
+     flags.map(id=>`<p><b>${esc(id)} · Verify line labels</b><br>`+
+       Object.entries(study.integrity.line_labels[id]).map(([line,rows])=>
+         'Line '+esc(line)+' · data rows '+esc(rows.join(', '))).join('<br>')+'</p>').join('')+
      `<p>${study.resolved} single-lift directions matched a unique backup for the same station and journey.
         ${study.unresolved} could not be matched and were set aside. Each pair counts once across directions.</p>`;
  }
@@ -63,11 +68,19 @@
    try{
      study=(studyData || await dataset('research')).busan;
      station.replaceChildren(...study.pairs.map((p,i)=>new Option(
-       'L'+p.line+' · '+p.station+' '+p.name+' · '+p.units.join(' ↔ '),String(i))));
+       'L'+p.line+' · '+p.station+' '+p.name+' · '+p.units.join(' ↔ ')+
+       (p.equipment.some(id=>study.integrity.line_labels[id])?' · Check line':''),String(i))));
      station.selectedIndex=0;
      changeStation();
      $('#busanStats').innerHTML=`The ${study.rows} plans contain <b>${study.pairs.length} reciprocal pairs across ${study.stations} station names.</b>
-       Editors can check these pairs in advance. The data does not record how often both fail.`;
+       <button id="busanFlag" class="link">Check ${study.integrity.review_pairs.length} pairs with multiple line labels →</button>`;
+     $('#busanFlag').onclick=()=>{
+       const flagged=study.pairs.map((p,i)=>p.equipment.some(id=>study.integrity.line_labels[id])?i:-1).filter(i=>i>=0);
+       station.selectedIndex=flagged[(flagged.indexOf(station.selectedIndex)+1)%flagged.length];
+       changeStation();
+       $('#busanSource').open=true;
+       station.focus();
+     };
      body.hidden=false;
      modal.scrollTop=0;
    }catch{

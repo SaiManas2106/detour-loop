@@ -86,6 +86,7 @@ def public_studies():
     studies["schedules"]={k:schedules[k] for k in ("example","summary","eligible")}
     from detour_steps import scenario
     studies["busan"] = scenario(read("busan.json"))
+    studies["busan"]["integrity"] = read("busan-review.json")
     studies["timing"]=read("revision-results.json")["all"]
     studies["changed_ids"]=read("revision-examples.json")
     studies["revision_scores"]=read("revision-readings.json")["metrics"]

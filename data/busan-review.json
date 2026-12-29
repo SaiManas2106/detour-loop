@@ -1,0 +1,250 @@
+{
+  "sha256": "b78fdda382562eab1c616aa3a36ce81952e1ccb2bb1a01549bbfefd9b5249d95",
+  "line_labels": {
+    "E-0125-01": {
+      "1": [
+        273,
+        274
+      ],
+      "4": [
+        275,
+        276
+      ]
+    },
+    "E-0125-02": {
+      "1": [
+        277,
+        278
+      ],
+      "4": [
+        279,
+        280
+      ]
+    },
+    "E-0406-01": {
+      "4": [
+        881
+      ],
+      "5": [
+        882
+      ]
+    },
+    "E-0406-02": {
+      "6": [
+        883
+      ],
+      "7": [
+        884
+      ]
+    },
+    "E-0406-03": {
+      "8": [
+        885
+      ],
+      "9": [
+        886
+      ]
+    },
+    "E-0406-04": {
+      "10": [
+        887
+      ],
+      "11": [
+        888
+      ]
+    },
+    "E-0407-02": {
+      "4": [
+        891
+      ],
+      "5": [
+        892
+      ]
+    },
+    "E-0407-03": {
+      "6": [
+        893
+      ],
+      "7": [
+        894
+      ]
+    },
+    "E-0407-04": {
+      "8": [
+        895
+      ],
+      "9": [
+        896
+      ]
+    }
+  },
+  "outside_catalogue": [
+    882,
+    883,
+    884,
+    885,
+    886,
+    887,
+    888,
+    892,
+    893,
+    894,
+    895,
+    896
+  ],
+  "review_pairs": [
+    [
+      "E-0125-01",
+      "E-0125-02"
+    ],
+    [
+      "E-0407-01",
+      "E-0407-02"
+    ]
+  ],
+  "relaxed_station": [
+    [
+      "E-0241-01",
+      "E-0241-02"
+    ]
+  ],
+  "relaxed_name": [
+    [
+      "E-0233-01",
+      "E-0313-02"
+    ],
+    [
+      "E-0233-02",
+      "E-0313-01"
+    ],
+    [
+      "E-0241-01",
+      "E-0241-02"
+    ],
+    [
+      "E-0406-01",
+      "E-0406-02"
+    ]
+  ],
+  "unresolved": [
+    {
+      "row": 137,
+      "station": "109",
+      "equipment": "E-0109-02",
+      "unit": "1",
+      "reason": "journey",
+      "other_rows": [
+        133,
+        134
+      ]
+    },
+    {
+      "row": 138,
+      "station": "109",
+      "equipment": "E-0109-02",
+      "unit": "1",
+      "reason": "journey",
+      "other_rows": [
+        133,
+        134
+      ]
+    },
+    {
+      "row": 556,
+      "station": "225",
+      "equipment": "E-0225-01",
+      "unit": "2",
+      "reason": "journey",
+      "other_rows": [
+        557
+      ]
+    },
+    {
+      "row": 663,
+      "station": "241",
+      "equipment": "E-0241-01",
+      "unit": "2",
+      "reason": "journey",
+      "other_rows": [
+        665,
+        666,
+        667,
+        668,
+        669,
+        670
+      ]
+    },
+    {
+      "row": 667,
+      "station": "241",
+      "equipment": "E-0241-02",
+      "unit": "1",
+      "reason": "journey",
+      "other_rows": [
+        663,
+        664
+      ]
+    },
+    {
+      "row": 668,
+      "station": "241",
+      "equipment": "E-0241-02",
+      "unit": "1",
+      "reason": "journey",
+      "other_rows": [
+        663,
+        664
+      ]
+    },
+    {
+      "row": 881,
+      "station": "406",
+      "equipment": "E-0406-01",
+      "unit": "2",
+      "reason": "location",
+      "other_rows": []
+    },
+    {
+      "row": 882,
+      "station": "406",
+      "equipment": "E-0406-01",
+      "unit": "2",
+      "reason": "location",
+      "other_rows": []
+    },
+    {
+      "row": 883,
+      "station": "406",
+      "equipment": "E-0406-02",
+      "unit": "1",
+      "reason": "location",
+      "other_rows": []
+    },
+    {
+      "row": 884,
+      "station": "406",
+      "equipment": "E-0406-02",
+      "unit": "1",
+      "reason": "location",
+      "other_rows": []
+    },
+    {
+      "row": 890,
+      "station": "407",
+      "equipment": "E-0407-01",
+      "unit": "2",
+      "reason": "journey",
+      "other_rows": [
+        891
+      ]
+    },
+    {
+      "row": 892,
+      "station": "407",
+      "equipment": "E-0407-02",
+      "unit": "1",
+      "reason": "location",
+      "other_rows": []
+    }
+  ]
+}

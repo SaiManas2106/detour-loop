@@ -943,6 +943,13 @@ const assert=require('node:assert/strict');
    assert.match(await p.innerText('#busanRows'),/Row 2 · E-0095-01 → E-0095-02/);
    await primary.last().click();
    assert.match(await p.innerText('#busanReview'),/Verify lift 1/);
+   await p.locator('#busanFlag').press('Enter');
+   assert.match(await p.innerText('#busanReview'),/Check the equipment identity/);
+   assert.match(await p.innerText('#busanRows'),/E-0125-01.*Line 1.*Line 4/s);
+   await p.locator('#busanFlag').click();
+   assert.match(await p.innerText('#busanRows'),/E-0407-02.*Line 4.*Line 5/s);
+   await primary.nth(1).click();
+   assert.match(await p.innerText('#busanReview'),/Hold both instructions.*multiple lines/s);
    if(width===320&&portable){
      const n=await p.evaluate(()=>{
        let cases=0;

@@ -4,6 +4,7 @@ import unittest
 
 from detour_steps import Step, read_steps, dependencies, check_pair, scenario
 from tools.busan import counts, development, pattern, audit_pairs, REPORT, verify
+from tools import busan_integrity
 
 
 class BusanTest(unittest.TestCase):
@@ -62,6 +63,10 @@ class BusanTest(unittest.TestCase):
     def test_published_results_and_all_review_outcomes(self):
         report = json.loads(REPORT.read_bytes())
         verify(report)
+        integrity = json.loads(busan_integrity.PATH.read_bytes())
+        busan_integrity.check(integrity, report)
+        self.assertEqual((2, 4, 1, 12), tuple(len(integrity[key]) for key in
+                         ("review_pairs", "relaxed_name", "relaxed_station", "unresolved")))
         actual = scenario(report)
         self.assertEqual((932, 74, 84), (actual["rows"], actual["stations"], len(actual["pairs"])))
         self.assertEqual(168, sum(len(p["directions"]) for p in actual["pairs"]))

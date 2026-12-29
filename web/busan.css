@@ -35,6 +35,7 @@
 .busanDecision p,#busanStats,#busanSource{margin:0;font-size:14px;line-height:1.46;color:inherit}
 #busanStats{padding:14px 0;border-bottom:1px solid var(--line);color:var(--sub)}
 #busanStats b{color:var(--ink)}
+#busanFlag{display:block;color:var(--teal);font-size:14px;min-height:32px;padding:5px 0 0;text-align:left;white-space:normal}
 #busanSource{padding:0;overflow-wrap:anywhere;border:0}
 #busanSource summary,#busanSource a{font-weight:650;color:var(--teal);cursor:pointer}
 #busanSource summary{padding:12px 0 3px}
