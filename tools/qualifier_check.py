@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT))
 
 from tools import window_check as previous
 from tools.qualifier_cases import cases
-from tools.window_check import audit, reader, regional, operator_gate
+from tools.window_check import audit, reader, regional
 
 
 def development():
@@ -87,6 +87,16 @@ def synthetic():
     return rows, before, after
 
 
+def audit_report(rows, results, folder, filename):
+    if folder and results != replay(folder, rows, filename):
+        raise ValueError("Check capture hashes and readings")
+    compare(rows, results["before"], results["current"])
+    for version, observations in results.items():
+        for section in sorted({r["section"] for r in rows}):
+            part = [(r, o) for r, o in zip(rows, observations, strict=True) if r["section"] == section]
+            print(version, section, measure(*zip(*part)))
+
+
 def replay(folder, rows, filename):
     texts = dict(previous.captured(folder, filename, rows))
     return {key: evaluate(rows, texts, pred) for key, pred in (
@@ -119,11 +129,6 @@ if __name__ == "__main__":
     cli.add_argument("--history", type=Path)
     args = cli.parse_args()
     synthetic()
-    if args.captures:
-        rows = development()
-        results = replay(args.captures, rows, "revision29.json")
-        compare(rows, results["before"], results["current"])
-        for name, observed in results.items():
-            print("Earlier sources", name, measure(rows, observed))
+    audit_report(development(), audit.read("assistance-qualifiers-retest"), args.captures, "revision29.json")
     if args.history:
         regression(args.history)

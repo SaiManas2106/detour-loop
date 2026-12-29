@@ -172,6 +172,7 @@ def main():
         ("works first", [*PYTHON, "tools/window_check.py"]),
         ("works retest", [*PYTHON, "tools/window_check.py", "--current"]),
         ("works follow-up", [*PYTHON, "tools/window_check.py", "--confirmation"]),
+        ("conditional instructions", [*PYTHON, "tools/qualifier_check.py"]),
         ("reuse decisions", [*PYTHON, "tools/carryover.py"]),
         ("review schedules", [*PYTHON, "tools/recheck.py"]),
         ("hourly workload", [*PYTHON, "tools/workload.py"]),

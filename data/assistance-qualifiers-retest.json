@@ -1,0 +1,389 @@
+{
+  "before": [
+    {
+      "id": "wil-2",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "1"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "cal-3",
+      "recommendations": {
+        "1": [
+          156,
+          157
+        ],
+        "2": [
+          161,
+          162
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "1",
+        "2"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "pccu-zh",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "3",
+        "4"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "pccu-en",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "3",
+        "4"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "vvs-01",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "vvs-02",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "vvs-03",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "vvs-04",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "vvs-05",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "vvs-06",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "vvs-07",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "vvs-08",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "vvs-09",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "vvs-10",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    }
+  ],
+  "current": [
+    {
+      "id": "wil-2",
+      "recommendations": {},
+      "affected": [
+        {
+          "id": "1",
+          "span": [
+            86,
+            87
+          ]
+        }
+      ],
+      "proposals": [
+        "1"
+      ],
+      "warned": [
+        "1"
+      ],
+      "conditions": [],
+      "held": true,
+      "available": [
+        {
+          "id": "2",
+          "span": [
+            29,
+            30
+          ],
+          "context": [
+            20,
+            76
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cal-3",
+      "recommendations": {
+        "1": [
+          156,
+          157
+        ],
+        "2": [
+          161,
+          162
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "1",
+        "2"
+      ],
+      "warned": [],
+      "conditions": [
+        [
+          79,
+          216
+        ]
+      ],
+      "held": true,
+      "available": []
+    },
+    {
+      "id": "pccu-zh",
+      "recommendations": {},
+      "affected": [
+        {
+          "id": "3",
+          "span": [
+            28,
+            29
+          ]
+        },
+        {
+          "id": "4",
+          "span": [
+            31,
+            32
+          ]
+        }
+      ],
+      "proposals": [
+        "3",
+        "4"
+      ],
+      "warned": [
+        "3",
+        "4"
+      ],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "pccu-en",
+      "recommendations": {},
+      "affected": [
+        {
+          "id": "3",
+          "span": [
+            157,
+            158
+          ]
+        },
+        {
+          "id": "4",
+          "span": [
+            167,
+            168
+          ]
+        }
+      ],
+      "proposals": [
+        "3",
+        "4"
+      ],
+      "warned": [
+        "3",
+        "4"
+      ],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "vvs-01",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "vvs-02",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "vvs-03",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "vvs-04",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "vvs-05",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "vvs-06",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "vvs-07",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "vvs-08",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "vvs-09",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "vvs-10",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    }
+  ]
+}

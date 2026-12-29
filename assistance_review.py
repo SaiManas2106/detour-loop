@@ -7,6 +7,7 @@ import instruction_review
 import letter_directions
 import lift_lists
 import work_windows
+import qualified_lifts
 import prose_review as base
 from status_board import outage_ids
 
@@ -14,7 +15,13 @@ load=base.load
 parse_ids=base.parse_ids
 compare_exits=base.compare_exits
 compare_directions=base.compare_directions
-compare=base.compare
+
+
+def compare(source, draft):
+    result = base.compare(source, draft)
+    if source.get("status_limits") or source.get("availability"):
+        result.update(hold=True, conditions=True)
+    return result
 
 # The existing model reads (A15 or 02). Present a numeric-first pair in that
 # order only for a clear passenger instruction. Do not generate any new code.
@@ -181,7 +188,9 @@ def predict_before_qualifiers(text, weights):
 
 
 def predict(text, weights):
-    return predict_before_qualifiers(text, weights)
+    result = predict_before_qualifiers(text, weights)
+    qualified_lifts.apply(text, result, base.record_affected)
+    return result
 
 
 def changed_support(text,draft,source,target):
@@ -200,5 +209,13 @@ def compare_draft(text,draft,source,target):
         source=dict(source,steps=None)
         target=dict(target,steps=None)
     outcome=instruction_review.compare(text,draft,source,target,contextualize=contextualize)
+    if source.get("qualified") or target.get("qualified"):
+        def guarded(row):
+            return {k for hit in row.get("qualified", []) for k in hit["ids"]}
+        missing = (guarded(source) & set(target["model"])) - guarded(target)
+        outcome["qualifier"] = dict(omitted=sorted(missing))
+    if outcome["status"] == "same" and any(
+            r.get(k) for r in (source, target) for k in ("status_limits", "availability")):
+        outcome["status"] = "manual"
     outcome["movement_review"]=manual
     return outcome

@@ -1,0 +1,104 @@
+import unittest
+
+import assistance_review as reader
+from tools import qualifier_check as bench
+
+
+class Qualifications(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.weights = reader.load()
+
+    def read(self, text):
+        return reader.predict(text, self.weights)
+
+    def test_instruction_and_premise_are_not_interchangeable(self):
+        for text in ("If you use elevator 53, call the desk.",
+                     "When you use lift 53, have your key ready.",
+                     "When is it safe to use elevator 53?",
+                     "Only staff may use lift 53.",
+                     "If the door is shut, do not use elevator 53.",
+                     "If the door is shut, you may use lift 53 to 55."):
+            self.assertFalse(self.read(text)["model"], text)
+
+    def test_condition_follows_the_right_lift(self):
+        text = "Lift 20 is offline. Use lift 04 if the north entry is open."
+        source = self.read(text)
+        self.assertEqual(["04"], source["model"])
+        self.assertEqual(["20"], [r["id"] for r in source["affected"]])
+        self.assertEqual("Use lift 04 if the north entry is open", text[slice(*source["condition_spans"][0])])
+        self.assertTrue(reader.compare(source, ["04"])["hold"])
+        for draft, omitted in (("Use lift 04.", ["04"]), (text, []),
+                               ("Use lift 04. If the gate opens, use lift 55.", ["04"])):
+            result = reader.compare_draft(text, draft, source, self.read(draft))
+            self.assertEqual(omitted, result["qualifier"]["omitted"])
+            self.assertNotEqual("same", result["status"])
+        draft = "Take lift 20."
+        self.assertEqual(["20"], reader.compare_draft(text, draft, source, self.read(draft))["blocked"])
+
+    def test_no_false_outage_from_following_qualifier(self):
+        for cue in ("only when", "only if", "unless", "if"):
+            s = f"Lift 33 is out of service {cue} work is underway."
+            data = self.read(s)
+            self.assertEqual([], data["affected"])
+            decision = reader.compare(data, ["33"])
+            self.assertTrue(decision["hold"])
+            self.assertFalse(decision["affected"])
+        other = self.read("Lift 17 is offline, use lift 15 only if the gate is open.")
+        self.assertEqual(["17"], [r["id"] for r in other["affected"]])
+
+    def test_keep_separate_closure_and_conflict(self):
+        data = self.read("Lift 26 is closed. Lift 26 is closed only if repairs start. Use lift 26.")
+        self.assertEqual(1, len(data["affected"]))
+        self.assertEqual([data["affected"][0]["span"]], data["conflicts"][0]["affected_spans"])
+
+    def test_parenthetical_alias_does_not_create_two_options(self):
+        s = "If you need space, you can use lift 42 (L42)."
+        data = self.read(s)
+        self.assertEqual(["L42"], data["model"])
+        self.assertEqual(["L42"], data["qualified"][0]["ids"])
+        self.assertEqual("L42", s[slice(*data["evidence"]["L42"])])
+
+    def test_pair_requires_a_shared_subject(self):
+        for s in ("If lifts No. 17 and No. 22 are offline, call the desk.",
+                  "Lifts No. 17 and No. 22 may both be offline.",
+                  "Lifts No. 17 and No. 22 or the stairs are closed.",
+                  "Lift 18 or lift 27 is offline.",
+                  "Lift 07 will not be offline.",
+                  "Lift 04 is not available only if testing begins.",
+                  "Lifts 07–09 will be offline.", "Are lifts No. 17 and No. 22 offline?",
+                  "請勿改搭12號及24號電梯，該兩部電梯並未暫停使用。",
+                  "因12號及24號電梯更新，另兩部電梯將暫停使用。"):
+            self.assertFalse(self.read(s)["affected"], s)
+
+    def test_offsets_and_scope_survive_non_ascii_and_zeroes(self):
+        text = "🚉 Lifts No. ０２ and No. ５６ are offline. Lift ０７ will be available for levels 3-5."
+        result = self.read(text)
+        self.assertEqual(["02", "56"], [r["id"] for r in result["affected"]])
+        self.assertEqual(["０２", "５６"], [text[slice(*r["span"])] for r in result["affected"]])
+        available, = result["availability"]
+        self.assertEqual("07", available["id"])
+        self.assertEqual("０７", text[slice(*available["span"])])
+        self.assertFalse(result["model"])
+        self.assertTrue(reader.compare(result, ["07"])["hold"])
+
+    def test_earlier_real_examples_are_retests(self):
+        rows = bench.development()
+        record = bench.audit.read("assistance-qualifiers-retest")
+        bench.compare(rows, record["before"], record["current"])
+        for version, warnings, holds in (("before", 0, 0), ("current", 5, 1)):
+            counts = bench.measure(rows, record[version])
+            self.assertEqual((2, 0, warnings, 0), tuple(counts[k] for k in (
+                "correct", "extra", "warnings", "extra_affected")))
+            self.assertEqual(holds, counts["conditional"][0])
+            self.assertEqual(holds, counts["available"][0])
+
+    def test_invented_regressions_separate_by_task(self):
+        rows = list(bench.cases())
+        texts = {r["id"]: r["text"] for r in rows}
+        result = bench.measure(rows, bench.evaluate(rows, texts, reader.predict))
+        self.assertEqual((240, 112, 128), (result["n"], result["correct"], result["warnings"]))
+        self.assertEqual([64, 0, 0], result["conditional"])
+        self.assertEqual([16, 0, 0], result["available"])
+        for k in ("extra", "missed", "unflagged", "extra_affected", "control_warnings"):
+            self.assertEqual(0, result[k])
