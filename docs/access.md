@@ -1,5 +1,7 @@
 # A correct lift number can still send the wrong person to it
 
+The [next round](passengers.md) separates freight and staff instructions from passenger access. The results below preserve the earlier version.
+
 A draft can keep both lift numbers and switch the instructions for the people who need assistance. It can also send passengers to a walking destination to look for a lift that is somewhere else. The desk puts the changed instruction next to the original and keeps it with an editor for review.
 
 ## Try two decisions

@@ -184,3 +184,9 @@ The [test design](https://github.com/SaiManas2106/detour-loop/commit/c11ec11) an
 ## When matching lift numbers hide a changed instruction
 
 The [access plan](https://github.com/SaiManas2106/detour-loop/commit/1e6ce6c) and [earlier reader](https://github.com/SaiManas2106/detour-loop/commit/80c1dc9) preceded the [ID, place and audience checks](https://github.com/SaiManas2106/detour-loop/commit/f127bec). The [new source list](https://github.com/SaiManas2106/detour-loop/commit/7d82411) preceded [scoring](https://github.com/SaiManas2106/detour-loop/commit/c5e13f2). [Two examples](https://github.com/SaiManas2106/detour-loop/commit/acf0ef7) show a switched passenger group and a changed platform. The [report](access.md) separates four familiar scripted omissions from the fresh 15-passage test. Two new conditions were detected. Numbered recall was unchanged and a freight instruction remained a false positive.
+
+## Separate work instructions from passenger advice
+
+The [initial plan](passenger-plan.md) tested an editor’s ability to distinguish staff use, loading and a passenger escort. The [first sample](passenger-followup.md) reduced extra passenger IDs from four to one. The reader still confused one loading instruction with a passenger direction. On the [next mixed sample](contexts-followup.md), an interval no longer produced a false recommendation. One freight suggestion and six missed passenger IDs remained.
+
+We [froze the third reader](https://github.com/SaiManas2106/detour-loop/commit/bc15ac8) and [registered 16 additional passages](https://github.com/SaiManas2106/detour-loop/commit/c7e6aac). Against the original reader, complete passenger lists rose from 2/6 to 4/6 with no extra IDs. All three new transit sources in that sample lacked a numbered replacement. The [full results](passengers.md) retain the failed location, condition, closure and freight checks. Try [the mobile example](passenger-mobile.png) to see the editor’s decision.
