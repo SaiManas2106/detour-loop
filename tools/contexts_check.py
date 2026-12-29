@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT))
 from tools import passenger_check as check
 from tools.passenger_check import reader, regional, audit
 
-VERSIONS = (("before", reader.predict_scoped), ("current", reader.predict))
+VERSIONS = (("before", reader.predict_scoped), ("current", reader.predict_context))
 
 
 def transfer(rows, scores):
@@ -51,7 +51,7 @@ def run(fresh=False, folder=None, history=None):
     if history:
         count, samples = check.archived(history, ("windows29.json", "revision29.json", "qualification29.json", "access29.json"))
         weights = reader.load()
-        diffs = sum(reader.predict_scoped(t, weights) != reader.predict(t, weights) for t in samples)
+        diffs = sum(reader.predict_scoped(t, weights) != reader.predict_context(t, weights) for t in samples)
         print(count, "files", len(samples), "distinct earlier texts", diffs, "differences")
         if diffs:
             raise ValueError("Review archive differences")

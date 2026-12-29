@@ -15,15 +15,18 @@ from tools.omission_check import boston
 VERSIONS = (("before", reader.predict_before_purpose), ("current", reader.predict_scoped))
 
 
-def fresh(*, followup=False):
+def fresh(*, followup=False, groups=False):
     known, _ = audit.audit()
     for batch in ("sources", "transfer", "dsb", "regions", "boundaries", "translation",
                   "passages", "confirmation", "entrances", "windows", "revision", "qualification", "access"):
         operator_gate.screen_batch(known, audit.read("assistance-" + batch))
     rows = audit.read("assistance-passenger")
-    if followup:
+    if followup or groups:
         operator_gate.screen_batch(known, rows)
         rows = audit.read("assistance-contexts")
+    if groups:
+        operator_gate.screen_batch(known, rows)
+        rows = audit.read("assistance-groups")
     for label, check in zip(rows, operator_gate.screen_batch(known, rows), strict=True):
         if label["review"] != check["review"] or (label["section"] == "new") != (not check["review"]):
             raise ValueError("Check prior exposure for " + label["id"])

@@ -11,6 +11,7 @@ import qualified_lifts
 import access_evidence
 import passenger_scope
 import passenger_context
+import instruction_groups
 import prose_review as base
 from status_board import outage_ids
 
@@ -223,8 +224,14 @@ def predict_scoped(text, weights, *, contextual=False):
     return result
 
 
-def predict(text, weights):
+def predict_context(text, weights):
     return predict_scoped(text, weights, contextual=True)
+
+
+def predict(text, weights):
+    result = predict_context(text, weights)
+    instruction_groups.apply(text, result, base.record_affected)
+    return result
 
 
 def changed_support(text,draft,source,target):
