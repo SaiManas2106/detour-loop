@@ -105,3 +105,23 @@ class ClauseTransfer(unittest.TestCase):
         self.assertEqual([19, 0, 0, 4, 2], [m[k] for k in ("correct", "extra", "missed", "warnings", "unflagged")])
         self.assertEqual([6, 0, 1], m["conditional"])
         self.assertEqual([1, 0, 1], m["locations"])
+
+    def test_registered_comparison_keeps_mixed_results_separate(self):
+        rows = bench.check.fresh(clauses=True)
+        scores = bench.audit.read("assistance-clauses-results")
+        bench.check.compare(rows, scores)
+        self.assertEqual(["course", "liverpool"], [r["id"] for r in rows if not bench.unseen(r)])
+        fresh = [r for r in rows if bench.unseen(r)]
+        self.assertEqual(17, len(fresh))
+        self.assertEqual(17, len({r["pattern"] for r in fresh}))
+        self.assertEqual(["watt", "vittoria"], [r["id"] for r in fresh if r["section"] == "new"])
+        self.assertFalse(any(r["expected"] for r in fresh if r["section"] == "new"))
+        self.assertEqual(scores["cues"], scores["current"])
+        for name, result in scores.items():
+            kept = [v for r, v in zip(rows, result, strict=True) if bench.unseen(r)]
+            metrics = bench.check.measure(fresh, kept)
+            want = [6, 4, 15] if name == "before" else [7, 4, 14]
+            self.assertEqual(want, [metrics[k] for k in ("correct", "extra", "missed")])
+            self.assertEqual([0, 0, 7], metrics["conditional"])
+            self.assertEqual([1, 0, 4], metrics["goods"])
+            self.assertEqual([0, 1], [metrics["warnings"], metrics["unflagged"]])
