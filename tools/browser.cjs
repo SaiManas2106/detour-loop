@@ -237,6 +237,37 @@ const assert=require('node:assert/strict');
      await p.waitForSelector('#stepFinding');
      assert.match(await p.innerText('#stepFinding'),/manually/);
    }
+   await p.selectOption('#noticeChoice','17');
+   assert.match(await p.innerText('#proseFinding'),/Check lift 12 in the draft/);
+   assert.deepEqual(await p.locator('#proseFinding tbody td').allTextContents(),['12','37Check','37','12Check']);
+   assert.equal(await p.locator('#noticeResult .affected').innerText(),'12');
+   assert.equal(await p.locator('#noticeResult .suggested').innerText(),'37');
+   if(surface==='portable')assert.match(await p.innerText('#draftPreview'),/Use lift 12/);
+   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),p.viewportSize().width);
+   await p.locator('#noticeCheck').screenshot({path:path.join(dir,'prose-'+surface+'-'+p.viewportSize().width+'.png')});
+   assert.match(await p.innerText('#proseProof'),/printed numbers caught 0.*instructions caught 132/);
+   await p.locator('#proseProof summary').click();
+   assert.match(await p.innerText('#proseProof'),/previous reader also distinguished 132[\s\S]*matched in 132 of 132/);
+   await p.selectOption('#draftVariant','1');
+   assert.equal(await p.locator('#proseFinding .changed').count(),1);
+   await p.selectOption('#draftVariant','2');
+   assert.match(await p.innerText('#proseFinding'),/manually/);
+   await p.selectOption('#draftVariant','3');
+   assert.match(await p.innerText('#proseFinding'),/IDs match[\s\S]*Hold for review/);
+   if(surface==='local'){
+     const sentence='Lift 71 is unavailable. Use lift 02. <img src=x>';
+     await p.fill('#noticeText','Lift 02 is unavailable. Use lift 71.');
+     await p.fill('#noticeDraft',sentence);
+     await p.locator('#noticeRead').click();
+     await p.waitForSelector('#proseFinding .changed');
+     assert.match(await p.innerText('#proseFinding'),/Check lift 02/);
+     assert.equal(await p.locator('#proseProof').count(),0);
+     assert.equal(await p.locator('#noticeResult img').count(),0);
+     await p.locator('#help').click();
+     await p.locator('#tryCopy').click();
+     await p.waitForFunction(()=>document.activeElement?.id==='noticeText');
+     assert.equal(await p.inputValue('#noticeDraft'),sentence);
+   }
    await p.selectOption('#noticeChoice','12');
    assert.equal(await p.locator('#noticeResult mark.affected').innerText(),'３');
    assert.equal(await p.locator('#noticeResult .suggested').innerText(),'７');
@@ -413,6 +444,13 @@ const assert=require('node:assert/strict');
    await p.locator('#reviewTab').click();
  }
  async function verifyImpact(){
+   await p.locator('#help').click();
+   await p.locator('#tryCopy').click();
+   await p.waitForSelector('#proseFinding');
+   assert.equal(await p.inputValue('#noticeChoice'),'17');
+   assert.equal(await p.evaluate(()=>document.activeElement.id),'draftVariant');
+   await p.locator('#noticeCheck>summary').click();
+   await p.locator('#reviewTab').click();
    await p.locator('#compareQueue').click();
    await p.waitForSelector('#queueSummary');
    const log=p.locator('#promptReport article');

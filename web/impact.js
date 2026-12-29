@@ -408,7 +408,28 @@ function exitVerdict(c){
 })();
 (() => {
  const panel=$('#noticeCheck'), dest=$('#noticeDemo');
- let ticket=0;
+ let ticket=0, jump=false, edited=false;
+ const openComparison=()=>{
+    const choice=$('#noticeChoice');
+    if(!jump||!choice||$('#lab').hidden)return;
+    jump=false;
+    if(!edited){
+       const swap=Array.from(choice.options).find(o=>o.textContent==='Same numbers, wrong lift');
+       if(!swap)return;
+       choice.value=swap.value;
+       choice.onchange();
+    }
+    panel.scrollIntoView({block:'start'});
+    (edited?$('#noticeText'):$('#draftVariant')).focus({preventScroll:true});
+ };
+ $('#tryCopy').onclick=async()=>{
+    $('#guide').close();
+    await openLab();
+    if($('#lab').hidden)return;
+    jump=true;
+    panel.open=true;
+    openComparison();
+ };
  const compareDirections=c=>{
     const manual=c.status==='manual';
     const changed=c.status==='different';
@@ -423,6 +444,27 @@ function exitVerdict(c){
       ${c.rows.length?`<table><caption>Lift order by direction</caption><thead><tr><th scope="col">Toward</th><th scope="col">Notice</th><th scope="col">Draft</th></tr></thead><tbody>
       ${c.rows.map(r=>`<tr class="${r.same?'':'changed'}"><th scope="row">${esc(r.direction)}</th><td>${ids(r.source)}</td><td>${ids(r.draft)}<small>${r.same?'Matches':manual?'Check':'Changed'}</small></td></tr>`).join('')}</tbody></table>`:''}
       <p class="pathHold"><b>Hold for review.</b> ${missing}</p></section>`;
+ };
+ const proseFinding=c=>{
+    const ids=items=>items.map(esc).join(', ')||'Unclear';
+    const name=items=>(items.length===1?'lift ':'lifts ')+ids(items);
+    const [title,why]=c.blocked.length?
+      ['Check '+name(c.blocked)+' in the draft','The draft recommends a lift the notice lists as unavailable.']:
+      c.disputed.length?['Conflicting instructions','The same passage recommends and rules out '+name(c.disputed)+'.']:
+      c.contrary.length?['Check the restriction on '+name(c.contrary),'A warning, work notice or goods instruction calls the passenger recommendation into question.']:
+      c.reversed_status.length?['Check '+name(c.reversed_status),'The draft lists a recommended lift as unavailable.']:
+      c.status==='changed'?['The lift numbers changed','Check which lift is out of service and which one passengers should use.']:
+      c.changed_cautions.length?['Check the restrictions','The warnings, work details or goods instructions differ. Read both passages before using the draft.']:
+      c.status==='same'?['The lift IDs match','Check the destination, order and any restrictions separately.']:
+      ['Compare the wording manually','A lift number is unclear, or an instruction needs more context.'];
+    const row=(label,left,right)=>{
+       const differs=left.join(',')!==right.join(',');
+       return `<tr class="${differs?'changed':''}"><th scope="row">${label}</th><td>${ids(left)}</td><td>${ids(right)}${differs?'<small>Check</small>':''}</td></tr>`;
+    };
+    return `<section class="pathDiff" id="proseFinding"><h2>${title}</h2><p>${why}</p>
+        <table aria-label="Lift IDs by role"><thead><tr><th scope="col">Lift role</th><th scope="col">Notice</th><th scope="col">Draft</th></tr></thead>
+        <tbody>${row('Unavailable',c.source_affected,c.draft_affected)}${row('Use instead',c.source,c.draft)}</tbody></table>
+        <p class="pathHold"><b>Hold for review.</b> Confirm the instructions with the operator before sharing.</p></section>`;
  };
  const stepFinding=(steps,c)=>{
     const movement=s=>s==='up'?'↑ Up':'↓ Down';
@@ -441,7 +483,12 @@ function exitVerdict(c){
         ${c?`<div class="stepStrip"><b>Draft</b><div>${line(c.draft)}</div></div>`:''}
         ${examples}<p class="pathHold"><b>Hold for review.</b> Compare one journey at a time. Check the boarding point, destination and access conditions. Platform numbers do not identify lifts.</p></section>`;
  };
- const draw=(text,output)=>{
+ const proofNote=p=>`<section id="proseProof"><h3>Would a number search catch this?</h3>
+    <p>We swapped lift roles in copies of ${esc(p.n)} Boston notices. Checking the printed numbers caught <b>${esc(p.printed)}</b>. Checking the instructions caught <b>${esc(p.caught)}</b>.</p>
+    <details><summary>How we tested the drafts</summary>
+    <p>We edited copies. Every swap kept the same numbers. The previous reader also distinguished ${esc(p.previous)} swaps. The new comparison shows the editor exactly what changed.</p>
+    <p>In a separate test, we changed “elevator” to “lift” and “unavailable” to “out of service.” Both roles still matched in ${esc(p.matching)} of ${esc(p.n)} drafts. These tests use familiar wording from one operator.</p></details></section>`;
+ const draw=(text,output,proof)=>{
     const chars=Array.from(text);
     let at=0, html='';
     for(const {span:[a,b],role} of output.marks){
@@ -455,10 +502,11 @@ function exitVerdict(c){
     const title=output.goods?.length?'Separate goods and passenger use':output.copied?.maintenance?.length?'Check the lift named in the work notice':output.copied?.affected?.length?'Check the unavailable lift in the draft':output.conflicts.length?'Check the same lift in both fields':output.paths?.length?'Check the lifts for each direction':output.conditions?.length?'Check access conditions':output.suggested.length?'Check the suggested IDs':described?'A lift is described without an ID':'No recommendation identified';
     const result=$('#noticeResult');
     const checks=(output.directions?compareDirections(output.directions):'')+
-      (output.steps?stepFinding(output.steps,output.movements):'');
+      (output.steps?stepFinding(output.steps,output.movements):'')+
+      (output.prose?proseFinding(output.prose):'');
     result.innerHTML=`${checks?checks+'<span class="sourceLabel">Original notice</span>':`<h2>${title}</h2>`}<p class="original">${html}${esc(chars.slice(at).join(''))}</p>
       ${output.conflicts.length?`<p><b>Affected and suggested</b> · ${esc(output.conflicts.join(', '))}. Hold for verification.</p>`:''}
-      ${output.affected?.length&&!output.conflicts.length?`<p><b>Reported unavailable in this text</b> · ${output.affected.map(esc).join(', ')}</p>`:''}
+      ${output.affected?.length&&!output.conflicts.length&&!output.prose?`<p><b>Reported unavailable in this text</b> · ${output.affected.map(esc).join(', ')}</p>`:''}
      ${output.goods?.length?`<p><b>Named for moving goods</b> · ${output.goods.map(esc).join(', ')}. This instruction does not establish passenger access.</p>`:''}
      ${output.maintenance?.length?`<p><b>Named in the work notice</b> · ${esc(output.maintenance.join(', '))}. ${output.maintenance.some(id=>output.suggested.includes(id))?'This ID also appears in a recommendation. Hold for verification.':'Verify the work dates and the alternative separately.'}</p>`:''}
      ${output.spacing_repaired?'<p class="mini">The reader treated a damaged space as whitespace. Check the original numbers above.</p>':''}
@@ -476,8 +524,8 @@ function exitVerdict(c){
       ${output.copied?`<p class="exitFinding" id="liftFinding"><b>Lift ID check</b> · ${copyVerdict(output.copied)}</p>`:''}
       ${output.comparison?`<p class="exitFinding"><b>Exit check</b> · ${exitVerdict(output.comparison)}</p>`:''}
       ${warnings.length?`<p><b>Explicit warnings</b> · ${esc(warnings.join(', '))}</p>`:''}
-      ${output.paths?.length?'':`<p><b>${described?'Suggested IDs':'Suggested by the text'}</b> · ${esc(output.suggested.join(', ')||'None detected')}</p>`}
-      <p class="mini">Check the wording and current conditions. This reading never changes a decision or confirms that a lift works.</p>`;
+      ${output.paths?.length||output.prose?'':`<p><b>${described?'Suggested IDs':'Suggested by the text'}</b> · ${esc(output.suggested.join(', ')||'None detected')}</p>`}
+      ${proof?proofNote(proof):'<p class="mini">Check the wording and current conditions. This reading never changes a decision or confirms that a lift works.</p>'}`;
  };
  panel.ontoggle=async()=>{
     if(!panel.open||$('#noticeChoice'))return;
@@ -487,13 +535,15 @@ function exitVerdict(c){
        dest.innerHTML=`<div class="iReaderGrid"><div><label class="picker"><span class="upper">Invented example</span><select id="noticeChoice">${entries.map((e,i)=>`<option value="${i}">${esc(e.name)}</option>`).join('')}</select></label>
        <div id="draftPicker" hidden><label class="picker"><span class="upper">Compare a draft</span><select id="draftVariant"></select></label>
        ${local?'':'<details id="draftOriginal" hidden><summary>Read the draft</summary><p id="draftPreview"></p></details>'}</div>
-       ${local?'<textarea id="noticeText" rows="3" maxlength="1600" aria-label="Standalone example text"></textarea><label class="mini">Compare directions or exit numbers (optional)<textarea id="noticeDraft" rows="2" maxlength="1600" placeholder="Use the lifts near exits 2 and 9."></textarea></label><label class="mini">Lift IDs copied into the draft (optional)<input id="liftDraft" maxlength="160" placeholder="02, 07 or none" autocomplete="off"></label><button class="primary" id="noticeRead">Check wording</button>':''}
+       ${local?'<label class="mini">Source notice<textarea id="noticeText" rows="3" maxlength="1600"></textarea></label><label class="mini">Draft wording to compare (optional)<textarea id="noticeDraft" rows="3" maxlength="1600" placeholder="Paste the proposed bulletin here."></textarea></label><label class="mini">Separate lift ID check (optional)<input id="liftDraft" maxlength="160" placeholder="02, 07 or none" autocomplete="off"></label><button class="primary" id="noticeRead">Check wording</button>':''}
        <p class="mini">${local?'Checked by the Python reader on this computer. Use public text. Nothing is saved.':'Saved local model readings. Run the Python desk on your computer to check new text.'}</p>
        </div><div id="noticeResult" role="status" aria-live="polite"></div></div>`;
        const choice=$('#noticeChoice');
        const picker=$('#draftPicker'),templates=$('#draftVariant');
        const showDraft=()=>{
           ticket++;
+          edited=false;
+          $('#tryCopy').textContent='Catch a lift swap';
           const entry=entries[+choice.value];
           const sample=entry.drafts?.[+templates.value];
           if(local){
@@ -503,8 +553,9 @@ function exitVerdict(c){
           }else{
              $('#draftPreview').textContent=sample?.text||'';
              $('#draftOriginal').hidden=!sample;
+             $('#draftOriginal').open=!!sample?.reading;
           }
-          draw(entry.text,sample?{...entry.result,directions:sample.comparison,movements:sample.movements}:entry.result);
+          draw(entry.text,sample?.reading || (sample?{...entry.result,directions:sample.comparison,movements:sample.movements}:entry.result),sample?.reading&&entry.proof);
        };
        templates.onchange=()=>{if(templates.value!=='custom'){templates.querySelector('option[value="custom"]')?.remove();showDraft()}};
        choice.onchange=()=>{
@@ -515,9 +566,12 @@ function exitVerdict(c){
           showDraft();
        };
        choice.onchange();
+       openComparison();
        if(local){
           $('#liftDraft').oninput=$('#noticeDraft').oninput=$('#noticeText').oninput=()=>{
              ticket++;
+             edited=true;
+             $('#tryCopy').textContent='Resume my wording check';
              if(!picker.hidden){
                 if(!templates.querySelector('option[value="custom"]'))templates.add(new Option('Edited text','custom'));
                 templates.value='custom';

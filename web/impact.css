@@ -222,3 +222,17 @@
 #noticeCheck .sourceLabel{display:block;font-size:13px;font-weight:650;margin-top:18px}
 #noticeCheck #draftOriginal summary{font-weight:620;color:var(--blue)}
 #noticeResult .original{margin-top:7px}
+#noticeCheck{scroll-margin-top:12px}
+#noticeCheck .iReaderGrid label.mini{display:block;color:#415969;font-weight:600;margin:12px 0}
+#noticeCheck .iReaderGrid textarea{font-weight:400;font-size:15px;line-height:1.55;color:var(--ink);margin-top:5px}
+#proseFinding{margin:0}
+#proseProof{margin-top:15px;padding-top:14px;border-top:1px solid #cadada;font-size:14px}
+#proseProof h3{margin:0;font-size:15px}
+#proseProof p{margin:6px 0}
+#proseProof summary{color:var(--blue);font-weight:620}
+#proseFinding td{font-size:16px;font-weight:650}
+#proseFinding th:first-child{width:39%}
+#proseFinding .changed td:last-child{padding-left:9px}
+#proseFinding td small{display:inline-block;margin:0 0 0 6px;font-size:12px}
+#draftOriginal[open] #draftPreview{background:#f6f7f8;border-radius:8px;line-height:1.65;padding:12px 14px}
+@media(max-width:500px){#proseFinding td small{display:block;margin:2px 0 0}#proseFinding th:first-child{width:42%}}

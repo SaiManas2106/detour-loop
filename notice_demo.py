@@ -90,12 +90,29 @@ def inspect(text, draft=None, lift_ids=None):
                 suggested=data["model"], conflicts=[r["id"] for r in data["conflicts"]])
 
 
-def fixtures():
+def prose_evidence(initial,latest,controls):
+    """Keep simulated draft counts beside the exercise, away from live text."""
+    before=initial["edits"]["rows"]
+    after=latest["edits"]["rows"]
+    edits=controls["rows"]
+    keys=[row["id"] for row in before]
+    if not keys or len(set(keys))!=len(keys) or any(
+            keys!=[row["id"] for row in group] for group in (after,edits)):
+        raise ValueError("Unpaired draft evidence")
+    return dict(n=len(keys),printed=sum(r["swapped"]["printed"] for r in before),
+                previous=sum(r["swapped"]["different"] for r in before),
+                caught=sum(r["swapped"]["decision"]=="hold" for r in after),
+                matching=sum(r["variants"]["both"]==[r["recommended"],[r["affected"]],"same"]
+                             for r in edits))
+
+
+def fixtures(proof=None):
     examples=[]
     for name,text in EXAMPLES:
         result=inspect(text)
         entry=dict(name=name,text=text,result=result)
         if name=="Same numbers, wrong lift":
+            entry["proof"]=proof
             variants=(("Swapped lift roles","Lift 37 is unavailable. Use lift 12 to reach the concourse."),
                       ("Copied the outage","Lift 12 is unavailable. Use lift 12 to reach the concourse."),
                       ("No replacement ID","Lift 12 is unavailable. Ask staff for help."),

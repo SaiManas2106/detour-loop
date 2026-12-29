@@ -1,7 +1,7 @@
 from unittest import TestCase
 import unicodedata
 
-from notice_demo import inspect,fixtures
+from notice_demo import inspect,fixtures,prose_evidence
 import prose_review as reader
 from tools.paraphrases import drafts
 
@@ -67,6 +67,11 @@ class FullDraftTests(TestCase):
         self.assertEqual(controls["lift"].count("unavailable"),2)
         with self.assertRaises(ValueError):
             list(drafts("Station unavailable\nTake the shuttle."))
+
+    def test_control_summary_requires_the_same_notices_in_order(self):
+        baseline={"edits":{"rows":[{"id":"a"},{"id":"b"}]}}
+        with self.assertRaises(ValueError):
+            prose_evidence(baseline,baseline,{"rows":[{"id":"b"},{"id":"a"}]})
 
     def check(self,draft,status):
         result=inspect(self.notice,draft)
