@@ -89,6 +89,9 @@ def read(text, method):
         report["warnings"] = result["warnings"]
     if method == "copy":
         report["affected"]=result["affected"]
+        if result.get("explicit_forms"):
+            report["explicit_forms"] = result["explicit_forms"]
+            report["review"] = "Verify each indicated letter, direction and service period in the original."
         if result.get("projected"):
             report["noun_first_scores"] = result["projected"]
         if result.get("grouped"):

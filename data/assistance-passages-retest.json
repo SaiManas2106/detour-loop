@@ -1,0 +1,310 @@
+{
+  "results": [
+    {
+      "id": "kk-1",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "descriptions": [
+        [
+          138,
+          207
+        ],
+        [
+          238,
+          277
+        ]
+      ]
+    },
+    {
+      "id": "kk-2",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "descriptions": [
+        [
+          167,
+          206
+        ]
+      ]
+    },
+    {
+      "id": "kh-1",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "descriptions": [
+        [
+          70,
+          109
+        ]
+      ]
+    },
+    {
+      "id": "ng-1",
+      "recommendations": {
+        "A": [
+          84,
+          85
+        ],
+        "B": [
+          227,
+          228
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "A",
+        "B"
+      ],
+      "warned": [],
+      "descriptions": []
+    },
+    {
+      "id": "ng-2",
+      "recommendations": {
+        "A": [
+          82,
+          83
+        ],
+        "C": [
+          217,
+          218
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "A",
+        "C"
+      ],
+      "warned": [],
+      "descriptions": []
+    },
+    {
+      "id": "rd-1",
+      "recommendations": {
+        "C": [
+          85,
+          86
+        ],
+        "D": [
+          141,
+          142
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "C",
+        "D"
+      ],
+      "warned": [],
+      "descriptions": []
+    },
+    {
+      "id": "rd-2",
+      "recommendations": {
+        "A": [
+          389,
+          390
+        ],
+        "C": [
+          508,
+          509
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "A",
+        "C"
+      ],
+      "warned": [],
+      "descriptions": []
+    },
+    {
+      "id": "rd-3",
+      "recommendations": {
+        "C": [
+          89,
+          90
+        ],
+        "D": [
+          154,
+          155
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "C",
+        "D"
+      ],
+      "warned": [],
+      "descriptions": []
+    },
+    {
+      "id": "rd-4",
+      "recommendations": {
+        "A": [
+          486,
+          487
+        ],
+        "C": [
+          352,
+          353
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "A",
+        "C"
+      ],
+      "warned": [],
+      "descriptions": []
+    },
+    {
+      "id": "mg-1",
+      "recommendations": {
+        "B": [
+          148,
+          149
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "B"
+      ],
+      "warned": [],
+      "descriptions": [
+        [
+          132,
+          162
+        ]
+      ]
+    },
+    {
+      "id": "sj-1",
+      "recommendations": {},
+      "affected": [
+        {
+          "id": "B",
+          "span": [
+            33,
+            34
+          ]
+        }
+      ],
+      "proposals": [
+        "B"
+      ],
+      "warned": [
+        "B"
+      ],
+      "descriptions": []
+    },
+    {
+      "id": "yg-1",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "descriptions": [
+        [
+          69,
+          103
+        ]
+      ]
+    },
+    {
+      "id": "st-kent",
+      "recommendations": {
+        "1": [
+          85,
+          86
+        ]
+      },
+      "affected": [
+        {
+          "id": "2",
+          "span": [
+            29,
+            30
+          ]
+        }
+      ],
+      "proposals": [
+        "1",
+        "2"
+      ],
+      "warned": [
+        "2"
+      ],
+      "descriptions": []
+    },
+    {
+      "id": "nj-1",
+      "recommendations": {
+        "1": [
+          377,
+          378
+        ]
+      },
+      "affected": [
+        {
+          "id": "2",
+          "span": [
+            26,
+            27
+          ]
+        }
+      ],
+      "proposals": [
+        "1",
+        "2"
+      ],
+      "warned": [
+        "2"
+      ],
+      "descriptions": []
+    }
+  ],
+  "kent": [
+    {
+      "source": "sea-2",
+      "draft": "sea-2",
+      "number": "2",
+      "printed": true,
+      "status": "manual",
+      "blocked": []
+    },
+    {
+      "source": "sea-2",
+      "draft": "st-kent",
+      "number": "1",
+      "printed": true,
+      "status": "hold",
+      "blocked": [
+        "1"
+      ]
+    },
+    {
+      "source": "st-kent",
+      "draft": "sea-2",
+      "number": "2",
+      "printed": true,
+      "status": "hold",
+      "blocked": [
+        "2"
+      ]
+    },
+    {
+      "source": "st-kent",
+      "draft": "st-kent",
+      "number": "1",
+      "printed": true,
+      "status": "manual",
+      "blocked": []
+    }
+  ]
+}

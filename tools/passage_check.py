@@ -112,9 +112,15 @@ def report(rows, record):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--captures", type=Path)
+    parser.add_argument("--current", action="store_true")
     args = parser.parse_args()
     rows = labels()
-    record = audit.read("assistance-passages-first")
-    if args.captures and record != replay(args.captures, rows, reader.predict):
+    first = audit.read("assistance-passages-first")
+    record = audit.read("assistance-passages-retest") if args.current else first
+    predict = reader.predict if args.current else reader.predict_before_letters
+    if args.captures and record != replay(args.captures, rows, predict):
         raise ValueError("First reading changed")
+    if (regional.lost(rows, first["results"], record["results"])
+            or set(covered(rows, first["results"])) - set(covered(rows, record["results"]))):
+        raise ValueError("Lost a correct reference, warning or location")
     report(rows, record)

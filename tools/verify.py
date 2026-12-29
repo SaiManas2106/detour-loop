@@ -165,6 +165,8 @@ def main():
         ("regional retest", [*PYTHON, "tools/regional_check.py", "--current"]),
         ("regional follow-up", [*PYTHON, "tools/regional_check.py", "--holdout"]),
         ("role rotations", [*PYTHON, "tools/list_challenge.py"]),
+        ("named alternatives first", [*PYTHON, "tools/passage_check.py"]),
+        ("named alternatives retest", [*PYTHON, "tools/passage_check.py", "--current"]),
         ("review schedules", [*PYTHON, "tools/recheck.py"]),
         ("hourly workload", [*PYTHON, "tools/workload.py"]),
         ("draft workload", [*PYTHON, "tools/impact.py"]),

@@ -4,6 +4,7 @@ import re
 import unicodedata
 
 import instruction_review
+import letter_directions
 import lift_lists
 import prose_review as base
 from status_board import outage_ids
@@ -58,6 +59,7 @@ def contextualize(text):
         original=((key,*spans.get((a,b),(a,b))) for key,a,b in m.codes)
         codes={item for code in original for item in shared.get(code, [code])}
         yield replace(m,codes=tuple(sorted(codes,key=lambda x:x[1])))
+    yield from letter_directions.mentions(normal)
 
 
 def restore(data,spans):
@@ -158,10 +160,16 @@ def predict_list_first(text, weights):
     return data
 
 
-def predict(text, weights):
+def predict_before_letters(text, weights):
     data = predict_list_first(text, weights)
     lift_lists.project(lift_lists.normalized(text), data,
                        lambda view: predict_before_lists(view, weights), base.record_affected)
+    return data
+
+
+def predict(text, weights):
+    data = predict_before_letters(text, weights)
+    letter_directions.apply(text, data, base.record_affected)
     return data
 
 
