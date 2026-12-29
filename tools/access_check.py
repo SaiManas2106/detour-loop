@@ -21,6 +21,10 @@ def normalized(value):
 
 
 def printed_key(value):
+    # A model candidate can also join two printed alphanumeric labels. Verify
+    # the exact span even for errors. Scoring still uses the unmodified model ID.
+    if re.fullmatch(r"[A-Z]{1,5}\d{1,5}-[A-Z]{1,5}\d{1,5}", value):
+        return value.replace("-", "")
     # Keep numeric compounds intact. The reader prints K-08 and CR 79 as K08 and CR79.
     return re.sub(r"(?<!\w)([A-Z]{1,5})[- ](?=\d)", r"\1", value)
 

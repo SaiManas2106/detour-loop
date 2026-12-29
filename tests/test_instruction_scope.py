@@ -3,10 +3,21 @@ import unittest
 import assistance_review as reader
 import notice_demo
 from tools import read_outage
+from tools import access_check
 from tools.scope_check import shipped
 
 
 class InstructionScopeTest(unittest.TestCase):
+    def test_scoring_retains_joined_sign_as_false_positive(self):
+        self.assertEqual("B21C3", access_check.printed_key("B21-C3"))
+        for value in ("21-3", "08-04", "X2-5", "See sign B21-C3"):
+            self.assertEqual(value, access_check.printed_key(value))
+        score = access_check.regional.measure([(
+            dict(id="sign", expected=["5"], affected=[]),
+            dict(id="sign", recommendations={"B21C3": [0, 6], "5": [9, 10]},
+                 affected=[], warned=[], proposals=["5"]))])
+        self.assertEqual((1, 1, 0), (score["correct"], score["extra"], score["missed"]))
+
     @classmethod
     def setUpClass(cls):
         cls.weights = reader.load()
