@@ -194,10 +194,14 @@ def predict_before_access(text, weights):
     return result
 
 
-def predict(text, weights):
+def predict_before_purpose(text, weights):
     result = predict_before_access(text, weights)
     access_evidence.apply(text, result, base.record_affected)
     return result
+
+
+def predict(text, weights):
+    return predict_before_purpose(text, weights)
 
 
 def changed_support(text,draft,source,target):

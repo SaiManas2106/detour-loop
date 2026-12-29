@@ -13,7 +13,7 @@ from tools import access_cases, qualifier_check as previous, omission_check
 from tools.qualifier_check import audit, reader, regional, operator_gate
 from tools.window_check import captured, archived
 
-VERSIONS = (("before", reader.predict_before_access), ("current", reader.predict))
+VERSIONS = (("before", reader.predict_before_access), ("current", reader.predict_before_purpose))
 
 
 def normalized(value):
