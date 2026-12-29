@@ -1,0 +1,357 @@
+{
+  "before": [
+    {
+      "id": "southern",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "newbridge",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "metrocentre",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "patco",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "liberty",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "1"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "ps1",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "1"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "dupont",
+      "recommendations": {
+        "2": [
+          211,
+          212
+        ]
+      },
+      "affected": [
+        {
+          "id": "1",
+          "span": [
+            157,
+            158
+          ]
+        }
+      ],
+      "proposals": [
+        "1"
+      ],
+      "warned": [
+        "1"
+      ],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "uw-1",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "1"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "uw-2",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "1-1",
+        "1-2"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "pima",
+      "recommendations": {
+        "2": [
+          148,
+          149
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "2"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "asakura",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "1",
+        "2"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "quay",
+      "recommendations": {},
+      "affected": [
+        {
+          "id": "1",
+          "span": [
+            49,
+            50
+          ]
+        }
+      ],
+      "proposals": [
+        "1"
+      ],
+      "warned": [
+        "1"
+      ],
+      "conditions": [],
+      "held": false,
+      "available": []
+    }
+  ],
+  "current": [
+    {
+      "id": "southern",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "newbridge",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "metrocentre",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "patco",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "liberty",
+      "recommendations": {},
+      "affected": [
+        {
+          "id": "1",
+          "span": [
+            10,
+            11
+          ]
+        }
+      ],
+      "proposals": [
+        "1"
+      ],
+      "warned": [
+        "1"
+      ],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "ps1",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "1"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "dupont",
+      "recommendations": {
+        "2": [
+          211,
+          212
+        ]
+      },
+      "affected": [
+        {
+          "id": "1",
+          "span": [
+            157,
+            158
+          ]
+        }
+      ],
+      "proposals": [
+        "1"
+      ],
+      "warned": [
+        "1"
+      ],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "uw-1",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "1"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "uw-2",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "1-1",
+        "1-2"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "pima",
+      "recommendations": {
+        "2": [
+          148,
+          149
+        ]
+      },
+      "affected": [],
+      "proposals": [
+        "2"
+      ],
+      "warned": [],
+      "conditions": [
+        [
+          74,
+          149
+        ]
+      ],
+      "held": true,
+      "available": []
+    },
+    {
+      "id": "asakura",
+      "recommendations": {},
+      "affected": [],
+      "proposals": [
+        "1",
+        "2"
+      ],
+      "warned": [],
+      "conditions": [],
+      "held": false,
+      "available": []
+    },
+    {
+      "id": "quay",
+      "recommendations": {},
+      "affected": [
+        {
+          "id": "1",
+          "span": [
+            49,
+            50
+          ]
+        }
+      ],
+      "proposals": [
+        "1"
+      ],
+      "warned": [
+        "1"
+      ],
+      "conditions": [],
+      "held": false,
+      "available": []
+    }
+  ]
+}

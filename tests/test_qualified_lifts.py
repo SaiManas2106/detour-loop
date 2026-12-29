@@ -122,3 +122,19 @@ class Qualifications(unittest.TestCase):
         self.assertEqual([16, 0, 0], result["available"])
         for k in ("extra", "missed", "unflagged", "extra_affected", "control_warnings"):
             self.assertEqual(0, result[k])
+
+    def test_follow_up_keeps_all_errors_and_an_empty_operator_denominator(self):
+        labels = bench.fresh()
+        results = bench.audit.read("assistance-qualification-results")
+        self.assertEqual(12, len(labels))
+        bench.compare(labels, results["before"], results["current"])
+        for version, warnings, holds in (("before", 2, 0), ("current", 3, 1)):
+            report = bench.measure(labels, results[version])
+            self.assertEqual((1, 1, 2, warnings, 0), tuple(report[k] for k in (
+                "correct", "extra", "missed", "warnings", "extra_affected")))
+            self.assertEqual([holds, 0, 3 - holds], report["conditional"])
+            fresh = [(r, o) for r, o in zip(labels, results[version], strict=True) if not r["review"]]
+            self.assertEqual(["newbridge"], [r["id"] for r, _ in fresh])
+            stats = bench.regional.measure(fresh)
+            self.assertIsNone(stats["precision"])
+            self.assertIsNone(stats["recall"])

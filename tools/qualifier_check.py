@@ -10,7 +10,19 @@ sys.path.insert(0, str(ROOT))
 
 from tools import window_check as previous
 from tools.qualifier_cases import cases
-from tools.window_check import audit, reader, regional
+from tools.window_check import audit, reader, regional, operator_gate
+
+
+def fresh():
+    history, _ = audit.audit()
+    for batch in ("sources", "transfer", "dsb", "regions", "boundaries", "translation",
+                  "passages", "confirmation", "entrances", "windows", "revision"):
+        operator_gate.screen_batch(history, audit.read("assistance-" + batch))
+    rows = audit.read("assistance-qualification")
+    for label, check in zip(rows, operator_gate.screen_batch(history, rows), strict=True):
+        if label["review"] != check["review"] or (label["section"] == "new") != (not check["review"]):
+            raise ValueError("Check prior exposure for " + label["id"])
+    return rows
 
 
 def development():
@@ -127,8 +139,18 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--captures", type=Path)
     cli.add_argument("--history", type=Path)
+    cli.add_argument("--fresh", action="store_true")
     args = cli.parse_args()
-    synthetic()
-    audit_report(development(), audit.read("assistance-qualifiers-retest"), args.captures, "revision29.json")
+    if args.fresh:
+        rows = fresh()
+        report = audit.read("assistance-qualification-results")
+        audit_report(rows, report, args.captures, "qualification29.json")
+        pairs = [(r, o) for r, o in zip(rows, report["current"], strict=True) if not r["review"]]
+        operator = regional.measure(pairs)
+        print("Fresh direct operator notices", operator["n"], "replacement ID precision", operator["precision"],
+              "recall", operator["recall"])
+    else:
+        synthetic()
+        audit_report(development(), audit.read("assistance-qualifiers-retest"), args.captures, "revision29.json")
     if args.history:
         regression(args.history)
