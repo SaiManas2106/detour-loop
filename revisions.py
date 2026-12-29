@@ -54,3 +54,24 @@ def task(fields):
 def queue(before, after):
     """Preserve the complete list and reasons, including version-only changes."""
     return [dict(change, task=task(change["fields"])) for change in explain(before, after)]
+
+
+def next_review(visible, at):
+    """First published boundary for the displayed notices, never a future revision."""
+    events = []
+    for row in visible:
+        if row["modified"] > at:
+            continue
+        state = row["state"]
+        if state not in ("scheduled", "active"):
+            continue
+        field = "start" if state == "scheduled" else "end"
+        due = row.get("impact_" + field, row.get(field))
+        if due is not None and due > at:
+            events.append((due, field, str(row["lift"])))
+    if not events:
+        return None
+    first = min(events)[0]
+    return dict(at=first, **{key: sorted({lift for due, kind, lift in events
+                                          if due == first and kind == key})
+                            for key in ("start", "end")})

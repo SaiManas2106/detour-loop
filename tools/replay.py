@@ -88,6 +88,7 @@ def observations(trace):
             state["additional_review"] = additional(state, annotated)
             prior=results[station][-1]['notices'] if i else []
             state['source_changes']=revisions.queue(prior, state['notices'])
+            state['next_review']=revisions.next_review(state['notices'], at)
             results[station].append(state)
     return results
 

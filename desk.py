@@ -80,6 +80,8 @@ def public_studies():
     studies["reader_retests"]={area:{k:group[k] for k in ("notice","context","cases")}
                                for area,group in read("context-known.json").items()}
     studies["attention"]=read("attention-results.json")
+    schedules=read("review-schedules.json")
+    studies["schedules"]={k:schedules[k] for k in ("example","summary","eligible")}
     studies["timing"]=read("revision-results.json")["all"]
     studies["changed_ids"]=read("revision-examples.json")
     studies["revision_scores"]=read("revision-readings.json")["metrics"]
@@ -223,6 +225,7 @@ class Desk:
                 # Local checks on every earlier event; use connector for the selected observation.
                 state=review(db,station,at,remote=i==step,reader=self.reader)
                 state['source_changes']=revisions.queue(last_notices, state['notices'])
+                state['next_review']=revisions.next_review(state['notices'], at)
                 last_notices=state['notices']
                 history.append(dict(at=at,title=state['title'],status=state['status']))
             if decision is not None:

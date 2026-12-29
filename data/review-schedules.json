@@ -1,0 +1,821 @@
+{
+  "provider": "MassDOT via MBTA LAMP",
+  "sha256": "d99cb97f8140e3c29f063da1451f61abe4ddb942192c67ee15c2d88e5318db24",
+  "first": 1546300800,
+  "stop": 1798416000,
+  "counts": {
+    "source_rows": 252515,
+    "alerts": 13920,
+    "revisions": 35221,
+    "ambiguous_revisions": 12,
+    "alerts_with_any_end": 1095,
+    "revisions_skipped_identity": 319
+  },
+  "eligible": 988,
+  "pairs": [
+    {
+      "ids": [
+        339808,
+        339826
+      ],
+      "lifts": [
+        "892",
+        "922"
+      ],
+      "segments": [
+        {
+          "start": 1572041406,
+          "end": 1572044420,
+          "published": true,
+          "clock": false,
+          "numeric": [
+            1
+          ],
+          "desk": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        339826,
+        339827
+      ],
+      "lifts": [
+        "922",
+        "876"
+      ],
+      "segments": [
+        {
+          "start": 1572041431,
+          "end": 1572044420,
+          "published": true,
+          "clock": false,
+          "numeric": [
+            0
+          ],
+          "desk": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        394231,
+        394237
+      ],
+      "lifts": [
+        "880",
+        "879"
+      ],
+      "segments": [
+        {
+          "start": 1624916137,
+          "end": 1624921107,
+          "published": true,
+          "clock": false,
+          "numeric": [
+            0,
+            1
+          ],
+          "desk": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        394237,
+        394238
+      ],
+      "lifts": [
+        "879",
+        "880"
+      ],
+      "segments": [
+        {
+          "start": 1624916161,
+          "end": 1624921110,
+          "published": true,
+          "clock": false,
+          "numeric": [
+            0,
+            1
+          ],
+          "desk": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        484450,
+        484451
+      ],
+      "lifts": [
+        "864",
+        "865"
+      ],
+      "segments": [
+        {
+          "start": 1675599118,
+          "end": 1675599352,
+          "published": true,
+          "clock": false,
+          "numeric": [
+            0,
+            1
+          ],
+          "desk": [
+            0,
+            1
+          ]
+        },
+        {
+          "start": 1675599352,
+          "end": 1675599380,
+          "published": true,
+          "clock": false,
+          "numeric": [
+            1
+          ],
+          "desk": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        511708,
+        511759
+      ],
+      "lifts": [
+        "914",
+        "923"
+      ],
+      "segments": [
+        {
+          "start": 1689977154,
+          "end": 1689977165,
+          "published": true,
+          "clock": false,
+          "numeric": [
+            1
+          ],
+          "desk": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        522249,
+        522250
+      ],
+      "lifts": [
+        "765",
+        "766"
+      ],
+      "segments": [
+        {
+          "start": 1694766600,
+          "end": 1694766617,
+          "published": false,
+          "clock": true,
+          "numeric": [
+            0,
+            1
+          ],
+          "desk": [
+            0,
+            1
+          ]
+        },
+        {
+          "start": 1694766617,
+          "end": 1694766677,
+          "published": true,
+          "clock": false,
+          "numeric": [
+            0,
+            1
+          ],
+          "desk": [
+            0,
+            1
+          ]
+        },
+        {
+          "start": 1694766677,
+          "end": 1694774005,
+          "published": true,
+          "clock": false,
+          "numeric": [
+            0,
+            1
+          ],
+          "desk": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        522251,
+        522252
+      ],
+      "lifts": [
+        "767",
+        "768"
+      ],
+      "segments": [
+        {
+          "start": 1694766600,
+          "end": 1694766617,
+          "published": false,
+          "clock": true,
+          "numeric": [
+            0,
+            1
+          ],
+          "desk": [
+            0,
+            1
+          ]
+        },
+        {
+          "start": 1694766617,
+          "end": 1694766676,
+          "published": true,
+          "clock": false,
+          "numeric": [
+            0,
+            1
+          ],
+          "desk": [
+            0,
+            1
+          ]
+        },
+        {
+          "start": 1694766676,
+          "end": 1694766677,
+          "published": true,
+          "clock": false,
+          "numeric": [
+            0,
+            1
+          ],
+          "desk": [
+            0,
+            1
+          ]
+        },
+        {
+          "start": 1694766677,
+          "end": 1694774005,
+          "published": true,
+          "clock": false,
+          "numeric": [
+            0,
+            1
+          ],
+          "desk": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        522254,
+        522255
+      ],
+      "lifts": [
+        "770",
+        "772"
+      ],
+      "segments": [
+        {
+          "start": 1694766600,
+          "end": 1694766617,
+          "published": false,
+          "clock": true,
+          "numeric": [
+            0,
+            1
+          ],
+          "desk": [
+            0,
+            1
+          ]
+        },
+        {
+          "start": 1694766617,
+          "end": 1694766677,
+          "published": true,
+          "clock": false,
+          "numeric": [
+            0,
+            1
+          ],
+          "desk": [
+            0,
+            1
+          ]
+        },
+        {
+          "start": 1694766677,
+          "end": 1694774005,
+          "published": true,
+          "clock": false,
+          "numeric": [
+            0,
+            1
+          ],
+          "desk": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        531043,
+        531044
+      ],
+      "lifts": [
+        "983",
+        "987"
+      ],
+      "segments": [
+        {
+          "start": 1697853153,
+          "end": 1697853523,
+          "published": true,
+          "clock": false,
+          "numeric": [
+            0,
+            1
+          ],
+          "desk": [
+            0,
+            1
+          ]
+        },
+        {
+          "start": 1697853523,
+          "end": 1697853537,
+          "published": true,
+          "clock": false,
+          "numeric": [
+            1
+          ],
+          "desk": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        550405,
+        554219
+      ],
+      "lifts": [
+        "908",
+        "903"
+      ],
+      "segments": [
+        {
+          "start": 1708043064,
+          "end": 1708043080,
+          "published": true,
+          "clock": false,
+          "numeric": [
+            0
+          ],
+          "desk": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        641743,
+        641744
+      ],
+      "lifts": [
+        "805",
+        "736"
+      ],
+      "segments": [
+        {
+          "start": 1746445620,
+          "end": 1746446306,
+          "published": false,
+          "clock": true,
+          "numeric": [
+            0,
+            1
+          ],
+          "desk": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        655502,
+        655503
+      ],
+      "lifts": [
+        "887",
+        "886"
+      ],
+      "segments": [
+        {
+          "start": 1752586915,
+          "end": 1752594123,
+          "published": true,
+          "clock": false,
+          "numeric": [
+            0,
+            1
+          ],
+          "desk": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        665121,
+        672214
+      ],
+      "lifts": [
+        "876",
+        "891"
+      ],
+      "segments": [
+        {
+          "start": 1760521574,
+          "end": 1760528964,
+          "published": true,
+          "clock": false,
+          "numeric": [
+            0
+          ],
+          "desk": [
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        690861,
+        690862
+      ],
+      "lifts": [
+        "701",
+        "703"
+      ],
+      "segments": [
+        {
+          "start": 1769251388,
+          "end": 1769258603,
+          "published": true,
+          "clock": false,
+          "numeric": [
+            0,
+            1
+          ],
+          "desk": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        695483,
+        695484
+      ],
+      "lifts": [
+        "965",
+        "966"
+      ],
+      "segments": [
+        {
+          "start": 1770372138,
+          "end": 1770379344,
+          "published": true,
+          "clock": false,
+          "numeric": [
+            0,
+            1
+          ],
+          "desk": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        699758,
+        699759
+      ],
+      "lifts": [
+        "701",
+        "703"
+      ],
+      "segments": [
+        {
+          "start": 1771935541,
+          "end": 1771942824,
+          "published": true,
+          "clock": false,
+          "numeric": [
+            0,
+            1
+          ],
+          "desk": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        700846,
+        700847
+      ],
+      "lifts": [
+        "716",
+        "719"
+      ],
+      "segments": [
+        {
+          "start": 1772299586,
+          "end": 1772306780,
+          "published": true,
+          "clock": false,
+          "numeric": [
+            0,
+            1
+          ],
+          "desk": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "ids": [
+        702889,
+        702890
+      ],
+      "lifts": [
+        "806",
+        "807"
+      ],
+      "segments": [
+        {
+          "start": 1773750926,
+          "end": 1773758134,
+          "published": true,
+          "clock": false,
+          "numeric": [
+            0,
+            1
+          ],
+          "desk": [
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "example": {
+    "station": "Quincy Adams",
+    "ids": [
+      641743,
+      641744
+    ],
+    "points": [
+      {
+        "at": 1746445607,
+        "states": {
+          "805": "active",
+          "736": "scheduled"
+        },
+        "next_review": {
+          "at": 1746445620,
+          "start": [
+            "736"
+          ],
+          "end": []
+        },
+        "directions": []
+      },
+      {
+        "at": 1746445620,
+        "states": {
+          "805": "active",
+          "736": "active"
+        },
+        "next_review": {
+          "at": 1746452842,
+          "start": [],
+          "end": [
+            "736",
+            "805"
+          ]
+        },
+        "directions": [
+          [
+            "736",
+            "805"
+          ],
+          [
+            "805",
+            "736"
+          ]
+        ]
+      },
+      {
+        "at": 1746446306,
+        "states": {},
+        "next_review": null,
+        "directions": []
+      }
+    ]
+  },
+  "summary": {
+    "all": {
+      "windows": 19,
+      "fixed": {
+        "5": {
+          "seen": 17,
+          "missed": 2,
+          "median_seconds": 182,
+          "max_seconds": 294,
+          "min_seen": 17,
+          "max_seen": 18
+        },
+        "15": {
+          "seen": 15,
+          "missed": 4,
+          "median_seconds": 269,
+          "max_seconds": 826,
+          "min_seen": 15,
+          "max_seen": 17
+        },
+        "30": {
+          "seen": 14,
+          "missed": 5,
+          "median_seconds": 1048.5,
+          "max_seconds": 1662,
+          "min_seen": 14,
+          "max_seen": 16
+        },
+        "60": {
+          "seen": 14,
+          "missed": 5,
+          "median_seconds": 1800.0,
+          "max_seconds": 3462,
+          "min_seen": 12,
+          "max_seen": 16
+        }
+      },
+      "publication": {
+        "seen": 18,
+        "missed": 1,
+        "median_seconds": 0.0,
+        "max_seconds": 17
+      },
+      "triggered": {
+        "0": {
+          "seen": 19,
+          "missed": 0,
+          "median_seconds": 0,
+          "max_seconds": 0
+        },
+        "1": {
+          "seen": 17,
+          "missed": 2,
+          "median_seconds": 60,
+          "max_seconds": 60
+        },
+        "5": {
+          "seen": 16,
+          "missed": 3,
+          "median_seconds": 300.0,
+          "max_seconds": 300
+        },
+        "15": {
+          "seen": 14,
+          "missed": 5,
+          "median_seconds": 900.0,
+          "max_seconds": 900
+        }
+      }
+    },
+    "reciprocal_at_start": {
+      "windows": 14,
+      "fixed": {
+        "5": {
+          "seen": 14,
+          "missed": 0,
+          "median_seconds": 171.0,
+          "max_seconds": 274,
+          "min_seen": 13,
+          "max_seen": 14
+        },
+        "15": {
+          "seen": 12,
+          "missed": 2,
+          "median_seconds": 199.5,
+          "max_seconds": 762,
+          "min_seen": 11,
+          "max_seen": 14
+        },
+        "30": {
+          "seen": 11,
+          "missed": 3,
+          "median_seconds": 1012,
+          "max_seconds": 1662,
+          "min_seen": 11,
+          "max_seen": 13
+        },
+        "60": {
+          "seen": 11,
+          "missed": 3,
+          "median_seconds": 1800,
+          "max_seconds": 3462,
+          "min_seen": 11,
+          "max_seen": 13
+        }
+      },
+      "publication": {
+        "seen": 13,
+        "missed": 1,
+        "median_seconds": 0,
+        "max_seconds": 17
+      },
+      "triggered": {
+        "0": {
+          "seen": 14,
+          "missed": 0,
+          "median_seconds": 0.0,
+          "max_seconds": 0
+        },
+        "1": {
+          "seen": 14,
+          "missed": 0,
+          "median_seconds": 60.0,
+          "max_seconds": 60
+        },
+        "5": {
+          "seen": 13,
+          "missed": 1,
+          "median_seconds": 300,
+          "max_seconds": 300
+        },
+        "15": {
+          "seen": 11,
+          "missed": 3,
+          "median_seconds": 900,
+          "max_seconds": 900
+        }
+      }
+    },
+    "distinct_lift_pairs": 17,
+    "segment_count": 28,
+    "disagreements": 0
+  }
+}
