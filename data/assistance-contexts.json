@@ -1,0 +1,361 @@
+[
+  {
+    "id": "gracht",
+    "agency": "Ruhrbahn",
+    "station": "Gracht",
+    "url": "https://www.ruhrbahn.de/essen/fahrplan/haltestellen/haltestelle/gracht",
+    "section": "new",
+    "family": "gracht",
+    "expected": [],
+    "affected": [
+      "2"
+    ],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "operator-outage",
+    "src": "direct",
+    "sha256": "172b037cc05f38aed29c3a297d2d6d483151e3ed15afd13c0438b40e7bbb02a3",
+    "normalized": "81fefe1e78d83ba181828188782273075c2c9798f81a626f74b605229e5da554",
+    "review": []
+  },
+  {
+    "id": "barmbek",
+    "agency": "S-Bahn Hamburg",
+    "station": "Barmbek",
+    "url": "https://www.s-bahn-hamburg.de/",
+    "section": "related",
+    "family": "barmbek",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "indexed-outage",
+    "src": "indexed",
+    "sha256": "e3d2d346edb3d54f8a1271665a92144643ccac4592ebe2a98915ec83602cc38a",
+    "normalized": "a18630628d0b66deb197296bcd688d115663a2b65eafd2563ab4fcc19bd79a38",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "mames",
+    "agency": "Metro Bilbao",
+    "station": "San Mamés",
+    "url": "https://www.metrobilbao.eus/es/noticias/oficinas-de-atencin-a-clientes-horario-entre-el-23-de-diciembre-y-el-8-de-enero",
+    "section": "indexed-outage",
+    "family": "mames",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "indexed-outage",
+    "src": "indexed",
+    "sha256": "975c4e9ed6b6e1baf3cb24f4655083da2eb388e485e514df1cf60f307d2dd32c",
+    "normalized": "e123e92eba2e7189efc7e8484e73118ff3f3285948c7f56d4d79e64c2575d667",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "tram",
+    "agency": "Nottingham Express Transit",
+    "station": "Nottingham Station",
+    "url": "https://support.thetram.net/support/solutions/articles/15000060042-are-all-tram-platforms-accessible-with-low-level-boarding-",
+    "section": "station-guide",
+    "family": "tram",
+    "expected": [],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [
+      "Nottingham Railway Station building"
+    ],
+    "staff": [],
+    "goods": [],
+    "group": "station-guide",
+    "src": "direct",
+    "sha256": "a3e6c0f9eaa2fe963d59e80670e65d8529da3c4b7a5a0541bfa6936ecce29a08",
+    "normalized": "5b1d23bfd9d8e411ed27a48e8829494e10a05b53cb70647b80a598da75368ea8",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "loading",
+    "agency": "MyDome Osaka",
+    "station": "South side",
+    "url": "https://www.mydome.jp/assets/download/reservation.pdf#page=4",
+    "section": "freight",
+    "family": "loading",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [
+      "4"
+    ],
+    "group": "freight",
+    "src": "direct",
+    "sha256": "337019906b397106c0695180125bd5fb813e8f240c02a745f75bd9141b2c4c24",
+    "normalized": "2d3035a3ed3cfa67651899b7b981414681d347ef75ad6b15804b576ab27615d1",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "bags",
+    "agency": "WINC Aichi",
+    "station": "Delivery of baggage",
+    "url": "https://www.winc-aichi.jp/common/pdf/tenimotsuazukari.pdf#page=2",
+    "section": "freight",
+    "family": "bags",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [
+      "10",
+      "9"
+    ],
+    "group": "freight",
+    "src": "direct",
+    "sha256": "9b52abaaf200d77fbfdf5613b84968461e62673b2014634db796d5af9a1aaaca",
+    "normalized": "d9bd5fbf2966cf6c66db9cdfd2b1da00e7072813adf8bda7cc30b7914f0b8f92",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "roppongi",
+    "agency": "Nikola Dental Clinic",
+    "station": "Roppongi",
+    "url": "https://www.nikoladc.com/access.html",
+    "section": "visitor-guide",
+    "family": "roppongi",
+    "expected": [
+      "1"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "67acea93184ec68819659a9f6f07bff991b6a6f990a309e1aa3c27118a139760",
+    "normalized": "7937a5c1fd39e804c21834258558896470cbc92275186111a91c3c28b9d42c5b",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "qingdao",
+    "agency": "West Coast Museum",
+    "station": "Underground parking",
+    "url": "https://www.xhamuseum.cn/visit.html",
+    "section": "visitor-guide",
+    "family": "qingdao",
+    "expected": [
+      "22"
+    ],
+    "affected": [],
+    "condition": true,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "74cc67fe941ec1be25a2e31408b0d785565d9a2b9c750460857b134dad5ff8d0",
+    "normalized": "5ca1e5beb7d0b1653c91715705da588926fa6b0065cca5d148adb9ca75be5c99",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "gangnam",
+    "agency": "Lee Dong Geol Eye Clinic",
+    "station": "First floor corridor",
+    "url": "https://ldgeye.co.kr/pg/location.php",
+    "section": "visitor-guide",
+    "family": "gangnam",
+    "expected": [
+      "3"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "indexed",
+    "sha256": "979dc50c2bdbf93a55d9ca8cf14f3d03c40563cbf02307e59ffdd241ff9b1d45",
+    "normalized": "691cb7bc81a620a8222a319104a331304e9bff6f9309edd161baeaeb63bd085f",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "rose",
+    "agency": "Pulmuone",
+    "station": "Rosedale building",
+    "url": "https://www.pulmuone.co.kr/pulmuone/data/39th_Shareholder_meeting_announcement_20230315.pdf#page=3",
+    "section": "visitor-guide",
+    "family": "rose",
+    "expected": [
+      "7",
+      "8",
+      "9"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "indexed",
+    "sha256": "cc3f78ba7739eb52d7d304f4a2d79b7f280beea0f127aa23728fe0c140c23d95",
+    "normalized": "960c7aaff1a47c7197ff4771b9d9731aee374dbbb60f447a18284b19fc391ec2",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "research",
+    "agency": "Kaohsiung Medical University",
+    "station": "12th floor",
+    "url": "https://bigdata.kmu.edu.tw/index.php/zh-tw/%E5%9C%B0%E7%90%86%E4%BD%8D%E7%BD%AE",
+    "section": "visitor-guide",
+    "family": "research",
+    "expected": [
+      "E04",
+      "E05"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "indexed",
+    "sha256": "79465bbeb696cb7c3e082f934cdd64bd91e2c486b7e9d317efe603c0779bdacf",
+    "normalized": "ce0efe09e2e8b15001adf6c26447153decfa5880b70403ddc2d922df84cd8f14",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "taiwan-range",
+    "agency": "Taiwan Food and Drug Administration",
+    "station": "14th floor",
+    "url": "https://www.fda.gov.tw/tc/includes/GetFile.ashx?id=f638440499689804704&type=4#page=3",
+    "section": "range",
+    "family": "taiwan-range",
+    "expected": [],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "range",
+    "src": "direct",
+    "sha256": "9dd5ed9b9a40ea392616ae3a5a1bb30820b9e52b0873824845e11577e2736871",
+    "normalized": "44f05ef8bbcbf2b2800e52679fed357097028ef4b47f0c79b6892cbbe39c171a",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "arena",
+    "agency": "The Stadiums Guide",
+    "station": "Miami arena",
+    "url": "https://www.thestadiumsguide.com/usa/florida/ftx-arena-home-of-the-miami-heat/",
+    "section": "visitor-guide",
+    "family": "arena",
+    "expected": [
+      "1",
+      "2"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "direct",
+    "sha256": "83a199686c23f6333b69a13dfa603801f716661786b6f3f1cad5d734bd909c24",
+    "normalized": "c5d405041cf4163e43f234e8f6e71ddaebc551de0ebd3ee09959efd6e9bb0a60",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "rooftop",
+    "agency": "Club Equity",
+    "station": "Joyce on Pentagon Row",
+    "url": "https://club-equity.com/1401-joyce-on-pentagon-row/",
+    "section": "visitor-guide",
+    "family": "rooftop",
+    "expected": [
+      "1",
+      "2"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "visitor-guide",
+    "src": "indexed",
+    "sha256": "b8c35de6eb33ae8fbf649981fb1db9f265770e1db5bfa17555ce9d0d1347c2e7",
+    "normalized": "b88d8cb4c21d0e20f916616867b4f0063d831408b50fd51457895ed9490ea11b",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "christus",
+    "agency": "ÜSTRA",
+    "station": "Christuskirche",
+    "url": "https://aufzuege.uestra.de/ApplianceStatus?mode=3&station=451",
+    "section": "prior",
+    "family": "christus",
+    "expected": [
+      "CR 79"
+    ],
+    "affected": [],
+    "condition": false,
+    "available": [],
+    "locations": [],
+    "staff": [],
+    "goods": [],
+    "group": "operator-outage",
+    "src": "indexed",
+    "sha256": "1f78349a240e88a67da527c40a448abfcb71fa2b7f4a7240fc207ccc74750b14",
+    "normalized": "ed86b54cfba3f15c0ed079b88cab6e2572beff1aa60ad06f62c19791b309a5d9",
+    "review": [
+      "prior operator or possible affiliate",
+      "prior host"
+    ]
+  }
+]
