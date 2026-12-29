@@ -1,0 +1,1416 @@
+{
+  "reading": {
+    "before": [
+      {
+        "id": "sd-dec",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "descriptions": [
+          [
+            138,
+            171
+          ]
+        ]
+      },
+      {
+        "id": "yu-ts",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "descriptions": [
+          [
+            91,
+            118
+          ]
+        ]
+      }
+    ],
+    "current": [
+      {
+        "id": "sd-dec",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "descriptions": [
+          [
+            138,
+            171
+          ]
+        ]
+      },
+      {
+        "id": "yu-ts",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "descriptions": [
+          [
+            91,
+            118
+          ]
+        ]
+      }
+    ]
+  },
+  "challenge": {
+    "garage": {
+      "lost": [],
+      "before": {
+        "counts": {
+          "n": 26,
+          "correct": 26,
+          "extra": 0,
+          "missed": 0,
+          "warnings": 0,
+          "unflagged": 26,
+          "extra_affected": 0
+        },
+        "errors": {
+          "unflagged": [
+            [
+              "garage-A",
+              [
+                "001"
+              ]
+            ],
+            [
+              "garage-B",
+              [
+                "002"
+              ]
+            ],
+            [
+              "garage-C",
+              [
+                "003"
+              ]
+            ],
+            [
+              "garage-D",
+              [
+                "004"
+              ]
+            ],
+            [
+              "garage-E",
+              [
+                "005"
+              ]
+            ],
+            [
+              "garage-F",
+              [
+                "006"
+              ]
+            ],
+            [
+              "garage-G",
+              [
+                "007"
+              ]
+            ],
+            [
+              "garage-H",
+              [
+                "008"
+              ]
+            ],
+            [
+              "garage-I",
+              [
+                "009"
+              ]
+            ],
+            [
+              "garage-J",
+              [
+                "010"
+              ]
+            ],
+            [
+              "garage-K",
+              [
+                "011"
+              ]
+            ],
+            [
+              "garage-L",
+              [
+                "012"
+              ]
+            ],
+            [
+              "garage-M",
+              [
+                "013"
+              ]
+            ],
+            [
+              "garage-N",
+              [
+                "014"
+              ]
+            ],
+            [
+              "garage-O",
+              [
+                "015"
+              ]
+            ],
+            [
+              "garage-P",
+              [
+                "016"
+              ]
+            ],
+            [
+              "garage-Q",
+              [
+                "017"
+              ]
+            ],
+            [
+              "garage-R",
+              [
+                "018"
+              ]
+            ],
+            [
+              "garage-S",
+              [
+                "019"
+              ]
+            ],
+            [
+              "garage-T",
+              [
+                "020"
+              ]
+            ],
+            [
+              "garage-U",
+              [
+                "021"
+              ]
+            ],
+            [
+              "garage-V",
+              [
+                "022"
+              ]
+            ],
+            [
+              "garage-W",
+              [
+                "023"
+              ]
+            ],
+            [
+              "garage-X",
+              [
+                "024"
+              ]
+            ],
+            [
+              "garage-Y",
+              [
+                "025"
+              ]
+            ],
+            [
+              "garage-Z",
+              [
+                "026"
+              ]
+            ]
+          ]
+        }
+      },
+      "current": {
+        "counts": {
+          "n": 26,
+          "correct": 26,
+          "extra": 0,
+          "missed": 0,
+          "warnings": 26,
+          "unflagged": 0,
+          "extra_affected": 0
+        },
+        "errors": {}
+      }
+    },
+    "reverse": {
+      "lost": [],
+      "before": {
+        "counts": {
+          "n": 26,
+          "correct": 26,
+          "extra": 0,
+          "missed": 0,
+          "warnings": 0,
+          "unflagged": 26,
+          "extra_affected": 0
+        },
+        "errors": {
+          "unflagged": [
+            [
+              "reverse-A",
+              [
+                "101"
+              ]
+            ],
+            [
+              "reverse-B",
+              [
+                "108"
+              ]
+            ],
+            [
+              "reverse-C",
+              [
+                "115"
+              ]
+            ],
+            [
+              "reverse-D",
+              [
+                "122"
+              ]
+            ],
+            [
+              "reverse-E",
+              [
+                "129"
+              ]
+            ],
+            [
+              "reverse-F",
+              [
+                "136"
+              ]
+            ],
+            [
+              "reverse-G",
+              [
+                "143"
+              ]
+            ],
+            [
+              "reverse-H",
+              [
+                "150"
+              ]
+            ],
+            [
+              "reverse-I",
+              [
+                "157"
+              ]
+            ],
+            [
+              "reverse-J",
+              [
+                "164"
+              ]
+            ],
+            [
+              "reverse-K",
+              [
+                "171"
+              ]
+            ],
+            [
+              "reverse-L",
+              [
+                "178"
+              ]
+            ],
+            [
+              "reverse-M",
+              [
+                "185"
+              ]
+            ],
+            [
+              "reverse-N",
+              [
+                "192"
+              ]
+            ],
+            [
+              "reverse-O",
+              [
+                "199"
+              ]
+            ],
+            [
+              "reverse-P",
+              [
+                "206"
+              ]
+            ],
+            [
+              "reverse-Q",
+              [
+                "213"
+              ]
+            ],
+            [
+              "reverse-R",
+              [
+                "220"
+              ]
+            ],
+            [
+              "reverse-S",
+              [
+                "227"
+              ]
+            ],
+            [
+              "reverse-T",
+              [
+                "234"
+              ]
+            ],
+            [
+              "reverse-U",
+              [
+                "241"
+              ]
+            ],
+            [
+              "reverse-V",
+              [
+                "248"
+              ]
+            ],
+            [
+              "reverse-W",
+              [
+                "255"
+              ]
+            ],
+            [
+              "reverse-X",
+              [
+                "262"
+              ]
+            ],
+            [
+              "reverse-Y",
+              [
+                "269"
+              ]
+            ],
+            [
+              "reverse-Z",
+              [
+                "276"
+              ]
+            ]
+          ]
+        }
+      },
+      "current": {
+        "counts": {
+          "n": 26,
+          "correct": 26,
+          "extra": 0,
+          "missed": 0,
+          "warnings": 26,
+          "unflagged": 0,
+          "extra_affected": 0
+        },
+        "errors": {}
+      }
+    },
+    "letters": {
+      "lost": [],
+      "before": {
+        "counts": {
+          "n": 26,
+          "correct": 0,
+          "extra": 0,
+          "missed": 26,
+          "warnings": 0,
+          "unflagged": 26,
+          "extra_affected": 0
+        },
+        "errors": {
+          "missed": [
+            [
+              "letters-A",
+              [
+                "A"
+              ]
+            ],
+            [
+              "letters-B",
+              [
+                "B"
+              ]
+            ],
+            [
+              "letters-C",
+              [
+                "C"
+              ]
+            ],
+            [
+              "letters-D",
+              [
+                "D"
+              ]
+            ],
+            [
+              "letters-E",
+              [
+                "E"
+              ]
+            ],
+            [
+              "letters-F",
+              [
+                "F"
+              ]
+            ],
+            [
+              "letters-G",
+              [
+                "G"
+              ]
+            ],
+            [
+              "letters-H",
+              [
+                "H"
+              ]
+            ],
+            [
+              "letters-I",
+              [
+                "I"
+              ]
+            ],
+            [
+              "letters-J",
+              [
+                "J"
+              ]
+            ],
+            [
+              "letters-K",
+              [
+                "K"
+              ]
+            ],
+            [
+              "letters-L",
+              [
+                "L"
+              ]
+            ],
+            [
+              "letters-M",
+              [
+                "M"
+              ]
+            ],
+            [
+              "letters-N",
+              [
+                "N"
+              ]
+            ],
+            [
+              "letters-O",
+              [
+                "O"
+              ]
+            ],
+            [
+              "letters-P",
+              [
+                "P"
+              ]
+            ],
+            [
+              "letters-Q",
+              [
+                "Q"
+              ]
+            ],
+            [
+              "letters-R",
+              [
+                "R"
+              ]
+            ],
+            [
+              "letters-S",
+              [
+                "S"
+              ]
+            ],
+            [
+              "letters-T",
+              [
+                "T"
+              ]
+            ],
+            [
+              "letters-U",
+              [
+                "U"
+              ]
+            ],
+            [
+              "letters-V",
+              [
+                "V"
+              ]
+            ],
+            [
+              "letters-W",
+              [
+                "W"
+              ]
+            ],
+            [
+              "letters-X",
+              [
+                "X"
+              ]
+            ],
+            [
+              "letters-Y",
+              [
+                "Y"
+              ]
+            ],
+            [
+              "letters-Z",
+              [
+                "Z"
+              ]
+            ]
+          ],
+          "unflagged": [
+            [
+              "letters-A",
+              [
+                "J"
+              ]
+            ],
+            [
+              "letters-B",
+              [
+                "K"
+              ]
+            ],
+            [
+              "letters-C",
+              [
+                "L"
+              ]
+            ],
+            [
+              "letters-D",
+              [
+                "M"
+              ]
+            ],
+            [
+              "letters-E",
+              [
+                "N"
+              ]
+            ],
+            [
+              "letters-F",
+              [
+                "O"
+              ]
+            ],
+            [
+              "letters-G",
+              [
+                "P"
+              ]
+            ],
+            [
+              "letters-H",
+              [
+                "Q"
+              ]
+            ],
+            [
+              "letters-I",
+              [
+                "R"
+              ]
+            ],
+            [
+              "letters-J",
+              [
+                "S"
+              ]
+            ],
+            [
+              "letters-K",
+              [
+                "T"
+              ]
+            ],
+            [
+              "letters-L",
+              [
+                "U"
+              ]
+            ],
+            [
+              "letters-M",
+              [
+                "V"
+              ]
+            ],
+            [
+              "letters-N",
+              [
+                "W"
+              ]
+            ],
+            [
+              "letters-O",
+              [
+                "X"
+              ]
+            ],
+            [
+              "letters-P",
+              [
+                "Y"
+              ]
+            ],
+            [
+              "letters-Q",
+              [
+                "Z"
+              ]
+            ],
+            [
+              "letters-R",
+              [
+                "A"
+              ]
+            ],
+            [
+              "letters-S",
+              [
+                "B"
+              ]
+            ],
+            [
+              "letters-T",
+              [
+                "C"
+              ]
+            ],
+            [
+              "letters-U",
+              [
+                "D"
+              ]
+            ],
+            [
+              "letters-V",
+              [
+                "E"
+              ]
+            ],
+            [
+              "letters-W",
+              [
+                "F"
+              ]
+            ],
+            [
+              "letters-X",
+              [
+                "G"
+              ]
+            ],
+            [
+              "letters-Y",
+              [
+                "H"
+              ]
+            ],
+            [
+              "letters-Z",
+              [
+                "I"
+              ]
+            ]
+          ]
+        }
+      },
+      "current": {
+        "counts": {
+          "n": 26,
+          "correct": 26,
+          "extra": 0,
+          "missed": 0,
+          "warnings": 26,
+          "unflagged": 0,
+          "extra_affected": 0
+        },
+        "errors": {}
+      }
+    },
+    "caption": {
+      "lost": [],
+      "before": {
+        "counts": {
+          "n": 26,
+          "correct": 0,
+          "extra": 0,
+          "missed": 26,
+          "warnings": 0,
+          "unflagged": 0,
+          "extra_affected": 0
+        },
+        "errors": {
+          "missed": [
+            [
+              "caption-A",
+              [
+                "A"
+              ]
+            ],
+            [
+              "caption-B",
+              [
+                "B"
+              ]
+            ],
+            [
+              "caption-C",
+              [
+                "C"
+              ]
+            ],
+            [
+              "caption-D",
+              [
+                "D"
+              ]
+            ],
+            [
+              "caption-E",
+              [
+                "E"
+              ]
+            ],
+            [
+              "caption-F",
+              [
+                "F"
+              ]
+            ],
+            [
+              "caption-G",
+              [
+                "G"
+              ]
+            ],
+            [
+              "caption-H",
+              [
+                "H"
+              ]
+            ],
+            [
+              "caption-I",
+              [
+                "I"
+              ]
+            ],
+            [
+              "caption-J",
+              [
+                "J"
+              ]
+            ],
+            [
+              "caption-K",
+              [
+                "K"
+              ]
+            ],
+            [
+              "caption-L",
+              [
+                "L"
+              ]
+            ],
+            [
+              "caption-M",
+              [
+                "M"
+              ]
+            ],
+            [
+              "caption-N",
+              [
+                "N"
+              ]
+            ],
+            [
+              "caption-O",
+              [
+                "O"
+              ]
+            ],
+            [
+              "caption-P",
+              [
+                "P"
+              ]
+            ],
+            [
+              "caption-Q",
+              [
+                "Q"
+              ]
+            ],
+            [
+              "caption-R",
+              [
+                "R"
+              ]
+            ],
+            [
+              "caption-S",
+              [
+                "S"
+              ]
+            ],
+            [
+              "caption-T",
+              [
+                "T"
+              ]
+            ],
+            [
+              "caption-U",
+              [
+                "U"
+              ]
+            ],
+            [
+              "caption-V",
+              [
+                "V"
+              ]
+            ],
+            [
+              "caption-W",
+              [
+                "W"
+              ]
+            ],
+            [
+              "caption-X",
+              [
+                "X"
+              ]
+            ],
+            [
+              "caption-Y",
+              [
+                "Y"
+              ]
+            ],
+            [
+              "caption-Z",
+              [
+                "Z"
+              ]
+            ]
+          ]
+        }
+      },
+      "current": {
+        "counts": {
+          "n": 26,
+          "correct": 26,
+          "extra": 0,
+          "missed": 0,
+          "warnings": 0,
+          "unflagged": 0,
+          "extra_affected": 0
+        },
+        "errors": {}
+      }
+    },
+    "two directions": {
+      "lost": [],
+      "before": {
+        "counts": {
+          "n": 26,
+          "correct": 0,
+          "extra": 0,
+          "missed": 52,
+          "warnings": 0,
+          "unflagged": 0,
+          "extra_affected": 0
+        },
+        "errors": {
+          "missed": [
+            [
+              "two directions-A",
+              [
+                "A",
+                "J"
+              ]
+            ],
+            [
+              "two directions-B",
+              [
+                "B",
+                "K"
+              ]
+            ],
+            [
+              "two directions-C",
+              [
+                "C",
+                "L"
+              ]
+            ],
+            [
+              "two directions-D",
+              [
+                "D",
+                "M"
+              ]
+            ],
+            [
+              "two directions-E",
+              [
+                "E",
+                "N"
+              ]
+            ],
+            [
+              "two directions-F",
+              [
+                "F",
+                "O"
+              ]
+            ],
+            [
+              "two directions-G",
+              [
+                "G",
+                "P"
+              ]
+            ],
+            [
+              "two directions-H",
+              [
+                "H",
+                "Q"
+              ]
+            ],
+            [
+              "two directions-I",
+              [
+                "I",
+                "R"
+              ]
+            ],
+            [
+              "two directions-J",
+              [
+                "J",
+                "S"
+              ]
+            ],
+            [
+              "two directions-K",
+              [
+                "K",
+                "T"
+              ]
+            ],
+            [
+              "two directions-L",
+              [
+                "L",
+                "U"
+              ]
+            ],
+            [
+              "two directions-M",
+              [
+                "M",
+                "V"
+              ]
+            ],
+            [
+              "two directions-N",
+              [
+                "N",
+                "W"
+              ]
+            ],
+            [
+              "two directions-O",
+              [
+                "O",
+                "X"
+              ]
+            ],
+            [
+              "two directions-P",
+              [
+                "P",
+                "Y"
+              ]
+            ],
+            [
+              "two directions-Q",
+              [
+                "Q",
+                "Z"
+              ]
+            ],
+            [
+              "two directions-R",
+              [
+                "A",
+                "R"
+              ]
+            ],
+            [
+              "two directions-S",
+              [
+                "B",
+                "S"
+              ]
+            ],
+            [
+              "two directions-T",
+              [
+                "C",
+                "T"
+              ]
+            ],
+            [
+              "two directions-U",
+              [
+                "D",
+                "U"
+              ]
+            ],
+            [
+              "two directions-V",
+              [
+                "E",
+                "V"
+              ]
+            ],
+            [
+              "two directions-W",
+              [
+                "F",
+                "W"
+              ]
+            ],
+            [
+              "two directions-X",
+              [
+                "G",
+                "X"
+              ]
+            ],
+            [
+              "two directions-Y",
+              [
+                "H",
+                "Y"
+              ]
+            ],
+            [
+              "two directions-Z",
+              [
+                "I",
+                "Z"
+              ]
+            ]
+          ]
+        }
+      },
+      "current": {
+        "counts": {
+          "n": 26,
+          "correct": 52,
+          "extra": 0,
+          "missed": 0,
+          "warnings": 0,
+          "unflagged": 0,
+          "extra_affected": 0
+        },
+        "errors": {}
+      }
+    },
+    "exit": {
+      "lost": [],
+      "before": {
+        "counts": {
+          "n": 26,
+          "correct": 0,
+          "extra": 26,
+          "missed": 0,
+          "warnings": 0,
+          "unflagged": 0,
+          "extra_affected": 0
+        },
+        "errors": {
+          "extra": [
+            [
+              "exit-A",
+              [
+                "A"
+              ]
+            ],
+            [
+              "exit-B",
+              [
+                "B"
+              ]
+            ],
+            [
+              "exit-C",
+              [
+                "C"
+              ]
+            ],
+            [
+              "exit-D",
+              [
+                "D"
+              ]
+            ],
+            [
+              "exit-E",
+              [
+                "E"
+              ]
+            ],
+            [
+              "exit-F",
+              [
+                "F"
+              ]
+            ],
+            [
+              "exit-G",
+              [
+                "G"
+              ]
+            ],
+            [
+              "exit-H",
+              [
+                "H"
+              ]
+            ],
+            [
+              "exit-I",
+              [
+                "I"
+              ]
+            ],
+            [
+              "exit-J",
+              [
+                "J"
+              ]
+            ],
+            [
+              "exit-K",
+              [
+                "K"
+              ]
+            ],
+            [
+              "exit-L",
+              [
+                "L"
+              ]
+            ],
+            [
+              "exit-M",
+              [
+                "M"
+              ]
+            ],
+            [
+              "exit-N",
+              [
+                "N"
+              ]
+            ],
+            [
+              "exit-O",
+              [
+                "O"
+              ]
+            ],
+            [
+              "exit-P",
+              [
+                "P"
+              ]
+            ],
+            [
+              "exit-Q",
+              [
+                "Q"
+              ]
+            ],
+            [
+              "exit-R",
+              [
+                "R"
+              ]
+            ],
+            [
+              "exit-S",
+              [
+                "S"
+              ]
+            ],
+            [
+              "exit-T",
+              [
+                "T"
+              ]
+            ],
+            [
+              "exit-U",
+              [
+                "U"
+              ]
+            ],
+            [
+              "exit-V",
+              [
+                "V"
+              ]
+            ],
+            [
+              "exit-W",
+              [
+                "W"
+              ]
+            ],
+            [
+              "exit-X",
+              [
+                "X"
+              ]
+            ],
+            [
+              "exit-Y",
+              [
+                "Y"
+              ]
+            ],
+            [
+              "exit-Z",
+              [
+                "Z"
+              ]
+            ]
+          ]
+        }
+      },
+      "current": {
+        "counts": {
+          "n": 26,
+          "correct": 0,
+          "extra": 0,
+          "missed": 0,
+          "warnings": 0,
+          "unflagged": 0,
+          "extra_affected": 0
+        },
+        "errors": {}
+      }
+    },
+    "negative": {
+      "lost": [],
+      "before": {
+        "counts": {
+          "n": 26,
+          "correct": 0,
+          "extra": 0,
+          "missed": 0,
+          "warnings": 0,
+          "unflagged": 0,
+          "extra_affected": 0
+        },
+        "errors": {}
+      },
+      "current": {
+        "counts": {
+          "n": 26,
+          "correct": 0,
+          "extra": 0,
+          "missed": 0,
+          "warnings": 0,
+          "unflagged": 0,
+          "extra_affected": 0
+        },
+        "errors": {}
+      }
+    },
+    "corridor": {
+      "lost": [],
+      "before": {
+        "counts": {
+          "n": 26,
+          "correct": 0,
+          "extra": 0,
+          "missed": 0,
+          "warnings": 0,
+          "unflagged": 0,
+          "extra_affected": 0
+        },
+        "errors": {}
+      },
+      "current": {
+        "counts": {
+          "n": 26,
+          "correct": 0,
+          "extra": 0,
+          "missed": 0,
+          "warnings": 0,
+          "unflagged": 0,
+          "extra_affected": 0
+        },
+        "errors": {}
+      }
+    }
+  }
+}

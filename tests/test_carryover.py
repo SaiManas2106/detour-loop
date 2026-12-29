@@ -5,10 +5,34 @@ import tempfile
 import unittest
 
 from tools import carryover as trial
+from tools import entrance_check as entrances
 from tools import passage_check as passages
 
 
 class TransferEvidence(unittest.TestCase):
+    def test_gate_and_complete_coverage_of_station_labels(self):
+        labels = entrances.labels()
+        self.assertEqual(["sd-dec"], [r["id"] for r in labels if not r["review"]])
+        seen = trial.audit.read("assistance-entrances-results")["reading"]
+        self.assertEqual(set(seen), set(entrances.VERSIONS))
+        for results in seen.values():
+            obs = entrances.locations(labels, results)
+            self.assertEqual([True], obs["sd-dec"]["highlighted"])
+            self.assertEqual([False, True], obs["yu-ts"]["highlighted"])
+            self.assertFalse(any(v["extras"] or v["false_affected"] for v in obs.values()))
+
+    def test_rotation_inputs_are_balanced_and_keep_every_id(self):
+        cases = list(entrances.identity_cases.cases())
+        self.assertEqual(len({r["text"] for r in cases}), 208)
+        self.assertEqual(sorted(Counter(r["family"] for r in cases).values()), [26] * 8)
+        effects = trial.audit.read("assistance-entrances-results")["challenge"]
+        self.assertEqual(set(effects), {r["family"] for r in cases})
+        self.assertFalse(any(v["lost"] for v in effects.values()))
+        self.assertFalse(any(v["current"]["errors"] for v in effects.values()))
+        self.assertEqual(26, effects["exit"]["before"]["counts"]["extra"])
+        self.assertEqual(156, sum(len(r["expected"]) for r in cases))
+        self.assertEqual(78, sum(len(r["affected"]) for r in cases))
+
     def test_follow_up_never_enters_operator_estimate(self):
         rows = passages.labels(confirm=True)
         self.assertEqual(len(rows), 5)
