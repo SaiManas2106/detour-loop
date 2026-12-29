@@ -11,7 +11,7 @@ from tools import conditions_check as prior
 from tools.conditions_check import audit, reader, check, evaluate, subset, template, unseen
 
 NEW = "multilingual-field-20261229.json"
-VERSIONS = (("before", reader.predict_access_notes), ("current", reader.predict))
+VERSIONS = (("before", reader.predict_access_notes), ("current", reader.predict_multilingual))
 
 
 def previous(folder):
