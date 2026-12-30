@@ -3531,6 +3531,10 @@ function exitVerdict(c){
       c.contrary.length?['Check the restriction on '+name(c.contrary),'A warning, work notice or goods instruction calls the passenger recommendation into question.']:
       c.reversed_status.length?['Check '+name(c.reversed_status),'The draft lists a recommended lift as unavailable.']:
       c.audiences?['The draft changes who uses each lift','Check the lift assigned to each passenger group. The table shows the changed assignments.']:
+      c.offer_check==='unlisted'?['The notice does not offer this choice','Compare the draft with the listed alternatives before forwarding it.']:
+      c.offer_check==='listed'?['The draft names a listed option','Check the full list below. The operator still needs to confirm access and availability.']:
+      c.offer_check==='missing_place'?['The draft drops the location','Restore the distinguishing place so the editor can check which lift the notice means.']:
+      c.offer_check==='same_place'?['The draft keeps the location','The wording points to the same side. Confirm the full direction with the operator.']:
       moved&&loc.source.length&&loc.draft.length?['The draft moves the lift','Check where passengers enter the lift. A walking destination can be a different platform.']:
       moved?['Verify the lift location','One passage lacks a matching lift location. Check the original directions before adding or dropping a place.']:
       loc?.omitted.length?['Check the missing access condition','The lift location matches. The draft appears to drop a restriction on who can use it or when.']:
