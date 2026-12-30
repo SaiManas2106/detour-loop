@@ -20,12 +20,31 @@ class ShowcaseTest(unittest.TestCase):
         self.assertIn("connect-src 'none'", page)
         self.assertNotIn("data:video", page)
         for k in ("brief", "fullDesk", "walkStage", "backBrief", "tryBusan", "shiftNorway",
-                  "walkMetrics", "walkOutcomes", "fieldAudit"):
+                  "walkMetrics", "walkOutcomes", "fieldAudit", "walkDecision", "decisionAudit"):
             self.assertEqual(page.count('id="' + k + '"'), 1)
         self.assertNotRegex(page, r'(?:src|href)="/|pcsk_|DL1-|private-reviews/')
         audit = json.loads(page.split('id="fieldAudit">', 1)[1].split('</script>', 1)[0])
         self.assertEqual(len(audit["rows"]), 268)
         self.assertNotIn("field-2026", page)
+
+    def test_decision_cases_are_checked_against_source_text_and_ranks(self):
+        for field in ("copy", "rank", "station", "key", "reason", "pool"):
+            study = json.loads(self.replay.split('id="recording">', 1)[1].split('</script>', 1)[0])["research"]
+            example = next(x for x in study["wide"] if x["id"] == "glenR04")
+            if field == "copy":
+                example["docs"][1]["text"] += "Extra"
+            if field == "rank":
+                example["bm25"].reverse()
+            if field == "station":
+                example["station"] = "elsewhere"
+            if field == "key":
+                example["expected"] = []
+            if field == "reason":
+                example["reason"] = "Look elsewhere"
+            if field == "pool":
+                study["wide"].remove(example)
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                showcase.second_look.compare("follow", study)
 
     def test_outcome_charts_cannot_drift_from_the_replay(self):
         for case in ("cache", "queue", "strict", "station", "timing"):

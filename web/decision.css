@@ -1,0 +1,58 @@
+#walkDecision {max-width:980px;margin:0 auto}
+#walkDecision .choiceTop,#walkDecision .choiceHeading,#walkDecision .choiceFooter {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+#walkDecision label {display:flex;gap:10px;align-items:center;font-size:14px;color:#42596b;min-width:0}
+#walkDecision select {min-width:0;max-width:100%;min-height:44px;background:white;color:var(--ink);font:inherit;font-weight:600;border:1px solid #90a5b3;border-radius:8px;padding:8px}
+#walkDecision #decisionTitle {max-width:46ch;font-size:clamp(23px,2.7vw,34px);line-height:1.16;letter-spacing:-.03em;margin:12px 0}
+#walkDecision .choiceIntro {font-size:17px;color:#3b5365;margin:0 0 20px}
+#decisionLists {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+#walkDecision .choicePair {display:flex;flex-direction:column;border:1px solid #ccd9df;background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 5px 16px #132f4208}
+#walkDecision .choiceHeading {background:#102b40;padding:14px 21px;color:#fff}
+#walkDecision h2 {font-size:18px;line-height:1.3;letter-spacing:-.015em;margin:0;color:inherit}
+#walkDecision .choiceHeading span {font-size:14px;color:#d4e5ef}
+#walkDecision ol {list-style:none;padding:0 20px;margin:0;flex:1}
+#walkDecision ol li {display:flex;align-items:flex-start;gap:12px;padding:15px 0;font-size:16px;line-height:1.45}
+#walkDecision ol li+li {border-top:1px solid var(--line)}
+#walkDecision .rank {display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:#eef3f6;color:#415c71;font:600 13px var(--mono)}
+#walkDecision .newLine .rank {color:white;background:#075a9c}
+#walkDecision strong {display:block;font-size:13px;font-weight:700;margin-bottom:3px}
+#walkDecision .needed {color:#11615f}
+#walkDecision .other {color:#64717a}
+#walkDecision .choiceCount {padding:8px 20px;margin:0;background:#ebf3f5;font-weight:650;font-size:14px}
+#walkDecision .choiceActions {display:flex;align-items:stretch;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:20px}
+#walkDecision .choiceActions button {min-width:125px;border-radius:9px;border:1px solid #8aabbd;padding:12px 20px;text-align:center;justify-content:center;font-size:16px;font-weight:650}
+#walkDecision .choiceActions button:not(.walkPrimary) {background:#fff;color:#075a9c}
+#walkDecision .choiceActions button:not(.walkPrimary):hover {background:#edf5fc}
+#walkDecision .choicePrivacy {font-size:14px;color:#536877;text-align:center;margin:12px 0 0}
+#walkDecision .choiceResult {background:#e8f2f1;padding:18px 22px;border-radius:12px;margin:18px 0 12px}
+#walkDecision .choiceResult h2 {color:#124f50}
+#walkDecision .choiceResult p {margin:8px 0 0}
+#walkDecision .choiceResult .choiceActions {justify-content:start;margin-top:14px}
+#walkDecision details {padding:1px 16px;margin-top:8px;border:1px solid #cdd9dd}
+#walkDecision details[open] {padding-bottom:14px}
+#walkNext.walkLink span {margin-left:5px}
+#walkDecision summary {color:var(--blue);font-weight:600;cursor:pointer;padding:13px 0}
+#walkDecision ul {padding-left:22px}
+#walkDecision ul li {padding:6px 0}
+#walkDecision table {width:100%;max-width:550px;border-collapse:collapse;font-size:15px}
+#walkDecision caption {text-align:left;font-weight:650;padding:8px 0}
+#walkDecision th,#walkDecision td {border-bottom:1px solid #cdd9dd;text-align:right;padding:8px 3px;white-space:normal}
+#walkDecision th:first-child {text-align:left}
+#walkDecision tbody th {font-weight:500}
+#walkDecision .choiceFooter {margin-top:16px}
+@media(max-width:850px) {
+  #decisionLists {grid-template-columns:1fr;gap:12px}
+  #walkDecision .choiceTop label {width:100%}
+  #walkDecision select {flex:1}
+  #walkDecision .choiceHeading {padding:10px 14px}
+  #walkDecision ol {padding:0 14px}
+  #walkDecision ol li {padding:10px 0;gap:8px;font-size:15px}
+  #walkDecision .choiceIntro {font-size:15px;margin-bottom:14px}
+  #walkDecision .choiceResult {padding:14px}
+  #walkDecision .choiceActions button {flex:1 0 40%;min-width:106px;padding:10px}
+  #walkDecision table {font-size:14px}
+  #walkDecision details {padding-inline:10px}
+}
+@media(forced-colors:active) {
+  #walkDecision .newLine {border-left:3px solid Highlight}
+  #walkDecision button {border:1px solid ButtonText}
+}

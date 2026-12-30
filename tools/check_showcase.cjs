@@ -54,6 +54,18 @@ async function keys(p){
   await tabTo('#walkCard summary');
   await press('Space');
   assert.match(await card.innerText(),/11 times/);
+  await tabTo('#tryDecision');
+  await press('Enter');
+  assert.ok(await focused('#decisionTitle'));
+  await tabTo('[data-choice="2"]');
+  await press('Space');
+  assert.ok(await focused('#decisionResult'));
+  await tabTo('#decisionThird');
+  await press('Enter');
+  assert.match(await status.textContent(),/Three lines.+A · Complete.+B · Complete/);
+  await tabTo('#decisionBack');
+  await press('Enter');
+  assert.ok(await focused('#walkTitle'));
   await tabTo('#walkNext');
   await press('Enter');
   assert.ok(await focused('#outTitle'));
@@ -139,12 +151,86 @@ async function outcomes(p,fit,width){
   await metric('impact').click();
 }
 
+async function decisions(p,fit,width){
+  const at=s=>p.locator(s);
+  await at('#tryDecision').click();
+  assert.equal(new URL(p.url()).hash,'#decision');
+  assert.equal(await at('#decisionCase option').count(),85);
+  for(const [i,answer] of [2,1,0,0,3].entries()){
+    assert.equal(await at('#decisionCase').inputValue(),String(i));
+    assert.equal(await at('#decisionLists li').count(),4);
+    assert.doesNotMatch(await at('#walkDecision').innerText(),/Pinecone|BM25|Required|Correct ·/);
+    await at('[data-choice="'+answer+'"]').click();
+    assert.match(await at('#decisionResult').innerText(),/^Correct/);
+    assert.equal(await at('#decisionResult:focus').count(),1);
+    assert.match(await at('#decisionLists').innerText(),/Pinecone/);
+    if(i===2){
+      await at('#decisionThird').click();
+      assert.equal(await at('#decisionLists li').count(),6);
+      assert.deepEqual(await at('.choiceCount').allTextContents(),['Complete','Complete']);
+      await at('#decisionThird').click();
+      assert.equal(await at('#decisionLists li').count(),4);
+    }else if(i===3){
+      assert.match(await at('#decisionReply').innerText(),/Ask the operator/);
+      assert.equal(await at('#decisionThird').count(),0);
+    }
+    await at('#decisionAll summary').click();
+    assert.equal(await at('#decisionAll li').count(),12);
+    await at('#decisionReport summary').click();
+    assert.match(await at('#decisionReport').innerText(),/112[\s\S]*27\/27/);
+    await fit();
+    if(i<4)await at('#decisionNext').click();
+  }
+  if(width===1366){
+    // Exercise every question against an independent reconstruction of the displayed pairs.
+    const tally=await p.evaluate(()=>{
+      const sample=JSON.parse(document.querySelector('#recording').textContent).research.wide;
+      const picker=()=>document.querySelector('#decisionCase');
+      const queries=sample.filter(q=>['test','follow'].includes(q.split));
+      const seen=new Set(), totals={test:[0,0,0,0],follow:[0,0,0,0]};
+      const text=s=>document.querySelector(s).textContent;
+      for(let i=0;i<85;i++){
+        picker().value=String(i);
+        picker().dispatchEvent(new Event('change'));
+        const q=queries.find(caseData=>caseData.query===text('#decisionTitle'));
+        if(!q||seen.has(q.id))throw Error('Missing or duplicated question '+i);
+        seen.add(q.id);
+        const pairs=[...document.querySelectorAll('.choicePair')].map(card=>
+          [...card.querySelectorAll('li div')].map(div=>q.docs.find(d=>d.text===div.textContent).id));
+        const complete=ids=>q.expected.length>0&&q.expected.every(id=>ids.includes(id));
+        const choice=Number(complete(pairs[0]))+Number(complete(pairs[1]))*2;
+        document.querySelector('[data-choice="'+choice+'"]').click();
+        if(!text('#decisionResult').startsWith('Correct'))throw Error(q.id);
+        const pine=[...document.querySelectorAll('.choiceHeading')].findIndex(x=>x.textContent.includes('Pinecone'));
+        const equal=(a,b)=>a.join()===b.join();
+        if(!equal(pairs[pine],q.docs.slice(0,2).map(d=>d.id))||!equal(pairs[1-pine],q.bm25))throw Error(q.id);
+        const add=document.querySelector('#decisionThird');
+        if(Boolean(add)!==pairs[0].some(id=>!pairs[1].includes(id)))throw Error('Third line '+q.id);
+        totals[q.split][0]+=Number(complete(pairs[pine]));
+        totals[q.split][1]+=Number(complete(pairs[1-pine]));
+        if(add)add.click();
+        const count=[...document.querySelectorAll('.choiceCount')].map(n=>Number(n.textContent==='Complete'));
+        totals[q.split][2]+=count[pine];totals[q.split][3]+=count[1-pine];
+      }
+      return totals;
+    });
+    assert.deepEqual(tally,{test:[22,19,23,22],follow:[25,24,27,27]});
+    await at('#decisionNext').click();
+    assert.equal(await at('#decisionCase').inputValue(),'0');
+    await at('[data-choice="0"]').click();
+    assert.match(await at('#decisionResult').innerText(),/You chose neither/);
+  }
+  await at('#decisionBack').click();
+  assert.equal(await at('#walkDecision').innerHTML(),'');
+  assert.equal(new URL(p.url()).hash,'#evidence');
+}
+
 async function tour(p,width){
   const at=s=>p.locator(s);
   const click=s=>at(s).click();
   const fit=async()=>{
     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);
-    assert.deepEqual(await p.evaluate(()=>Array.from(document.querySelectorAll('#brief button,#walkCard,#walkStage textarea,#walkOutcomes .outPanel,#walkOutcomes table'))
+    assert.deepEqual(await p.evaluate(()=>Array.from(document.querySelectorAll('#brief button,#walkCard,#walkStage textarea,#walkOutcomes .outPanel,#walkOutcomes table,#walkDecision .choicePair,#walkDecision table'))
       .filter(el=>el.clientWidth && el.scrollWidth>el.clientWidth+1).map(el=>el.id||el.textContent)),[]);
   };
   await at('#walkTitle').waitFor();
@@ -202,6 +288,7 @@ async function tour(p,width){
   const proof=await at('#walkCard').innerText();
   for(const word of ['Pinecone only','Word search only','both covered 23','112','135','11 times','12 of 22'])assert.ok(proof.includes(word),word);
   assert.equal(await at('#walkCard details details').count(),4);
+  await decisions(p,fit,width);
   await fit();
   await click('#walkNext');
   await outcomes(p,fit,width);
@@ -283,11 +370,11 @@ async function tour(p,width){
       }
       await tour(p,width);
       if(!published&&width===1366){
-        for(const [hash,ready] of [['languages','#outLanguage'],['performance','#outSpeed'],['impact','#outQueue']]){
+        for(const [hash,ready] of [['languages','#outLanguage'],['performance','#outSpeed'],['impact','#outQueue'],['decision','#decisionTitle']]){
           await p.goto(url+'#'+hash);
           await p.reload();
           await p.locator(ready).waitFor();
-          assert.equal(await p.locator('#walkRoute [aria-current]').getAttribute('data-stage'),'4');
+          assert.equal(await p.locator('#walkRoute [aria-current]').getAttribute('data-stage'),hash==='decision'?'3':'4');
         }
       }
       await p.close();
@@ -295,7 +382,7 @@ async function tour(p,width){
     }
     assert.deepEqual(errors,[]);
     assert.deepEqual(network,published?[address,address]:[]);
-    console.log('Boston, Busan, editing, search, multilingual results, timings and full desk passed.',
+    console.log('Boston, Busan, editing, search, 85 editorial decisions, multilingual results, timings and full desk passed.',
       published?'Public bytes matched. Only the initial page loaded online.':'No HTTP requests.');
   }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

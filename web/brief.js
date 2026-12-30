@@ -4,6 +4,8 @@
   const host=$('#walkStage'), path=$('#walkRoute');
   const metrics=$('#walkMetrics'), outcomes=$('#walkOutcomes');
   const showResults=createOutcomeGuide(recording.research,JSON.parse($('#fieldAudit').textContent));
+  const challenge=$('#walkDecision');
+  const showDecision=createDecisionGuide(recording.research.wide,JSON.parse($('#decisionAudit').textContent));
   const snapshots=recording.observations.maverick;
   const study=recording.research.busan, pair=study.pairs[0];
   const proof=recording.research.impact, search=recording.research.depth.follow.summary;
@@ -137,11 +139,19 @@
     path.querySelectorAll('button').forEach((btn,i)=>{
       if(i===step)btn.setAttribute('aria-current','step');else btn.removeAttribute('aria-current');
     });
-    const report=step===4;
-    host.hidden=report;
+    const report=step===4, deciding=step===3 && section==='decision';
+    host.hidden=report||deciding;
+    challenge.hidden=!deciding;
+    challenge.replaceChildren();
     metrics.hidden=step!==0 && !report;
     outcomes.hidden=!report;
     showResults(report?section:null);
+    if(deciding){
+      host.replaceChildren();
+      outcomes.replaceChildren();
+      showDecision(focus);
+      return;
+    }
     if(report){
       host.replaceChildren();
       if(focus){window.scrollTo(0,0);$('#outTitle').focus({preventScroll:true})}
@@ -151,7 +161,8 @@
     const [tag,title,summary,next,more]=scenarios[step];
     host.innerHTML='<div><div class="walkTag">'+tag+'</div><h1 tabindex="-1" id="walkTitle">'+title+'</h1><p class="walkIntro">'+summary+'</p></div>'+
       '<section class="walkPaper" id="walkCard" aria-label="Review example"></section>'+
-      '<div class="walkFoot"><button id="walkNext" class="walkPrimary">'+next+'<span aria-hidden="true">→</span></button><button id="walkExplore" class="walkLink">'+more+' ↗</button></div>';
+      '<div class="walkFoot">'+(step===3?'<button id="tryDecision" class="walkPrimary">Try an editor’s decision <span aria-hidden="true">→</span></button>':'')+
+      '<button id="walkNext" class="'+(step===3?'walkLink':'walkPrimary')+'">'+next+'<span aria-hidden="true">→</span></button><button id="walkExplore" class="walkLink">'+more+' ↗</button></div>';
     updateCard();
     if(focus){window.scrollTo(0,0);$('#walkTitle').focus({preventScroll:true})}
   }
@@ -172,7 +183,7 @@
     step=index;
     section=tab;
     // Share only known view names. Typed bulletin text stays in memory.
-    const key=steps[step]||section;
+    const key=section==='decision'?section:steps[step]||section;
     if(location.hash!=='#'+key && (step!==0 || location.hash)){
       try{history.replaceState(null,'','#'+key)}catch{ /* Local file previews can restrict history. */ }
     }
@@ -180,7 +191,8 @@
   }
   function route(){
     const key=location.hash.slice(1);
-    if(sections.includes(key))navigate(4,key,false);
+    if(key==='decision')navigate(3,key,false);
+    else if(sections.includes(key))navigate(4,key,false);
     else navigate(Math.max(0,steps.indexOf(key)),'impact',false);
   }
   path.onclick=event=>{
@@ -210,9 +222,14 @@
     }else if(btn.id==='flipWording'){
       wording=wording===warning?baseline:warning;
       $('#walkInput').value=wording;checkEdit();
-    }else if(btn.id==='walkExplore')deskView(scenarios[step][5]);
+    }else if(btn.id==='tryDecision')navigate(3,'decision');
+    else if(btn.id==='walkExplore')deskView(scenarios[step][5]);
     else if(btn.id==='walkNext')navigate(step+1);
   };
+  challenge.addEventListener('click',event=>{
+    if(event.target.closest('#decisionBack'))navigate(3);
+    if(event.target.closest('#decisionImpact'))navigate(4);
+  });
   host.oninput=event=>{if(event.target.id==='walkInput'){wording=event.target.value;checkEdit()}};
   $('#openDesk').onclick=()=>deskView();
   $('#backBrief').onclick=()=>{
