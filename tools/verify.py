@@ -265,6 +265,7 @@ def main():
         ("guided showcase", [*PYTHON, "tools/showcase.py"]),
         ("multilingual replay", [*PYTHON, "tools/reach.py"]),
         ("showcase freshness", [*PYTHON, "tools/showcase.py", "--check"]),
+        ("entry evidence and release consistency", [*PYTHON, "tools/entry_check.py"]),
         ("confirm", [*PYTHON, "tools/confirm.py"]),
     ]
     node = shutil.which("node")

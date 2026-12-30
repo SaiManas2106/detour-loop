@@ -1,6 +1,8 @@
 """Review successive readings. Prior evidence can create a question, never a current fact."""
 from hashlib import sha256
 from functools import lru_cache
+from difflib import SequenceMatcher
+import re
 
 ROLES = ("affected", "passenger")
 LIMIT = 1600
@@ -84,6 +86,24 @@ def _field(text, maximum):
     return text
 
 
+def wording_changes(before, after):
+    """Word, punctuation and whitespace offsets, independent of model decisions."""
+    def pieces(text):
+        found = list(re.finditer(r"\d+|[^\W\d_]+|\s+|.", text))
+        return [m[0] for m in found], [m.start() for m in found] + [len(text)]
+
+    left, a = pieces(before)
+    right, b = pieces(after)
+    prior, current = [], []
+    for kind, i, j, k, end in SequenceMatcher(None, left, right, autojunk=False).get_opcodes():
+        if kind != "equal":
+            if i < j:
+                prior.append([a[i], a[j]])
+            if k < end:
+                current.append([b[k], b[end]])
+    return dict(prior=prior, current=current)
+
+
 def review(payload):
     """Stateless loopback request. Never read or write the desk, feed or search cache."""
     if not isinstance(payload, dict) or set(payload) != {"operator", "station", "alert", "versions"}:
@@ -111,4 +131,6 @@ def review(payload):
     result = timeline(frames)
     for frame, row in zip(frames, result, strict=True):
         row.update(spans=frame["spans"], digest=frame["digest"])
+    for i in range(1, len(versions)):
+        result[i]["edits"] = wording_changes(versions[i-1]["text"], versions[i]["text"])
     return result

@@ -8,6 +8,8 @@ The [draft diagnostic](identity-audit.md) shows why a general hold and an equipm
 
 A separate [test of 110 Boston revisions](update-audit.md) found all 51 passenger links and 100 of 121 closed IDs. In one update the editor lost a specific warning even though the closure remained in the new text. These are familiar-operator results, outside the 205-passage comparison and the new-operator target.
 
+In [130 additional alerts](revision-check.md) the two readers also found 167 of 170 recommendations without extras. Every positive description overlapped prior material. The [screening method](revision-check-plan.md) explains why alert numbers alone cannot define an unfamiliar sample.
+
 ## One new bulletin gives two useful tests
 
 On 20 March 2026 [AMT Genova](https://www.amt.genova.it/amt/ascensori-stazione-metro-di-sarzano-santagostino-temporanea-sospensione-del-servizio-dal-20-marzo/) described work at Sarzano/Sant’Agostino. The same two lift numbers appear on opposite sides of different instructions. Both readers gave these results.

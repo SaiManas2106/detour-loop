@@ -2,9 +2,9 @@
 
 **Would you publish a detour that sends someone back to the broken elevator?**
 
-At Boston’s Maverick station, elevator 965’s outage notice sent passengers to 966. Its notice sent them back. Detour Loop is a personal agent for transit bulletin editors. It compares overlapping alerts, flags draft lines and reopens decisions when notices change. Editors choose what to publish.
+At Boston’s Maverick station, elevator 965’s outage notice sent passengers to 966. The second sent them back. Detour Loop is a personal agent for transit bulletin editors. It compares overlapping alerts, flags draft lines and reopens decisions when notices change. Editors choose what to publish.
 
-[**Try the interactive demo →**](https://saimanas2106.github.io/detour-loop/demo/) · [Try the editor exercise](https://saimanas2106.github.io/detour-loop/demo/#decision) · [Explore 13 languages](https://saimanas2106.github.io/detour-loop/demo/#languages) · [Verify the Sprite run](docs/verification.md) · [Research](RESEARCH.md)
+[**Try the interactive demo →**](https://saimanas2106.github.io/detour-loop/demo/) · [Verify the numbers](docs/entry-evidence.md) · [Explore 13 languages](https://saimanas2106.github.io/detour-loop/demo/#languages) · [Compare updates](https://saimanas2106.github.io/detour-loop/changes/) · [Sprite run](docs/verification.md)
 
 ## Try the decision in one minute
 
@@ -29,7 +29,7 @@ At Boston’s Maverick station, elevator 965’s outage notice sent passengers t
 | Which languages did you test? | **268 passages in 13 languages** across 16 rounds. Three-field agreement rose from 128 to 226 on replay. | [Compare individual readings](https://saimanas2106.github.io/detour-loop/demo/#languages) |
 | How fast are rechecks? | **119.86 → 4.76 seconds** median engine time on one laptop. Reusing readings gave identical results at all 8,664 hourly checks. | [Inspect six timing pairs](https://saimanas2106.github.io/detour-loop/demo/#performance) |
 
-Boston · [124/124 passenger links](docs/lamp-wording.md) and [51/51 in updates](docs/update-audit.md). [95%+ precision across 65 widths](docs/reflow.md), 196 familiar notices. AI-assisted labels. [Unseen operators unverified](docs/numbered-validation.md) · [Salvador misses](docs/cabin-trial.md) · [Workload](docs/impact.md) · [Timing study](docs/timed-review.md). Staff savings remain unmeasured.
+Boston · [124/124 links](docs/lamp-wording.md) and [51/51 in updates](docs/update-audit.md). [95%+ precision at 65 widths](docs/reflow.md) on familiar wording. AI-assisted labels. [Unseen operators unverified](docs/numbered-validation.md) · [Salvador misses](docs/cabin-trial.md) · [Workload](docs/impact.md) · [Timing study](docs/timed-review.md). Staff savings remain unmeasured.
 
 ## Where it runs
 
@@ -39,7 +39,7 @@ In [20 observations](data/sprite-trace.json) the agent searched 11 times, reused
 
 ## Reproduce the work
 
-- With Python 3.11+, run `python -B tools/showcase.py` from the repository root. Open `artifacts/Detour-Loop-showcase.html` offline.
+- With Python 3.11+, run `python -B tools/showcase.py` at the root. Open `artifacts/Detour-Loop-showcase.html` offline.
 - Run `python app.py` for the [private desk](http://127.0.0.1:8765/). Keep write access private.
 - Check offline with `python -B tools/verify.py`. Recount results with `python -B tools/reach.py`. Check demo freshness with `python -B tools/showcase.py --check`.
 - [Connector configuration](docs/connector.md) · [Implementation](RESEARCH.md#implementation) · [Development history](docs/progress.md) · [Independent review protocol](docs/field-panel.md)

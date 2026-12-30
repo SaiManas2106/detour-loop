@@ -17,6 +17,15 @@ def copy(ts, closed=(), suggested=(), scope=("Agency", "Station", "Alert", "faci
 
 
 class HistoryTests(TestCase):
+    def test_text_diff_does_not_depend_on_recognized_ids(self):
+        a = "↑ Lift 8 (east) or 012. 駅"
+        b = "↑ Lift 8 (east) or 013. 駅"
+        change = check.wording_changes(a, b)
+        self.assertEqual([a[i:j] for i,j in change["prior"]], ["012"])
+        self.assertEqual([b[i:j] for i,j in change["current"]], ["013"])
+        self.assertEqual(check.wording_changes(b, b), {"prior": [], "current": []})
+        self.assertEqual(check.wording_changes("Lift 8", "Lift 8, 09")["current"], [[6, 10]])
+
     def test_role_evidence_is_never_transferred_or_invented(self):
         # Exhaust all 4^3 possible states for one ID, with aliases and formatting changes.
         for code in ("07", "7", "R1", "04-2", "③", "昇降機A"):

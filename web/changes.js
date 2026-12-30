@@ -107,6 +107,7 @@
     if (live) {
       source.append(el('p', 'Check the original words, including any unmarked numbers. Highlights show only what the reader identified.', 'fine'));
       for(let j = index; j >= 0; j--) source.append(textView(j));
+      if (index) source.prepend(wordingDiff(index));
     } else source.append(el('p', 'Recorded readings from historical notices. These summaries omit the original text.', 'fine'));
     byId('practice').hidden = live || index === 0;
     byId('reply').replaceChildren();
@@ -154,6 +155,24 @@
     ' updates. Three missed removals shared one phrasing. Compare every revision against the original. No draft was automatically cleared.'));
   select(0);
   /*local-begin*/
+  function wordingDiff(i) {
+    const node=el('details'), cols=el('div', undefined, 'columns');
+    const edits=item.readings[i].edits;
+    node.append(el('summary', 'Compare every wording change'),
+      el('p','Here the marks show text differences, including numbers the reader may have missed. They do not identify equipment.', 'fine'));
+    for (const [j,label,ranges] of [[i-1,'Earlier wording',edits.prior],[i,'New wording',edits.current]]) {
+      const col=el('div', undefined, 'card'), text=Array.from(privateTexts[j]), body=el('p', undefined, 'sourceText');
+      let cursor=0;
+      for (const [start,end] of ranges) {
+        body.append(document.createTextNode(text.slice(cursor,start).join('')), el('mark',text.slice(start,end).join('')));
+        cursor=end;
+      }
+      body.append(document.createTextNode(text.slice(cursor).join('')));
+      col.append(el('strong',label),body);cols.append(col);
+    }
+    node.append(cols);
+    return node;
+  }
   const form = byId('inputs'), versions = byId('versions');
   let generation = 0;
   function invalidate() {

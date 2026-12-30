@@ -95,7 +95,10 @@ async function live(browser) {
     await page.locator('.notice').waitFor();
     assert.match(await page.locator('.notice').innerText(),/Recheck 57/);
     await page.locator('#source summary').first().click();
-    assert.equal(await page.locator('.sourceText').first().innerText(),literal);
+    assert.equal(await page.locator('.sourceText').nth(1).innerText(),literal);
+    assert(await page.locator('#source mark').count()>0);
+    await page.locator('#source summary').nth(1).click();
+    assert.equal(await page.locator('.sourceText').nth(2).innerText(),literal);
     assert.equal(await page.locator('#source em').count(),0);
     for(const width of corners){await page.setViewportSize({width,height:840});await check(page);}
     await page.locator('#remove').click();

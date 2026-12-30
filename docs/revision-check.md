@@ -4,9 +4,9 @@ In 88 seconds, the recommended elevator in Boston’s JFK/UMass alert 522207 cha
 
 ## Try it
 
-Run `python -B tools/change_demo.py` and open `artifacts/Revision-review.html`. Reveal an update, choose the editor’s response and check the reason. The four recorded comparisons show a contradiction, a lost warning, a changed facility and a missed alternative. This exercise runs offline and contains no source passages or text inputs.
+[Open the read-only exercise](https://saimanas2106.github.io/detour-loop/changes/) without signing in. To build it locally, run `python -B tools/change_demo.py` and open `artifacts/Revision-review.html`. Reveal an update, choose the editor’s response and check the reason. The four recorded comparisons show a contradiction, a lost warning, a changed facility and a missed alternative. This exercise runs offline and contains no source passages or text inputs.
 
-To try successive versions yourself, run `python app.py` and open [Test notices → Compare revisions](http://127.0.0.1:8765/changes). Enter one operator, station and alert, then two to six versions in chronological order. Include the facility reference if available. The private page sends text to the local Python reader when you press **Review changes**. It does not save it, query Pinecone or post anything. Use **Clear series** for the next notice. The existing [public guided tour](https://saimanas2106.github.io/detour-loop/demo/) and recorded Sprite trace stay separate from this local comparison.
+To try successive versions yourself, run `python app.py` and open [Test notices → Compare revisions](http://127.0.0.1:8765/changes). Enter one operator, station and alert, then two to six versions in chronological order. Include the facility reference if available. The private page sends text to the local Python reader when you press **Review changes**. It does not save it, query Pinecone or post anything. Open **Compare every wording change** to see edits independently of the model, including digits the reader missed. Use **Clear series** for the next notice. The existing [public guided tour](https://saimanas2106.github.io/detour-loop/demo/) and recorded Sprite trace stay separate from this local comparison.
 
 ## What the editor gains
 
@@ -40,6 +40,14 @@ Neither reader produced an extra ID in either role or lost an earlier correct li
 - **Haymarket** · Three advisories placed a platform description between a pair of recommended lifts. The reader found 903 and missed 904. All three omissions reappeared as missed removals when the recommendations disappeared. Checking revision history cannot recover an ID never detected. Read the unmarked portions of the original too.
 - **Wellington** · A plural heading reported two closures. Only the second number was detected.
 - **Two power failures** · The first headings named the lifts and attributed the event to power loss without explicitly saying they were unavailable. Both revised headings added a direct statement of unavailability. The frozen reader found both after the rewrite. Our labels interpret the original headings as affected IDs. This is a wording comparison rather than proof of a single cause.
+
+### Why the second number vanished
+
+In the three Haymarket misses, neither the document bindings nor the relation extractor offered 904 as a candidate. Removing the intervening platform description or repeating the equipment noun before 904 brought it back in a follow-up check. The same effect occurred in [three constructed pairs](../tests/test_entry_check.py) with different digit lengths. This isolates a candidate extraction problem in this layout. A confidence adjustment alone cannot select an absent candidate.
+
+The three missing closure IDs, by contrast, were present in the candidate probes. The missing step was assigning the closed role. Adding an explicit unavailability statement to the two power-outage headings restored the readings. Changing the Wellington plural noun to the singular did not recover its first number. These are exploratory checks after scoring. None changes the frozen model or counts toward field accuracy.
+
+The local editor also compares raw text independently of recognition. It highlights inserted and removed wording, including numbers, for the editor to interpret. Word differences cannot identify equipment or confirm that any lift works.
 
 ## Verify the numbers
 

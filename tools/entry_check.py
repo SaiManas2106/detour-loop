@@ -1,0 +1,182 @@
+"""Verify the entry's main claims against saved results. No accounts or posting."""
+import argparse
+from collections import Counter
+import hashlib
+import json
+from pathlib import Path
+import re
+from statistics import median
+import sys
+from urllib.request import urlopen
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from tools import change_audit, change_demo
+
+SITE = "https://saimanas2106.github.io/detour-loop/"
+REPO = "https://github.com/SaiManas2106/detour-loop"
+RULES = "https://fly.io/hackmas/"
+FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfyfa0GMCBakU0rt54H54aFKYaVroS7R0yL96fNtbItREuRxg/viewform"
+DESCRIPTION = ("Detour Loop is a personal agent for transit bulletin editors that spots when one broken "
+               "elevator’s detour sends passengers to another broken elevator. It runs on a Fly Sprite and "
+               "uses the Pinecone Sprites connector to find draft lines for an editor to check before publication.")
+DEPLOYED = {
+    "changes/": "3070fa85c683f8b3d24430fc05972eed1245a568192541be937de27ef9312461",
+    "": "36dff5e826f8092acc285fd28bfc3e1466dd7f011c19228867b887541c02cc71",
+    "demo/": "c1b6086261a48834847c78e966e329bb07ef1b9c992ddae3c12e145bd1b5bdb6",
+    "window/": "7b4c78ead324f848eb1e5fd08dfe7470020316b775981576a4f64b9c92b0537c",
+    "review/": "92e5362feec9f41eda8453ed20b092df2320cd8b128f96bd1a4050438ea2e12d",
+}
+GUIDE = ROOT / "docs" / "entry-evidence.md"
+
+
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def block(html, key):
+    tag = '<script type="application/json" id="' + key + '">'
+    require(html.count(tag) == 1, "Missing or duplicate " + key)
+    return json.loads(html.split(tag)[1].split("</script>")[0])
+
+
+def evidence(html, trace, panel):
+    data = block(html, "recording")
+    study = data["research"]
+    boston = data["observations"]["maverick"]
+    require([x["status"] for x in boston] == ["limited", "loop", "unknown", "updated"], "Boston order")
+    require({(x["from"], x["to"]) for x in boston[1]["links"] if x["use"] == "exit"}
+            == {("965", "966"), ("966", "965")}, "Boston loop")
+    counts = Counter(r["connector"] for r in trace)
+    require(counts == study["impact"]["connector"], "Sprite trace and demo differ")
+    hits = sum(len(r["hits"]) for r in trace)
+    require(len(trace) == counts.total() == sum(map(len, data["observations"].values())), "Observation count")
+    measures = study["impact"]["methods"]
+    first = measures["revised"]
+    require(first["original"]["tp"] == first["lines"] == study["impact"]["expected"]
+            and first["original"]["fn"] == 0 and measures["simple"]["lines"] == first["lines"]
+            and measures["simple"]["original"]["tp"] == first["original"]["tp"], "Shortlist or baseline changed")
+    fields = block(html, "fieldAudit")["rows"]
+    workload = study["workload"]
+    require(len(workload["full_ms"]) == len(workload["cached_ms"]) == 6, "Timing pair count")
+    eligible = change_audit.nv.checks(panel)["all eligible"]
+    decision = change_audit.nv.field.decision(change_audit.nv.totals(eligible)["passenger"])
+    require(decision == "insufficient evidence" and not any(x.roles[0][0] for x in eligible),
+            "Reassess unseen-operator language")
+    example = change_demo.build()
+    require(example == json.loads(change_demo.EXAMPLES.read_bytes()), "Revision exercise differs")
+    rows = change_audit.saved()
+    change = change_audit.update.roles(rows)["passenger"]
+    require(not any(x["expected"] for x, _ in rows if "body" not in x["flags"]), "Check wording overlap")
+    languages = {meta["lang"] for meta in change_audit.nv.panel.catalog().values()}
+    return dict(panel_languages=len(languages), observations=len(trace), searches=counts["connected"], reuses=counts["cached"],
+                skips=counts["idle"], hits=hits, drafts=len(study["impact"]["cases"]),
+                first=first["lines"], full=measures["all"]["lines"], extra=first["strict"]["fp"],
+                languages=len({f["lang"] for f in fields}), rounds=len({f["key"].split("/")[0] for f in fields}),
+                passages=len(fields), earlier=sum(f["first"] == f["reference"] for f in fields),
+                later=sum(f["now"] == f["reference"] for f in fields), busan=len(study["busan"]["pairs"]),
+                stations=study["busan"]["stations"], records=study["busan"]["rows"],
+                exercises=sum(len(r["third"]) for r in block(html, "decisionAudit").values()),
+                full_time=f"{median(workload['full_ms'])/1000:.2f}", cached_time=f"{median(workload['cached_ms'])/1000:.2f}",
+                hourly=f"{workload['counts']['observations']:,}", panel=len(panel), eligible=len(eligible),
+                operators=len({x.operator for x in eligible}), correct=change["current_correct"],
+                total=change["current_correct"] + change["current_missed"], **example["facts"])
+
+
+def guide(f):
+    return f"""# Detour Loop in one minute
+
+{DESCRIPTION}
+
+[Open the guided review]({SITE}demo/) · [Code]({REPO}) · [Private run evidence](verification.md)
+
+1. **Boston** · Compare 05:02 with 05:05. Hold the two directions that point from 965 to 966 and back. Advance to 08:00. An expired estimate does not confirm that service resumed.
+2. **Busan** · Select **Both lifts**. These are real contingency plans tested with simulated failures. The source contains {f['busan']} reciprocal pairs across {f['stations']} station names in {f['records']} records.
+3. **Try an edit** · Rewrite a direction as a warning. The loop disappears, but one direction still needs review.
+4. **Evidence** · Add the recorded Pinecone ranks. A search result can suggest another line to inspect. The notices determine whether the instructions conflict.
+5. **Impact** · Across {f['drafts']} fictional drafts, the first reading list went from {f['full']} lines to {f['first']}. It retained all {f['first']} originally labeled lines. A simple rule tied. Stricter labels leave {f['extra']} extra questions.
+
+## What was measured?
+
+| Question | Evidence | Interpretation |
+|---|---|---|
+| Did the connector run? | [Trace](../data/sprite-trace.json) · {f['observations']} observations, {f['searches']} searches, {f['reuses']} reuses, {f['skips']} skips. The private rerun matched {f['hits']} ranks and scores. | The public demo replays these results locally. |
+| Does the demo cover other languages? | [Language replay]({SITE}demo/#languages) · {f['passages']} passages in {f['languages']} languages over {f['rounds']} rounds. Agreement on three labels went from {f['earlier']} to {f['later']}. | Retrospective comparison with AI-assisted labels. |
+| Did processing get faster? | [Six pairs]({SITE}demo/#performance) · median {f['full_time']} to {f['cached_time']} seconds on one laptop. All {f['hourly']} hourly checks matched. | Engine runtime only. Staff time saved is unmeasured. |
+| Which previous directions disappeared? | [Revision check](revision-check.md) · {f['identified']} of {f['removed']} removed recommendations identified across comparable pairs. {f['resets']} identity changes reviewed separately. | [Try the separate exercise]({SITE}changes/). Historical IDs prompt review and never establish current status. |
+| Can it transfer? | [Separate panel](numbered-validation.md) · {f['panel']} passages in {f['panel_languages']} languages, {f['eligible']} eligible passages at {f['operators']} unfamiliar operators. None named a replacement lift. | 95% precision at unchanged recall on unseen agencies is unproven. |
+
+The [Boston revision sample](revision-check-plan.md) contains {f['versions']} versions of {f['alerts']} alerts. Both releases found {f['correct']} of {f['total']} passenger links. All positive descriptions overlapped prior material. Keep this sample separate from the language replay and the operator panel.
+
+[Try an editorial decision]({SITE}demo/#decision) · [Explore {f['exercises']} practice questions](second-look.md) · [Simulate editor capacity]({SITE}window/) · [Verify the claims](../tools/entry_check.py)
+
+These historical cases support editorial review. No live routing, equipment guarantee or automated publication.
+"""
+
+
+def verify_copy(f, readme, operator_doc, volunteer):
+    phrases = [f"{f['full']} → {f['first']} sentences", f"All {f['first']} relevant lines retained, matching a simple rule",
+               f"{f['busan']} reciprocal pairs", f"{f['stations']} station names in {f['records']} Busan records",
+               f"{f['passages']} passages in {f['languages']} languages", f"across {f['rounds']} rounds",
+               f"from {f['earlier']} to {f['later']} on replay", f"{f['full_time']} → {f['cached_time']} seconds",
+               f"all {f['hourly']} hourly checks", f"{f['observations']} observations",
+               f"searched {f['searches']} times", f"all {f['hits']} candidate ranks and scores",
+               f"{f['exercises']} fictional questions", "Staff savings remain unmeasured",
+               "Unseen operators unverified", "Pinecone Sprites connector", "simulated failures",
+               SITE + "demo/", SITE + "changes/", "docs/entry-evidence.md"]
+    for phrase in phrases:
+        require(phrase in readme, "Reconcile README with evidence for " + phrase)
+    require(f"{f['panel']} records cover {f['panel_languages']} languages" in operator_doc and
+            f"{f['panel']} source passages" in volunteer, "Check operator form guidance")
+    require(not re.search(r"\b(?:guarantees? live|confirmed staff savings|validated 95% on unseen)\b",
+                          readme, re.I), "Unsupported claim")
+
+
+def check_draft(text):
+    for phrase in (DESCRIPTION, REPO, SITE + "demo/", FORM, RULES, "@flydotio", "Pinecone", "11:59",
+                   "08:59", "approval", "unmeasured"):
+        require(phrase in text, "Check the private entry draft for " + phrase)
+    require(not re.search(r"(?:demo.{0,6}(?:pending|not live)|entry submitted|95% precision proven)", text, re.I),
+            "Check entry status and wording")
+
+
+def online():
+    # Fixed public read-only URLs. No sign-in, submission or account access.
+    for path, digest in DEPLOYED.items():
+        with urlopen(SITE + path, timeout=25) as response:
+            require(response.status == 200 and response.url == SITE + path and
+                    hashlib.sha256(response.read()).hexdigest() == digest, "Check public release " + path)
+    with urlopen(REPO, timeout=25) as response:
+        require(response.status == 200 and response.url.rstrip("/") == REPO and b"Detour Loop" in response.read(),
+                "Check public repository")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--site", action="store_true", help="also fetch the pinned public pages, without sign-in")
+    parser.add_argument("--draft", action="store_true", help="also check the optional local entry draft")
+    args = parser.parse_args()
+    assets = ROOT / "artifacts"
+    demo = (assets / "Detour-Loop-showcase.html").read_bytes()
+    require(hashlib.sha256(demo).hexdigest() == DEPLOYED["demo/"], "Demo differs from the verified release")
+    if "changes/" in DEPLOYED:
+        require(hashlib.sha256(change_demo.page(change_demo.build())).hexdigest() == DEPLOYED["changes/"],
+                "Revision exercise differs from verified release")
+    require(change_audit.nv.reader_digest() == change_audit.nv.READER, "Reader changed")
+    facts = evidence(demo.decode(), json.loads((ROOT / "data/sprite-trace.json").read_bytes()), change_audit.nv.entries())
+    require(GUIDE.read_text(encoding="utf-8") == guide(facts), "Regenerate and inspect the evidence sheet")
+    verify_copy(facts, *((ROOT / p).read_text(encoding="utf-8") for p in
+                         ("README.md", "docs/operator-panel.md", "docs/volunteer.md")))
+    for file in ("docs/competition-review.md", "docs/verification.md", "docs/revision-check.md", "RESEARCH.md"):
+        require(SITE + "changes/" in (ROOT / file).read_text(encoding="utf-8"), "Missing revision link in " + file)
+    if args.draft:
+        check_draft((assets / "Submission-judge.md").read_text(encoding="utf-8"))
+    if args.site:
+        online()
+        print("Signed-out public repository and", len(DEPLOYED), "pages verified.")
+    print("Core evidence matches. This check cannot certify entry, public post, or recipient eligibility.")
+
+
+if __name__ == "__main__":
+    main()

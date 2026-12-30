@@ -2,6 +2,8 @@
 
 Review date · December 30, 2026 · Fly event page and submission form rechecked December 30
 
+[Verified numbers for the five-step demo](entry-evidence.md) · [Compare actual revisions](https://saimanas2106.github.io/detour-loop/changes/) · [Methods](revision-check.md)
+
 ## The first minute
 
 Start the [guided review](https://saimanas2106.github.io/detour-loop/demo/). Move from **Boston** at 05:02 to 05:05, try **Both lifts** in **Busan**, change a direction into a warning in **Try an edit**, then open **Evidence**. Finish in [Impact](https://saimanas2106.github.io/detour-loop/demo/#impact) by showing the editor’s first reading list. Ten fewer lines to open across five example drafts is a concrete improvement over opening everything. An editor needs to decide what to hold, what to keep and when to check again. Anyone who wants to investigate further can open the full desk. The longer examples below are optional.
@@ -40,7 +42,7 @@ Back at Maverick, advance to 08:00. Point to the expired estimate before opening
 
 ## What the competition requires
 
-The [Fly.io rules](https://fly.io/hackmas/) call for a personal agent built during December 26–January 1, running on a Fly Sprite and using at least one actual Sprites connector. A Fly account is required. AI development tools are allowed. Sweden is outside the listed geographic restrictions. Fly’s terms apply. The organizers publish no weighted scoring rubric and explicitly say video does not affect the score.
+The [Fly.io rules](https://fly.io/hackmas/) call for a personal agent built during December 26–January 1, running on a Fly Sprite and using at least one actual Sprites connector. A Fly account is required. AI development tools are allowed. Sweden is outside the listed geographic restrictions. [Fly’s terms](https://fly.io/legal/terms-of-service/) apply. The organizers publish no weighted scoring rubric and explicitly say video does not affect the score.
 
 **Verified privately on December 30.** A repeat run matched all 62 candidate ranks and scores. The Sprite and laptop produced the same original guided review. The new Impact step runs locally on top of that recorded evidence. Work began within the event window. The [recorded run](verification.md) processed 20 observations on a private Sprite. The agent made 11 fresh searches through the Pinecone connector, reused three results and skipped six observations. [Pinecone’s announcement under Updates](https://ke.linkedin.com/company/pinecone-io) identifies use of its connector as a condition for its AirPods Pro 3 prize. No further selection criteria were visible there. Check daily announcements again before release.
 
@@ -48,7 +50,7 @@ The [Fly.io rules](https://fly.io/hackmas/) call for a personal agent built duri
 
 The [volunteer pilot](https://saimanas2106.github.io/detour-loop/) lets adults review six historical notices without automatically sending their answers. It is separate from the agent demo and competition announcement.
 
-**[Public demo](https://saimanas2106.github.io/detour-loop/demo/) verified on December 30.** The signed-out page matched the offline build byte for byte. The original pilot stayed unchanged. The tagged announcement and form submission are separate and still pending. The [official form](https://docs.google.com/forms/d/e/1FAIpQLSfyfa0GMCBakU0rt54H54aFKYaVroS7R0yL96fNtbItREuRxg/viewform) requires a public GitHub repository, public demo URL and public post URL. Include a short demo and tag @flydotio on X, Bluesky, LinkedIn or Reddit. Supply entrant details, agent name, connector and a one- or two-sentence description. Verify all three links signed out. Submit by January 1 at 11:59 pm Pacific, equivalent to January 2 at 08:59 CET. Keep the demo available through the January 4–7 announcement period. The form leaves the required hosting duration unspecified.
+**[Public demo](https://saimanas2106.github.io/detour-loop/demo/) verified on December 30.** The signed-out page matched the offline build byte for byte. The [revision exercise](https://saimanas2106.github.io/detour-loop/changes/) is a separate read-only page. The original pilot stayed unchanged. The tagged announcement and form submission are separate and still pending. The [official form](https://docs.google.com/forms/d/e/1FAIpQLSfyfa0GMCBakU0rt54H54aFKYaVroS7R0yL96fNtbItREuRxg/viewform) requires a public GitHub repository, public demo URL and public post URL. Include a short demo and tag @flydotio on X, Bluesky, LinkedIn or Reddit. Supply entrant details, agent name, connector and a one- or two-sentence description. Verify all three links signed out. Submit by January 1 at 11:59 pm Pacific, equivalent to January 2 at 08:59 CET. We plan to keep the demo available through the January 4–7 announcement period. The form leaves the required hosting duration unspecified.
 
 ## What other builders are showing
 

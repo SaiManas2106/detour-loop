@@ -2,7 +2,7 @@
 
 [Start with the guided review](README.md) · [Compare 13 languages](docs/field-panel.md#what-changed-across-the-268-passages) · [Check date-dependent directions](docs/phases-results.md) · [Compare location edits](docs/location-transfer.md) · [Check fresh location results](docs/wayfinding-confirmation.md) · [Inspect the development history](docs/progress.md)
 
-[Test 110 revised notices and 171 drafts](docs/update-audit.md) · [Unnumbered backups in Buffalo and a Detroit control](docs/street-review.md) · [How long a decision stayed current](docs/current-review.md)
+[Reconcile the demo with the evidence](docs/entry-evidence.md) · [Compare 146 actual revisions](docs/revision-check.md) · [Reveal one edit](https://saimanas2106.github.io/detour-loop/changes/) · [Test 110 revised notices and 171 drafts](docs/update-audit.md) · [Unnumbered backups in Buffalo and a Detroit control](docs/street-review.md) · [How long a decision stayed current](docs/current-review.md)
 
 **Would you publish a detour that sends someone back to the broken elevator?**
 
@@ -200,7 +200,7 @@ The [original Pinecone test](docs/search-quality.md) asked 145 questions about 2
 
 The [Canadian checks](docs/canada.md) found zero false flags in seven official passages. These contained no numbered alternatives. A separate third-party archive example has two alternative elevator IDs and lacks direct agency verification.
 
-[Try the voluntary six-notice pilot](https://saimanas2106.github.io/detour-loop/) · [How responses are handled](docs/volunteer.md). This separate exercise uses historical Boston examples and requires no login. Human results are pending.
+[Try the voluntary six-notice pilot](https://saimanas2106.github.io/detour-loop/) · [How responses are handled](docs/volunteer.md). This separate exercise uses historical Boston examples and requires no login. This untimed feedback does not measure staff time or validate performance on new agencies.
 
 ## Can the reader distinguish a direction from a warning?
 

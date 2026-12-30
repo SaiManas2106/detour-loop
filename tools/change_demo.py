@@ -53,7 +53,7 @@ def page(sample):
                         "<style>" + (root / "changes.css").read_text(encoding="utf-8") + "</style>")
     html = html.replace("<!--recorded-->", json.dumps(sample, separators=(",", ":")).replace("<", r"\u003c"))
     script = (root / "changes.js").read_text(encoding="utf-8")
-    public = script.split("/*local-begin*/")[0] + script.split("/*local-end*/")[1]
+    public = script.split("/*local-begin*/")[0].rstrip() + script.split("/*local-end*/")[1]
     html = html.replace('<script src="/changes.js"></script>', "<script>" + public + "</script>")
     html = html.replace('<!--policy-->', '''<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">''')
     if any(token in html for token in ('src="/', 'href="/', "<form", "<textarea", 'fetch(', '/api/')):

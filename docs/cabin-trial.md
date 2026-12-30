@@ -15,7 +15,7 @@ Count unique passenger (notice, ID) links with [the existing rule](relations.md#
 
 ## First reading
 
-[Where the reader missed identifiers across 181 passages](reader-coverage.md) · [Private Portuguese review](operator-panel.md)
+[Where the reader missed identifiers in the expanded panel](reader-coverage.md) · [Private Portuguese review](operator-panel.md)
 
 [Reference lock](https://github.com/SaiManas2106/detour-loop/commit/404ac8d) · [Predictions](../data/relations/cabin-readings.json) · [Reproduction](../tools/transit_cabins.py)
 
