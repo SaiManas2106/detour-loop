@@ -5,6 +5,58 @@ const path=require('node:path');
 const assert=require('node:assert/strict');
 const film=process.argv.includes('--with-film');
 
+// Exercise the actual tab order, including replacing a card while its control has focus.
+async function keys(p){
+  await p.locator('#walkTitle').waitFor();
+  const press=key=>p.keyboard.press(key);
+  const focused=selector=>p.evaluate(s=>document.activeElement.matches(s),selector);
+  const tabTo=async selector=>{
+    for(let n=0;n<16;n++){
+      if(await focused(selector))return;
+      await press('Tab');
+    }
+    assert.fail('Not reachable using Tab: '+selector);
+  };
+  const advance=async()=>{
+    await tabTo('#walkNext');
+    await press('Enter');
+    assert.ok(await focused('#walkTitle'));
+  };
+  const card=p.locator('#walkCard');
+  const image=card.getByRole('img');
+  const status=p.locator('#walkAnnouncement');
+  assert.match(await image.getAttribute('aria-label'),/965.*966.*points back to lift 965/);
+  await tabTo('[data-pick="0"]');
+  await press('Space');
+  assert.ok(await focused('[data-pick="0"][aria-pressed="true"]'));
+  assert.match(await status.textContent(),/status of lift 966 is unconfirmed/);
+  await press('Tab');
+  await press('Enter');
+  assert.match(await status.textContent(),/points back to lift 965/);
+  await advance();
+  assert.match(await image.getAttribute('aria-label'),/status of lift 2 is unconfirmed/);
+  await tabTo('[data-pick="1"]');
+  await press('Space');
+  assert.match(await status.textContent(),/points back to lift 1/);
+  await advance();
+  await tabTo('#walkInput');
+  assert.equal(await card.getByRole('textbox',{name:/Lift 402/}).count(),1);
+  await press('Tab');
+  await press('Enter');
+  assert.match(await card.getByRole('status').innerText(),/One conflict remains/);
+  await advance();
+  await tabTo('[data-pick="1"]');
+  await press('Enter');
+  assert.match(await status.textContent(),/courtyard lift/);
+  await tabTo('#walkCard summary');
+  await press('Space');
+  assert.match(await card.innerText(),/11 times/);
+  await tabTo('#walkNext');
+  await press('Enter');
+  assert.equal(await p.locator('#brief').isVisible(),false);
+  assert.ok(await focused('#reviewTab'));
+}
+
 async function tour(p,width){
   const at=s=>p.locator(s);
   const click=s=>at(s).click();
@@ -125,6 +177,13 @@ async function tour(p,width){
       p.on('request',req=>{if(/^https?:/.test(req.url()))network.push(req.url().slice(0,50))});
       p.setDefaultTimeout(11000);
       await p.goto(pathToFileURL(path.resolve('artifacts',filename)).href);
+      if(width===390){
+        await p.emulateMedia({forcedColors:'active'});
+        await keys(p);
+        await p.emulateMedia({forcedColors:'none'});
+        await p.reload();
+        console.log('Keyboard-only review, accessible directions and live feedback in forced colors.');
+      }
       await tour(p,width);
       await p.close();
       console.log('Guided review verified at',width);

@@ -26,7 +26,9 @@
   const arrow=(reverse=false)=>'<svg '+(reverse?'class="walkBack"':'')+' viewBox="0 0 96 16" aria-hidden="true"><path d="M2 8H92M84 1L92 8L84 15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const lift=(id,down)=>'<div class="walkLift '+(down?'':'walkUnknown')+'"><b>'+esc(id)+'</b><small>'+(down?'Outage':'Unconfirmed')+'</small></div>';
   function diagram(a,b,both){
-    return '<div class="walkScene" aria-hidden="true">'+lift(a,true)+'<div class="walkArrow">'+arrow()+
+    const description='Lift '+a+' is out. Its detour points to lift '+b+'. '+
+      (both?'Lift '+b+' is also out and points back to lift '+a+'.':'The status of lift '+b+' is unconfirmed.');
+    return '<div class="walkScene" role="img" aria-label="'+esc(description)+'">'+lift(a,true)+'<div class="walkArrow">'+arrow()+
       '<span>'+(both?'Loop':'Use instead')+'</span>'+(both?arrow(true):'')+'</div>'+lift(b,both)+'</div>';
   }
   const board=(label,kind,chart='')=>'<div class="walkBoard"><div class="walkBoardTop"><strong>'+esc(label)+'</strong><span>'+esc(kind)+'</span></div>'+chart+'</div>';
@@ -157,7 +159,9 @@
       picked[step]=Number(btn.dataset.pick);
       updateCard();
       host.querySelector('[data-pick="'+picked[step]+'"]').focus({preventScroll:true});
-      $('#walkAnnouncement').textContent=($('#walkCard .walkResult')||$('#walkCard .walkText')).innerText;
+      const direction=$('#walkCard .walkScene')?.getAttribute('aria-label');
+      const decision=($('#walkCard .walkResult')||$('#walkCard .walkText')).innerText;
+      $('#walkAnnouncement').textContent=direction?direction+' '+decision:decision;
     }else if(btn.id==='flipWording'){
       wording=wording===warning?baseline:warning;
       $('#walkInput').value=wording;checkEdit();
