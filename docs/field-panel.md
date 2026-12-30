@@ -72,6 +72,10 @@ The [reader at 49792ae](https://github.com/SaiManas2106/detour-loop/commit/49792
 
 ## What changed across the 268 passages?
 
+[Explore the readings by language and source](https://saimanas2106.github.io/detour-loop/demo/#languages). Start with Japan. At Hotel Hewitt Koshien the reader now separates lifts 1 and 2, the alternatives, from lift 3 under repair. Switch to Swedish or Norwegian to inspect an access condition.
+
+[![The earlier reading, current reading and project labels for a Japanese lift repair](language-review.png)](https://saimanas2106.github.io/detour-loop/demo/#languages)
+
 The [comparison rules](https://github.com/SaiManas2106/detour-loop/commit/f3b7e71) were committed before the full replay. The 16 earlier rounds tested different versions of the reader. Each passage now has one more reading from the same December 30 code. The comparison covers three fields together. They are the complete set of recommended passenger lift IDs, the complete set of restricted lift IDs and the presence of an access condition.
 
 **128 → 226 passages matched all three project labels.** Of the 268, 127 stayed fully correct, 99 became fully correct, one moved out of full agreement and 41 still differed. At least one field improved in 103 passages across ten languages. A passage can improve on one field and worsen on another. An empty set can also be correct. These numbers include controls and known development material. The labels were prepared with AI assistance. This is a retrospective software check.

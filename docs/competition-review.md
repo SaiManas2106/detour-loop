@@ -4,11 +4,13 @@ Review date · December 30, 2026 · Fly event page and submission form rechecked
 
 ## The first minute
 
-Start the [guided review](https://saimanas2106.github.io/detour-loop/demo/). Move from **Boston** at 05:02 to 05:05, try **Both lifts** in **Busan**, change a direction into a warning in **Try an edit**, then open **Evidence**. An editor needs to decide what to hold, what to keep and when to check again. Anyone who wants to investigate further can open the full desk. The longer examples below are optional.
+Start the [guided review](https://saimanas2106.github.io/detour-loop/demo/). Move from **Boston** at 05:02 to 05:05, try **Both lifts** in **Busan**, change a direction into a warning in **Try an edit**, then open **Evidence**. Finish in [Impact](https://saimanas2106.github.io/detour-loop/demo/#impact) by showing the editor’s first reading list. Ten fewer lines to open across five example drafts is a concrete improvement over opening everything. An editor needs to decide what to hold, what to keep and when to check again. Anyone who wants to investigate further can open the full desk. The longer examples below are optional.
 
 **Lead with the editor’s decision.** At Maverick, one outage notice directs readers to lift 966. The notice for 966 points back to 965. An editor needs to know which lines to hold, what else remains usable in the draft and when to revisit the decision. Let judges see the original instructions before introducing the technology.
 
 **Then switch to Busan.** Open **Busan** and select **Both lifts**. Ask which instruction could still go into the bulletin. Show [rows 1 and 3](busan.md) and switch back to one failure. These are real contingency plans tested against simulated failures. The same cycle check works before maintenance. Distinguish the local simulation from the recorded Sprite run. Never imply that 84 simultaneous incidents happened.
+
+For a second minute, [open the language comparison](https://saimanas2106.github.io/detour-loop/demo/#languages). In Japan the reader distinguishes two alternatives from a lift under repair. Change the language to Swedish and show a condition on getting assistance. The comparison covers 268 familiar passages across 13 languages. Then [inspect the six timing pairs](https://saimanas2106.github.io/detour-loop/demo/#performance). Reusing unchanged readings cut median processing time from 119.86 to 4.76 seconds on one laptop. The editor still makes the decision.
 
 ## Questions for a deeper review
 
@@ -26,7 +28,7 @@ Back at Maverick, advance to 08:00. Point to the expired estimate before opening
 
 The [Fly.io rules](https://fly.io/hackmas/) call for a personal agent built during December 26–January 1, running on a Fly Sprite and using at least one actual Sprites connector. A Fly account is required. AI development tools are allowed. Sweden is outside the listed geographic restrictions. Fly’s terms apply. The organizers publish no weighted scoring rubric and explicitly say video does not affect the score.
 
-**Verified privately on December 30.** A repeat run matched all 62 candidate ranks and scores. The Sprite and the public demo produced identical guided HTML. Work began within the event window. The [recorded run](verification.md) processed 20 observations on a private Sprite. The agent made 11 fresh searches through the Pinecone connector, reused three results and skipped six observations. [Pinecone’s announcement under Updates](https://ke.linkedin.com/company/pinecone-io) identifies use of its connector as a condition for its AirPods Pro 3 prize. No further selection criteria were visible there. Check daily announcements again before release.
+**Verified privately on December 30.** A repeat run matched all 62 candidate ranks and scores. The Sprite and laptop produced the same original guided review. The new Impact step runs locally on top of that recorded evidence. Work began within the event window. The [recorded run](verification.md) processed 20 observations on a private Sprite. The agent made 11 fresh searches through the Pinecone connector, reused three results and skipped six observations. [Pinecone’s announcement under Updates](https://ke.linkedin.com/company/pinecone-io) identifies use of its connector as a condition for its AirPods Pro 3 prize. No further selection criteria were visible there. Check daily announcements again before release.
 
 **Public code.** The [source and version history](https://github.com/SaiManas2106/detour-loop) are public. The [progress record](progress.md) links the first measurements, corrections and limitations.
 

@@ -2,6 +2,12 @@
 
 An editor sees two separate problems. A draft can mention the wrong lift without giving its number. A search can also retrieve a perfectly unrelated sentence. The useful question is how much text the editor sees **and** what the shortlist misses. [Study plan](impact-plan.md) · [Line-level results](../data/impact.json) · [Original labels](retrieval.md)
 
+## Inspect the decision
+
+[Open the initial queue](https://saimanas2106.github.io/detour-loop/demo/#impact) and choose a draft. Compare all sentences, number matching and the agent. Expand the list to see what the editor can set aside on the first pass. Across the five fictional drafts, that is **10 fewer sentences out of 22**. Exclude ambiguous references to see why three of the 12 suggestions could be extra work even when all nine clear references are found.
+
+[Compare the timing pairs](https://saimanas2106.github.io/detour-loop/demo/#performance) to see how quickly the engine can repeat a check. A December 30 rerun on the Boston archive again produced identical results at all 8,664 checkpoints with and without reuse. The medians below use the original six pairs. The [multilingual comparison](https://saimanas2106.github.io/detour-loop/demo/#languages) separately asks what the reader understood.
+
 ## What can I check before two lifts close?
 
 Choose **Quick tour → Test two Busan outages**. [Busan’s 932 contingency records](busan.md) contain 84 reciprocal pairs where each individual plan names the other lift. With both unavailable the editor should hold both instructions. The desk exposes the source rows and flags two pairs with conflicting line labels. Matching by station name and lift number alone would have added four unsupported candidates. These are potential review decisions. The dataset does not measure concurrent failures or harm prevented.
