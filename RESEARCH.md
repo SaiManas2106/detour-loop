@@ -1,6 +1,6 @@
 # Detour Loop research and reproduction guide
 
-[Start with the guided review](README.md) · [Compare 13 languages](docs/field-panel.md#what-changed-across-the-268-passages) · [Check date-dependent directions](docs/phases-results.md) · [Inspect the development history](docs/progress.md)
+[Start with the guided review](README.md) · [Compare 13 languages](docs/field-panel.md#what-changed-across-the-268-passages) · [Check date-dependent directions](docs/phases-results.md) · [Compare location edits](docs/location-transfer.md) · [Check fresh location results](docs/wayfinding-confirmation.md) · [Inspect the development history](docs/progress.md)
 
 **Would you publish a detour that sends someone back to the broken elevator?**
 

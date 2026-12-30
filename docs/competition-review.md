@@ -10,6 +10,8 @@ Start the [guided review](https://saimanas2106.github.io/detour-loop/demo/). Mov
 
 **Then switch to Busan.** Open **Busan** and select **Both lifts**. Ask which instruction could still go into the bulletin. Show [rows 1 and 3](busan.md) and switch back to one failure. These are real contingency plans tested against simulated failures. The same cycle check works before maintenance. Distinguish the local simulation from the recorded Sprite run. Never imply that 84 simultaneous incidents happened.
 
+**If a judge asks about unnumbered lifts**, [try the ticket hall](https://saimanas2106.github.io/detour-loop/demo/#location). Ask where they would look for the lift. The original says across from the ticket machines. The draft puts it next to them. Remove the location and then restore it. The editor can see exactly what to repair. In [controlled edits](location-transfer.md) the desk pinpointed 28 problems, up from two. In a [separate check](wayfinding-confirmation.md) it located three of five unfamiliar instructions, including both works notices. The reader still requires review.
+
 For a second minute, [open the language comparison](https://saimanas2106.github.io/detour-loop/demo/#languages). In Japan the reader distinguishes two alternatives from a lift under repair. Change the language to Swedish and show a condition on getting assistance. The comparison covers 268 familiar passages across 13 languages. Then [inspect the six timing pairs](https://saimanas2106.github.io/detour-loop/demo/#performance). Reusing unchanged readings cut median processing time from 119.86 to 4.76 seconds on one laptop. The editor still makes the decision.
 
 ## Give the judge the next decision

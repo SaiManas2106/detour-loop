@@ -2,6 +2,14 @@
 
 An editor sees two separate problems. A draft can mention the wrong lift without giving its number. A search can also retrieve a perfectly unrelated sentence. The useful question is how much text the editor sees **and** what the shortlist misses. [Study plan](impact-plan.md) · [Line-level results](../data/impact.json) · [Original labels](retrieval.md)
 
+## When the only clue is a landmark
+
+[Try the location comparison](https://saimanas2106.github.io/detour-loop/demo/#location). Start with a fictional notice that places the lift across from the ticket machines. The draft moves it beside them. A generic request to check the lift leaves the editor to find the difference. Here both places are highlighted. Remove the location to see the missing detail, then keep it to see which check remains.
+
+[![The draft says next to the ticket machines. The original says across from them. Both phrases are highlighted for the editor.](location-review.png)](https://saimanas2106.github.io/detour-loop/demo/#location)
+
+Across 14 fictional notices, the earlier reader localized one change and one omission. The revised reader localized all 14 changes and 14 omissions. Neither reported a change on the 14 unchanged drafts. That is **26 additional edits explained**, with all 42 drafts still held for a person. See the [controlled test](location-transfer.md) and [separate Japanese check](wayfinding-confirmation.md). The [offline exercise](location-review.md) is designed to test whether a person makes a better decision with these highlights. No labor savings have been measured.
+
 ## Inspect the decision
 
 [Open the initial queue](https://saimanas2106.github.io/detour-loop/demo/#impact) and choose a draft. Compare all sentences, number matching and the agent. Expand the list to see what the editor can set aside on the first pass. Across the five fictional drafts, that is **10 fewer sentences out of 22**. Exclude ambiguous references to see why three of the 12 suggestions could be extra work even when all nine clear references are found.

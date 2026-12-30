@@ -296,3 +296,11 @@ The [updated demo](https://github.com/SaiManas2106/detour-loop/commit/241eeb09bb
 In each batch the [conditional third line](second-look.md) retained every required line found by always opening three while showing 23 fewer sentences at first. The comparison also runs with local word search first. It tied on the later batch. The [live page](https://github.com/SaiManas2106/detour-loop/commit/b85006f929230812e5fe883ac5a9409ae058dbc1) passed the signed-out checks. The volunteer page and recorded Sprite inputs are unchanged.
 
 The [separate outage check](authority-check.md) added Hungarian and Swedish authority notices and a new Chinese notice from a familiar operator. No track, date or ordinal became a recommended lift. Both readers missed a direction to the opposite lift. No named replacement qualified for measuring transfer.
+
+## December 30 · When a lift has no number
+
+The [reader comparison](location-transfer.md) now checks the printed place before leaving the decision with an editor. The [guided ticket hall](https://saimanas2106.github.io/detour-loop/demo/#location) lets reviewers move a lift, erase its location or keep it in any of nine languages. On the [42 controlled edits](impact.md#when-the-only-clue-is-a-landmark), the number of specific problems explained rose from two to 28.
+
+The [first outside check](wayfinding-results.md) found no initial transfer gain. A comparison against longer archived texts caught an embedded repeat. The revised reader recovers the missed street and footbridge in a retest. A [new group locked after revision](wayfinding-confirmation.md) gave three exact locations in five instructions, up from zero. It includes a city notice about a familiar rail network. Two entrance descriptions remain unresolved.
+
+An end-to-end regression found a separate problem on a Boston passage with a number and a landmark together. The [repair](https://github.com/SaiManas2106/detour-loop/commit/4b0789e) preserves the matched status for a wording-equivalent copy without weakening the human hold. All 792 prior comparisons passed again. The [private comparison](location-review.md) separately tests human decisions with and without highlights.
