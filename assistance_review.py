@@ -12,6 +12,7 @@ import japanese_access
 import rotating_service
 import lift_locations
 import lift_relations
+import lift_document
 import closure_evidence
 import qualified_lifts
 import access_instructions
@@ -423,9 +424,14 @@ def predict_closures(text, weights, *, choose=audience_role.select):
     return closure_evidence.apply(text, row, base.record_affected)
 
 
-def predict(text, weights, *, choose=audience_role.select):
+def predict_relations(text, weights, *, choose=audience_role.select):
     row = predict_closures(text, weights, choose=choose)
     return lift_relations.apply(text, row, base.record_affected)
+
+
+def predict(text, weights, *, choose=audience_role.select):
+    row = predict_relations(text, weights, choose=choose)
+    return lift_document.apply(text, row, base.record_affected)
 
 
 def changed_support(text,draft,source,target):

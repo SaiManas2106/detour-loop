@@ -138,7 +138,14 @@ class InstructionScopeTest(unittest.TestCase):
                   text + " Delivery only.", text.replace("required", "required after hours"),
                   text.replace("no ", ""), text.replace("level 2", "lift 17")):
             self.assertEqual(s, instruction_scope.reading_context(s))
-            self.assertEqual(reader.predict_instructions(s, self.weights)["model"], self.read(s)["model"])
+            earlier = reader.predict_instructions(s, self.weights)["model"]
+            self.assertEqual(earlier, reader.predict_relations(s, self.weights)["model"])
+            # An access-card waiver doesn't cancel a separate staff restriction.
+            if s.startswith("For staff only."):
+                self.assertEqual(["05"], earlier)
+                self.assertEqual([], self.read(s)["model"])
+            else:
+                self.assertEqual(earlier, self.read(s)["model"])
 
     def test_plain_sign_is_distinct_from_a_lift_direction(self):
         text = "Follow the sign access to D3-M9 where you can take lift 08 to level 3."

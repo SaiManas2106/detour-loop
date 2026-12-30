@@ -34,3 +34,25 @@ Count distinct passenger links and affected links separately per passage. A lift
 ## Separate stress test
 
 [18 new layouts](../data/relations/stress.json) use four sets of three disjoint codes in three cyclic assignments each. The 216 generated texts share wording within each layout. Report both exact sets together, each role separately, losses and variation under relabeling. A withdrawn instruction is obsolete, a question leaves status unresolved, and employee access is outside passenger scope. The layouts were written after the model freeze. They never contribute observations to the operator score.
+
+## Results before adding document structure
+
+[Pre-scoring commit](https://github.com/SaiManas2106/detour-loop/commit/57ab6d2) · [First readings](../data/assistance-wayfinding-closure-transfer-first.json) · [Retest](../data/relations/document-retest.json)
+
+The new ferry outage produced zero false links. It has no passenger ID, so precision and recall on new operators are **undefined**. No operator can be omitted while retaining a test. Of the eight other direct cases the first reader found four of nine passenger links with no extras. Six known or related cases produced one correct and two extra links, with one missed. The indexed club notice contributed one missed link.
+
+Both false suggestions in the [two-phase project](https://news.med.virginia.edu/community/mckim-hall-elevators-being-upgraded/) referred to the equipment being upgraded. The first model could see the numbers but lost the subject between the heading and a later reference. We also saw a list whose introductory instruction applied to more items than the reader recognized. On seeing these errors we moved the whole set to development and preserved the first score. No threshold was selected on these passages.
+
+The [document reader](../lift_document.py) connects adjacent heading and status, list and rows, and equipment and status cells. It limits withdrawal, question and employee-only evidence to its scope. It retains original offsets, treats numbered tracks as locations and keeps proposed repairs separate from claims about current service. Human review remains mandatory.
+
+| All 16 mixed passages | Passenger correct / extra / missed | Precision | Recall | Affected correct / extra / missed | Exact locations |
+|---|---|---:|---:|---|---:|
+| Previous release | 5 / 2 / 7 | 71.43% | 41.67% | 3 / 0 / 5 | 1/5 |
+| Frozen role model, first reading | 5 / 2 / 7 | 71.43% | 41.67% | 5 / 0 / 3 | 1/5 |
+| Document reader, familiar retest | 11 / 0 / 1 | 100% | 91.67% | 7 / 0 / 1 | 4/5 |
+
+The remaining missed IDs are in the indexed upgrade. There were zero extra location prompts on the controls. At the airport, the same bridge appears twice. The locked coordinate points to the walking step, while the revised reader highlights the occurrence in the lift instruction. We keep the original score. Across the earlier 1,403 texts the latest reader preserved every ID set from the role model.
+
+Across the 216 additional stress cases the original, role and document readers got both roles exactly right on 120, 156 and 216 respectively. The role model's passenger precision was 192/216 (88.89%) and recall was 192/204 (94.12%). Replacing all three codes gave the same role assignment within each of the 18 templates, even when wrong. The document reader got 204/204 with zero extras after the errors were seen. These constructed edits measure regressions only.
+
+Run `python -B tools/relation_field.py` and `python -B tools/document_study.py` to recount the locked results and rerun the contrasts. Add `--captures artifacts` with the original archive for inference and source integrity checks.

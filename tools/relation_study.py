@@ -12,7 +12,7 @@ import assistance_review as reader
 from tools import closure_field, closure_edits, operator_gate
 
 REPORT = ROOT / "data" / "relations" / "replay.json"
-VERSIONS = (reader.predict_closures, reader.predict)
+VERSIONS = (reader.predict_closures, reader.predict_relations)
 FIELDS = ("passenger", "affected")
 BANKS = (("107", "208", "309"), ("05", "07", "09"), ("J24", "Q16", "T34"), ("22C", "26B", "31A"))
 # Cases for engineering, including permutations never used to fit weights.
