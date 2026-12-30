@@ -42,12 +42,14 @@ Run `python -B tools/replay.py` with Python 3.11+ and open `artifacts/Detour-Loo
 | [22 later publishers](docs/sections-results.md) | 3 → 4 automatic Norwegian holds | All 14 useful passages reached the editor, ten via optional checks. The Japanese range was missed. Neither new transit operator directed passengers to a numbered substitute. |
 | [26 new publishers](docs/ranges-results.md) | 12/12 Norwegian referrals in both versions | No first-reading gain. Four Japanese suggestions from freight and work schedules were incorrect. |
 | [14 later direct publishers](docs/ranges-results.md#follow-up-test-on-14-later-direct-publishers) | 7/7 Norwegian referrals in both versions | The revised reader highlighted one more floor restriction inside an existing hold. Both versions missed four Japanese conditions. |
+| [Dated Japanese alternatives](docs/phases-results.md) | All 120 fictional date swaps flagged | On nine new publishers both versions held 1/8 access conditions and found 1/7 affected IDs. |
+| [14 new Japanese publishers](docs/phases-results.md#two-first-readings) | Access holds rose from 0/11 to 7/11 | All seven gains were in facilities. Both readers missed 3/3 transport conditions and 7/7 affected IDs. |
 
 Neither of the two earlier passenger ID tests added a false suggestion. Neither improved on direct sources alone. Run `python -B tools/transfer_summary.py` to remove each publisher in turn. Both ID gains can disappear when one source is left out. The Scandinavian test retains five to six additional correct holds. These are separate first readings with different versions. These guidance tests cannot establish transit outage precision.
 
 **What still fails?** On [separate lift works](docs/priority-results.md#numbered-lift-outages) both versions missed the two hotel replacement IDs and a parking alternative in a work specification. An [airport authority record](docs/detour-controls.md) named the lift absorbing traffic, but the reader missed the closure warning. Five quoted Norwegian detours now trigger holds after development. Four were missed on first reading. No new transport authority issued a direct numbered replacement instruction in this sample.
 
-The [private paired review form](docs/field-panel.md) covers 245 passages in 13 languages. It counts disagreement, uncertainty, missing readings and useful instructions lost under a new review policy. Independent human validation is pending.
+The [private paired review form](docs/field-panel.md) covers 268 passages in 13 languages. It counts disagreement, uncertainty, missing readings and useful instructions lost under a new review policy. Independent human validation is pending.
 
 <details>
 <summary>Explore more examples and previous field results</summary>
