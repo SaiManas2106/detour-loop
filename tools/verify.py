@@ -217,6 +217,7 @@ def main():
         ("Norwegian directions", [*PYTHON, "tools/priority_check.py", "--travel"]),
         ("Japanese works and Norwegian guidance", [*PYTHON, "tools/works_check.py"]),
         ("Dated lift rows and boarding requests", [*PYTHON, "tools/dated_check.py"]),
+        ("Multi-lift restrictions and access limits", [*PYTHON, "tools/banks_check.py"]),
         ("Busan reciprocal pairs", [*PYTHON, "tools/busan.py"]),
         ("arrival regression", [*PYTHON, "tools/arrival_check.py"]),
         ("arrival follow-up", [*PYTHON, "tools/arrival_check.py", "--fresh"]),
