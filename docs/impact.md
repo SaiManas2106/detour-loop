@@ -16,7 +16,11 @@ Across 14 fictional notices, the earlier reader localized one change and one omi
 
 [![The closed ID and copied ID are highlighted in the German notice and English draft. The editor sees why to hold it.](closure-review.png)](https://saimanas2106.github.io/detour-loop/demo/#closure)
 
-**What changed for an editor?** Both versions held 48 drafts. The revised desk gave a specific reason in 24 additional cases and never accused the other 24 of reusing that ID. [Four constructed sentence forms](closure-transfer.md) account for all 48. With [seven new drafts against real ferry notices](closure-results.md#what-happened-to-proposed-directions), all still needed manual comparison. We measured the number of specific explanations. We have no measured reduction in staff time.
+**What changed for an editor?** Both versions held 48 drafts. The revised desk gave a specific reason in 24 additional cases and never accused the other 24 of reusing that ID. [Four constructed sentence forms](closure-transfer.md) account for all 48. With [seven new drafts against real ferry notices](closure-results.md#what-happened-to-proposed-directions), all still needed manual comparison. On [retest with the new reader](relations.md), all seven holds gave a reason. The editor could distinguish a closed asset, a listed replacement, an unlisted choice or a changed location. We have no measured reduction in staff time.
+
+### When the source contradicts itself
+
+[Historical Boston alert 1047709](lamp-wording.md) identifies 858 as unavailable and later directs passengers to that ID. A local draft naming 858 triggered a reuse warning and a source conflict. Changing the draft to 777 removed the reuse warning while leaving the source conflict open. Both drafts stayed on hold. The number 777 was a constructed test input. This check can show an editor why changing one number is insufficient. It cannot verify access or recommend a route.
 
 ## Inspect the decision
 

@@ -24,3 +24,21 @@ At 37 columns, the first pass gained 16 correct links but lost five, failing the
 Freeze the reader. Test every other integer width from 32 to 100 excluding the four used in development (37, 58, 71 and 94). Use all 196 public examples at every width, including any strings that are unchanged. Keep both versions, all failures and previously correct links lost at any width. These 12,740 pairs share 196 notices. Report the lowest precision, lowest recall, count of widths at 95%, and count satisfying the stricter no-loss rule. Avoid inferring agency transfer or statistical independence from line lengths.
 
 Run `python -B tools/reflow_study.py` for the first comparisons. The [wider check](../tools/width_sweep.py) uses the same public source, annotation and wrapping method. No new operator, volunteer or cloud observation enters this test.
+
+## All 65 additional widths, scored once
+
+[Code and plan before scoring](https://github.com/SaiManas2106/detour-loop/commit/4816948) · [Width-by-width results and lost links](../data/relations/widths.json)
+
+The frozen reader reached **at least 95% precision at all 65 widths**, up from 11. Recall rose at every width. The stricter requirement of preserving every previously correct link passed at **63/65** widths. Two previously correct links disappeared while 850 link observations were recovered. There were 7,419 distinct formatted inputs among the 12,740 pairs. Counting recurring formats equally answers how the reader behaves across these widths on these messages.
+
+| Outcome | Before rejoining | After rejoining |
+|---|---:|---:|
+| Correct / extra / missed | 9,446 / 1,041 / 889 | 10,294 / 71 / 41 |
+| Precision over repeated layouts | 90.07% | 99.32% |
+| Recall over repeated layouts | 91.40% | 99.60% |
+| Lowest precision (32 columns) | 79.27% | 96.88% |
+| Lowest recall (32 columns) | 81.76% | 97.48% |
+
+The two losses involved a list split across parentheses (alert 335995, lift 978, width 32) and a walking direction with a separate asset line (alert 332630, lift 892, width 79). Both remain in the score and the model was left unchanged. These are controlled English formatting tests on a familiar network. They establish sensitivity to layout, without establishing an accuracy rate on new operators or languages.
+
+Run `python -B tools/width_sweep.py` to check the totals. Use `--rerun` for fresh offline predictions over all 12,740 pairs. The script caches identical inputs locally within the process.

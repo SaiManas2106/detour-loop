@@ -10,7 +10,7 @@ Start the [guided review](https://saimanas2106.github.io/detour-loop/demo/). Mov
 
 **Then switch to Busan.** Open **Busan** and select **Both lifts**. Ask which instruction could still go into the bulletin. Show [rows 1 and 3](busan.md) and switch back to one failure. These are real contingency plans tested against simulated failures. The same cycle check works before maintenance. Distinguish the local simulation from the recorded Sprite run. Never imply that 84 simultaneous incidents happened.
 
-**If a judge asks what a warning changes**, [open the closed-lift example](https://saimanas2106.github.io/detour-loop/demo/#closure). Lift 37 is out. The English draft tells passengers to use it. Now try another ID. The editor has removed a contradiction, but the replacement still needs confirmation. In [48 controlled edits](closure-transfer.md) the desk gave 24 additional specific warnings without falsely accusing a different lift. In [two real ferry alerts](closure-results.md) seven follow-up drafts still required manual comparison. This distinction matters when explaining why the editor retains the decision.
+**If a judge asks what a warning changes**, [open the closed-lift example](https://saimanas2106.github.io/detour-loop/demo/#closure). Lift 37 is out. The English draft tells passengers to use it. Now try another ID. The editor has removed a contradiction, but the replacement still needs confirmation. In [48 controlled edits](closure-transfer.md) the desk gave 24 additional specific warnings without falsely accusing a different lift. In [two real ferry alerts](closure-results.md) all seven follow-up drafts needed manual comparison. On [retest](relations.md) each hold gave the editor a specific reason. The final decision remains with the editor.
 
 **If a judge asks about unnumbered lifts**, [try the ticket hall](https://saimanas2106.github.io/detour-loop/demo/#location). Ask where they would look for the lift. The original says across from the ticket machines. The draft puts it next to them. Remove the location and then restore it. The editor can see exactly what to repair. In [controlled edits](location-transfer.md) the desk pinpointed 28 problems, up from two. In a [separate check](wayfinding-confirmation.md) it located three of five unfamiliar instructions, including both works notices. The reader still requires review.
 
@@ -76,6 +76,10 @@ None of these pages establishes global novelty or what an operator does internal
 Open **Impact**. Compare reading all 22 sentences with the original top two and the revised shortlist. Use Maverick and Assembly to see why two phrases disappeared from the rankings. Then exclude ambiguous wording. In the strict interpretation the new list adds two unnecessary questions, and a simple local rule ties the revised selection. Keep the two original holds separate from the extra question.
 
 The [workload comparison](impact.md) also distinguishes faster software from time savings for an editor. The laptop reproduced every hourly output with a median engine time of 4.76 seconds versus 119.86 seconds on six paired runs. The benchmark contains repeated instructions. No external editor has supplied a measured time saving.
+
+## What the accuracy numbers mean
+
+On [151 Boston notices](lamp-wording.md), both versions found all 124 passenger links with no extras. Alert 1047709 illustrates why that matters. The unavailable lift was itself recommended. The desk [kept the source conflict open](impact.md#when-the-source-contradicts-itself) even when the editor tried a different number. These are historical texts with AI-assisted labels. For a comparison that actually changed, show [the effect of wrapping the same text](reflow.md). The [operator sample](relations-field.md) has too few new numbered alternatives to estimate performance across operators.
 
 ## Priorities for the remaining work
 

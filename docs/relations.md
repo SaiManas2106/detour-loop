@@ -33,6 +33,10 @@ Keep [the original protocol](operator-holdout.md). Freeze source and weights bef
 
 The primary target requires passenger precision at least 95%, evaluable recall with no decline and no lost previously correct passenger link on direct new operators. Report affected equipment and distinguishing places separately. Report undefined denominators. An exact binomial lower limit can illustrate sample size under independent sampling, but several IDs from one bulletin are clustered. For perspective, 59 independent correct predictions with zero errors would just clear a 95% one-sided lower bound of 95% under that assumption. Targeted samples cannot justify a population guarantee. [NIST exact limits](https://itl.nist.gov/div898/software/dataplot/refman2/auxillar/exacbici.htm)
 
+## Later checks
+
+The [first transfer test](relations-field.md) exposed a document-level problem. A heading can identify the subject of a later sentence. The [historical Boston test](lamp-wording.md) and [line wrapping study](reflow.md) separate original notices, input perturbations and corrected retests. None adds a new operator with a numbered positive. The [wider stress test](reflow.md#all-65-additional-widths-scored-once) reports both the precision target and individual links lost.
+
 ## Reproduction
 
 Run `python -B tools/train_relations.py` to reproduce the weights and `python -B tools/relation_study.py` to recompute the constructed challenge and recount every saved link. Add `--captures artifacts` to the latter for a full local inference replay, contextual invariants and seven editor checks. Raw notices and participant responses stay outside the repository.

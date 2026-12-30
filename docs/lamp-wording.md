@@ -42,6 +42,8 @@ On seeing the original results, we ran four [controlled transformations](../tool
 
 The input layer treats many line endings as hard boundaries. A soft wrap can detach a lift from a closure or an instruction. This 58-column exercise is now a development case. Any change must also be compared on the originals, keep offsets and respect tables, list boundaries, private headings and paragraph breaks. For a separate width test, fix 37, 71 and 94 columns on the earlier [196 labeled Boston descriptions](boston-study.md) before trying a repair. Include the heading, newline and description. Report every width, the original inputs and any lost links. The layouts will be untested. The historical examples remain familiar.
 
+The [width results](reflow.md) show how the next input layer handles soft wraps. They preserve the first comparisons above.
+
 ## Reproduction
 
 Run `python -B tools/lamp_audit.py` and `python -B tools/lamp_formats.py` to check the stored results. For local inference, use `python -B tools/lamp_wording.py PATH_TO_PARQUET` on the same snapshot with DuckDB installed, then add `--captures artifacts` to both checks. The selection script writes the local file only if absent. Later snapshots can differ. The public repository contains only references, digests and outputs for these cases. No provider is called.
