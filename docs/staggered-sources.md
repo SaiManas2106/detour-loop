@@ -1,6 +1,6 @@
 # Follow-up with new Japanese publishers
 
-[Plan](rotation-plan.md) · [Frozen revision](https://github.com/SaiManas2106/detour-loop/commit/433c093) · [Project references](../data/assistance-rotation.json)
+[Plan](rotation-plan.md) · [Frozen revision](https://github.com/SaiManas2106/detour-loop/commit/433c093) · [Project references](../data/assistance-staggered.json)
 
 December 30, 2026 in Sweden. All 14 passages are separate first-party publications, selected after the revision was frozen. One new bus operator reports a lift outage. Keep the highway operator, airport terminal, other transport material and facilities separate. A city reproduction of the island access notice was excluded in favour of the infrastructure operator. The terminal guide to Shinjuku lifts is separate from the bus operator's instructions and supplies no missing designation.
 
