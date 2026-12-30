@@ -143,12 +143,16 @@ def main():
     parser.add_argument("--require-target", action="store_true", help="exit nonzero unless the eligible sample passes")
     args = parser.parse_args()
     items = verify(args.captures)
-    from tools import shuttle_review
+    from tools import rouen_review, shuttle_review
     print("Frozen c55d8b2", "local replay" if args.captures else "archived outputs", len(items), "panel passages")
     if args.captures and shuttle_review.replay(args.captures) != json.loads(shuttle_review.READINGS.read_bytes()):
         raise ValueError("Different Charlotte readings")
     items = shuttle_review.extend(items)
     print("With Charlotte", len(items), "passages, two shuttle events in one family")
+    if args.captures and rouen_review.replay(args.captures) != json.loads(rouen_review.READINGS.read_bytes()):
+        raise ValueError("Different Rouen readings")
+    items = rouen_review.extend(items)
+    print("With Rouen", len(items), "passages, four alerts in two families")
     groups = checks(items)
     primary = groups["all eligible"]
     print("Eligible operators", len({r.operator for r in primary}), "with passenger positives",

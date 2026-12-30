@@ -17,7 +17,7 @@ class ReleaseTests(TestCase):
         counts = gate.evidence(html, trace, panel)
         self.assertEqual((counts["pairs"], counts["rest"], counts["pair_clicks"], counts["rest_clicks"]),
                          (512, 550, 171, 38))
-        self.assertEqual((counts["panel"], counts["eligible"], counts["operators"]), (205, 8, 5))
+        self.assertEqual((counts["panel"], counts["eligible"], counts["operators"]), (205, 12, 6))
         self.assertEqual(gate.guide(counts), gate.GUIDE.read_text(encoding="utf-8"))
         readme, operators, volunteer = [(gate.ROOT / p).read_text(encoding="utf-8") for p in
                                        ("README.md", "docs/operator-panel.md", "docs/volunteer.md")]

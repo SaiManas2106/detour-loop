@@ -124,6 +124,7 @@ def main():
         ("municipal elevator cabins", [*PYTHON, "tools/transit_cabins.py"]),
         ("Detroit and Buffalo", [*PYTHON, "tools/street_review.py"]),
         ("frozen passenger precision and recall", [*PYTHON, "tools/numbered_validation.py"]),
+        ("public alert sample", [*PYTHON, "tools/shift_feeds.py"]),
         ("lift identity and draft warnings", [*PYTHON, "tools/identity_audit.py"]),
         ("report comparison", [*PYTHON, "tools/board_review.py"]),
         ("report comparison freshness", [*PYTHON, "tools/board_review.py", "--check"]),

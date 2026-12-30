@@ -33,20 +33,22 @@ def passage(page):
     return body[:body.index(end) + len(end)]
 
 
-def replay(folder):
+def check_history(cases, labels, readings, aliases):
     if nv.reader_digest() != nv.READER:
         raise ValueError("Reader changed before inference")
-    cases = locked()
     gate = nv.field.gate
     history = gate.History()
     for path in gate.DATA.rglob("*.json"):
-        if path not in (LABELS, READINGS):
+        if path not in (labels, readings):
             for item in gate.records(json.loads(path.read_bytes())):
                 history.add(item)
-    if (history.operators.intersection(map(gate.key, ALIASES)) or
+    if (history.operators.intersection(map(gate.key, aliases)) or
             any(h["review"] for h in gate.screen_batch(history, cases)) or
-            cases != nv.field.w.screen(LABELS, (), unique_issuers=False)):
+            cases != nv.field.w.screen(labels, (), unique_issuers=False)):
         raise ValueError("Check for earlier operator or passage")
+
+
+def previous_passages(folder):
     earlier = change_sources.earlier(folder)
     archive = json.loads((folder / change_sources.FILE).read_bytes())
     original = json.loads(change_sources.LABELS.read_bytes())
@@ -57,15 +59,27 @@ def replay(folder):
         earlier.add(body)
     if len(earlier) != 2892:
         raise ValueError("Reproduce the original history before checking novelty")
-    inputs = [(r["id"], passage((folder / (r["id"] + "-source58.html")).read_text(encoding="utf-8-sig")))
-              for r in cases]
-    return nv.scope.street.replay(cases, inputs, earlier)
+    return earlier
+
+
+def sources(folder):
+    return [(r["id"], passage((folder / (r["id"] + "-source58.html")).read_text(encoding="utf-8-sig")))
+            for r in locked()]
+
+
+def replay(folder):
+    cases = locked()
+    check_history(cases, LABELS, READINGS, ALIASES)
+    return nv.scope.street.replay(cases, sources(folder), previous_passages(folder))
 
 
 def extend(panel, packet=None):
-    cases = locked()
     if packet is None:
         packet = json.loads(READINGS.read_bytes())
+    return append_cases(panel, locked(), packet)
+
+
+def append_cases(panel, cases, packet):
     nv.panel.valencia.verify(cases, packet)
     rows = list(panel)
     for ref in cases:
@@ -75,7 +89,7 @@ def extend(panel, packet=None):
         roles = [[ref["expected"], ref["affected"]]]
         for version in ("before", "current"):
             roles.append([versions[version][key] for key in ("passenger", "affected")])
-        # Masking digits alone cannot group these two station-name substitutions.
+        # Masking digits alone cannot group station-name substitutions.
         rows.append(nv.Entry(ref["sha256"], nv.field.gate.key(ref["agency"]), ref["family"], "primary", roles))
     if len({r.digest for r in rows}) != len(rows):
         raise ValueError("Repeated passage")

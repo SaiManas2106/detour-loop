@@ -1,6 +1,12 @@
 # Can we claim 95% precision at unfamiliar operators?
 
-**No.** Five eligible operators supplied eight outage passages. None named a replacement lift and neither reader proposed one. Both precision and recall are undefined on that sample. Omitting each operator in turn, or retaining only the first passage per operator and template, gives the same conclusion.
+**Still unproven.** Six unfamiliar operators supplied 12 eligible outage passages. None named a replacement lift and neither reader proposed one. Both precision and recall are undefined on that sample. Omitting each operator in turn, or retaining only the first passage per operator and template (nine passages), gives the same conclusion.
+
+## What did a second feed change?
+
+The [ten-feed search](rouen-plan.md) screened 647 alerts. Two feeds carried the same four Rouen disruptions. The first changed the wording. For example, the [Joffre-Mutualité passenger page](https://www.myastuce.fr/fr/transport-public-info?context=DisruptionDetail&disruptionId=11279) describes access between the platform and the outside. The processed version describes the mezzanine. An editor should verify that endpoint before copying directions. The event appears once in the test, with the original wording.
+
+The [four references](https://github.com/SaiManas2106/detour-loop/commit/4798ca1) were fixed before scoring. Neither release proposed a false passenger ID. **Both missed all three printed closure codes**, including 1CMR5 at Joffre-Mutualité. These codes describe the outage in the heading. Their physical asset mapping is unverified. Our separate [first readings](../data/relations/rouen-readings.json) preserve that failure. A blank reading never clears a draft.
 
 ## Can an interstate number look like a lift?
 
@@ -47,12 +53,13 @@ The remaining two controls also produced no passenger IDs. In [Kyiv](scope-plan.
 | [c2c and HTM](frozen-operators.md), [Detroit](street-review.md) | 3 | 0 / 0 | 0 | Eligible. No positive example. |
 | [Metrovalencia](identity-audit.md#a-new-operator-in-spain) | 3 | 0 / 0 | 0 | Eligible. Four outages on one operator board. |
 | [Charlotte](shuttle-plan.md) | 2 | 0 / 0 | 0 | Eligible. Two shuttle alerts, one family. |
+| [Rouen](rouen-plan.md) | 4 | 0 / 0 | 0 | Eligible. Three closure headings and one assistance schedule. |
 | [Genoa](scope-plan.md) | 3 | 2 / 2 | 0 | One prior operator |
 | [Buenos Aires](scope-plan.md) | 13 | 0 / 0 | 0 | Structured station status |
 | [Salvador](cabin-trial.md) | 2 | 0 / 2 | 0 | One municipal event with two missed cabins |
 | [Boston](lamp-wording.md) | 151 | 124 / 124 | 0 | Familiar network |
 
-The table shows selected groups. The [original breakdown](reader-coverage.md) covers **205 passages in 14 languages**, including guides, indexes and development retests. The two Charlotte alerts bring the extended comparison to 207. The blind panel stays fixed at 205. No previously correct passenger link was lost anywhere in this replay. That does not establish recall on unseen operators. Labels were prepared with AI assistance. [Independent reading](operator-panel.md) and [volunteer timing](timed-review.md) have different purposes and neither supplies a transfer score.
+The table shows selected groups. The [original breakdown](reader-coverage.md) covers **205 passages in 14 languages**, including guides, indexes and development retests. Two Charlotte and four Rouen alerts bring the extended comparison to 211. The blind panel stays fixed at 205. No previously correct passenger link was lost anywhere in this replay. Recall on unseen operators remains unknown. Labels were prepared with AI assistance. [Independent reading](operator-panel.md) and [volunteer timing](timed-review.md) have different purposes and neither supplies a transfer score.
 
 ## Reproduce the decision
 
@@ -69,6 +76,6 @@ With the original private source archive, add `--captures artifacts` to repeat i
 
 The [scoring program](../tools/numbered_validation.py) counts exact passage and ID pairs. It requires positive denominators, at least 95% precision, no recall decline and no previously correct link lost. A gain at one station cannot cancel a loss at another. The [tests](../tests/test_numbered_validation.py) include that failure and the threshold boundary.
 
-Run `python -B tools/shuttle_review.py` for the two Charlotte controls and all operator omissions. Its optional `--captures artifacts` replay needs the original operator HTML snapshots named `tyvola-source58.html` and `sharon-source58.html` plus the historical archive, including the 276 Boston revisions. The public check uses source digests and stored predictions.
+Run `python -B tools/rouen_review.py` for the four Rouen alerts and all operator omissions. Its optional `--captures artifacts` also requires the ten original downloads, the catalog, GTFS bindings, the rendered text and all prior sources. `python -B tools/shuttle_review.py` retains the earlier Charlotte comparison. The public check uses source digests and stored predictions.
 
 For the next round, prioritize original passenger bulletins that explicitly pair a closed unit with a numbered alternative, from multiple unaffiliated operators. Screen these packets too before locking new labels. Report different events and recurring templates separately. The [sampling limits](relations.md#prospective-rule-for-the-next-field-test) apply even if a small sample passes.
