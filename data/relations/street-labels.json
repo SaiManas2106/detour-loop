@@ -1,0 +1,69 @@
+[
+  {
+    "id": "millender",
+    "agency": "Detroit Transportation Corporation",
+    "lang": "en",
+    "url": "https://www.thepeoplemover.com/schedule",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "operator-outage",
+    "finding": "18 December 2026. Millender Center station closure. Two other stations are named. No lift ID or instruction to take a particular lift.",
+    "sha256": "9de5c66fafc03caa22d05be24d1e1c7e3006b314d6c77f990ea34040cf6d26c3",
+    "normalized": "366a34982f09fcbf6c9e07c78a25f7454c17b38de5a21af77d375811257784e0",
+    "pattern": "3ab00f378f1b670355ae9e42525ba8da9094c01431e8710798e9b5d06b1b6673",
+    "landmark": null,
+    "review": []
+  },
+  {
+    "id": "buff-west",
+    "agency": "Niagara Frontier Transportation Authority",
+    "lang": "en",
+    "url": "https://elements.nfta.com/media/ajeftny5/nfta_metro_rail_alternate_accessibility_options.pdf#page=5",
+    "expected": [],
+    "affected": [],
+    "unnumbered": true,
+    "src": "direct",
+    "group": "operator-guide",
+    "finding": "Humboldt-Hospital. When the west street lift fails, the passenger instruction points across Main Street to the east lift.",
+    "source_side": "west",
+    "alternate_side": "east",
+    "sha256": "cb47db3927ddecd764190ecb997b54f5cc3cd5321be1d340c5db100356783f94",
+    "normalized": "d6d38d640816f0f32c491352c719e769e06cf85351091f2c88307bdc37f42068",
+    "pattern": "d6d38d640816f0f32c491352c719e769e06cf85351091f2c88307bdc37f42068",
+    "landmark": "a38eee540ab588580bc70229fb0d6c74ff32d4d5489d5b0410191b1644e2b8e1",
+    "place": [
+      271,
+      280
+    ],
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "buff-east",
+    "agency": "Niagara Frontier Transportation Authority",
+    "lang": "en",
+    "url": "https://elements.nfta.com/media/ajeftny5/nfta_metro_rail_alternate_accessibility_options.pdf#page=5",
+    "expected": [],
+    "affected": [],
+    "unnumbered": true,
+    "src": "direct",
+    "group": "operator-guide",
+    "finding": "Humboldt-Hospital. When the east street lift fails, the passenger instruction points across Main Street to the west lift.",
+    "source_side": "east",
+    "alternate_side": "west",
+    "sha256": "ba1c8d08324000269fd1b0fe6d6783521803c3f7e1d030399ad56ed16adb9d7b",
+    "normalized": "6b662ee2e36da9b44ec801cd08ed40cff6e6595082f5590f7f416b4cfdd22824",
+    "pattern": "6b662ee2e36da9b44ec801cd08ed40cff6e6595082f5590f7f416b4cfdd22824",
+    "landmark": "a8bda9c8b4d50f845af0ed3cb6a0dd61c343c5ecad55d218bf9b00142976fa68",
+    "place": [
+      271,
+      280
+    ],
+    "review": [
+      "outside direct operator outages"
+    ]
+  }
+]
