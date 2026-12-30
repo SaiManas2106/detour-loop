@@ -75,12 +75,35 @@ ROMANCE = re.compile(
     r"(?:\s+(?:nord|sud|est|ouest|norte|sur|este|oeste|\d{1,3}[a-z]?))?)\b", re.I)
 PATTERNS = (CJK, JAPANESE, EN, NORDIC, GERMAN, ROMANCE)
 
+# Descriptions that identify a place by direction or by a named structure.
+# Preserve a quoted noun phrase instead of trying to resolve it to a station.
+DIRECTION = re.compile(
+    r"\b(?:use|take|board|switch to|go to)\s+(?:the\s+)?"
+    r"(?:(?:other|alternative|operating|working|available|in[- ]service|accessible)\s+){0,2}"
+    r"(?P<place>(?:(?:north|south|east|west|north[- ]?east|north[- ]?west|south[- ]?east|south[- ]?west)"
+    r"[- ]?bound|inbound|outbound|upward|downward|uptown|downtown|city[- ]bound|"
+    r"(?:north|south|east|west|upper|lower)[- ]side))\s+(?:lift|elevator)\b"
+    r"(?!\s*(?:[#№(]|[0-9]|(?:no\.?|number|id|[a-z])\b))", re.I)
+STRUCTURE = re.compile(
+    r"(?:^|[、,：: \t]|[はにや])"
+    r"(?P<place>[一-龯ァ-ヶー々Ａ-ＺA-Z０-９0-9]{0,20}"
+    r"(?:歩道橋|連絡橋|跨線橋|駅ビル|自由通路|地下通路|地下道|連絡通路|駅前広場|通路|ターミナル|改札口)"
+    r"(?:[東西南北左右]側|付近|脇)?)"
+    r"(?:にある|に設置の|内の|の)(?:バリアフリー)?エレベーター?を(?:ご)?(?:利用|使用)"
+    r"(?:ください|下さい|願います|お願いします|いただけます|して(?:ください|下さい))")
+STREET = re.compile(
+    r"(?i:\b(?:benutzen|nutzen|nehmen|verwenden)\s+(?:sie\s+)?(?:bitte\s+)?(?:den\s+)?(?:anderen\s+)?"
+    r"(?:aufzug|lift|fahrstuhl)\s+(?:und\s+(?:(?:die|den)\s+)?(?:zugänge|eingang|ausgang|treppe)\s+)?"
+    r"(?:an|in|am|beim|an der|in der|in die|zum|zur|neben der|bei der)\s+)"
+    r"(?P<place>[A-ZÄÖÜ][a-zA-ZÄÖÜäöüß-]{1,39}(?i:straße|strasse|platz|brücke|weg|allee|gasse|damm|ufer))\b")
+NAMED = (DIRECTION, STRUCTURE, STREET)
+
 
 def key(value):
     return " ".join(unicodedata.normalize("NFKC", value).casefold().split())
 
 
-def find(text):
+def find(text, patterns=PATTERNS):
     """Yield spans over the original string. Do not cross a sentence boundary."""
     restricted = False
     for part in SENTENCE.finditer(text):
@@ -93,7 +116,7 @@ def find(text):
             restricted = False
         if restricted or not line or len(line) > 540 or "|" in line:
             continue
-        for pattern in PATTERNS:
+        for pattern in patterns:
             for hit in pattern.finditer(part[0]):
                 body = part[0]
                 if pattern is CJK:
@@ -102,10 +125,14 @@ def find(text):
                     if (prefix.rstrip().endswith(("，", ",")) and re.search(r"暫停|暂停|停用|故障|維修|维修|施工", prefix)
                             and not re.search(r"員工|员工|工作人員|工作人员|貨運|货运|職員|禁止|請勿|请勿", prefix)):
                         body = body[hit.start():]
-                if NEGATIVE.search(body) or (pattern is JAPANESE and
+                if NEGATIVE.search(body) or (pattern in (JAPANESE, STRUCTURE) and
                         re.search(r"(?:ない|不可|ません|お控え|お断り)", body[hit.end():])):
                     continue
-                if pattern is EN and re.search(r"\b(?:example|suppose|might|could|would)\b", body, re.I):
+                if pattern in (EN, DIRECTION) and re.search(r"\b(?:example|suppose|might|could|would)\b", body, re.I):
+                    continue
+                if pattern in NAMED and re.search(
+                        r"\b(?:mustn't|can't|shouldn't|shouldn’t|unless|never|avoid|niemals|nur|außer|"
+                        r"gesperrt|defekt|geschlossen|stillgelegt)\b|専用|利用を控|立入禁止|使えません", body, re.I):
                     continue
                 a, b = hit.span("place")
                 if pattern is EN and hit["relation"].casefold() in ("across from", "opposite"):
@@ -115,13 +142,14 @@ def find(text):
                     if relation:
                         a = hit.start() + relation.start()
                 start = part.start()
-                yield dict(span=[start+hit.start(), start+hit.end()], place=[start+a, start+b],
+                left = a if pattern is STRUCTURE else hit.start()
+                yield dict(span=[start+left, start+hit.end()], place=[start+a, start+b],
                            key=key(part[0][a:b]), restriction=bool(re.search(r"\b(?:only if|only when|until|only with)\b|僅限|限於|仅限", body, re.I)))
 
 
-def apply(text, data):
+def apply(text, data, patterns=PATTERNS):
     """Supplement missing places only. Preserve previous evidence and every numeric output."""
-    for candidate in find(text):
+    for candidate in find(text, patterns):
         a, b = candidate["place"]
         points = data.setdefault("access_points", [])
         if any(a < q["place"][1] and q["place"][0] < b for q in points):

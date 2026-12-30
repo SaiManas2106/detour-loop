@@ -29,6 +29,6 @@ The [42 edits](../tools/where_lift.py) use 14 authored instructions. They exerci
 
 The [new reader](../lift_locations.py) looks for an instruction, lift noun and bounded location within a sentence. It adds only spans. It never uses an agency name to select a rule or supplies a number from a landmark. It compares normalized printed wording, so paraphrases may need review. A recognized phrase can be incomplete. The desk never certifies that a lift works.
 
-Across 1,368 distinct earlier texts, the revised reader added six place spans and three instruction highlights. All earlier evidence remained, with no change to the other prediction fields. This is a stability check on familiar examples. The earlier Taichung instruction now has a highlight and a place. Its [first missed result](authority-check.md) stays intact.
+Across 1,368 distinct earlier texts, the first reader added six place spans and three instruction highlights. After the [external check and revision](wayfinding-results.md), the reader adds eleven place spans and three highlights relative to the same baseline. All earlier evidence remained, with no change to the other prediction fields. This is a stability check on familiar examples. The earlier Taichung instruction now has a highlight and a place. Its [first missed result](authority-check.md) stays intact.
 
 Run `python -B tools/where_lift.py` from the repository root. Add `--captures artifacts` with the original private captures for the archive check. The older published results continue to use their original reader.

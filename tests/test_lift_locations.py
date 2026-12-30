@@ -3,7 +3,7 @@ import unittest
 import assistance_review as reader
 import lift_locations
 from notice_demo import inspect
-from tools import where_lift
+from tools import where_lift, wayfinding_check
 
 
 class LocationEvidence(unittest.TestCase):
@@ -52,6 +52,48 @@ class LocationEvidence(unittest.TestCase):
             with self.subTest(text=text):
                 self.assertEqual([], list(lift_locations.find(text)))
                 self.compare_versions(text)
+
+    def test_direction_structure_and_street_transfer_in_other_constructions(self):
+        for text, place, replacement in (
+            ("Take the inbound lift to the north exit.", "inbound", "outbound"),
+            ("Please use the accessible southbound elevator.", "southbound", "northbound"),
+            ("駅前では、中央連絡橋のエレベータを使用してください。", "中央連絡橋", "西連絡橋"),
+            ("東ターミナル内のエレベーターをご利用ください。", "東ターミナル", "北ターミナル"),
+            ("Benutzen Sie bitte den Lift am Konzertplatz.", "Konzertplatz", "Bahnhofsplatz"),
+            ("Nehmen Sie den Aufzug und die Treppe in der Rosenallee.", "Rosenallee", "Gartenallee"),
+        ):
+            with self.subTest(text=text):
+                row = self.compare_versions(text)
+                self.assertIn(place, where_lift.locations(text, row))
+                changed = text.replace(place, replacement)
+                outcome = reader.compare_draft(text, changed, row, self.compare_versions(changed))
+                self.assertTrue(outcome["hold"])
+                self.assertNotEqual(outcome["places"]["source"], outcome["places"]["draft"])
+
+    def test_named_places_cannot_override_restrictions_or_equipment_labels(self):
+        for text in ("Do not take the outbound elevator.", "Use the inbound lift 4.",
+                     "Use the city-bound lift for deliveries.", "Please use the eastbound train.",
+                     "Use the street to reach the outbound lift.", "Staff only\nTake the inbound lift.",
+                     "Benutzen Sie den Aufzug am Bahnhofplatz nicht.", "Der Lift am Torplatz ist kaputt.",
+                     "専用連絡橋のエレベーターをご利用ください。", "地下道のエレベーターをご利用くださいませんか？"):
+            self.assertEqual([], list(lift_locations.find(text, lift_locations.NAMED)), text)
+
+    def test_scoring_requires_the_exact_occurrence_in_an_instruction(self):
+        row = dict(unnumbered=True, expected=[], affected=["4"], place=[26, 34])
+        out = dict(passenger=[], affected=[], highlights=[[0, 15]], places=[[26, 34]])
+        counts = wayfinding_check.counts(row, out)
+        self.assertEqual((0, 1, 1), (counts["exact"], counts["highlight"], counts["affected_missed"]))
+        out["highlights"] = [[21, 37]]
+        self.assertEqual(1, wayfinding_check.counts(row, out)["exact"])
+        out["places"] = [[26, 33]]
+        self.assertEqual(0, wayfinding_check.counts(row, out)["exact"])
+        self.assertEqual(1, wayfinding_check.counts(dict(row, unnumbered=False), out)["extra_prompt"])
+
+    def test_partial_archive_reuse_in_either_direction_stays_out(self):
+        examples = [("small", "Take LIFT 27."), ("bigger", "請改用北側的電梯。下樓。"),
+                    ("fresh", "Take the lift to the river."), ("copied", "Lift to the river.")]
+        matches = wayfinding_check.overlap(examples, ["Caution! Take lift ２７. To exit.", "北側的電梯"])
+        self.assertEqual({"small", "bigger", "copied"}, set(matches))
 
     def test_location_does_not_invent_a_number_or_erase_a_prior_warning(self):
         for t in ("Lift 64 is unavailable. Use the other lift next to the library.",

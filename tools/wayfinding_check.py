@@ -3,7 +3,9 @@ import argparse
 from collections import Counter
 import json
 from pathlib import Path
+import re
 import sys
+import unicodedata
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -12,7 +14,8 @@ from tools import operator_gate as gate, priority_check as p, where_lift
 LABELS = gate.DATA / "assistance-wayfinding-sources.json"
 FIRST = gate.DATA / "assistance-wayfinding-first.json"
 FILENAME = "wayfinding-field-20261230.json"
-VERSIONS = where_lift.VERSIONS
+VERSIONS = {"before": p.reader.predict_rotation, "now": p.reader.predict_locations}
+EMBEDDED = gate.DATA / "assistance-wayfinding-overlap.json"
 
 
 def locked():
@@ -50,18 +53,41 @@ def extract(text, output):
                 highlights=highlights, places=places)
 
 
-def replay(cases, folder):
+def plain(text):
+    return re.sub(r"\W+", "", unicodedata.normalize("NFKC", text).casefold())
+
+
+def overlap(candidates, earlier):
+    """Recover excerpts even when the previous item had extra paragraphs or markup."""
+    comparisons = [(plain(t), p.audit.digest(t)) for t in sorted(earlier)]
+    contained = {}
+    for key, text in candidates:
+        body = plain(text)
+        if not body:
+            raise ValueError("Empty passage")
+        matches = [ref for previous, ref in comparisons if previous and
+                   (body in previous or previous in body)]
+        if matches:
+            contained[key] = sorted(matches)
+        comparisons.append((body, p.audit.digest(text)))
+    return contained
+
+
+def replay(cases, folder, versions=VERSIONS):
     weights, packet = p.reader.load(), {}
-    _, earlier = p.advice_check.previous(folder)
+    earlier, _ = where_lift.earlier_texts(folder)
+    inputs = list(p.check.captured(folder, FILENAME, cases))
+    if overlap(inputs, earlier) != json.loads(EMBEDDED.read_bytes()):
+        raise ValueError("Check shortened excerpts against earlier full passages")
     seen = {p.template(t) for t in earlier}
-    for row, (key, text) in zip(cases, p.check.captured(folder, FILENAME, cases), strict=True):
+    for row, (key, text) in zip(cases, inputs, strict=True):
         if row["pattern"] in seen or p.template(text) != row["pattern"]:
             raise ValueError("Check masked template")
         if "place" in row and p.audit.digest(text[slice(*row["place"])]) != row["landmark"]:
             raise ValueError("Check exact distinguishing location")
         seen.add(row["pattern"])
         packet[key] = dict(digest=row["sha256"], length=len(text), readings={
-            name: extract(text, fn(text, weights)) for name, fn in VERSIONS.items()})
+            name: extract(text, fn(text, weights)) for name, fn in versions.items()})
     return packet
 
 
@@ -90,18 +116,22 @@ def cohort(row):
     return "familiar"
 
 
-def verify(cases, packet):
+def verify(cases, packet, versions=VERSIONS):
     if list(packet) != [q["id"] for q in cases]:
         raise ValueError("Wrong versions or passages")
-    summary = {k: {v: Counter() for v in VERSIONS} for k in ("operator", "other", "familiar")}
+    excluded = json.loads(EMBEDDED.read_bytes())
+    if not excluded.keys() <= packet.keys() or not all(excluded.values()):
+        raise ValueError("Check overlapping passages")
+    summary = {k: {v: Counter() for v in versions} for k in ("operator", "other", "familiar", "excluded")}
     for row in cases:
         item = packet[row["id"]]
-        if item["digest"] != row["sha256"] or set(item["readings"]) != VERSIONS.keys():
+        if item["digest"] != row["sha256"] or set(item["readings"]) != versions.keys():
             raise ValueError("Wrong source or endpoint")
         for version, out in item["readings"].items():
             if any(not 0 <= a < b <= item["length"] for a, b in out["highlights"] + out["places"]):
                 raise ValueError("Check offsets")
-            summary[cohort(row)][version].update(counts(row, out))
+            group = "excluded" if row["id"] in excluded else cohort(row)
+            summary[group][version].update(counts(row, out))
     return summary
 
 
@@ -109,10 +139,19 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--captures", type=Path)
     cli.add_argument("--record", action="store_true")
+    cli.add_argument("--retest", action="store_true", help="Separate familiar replay with the later reader")
     args = cli.parse_args()
+    if args.retest and (args.record or not args.captures):
+        cli.error("Supply original inputs and keep the first reading intact")
     if args.record and not args.captures:
         cli.error("Use original excerpts to record results")
     cases = locked()
+    if args.retest:
+        updated = {"retest": p.reader.predict}
+        current = replay(cases, args.captures, updated)
+        for group, versions in verify(cases, current, updated).items():
+            print(group, dict(versions["retest"]))
+        sys.exit(0)
     if args.captures:
         observed = replay(cases, args.captures)
         if args.record:

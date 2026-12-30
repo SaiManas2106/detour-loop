@@ -93,8 +93,7 @@ def demo():
                 examples=versions["now"], languages=LANGUAGES)
 
 
-def archive(folder):
-    """Check all output fields, allowing only added description and location evidence."""
+def earlier_texts(folder):
     _, earlier = p.advice_check.previous(folder)
     texts = set(earlier)
     for batch, filename in field_panel.ROUNDS.items():
@@ -103,6 +102,12 @@ def archive(folder):
     texts.update(t for _, t in p.check.captured(folder, p.DETOURS, p.audit.read("assistance-detours")))
     controls = dict(p.check.captured(folder, authority_check.FILENAME, authority_check.locked()))
     texts.update(controls.values())
+    return texts, controls
+
+
+def archive(folder):
+    """Check all output fields, allowing only added description and location evidence."""
+    texts, controls = earlier_texts(folder)
     weights, counts = reader.load(), Counter()
     for t in sorted(texts):
         a, b = [v(t, weights) for v in VERSIONS.values()]

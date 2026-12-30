@@ -406,8 +406,13 @@ def predict_rotation(text, weights, *, choose=audience_role.select):
     return rotating_service.apply(text, row, base.record_affected)
 
 
-def predict(text, weights, *, choose=audience_role.select):
+def predict_locations(text, weights, *, choose=audience_role.select):
     return lift_locations.apply(text, predict_rotation(text, weights, choose=choose))
+
+
+def predict(text, weights, *, choose=audience_role.select):
+    row = predict_locations(text, weights, choose=choose)
+    return lift_locations.apply(text, row, lift_locations.NAMED)
 
 
 def changed_support(text,draft,source,target):

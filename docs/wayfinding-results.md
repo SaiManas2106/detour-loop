@@ -26,11 +26,11 @@ Yasu and Munich give new location instructions on public authority sources. St. 
 
 Each location label identifies a particular occurrence of the distinguishing place, including the named footbridge, the street, the first direction attached to the lift, or the end of the building. A correct reading requires an instruction for that lift and the exact printed place. No credit for finding the station elsewhere. An unnumbered highlight on an excerpt with no such instruction is an extra prompt. A passenger ID and an affected ID are separate links. The guide excerpt begins at the numbered instruction. The existence of guide IDs does not qualify as a replacement in an outage notice.
 
-Use the original language, remove layout markup and join wrapped lines, retaining digits and punctuation. Check public labels against the entire earlier register, normalized passages, host families and masked templates. Reject repeats. Direct access here describes reading the publisher's page or file. Judgments about operators and network relationships still require manual review. Text stays in a private local archive. No traveller should base a trip on these historical examples.
+Use the original language, remove layout markup and join wrapped lines, retaining digits and punctuation. The first screen used the earlier register, whole-passage fingerprints, host families and masked templates. The later containment check below caught an excerpt this missed. Direct access here describes reading the publisher's page or file. Judgments about operators and network relationships still require manual review. Text stays in a private local archive. No traveller should base a trip on these historical examples.
 
 ## First readings
 
-The [labels](https://github.com/SaiManas2106/detour-loop/commit/9f78e30) were committed before recording the [coordinates and equipment](../data/assistance-wayfinding-first.json). Both readers gave identical results on every excerpt.
+The [labels](https://github.com/SaiManas2106/detour-loop/commit/9f78e30) were committed before recording the [coordinates and equipment](../data/assistance-wayfinding-first.json). Both readers gave identical results on every excerpt. The table preserves all raw first readings, including the later exclusion.
 
 | Group | Instruction present and highlighted | Exact place with instruction | Correct unavailable IDs | Extra location prompts on other excerpts |
 |---|---:|---:|---:|---:|
@@ -41,3 +41,11 @@ The [labels](https://github.com/SaiManas2106/detour-loop/commit/9f78e30) were co
 Both versions missed the German and Italian affected IDs. Neither promoted a closed unit to a recommendation. The two passenger links in the third-party guide were found, with no extras elsewhere. Neither precision nor recall on numbered alternative lifts can be estimated from the new operators. Both versions found the campus location but missed the footbridge, the street shared with other access points and the direction before the lift noun. The [controlled edits](location-transfer.md) improved. This first check does not demonstrate transfer of that improvement.
 
 From the project root run `python -B tools/wayfinding_check.py` to check novelty and rescore saved coordinates. Add `--captures artifacts` with the original private excerpts to reproduce the extraction. Recording is exclusive so an existing file cannot be overwritten by the command.
+
+## Exclusion and revision
+
+The St. Clair direction was already inside a longer archived passage. Its [whole-passage fingerprint differed](../data/assistance-wayfinding-overlap.json). Both raw readings stay public, but this case is excluded from evidence. The revised check normalizes case, width, spacing and punctuation, compares both containment directions across 1,368 earlier texts, then checks earlier cases in this batch. The remaining 12 excerpts include three location instructions. Two are on unfamiliar sources and one is on a familiar campus. This check cannot prove the absence of paraphrases.
+
+On those three, the first reader localized **1/3**. After inspecting the errors we added general support for named structures in Japanese, German street names and English lift directions. On the **same three** the revised reader localized **3/3**. Both found the instructions themselves. There were no extra place prompts on the nine remaining controls. The affected equipment misses remain at 2/2. Neither the new rules nor the human exercise change the underlying weights or the numbered lift logic.
+
+This is a debugging result. The sample is now familiar. Run `python -B tools/wayfinding_check.py --retest --captures artifacts` with the archived material. The [first output](../data/assistance-wayfinding-first.json) is read-only on retests. Evaluate the next sources without changing the new patterns or selecting examples on their predictions.
