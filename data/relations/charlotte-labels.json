@@ -1,0 +1,40 @@
+[
+  {
+    "id": "tyvola",
+    "agency": "Charlotte Area Transit System",
+    "lang": "en",
+    "url": "https://www.charlottenc.gov/CATS/News/Service-Alert-Tyvola-Station-Elevators-Out-of-Service",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "operator-outage",
+    "event": "2025-06-06",
+    "family": "Blue Line shuttle",
+    "finding": "Two station lifts unavailable. Shuttle to accessible platforms. No named replacement lift. The phone number identifies no equipment.",
+    "sha256": "aed5598c9f4dcad418d79169238a8906abccde4ad1f8ca6acb01cd7abb620e87",
+    "normalized": "4148aaedfddc82f1f3077d4fb7815a6a4022305475cb2cfc68655806f966f6b0",
+    "pattern": "1c6c321e7892fab458e0c600414b118b45889360d4d3aa27605af99ca130fabb",
+    "landmark": null,
+    "review": []
+  },
+  {
+    "id": "sharon",
+    "agency": "Charlotte Area Transit System",
+    "lang": "en",
+    "url": "https://www.charlottenc.gov/CATS/News/Service-Alert-%E2%80%93-Sharon-Road-West-Elevators-Out-of-Service",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "operator-outage",
+    "event": "2025-06-26",
+    "family": "Blue Line shuttle",
+    "finding": "Two station lifts unavailable. Shuttle to accessible platforms. No named replacement lift. The phone number and I-485 identify no equipment.",
+    "sha256": "e06e529fa046a6f0c13188047aa45eff9ec6010237d1834e316f0d8b728c8fc1",
+    "normalized": "98e5b3c5e56bc5b8821226671c23efc1e9cc7f9e37778ab7a1e9b6985737eaa9",
+    "pattern": "e29b15053f78fde0cc15d37fc3fb6e40e12b964c63219382feefbcaa9e796b2c",
+    "landmark": null,
+    "review": []
+  }
+]
