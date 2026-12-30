@@ -1,5 +1,6 @@
 'use strict';
 function copyVerdict(c){
+ if(c.inside_range?.length)return 'Hold for review. Lift '+c.inside_range.map(esc).join(', ')+' falls inside a reported closure range. Check the original before using it.';
  const hold=c.affected?.length?' The draft names a lift reported unavailable ('+c.affected.map(esc).join(', ')+'). Hold for verification.':
    c.staff?.length?' The draft names a lift in a staff instruction ('+c.staff.map(esc).join(', ')+'). Hold for verification.':
    c.goods?.length?' The draft names a lift mentioned for goods ('+c.goods.map(esc).join(', ')+'). Hold for verification.':
@@ -829,6 +830,9 @@ function exitVerdict(c){
          hit.reason==='mobility'?'Check the boarding requirement and who it applies to.':
          hit.reason==='seating'?'Keep the assigned seating with the passenger group.':
          hit.reason==='capacity'?'Check the weight limit and whether it includes the passenger.':
+         hit.reason==='entrance'?'Keep the entrance and the passenger group together.':
+         hit.reason==='transfer'?'Check who must be able to transfer or walk.':
+         hit.reason==='boarding_limit'?'Check the boarding restriction and which equipment it covers.':
          hit.reason==='barrier'?'Keep the access restriction and the place it applies to.':
          hit.reason==='dimension'?'Verify the wheelchair measurements and limits.':
          hit.reason==='power'?'Check which types of wheelchair can board.':
@@ -863,6 +867,13 @@ function exitVerdict(c){
        (output.availability?.length?`<section class="exitFinding" id="availabilityFinding">
        <b>Availability described · check floors and dates</b>${snippets(output.availability.map(q=>q.context))}
        <p>These details alone do not authorize a detour.</p></section>`:'')+
+      (output.lift_ranges?.length?`<section class="exitFinding" id="liftRanges">
+       <b>Keep the lift range together</b>
+       ${output.lift_ranges.map(g=>`<p>${g.role==='affected'?'Closure':g.role==='available'?'Reported operating':'Passenger direction'} · ${literal(g.span)}</p>`).join('')}
+       <p>Only the endpoints are printed. Verify any lift between them before reusing a direction.</p>
+       ${output.range_conflicts?.length?`<p>Conflicting direction in the source. Check lift ${output.range_conflicts.map(esc).join(', ')} before copying.</p>`:''}
+       ${output.prose?.inside_range?.length?`<p>Hold the draft. Check lift ${output.prose.inside_range.map(esc).join(', ')} against the closure range.</p>`:''}
+       </section>`:'')+
       (output.partial_service?.length?`<section class="exitFinding" id="partialService">
        <b>Reduced service · check the work period</b>
        ${output.partial_service.map(g=>`<p>${esc(g.ids.join(', '))} · ${g.running} of ${g.ids.length} in service.
@@ -873,7 +884,7 @@ function exitVerdict(c){
        <b>Verify the restriction before naming a closed lift</b>${snippets(output.status_limits)}</section>`:'');
     result.innerHTML=`${reviewNumbers(text,draft,output.marks)}${checks||bounds?checks+bounds+'<span class="sourceLabel">Original notice</span>':`<h2>${title}</h2>`}<p class="original">${html}${esc(chars.slice(at).join(''))}</p>
       ${output.conflicts.length?`<p><b>Affected and suggested</b> · ${esc(output.conflicts.join(', '))}. Hold for verification.</p>`:''}
-      ${output.affected?.length&&!output.conflicts.length&&!output.prose?`<p><b>${output.partial_service?.length?'Affected during the works':'Reported unavailable in this text'}</b> · ${output.affected.map(esc).join(', ')}</p>`:''}
+      ${output.affected?.length&&!output.conflicts.length&&!output.prose?`<p><b>${output.partial_service?.length?'Affected during the works':output.lift_ranges?.some(g=>g.role==='affected')?'Printed closure endpoints and other affected IDs':'Reported unavailable in this text'}</b> · ${output.affected.map(esc).join(', ')}</p>`:''}
      ${output.staff?.length?`<p><b>Staff or contractors</b> · ${output.staff.map(esc).join(', ')}. Confirm who can use this lift.</p>`:''}
      ${output.goods?.length?`<p><b>Named for moving goods</b> · ${output.goods.map(esc).join(', ')}. This instruction does not establish passenger access.</p>`:''}
      ${unnamed.length?`<section class="exitFinding"><b>Check passenger access before copying this instruction</b>${snippets(unnamed.map(p=>p.span))}</section>`:''}

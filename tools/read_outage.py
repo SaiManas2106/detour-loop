@@ -94,7 +94,7 @@ def read(text, method):
         # Candidate evidence can contain several mentions of the same ID.
         # Keep the actual passenger occurrence distinct from a work instruction.
         report["recommendation_spans"] = {k: result["evidence"][k] for k in result["model"]}
-        for field in ("partial_service", "status_limits", "availability"):
+        for field in ("partial_service", "status_limits", "availability", "lift_ranges", "range_conflicts"):
             if result.get(field):
                 report[field] = result[field]
         for field in ("staff", "qualified", "purpose_limits", "access_points", "approaches"):
@@ -153,6 +153,8 @@ def read(text, method):
         if result.get("advice"):
             report["advice"] = result["advice"]
             report["review"] += " Keep the passenger group and the service instructions together."
+        if result.get("lift_ranges"):
+            report["review"] += " Hold for review. Keep the range intact and verify any intervening unit in the draft."
         if result.get("partial_service"):
             report["review"] += " Check the work period for each lift. Some service remains in this group."
         if result.get("substitute_check"):

@@ -22,6 +22,8 @@ import partial_service
 import access_limits
 import access_barriers
 import shutdown_lists
+import numbered_ranges
+import indirect_access
 import norwegian_actions
 import access_evidence
 import passenger_scope
@@ -54,6 +56,10 @@ def compare(source, draft):
                 result["status"] = "check"
         if any(not entry["ids"] for entry in source["purpose_limits"]):
             result.update(hold=True, conditions=True)
+    if source.get("lift_ranges"):
+        result.update(hold=True, conditions=True, inside_range=numbered_ranges.overlaps(source, draft))
+        if result["status"] == "same":
+            result["status"] = "manual"
     if source.get("status_limits") or source.get("availability") or source.get("access_points"):
         result.update(hold=True, conditions=True)
     if source.get("review_only"):
@@ -363,10 +369,16 @@ def predict_banks(text, weights, *, choose=audience_role.select):
     return partial_service.apply(text, row, base.record_affected)
 
 
-def predict(text, weights, *, choose=audience_role.select):
+def predict_sections(text, weights, *, choose=audience_role.select):
     row = predict_banks(text, weights, choose=choose)
     access_barriers.apply(text, row)
     return shutdown_lists.apply(text, row, base.record_affected)
+
+
+def predict(text, weights, *, choose=audience_role.select):
+    row = predict_sections(text, weights, choose=choose)
+    indirect_access.apply(text, row)
+    return numbered_ranges.apply(text, row, base.record_affected)
 
 
 def changed_support(text,draft,source,target):
@@ -443,6 +455,13 @@ def compare_draft(text,draft,source,target):
     if source.get("review_only") or target.get("review_only"):
         outcome["hold"] = True
         if outcome["status"] == "same":
+            outcome["status"] = "manual"
+    if source.get("lift_ranges") or target.get("lift_ranges"):
+        inside = numbered_ranges.overlaps(source, target["model"])
+        outcome.update(hold=True, inside_range=inside)
+        if inside:
+            outcome["status"] = "hold"
+        elif outcome["status"] == "same":
             outcome["status"] = "manual"
     outcome["movement_review"]=manual
     return outcome

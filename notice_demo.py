@@ -95,7 +95,7 @@ def inspect(text, draft=None, lift_ids=None):
         movements=lift_steps.compare(data["steps"],draft_data["steps"])
         places = data["places"] or draft_data["places"]
         explicit=any(row[k] for row in (data,draft_data)
-                     for k in ("model", "affected", "maintenance", "goods", "warnings", "availability",
+                     for k in ("model", "affected", "maintenance", "goods", "warnings", "availability", "lift_ranges",
                                "status_limits", "access_points", "purpose_limits")
                      if k in row)
         if directions is None and (explicit or (not places and not data["steps"] and not data["support"])):
@@ -152,7 +152,8 @@ def inspect(text, draft=None, lift_ids=None):
                 if comparison.get("status") == "same":
                     comparison["status"] = "manual"
     return dict(marks=sorted(marks, key=lambda x: x["span"]), work_windows=periods,
-                partial_service=data.get("partial_service", []),
+                partial_service=data.get("partial_service", []), lift_ranges=data.get("lift_ranges", []),
+                range_conflicts=data.get("range_conflicts", []),
                 review_only=review_only, substitute_check=data.get("substitute_check", []),
                 advice=data.get("advice", []),
                 passenger_cue=passenger_cue(text, data),

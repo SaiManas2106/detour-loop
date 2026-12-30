@@ -42,10 +42,17 @@ class WorksTest(unittest.TestCase):
         self.assertTrue(reader.compare(p, ["7"])["hold"])
         self.assertTrue(p["condition_spans"])
 
+    def test_printed_range_no_longer_abstains_on_explicit_endpoints(self):
+        text = "エレベーター1号機から3号機は運転休止です。"
+        self.assertEqual(reader.predict_sections(text, self.weights)["affected"], [])
+        result = self.parse(text)
+        self.assertEqual([x["id"] for x in result["affected"]], ["1", "3"])
+        self.assertEqual(result["model"], [])
+        self.assertEqual(reader.compare(result, ["2"])["inside_range"], ["2"])
+
     def test_false_equipment_and_retracted_suspensions(self):
         for text in (
             "エレベーター案内：出口５、３号線、３番のりば、３階、東口。",
-            "エレベーター1号機から3号機は運転休止です。",
             "エレベーター２号機が停止の場合は、４号機をご利用ください。",
             "エレベーター2号機は運転停止を予定しておりましたが、中止となりました。",
             "エレベーター５号機は停止しません。",

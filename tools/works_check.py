@@ -69,7 +69,8 @@ def development(folder, versions=VERSIONS, prompts=PROMPTS, additional=()):
     totals = Counter()
     for batch in (*p.EARLIER, "priority", "detours", "travel", *additional):
         rows = p.audit.read("assistance-" + batch)
-        filename = {"works": p.WORKS, "dated": p.DATED, "banks": p.BANKS}.get(batch, batch + "-field-20261229.json")
+        filename = {"works": p.WORKS, "dated": p.DATED, "banks": p.BANKS,
+                    "sections": p.SECTIONS}.get(batch, batch + "-field-20261229.json")
         texts = dict(p.check.captured(folder, filename, rows))
         packet = p.observations(rows, texts, versions, prompts)
         metrics = p.measure(rows, packet)
