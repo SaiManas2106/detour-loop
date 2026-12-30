@@ -47,6 +47,17 @@ async function keys(p){
   await press('Tab');
   await press('Enter');
   assert.match(await card.getByRole('status').innerText(),/One conflict remains/);
+  await tabTo('#tryPlaces');
+  await press('Enter');
+  assert.ok(await focused('#walkTitle'));
+  await tabTo('#placeExample');
+  await tabTo('[data-place="omit"]');
+  await press('Space');
+  assert.ok(await focused('[data-place="omit"][aria-pressed=true]'));
+  assert.match(await card.getByRole('status').innerText(),/Location missing/);
+  await tabTo('#walkExplore');
+  await press('Enter');
+  assert.match(await card.getByRole('status').innerText(),/One conflict remains/);
   await advance();
   await tabTo('[data-pick="1"]');
   await press('Enter');
@@ -225,6 +236,35 @@ async function decisions(p,fit,width){
   assert.equal(new URL(p.url()).hash,'#evidence');
 }
 
+async function places(p,width,fit){
+  const at=s=>p.locator(s);
+  await at('#tryPlaces').click();
+  assert.equal(new URL(p.url()).hash,'#location');
+  assert.equal(await at('#placeExample option').count(),14);
+  assert.match(await at('.placeProof').innerText(),/28 of 28.*up from 2/);
+  const rows=JSON.parse(await at('#locationAudit').textContent()).examples;
+  for(const i of width===1366 ? rows.keys() : [0,4,7,10,13]){
+    const row=rows[i];
+    await at('#placeExample').selectOption(String(i));
+    assert.equal(await at('#placeOriginal').textContent(),row.text);
+    assert.equal(await at('#placeOriginal').getAttribute('lang'),row.lang);
+    assert.equal(await at('#placeOriginal mark').textContent(),row.locations[0]);
+    for(const [key,decision] of [['move','changed'],['omit','missing'],['keep','preserved']]){
+      await at('[data-place="'+key+'"]').click();
+      assert.equal(await at('[data-place][aria-pressed=true]').getAttribute('data-place'),key);
+      assert.equal(await at('#placeDraft p').textContent(),row.drafts[key].text);
+      assert.deepEqual(await at('#placeDraft mark').allTextContents(),row.drafts[key].places);
+      assert.equal(await at('#placeReview strong').textContent(),'Location '+decision);
+      await fit();
+    }
+  }
+  await at('#walkCard details summary').click();
+  assert.match(await at('#walkCard details').innerText(),/2 of 28[\s\S]+28 of 28[\s\S]+42 drafts/);
+  await fit();
+  await at('#walkExplore').click();
+  assert.equal(new URL(p.url()).hash,'#edit');
+}
+
 async function tour(p,width){
   const at=s=>p.locator(s);
   const click=s=>at(s).click();
@@ -278,6 +318,7 @@ async function tour(p,width){
   assert.equal(await at('#walkCard img').count(),0);
   await click('#flipWording');
   await fit();
+  await places(p,width,fit);
   await click('#walkNext');
   assert.equal(await at('.walkBody > .walkLines > li').count(),2);
   await click('[data-pick="1"]');
@@ -370,11 +411,11 @@ async function tour(p,width){
       }
       await tour(p,width);
       if(!published&&width===1366){
-        for(const [hash,ready] of [['languages','#outLanguage'],['performance','#outSpeed'],['impact','#outQueue'],['decision','#decisionTitle']]){
+        for(const [hash,ready] of [['languages','#outLanguage'],['performance','#outSpeed'],['impact','#outQueue'],['decision','#decisionTitle'],['location','#placeExample']]){
           await p.goto(url+'#'+hash);
           await p.reload();
           await p.locator(ready).waitFor();
-          assert.equal(await p.locator('#walkRoute [aria-current]').getAttribute('data-stage'),hash==='decision'?'3':'4');
+          assert.equal(await p.locator('#walkRoute [aria-current]').getAttribute('data-stage'),hash==='decision'?'3':hash==='location'?'2':'4');
         }
       }
       await p.close();

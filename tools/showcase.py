@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tools import reach, replay, second_look, workload
+from tools import reach, replay, second_look, workload, where_lift
 
 
 def alternative():
@@ -130,14 +130,23 @@ def build(movie=None):
     brief = (folder / "brief.html").read_text(encoding="utf-8")
     mark = html.split('<link rel="icon" href="', 1)[1].split('"', 1)[0]
     brief = brief.replace('src="/mark.svg"', f'src="{mark}"')
-    css = "\n".join((folder / f).read_text(encoding="utf-8") for f in ("brief.css", "outcomes.css", "decision.css"))
-    script = "\n".join((folder / f).read_text(encoding="utf-8") for f in ("outcomes.js", "decision.js", "brief.js"))
+    css = "\n".join((folder / f).read_text(encoding="utf-8") for f in ("brief.css", "outcomes.css", "decision.css", "locations.css"))
+    script = "\n".join((folder / f).read_text(encoding="utf-8") for f in ("outcomes.js", "decision.js", "locations.js", "brief.js"))
     # Keep the new field comparison separate from the verified Sprite replay.
     field = json.dumps(reach.public(), ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     panel = '<script type="application/json" id="fieldAudit">' + field + '</script>'
     # Third-ranked local IDs and audited totals. Leave the recorded search order intact.
     extra = json.dumps(comparison, separators=(",", ":")).replace("<", r"\u003c")
     panel += '<script type="application/json" id="decisionAudit">' + extra + '</script>'
+    comparisons = where_lift.demo()
+    before, now = (comparisons["summary"][v] for v in ("before", "now"))
+    if (now != dict(cases=14, changed=14, omitted=14, same=14, false_change=0)
+            or before != dict(cases=14, changed=1, omitted=1, same=1, false_change=0)
+            or len(comparisons["languages"]) != 9
+            or any(not v["hold"] for row in comparisons["examples"] for v in row["drafts"].values())):
+        raise ValueError("Check location review examples and hold totals before release")
+    locations = json.dumps(comparisons, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+    panel += '<script type="application/json" id="locationAudit">' + locations + '</script>'
     html = html.replace("</head>", "<style>" + css + "</style></head>", 1)
     html = html.replace("<body>", "<body>" + brief + '<div id="fullDesk" hidden>', 1)
     html = html.replace('<script type="application/json" id="recording">',

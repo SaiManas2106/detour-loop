@@ -5,6 +5,8 @@
   const metrics=$('#walkMetrics'), outcomes=$('#walkOutcomes');
   const showResults=createOutcomeGuide(recording.research,JSON.parse($('#fieldAudit').textContent));
   const challenge=$('#walkDecision');
+  const placeAudit=JSON.parse($('#locationAudit').textContent);
+  const showPlaces=createLocationGuide(placeAudit);
   const showDecision=createDecisionGuide(recording.research.wide,JSON.parse($('#decisionAudit').textContent));
   const snapshots=recording.observations.maverick;
   const study=recording.research.busan, pair=study.pairs[0];
@@ -131,6 +133,7 @@
   }
   const content=[boston,busan,edit,evidence];
   function updateCard(){
+    if(step===2&&section==='location')return showPlaces($('#walkCard'));
     $('#walkCard').innerHTML=content[step]();
     if(step===2)checkEdit();
   }
@@ -158,11 +161,19 @@
       return;
     }
     outcomes.replaceChildren();
-    const [tag,title,summary,next,more]=scenarios[step];
-    host.innerHTML='<div><div class="walkTag">'+tag+'</div><h1 tabindex="-1" id="walkTitle">'+title+'</h1><p class="walkIntro">'+summary+'</p></div>'+
+    const locating=step===2&&section==='location';
+    const [tag,title,summary,next,more]=locating?
+      ['Draft review · Unnumbered lifts','Which lift would you look for?',
+       'The notice identifies the lift by its location. Try changing or removing the landmark to see what an editor needs to check.',
+       'See the search evidence','Back to the numbered example']:scenarios[step];
+    const {now,before}=placeAudit.summary;
+    const proofLine=locating?'<p class="placeProof">The desk pinpointed '+(now.changed+now.omitted)+' of '+2*now.cases+
+        ' location edits in a controlled test, up from '+(before.changed+before.omitted)+'.</p>':'';
+    host.innerHTML='<div><div class="walkTag">'+tag+'</div><h1 tabindex="-1" id="walkTitle">'+title+'</h1><p class="walkIntro">'+summary+'</p>'+proofLine+'</div>'+
       '<section class="walkPaper" id="walkCard" aria-label="Review example"></section>'+
       '<div class="walkFoot">'+(step===3?'<button id="tryDecision" class="walkPrimary">Try an editor’s decision <span aria-hidden="true">→</span></button>':'')+
-      '<button id="walkNext" class="'+(step===3?'walkLink':'walkPrimary')+'">'+next+'<span aria-hidden="true">→</span></button><button id="walkExplore" class="walkLink">'+more+' ↗</button></div>';
+      (step===2&&!locating?'<button id="tryPlaces" class="walkLink">Try a lift without a number →</button>':'')+
+      '<button id="walkNext" class="'+(step===3?'walkLink':'walkPrimary')+'">'+next+'<span aria-hidden="true">→</span></button><button id="walkExplore" class="walkLink">'+more+(locating?'':' ↗')+'</button></div>';
     updateCard();
     if(focus){window.scrollTo(0,0);$('#walkTitle').focus({preventScroll:true})}
   }
@@ -183,7 +194,7 @@
     step=index;
     section=tab;
     // Share only known view names. Typed bulletin text stays in memory.
-    const key=section==='decision'?section:steps[step]||section;
+    const key=['decision','location'].includes(section)?section:steps[step]||section;
     if(location.hash!=='#'+key && (step!==0 || location.hash)){
       try{history.replaceState(null,'','#'+key)}catch{ /* Local file previews can restrict history. */ }
     }
@@ -192,6 +203,7 @@
   function route(){
     const key=location.hash.slice(1);
     if(key==='decision')navigate(3,key,false);
+    else if(key==='location')navigate(2,key,false);
     else if(sections.includes(key))navigate(4,key,false);
     else navigate(Math.max(0,steps.indexOf(key)),'impact',false);
   }
@@ -223,6 +235,8 @@
       wording=wording===warning?baseline:warning;
       $('#walkInput').value=wording;checkEdit();
     }else if(btn.id==='tryDecision')navigate(3,'decision');
+    else if(btn.id==='tryPlaces')navigate(2,'location');
+    else if(btn.id==='walkExplore' && section==='location')navigate(2);
     else if(btn.id==='walkExplore')deskView(scenarios[step][5]);
     else if(btn.id==='walkNext')navigate(step+1);
   };
