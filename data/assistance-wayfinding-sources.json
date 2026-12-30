@@ -1,0 +1,276 @@
+[
+  {
+    "id": "aversa",
+    "agency": "Ente Autonomo Volturno",
+    "lang": "it",
+    "url": "https://www.eavsrl.it/linea-metropolitana-impianti-di-risalita-ascensori-fuori-servizio-di-aversa-ippodromo/",
+    "expected": [],
+    "affected": [
+      "NA157"
+    ],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "operator-outage",
+    "finding": "Aversa Ippodromo names the failed unit, not an alternative.",
+    "sha256": "b8ae285775f7b92b42822105d58606d5e60dca5cdde92e4ac2817027505babc7",
+    "normalized": "3851e693acc0dd3b98fb4daf7778252021bea3a377702fee767bea91fe2bbbb2",
+    "pattern": "15b02418b74429439865b84d6ba7b82bf31041c52cd0bcc220d87a5158d6e00a",
+    "landmark": null,
+    "review": []
+  },
+  {
+    "id": "freiburg",
+    "agency": "Freiburger Verkehrs AG",
+    "lang": "de",
+    "url": "https://www.vag-freiburg.de/aktuelles/meldung/stadtbahnbruecke-aufzug-3-wird-abgebaut",
+    "expected": [],
+    "affected": [
+      "3"
+    ],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "operator-outage",
+    "finding": "The lift is out, and two track numbers describe where it led.",
+    "sha256": "26a2c934f7af80acfd52be2dd34f37b7fbc8da614ad579185b3cce7f12439385",
+    "normalized": "177cf1baaba69b79d05e40443e1d55515589a3d8dec7351b60408b8a53d2dc51",
+    "pattern": "0e5217ba3e0bba4f54381fc9bebf4c0d1046bcb681824a9f5bfda96b7b722c1f",
+    "landmark": null,
+    "review": []
+  },
+  {
+    "id": "kita",
+    "agency": "Kita-Osaka Kyuko Railway",
+    "lang": "ja",
+    "url": "https://www.kita-kyu.co.jp/wp/wp-content/uploads/2025/05/tenken202506.pdf#page=1",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "operator-maintenance",
+    "finding": "Minoh-kayano inspection explicitly requires no stoppage.",
+    "sha256": "8da5d976f6731ae086e8c622dc1adfd48327889afdd6d0c2bdb56a98927562de",
+    "normalized": "80ca15ae8ebb20f13ad45c0755b1d1a56c433b51e8e833374d566f3a525c15da",
+    "pattern": "80ca15ae8ebb20f13ad45c0755b1d1a56c433b51e8e833374d566f3a525c15da",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "halland",
+    "agency": "Hallandstrafiken",
+    "lang": "sv",
+    "url": "https://www.hallandstrafiken.se/nyheter/artiklar/2026-03-06-avstangd-hiss-vid-halmstad-resecentrum",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "authority-outage",
+    "finding": "Halmstad directs passengers to a walking route.",
+    "sha256": "5277bd182f32eadb9d84eb0839f31c08f293b773d6e3dd4aacab645042c83633",
+    "normalized": "f5c8088a1de1154fbfcd0738da6e0b72e2b9297348b5cec2487340c891d1ba1b",
+    "pattern": "e9bc600775d9044c1f6e81a56d669c6e65a3051e437426b09036971d8bf0dd49",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "lund",
+    "agency": "Jernhusen",
+    "lang": "sv",
+    "url": "https://www.jernhusen.se/hitta-din-station/lund-centralstation/",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "station-outage",
+    "finding": "Lund Västra gives a closure only.",
+    "sha256": "968a9fb2ffbfeb2be5bd6ff041dfeac2030cc237e9e0eabcc6407e7ebfa6631f",
+    "normalized": "2618c54f85925f750f8aa75a7d40bab93ec90d35460371dfa201e5cb2b9d9238",
+    "pattern": "2618c54f85925f750f8aa75a7d40bab93ec90d35460371dfa201e5cb2b9d9238",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "ramlosa",
+    "agency": "City of Helsingborg",
+    "lang": "sv",
+    "url": "https://helsingborg.se/trafik-och-stadsplanering/trafik-och-byggprojekt/hissen-vid-ramlosa-station-byts-ut/",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "authority-update",
+    "finding": "Ramlösa reports reopening following an earlier closure.",
+    "sha256": "774d40b1d56c40d0dbda169c0b9136800a5421f323b9796f8c8e65b7791a226a",
+    "normalized": "df1c391b6de2847e3d97ffe29611b0e193a6eecaa88c36f61df2e94900527a85",
+    "pattern": "d455cbd0a8cf706278652241a2e105f38cc2739adf01d78cb94f75ee7131fe21",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "yasu",
+    "agency": "City of Yasu",
+    "lang": "ja",
+    "url": "https://www.city.yasu.lg.jp/ikkrwebBrowse/material/files/group/2/202403_syuusei.pdf#page=6",
+    "expected": [],
+    "affected": [],
+    "unnumbered": true,
+    "src": "direct",
+    "group": "authority-outage",
+    "finding": "The north exit closure points to a specific footbridge.",
+    "sha256": "36a5f3efc6073a2175de7557aa462e244ee9613c0145d7c0531ab4c0d6be5c41",
+    "normalized": "2776c1b84cc75a202a49211a8d5623385e9354064b554de1078e38223ae5e89f",
+    "pattern": "2776c1b84cc75a202a49211a8d5623385e9354064b554de1078e38223ae5e89f",
+    "landmark": "819a76e6fdf5e3a859847dc932d50111d3311acffe7931c0f2ddb68d2c27d50b",
+    "place": [
+      71,
+      79
+    ],
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "mvv",
+    "agency": "Münchner Verkehrs- und Tarifverbund",
+    "lang": "de",
+    "url": "https://efa.mvv-muenchen.de/sta2/de-09162-100_hauptbahnhof100.pdf#page=1",
+    "expected": [],
+    "affected": [],
+    "unnumbered": true,
+    "src": "direct",
+    "group": "authority-detour",
+    "finding": "München Hauptbahnhof identifies a street shared by the lift and entrances. A passage is closed.",
+    "sha256": "5a5fd85b1f90817be8151025cc7126b9846612e38533b8e2099f82f84dba91e8",
+    "normalized": "f6085f048bec5846046e09c89a5cf5945db33e84d95a87c58f5f6ba1785e05b2",
+    "pattern": "8ff830f33f9b55846b4ebd47d5deff0289238ea8cb1778a792dced035d913fc8",
+    "landmark": "63e8bc1c52b8e4dc538c6a343904e6df775b3f75114cebdd5327f610dbde56f7",
+    "place": [
+      190,
+      202
+    ],
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "ando",
+    "agency": "Town of Ando",
+    "lang": "ja",
+    "url": "https://www.town.ando.nara.jp/cmsfiles/contents/0000002/2563/No.575.pdf#page=16",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "authority-outage",
+    "finding": "Horyuji separates north and south closure dates, then suggests stairs.",
+    "sha256": "ad0c3a802b6f56d5ede33bb6d2655b62dd263c4b2c1dba78d1553c5b3857809b",
+    "normalized": "35d22a78a20a01cd252886bd2b92de15543381084fbb88607e128739a479d344",
+    "pattern": "fa266916a1ea059daf1b782d8b7a616c8bf06a136a772daf06428a0114ef54ee",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "scctd",
+    "agency": "St. Clair County Transit District",
+    "lang": "en",
+    "url": "https://scctd.org/westbound-elevator-at-east-riverfront-station-out-of-service-starting-december-13/",
+    "expected": [],
+    "affected": [],
+    "unnumbered": true,
+    "src": "direct",
+    "group": "authority-outage",
+    "finding": "East Riverfront uses a lift in the opposite direction. Previously studied rail network.",
+    "operator": "Metro Transit St Louis",
+    "sha256": "1dcb2f2cb4ddcc7378fb4eab461001b96997e918dbc6b5ba57776f282b85a6ce",
+    "normalized": "1040cbc5c8e9c7fe6d7eb0046d281c4ce10300e9a52a174c68cae1b5f43b0458",
+    "pattern": "d509031adb41a1aec4b2751ea44d737c3bf831a021bf6f3580a74f487ab18640",
+    "landmark": "4ae7eb908a64b26914f898973c7ad7007192721bf3048dcbe93dfb5b7f6bff31",
+    "place": [
+      95,
+      104
+    ],
+    "review": [
+      "prior operator or possible affiliate",
+      "verify issuing operator",
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "aachen",
+    "agency": "APAG Aachen",
+    "lang": "de",
+    "url": "https://www.apag.de/de/parkobjekte/parkhaus-ebv-carre",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "facility-outage",
+    "finding": "A lift is under maintenance in a car park.",
+    "sha256": "3753efd1e8ef6e0da1acbc56ef3b945a02e03ec918338ec4908e9bd9d7fa2d81",
+    "normalized": "989514ea47bfacf491a445116631d1f2a1e382102908831d468ac956b7db7044",
+    "pattern": "989514ea47bfacf491a445116631d1f2a1e382102908831d468ac956b7db7044",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "primary",
+    "agency": "Primary Stages",
+    "lang": "en",
+    "url": "https://www.primarystages.org/accessibility",
+    "expected": [
+      "279",
+      "280"
+    ],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "third-party-guide",
+    "finding": "Only the second sentence of the uptown directions. Two successive passenger IDs on a familiar network.",
+    "operator": "MTA",
+    "sha256": "8066ca49d6b52730fb82515f6b94f380d14ee7e268ce31cd9c4d5525c6d964d4",
+    "normalized": "dc89f01fe5ea0008a1a94b480e62ddcfb2ad7fb42151ff7ab2d1be9b89016e2b",
+    "pattern": "66bf541f6db69104263103757986f953886c3442d440bc2e32481821c959459f",
+    "landmark": null,
+    "review": [
+      "prior operator or possible affiliate",
+      "verify issuing operator",
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "sfsu",
+    "agency": "San Francisco State University",
+    "lang": "en",
+    "url": "https://accessalert.sfsu.edu/alerts/past-alerts?page=7",
+    "expected": [],
+    "affected": [],
+    "unnumbered": true,
+    "src": "direct",
+    "group": "facility-outage",
+    "finding": "The direction distinguishes the other end of the building. A new passage on a known campus.",
+    "sha256": "e8095ef5dbe5e177c56817aa3a81d63c46dda02241496d1e2a64b6cc1f01dffe",
+    "normalized": "b05a39e368a2ce612d63ef5afe1d101d9303a7cb339f29b32d1e8519b32d88b2",
+    "pattern": "d6986dec1b8585e1ff6e0d9c91776f51f5a586893f737ee72cf27ea1af89c434",
+    "landmark": "ab3a45916ffb1c747101504c5e94e01d530eea46f9561727389ca511a1eea1ad",
+    "place": [
+      165,
+      188
+    ],
+    "review": [
+      "prior operator or possible affiliate",
+      "prior host",
+      "outside direct operator outages"
+    ]
+  }
+]

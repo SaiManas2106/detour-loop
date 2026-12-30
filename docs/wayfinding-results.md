@@ -1,0 +1,29 @@
+# Where should the reader look?
+
+## Locked before either reading
+
+[Reader frozen at 9fcade6](https://github.com/SaiManas2106/detour-loop/commit/9fcade6) before the discovery searches. [Prior plan](location-transfer.md) and [labels with fingerprints](../data/assistance-wayfinding-sources.json). These are historical excerpts selected for distinct problems. Search favoured notices with a lift instruction or a closure. This is a small, deliberately difficult sample, with no sampling frame. The labels are AI-assisted and have no independent adjudication. There was no training on the sample.
+
+| Source | Role | What a correct reading preserves |
+|---|---|---|
+| [Ente Autonomo Volturno](https://www.eavsrl.it/linea-metropolitana-impianti-di-risalita-ascensori-fuori-servizio-di-aversa-ippodromo/) | operator outage | Aversa Ippodromo names the failed unit, not an alternative. |
+| [Freiburger Verkehrs AG](https://www.vag-freiburg.de/aktuelles/meldung/stadtbahnbruecke-aufzug-3-wird-abgebaut) | operator outage | The lift is out, and two track numbers describe where it led. |
+| [Kita-Osaka Kyuko Railway](https://www.kita-kyu.co.jp/wp/wp-content/uploads/2025/05/tenken202506.pdf#page=1) | operator maintenance | Minoh-kayano inspection explicitly requires no stoppage. |
+| [Hallandstrafiken](https://www.hallandstrafiken.se/nyheter/artiklar/2026-03-06-avstangd-hiss-vid-halmstad-resecentrum) | authority outage | Halmstad directs passengers to a walking route. |
+| [Jernhusen](https://www.jernhusen.se/hitta-din-station/lund-centralstation/) | station outage | Lund Västra gives a closure only. |
+| [City of Helsingborg](https://helsingborg.se/trafik-och-stadsplanering/trafik-och-byggprojekt/hissen-vid-ramlosa-station-byts-ut/) | authority update | Ramlösa reports reopening following an earlier closure. |
+| [City of Yasu](https://www.city.yasu.lg.jp/ikkrwebBrowse/material/files/group/2/202403_syuusei.pdf#page=6) | authority outage | The north exit closure points to a specific footbridge. |
+| [Münchner Verkehrs- und Tarifverbund](https://efa.mvv-muenchen.de/sta2/de-09162-100_hauptbahnhof100.pdf#page=1) | authority detour | München Hauptbahnhof identifies a street shared by the lift and entrances. A passage is closed. |
+| [Town of Ando](https://www.town.ando.nara.jp/cmsfiles/contents/0000002/2563/No.575.pdf#page=16) | authority outage | Horyuji separates north and south closure dates, then suggests stairs. |
+| [St. Clair County Transit District](https://scctd.org/westbound-elevator-at-east-riverfront-station-out-of-service-starting-december-13/) | authority outage | East Riverfront uses a lift in the opposite direction. Previously studied rail network. |
+| [APAG Aachen](https://www.apag.de/de/parkobjekte/parkhaus-ebv-carre) | facility outage | A lift is under maintenance in a car park. |
+| [Primary Stages](https://www.primarystages.org/accessibility) | third party guide | Only the second sentence of the uptown directions. Two successive passenger IDs on a familiar network. |
+| [San Francisco State University](https://accessalert.sfsu.edu/alerts/past-alerts?page=7) | facility outage | The direction distinguishes the other end of the building. A new passage on a known campus. |
+
+Only the first two are new direct operator outages. No passenger replacement number is printed in those excerpts. One mentions two track numbers next to an unavailable lift. Neither silence nor a correct warning earns passenger recall credit.
+
+Yasu and Munich give new location instructions on public authority sources. St. Clair covers a network seen through Metro Transit St. Louis. Primary Stages gives directions on the familiar New York network and the campus is familiar too. Keep those three outside any new-network result. The Japanese schedule is a no-stop control. Station managers, transport authorities and municipal or building publishers stay separate from direct operators.
+
+Each location label identifies a particular occurrence of the distinguishing place, including the named footbridge, the street, the first direction attached to the lift, or the end of the building. A correct reading requires an instruction for that lift and the exact printed place. No credit for finding the station elsewhere. An unnumbered highlight on an excerpt with no such instruction is an extra prompt. A passenger ID and an affected ID are separate links. The guide excerpt begins at the numbered instruction. The existence of guide IDs does not qualify as a replacement in an outage notice.
+
+Use the original language, remove layout markup and join wrapped lines, retaining digits and punctuation. Check public labels against the entire earlier register, normalized passages, host families and masked templates. Reject repeats. Direct access here describes reading the publisher's page or file. Judgments about operators and network relationships still require manual review. Text stays in a private local archive. No traveller should base a trip on these historical examples.
