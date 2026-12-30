@@ -1,5 +1,7 @@
 # A detour loop that an hourly check would miss
 
+[Could an editor finish before the evidence changes?](review-window.md) · [Try the one-editor simulation](https://saimanas2106.github.io/detour-loop/window/)
+
 **Try it in the desk.** On the Maverick screen choose **Why timing matters** or open **Impact → See an 11-minute loop**. Compare hourly checks with checks every five minutes. Set the response delay to five minutes too. The regular schedule now catches one more pair. Check **Only pairs pointing both ways** to see how the comparison changes.
 
 ![A Quincy Adams timeline with regular and event-based checks on the same notice pairs.](schedule.png)

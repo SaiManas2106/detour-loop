@@ -14,7 +14,7 @@ At Boston’s Maverick station, elevator 965’s outage notice sent passengers t
 2. **Busan** — Select **Both lifts**. Simulated closures turn backup instructions into a loop.
 3. **Try an edit** — Turn a direction into a warning. One conflict remains. [Try an unnumbered lift](https://saimanas2106.github.io/detour-loop/demo/#location).
 4. **Evidence** — Add the recorded Pinecone ranks. Try [an editor’s decision](https://saimanas2106.github.io/detour-loop/demo/#decision). Which list explains both the route and the fare?
-5. **Impact** — [Investigate 123 simulated copying errors](https://saimanas2106.github.io/detour-loop/demo/#copy). Compare reading lists and languages.
+5. **Impact** — [Test 123 simulated errors](https://saimanas2106.github.io/detour-loop/demo/#copy). [Can one editor finish in time?](https://saimanas2106.github.io/detour-loop/window/)
 
 [![Maverick’s two conflicting directions and the editor’s decision](docs/guided-review.png)](https://saimanas2106.github.io/detour-loop/demo/)
 
@@ -29,13 +29,13 @@ At Boston’s Maverick station, elevator 965’s outage notice sent passengers t
 | Does it transfer across languages? | **268 passages in 13 languages** across 16 rounds. Three-field agreement rose from 128 to 226 on replay. | [Compare individual readings](https://saimanas2106.github.io/detour-loop/demo/#languages) |
 | Can it keep checking when little changes? | **119.86 → 4.76 seconds** median engine time on one laptop. Reusing readings gave identical results at all 8,664 hourly checks. | [Inspect six timing pairs](https://saimanas2106.github.io/detour-loop/demo/#performance) |
 
-[124/124 passenger links](docs/lamp-wording.md) in 151 Boston notices. [95%+ precision at 65/65 line widths](docs/reflow.md) on 196 familiar notices. AI-assisted labels. [New operators](docs/frozen-operators.md) · [Salvador misses](docs/cabin-trial.md) · [Workload](docs/impact.md) · [Timing study](docs/timed-review.md). Staff time savings remain unmeasured.
+[124/124 passenger links](docs/lamp-wording.md) in 151 Boston notices. [95%+ precision at 65/65 line widths](docs/reflow.md) on 196 familiar notices. AI-assisted labels. [New operators](docs/frozen-operators.md) · [Salvador misses](docs/cabin-trial.md) · [Workload](docs/impact.md) · [Timing study](docs/timed-review.md). Staff savings remain unmeasured.
 
 ## Where it runs
 
 A private **Fly Sprite** checks alerts available at each point in time and keeps review decisions in SQLite. The **Pinecone Sprites connector** ranks draft references by words and meaning. The notices determine whether a conflict exists.
 
-Across [20 observations](data/sprite-trace.json) the agent searched 11 times, reused three rankings and skipped six searches. A [private rerun](docs/verification.md) reproduced all 62 candidate ranks and scores. The public demo replays these results locally. [Compare both methods](docs/second-look.md) across 85 fictional questions.
+In [20 observations](data/sprite-trace.json) the agent searched 11 times, reused three rankings and skipped six searches. A [private rerun](docs/verification.md) reproduced all 62 candidate ranks and scores. The demo replays these results locally. [Compare both methods](docs/second-look.md) across 85 fictional questions.
 
 ## Reproduce the work
 

@@ -44,6 +44,10 @@ Choose **Quick tour → Find the missing step**. In the [recorded search compari
 
 **Count the work after the first search.** Choose **What if I open the rest?** In the [selective review scenario](evidence-trial.md) an editor catches every missing step and checks every unanswered question. Combined results expose 285 lines, starting with two exposes 290 and starting with three exposes 297. Reading all drafts exposes 540 in every approach. The six-question human exercise records errors, expansions and active time so a quicker mistake cannot count as a productivity win.
 
+## Does the editor have time to finish?
+
+[Set the review time](https://saimanas2106.github.io/detour-loop/window/) and choose a schedule. Under the [five-minute assumption](review-window.md), one editor finished 16 of 19 Boston cases after alerts and scheduled starts, 15 with five-minute checks and 12 on the hour. The first schedule required 20 attempts because the evidence changed during four reads. Earlier detection can leave time to act and can also create work. These are historical simulations.
+
 ## When the same numbers lead different ways
 
 Choose **Quick tour → Check two starting points**. A tram rider and a driver have different instructions. Removing the labels changes what the reader can do. Moving the lines intact preserves both assignments. The earlier comparison referred both edits for manual interpretation. The [new comparison](arrival.md) explains the difference in all 36 such scripted cases. Every draft still needs human review. Timing and human decision accuracy remain open questions.

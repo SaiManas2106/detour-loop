@@ -249,6 +249,7 @@ def main():
         ("arrival follow-up", [*PYTHON, "tools/arrival_check.py", "--fresh"]),
         ("arrival edit comparison", [*PYTHON, "tools/arrival_edits.py"]),
         ("reuse decisions", [*PYTHON, "tools/carryover.py"]),
+        ("one editor review windows", [*PYTHON, "tools/review_capacity.py"]),
         ("review schedules", [*PYTHON, "tools/recheck.py"]),
         ("hourly workload", [*PYTHON, "tools/workload.py"]),
         ("draft workload", [*PYTHON, "tools/impact.py"]),

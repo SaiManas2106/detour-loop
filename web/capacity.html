@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Can the editor finish in time? · Detour Loop</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#112f40;--muted:#496375;--teal:#086956;--paper:#f0f5f5;--line:#cfdcde;--hot:#b64e20}
+body{margin:0;background:var(--paper);font:16px/1.5 system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+header{background:#102e40;border-bottom:3px solid #78cdb9;color:white}
+nav,main{max-width:1130px;margin:auto;padding:17px 30px}
+nav,.heading,.controls,.tags,.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+nav strong{font-size:21px;letter-spacing:-.7px}nav b{color:#92ddca}
+.small,nav span{font:650 12px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.2px}
+nav span{color:#c1e1e3}main{padding-block:29px 36px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,4.2vw,45px);letter-spacing:-1.6px;line-height:1.12}
+h2{font-size:21px;line-height:1.28;letter-spacing:-.5px}h3{font-size:17px}
+.lead{margin:10px 0 21px;color:var(--muted);max-width:83ch;font-size:17px}
+.controls{margin:0 0 16px}
+.controls>div,.check{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+label,button,select,summary{font:inherit;font-weight:640;cursor:pointer}
+input{width:21px;height:21px;accent-color:var(--teal);margin:0}
+.check{min-height:44px}
+select,button{background:white;border:1px solid #99b4be;color:var(--ink);border-radius:8px;min-height:43px;padding:8px 13px}
+select{max-width:100%}button:hover,select:hover{border-color:var(--teal);background:#f2fbf8}
+:focus-visible{outline:3px solid #bb5200;outline-offset:3px}
+.layout{display:grid;grid-template-columns:1.7fr 1fr;gap:16px}
+section,aside,details{border:1px solid var(--line);border-radius:15px;background:#fff;padding:22px;min-width:0}
+.sub,footer,.explain{color:var(--muted);font-size:14px;line-height:1.5}
+.sub{margin-top:5px}
+.chart{margin-top:14px;display:grid;gap:6px}
+.chart button{text-align:left;display:grid;grid-template-columns:146px 1fr 52px;align-items:center;gap:12px;width:100%;border:1px solid transparent;min-height:52px;padding:8px 10px;font-size:15px}
+.chart button[aria-pressed=true]{border-color:#168674;background:#e4f5f0;box-shadow:inset 4px 0 0 var(--teal)}
+.chart button:hover{border-color:#7bb3a7}
+.chart b{text-align:right;font-size:16px;white-space:nowrap}
+.blocks{display:flex;gap:3px;height:22px}.blocks i{flex:1;background:var(--teal);border-radius:3px}
+.blocks .changed{background:repeating-linear-gradient(130deg,var(--hot),var(--hot) 4px,#ffb57d 4px,#ffb57d 6px)}
+.blocks .queued{background:#6e5999}.blocks .unseen{background:#dce4e8}
+.tags{justify-content:flex-start;gap:5px 16px;color:var(--muted);font-size:13px;margin:12px 0 14px}
+.tags span{display:inline-flex;align-items:center;gap:6px}.tags .blocks{width:12px;height:12px;align-items:stretch}
+.explain{padding-top:13px;border-top:1px solid var(--line)}
+aside{background:#102f3f;color:white;display:flex;flex-direction:column;border-color:transparent}
+aside .small{color:#b4e4dd}
+.big{font-size:58px;font-weight:710;line-height:1.1;letter-spacing:-2px;color:#99ebd9;display:inline}
+.bigline{margin:10px 0 3px}
+.bigline span{margin-left:7px;font-size:22px;color:#d9ebef;font-weight:500}
+aside h2{margin-bottom:13px}
+aside p{color:#e2eef2;line-height:1.45}
+aside .cost{margin-top:14px;padding-top:14px;border-top:1px solid #446273;font-size:15px}
+aside .cost b{color:#ffcca3}aside .fine{font-size:13px;margin-top:12px;color:#c6dce5}
+.case,details{margin-top:16px}
+.case .small{color:var(--teal)}.case h2{margin:5px 0 8px}
+.case p{max-width:88ch}
+.scale{height:20px;position:relative;background:#dcebe8;border-radius:5px;margin:21px 0 7px;border-right:3px solid var(--hot)}
+.scale span{position:absolute;height:100%;border-radius:4px;background:var(--teal)}
+.scale .late{background:var(--hot)}
+.times{font:600 12px/1.5 ui-monospace,monospace;display:flex;justify-content:space-between;gap:12px;color:var(--muted)}
+.story{margin-top:13px;background:#eef7f4;padding:12px 14px;border-radius:9px;font-size:15px}
+summary{font-size:17px}details[open] summary{margin-bottom:12px}
+.table{overflow-x:auto;margin-top:10px}table{border-collapse:collapse;font-size:14px;width:100%;text-align:left}
+th,td{padding:9px 10px;vertical-align:top;border-bottom:1px solid var(--line)}
+th{font-size:13px;background:var(--paper)}td:first-child{white-space:nowrap;font-weight:600}
+tr:nth-child(even){background:#f7fbfb}
+footer{padding:20px 2px 0}
+a{color:var(--teal);text-underline-offset:3px}footer p+p{margin-top:9px}
+@media(max-width:890px){.layout{grid-template-columns:1fr}nav,main{padding-inline:19px}}
+@media(max-width:590px){nav{gap:4px}nav span{font-size:11px}nav,main{padding-inline:12px}main{padding-top:21px}
+section,aside,details{padding:15px}
+.chart button{grid-template-columns:1fr auto;gap:4px 8px;padding:6px 9px}
+.chart .blocks{grid-row:2;grid-column:span 2;height:13px}
+.chart{gap:3px}.controls>div{flex:1 1 100%;justify-content:space-between}.controls{gap:4px}
+h2{font-size:19px}.lead{font-size:16px}.case .top{align-items:flex-start}.check{font-size:15px}
+.tags{font-size:12px}th,td{padding:7px}.times{font-size:11px}
+}
+@media(forced-colors:active){.chart button[aria-pressed=true]{border:3px solid Highlight}.blocks i{border:1px solid CanvasText}.blocks .changed{border-style:dashed}.blocks .queued{border-style:dotted}.blocks .unseen{border:none}}
+</style>
+</head>
+<body>
+<header><nav><strong>Detour <b>Loop</b></strong><span>Boston archive · Simulation</span></nav></header>
+<main>
+<h1>Can the editor finish in time?</h1>
+<p class="lead">An outage notice sends riders to a lift that another notice says is unavailable. How often can one editor check both notices before the evidence changes?</p>
+<noscript>Enable JavaScript for the historical replay. It works offline.</noscript>
+<div class="controls">
+<div><label for="duration">Assumed review time</label><select id="duration"></select></div>
+<label class="check"><input type="checkbox" id="both">Only pairs pointing both ways</label>
+</div>
+<div class="layout">
+<section aria-labelledby="charttitle">
+<h2 id="charttitle">Reviews finished on unchanged evidence</h2>
+<p class="sub">Each block is one notice pair. Choose a schedule to inspect it.</p>
+<div class="chart" id="chart"></div>
+<div class="tags" id="tags"></div>
+<p class="explain" id="tradeoff"></p>
+</section>
+<aside aria-live="polite" aria-atomic="true">
+<div class="small" id="method"></div>
+<div class="bigline"><strong class="big" id="n"></strong><span id="of"></span></div>
+<h2>pairs reviewed in time</h2>
+<p id="compare"></p>
+<p class="cost" id="cost"></p>
+<p class="fine" id="isolated"></p>
+</aside>
+</div>
+<section class="case" aria-labelledby="caseTitle">
+<div class="top">
+<div><div class="small">Quincy Adams · May 5, 2025</div><h2 id="caseTitle">An 11-minute window</h2></div>
+<button id="try" type="button">Compare with hourly checks</button>
+</div>
+<p>Lift 805’s notice directed riders to 736. Its notice sent them back to 805. The overlap began 13 seconds after the last publication and lasted 11 minutes 26 seconds.</p>
+<div class="scale" aria-hidden="true"><span id="bar"></span></div>
+<div class="times"><span>07:47:00 · Start</span><span>07:58:26 · Withdrawn</span></div>
+<p class="story" id="story" aria-live="polite"></p>
+</section>
+<details><summary id="rowsTitle">Inspect the individual decisions</summary>
+<p class="sub">Times below run from the start of each overlap. Each attempt starts with the latest visible version. A fresh check follows any change during the read.</p>
+<div class="table" tabindex="0" role="region" aria-label="Review attempts by notice pair">
+<table><thead><tr><th>Alert IDs</th><th>Lifts</th><th>Window</th><th>First flag</th><th>Attempts from start</th><th>Outcome</th></tr></thead><tbody id="rows"></tbody></table>
+</div>
+</details>
+<footer>
+<p><strong>What this measures.</strong> One simulated editor works in arrival order, with no outside tasks or delivery delay. A review finishing at the end of a version is too late. Work already spent counts even when a new version requires another attempt. The model stops after the first valid review of each pair. The time setting is an assumption. No employee time or rider outcomes were measured.</p>
+<p>Historical observations only. The sample covers the first recorded overlap of each of 19 selected pairs from 988 eligible Boston elevator alerts with explicit end times. The stricter sample stops at the loss of either direction. Withdrawal does not prove a lift reopened. No travel advice or agency endorsement.</p>
+<p>Data provided by MassDOT through <a href="https://performancedata.mbta.com/">MBTA LAMP</a>, 2019–2026. · <a href="https://github.com/SaiManas2106/detour-loop/blob/main/docs/review-window-plan.md">Study design</a> · <a href="https://github.com/SaiManas2106/detour-loop/blob/main/docs/review-window.md">Evidence and limits</a></p>
+</footer>
+</main>
+<script type="application/json" id="packet">__REPORT__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const data=JSON.parse($('packet').textContent);
+const names={starts:'Alerts + starts',publication:'Alerts only','5min':'Every 5 minutes','15min':'Every 15 minutes',hour:'On the hour'};
+const labels={finished:'Finished',changed:'Changed during review',queued:'Expired in queue',unseen:'Never flagged'};
+const fmt=n=>n===0?'0s':(n>=60?Math.floor(n/60)+'m ':'')+(n%60?n%60+'s':'');
+const prettyDuration=n=>n>=60&&n%60===0?n/60+' min':n+' sec';
+const node=(tag,text='')=>{const el=document.createElement(tag);el.textContent=text;return el};
+const tell=(id,s)=>{$(id).textContent=s};
+let method='starts';
+for(const t of data.durations)$('duration').add(new Option(t?prettyDuration(t):'Instant check',t));
+$('duration').value='300';
+for(const key of data.policies){
+ const b=node('button');b.type='button';b.id='choose-'+key;
+ const blocks=node('span');blocks.className='blocks';blocks.setAttribute('aria-hidden','true');
+ b.append(node('span',names[key]),blocks,node('b'));b.onclick=()=>{method=key;draw()};$('chart').append(b);
+}
+for(const [kind,name] of Object.entries(labels)){
+ const tag=node('span'),wrap=node('span'),icon=node('i');
+ wrap.className='blocks';icon.className=kind;wrap.append(icon);tag.append(wrap,name);$('tags').append(tag);
+}
+function draw(){
+ const t=Number($('duration').value),group=$('both').checked?'reciprocal':'all';
+ const pairs=data.pairs[group],policies=data.runs[group][t],run=policies[method],total=pairs.length;
+ for(const [key,r] of Object.entries(policies)){
+  const b=$('choose-'+key);
+  b.setAttribute('aria-pressed',String(key===method));b.lastChild.textContent=r.finished+' / '+total;
+  b.setAttribute('aria-label',names[key]+'. '+Object.keys(labels).map(k=>r[k]+' '+labels[k].toLowerCase()).join(', ')+'.');
+  const blocks=b.querySelector('.blocks');blocks.replaceChildren();
+  for(const kind of Object.keys(labels))for(let i=0;i<r[kind];i++){
+   const bar=node('i');bar.className=kind;blocks.append(bar);
+  }
+ }
+ const schedule=method==='starts'||method==='publication'?'5min':method;
+ const sensitivity=policies[schedule];
+ const shift=sensitivity.low===sensitivity.high?String(sensitivity.low):sensitivity.low+' to '+sensitivity.high;
+ tell('tradeoff','The first schedule checks new alerts and scheduled outage starts. Changing the first poll by whole minutes gives '+shift+' timely reviews with '+({'5min':'five-minute','15min':'15-minute',hour:'hourly'})[schedule]+' checks.');
+ tell('method',names[method]+' · '+(t?prettyDuration(t):'Instant check'));
+ tell('n',run.finished);tell('of',' / '+total);
+ const ref=method==='hour'?'starts':'hour',delta=run.finished-policies[ref].finished;
+ const comparison=ref==='hour'?'hourly checks':'alerts plus scheduled starts';
+ tell('compare',(delta?Math.abs(delta)+(delta>0?' more':' fewer')+' than with ':'The same number as with ')+comparison+'. The editor saw '+(total-run.unseen)+' flags. '+(run.queued?run.queued+' expired in the queue.':'None expired in the queue.'));
+ const emphasis=node('b',run.invalid+' of '+run.attempts+' attempts');
+ $('cost').replaceChildren(emphasis,' used evidence that changed. '+(run.invalid?prettyDuration(run.invalid_seconds)+' of simulated work went into those attempts.':'Every attempt used unchanged evidence.'));
+ tell('isolated','With a separate editor available for every pair, '+run.isolated+' of '+total+' would finish.');
+ const idx=pairs.findIndex(p=>p.ids[0]===641743),item=run.cases[idx],span=pairs[idx].segments[0],windowSec=span.end-span.start;
+ const start=item.flag===null?null:item.flag-span.start;
+ const bar=$('bar'),a=item.attempts[0],offset=a?a.start-span.start:0;
+ bar.style.left=(100*offset/windowSec)+'%';
+ bar.style.width=a?Math.max(.5,100*Math.min(t,windowSec-offset)/windowSec)+'%':'0';
+ bar.className=item.result==='finished'?'':'late';
+ const status=!a?(item.result==='queued'?'The pair expired while the editor was busy.':'No check caught this overlap.'):
+  'Flagged '+(start?fmt(start).trim()+' after the start':'at the start')+'. '+(a.valid?
+  'The editor finished with '+fmt(span.end-a.end).trim()+' to spare.':'The notices were withdrawn before the review could be confirmed.');
+ tell('story',names[method]+' · '+status);
+ tell('try',method==='hour'?'Try alerts + starts':'Compare with hourly checks');
+ tell('rowsTitle','Inspect all '+total+' pairs · '+names[method]);
+ $('rows').replaceChildren();
+ run.cases.forEach((s,i)=>{
+  const p=pairs[i],base=p.segments[0].start, row=node('tr');
+  const notes=s.attempts.map(a=>fmt(a.start-base).trim()+' – '+fmt(a.end-base).trim()+(a.valid?'':' (stale)'));
+  for(const val of [s.ids.join(' / '),p.lifts.join(' / '),fmt(p.segments.at(-1).end-base),s.flag===null?'—':fmt(s.flag-base),notes.join(', ')||'—',labels[s.result]])row.append(node('td',val));
+  $('rows').append(row);
+ });
+}
+$('try').onclick=()=>{method=method==='hour'?'starts':'hour';draw()};
+$('duration').onchange=draw;$('both').onchange=draw;draw();
+</script>
+</body>
+</html>
