@@ -42,7 +42,7 @@ def screen(labels, ignored):
 
 
 def locked():
-    cases = screen(LABELS, (LABELS.name, FIRST.name, "assistance-wayfinding-confirm"))
+    cases = screen(LABELS, (LABELS.name, FIRST.name, "assistance-wayfinding-confirm", "assistance-wayfinding-closure"))
     if len(cases) != 13 or sum(r["unnumbered"] for r in cases) != 4:
         raise ValueError("The fixed set changed")
     return cases
@@ -156,7 +156,7 @@ if __name__ == "__main__":
         cli.error("Use original excerpts to record results")
     cases = locked()
     if args.retest:
-        updated = {"retest": p.reader.predict}
+        updated = {"retest": p.reader.predict_wayfinding}
         current = replay(cases, args.captures, updated)
         for group, versions in verify(cases, current, updated).items():
             print(group, dict(versions["retest"]))

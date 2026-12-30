@@ -122,7 +122,8 @@ def inspect(text, draft=None, lift_ids=None):
             marks.append(dict(span=span, role="affected", id=item["id"]))
     marks.extend(dict(span=x["span"], role="affected", id=x["id"]) for x in data["maintenance"])
     for item in data["affected"]:
-        if (not data["paths"] and not prose and not ("号機" in text and "エレベータ" in text)
+        if (item["span"] not in data.get("closure_links", []) and not data["paths"] and not prose
+                and not ("号機" in text and "エレベータ" in text)
                 and (not copied or item["id"] not in copied["affected"])):
             continue
         mark=dict(span=item["span"], role="affected", id=item["id"])

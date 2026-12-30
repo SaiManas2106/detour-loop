@@ -99,6 +99,20 @@ STREET = re.compile(
 NAMED = (DIRECTION, STRUCTURE, STREET)
 
 
+# An instruction can be a short direction ending in a floor and a destination
+# particle. Keep the entrance relation, never the floor, as the location.
+ENTRANCE = re.compile(
+    r"(?P<place>(?:(?:[東西南北裏]|正面)?(?:出入口|入口|入り口|出入り口|玄関|出口|改札口?|"
+    r"案内所|受付|エントランス|ロビー|ホール|正面|改札外|改札内|券売機|階段|通路|売場)|"
+    r"[東西南北]口)(?:に向かって|から見て|の)?[、 ]?"
+    r"(?:[左右](?:手側?|側|脇|隣|横)|[東西南北]側|すぐ[左右]|横|脇|隣|そば|付近|向かい(?:側)?|正面))"
+    r"(?:にある|に設置された|の)?(?:車いす対応|バリアフリー)?エレベーター?"
+    r"(?:を(?:ご)?(?:利用|使用)(?:ください|下さい|願います|お願いします|いただけます|して(?:ください|下さい))"
+    r"|を(?:お使いください|使ってください|使う(?=\s*$))|で(?:地下|地上|Ｂ|B)?"
+    r"(?:[0-9０-９]{1,2}|[一二三四五六七八九十]{1,3})(?:階|[FＦ])(?:へ|まで)"
+    r"(?:お越しください|お上がりください|お進みください|上がります|下ります)?(?=\s*(?:[。！、]|$)))")
+
+
 def key(value):
     return " ".join(unicodedata.normalize("NFKC", value).casefold().split())
 
@@ -125,10 +139,13 @@ def find(text, patterns=PATTERNS):
                     if (prefix.rstrip().endswith(("，", ",")) and re.search(r"暫停|暂停|停用|故障|維修|维修|施工", prefix)
                             and not re.search(r"員工|员工|工作人員|工作人员|貨運|货运|職員|禁止|請勿|请勿", prefix)):
                         body = body[hit.start():]
-                if NEGATIVE.search(body) or (pattern in (JAPANESE, STRUCTURE) and
+                if NEGATIVE.search(body) or (pattern in (JAPANESE, STRUCTURE, ENTRANCE) and
                         re.search(r"(?:ない|不可|ません|お控え|お断り)", body[hit.end():])):
                     continue
                 if pattern in (EN, DIRECTION) and re.search(r"\b(?:example|suppose|might|could|would)\b", body, re.I):
+                    continue
+                if pattern is ENTRANCE and re.search(
+                        r"搬入|搬出|専用|荷物|貨物|配達|業者|従業員|関係者|緊急|停止|閉鎖|休止|禁止|運休|使え|故障|通行止|工事|保守|職員|不要|限り", body):
                     continue
                 if pattern in NAMED and re.search(
                         r"\b(?:mustn't|can't|shouldn't|shouldn’t|unless|never|avoid|niemals|nur|außer|"

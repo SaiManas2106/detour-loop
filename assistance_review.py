@@ -11,6 +11,7 @@ import work_phases
 import japanese_access
 import rotating_service
 import lift_locations
+import closure_evidence
 import qualified_lifts
 import access_instructions
 import multilingual_review
@@ -410,9 +411,15 @@ def predict_locations(text, weights, *, choose=audience_role.select):
     return lift_locations.apply(text, predict_rotation(text, weights, choose=choose))
 
 
-def predict(text, weights, *, choose=audience_role.select):
+def predict_wayfinding(text, weights, *, choose=audience_role.select):
     row = predict_locations(text, weights, choose=choose)
     return lift_locations.apply(text, row, lift_locations.NAMED)
+
+
+def predict(text, weights, *, choose=audience_role.select):
+    row = predict_wayfinding(text, weights, choose=choose)
+    lift_locations.apply(text, row, (lift_locations.ENTRANCE,))
+    return closure_evidence.apply(text, row, base.record_affected)
 
 
 def changed_support(text,draft,source,target):

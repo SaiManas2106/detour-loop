@@ -12,11 +12,11 @@ p, gate = w.p, w.gate
 LABELS = gate.DATA / "assistance-wayfinding-confirm.json"
 RESULTS = gate.DATA / "assistance-wayfinding-confirm-first.json"
 FILENAME = "wayfinding-confirm-20261230.json"
-VERSIONS = {**w.VERSIONS, "later": p.reader.predict}
+VERSIONS = {**w.VERSIONS, "later": p.reader.predict_wayfinding}
 
 
 def locked():
-    cases = w.screen(LABELS, (LABELS.name, RESULTS.name))
+    cases = w.screen(LABELS, (LABELS.name, RESULTS.name, "assistance-wayfinding-closure"))
     if (len(cases) != 7 or sum(r["unnumbered"] for r in cases) != 5
             or any(r["expected"] or r["affected"] or r["src"] != "direct" for r in cases)):
         raise ValueError("Check locked confirmation cases")

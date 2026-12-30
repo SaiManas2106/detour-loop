@@ -13,3 +13,20 @@ Start at [757539e](https://github.com/SaiManas2106/detour-loop/commit/757539e). 
 For each endpoint count correct, extra and missed passenger links and affected links separately, including any lost correct link. No precision without predicted links and no recall without labeled links. Count an exact place only if both the distinguishing occurrence and its instruction are found, with false prompts on controls reported separately. Use the same [operator protocol](operator-holdout.md). A small or targeted group cannot prove population accuracy.
 
 **Business and human evidence.** Demonstrate the decision with a wrong draft paired with an unrelated control. Distinguish problems the desk explains from observed human time savings. Keep the existing participant exercises, codes and recruitment permissions separate.
+
+## Development and stability
+
+The [reader](../closure_evidence.py) pairs a printed equipment code with a local restriction. It allows certain German track descriptions between the lift and its status, and explicit Italian statements with the restriction before or after a named unit. It can preserve a spaced prefix or leading zero. The [entrance reader](../lift_locations.py) also checks short Japanese directions, such as a lift by a gate leading to another floor. Names of agencies and stations are not used in matching.
+
+| Development check | Before | Revised |
+|---|---:|---:|
+| Explicit warning when an English draft reused the closed lift | 0/24 | 24/24 |
+| Same warning on a different ID | 0/24 | 0/24 |
+| Previously missed affected units, familiar retest | 0/2 | 2/2 |
+| Previously missed Japanese entrance locations, familiar retest | 0/2 | 2/2 |
+
+The [draft exercise](../tools/closure_edits.py) crosses four fictional German and Italian constructions with six codes. A second English draft names a different unit each time. The editor must still verify both drafts. A simple hold gets no credit. Controls test whether the same specific warning appears for the unrelated ID. Examples are deliberately constructed around this feature.
+
+On all 1,388 earlier archived texts, four outputs changed. Two gained the correct affected lift, two gained an entrance location and one of those gained a missing instruction highlight. No previous recommendation, restriction, condition or place disappeared. These four texts informed development. They cannot establish performance on another operator.
+
+Run `python -B tools/closure_edits.py` and `python -B -m unittest discover -s tests -p test_closure_evidence.py`. Add `--captures artifacts` to the first command for the private archive comparison. The [first location scores](wayfinding-results.md) and [second group](wayfinding-confirmation.md) remain frozen.

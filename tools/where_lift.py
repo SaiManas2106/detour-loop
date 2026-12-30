@@ -34,7 +34,7 @@ CASES = (
 )
 LANGUAGES = dict(en="English", zh="Chinese", ja="Japanese", sv="Swedish", no="Norwegian",
                  da="Danish", de="German", fr="French", es="Spanish")
-VERSIONS = {"before": reader.predict_rotation, "now": reader.predict}
+VERSIONS = {"before": reader.predict_rotation, "now": reader.predict_wayfinding}
 
 
 def locations(text, row):
