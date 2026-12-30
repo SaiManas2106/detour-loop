@@ -20,6 +20,7 @@ WORKS = "works-field-20261230.json"
 DATED = "dated-field-20261230.json"
 BANKS = "banks-field-20261230.json"
 SECTIONS = "sections-field-20261230.json"
+RANGES = "ranges-field-20261230.json"
 VERSIONS = (("before", reader.predict_nordic), ("current", reader.predict_priority))
 CUES = {"before": nordic_access.cue, "current": passenger_priority.cue}
 ROUTES = (("before", reader.predict_priority), ("current", reader.predict_routes))
@@ -34,6 +35,7 @@ def screen(folder, rows, capture=NEW):
         DATED: ("priority", "detours", "travel", "works"),
         BANKS: ("priority", "detours", "travel", "works", "dated"),
         SECTIONS: ("priority", "detours", "travel", "works", "dated", "banks"),
+        RANGES: ("priority", "detours", "travel", "works", "dated", "banks", "sections"),
     }[capture]
     pending = [row for batch in prior for row in audit.read("assistance-" + batch)]
     _, older = advice_check.previous(folder)
