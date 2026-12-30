@@ -4,7 +4,7 @@
 
 At Boston’s Maverick station, an alert for elevator 965 directed passengers to 966. The alert for 966 sent them straight back. Detour Loop is a personal agent for transit bulletin editors. It checks which notices apply together, finds the draft lines to hold and reopens the decision when the evidence changes. The editor decides what to publish.
 
-[**Try the interactive demo →**](https://saimanas2106.github.io/detour-loop/demo/) · [Explore 13 languages](https://saimanas2106.github.io/detour-loop/demo/#languages) · [Verify the Sprite run](docs/verification.md) · [Research](RESEARCH.md)
+[**Try the interactive demo →**](https://saimanas2106.github.io/detour-loop/demo/) · [Try the editor exercise](https://saimanas2106.github.io/detour-loop/demo/#decision) · [Explore 13 languages](https://saimanas2106.github.io/detour-loop/demo/#languages) · [Verify the Sprite run](docs/verification.md) · [Research](RESEARCH.md)
 
 ## Try the decision in one minute
 
@@ -13,7 +13,7 @@ At Boston’s Maverick station, an alert for elevator 965 directed passengers to
 1. **Boston** — Select 05:02, then 05:05. Read the original directions. Which lines would you hold?
 2. **Busan** — Select **Both lifts**. Two contingency instructions become a loop in a simulated closure.
 3. **Try an edit** — Change a direction to a warning. The loop disappears. One conflict remains.
-4. **Evidence** — Add the recorded Pinecone ranks. Why does the courtyard lift need a second look?
+4. **Evidence** — Add the recorded Pinecone ranks. Try [an editor’s decision](https://saimanas2106.github.io/detour-loop/demo/#decision). Which list explains both the route and the fare?
 5. **Impact** — Open the shortlist. Switch from a Japanese lift repair to a Swedish travel instruction.
 
 [![Maverick’s two conflicting directions and the editor’s decision](docs/guided-review.png)](https://saimanas2106.github.io/detour-loop/demo/)
@@ -33,7 +33,7 @@ The [language replay](docs/field-panel.md#what-changed-across-the-268-passages) 
 
 A private **Fly Sprite** checks alerts available at each point in time and keeps review decisions in SQLite. The **Pinecone Sprites connector** ranks draft references by words and meaning. The notices determine whether a conflict exists.
 
-Across [20 observations](data/sprite-trace.json) the agent searched 11 times, reused three rankings and skipped six searches. A [private rerun](docs/verification.md) reproduced all 62 candidate ranks and scores. The public demo replays these results locally. [Compare Pinecone and word search](docs/review-depth.md).
+Across [20 observations](data/sprite-trace.json) the agent searched 11 times, reused three rankings and skipped six searches. A [private rerun](docs/verification.md) reproduced all 62 candidate ranks and scores. The public demo replays these results locally. [Compare both methods](docs/second-look.md) across 85 fictional questions.
 
 ## Reproduce the work
 

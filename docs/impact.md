@@ -14,6 +14,8 @@ Choose **Quick tour → Test two Busan outages**. [Busan’s 932 contingency rec
 
 ## How much should I open first?
 
+[Try making the decision](https://saimanas2106.github.io/detour-loop/demo/#decision) with the method names hidden. Choose which pair supports the full answer, check the project’s reasoning and inspect the next line if the two searches disagree. The [comparison across 85 questions](second-look.md) counts each line shown and reports what happens if editors open the rest of an incomplete draft.
+
 The [guided review](../README.md#try-the-decision-in-one-minute) opens the recorded ranks under **Evidence → Where does Pinecone help?** On the same two-line budget, 23 of the 27 answerable follow-up questions had every required line in both lists. Pinecone alone completed two, local word search alone completed one and both missed part of one. Inspect all four exceptions. That gives 25/27 for Pinecone and 24/27 for word search on these fictional questions. The 18 questions with no complete answer remain part of the workload. A retrieved sentence cannot establish an outage.
 
 Choose **Quick tour → Find the missing step**. In the [recorded search comparison](review-depth.md), the first two Forge results leave a passenger in the ticket hall. A third line completes the route. Across 45 fictional questions that extra search depth recovers two complete answers and adds 43 unrelated lines. Combining the top two results from each search cuts 23 of those unrelated lines. Opening the same number per question in Pinecone order produces the same coverage. Earlier questions expose two misses even with three lines. The 18 unanswered follow-up questions stay in the reading count.

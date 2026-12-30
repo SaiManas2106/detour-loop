@@ -1,5 +1,11 @@
 # When would an editor need one more line?
 
+[Try the editor exercise](https://saimanas2106.github.io/detour-loop/demo/#decision) · [Recorded searches](review-depth.md) · [Scoring code](../tools/second_look.py)
+
+A passenger needs directions to a replacement coach and proof that their ticket covers the fare. Which list gives the editor both facts? Decide before viewing the search methods. Then open the third lines. The first five questions cover different outcomes, including a fact absent from the draft. The selector offers all 85 questions. Your choice stays on the page and disappears as you move on.
+
+[![Two anonymous shortlists for the ticket hall and coach question](decision-review.png)](https://saimanas2106.github.io/detour-loop/demo/#decision)
+
 ## Decision before running the comparison
 
 Start with the [existing evidence](review-depth.md) and [the published demo](https://github.com/SaiManas2106/detour-loop/commit/0bbfd49). Both batches of questions and their earlier scores are familiar. This is a retrospective test of a reading rule on recorded searches, with no training or live calls. Freeze this choice before calculating its results.

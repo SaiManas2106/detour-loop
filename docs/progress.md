@@ -288,3 +288,11 @@ The [fifth step](https://saimanas2106.github.io/detour-loop/demo/#impact) lets a
 We committed the [comparison plan](https://github.com/SaiManas2106/detour-loop/commit/f3b7e71) before replaying 268 familiar passages across 13 languages. All three fields matched the project labels in 226 readings, up from 128 across earlier versions. Seven passenger lift IDs returned and one was lost. The [full comparison](field-panel.md#what-changed-across-the-268-passages) separates these results from operator outages. Each example in [the language view](https://saimanas2106.github.io/detour-loop/demo/#languages) links to a pinned source note.
 
 The [updated demo](https://github.com/SaiManas2106/detour-loop/commit/241eeb09bb01fe9f16cbff39aee45c4417510d4d) passed the signed-out checks. Only the demo HTML changed on Pages. The [original Sprite recording and volunteer page](verification.md) are unchanged.
+
+## December 30 · Let the editor judge the evidence
+
+[Choose between two lists](https://saimanas2106.github.io/detour-loop/demo/#decision) before revealing the search method. Try the first five cases or select any of the 85 original evaluation questions. The page highlights the required evidence, reveals the next lines on disagreement and offers all twelve draft sentences. No answers leave the page.
+
+In each batch the [conditional third line](second-look.md) retained every required line found by always opening three while showing 23 fewer sentences at first. The comparison also runs with local word search first. It tied on the later batch. The [live page](https://github.com/SaiManas2106/detour-loop/commit/b85006f929230812e5fe883ac5a9409ae058dbc1) passed the signed-out checks. The volunteer page and recorded Sprite inputs are unchanged.
+
+The [separate outage check](authority-check.md) added Hungarian and Swedish authority notices and a new Chinese notice from a familiar operator. No track, date or ordinal became a recommended lift. Both readers missed a direction to the opposite lift. No named replacement qualified for measuring transfer.

@@ -12,6 +12,12 @@ Start the [guided review](https://saimanas2106.github.io/detour-loop/demo/). Mov
 
 For a second minute, [open the language comparison](https://saimanas2106.github.io/detour-loop/demo/#languages). In Japan the reader distinguishes two alternatives from a lift under repair. Change the language to Swedish and show a condition on getting assistance. The comparison covers 268 familiar passages across 13 languages. Then [inspect the six timing pairs](https://saimanas2106.github.io/detour-loop/demo/#performance). Reusing unchanged readings cut median processing time from 119.86 to 4.76 seconds on one laptop. The editor still makes the decision.
 
+## Give the judge the next decision
+
+[Open the editor exercise](https://saimanas2106.github.io/detour-loop/demo/#decision). Ask which list tells someone both how to reach a replacement coach and how to prove they have already paid. Let the judge choose before revealing the methods. In Glen, Pinecone supplies the ticket condition. In Forge, word search finds the second lift. The third question needs a further line and the fourth has no answer anywhere in the draft.
+
+The [recorded comparison](second-look.md) shows why the system checks the two lists against one another. Across 45 follow-up questions it can expose 112 initial lines instead of 135, with complete evidence for 27 answerable questions. Both search methods reached that coverage with the same expansion rule. The 18 missing answers still require an editor to check or ask. All questions and reference answers are authored examples.
+
 ## Questions for a deeper review
 
 For a 30-second search example in the full desk, choose **Quick tour → Find the missing step**. Ask how the passenger will get from the ticket hall to platform 4. Reveal the third line. Then try the fare question. Show the difference between evidence buried in the draft and a fact the operator must supply. The [comparison](review-depth.md) counts lines shown, including wasted leads. If asked about unfamiliar notices, show the preserved [renovation error and later review flag](paragraphs.md).
