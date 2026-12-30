@@ -9,6 +9,7 @@ import lift_lists
 import work_windows
 import work_phases
 import japanese_access
+import rotating_service
 import qualified_lifts
 import access_instructions
 import multilingual_review
@@ -391,12 +392,17 @@ def predict_assignments(text, weights, *, choose=audience_role.select):
     return lift_context.apply(text, row, base.record_affected)
 
 
-def predict(text, weights, *, choose=audience_role.select):
+def predict_phases(text, weights, *, choose=audience_role.select):
     row = predict_assignments(text, weights, choose=choose)
     work_phases.apply(text, row, base.record_affected)
     if row.get("work_windows"):
         row["overlapping_lifts"] = work_phases.concurrent(text, row["work_windows"])
     return japanese_access.apply(text, row)
+
+
+def predict(text, weights, *, choose=audience_role.select):
+    row = predict_phases(text, weights, choose=choose)
+    return rotating_service.apply(text, row, base.record_affected)
 
 
 def changed_support(text,draft,source,target):

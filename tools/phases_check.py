@@ -11,10 +11,10 @@ sys.path.insert(0, str(ROOT))
 from tools import banks_check as b
 
 p, w = b.p, b.w
-VERSIONS = (("before", p.reader.predict_assignments), ("current", p.reader.predict))
+VERSIONS = (("before", p.reader.predict_assignments), ("current", p.reader.predict_phases))
 
 
-def swaps():
+def swaps(predict=p.reader.predict_phases):
     """Generated checks expose date permutations that a set of IDs cannot detect."""
     weights = p.reader.load()
     tested = 0
@@ -25,7 +25,7 @@ def swaps():
                         f"{join}{z}号機をご利用ください。")
             source = line(first, second, 1, 7) + line(second, first, 8, 15)
             draft = line(second, first, 1, 7) + line(first, second, 8, 15)
-            a, z = (p.reader.predict(t, weights) for t in (source, draft))
+            a, z = (predict(t, weights) for t in (source, draft))
             ids = tuple(unicodedata.normalize("NFKC", x) for x in (first, second))
             phases = [(v["closed"], v["use"]) for v in a.get("work_windows", [])]
             verdict = p.reader.compare_draft(source, draft, a, z)
@@ -44,7 +44,7 @@ def pairings(rows, folder, record):
         weights = p.reader.load()
         proof = {}
         for key, text in p.check.captured(folder, p.PHASES, rows):
-            proof[key] = p.reader.predict(text, weights).get("work_windows", [])
+            proof[key] = p.reader.predict_phases(text, weights).get("work_windows", [])
         if record:
             with (ROOT / "data" / (name + ".json")).open("x", encoding="utf-8", newline="\n") as out:
                 json.dump(proof, out, indent=2)
@@ -104,7 +104,7 @@ def development(folder):
     part, packet = p.select(earlier, data, lambda r: p.unseen(r) and r["src"] == "direct" and r["lang"] == "ja")
     print("Development Japanese direct", json.dumps(w.summary(part, packet), sort_keys=True))
     for key, text in texts.items():
-        phases = p.reader.predict(text, p.reader.load()).get("work_windows", [])
+        phases = p.reader.predict_phases(text, p.reader.load()).get("work_windows", [])
         if phases:
             print("Earlier pairs", key, [(v["closed"], v["use"], len(v["date_spans"])) for v in phases])
     b.known_replacements(folder, VERSIONS)
