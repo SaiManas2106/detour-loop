@@ -18,6 +18,19 @@ We reran both releases on the same inputs and required the archived outputs to m
 
 Each count identifies a distinct (passage, ID) pair. Keep the samples separate. No numbered alternative appeared in the two new primary operator notices. Salvador contributed a single positive municipal event. The passenger precision target for unfamiliar operators remains open. The labels are project judgments. The public survey measures editorial decisions on different examples.
 
+## Why a numbered search result can fail the test
+
+These examples from the 30 December follow-up search were screened before prediction. None entered the 181-passage comparison or changed a score.
+
+| Source | What the number actually means | Reason for exclusion |
+|---|---|---|
+| [Weihai station directions, China](https://qsyxxgk.weihai.gov.cn/art/2026/5/8/art_85547_2871858.html) | 2, 6 and 9 are parking entrances. Passengers then take a lift or escalator to another floor. | Ordinary directions with no equipment substitution. |
+| [Incheon Transit station guide, South Korea](https://www.ictr.or.kr/main/subway/subwayStation.do?line_no=2&station_no=227) | The station inventory lists lifts 1 and 2 between the concourse and platform. | The table establishes that both exist. It gives no outage-specific instruction to switch lifts. |
+| [Kikuna station, Japan](https://www.tokyu.co.jp/company/information/detail/53191.html) | Tokyu identifies 1, 2 and 3 as the lifts undergoing work in stages. | The operator was already represented. A list of affected lifts alone cannot label alternatives for each phase. |
+| [Marymoor Village garage, United States](https://stlive.net/alert/22748) | A search result for alert 22748 directed riders from lift 1 to 2. At retrieval, the same address showed lift 1 restored. | This is a third-party copy for a familiar operator. The two versions cannot be combined into one passenger notice. |
+
+The next eligible case needs an original operator notice from a new network, a stable copy of the specific outage version and an explicit instruction naming another passenger lift. Preserve that version privately, lock the labels and check the operator and template history before predicting. Keep qualifying negative controls too. The [prospective rule](operator-holdout.md) requires both predictions and true alternatives to assess precision and recall.
+
 ## What to test next
 
 - **Can the reader find the equipment?** Both Salvador IDs were absent from both probes. Test equipment named by context, including numbered cabins linked to a named public elevator. Contrast these with numbered train cars, rail platforms and counts of operating units. An isolated word for cabin is ambiguous.
