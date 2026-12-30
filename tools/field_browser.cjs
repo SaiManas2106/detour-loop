@@ -6,7 +6,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const folder=path.resolve('artifacts');
 const fresh=process.argv.includes('--operators');
-const source=fresh?['frozen-sources-20261230.json','relations-field-20261230.json','lamp-wording.json','cabins-20261230.json']
+const source=fresh?['frozen-sources-20261230.json','relations-field-20261230.json','lamp-wording.json','cabins-20261230.json','street-20261230.json']
  .map(name=>path.join(folder,name)):['multilingual','linked','actions','advice','cues','nordic','priority','travel'].map(k=>path.join(folder,k+'-field-20261229.json'));
 if(!fresh)source.push(path.join(folder,'works-field-20261230.json'),path.join(folder,'dated-field-20261230.json'),
  path.join(folder,'banks-field-20261230.json'),path.join(folder,'sections-field-20261230.json'),
@@ -54,6 +54,8 @@ const url=pathToFileURL(path.join(folder,fresh?'Operator-review.html':'Field-rev
     await page.fill('#closed',closed);
     await page.selectOption('#condition','?');
     await page.selectOption('#decision','clarify');
+    const hasSide=await page.locator('#side').isVisible();
+    if(hasSide)await page.selectOption('#side','?');
     await page.locator('#next').press('Enter');
     for(let i=1;i<count;i++){
      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
@@ -65,16 +67,43 @@ const url=pathToFileURL(path.join(folder,fresh?'Operator-review.html':'Field-rev
     assert.equal(download.suggestedFilename(),'detour-field-'+slot+'.json');
     const out=JSON.parse(fs.readFileSync(await download.path(),'utf8'));
     assert.equal(out.slot,slot);
-    assert.deepEqual(Object.values(out.answers),[{passenger:'none',closed,condition:'?',decision:'clarify'}]);
+    assert.deepEqual(Object.values(out.answers),[{passenger:'none',closed,condition:'?',decision:'clarify',...(hasSide?{side:'?'}:{})}]);
     assert.equal(JSON.stringify(out).includes('"text"'),false);
+    await download.delete();
+   }
+   if(fresh){
+    await page.reload();
+    await page.selectOption('#lang','en');
+    await page.selectOption('#slot',width===390?'A':'B');
+    await page.check('#agree');
+    await page.setInputFiles('#files',source.find(f=>path.basename(f).startsWith('street-')));
+    await page.click('#start');
+    for(let i=0;i<3;i++){
+     await page.locator('#side').waitFor();
+     assert.equal(await page.inputValue('#side'),'');
+     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+     await page.fill('#passenger','none');
+     await page.fill('#closed','none');
+     await page.selectOption('#condition','?');
+     await page.selectOption('#decision','clarify');
+     await page.click('#next');
+     assert.match(await page.innerText('#message'),/Complete all/);
+     await page.selectOption('#side','?');
+     await page.locator('#next').press('Enter');
+    }
+    const [download]=await Promise.all([page.waitForEvent('download'),page.click('#save')]);
+    const out=JSON.parse(fs.readFileSync(await download.path(),'utf8'));
+    assert.equal(Object.keys(out.answers).length,3);
+    for(const v of Object.values(out.answers))
+     assert.deepEqual(v,{passenger:'none',closed:'none',condition:'?',decision:'clarify',side:'?'});
     await download.delete();
    }
    await page.close();
   }
   if(fresh){
-   assert.equal(n,181);
+   assert.equal(n,184);
    assert.deepEqual(errors,[]);
-   console.log('Offline operator form passed across 181 source versions and 12 languages.');
+   console.log('Offline operator form passed across 184 source versions and 12 languages.');
    return;
   }
   assert.equal(n,268);

@@ -21,6 +21,7 @@ ROUNDS = {"multilingual": multilingual_check.NEW, "linked": linked_check.NEW, "a
           "phases": priority_check.PHASES, "staggered": priority_check.ROTATION}
 FIELDS = ("passenger", "closed", "condition", "decision")
 OPTIONS = {"condition": ("yes", "no", "?"), "decision": ("keep", "clarify", "hold", "?")}
+SIDES = ("none", "north", "east", "south", "west", "other", "?")
 VERSION = "field-1"
 
 
@@ -72,9 +73,13 @@ def validate(sheet, items):
     answers = sheet["answers"]
     if not isinstance(answers, dict) or not answers or not answers.keys() <= items.keys():
         raise ValueError("No matching source versions")
-    for vote in answers.values():
-        if not isinstance(vote, dict) or set(vote) != set(FIELDS):
+    for key, vote in answers.items():
+        street = items[key]["batch"] == "street"
+        required = set(FIELDS) | ({"side"} if street else set())
+        if not isinstance(vote, dict) or set(vote) != required:
             raise ValueError("Invalid vote")
+        if street and vote["side"] not in SIDES:
+            raise ValueError("Invalid alternative location")
         for field in ("passenger", "closed"):
             ids(vote[field])
         if any(vote[field] not in choices for field, choices in OPTIONS.items()):

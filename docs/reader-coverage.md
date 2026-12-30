@@ -4,23 +4,25 @@
 
 An empty suggestion can mean the notice names no lift, the reader missed the number entirely, or it found a number and left it out of the passenger instruction. A transit editor needs the original notice in all three situations.
 
-## Frozen comparison on 181 original passages
+## Frozen comparison on 184 original passages
 
 We reran both releases on the same inputs and required the archived outputs to match before counting. For each expected passenger ID missing from the final output, check whether the relation extractor or the document binding routine can produce that identifier anywhere in the passage. Probe both independently, including candidate roles that would be rejected. A match can belong to another sentence or role. This diagnostic can locate a gap, but cannot prove why a particular candidate was rejected.
 
 | Evidence | Notices | Correct / expected passenger links | Extra | Missed with ID present in either probe | Missed with ID absent from both |
 |---|---:|---:|---:|---:|---:|
+| [Detroit station closure](street-review.md) | 1 | 0 / 0 | 0 | 0 | 0 |
+| [Buffalo contingency guide](street-review.md) | 2 | 0 / 0 | 0 | 0 | 0 |
 | [New municipal operator in Salvador](cabin-trial.md) | 2 | 0 / 2 | 0 | 0 | 2 |
 | [New c2c and HTM operators](frozen-operators.md) | 2 | 0 / 0 | 0 | 0 | 0 |
 | Other cases in that batch, including a campus instruction | 10 | 0 / 2 | 0 | 2 | 0 |
 | [Earlier mixed development retest](relations-field.md) | 16 | 11 / 12 | 0 | 1 | 0 |
 | [Familiar Boston archive](lamp-wording.md) | 151 | 124 / 124 | 0 | 0 | 0 |
 
-Each count identifies a distinct (passage, ID) pair. Keep the samples separate. No numbered alternative appeared in the two new primary operator notices. Salvador contributed a single positive municipal event. The passenger precision target for unfamiliar operators remains open. The labels are project judgments. The public survey measures editorial decisions on different examples.
+Each count identifies a distinct (passage, ID) pair. Keep the samples separate. No numbered alternative appeared in the three new primary operator notices. Buffalo supplied two location instructions in one contingency guide. Both frozen readers located both exact destinations. Salvador contributed a single positive municipal event. The passenger precision target for unfamiliar operators remains open. The labels are project judgments. The public survey measures editorial decisions on different examples.
 
 ## Why a numbered search result can fail the test
 
-These examples from the 30 December follow-up search were screened before prediction. None entered the 181-passage comparison or changed a score.
+These examples from the 30 December follow-up search were screened before prediction. None entered the 184-passage comparison or changed a score.
 
 | Source | What the number actually means | Reason for exclusion |
 |---|---|---|

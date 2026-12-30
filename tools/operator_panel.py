@@ -7,7 +7,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tools import field_panel as panel, frozen_operators as operators, panel as pilot, transit_cabins as cabins
+from tools import field_panel as panel, frozen_operators as operators, panel as pilot, street_review as street
+from tools import transit_cabins as cabins
 
 field, lamp = operators.field, operators.lamp
 
@@ -27,6 +28,7 @@ def catalog():
     for batch, labels, name in (("transfer", field.LABELS, field.FILENAME),
                                 ("operators", operators.LABELS, operators.FILENAME),
                                 ("cabins", cabins.LABELS, cabins.FILENAME),
+                                ("street", street.LABELS, street.FILENAME),
                                 ("Boston", lamp.LABELS, "lamp-wording.json")):
         for row in json.loads(labels.read_bytes()):
             h = row.get("sha256") or row["digest"]
@@ -48,7 +50,8 @@ def outputs():
     # Compare the same two releases across packets. The first 16 are a familiar retest.
     for group, labels, result in (("retest", field.LABELS, cabins.LABELS.with_name("document-retest.json")),
                                   ("second", operators.LABELS, operators.RESULTS),
-                                  ("municipal", cabins.LABELS, cabins.RESULTS)):
+                                  ("municipal", cabins.LABELS, cabins.RESULTS),
+                                  ("street", street.LABELS, street.RESULTS)):
         packet = json.loads(result.read_bytes())
         for row in json.loads(labels.read_bytes()):
             item = packet[row["id"]]
@@ -71,6 +74,7 @@ def tally(sheets, *, independent=False, score=False):
     if score and (not independent or len(sheets) != 2):
         raise ValueError("Confirm two independent reviews first")
     results = outputs() if score else {}
+    sides = {r["sha256"]: r.get("alternate_side", "none") for r in street.locked()} if score else {}
     coverage, report = {}, {}
     for h, meta in items.items():
         votes = [s["answers"][h] for s in sheets if h in s["answers"]]
@@ -80,6 +84,8 @@ def tally(sheets, *, independent=False, score=False):
             continue
         group, versions = results[h]
         cohort = report.setdefault(group, {k: Counter(agree=0, unsure=0, conflict=0) for k in panel.FIELDS})
+        if meta["batch"] == "street":
+            cohort.setdefault("side", Counter(agree=0, unsure=0, conflict=0, matches_reference=0))
         for column, bucket in cohort.items():
             a, b = [v[column] for v in votes]
             if "?" in (a, b):
@@ -92,6 +98,8 @@ def tally(sheets, *, independent=False, score=False):
                 bucket["conflict"] += 1
                 continue
             bucket["agree"] += 1
+            if column == "side":
+                bucket["matches_reference"] += int(a == sides[h])
             if column == "decision":
                 bucket[a] += 1
             if role and role in versions["current"]:

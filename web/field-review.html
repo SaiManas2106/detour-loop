@@ -15,6 +15,7 @@ button.alt{background:#e5efee;color:#07564d}*:focus-visible{outline:3px solid #c
 #text{white-space:pre-wrap;overflow-wrap:anywhere;border-left:4px solid #088475;background:#eff8f5;padding:16px;margin:15px 0}
 div.row{display:flex;gap:12px;flex-wrap:wrap}div.row>*{flex:1 1 190px}
 #message{font-weight:600;color:#8e3617}
+[hidden]{display:none!important}
 </style></head>
 <body><main><b>DETOUR LOOP · INDEPENDENT REVIEW</b>
 <h1>What does this notice actually say?</h1>
@@ -32,6 +33,10 @@ div.row{display:flex;gap:12px;flex-wrap:wrap}div.row>*{flex:1 1 190px}
 <small>Enter only IDs as printed, separated by commas. Keep leading zeros. Omit floors, lines, aliases and ranges. Enter <b>none</b> if absent, or <b>?</b> if unsure. No names or comments.</small>
 <label>Which lifts are passengers explicitly directed to use?<input id="passenger" autocomplete="off" maxlength="384"></label>
 <label>Which lifts are explicitly out of service during any stated period? For a range, enter only the printed endpoints.<input id="closed" autocomplete="off" maxlength="384"></label>
+<label id="sidePrompt" hidden>Which side does the notice direct passengers to for the replacement lift?
+<select id="side"><option value="">Choose one</option><option value="none">No replacement lift specified</option>
+<option value="north">North</option><option value="east">East</option><option value="south">South</option><option value="west">West</option>
+<option value="other">Another location or no side stated</option><option value="?">Unsure</option></select></label>
 <label>Would dropping an access condition change who, when or which approach the advice applies to?
 <select id="condition"><option value="">Choose one</option><option value="yes">Yes</option><option value="no">No</option><option value="?">Unsure</option></select></label>
 <label>What would you do with these instructions?
@@ -49,7 +54,7 @@ const catalog=/*CATALOG*/{}, version=/*VERSION*/'';
 const at=id=>document.getElementById(id);
 const langNames=new Intl.DisplayNames(['en'],{type:'language'});
 for(const l of [...new Set(Object.values(catalog).map(r=>r.lang))].sort())at('lang').add(new Option(langNames.of(l),l));
-const fields=['passenger','closed','condition','decision'];
+const fields=['passenger','closed','condition','decision','side'];
 const hex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
 let deck=[],index=0,sheet;
 function display(){
@@ -66,6 +71,7 @@ function display(){
  at('progress').textContent='Passage '+(index+1)+' of '+deck.length;
  at('text').textContent=deck[index].text;
  at('text').lang=deck[index].lang;
+ at('sidePrompt').hidden=catalog[deck[index].hash].batch!=='street';
  at('progress').focus();
 }
 at('start').onclick=async()=>{
@@ -110,6 +116,10 @@ at('next').onclick=()=>{
   const entry={passenger:codes(at('passenger').value),closed:codes(at('closed').value),
                condition:at('condition').value,decision:at('decision').value};
   if(!entry.condition||!entry.decision)throw Error();
+  if(catalog[deck[index].hash].batch==='street'){
+   if(!at('side').value)throw Error();
+   entry.side=at('side').value;
+  }
   sheet.answers[deck[index].hash]=entry;index++;display();
  }catch{at('message').textContent='Complete all questions with IDs, none, a selection or ? for unsure.'}
 };
