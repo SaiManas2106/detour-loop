@@ -1,0 +1,60 @@
+[
+  {
+    "id": "hatar",
+    "agency": "BKK Centre for Budapest Transport",
+    "lang": "hu",
+    "src": "direct",
+    "url": "https://bkk.hu/hirek/2024/04/rongalas-miatt-nem-uzemel-az-aluljarot-a-felszinnel-osszekoto-lift-a-hatar-utnal.12556/",
+    "section": "authority",
+    "station": "Határ út • a second lift has not opened. Stairs are the only way up.",
+    "group": "authority-outage",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "sha256": "37a89222108afcb15bdae834da063443e3952e8fb4d1d733f69a7306bdc8d369",
+    "normalized": "50928374bed945b7115fa6378bd7592868b722ad3e45dcaca1fa6476306c98a7",
+    "pattern": "8316371f118b41f551af4a6323c9667fda5b80f72535f2b8a4932742028a44e8",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "gamlestaden",
+    "agency": "Västtrafik",
+    "lang": "sv",
+    "src": "indexed",
+    "url": "https://www.vasttrafik.se/reseplanering/trafikinformation/?g=current&k=9081014110001480&t=train",
+    "section": "authority",
+    "station": "Gamlestaden • the track and train line numbers are not equipment IDs.",
+    "group": "authority-outage",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "sha256": "4fee60c47e9e0f48983a244c6ccbe050641fca79f91140c58b31ed4f78afb9ad",
+    "normalized": "34b3b2abd7c4425e9fd018412f5cba9c01552669f60bd2b4ed55f40f7a1e650e",
+    "pattern": "ea1f847a96d4e5fbc72ab3b1737b379024edaab044047c0352fe54e692c4d504",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "taichung",
+    "agency": "Taiwan High Speed Rail",
+    "lang": "zh",
+    "src": "direct",
+    "url": "https://www.thsrc.com.tw/ArticleContent/6046e5d8-3e57-4646-b065-42783eeb78a5",
+    "section": "familiar",
+    "station": "Taichung • the passenger can use the opposite lift. The dates do not identify it.",
+    "group": "operator-outage",
+    "expected": [],
+    "affected": [],
+    "unnumbered": true,
+    "sha256": "cc4ea10a5d37261e11ae56ef12d95891aaff41b4610727171b903c945b60b1ee",
+    "normalized": "1a6f61a9eb3f64ad629d5878046c478fec57b7adbab0b145140000a3007b9c73",
+    "pattern": "d416b5223442d30e78353a121ff1678f51dbbb96ac6a7f1591d320cf3b03d91c",
+    "review": [
+      "prior operator or possible affiliate",
+      "prior host"
+    ]
+  }
+]
