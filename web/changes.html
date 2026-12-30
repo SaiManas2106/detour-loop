@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--policy-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detour Loop · Review an update</title>
+<link rel="stylesheet" href="/changes.css">
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><img src="/mark.svg" width="32" height="32" alt="">Detour Loop</div><span class="label">Revision review</span></div></header>
+<main class="wrap">
+<!--local-begin-->
+<div class="local"><a href="/">← Private desk</a><button type="button" class="outline" id="toggle" aria-expanded="false" aria-controls="manual">Check your own notices</button></div>
+<section id="manual" hidden>
+<h1 tabindex="-1" id="entry">Compare one alert over time</h1>
+<p>Enter successive versions of the same notice, oldest first. Use one operator, station and alert. Start a new series if any of them changes. Each comparison goes only to the Python reader on this computer. Nothing is published or saved.</p>
+<form id="inputs" autocomplete="off">
+<div class="fields">
+<label>Operator<input name="operator" required maxlength="100"></label>
+<label>Station<input name="station" required maxlength="100"></label>
+<label>Alert reference<input name="alert" required maxlength="100"></label>
+</div>
+<p class="fine">Use UTC. Supply a consistent facility reference for each version, or leave both blank if unavailable. A changed reference starts a fresh comparison. Up to six versions, 1,600 characters each.</p>
+<div id="versions"></div>
+<div class="actions"><button id="add" type="button" class="outline">+ Add update</button><button type="button" id="remove" class="outline">Remove latest</button><button id="submit" class="solid">Review changes</button><button type="reset" class="plain">Clear series</button></div>
+<p id="error" role="alert"></p>
+</form>
+</section>
+<!--local-end-->
+<div id="intro">
+<p class="eyebrow">Historical exercise / Boston</p>
+<h1>Would you reuse this detour?</h1>
+<p class="lead">Read the first version. Reveal the update and decide which lift needs checking before the next bulletin.</p>
+<div id="choices" role="group" aria-label="Select a recorded comparison"></div>
+</div>
+<section id="work" aria-labelledby="station">
+<div class="place"><div><p class="eyebrow" id="ref"></p><h2 tabindex="-1" id="station"></h2></div><div class="control"><button type="button" class="outline" id="prev">Previous</button><button type="button" class="solid" id="next">Next update →</button></div></div>
+<div id="change" aria-live="polite" aria-atomic="true"></div>
+<div id="source"></div>
+<div id="practice">
+<p class="label">Your decision</p><h3 id="prompt"></h3>
+<div id="decisions" class="actions"></div>
+<div id="reply" role="status"></div>
+</div>
+</section>
+<div id="evidence">
+<details><summary>What the 146 changes tell us</summary><div id="facts"></div>
+<p class="fine">These four examples were chosen to explain different outcomes. Porter comes from a separate earlier study. The reader was frozen. Labels were prepared with AI assistance. No measurement of staff time or performance at unfamiliar operators.</p>
+<a href="https://github.com/SaiManas2106/detour-loop/blob/main/docs/revision-check.md" rel="noreferrer">Review the methods and errors →</a></details>
+</div>
+<p class="bottom">Review aid only. Check both source versions. A missing warning never confirms that a lift reopened. No live travel information or automatic approval.</p>
+</main>
+<script type="application/json" id="examples"><!--recorded--></script>
+<script src="/changes.js"></script>
+</body></html>

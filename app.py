@@ -37,11 +37,28 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def local_editor(self):
+        return (self.server.server_address[0] == '127.0.0.1' and
+                self.headers.get("Host") in (f"127.0.0.1:{self.server.server_port}",
+                                             f"localhost:{self.server.server_port}"))
+
     def do_GET(self):
         path=urlsplit(self.path).path
+        if self.local_editor() and path in ('/changes', '/changes.css', '/changes.js'):
+            if path == '/changes':
+                page = (ROOT / 'web' / 'changes.html').read_bytes()
+                sample = (ROOT / 'data' / 'relations' / 'change-examples.json').read_bytes()
+                return self.send(page.replace(b'<!--recorded-->', sample.replace(b'<', b'\\u003c')), 'text/html')
+            return self.send((ROOT / 'web' / path[1:]).read_bytes(),
+                             'text/css' if path.endswith('.css') else 'text/javascript')
         if path in ASSETS:
             name,mime=ASSETS[path]
             body=(ROOT/'web'/name).read_bytes()
+            if name == 'index.html' and self.local_editor():
+                # The writable editor stays off the Sprite and offline replay.
+                body = body.replace(b'<details class="iReader" id="noticeCheck">',
+                                    b'<p><a href="/changes">Compare revisions of one notice</a></p>'
+                                    b'<details class="iReader" id="noticeCheck">')
             if name=='inspect.js':
                 body=b'globalThis.DetourRules='+(ROOT/'data/language.json').read_bytes()+b';\n'+body
             return self.send(body,mime)
@@ -51,10 +68,9 @@ class Handler(BaseHTTPRequestHandler):
         return self.send({'error':'Not found'},code=404)
 
     def do_POST(self):
-        local_notice = (self.path == '/api/notice' and self.server.server_address[0] == '127.0.0.1'
-                        and self.headers.get("Host") in (f"127.0.0.1:{self.server.server_port}",
-                                                        f"localhost:{self.server.server_port}"))
-        if self.path!='/api/review' and not local_notice:
+        local_notice = self.path == '/api/notice' and self.local_editor()
+        local_changes = self.path == '/api/changes' and self.local_editor()
+        if self.path!='/api/review' and not (local_notice or local_changes):
             return self.send({'error':'Not found'},code=404)
         origin=self.headers.get('Origin')
         if origin and urlsplit(origin).netloc!=self.headers.get('Host'):
@@ -63,8 +79,11 @@ class Handler(BaseHTTPRequestHandler):
             return self.send({'error':'Invalid request'},code=400)
         try:
             n=int(self.headers.get('Content-Length','0'))
-            if not 0<n<=10000: raise ValueError()
+            if not 0<n<=(65536 if local_changes else 10000): raise ValueError()
             data=json.loads(self.rfile.read(n))
+            if local_changes:
+                from revision_check import review
+                return self.send(review(data))
             if not isinstance(data,dict) or not isinstance(data.get('decision',{}),dict):
                 raise ValueError()
             if local_notice:

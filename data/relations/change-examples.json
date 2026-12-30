@@ -1,0 +1,263 @@
+{
+  "pairs": [
+    {
+      "alert": 522207,
+      "station": "JFK/UMass",
+      "readings": [
+        {
+          "modified": 1694520931,
+          "reason": "initial",
+          "reset": false,
+          "conflicts": [],
+          "affected": {
+            "current": [
+              "831"
+            ],
+            "added": [
+              "831"
+            ],
+            "dropped": [],
+            "check": {}
+          },
+          "passenger": {
+            "current": [
+              "830"
+            ],
+            "added": [
+              "830"
+            ],
+            "dropped": [],
+            "check": {}
+          }
+        },
+        {
+          "modified": 1694521019,
+          "reason": "conflict",
+          "reset": false,
+          "conflicts": [
+            "831"
+          ],
+          "affected": {
+            "current": [
+              "831"
+            ],
+            "added": [],
+            "dropped": [],
+            "check": {}
+          },
+          "passenger": {
+            "current": [
+              "831"
+            ],
+            "added": [
+              "831"
+            ],
+            "dropped": [
+              "830"
+            ],
+            "check": {
+              "830": 0
+            }
+          }
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "alert": 684720,
+      "station": "Porter",
+      "readings": [
+        {
+          "modified": 1765946917,
+          "reason": "initial",
+          "reset": false,
+          "conflicts": [],
+          "affected": {
+            "current": [
+              "983",
+              "987"
+            ],
+            "added": [
+              "983",
+              "987"
+            ],
+            "dropped": [],
+            "check": {}
+          },
+          "passenger": {
+            "current": [],
+            "added": [],
+            "dropped": [],
+            "check": {}
+          }
+        },
+        {
+          "modified": 1765947268,
+          "reason": "question",
+          "reset": false,
+          "conflicts": [],
+          "affected": {
+            "current": [
+              "987"
+            ],
+            "added": [],
+            "dropped": [
+              "983"
+            ],
+            "check": {
+              "983": 0
+            }
+          },
+          "passenger": {
+            "current": [],
+            "added": [],
+            "dropped": [],
+            "check": {}
+          }
+        }
+      ],
+      "gaps": [
+        {
+          "version": 2,
+          "role": "affected",
+          "code": "983"
+        }
+      ]
+    },
+    {
+      "alert": 521869,
+      "station": "Shawmut",
+      "readings": [
+        {
+          "modified": 1694430302,
+          "reason": "initial",
+          "reset": false,
+          "conflicts": [],
+          "affected": {
+            "current": [
+              "954"
+            ],
+            "added": [
+              "954"
+            ],
+            "dropped": [],
+            "check": {}
+          },
+          "passenger": {
+            "current": [
+              "953"
+            ],
+            "added": [
+              "953"
+            ],
+            "dropped": [],
+            "check": {}
+          }
+        },
+        {
+          "modified": 1694431565,
+          "reason": "identity",
+          "reset": true,
+          "conflicts": [],
+          "affected": {
+            "current": [
+              "953"
+            ],
+            "added": [
+              "953"
+            ],
+            "dropped": [],
+            "check": {}
+          },
+          "passenger": {
+            "current": [
+              "954"
+            ],
+            "added": [
+              "954"
+            ],
+            "dropped": [],
+            "check": {}
+          }
+        }
+      ],
+      "gaps": []
+    },
+    {
+      "alert": 551762,
+      "station": "Haymarket",
+      "readings": [
+        {
+          "modified": 1706906371,
+          "reason": "initial",
+          "reset": false,
+          "conflicts": [],
+          "affected": {
+            "current": [
+              "906"
+            ],
+            "added": [
+              "906"
+            ],
+            "dropped": [],
+            "check": {}
+          },
+          "passenger": {
+            "current": [
+              "903",
+              "908"
+            ],
+            "added": [
+              "903",
+              "908"
+            ],
+            "dropped": [],
+            "check": {}
+          }
+        },
+        {
+          "modified": 1706907070,
+          "reason": "question",
+          "reset": false,
+          "conflicts": [],
+          "affected": {
+            "current": [
+              "906"
+            ],
+            "added": [],
+            "dropped": [],
+            "check": {}
+          },
+          "passenger": {
+            "current": [],
+            "added": [],
+            "dropped": [
+              "903",
+              "908"
+            ],
+            "check": {
+              "903": 0,
+              "908": 0
+            }
+          }
+        }
+      ],
+      "gaps": [
+        {
+          "version": 1,
+          "role": "passenger",
+          "code": "904"
+        }
+      ]
+    }
+  ],
+  "facts": {
+    "versions": 276,
+    "alerts": 130,
+    "changes": 146,
+    "resets": 4,
+    "questions": 24,
+    "identified": 36,
+    "removed": 39
+  }
+}
