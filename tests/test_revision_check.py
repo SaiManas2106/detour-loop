@@ -164,3 +164,27 @@ class LoopbackTests(TestCase):
         status, message = self.request("/api/changes", b'{"private":"not for errors"}', h)
         self.assertEqual(status, 400)
         self.assertNotIn(b"not for errors", message)
+
+    def test_rejection_keeps_the_http_status_with_a_delayed_body(self):
+        import time
+        body = b'{"value":"no echo"}'
+        for header, value, expected in (("Host", "other.invalid", 404),
+                                         ("Origin", "http://other.invalid", 403),
+                                         ("X-Desk", "invalid", 400)):
+            with self.subTest(header=header):
+                client = http.client.HTTPConnection(*self.server.server_address, timeout=15)
+                try:
+                    client.putrequest("POST", "/api/changes", skip_host=header=="Host")
+                    client.putheader("Content-Type", "application/json")
+                    client.putheader("Content-Length", str(len(body)))
+                    if header != "X-Desk":
+                        client.putheader("X-Desk", "1")
+                    client.putheader(header, value)
+                    client.endheaders()
+                    time.sleep(.025)
+                    client.send(body)
+                    response = client.getresponse()
+                    self.assertEqual(response.status, expected)
+                    self.assertNotIn(b"no echo", response.read())
+                finally:
+                    client.close()

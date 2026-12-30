@@ -83,16 +83,31 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(public_studies())
         return self.send({'error':'Not found'},code=404)
 
+    def reject_post(self, message, code):
+        # A client can send the body in a second write. Closing an HTTP/1.0
+        # socket with that write in flight can lose the response on Windows.
+        # Discard only an ordinary, bounded body. Never decode rejected text.
+        sizes=self.headers.get_all('Content-Length', [])
+        if (len(sizes)==1 and len(sizes[0])<=5 and sizes[0].isascii() and sizes[0].isdigit()
+                and 'Transfer-Encoding' not in self.headers and 'Expect' not in self.headers):
+            size=int(sizes[0])
+            if 0 < size <= 65536:
+                try:
+                    self.rfile.read(size)
+                except (TimeoutError, ConnectionError):
+                    return
+        self.send({'error':message},code=code)
+
     def do_POST(self):
         local_notice = self.path == '/api/notice' and self.local_editor()
         local_changes = self.path == '/api/changes' and self.local_editor()
         if self.path!='/api/review' and not (local_notice or local_changes):
-            return self.send({'error':'Not found'},code=404)
+            return self.reject_post('Not found',404)
         origin=self.headers.get('Origin')
         if origin and urlsplit(origin).netloc!=self.headers.get('Host'):
-            return self.send({'error':'Same origin required'},code=403)
+            return self.reject_post('Same origin required',403)
         if self.headers.get_content_type()!='application/json' or self.headers.get('X-Desk')!='1':
-            return self.send({'error':'Invalid request'},code=400)
+            return self.reject_post('Invalid request',400)
         try:
             n=int(self.headers.get('Content-Length','0'))
             if not 0<n<=(65536 if local_changes else 10000): raise ValueError()
