@@ -1,0 +1,403 @@
+[
+  {
+    "id": "sarzano-1",
+    "agency": "AMT Genova",
+    "lang": "it",
+    "url": "https://www.amt.genova.it/amt/ascensori-stazione-metro-di-sarzano-santagostino-temporanea-sospensione-del-servizio-dal-20-marzo/",
+    "expected": [
+      "2"
+    ],
+    "affected": [
+      "1"
+    ],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "operator-outage",
+    "event": "sar-20260320",
+    "finding": "One conditional section, 20 March 2026. If lift 1 is closed, take 2. Includes both movements within the same condition. Platform numbers must not add another lift.",
+    "sha256": "77fd634df8ef3844e37f8e4041129e6fc2e07a9d71b8086c088a296361b73a0f",
+    "normalized": "5bd671a360788b386249c306deeda53cdb639e65d8620dd685a9a2d378b8fe52",
+    "pattern": "d7cd3897331256bb4c103000266830f90e7290e18cbaf5bc5c3e7b9e427a8529",
+    "landmark": null,
+    "review": [
+      "prior operator or possible affiliate",
+      "prior host"
+    ]
+  },
+  {
+    "id": "sarzano-2",
+    "agency": "AMT Genova",
+    "lang": "it",
+    "url": "https://www.amt.genova.it/amt/ascensori-stazione-metro-di-sarzano-santagostino-temporanea-sospensione-del-servizio-dal-20-marzo/",
+    "expected": [
+      "1"
+    ],
+    "affected": [
+      "2"
+    ],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "operator-outage",
+    "event": "sar-20260320",
+    "finding": "One conditional section, 20 March 2026. If lift 2 is closed, take 1. Includes both movements within the same condition. Platform numbers must not add another lift.",
+    "sha256": "9955ca46bc72c35b736540f7c267c354446c079ea76c8bf9d7308f7c814cf4cb",
+    "normalized": "65655fb4eb0ad66bb7b20462fc049d6308c67f308758068a5f46f16bd7837d96",
+    "pattern": "e0bf0f9a82aa1a0e8b58291a44bbd4ca9c5142ff90908b47e6f06a825da3f702",
+    "landmark": null,
+    "review": [
+      "prior operator or possible affiliate",
+      "prior host"
+    ]
+  },
+  {
+    "id": "sarzano-3",
+    "agency": "AMT Genova",
+    "lang": "it",
+    "url": "https://www.amt.genova.it/amt/ascensori-stazione-metro-di-sarzano-santagostino-temporanea-sospensione-del-servizio-dal-20-marzo/",
+    "expected": [],
+    "affected": [
+      "3"
+    ],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "operator-outage",
+    "event": "sar-20260320",
+    "finding": "If lift 3 is closed the instruction gives an entrance only. Same maintenance notice as the two numbered alternatives.",
+    "sha256": "665ad68d52360e41107b7be89709f6c76582192f8252a75693913a3f048235cf",
+    "normalized": "324b669e23362425895e3cbf65a7ce7060d73b15faa0620560a198eb42cb1f8a",
+    "pattern": "5c92e4ecec494d3abeba3f1e5390994e910570b29044e1262aba4df030978384",
+    "landmark": null,
+    "review": [
+      "prior operator or possible affiliate",
+      "prior host"
+    ]
+  },
+  {
+    "id": "sviatoshyn",
+    "agency": "Kyiv Metro",
+    "lang": "uk",
+    "url": "https://t.me/s/metro6/419",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "operator-outage",
+    "event": "svi-20250623",
+    "finding": "23 June 2025. Exit 8 reopened. A nearby lift is still being repaired. No lift ID or alternative is given. The platform host is shared with another issuer.",
+    "sha256": "2aa7b36601ae0623bd3ea103d244d3added37124565b3470c5789de2d23c1be9",
+    "normalized": "8c8b586c70e8d7c0f88f5dd4891ccedde6b4dde10b7a53ac1252c42dd6577e4e",
+    "pattern": "74879e320ee3df7673fe18cf9e04bc50965ad78290a1152cc39dc3366695cf1c",
+    "landmark": null,
+    "review": [
+      "prior host"
+    ]
+  },
+  {
+    "id": "mt-lebanon",
+    "agency": "Pittsburgh Regional Transit",
+    "lang": "en",
+    "url": "https://truetime.portauthority.org/bustime/wireless/html/servicebulletindetail.jsp?direction=Light+Rail%3AINBOUND&id=Light+Rail%3A99995&route=Light+Rail%3ARED&serviceBulletinName=Mt+Lebanon+Elevator+OS&showAllBusses=off",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "indexed",
+    "group": "operator-outage",
+    "event": "prt-lebanon",
+    "finding": "Mt Lebanon light rail station. Bulletin text available in the index only. An outage with no numbered referral.",
+    "sha256": "9e6d56d42ea5af2818187a6c8471b0d63d0e5944eeaafa2f83d405e8d11e78d8",
+    "normalized": "bde19b6b57951ff659692a072ab77afeaa5c1d08f0ccee5f50ffa6f83a8ec0e2",
+    "pattern": "bde19b6b57951ff659692a072ab77afeaa5c1d08f0ccee5f50ffa6f83a8ec0e2",
+    "landmark": null,
+    "review": []
+  },
+  {
+    "id": "ba-5",
+    "agency": "Emova",
+    "lang": "es",
+    "url": "https://apiaccesibilidad.emova.com.ar/Accesibilidad.svc/getlineas",
+    "expected": [],
+    "affected": [
+      "1"
+    ],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "station-status",
+    "event": "emova-20261230",
+    "finding": "Station 5 in a single status snapshot. Stopped lifts are affected. No passenger referral.",
+    "sha256": "533acbbc79ec482958f480bc965bd2064229641734faecad0bc424f3c330b9ed",
+    "normalized": "9580b1d167b82e7cb619fe70db85dca876f38b8eb66166cefed2634afb2201f1",
+    "pattern": "6027ff541603c77cdcc6ed188e12e09691e096524c3f9e0ae4eebd0250f83fb2",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "ba-8",
+    "agency": "Emova",
+    "lang": "es",
+    "url": "https://apiaccesibilidad.emova.com.ar/Accesibilidad.svc/getlineas",
+    "expected": [],
+    "affected": [
+      "1"
+    ],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "station-status",
+    "event": "emova-20261230",
+    "finding": "Station 8 in a single status snapshot. Stopped lifts are affected. No passenger referral.",
+    "sha256": "70116797303411c2b7cd7727b749484295e8a2c18f8f92888eb4a666f67784c5",
+    "normalized": "19103d7bb76676a0d7d657e8d1ba43d98962da5744274390b7112d67c49b6552",
+    "pattern": "c9e3dca339eb2c01a3281d67075c3189888d6aa70b852b5aaa69402ff00cbc45",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "ba-11",
+    "agency": "Emova",
+    "lang": "es",
+    "url": "https://apiaccesibilidad.emova.com.ar/Accesibilidad.svc/getlineas",
+    "expected": [],
+    "affected": [
+      "1"
+    ],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "station-status",
+    "event": "emova-20261230",
+    "finding": "Station 11 in a single status snapshot. Stopped lifts are affected. No passenger referral.",
+    "sha256": "b7ae12e9b1e143e5be6aa26aaf6c38c5ef6e6e88b1b44a9bfd8e71dfa949c5f3",
+    "normalized": "74f3957f26d0125b532ebb1ea7b3deef0ca42712ebe126a8b70b71879e7180e8",
+    "pattern": "efa70e01cf03febbc9e3c3f503e8237f3290fbb5ce7e36ef2a7f6781701f60a7",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "ba-13",
+    "agency": "Emova",
+    "lang": "es",
+    "url": "https://apiaccesibilidad.emova.com.ar/Accesibilidad.svc/getlineas",
+    "expected": [],
+    "affected": [
+      "3"
+    ],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "station-status",
+    "event": "emova-20261230",
+    "finding": "Station 13 in a single status snapshot. Stopped lifts are affected. No passenger referral.",
+    "sha256": "7e3bf8d805516c549e02b2136cc408b5b1598b1844501705386251fa181e3389",
+    "normalized": "43b7a089fb65d080f3282faa4837da9a80d5531550c1de121c7a5841a0da3e62",
+    "pattern": "e628ccd1bd69267e528b1769a42fb8c12551a1cc067e15bfa54c459fe8661825",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "ba-203",
+    "agency": "Emova",
+    "lang": "es",
+    "url": "https://apiaccesibilidad.emova.com.ar/Accesibilidad.svc/getlineas",
+    "expected": [],
+    "affected": [
+      "1",
+      "3"
+    ],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "station-status",
+    "event": "emova-20261230",
+    "finding": "Station 203 in a single status snapshot. Stopped lifts are affected. No passenger referral.",
+    "sha256": "f7d33fc330acb801435aaaa105a3610671283033d03fba6c08696178557e5036",
+    "normalized": "dd0633237970d54937532edbb1566a14fc23f62fc52e6516545925d43699a3e5",
+    "pattern": "989ea5e510d329c806e8e4d97e5a8755ec5fa516ed9eeb0108612bfc2cc7f2a5",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "ba-204",
+    "agency": "Emova",
+    "lang": "es",
+    "url": "https://apiaccesibilidad.emova.com.ar/Accesibilidad.svc/getlineas",
+    "expected": [],
+    "affected": [
+      "3"
+    ],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "station-status",
+    "event": "emova-20261230",
+    "finding": "Station 204 in a single status snapshot. Stopped lifts are affected. No passenger referral.",
+    "sha256": "93b27b2f6257542d5160a32a497de16d52d9df66d6b7b10f1ba465e87170bff0",
+    "normalized": "f0d7331d20bfdeb2aeb7ac9c966b2e1c460ca1770177f3c27510991bfb0ee0c5",
+    "pattern": "9527096ace929b4662cc7dd83977c2f036a0ef6db2ccf83dc396568cc647b5b3",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "ba-303",
+    "agency": "Emova",
+    "lang": "es",
+    "url": "https://apiaccesibilidad.emova.com.ar/Accesibilidad.svc/getlineas",
+    "expected": [],
+    "affected": [
+      "1",
+      "2",
+      "3"
+    ],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "station-status",
+    "event": "emova-20261230",
+    "finding": "Station 303 in a single status snapshot. Stopped lifts are affected. No passenger referral.",
+    "sha256": "a4d0a63871016fb29c36c793bc3b3b96ffeb972f0892584fea30745d4d779f37",
+    "normalized": "d3105751bc778f9d9bc143795d975a2c8229911222a96c28f1c973c8175aecdc",
+    "pattern": "30a7f776d37e919ff9d7613b4509b83695152e32fd92b952abb2c3e4f9001d3c",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "ba-308",
+    "agency": "Emova",
+    "lang": "es",
+    "url": "https://apiaccesibilidad.emova.com.ar/Accesibilidad.svc/getlineas",
+    "expected": [],
+    "affected": [
+      "1"
+    ],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "station-status",
+    "event": "emova-20261230",
+    "finding": "Station 308 in a single status snapshot. Stopped lifts are affected. No passenger referral.",
+    "sha256": "8000abae83a4c55c87e83a01971b2601a48ce9308185e8efcb4ea556a32e4006",
+    "normalized": "dc9ba460455be823b9eea2f14d0cbe38c6ecc78457e250c42f912335bee0084c",
+    "pattern": "8bab8f3d9d5e7bf2d7ff0d4f5d8757bdc29d27252325e1e92621963d09746918",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "ba-402",
+    "agency": "Emova",
+    "lang": "es",
+    "url": "https://apiaccesibilidad.emova.com.ar/Accesibilidad.svc/getlineas",
+    "expected": [],
+    "affected": [
+      "1"
+    ],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "station-status",
+    "event": "emova-20261230",
+    "finding": "Station 402 in a single status snapshot. Stopped lifts are affected. No passenger referral.",
+    "sha256": "78a90c3d2febfd5345b4a89f0d3d6c99e0cbcaa6bf13ff3d2d7034b6050bce79",
+    "normalized": "ec37a61808ec28787b200d90c2e6bfc8a80512fc5f195b4ca57f47b2e0075229",
+    "pattern": "22e60135cf577e172f1db1c0e2338f10e759bd8d10cb9b83c1e5cc2b7c99ae6b",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "ba-500",
+    "agency": "Emova",
+    "lang": "es",
+    "url": "https://apiaccesibilidad.emova.com.ar/Accesibilidad.svc/getlineas",
+    "expected": [],
+    "affected": [
+      "2",
+      "3"
+    ],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "station-status",
+    "event": "emova-20261230",
+    "finding": "Station 500 in a single status snapshot. Stopped lifts are affected. No passenger referral.",
+    "sha256": "b1ee22b1b634eceaf7fdee71721155dbfd9052292ed77700bf91e574cadf0a53",
+    "normalized": "5d5143885a41694ab759d2f72f4d60aff1764aa33433805d5cc1b6d377de3cc6",
+    "pattern": "6f2a59915ceb97cb463878c10549b6a9f8213ff5ddeac292514f1a48e4e7d610",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "ba-602",
+    "agency": "Emova",
+    "lang": "es",
+    "url": "https://apiaccesibilidad.emova.com.ar/Accesibilidad.svc/getlineas",
+    "expected": [],
+    "affected": [
+      "1"
+    ],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "station-status",
+    "event": "emova-20261230",
+    "finding": "Station 602 in a single status snapshot. Stopped lifts are affected. No passenger referral.",
+    "sha256": "f9ccef9caf4a73be4219997edd0c5652eb9d32530b3c898a1ca9834b0d1f8ca0",
+    "normalized": "d3b30e8806c63b98d129cb5b68214e6e1c2add712af14ff2a24024a2b098e419",
+    "pattern": "56b87575fb5956a505d501293479420ce8a90fc1971c646b47b2c7a1f546ae7f",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "ba-603",
+    "agency": "Emova",
+    "lang": "es",
+    "url": "https://apiaccesibilidad.emova.com.ar/Accesibilidad.svc/getlineas",
+    "expected": [],
+    "affected": [
+      "1"
+    ],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "station-status",
+    "event": "emova-20261230",
+    "finding": "Station 603 in a single status snapshot. Stopped lifts are affected. No passenger referral.",
+    "sha256": "e3be465882d07dc0f0d34926e97e9c95b25b0eb7322cd432f72027c95bbf1a6f",
+    "normalized": "13ee7e5b0c4abc13defce7b0e9246958a869fc5f23db825ed1290e0893407810",
+    "pattern": "90dcc835bc01615695bade9652c9a27afce99abed97ea7b3c6300900c599cbde",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "ba-607",
+    "agency": "Emova",
+    "lang": "es",
+    "url": "https://apiaccesibilidad.emova.com.ar/Accesibilidad.svc/getlineas",
+    "expected": [],
+    "affected": [
+      "4"
+    ],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "station-status",
+    "event": "emova-20261230",
+    "finding": "Station 607 in a single status snapshot. Stopped lifts are affected. No passenger referral.",
+    "sha256": "b06f114c2caa9e7ec097e105d532d9b8f833fa255cb05e49c199abe399ea05c4",
+    "normalized": "90164e7943348d152cb3348773c002435ac1a9435bd1db3160a58cae83a1f01d",
+    "pattern": "d4baad2c0e9a3e59aad770eb94980d8ee7fa49538f6c3925c75bfa2464754d1a",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  }
+]
