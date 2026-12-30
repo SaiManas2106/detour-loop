@@ -52,7 +52,7 @@ class Entry:
 
 def cohort(batch, row, label):
     # A row classified as new during development is a retest for this freeze.
-    if batch in ("operators", "cabins", "street", "scope") and field.group(row) == "new operators":
+    if batch in ("operators", "cabins", "street", "scope", "valencia") and field.group(row) == "new operators":
         return "primary"
     if label == "retest / new operators":
         return "retest / previously new"
@@ -64,7 +64,7 @@ def entries():
     if not results.keys() == catalog.keys() == refs.keys():
         raise ValueError("Check full paired panel")
     items = {}
-    for packet in (field, panel.operators, panel.cabins, panel.street, scope, panel.lamp):
+    for packet in panel.PACKETS:
         for row in json.loads(packet.LABELS.read_bytes()):
             key = row.get("sha256") or row["digest"]
             label, outputs = results[key]
@@ -124,6 +124,7 @@ def verify(captures=None):
     if reader_digest() != READER:
         raise ValueError("Reader or weights changed since c55d8b2")
     cases = scope.locked()
+    valencia = panel.valencia.locked()
     saved = json.loads(coverage.RESULT.read_bytes())
     coverage.summary(saved)
     if captures is not None:
@@ -131,6 +132,8 @@ def verify(captures=None):
             raise ValueError("Different candidates or readings")
         if scope.replay(cases, captures) != json.loads(scope.RESULTS.read_bytes()):
             raise ValueError("Different article or station evidence")
+        if panel.valencia.replay(valencia, captures) != json.loads(panel.valencia.RESULTS.read_bytes()):
+            raise ValueError("Different Metrovalencia evidence")
     return entries()
 
 

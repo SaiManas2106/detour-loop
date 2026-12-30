@@ -13,9 +13,10 @@ Run `python -B tools/operator_panel.py` and open `artifacts/Operator-review.html
 | `cabins-20261230.json` | [Salvador public elevator maintenance](cabin-trial.md) | 2 |
 | `street-20261230.json` | [Detroit outage and Buffalo contingency guide](street-review.md) | 3 |
 | `scope-20261230.json` | [Genoa, Buenos Aires and two controls](scope-plan.md) | 18 |
+| `valencia-20261230.json` | [Spanish station access alerts](identity-plan.md) | 3 |
 | `lamp-wording.json` | [Historical Boston wording](lamp-wording.md) | 151 |
 
-Start with the first file. Select only a language the reader understands fluently. Boston is a separate, optional assignment. The form checks the selected texts against their digests before showing them. A and B see reversed orders. The 202 records cover 14 languages. There are no live directions.
+Start with the first file. Select only a language the reader understands fluently. Boston is a separate, optional assignment. The form checks the selected texts against their digests before showing them. A and B see reversed orders. The 205 records cover 14 languages. There are no live directions.
 
 - On the new Italian sections, keep conditions separate. On Spanish station boards, consider whether an instruction actually recommends a lift. Include the Ukrainian and English controls in their language groups. Do not show participants the linked plans or scored examples before review.
 - Use two consenting adults who have not seen the worked answers. Arrange separate sessions and avoid coaching. Each can skip or stop. Never count the builder, automated tests or repeated submissions as independent reviews.
@@ -32,7 +33,7 @@ Coverage reports missing, single and paired readings per language. The private s
 
 ## Other validation
 
-[Compare the frozen readers across all 202 passages](reader-coverage.md) after the independent review. The [timed survey](timed-review.md) is a separate task.
+[Compare the frozen readers across all 205 passages](reader-coverage.md) after the independent review. The [timed survey](timed-review.md) is a separate task.
 
 The [six-notice public pilot](volunteer.md) remains separate. Its original standalone comparison remains fixed. Building this blank form also compares the release reader with the original on all six stimuli without loading responses. Identical predictions imply identical outcomes on any unanimous subset. This check by itself contains no human evidence.
 

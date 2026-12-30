@@ -1,8 +1,10 @@
 # Can we claim 95% precision at unfamiliar operators?
 
-**No.** Three eligible operators supplied three outage notices. None named a replacement lift and neither reader proposed one. Both precision and recall are undefined on that sample. Omitting each operator in turn, or retaining only the first passage per operator and template, gives the same conclusion.
+**No.** Four eligible operators supplied six outage passages. None named a replacement lift and neither reader proposed one. Both precision and recall are undefined on that sample. Omitting each operator in turn, or retaining only the first passage per operator and template, gives the same conclusion.
 
 The question is whether a bulletin editor can trust a highlighted replacement ID. A separate question is whether the tool identified the equipment out of service. The second question matters even when the first answer is correct.
+
+The [latest diagnostic](identity-audit.md) shows why a general hold and an equipment-specific warning need separate measurements. It also checks the difference between internal codes and printed numbers at 42 stations.
 
 ## One new bulletin gives two useful tests
 
@@ -33,12 +35,13 @@ The remaining two controls also produced no passenger IDs. In [Kyiv](scope-plan.
 | Evidence | Original passages or sections | Passenger links correct / expected | Extra | Role in the decision |
 |---|---:|---:|---:|---|
 | [c2c and HTM](frozen-operators.md), [Detroit](street-review.md) | 3 | 0 / 0 | 0 | Eligible. No positive example. |
+| [Metrovalencia](identity-audit.md#a-new-operator-in-spain) | 3 | 0 / 0 | 0 | Eligible. Four outages on one operator board. |
 | [Genoa](scope-plan.md) | 3 | 2 / 2 | 0 | One prior operator |
 | [Buenos Aires](scope-plan.md) | 13 | 0 / 0 | 0 | Structured station status |
 | [Salvador](cabin-trial.md) | 2 | 0 / 2 | 0 | One municipal event with two missed cabins |
 | [Boston](lamp-wording.md) | 151 | 124 / 124 | 0 | Familiar network |
 
-The table shows selected groups. The [full breakdown](reader-coverage.md) covers **202 passages in 14 languages**, including guides, indexes and development retests. No previously correct passenger link was lost anywhere in this replay. That does not establish recall on unseen operators. Labels were prepared with AI assistance. [Independent reading](operator-panel.md) and [volunteer timing](timed-review.md) have different purposes and neither supplies a transfer score.
+The table shows selected groups. The [full breakdown](reader-coverage.md) covers **205 passages in 14 languages**, including guides, indexes and development retests. No previously correct passenger link was lost anywhere in this replay. That does not establish recall on unseen operators. Labels were prepared with AI assistance. [Independent reading](operator-panel.md) and [volunteer timing](timed-review.md) have different purposes and neither supplies a transfer score.
 
 ## Reproduce the decision
 
@@ -51,7 +54,7 @@ python -B tools/numbered_validation.py --require-target
 
 The first command checks the [reader freeze](https://github.com/SaiManas2106/detour-loop/commit/c55d8b2) and recounts the public results for both versions. It fingerprints the reader’s 71 local modules and 13 referenced JSON assets with normalized line endings. The second command intentionally exits with code 1 while the primary target is unproven. A successful software test only verifies the calculation.
 
-With the original private source archive, add `--captures artifacts` to repeat inference, check station coverage against the snapshot, reconstruct all three section boundaries and compare the entire bulletin. The [18 labels and protocol](https://github.com/SaiManas2106/detour-loop/commit/a1a586d) were committed before prediction. All 184 older candidate records were preserved. No tuning or translated inputs were used.
+With the original private source archive, add `--captures artifacts` to repeat inference, check station coverage against the snapshot, reconstruct all three section boundaries and compare the entire bulletin. The [18 labels and protocol](https://github.com/SaiManas2106/detour-loop/commit/a1a586d) were committed before prediction. The [Valencia plan](identity-plan.md) and its three references were committed separately before testing that operator. All 202 earlier candidate records were preserved. No tuning or translated inputs were used.
 
 The [scoring program](../tools/numbered_validation.py) counts exact passage and ID pairs. It requires positive denominators, at least 95% precision, no recall decline and no previously correct link lost. A gain at one station cannot cancel a loss at another. The [tests](../tests/test_numbered_validation.py) include that failure and the threshold boundary.
 

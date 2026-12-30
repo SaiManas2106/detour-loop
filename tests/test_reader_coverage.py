@@ -27,7 +27,8 @@ class CandidateTest(unittest.TestCase):
 
     def test_complete_recount_with_separate_cohorts(self):
         report = audit.summary(json.loads(audit.RESULT.read_bytes()))
-        self.assertEqual(sum(r["notices"] for r in report.values()), 202)
+        self.assertEqual(sum(r["notices"] for r in report.values()), 205)
+        self.assertEqual(report["Valencia / new operators"]["notices"], 3)
         self.assertEqual(report["Genoa sections"]["correct"], 2)
         self.assertEqual(report["Buenos Aires station boards"]["notices"], 13)
         self.assertEqual(report["street / new operators"]["notices"], 1)

@@ -4,12 +4,13 @@
 
 An empty suggestion can mean the notice names no lift, the reader missed the number entirely, or it found a number and left it out of the passenger instruction. A transit editor needs the original notice in all three situations.
 
-## Frozen comparison on 202 source passages
+## Frozen comparison on 205 source passages
 
 We reran both releases on the same inputs and required the archived outputs to match before counting. For each expected passenger ID missing from the final output, check whether the relation extractor or the document binding routine can produce that identifier anywhere in the passage. Probe both independently, including candidate roles that would be rejected. A match can belong to another sentence or role. This diagnostic can locate a gap, but cannot prove why a particular candidate was rejected.
 
 | Evidence | Notices | Correct / expected passenger links | Extra | Missed with ID present in either probe | Missed with ID absent from both |
 |---|---:|---:|---:|---:|---:|
+| [Valencia station outages](identity-audit.md#a-new-operator-in-spain) | 3 | 0 / 0 | 0 | 0 | 0 |
 | [Genoa conditional sections, one event](numbered-validation.md) | 3 | 2 / 2 | 0 | 0 | 0 |
 | [Buenos Aires station boards](numbered-validation.md) | 13 | 0 / 0 | 0 | 0 | 0 |
 | [Kyiv and Pittsburgh controls](scope-plan.md) | 2 | 0 / 0 | 0 | 0 | 0 |
@@ -21,7 +22,7 @@ We reran both releases on the same inputs and required the archived outputs to m
 | [Earlier mixed development retest](relations-field.md) | 16 | 11 / 12 | 0 | 1 | 0 |
 | [Familiar Boston archive](lamp-wording.md) | 151 | 124 / 124 | 0 | 0 | 0 |
 
-Each count identifies a distinct (passage, ID) pair. Keep the samples separate. No numbered alternative appeared in the three new primary operator notices. Buffalo supplied two location instructions in one contingency guide. Both frozen readers located both exact destinations. Salvador contributed a single positive municipal event. The [unfamiliar-operator precision check](numbered-validation.md) still lacks an eligible positive. The labels are project judgments. The public survey measures editorial decisions on different examples.
+Each count identifies a distinct (passage, ID) pair. Keep the samples separate. No numbered alternative appeared in the six eligible passages from four new operators. See [the separate closure audit](identity-audit.md) for what happens when a draft reuses an affected lift. Buffalo supplied two location instructions in one contingency guide. Both frozen readers located both exact destinations. Salvador contributed a single positive municipal event. The [unfamiliar-operator precision check](numbered-validation.md) still lacks an eligible positive. The labels are project judgments. The public survey measures editorial decisions on different examples.
 
 ## Why a numbered search result can fail the test
 

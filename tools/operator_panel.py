@@ -8,9 +8,10 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools import field_panel as panel, frozen_operators as operators, panel as pilot, street_review as street
-from tools import transit_cabins as cabins, scope_review as scope
+from tools import transit_cabins as cabins, scope_review as scope, valencia_review as valencia
 
 field, lamp = operators.field, operators.lamp
+PACKETS = (field, operators, cabins, street, scope, valencia, lamp)
 
 
 def check_pilot():
@@ -30,6 +31,7 @@ def catalog():
                                 ("cabins", cabins.LABELS, cabins.FILENAME),
                                 ("street", street.LABELS, street.FILENAME),
                                 ("scope", scope.LABELS, scope.FILENAME),
+                                ("valencia", valencia.LABELS, valencia.FILENAME),
                                 ("Boston", lamp.LABELS, "lamp-wording.json")):
         for row in json.loads(labels.read_bytes()):
             h = row.get("sha256") or row["digest"]
@@ -63,6 +65,10 @@ def outputs():
     packet = scope.verify(cases, json.loads(scope.RESULTS.read_bytes()))
     for row in cases:
         readings[row["sha256"]] = (scope.group(row), packet[row["id"]]["readings"])
+    cases = json.loads(valencia.LABELS.read_bytes())
+    packet = valencia.verify(cases, json.loads(valencia.RESULTS.read_bytes()))
+    for row in cases:
+        readings[row["sha256"]] = ("Valencia / " + field.group(row), packet[row["id"]]["readings"])
     for row in json.loads(lamp.RESULTS.read_bytes()):
         readings[row["digest"]] = ("Boston", {v: {"passenger": row[v]} for v in operators.VERSIONS})
     return readings

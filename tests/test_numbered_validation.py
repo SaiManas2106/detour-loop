@@ -15,12 +15,14 @@ def item(key, truth, old, current, owner="agency"):
 class NumberedValidationTests(unittest.TestCase):
     def test_no_claim_when_every_primary_record_is_a_control(self):
         rows = v.entries()
-        self.assertEqual(len(rows), 202)
+        self.assertEqual(len(rows), 205)
         groups = v.checks(rows)
         primary = groups["all eligible"]
-        self.assertEqual({r.operator for r in primary}, {"c2c", "htm", "detroittransportationcorporation"})
-        self.assertEqual(len(primary), 3)
-        self.assertEqual(len(groups), 8)
+        self.assertEqual({r.operator for r in primary}, {
+            "c2c", "htm", "detroittransportationcorporation", "ferrocarrilsdelageneralitatvalenciana"})
+        self.assertEqual(len(primary), 6)
+        self.assertEqual(len(groups), 10)
+        self.assertEqual(len(groups["omit ferrocarrilsdelageneralitatvalenciana"]), 3)
         for group in groups.values():
             passenger = v.totals(group)["passenger"]
             self.assertEqual(v.field.decision(passenger), "insufficient evidence")

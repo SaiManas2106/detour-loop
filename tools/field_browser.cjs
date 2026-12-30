@@ -6,7 +6,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const folder=path.resolve('artifacts');
 const fresh=process.argv.includes('--operators');
-const source=fresh?['frozen-sources-20261230.json','relations-field-20261230.json','lamp-wording.json','cabins-20261230.json','street-20261230.json','scope-20261230.json']
+const source=fresh?['frozen-sources-20261230.json','relations-field-20261230.json','lamp-wording.json','cabins-20261230.json','street-20261230.json','scope-20261230.json','valencia-20261230.json']
  .map(name=>path.join(folder,name)):['multilingual','linked','actions','advice','cues','nordic','priority','travel'].map(k=>path.join(folder,k+'-field-20261229.json'));
 if(!fresh)source.push(path.join(folder,'works-field-20261230.json'),path.join(folder,'dated-field-20261230.json'),
  path.join(folder,'banks-field-20261230.json'),path.join(folder,'sections-field-20261230.json'),
@@ -46,7 +46,7 @@ const url=pathToFileURL(path.join(folder,fresh?'Operator-review.html':'Field-rev
     const count=Number((await page.innerText('#progress')).split(' ').pop());
     assert.ok(count>0);
     if(fresh&&lang==='pt')assert.equal(count,2);
-    if(fresh&&lang==='es')assert.equal(count,13);
+    if(fresh&&lang==='es')assert.equal(count,16);
     if(fresh&&lang==='uk')assert.equal(count,1);
     if(fresh&&lang==='it')assert.equal(count,4);
     if(width===390)n+=count;
@@ -104,9 +104,9 @@ const url=pathToFileURL(path.join(folder,fresh?'Operator-review.html':'Field-rev
    await page.close();
   }
   if(fresh){
-   assert.equal(n,202);
+   assert.equal(n,205);
    assert.deepEqual(errors,[]);
-   console.log('Offline operator form passed across 202 source versions and 14 languages.');
+   console.log('Offline operator form passed across 205 source versions and 14 languages.');
    return;
   }
   assert.equal(n,268);

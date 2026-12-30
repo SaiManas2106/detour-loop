@@ -54,7 +54,7 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(readings["current"]["passenger"], ["2"])
 
     def test_blind_catalog_and_different_sessions(self):
-        self.assertEqual(len(reviews.catalog()), 202)
+        self.assertEqual(len(reviews.catalog()), 205)
         self.assertEqual(reviews.check_pilot(), (6, 6))
         for key in ('"expected"', '"affected"', '"readings"', '"finding"', '"agency"'):
             self.assertNotIn(key, reviews.form())
