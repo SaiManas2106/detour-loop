@@ -1,0 +1,26 @@
+# First readings on additional operators
+
+The [reader at c55d8b2](https://github.com/SaiManas2106/detour-loop/commit/c55d8b2) and the [eligibility and decision rules](relations.md#prospective-rule-for-the-next-field-test) predate this search. Compare it to the previous closure reader from 9be7a2d. Use unchanged weights, no calibration and the same original-language passage for both. Labels below are AI-assisted readings made before running either version. This is a targeted sample from public information on 30 December 2026.
+
+## Locked cases
+
+| Source | Language | Classification | Reading before prediction |
+|---|---|---|---|
+| [c2c](https://www.c2c-online.co.uk/media-centre/latest-news/work-to-commence-on-chafford-hundred-lift-upgrade/) | en | New operator | Chafford Hundred. The substitute is bus X80. The date and bus route are not lift IDs. |
+| [Amtrak](https://www.amtrak.com/stations/pvd) | en | shared station | Providence. The garage lift is unavailable. The effective date is the only number. Shared station with MBTA, treated as related. |
+| [Železnice Slovenskej republiky](https://www.zsr.sk/en/sluzby-verejnosti/pre-cestujucich/list-of-stations-and-their-accessibility?id=132068) | sk | infrastructure outage | The underpass lift has failed. Stairs are the only reported access. |
+| [Hanoi Metro](https://metrohanoi.vn/cap-nhat-tinh-hinh-cong-tac-kiem-tra-sua-chua-khac-phuc-tai-cac-nha-ga-tuyen-2a-cat-linh-ha-dong/) | vi | Index excerpt | Line 2A. One faulty lift and one faulty escalator at different stations. Both 01 values are counts. |
+| [Metro Istanbul](https://www.metro.istanbul/SeferDurumlari/Ariza) | tr | Index excerpt | Altunizade. Entrance 1 identifies an entrance to the lift undergoing planned work. |
+| [South Florida Regional Transportation Authority](https://media.tri-rail.com/connector?_t=1750364667&cmd=file&target=v1_XEFib3V0XFJpZGVyIEluZm9ybWF0aW9uXEZyZXF1ZW50bHkgQXNrZWQgUXVlc3Rpb25zIC0gYWRhIC02LTI1LnBkZg2#page=3) | en | operator guide | The alternate is at the next available station. Numbered options in a contingency guide are not equipment. |
+| [Ente Autonomo Volturno](https://www.eavsrl.it/linee-flegree-impianti-di-risalita-ascensore-na-148-fuori-servizio-della-stazione-di-fuorigrotta-del-29-12-2026/) | it | Known operator | Fuorigrotta. NA 148 is the failed asset. A nearby station name does not supply a numbered replacement. |
+| [Tokyo Jitsugyo Health Insurance Society](https://www.tojitsu-kenpo.or.jp/contents/bn2/pdf/i2026summer.pdf#page=15) | ja | facility outage | One of lifts 1 and 2 at a time will be renewed. No direction to use a named unit. |
+| [National Taiwan University College of Medicine](https://ntucmlac.cloud.ntu.edu.tw/userfiles/news/20171221-%E5%B0%8F%E5%9E%8B%E5%8B%95%E7%89%A9%E7%B5%84%E4%BD%BF%E7%94%A8%E8%80%85%E8%A6%8F%E7%AF%8412-17.pdf#page=1) | zh | facility guide | Conditional entry. Use 3 ordinarily and 5 during maintenance. The door numbers repeat those IDs. |
+| [Metroselskabet](https://m.dk/da/linjer-og-koereplaner/orientkaj-koebenhavn-syd/?_rsc=1plyr) | da | Index excerpt | Copenhagen M4 page. Only the street-level lift is reported unavailable here. |
+| [HTM](https://www.htm.nl/nieuwsberichten/lift-halte-spui-kapot/) | nl | New operator | Spui. Passengers needing a lift are directed to the lift at Grote Markt. |
+| [Greater Anglia](https://www.greateranglia.co.uk/about-us/news-desk/news-articles/greater-anglia-advises-passengers-next-phase-chelmsford-station) | en | Known operator | Chelmsford. Platform 1 is served by the suspended lift. Accessible taxis and a minibus are suggested. |
+
+Search included station outages, ferry services, asset status lists and accessible transfer instructions in Europe, Asia, the Americas and Australasia. Save short relevant passages locally and [publish references and digests](../data/relations/frozen-operators.json). Pages and search snippets can change. Four candidates were removed before scoring for text containment with older cases, including passages from Bielefeld, Perth and two hospitals in Taiwan. Keep cases with known issuers as diagnostics when their passages are distinct.
+
+Primary evidence requires a directly retrieved operating agency outage. Screen aliases, names and host relationships against prior top-level data, plus exact, normalized, digit-masked and embedded passages including the last field and Boston wording batches. Treat Providence conservatively because it is a shared Amtrak and MBTA station. ŽSR is a rail infrastructure manager. The Tri-Rail guidance and the campus entrance procedure describe conditional situations. Keep guides, venue works, prior operators and index excerpts outside the primary result. Include this registry in future novelty checks.
+
+For each eligible operator, count unique (passage, instructed lift ID) pairs, extra and missed links, and previously correct links lost. Repeat with each operator omitted. Require at least one true and one predicted link, at least 95% precision, no loss of recall and zero lost correct links. Report undefined denominators. A location can still be useful even when there is no equipment ID. Test exact distinguishing spans separately. Keep every locked row regardless of performance.

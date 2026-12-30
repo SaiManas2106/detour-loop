@@ -1,0 +1,238 @@
+[
+  {
+    "id": "chafford",
+    "agency": "c2c",
+    "lang": "en",
+    "url": "https://www.c2c-online.co.uk/media-centre/latest-news/work-to-commence-on-chafford-hundred-lift-upgrade/",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "operator-outage",
+    "finding": "Chafford Hundred. The substitute is bus X80. The date and bus route are not lift IDs.",
+    "sha256": "56732b88592ca4e0820ba2fba382f09e49742ddb9c798e6671d5961a25ce1c41",
+    "normalized": "5c09e31c77ac62b6f8568e51ff60e6aa13868a5b56d29ce84dc3ff92303d06c0",
+    "pattern": "a724b0ac1792d37caf6c12215b0c6d84d50add5cf61259eaadac58ade4e62f29",
+    "landmark": null,
+    "review": []
+  },
+  {
+    "id": "pvd",
+    "agency": "Amtrak",
+    "lang": "en",
+    "url": "https://www.amtrak.com/stations/pvd",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "shared-station",
+    "finding": "Providence. The garage lift is unavailable. The effective date is the only number. Shared station with MBTA, treated as related.",
+    "sha256": "4ecb298f6866b79eccd85e7bacc654e5ab1cc42340ca7312cc72a87bed1bc480",
+    "normalized": "d8479c96678b277fc3f56f0fe2611bcad737a4908d12317858e4493f9e4c3a1e",
+    "pattern": "d3e513ec5ec2af7f4c29b58e4c0e8d9852420d00b333c0d1234987ed2b7f28ab",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "zsr",
+    "agency": "Železnice Slovenskej republiky",
+    "lang": "sk",
+    "url": "https://www.zsr.sk/en/sluzby-verejnosti/pre-cestujucich/list-of-stations-and-their-accessibility?id=132068",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "infrastructure-outage",
+    "finding": "The underpass lift has failed. Stairs are the only reported access.",
+    "sha256": "baebcb4d8efe8a9167563381ab52041dae5185d068a26f546305170b16356ffb",
+    "normalized": "2156ab4a67f1b73ca770ff560624d3ae0fd74caca5b9432a2e352230226f5c5d",
+    "pattern": "2156ab4a67f1b73ca770ff560624d3ae0fd74caca5b9432a2e352230226f5c5d",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "hanoi-index",
+    "agency": "Hanoi Metro",
+    "lang": "vi",
+    "url": "https://metrohanoi.vn/cap-nhat-tinh-hinh-cong-tac-kiem-tra-sua-chua-khac-phuc-tai-cac-nha-ga-tuyen-2a-cat-linh-ha-dong/",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "indexed",
+    "group": "operator-outage",
+    "finding": "Line 2A. One faulty lift and one faulty escalator at different stations. Both 01 values are counts.",
+    "sha256": "8f379944a70231b0b554f26d4d52c0d552b948deabd02823df6d0e8286d95f5e",
+    "normalized": "4981a871a4bf4537104993373307d5d3d05403d70db5993ca9fa4cef2c7d5cda",
+    "pattern": "cee534643aa0cc33468d7690ab51d0de7ede1e1e6f6cf4e8a645f98f5a6c2c9b",
+    "landmark": null,
+    "review": []
+  },
+  {
+    "id": "istanbul-index",
+    "agency": "Metro Istanbul",
+    "lang": "tr",
+    "url": "https://www.metro.istanbul/SeferDurumlari/Ariza",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "indexed",
+    "group": "operator-outage",
+    "finding": "Altunizade. Entrance 1 identifies an entrance to the lift undergoing planned work.",
+    "sha256": "f8fe92ac53791af93febd16aefe529fd14b2e324752bc74f4f952c147e26fbd3",
+    "normalized": "60f19f653ace552d4fb084b7b4c337ae556cb39b310b00a38c27e1255f094d7a",
+    "pattern": "d9bc0aaced11553c4811c5e34ccfa99645c2996079698526280b6fcea50c18e4",
+    "landmark": null,
+    "review": []
+  },
+  {
+    "id": "tri",
+    "agency": "South Florida Regional Transportation Authority",
+    "lang": "en",
+    "url": "https://media.tri-rail.com/connector?_t=1750364667&cmd=file&target=v1_XEFib3V0XFJpZGVyIEluZm9ybWF0aW9uXEZyZXF1ZW50bHkgQXNrZWQgUXVlc3Rpb25zIC0gYWRhIC02LTI1LnBkZg2#page=3",
+    "expected": [],
+    "affected": [],
+    "unnumbered": true,
+    "src": "direct",
+    "group": "operator-guide",
+    "finding": "The alternate is at the next available station. Numbered options in a contingency guide are not equipment.",
+    "sha256": "31b12c0e6e2a5c2354e97d6b7237fd26efb5bed39fc3c83f9d73325ffb505add",
+    "normalized": "2baef93339eaa9a09c82e3b2352ea7325b065fcb42703c18cbee69d3a343ba0a",
+    "pattern": "47ec5b1834dbb42d46732f792bff6fde1faf03ab1fd0139ff0e2c571f5d28615",
+    "landmark": "79986cdab84916405c0c4e56f067d9ddf7d9f9b887787726ce64427b41c601ac",
+    "place": [
+      564,
+      590
+    ],
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "italia",
+    "agency": "Ente Autonomo Volturno",
+    "lang": "it",
+    "url": "https://www.eavsrl.it/linee-flegree-impianti-di-risalita-ascensore-na-148-fuori-servizio-della-stazione-di-fuorigrotta-del-29-12-2026/",
+    "expected": [],
+    "affected": [
+      "NA148"
+    ],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "operator-outage",
+    "finding": "Fuorigrotta. NA 148 is the failed asset. A nearby station name does not supply a numbered replacement.",
+    "sha256": "135276672c1a607fc6a40caa97773ab60271a5c966739cea081f3147baf9b378",
+    "normalized": "1f81d92bbdc7cfd68a1ae1f6815ae0a67bb8d46ceea07ce1d38a343c3a2dc6f1",
+    "pattern": "cc82bb561c8190392345c0575f441503547eb693c7e347fd992a7d1b550b88aa",
+    "landmark": null,
+    "review": [
+      "prior operator or possible affiliate",
+      "prior host"
+    ]
+  },
+  {
+    "id": "tojitsu",
+    "agency": "Tokyo Jitsugyo Health Insurance Society",
+    "lang": "ja",
+    "url": "https://www.tojitsu-kenpo.or.jp/contents/bn2/pdf/i2026summer.pdf#page=15",
+    "expected": [],
+    "affected": [
+      "1",
+      "2"
+    ],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "facility-outage",
+    "finding": "One of lifts 1 and 2 at a time will be renewed. No direction to use a named unit.",
+    "sha256": "b74f9c6cfa74f3a48e35bd2530ee5ab4bc7dc6e809d5e292235a386782ad7cac",
+    "normalized": "b11b4743db94c4300f82022240bc5c7dc258c347589a372f3c1a8fb9e3e603e3",
+    "pattern": "07e5caa6c1dc9481dca3129720492f669a9ba9b296723dfef2f1d9cc8dd1f612",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "campus",
+    "agency": "National Taiwan University College of Medicine",
+    "lang": "zh",
+    "url": "https://ntucmlac.cloud.ntu.edu.tw/userfiles/news/20171221-%E5%B0%8F%E5%9E%8B%E5%8B%95%E7%89%A9%E7%B5%84%E4%BD%BF%E7%94%A8%E8%80%85%E8%A6%8F%E7%AF%8412-17.pdf#page=1",
+    "expected": [
+      "3",
+      "5"
+    ],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "facility-guide",
+    "finding": "Conditional entry. Use 3 ordinarily and 5 during maintenance. The door numbers repeat those IDs.",
+    "sha256": "6ded9db05f30ba0247e07fa485269673667d5e34a2a8f8bb2feb456c569ce6e3",
+    "normalized": "845550cde267285baea95e7d88e1f4e2400f69cf8cad2912e7f5285e0d072e4c",
+    "pattern": "b1d7c9cd4c049b1dd2816763d49decb4e6692f4f2aeab5c686e2e1e3ffeca18a",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "metrodk-index",
+    "agency": "Metroselskabet",
+    "lang": "da",
+    "url": "https://m.dk/da/linjer-og-koereplaner/orientkaj-koebenhavn-syd/?_rsc=1plyr",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "indexed",
+    "group": "operator-outage",
+    "finding": "Copenhagen M4 page. Only the street-level lift is reported unavailable here.",
+    "sha256": "f64381e67bf458f3da34ab311d0b74c8462756cccc24922bb2e97f971b8a2ec7",
+    "normalized": "52bf0b0ff28534189640c6fd481773e795e327a1817c6d890f2ae75249e0f8ce",
+    "pattern": "52bf0b0ff28534189640c6fd481773e795e327a1817c6d890f2ae75249e0f8ce",
+    "landmark": null,
+    "review": []
+  },
+  {
+    "id": "denhaag",
+    "agency": "HTM",
+    "lang": "nl",
+    "url": "https://www.htm.nl/nieuwsberichten/lift-halte-spui-kapot/",
+    "expected": [],
+    "affected": [],
+    "unnumbered": true,
+    "src": "direct",
+    "group": "operator-outage",
+    "finding": "Spui. Passengers needing a lift are directed to the lift at Grote Markt.",
+    "sha256": "739c615690180171f54720fde5d9be38a0e346a695470ed35c19c013cf4c26e9",
+    "normalized": "8b6721c63cf468ac39ac1ec85a58a61e10b135e74db1c618cea4d450f6d02e4c",
+    "pattern": "8b6721c63cf468ac39ac1ec85a58a61e10b135e74db1c618cea4d450f6d02e4c",
+    "landmark": "702f06d31c78c598c1062e3a9b0f9e74112d995d71f2ec225ec072d020b5e96d",
+    "place": [
+      450,
+      467
+    ],
+    "review": []
+  },
+  {
+    "id": "liftuk",
+    "agency": "Greater Anglia",
+    "lang": "en",
+    "url": "https://www.greateranglia.co.uk/about-us/news-desk/news-articles/greater-anglia-advises-passengers-next-phase-chelmsford-station",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "operator-outage",
+    "finding": "Chelmsford. Platform 1 is served by the suspended lift. Accessible taxis and a minibus are suggested.",
+    "sha256": "ba274742ae0dd429b2687df24fa5f522be86c393812af9969d49e58a79b82dff",
+    "normalized": "f83c7ae70273cfce3f64540c565c48991499cda9f7ea48a8b13bfb79c4e7ff02",
+    "pattern": "b68395053556264588108d6639355993774a27fd1500a5a0500790d1ae60272c",
+    "landmark": null,
+    "review": [
+      "prior operator or possible affiliate",
+      "prior host"
+    ]
+  }
+]
