@@ -120,6 +120,62 @@ function edgeCases(){
   assert.throws(()=>compare([ref.slice(0,4)],[hit],[hit]));
   assert.equal(compare([ref,ref],[hit],[hit]).length,2);
 }
+// Repeat with independently reordered reports. The oracle searches each source
+// directly, without using the production index or accepting an aggregate total.
+function shuffledQueues() {
+  let seed=20261230;
+  function choose(n) {
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    return Math.floor(seed/4294967296*n);
+  }
+  function shuffle(rows) {
+    const out=rows.slice();
+    for(let i=out.length-1;i>0;i--) {
+      const j=choose(i+1);
+      [out[i],out[j]]=[out[j],out[i]];
+    }
+    return out;
+  }
+  let checks=0, lookalikes=0, faults=0;
+  for(let trial=0;trial<100;trial++) {
+    const first=shuffle(ba.first), second=shuffle(ba.second), drafts=shuffle(ba.refs);
+    const chosen=drafts[choose(drafts.length)];
+    // Identical printed number, but change the operator, line or station.
+    const extra=[0,1,2].map(n=>changeKey(chosen,n).concat(['A1','stopped']));
+    const mixed=shuffle([...second,...extra]);
+    const reverse=compare(drafts,mixed,first);
+    for(const [i,row] of compare(drafts,first,mixed).entries()) {
+      const [op,line,station,id]=drafts[i];
+      const same=r=>r[0]===op && r[1]===line && r[2]===station && r[3]===id;
+      const a=ba.first.find(same), b=ba.second.find(same);
+      const expected=a[5]===b[5]?a[5]:'different';
+      assert.equal(row.kind,expected);
+      assert.equal(reverse[i].kind,expected);
+      assert.deepEqual(row.left.hits,[a]);
+      assert.deepEqual(row.right.hits,[b]);
+      assert(row.hold && reverse[i].hold);
+      checks++;
+    }
+    const target=second.find(r=>r.slice(0,4).every((v,k)=>v===chosen[k]));
+    const other=second.filter(r=>r!==target);
+    const swapped=[...target.slice(0,4),'other',target[5]];
+    const unknown=[...target.slice(0,5),'unknown'];
+    for(const patch of [[],[target,target],[swapped],[unknown]]) {
+      const jobs=compare(drafts,first,shuffle([...other,...patch]));
+      assert.deepEqual(jobs.filter(r=>r.kind==='unresolved').map(r=>r.ref),[chosen]);
+      assert(jobs.every(r=>r.hold));
+      faults++;
+    }
+    lookalikes+=extra.length;
+  }
+  assert.deepEqual([checks,lookalikes,faults],[11500,300,400]);
+  console.log('Reordered reference checks',checks,'unrelated entries',lookalikes,'isolated faults',faults);
+  function changeKey(row,n) {
+    return row.slice(0,4).map((field,k)=>n===k?'another'+field:field);
+  }
+}
+
 saved();
 rotate();
 edgeCases();
+shuffledQueues();

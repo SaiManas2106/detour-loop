@@ -37,6 +37,10 @@ A tempting shortcut can identify another lift even when the station is correct. 
 
 **Second network.** Each [Prague view](network-watch.md) contains 86 lift rows after excluding platforms, with 85 distinct station and lift keys. Direct and indexed views gave one and two matching stop flags respectively, with no extras. The comparison preserves the leading zero on 012, flags conflicting reports at 398 and retains both copies of 417 at Radlická as ambiguous. The remaining 82 references were listed in both. The views have no reliable time order.
 
+## Can an unrelated station change the answer?
+
+The [automated stress test](../tools/check_board.cjs) shuffles the two reports and draft queue independently 100 times. It adds 300 lookalike records across the runs, changing only the operator, line or station in the key. All 11,500 comparisons agreed with a direct search of the original reports, including when we reversed the reports. For 400 further runs, removing a row, duplicating it, changing its asset code or marking it unknown made just the intended reference unresolved. These constructed checks reuse the same 115 lifts. They add no operator or passenger evidence.
+
 ## Try it locally
 
 Run `python -B tools/board_review.py` and open `artifacts/Lift-report-review.html`. Or start `python app.py` and open **Test notices → Check drafts against two lift reports** on the private desk. No account or API request is needed. The public tour is unchanged.
