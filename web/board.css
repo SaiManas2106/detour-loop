@@ -1,0 +1,77 @@
+body{background:#f3f6f5}
+main{padding-bottom:10px}
+h1{font-size:clamp(28px,3vw,39px)}
+h2{max-width:none;overflow-wrap:anywhere}
+h3{font-size:19px}
+#dataset{min-width:215px}
+#summary{margin:14px 0;font-size:16px}
+#filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:18px}
+#reorder{background:#e8f4f3;border:1px solid #b9d8d1;padding:13px 18px;margin:12px 0 16px}
+#reorder>summary{font-size:16px;color:#114c4a}
+#positionTools{margin:12px 0;align-items:end}
+#positionTools label{min-width:0;max-width:100%}
+#positionTools [aria-pressed=true]{color:white;background:#075d57;border-color:#075d57}
+#tracedRows{grid-template-columns:repeat(2,minmax(0,1fr));display:grid;gap:12px}
+#tracedRows>div{background:white;border-radius:8px;padding:12px}
+#tracedRows p{color:var(--ink);margin:2px 0}
+#tracedRows b{font-size:20px;letter-spacing:-.03em}
+#tracedRows .stop{color:#8e3414}
+#outcome{font-weight:650;color:var(--ink);margin:12px 0 4px}
+#filters button{display:flex;align-items:center;gap:12px;padding:12px 14px;text-align:left;border-color:var(--line);line-height:1.16}
+#filters b{font-size:26px;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+#filters [aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+#filters :disabled{opacity:1;color:#586e77;background:transparent}
+.grid{gap:16px;grid-template-columns:minmax(0,1.9fr) minmax(290px,1fr)}
+#flag{font-size:13px;font-weight:650;line-height:1.35;padding:5px 10px;border-radius:20px;background:#ffebde;color:#873717}
+#draft{font-size:18px;padding:2px 0 15px;overflow-wrap:anywhere}
+#draft small{color:var(--muted);margin-right:8px}
+#reports,.editors{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#reports>div{border:1px solid #c5d3d8;background:#f6faf9;border-radius:10px;overflow-wrap:anywhere;min-width:0;padding:16px}
+#reports .stop{background:#fff7f2;border-color:#e4b7a3}
+#reports b{display:block;font-size:22px;letter-spacing:-.03em}
+#reports .stop b{color:#8e3414}
+#reports .help{margin:.25rem 0 0}
+#reports .kicker{color:var(--muted);font-size:12px;margin:0 0 7px}
+.instruction{margin:20px 0;border-left:4px solid #d66129;padding:1px 14px}
+.instruction h3{margin:0}
+.instruction p{margin:6px 0 0}
+#list{display:grid;gap:7px;margin:12px 0}
+#list button{text-align:left;overflow-wrap:anywhere;min-width:0;line-height:1.25}
+#list span{display:block;font-weight:400;font-size:14px;margin-top:3px}
+#list [aria-pressed=true]{color:#074d49;border-color:var(--teal);background:#e5f4ee;box-shadow:inset 4px 0 var(--teal)}
+#queuehelp{padding-top:12px;border-top:1px solid var(--line);margin-top:16px}
+#findLabel{margin-top:10px;font-size:13px;color:var(--muted)}
+#find{min-width:0}
+#identity{background:#e8f4f3;color:#104b48;padding:12px;border-radius:8px;margin:12px 0}
+#swap{border:0;color:var(--teal);font-weight:700;text-align:left;padding-left:0;margin-top:8px}
+#empty:empty{display:none}
+#context{margin-top:16px}
+#context summary{cursor:pointer}
+#custom{margin-bottom:20px}
+#custom textarea{font:15px/1.5 Consolas,monospace}
+#custom>.editors label{min-width:0;margin:0}
+#where{overflow-wrap:anywhere}
+#filters button,#dataset{max-width:100%}
+@media(max-width:900px){
+  #filters button{flex-direction:column;align-items:flex-start;gap:3px;padding:10px}
+  .grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:610px){
+  #tracedRows{grid-template-columns:1fr;gap:5px}
+  #reorder{padding:10px}
+  #positionTools label{width:100%}
+  .intro label{width:100%}
+  #filters{grid-template-columns:1fr 1fr;gap:6px}
+  #filters button{flex-direction:row;align-items:center;padding:8px 10px;gap:8px;font-size:14px}
+  #filters b{font-size:20px}
+  #filters button:last-child{grid-column:span 2}
+  .editors{grid-template-columns:1fr}
+  #reports>div{padding:10px}
+  #reports b{font-size:17px}
+  #reports .help{font-size:13px}
+  #reports .kicker{font-size:11px}
+  #reports{gap:6px}
+  #summary{font-size:15px}
+  .instruction{padding-right:0}
+}
+@media(forced-colors:active){[aria-pressed=true]{outline:2px solid Highlight}}

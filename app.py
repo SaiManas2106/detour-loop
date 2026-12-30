@@ -18,6 +18,12 @@ ASSETS={'/':('index.html','text/html'),'/desk.css':('desk.css','text/css'),
         '/desk.js':('desk.js','text/javascript'),'/mark.svg':('mark.svg','image/svg+xml')}
 
 @lru_cache(maxsize=1)
+def board_page():
+    from tools.board_review import page
+    return page()
+
+
+@lru_cache(maxsize=1)
 def evidence_page():
     # This cache contains only the supplied fictional practice cases.
     from tools.staged_review import build, page
@@ -52,6 +58,11 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path=urlsplit(self.path).path
+        if self.local_editor() and path in ('/board', '/board.css', '/board.js', '/board-match.js'):
+            if path == '/board':
+                return self.send(board_page(), 'text/html')
+            return self.send((ROOT / 'web' / path[1:]).read_bytes(),
+                             'text/css' if path.endswith('.css') else 'text/javascript')
         if self.local_editor() and path in ('/evidence', '/evidence.css', '/evidence.js'):
             if path == '/evidence':
                 return self.send(evidence_page(), 'text/html')
@@ -73,6 +84,7 @@ class Handler(BaseHTTPRequestHandler):
                                     b'<p><a href="/evidence" target="_blank" rel="noopener">'
                                     b'Check supporting lines in a draft (new tab)</a></p><div id="drafts"></div>')
                 body = body.replace(b'<details class="iReader" id="noticeCheck">',
+                                    b'<p><a href="/board">Check drafts against two lift reports</a></p>'
                                     b'<p><a href="/changes">Compare revisions of one notice</a></p>'
                                     b'<details class="iReader" id="noticeCheck">')
             if name=='inspect.js':

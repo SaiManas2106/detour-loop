@@ -22,7 +22,8 @@ class ReleaseTests(TestCase):
         readme, operators, volunteer = [(gate.ROOT / p).read_text(encoding="utf-8") for p in
                                        ("README.md", "docs/operator-panel.md", "docs/volunteer.md")]
         gate.verify_copy(counts, readme, operators, volunteer)
-        for key in ("first", "passages", "panel", "exercises", "busan", "hourly", "hits", "earlier"):
+        for key in ("first", "passages", "panel", "exercises", "busan", "hourly", "hits", "earlier",
+                    "board_rows", "board_changed", "board_stopped"):
             with self.assertRaises(ValueError, msg=key):
                 gate.verify_copy({**counts, key: "9999"}, readme, operators, volunteer)
         with self.assertRaises(ValueError):

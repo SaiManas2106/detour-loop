@@ -20,6 +20,8 @@ For a second minute, [open the language comparison](https://saimanas2106.github.
 
 ## Give the judge the next decision
 
+For a question about changing evidence, show the [side-by-side Buenos Aires example](board-review.md). A lift appears to be working again if you compare row 19 across the reports. Follow the printed number to row 20. Both sources still mark lift 3 stopped. This local tool uses structured equipment references supplied by the editor. The original Sprite run and the language model evaluation remain separate.
+
 [Open the editor exercise](https://saimanas2106.github.io/detour-loop/demo/#decision). Ask which list tells someone both how to reach a replacement coach and how to prove they have already paid. Let the judge choose before revealing the methods. In Glen, Pinecone supplies the ticket condition. In Forge, word search finds the second lift. The third question needs a further line and the fourth has no answer anywhere in the draft.
 
 The [recorded comparison](second-look.md) shows why the system checks the two lists against one another. Across 45 follow-up questions it can expose 112 initial lines instead of 135, with complete evidence for 27 answerable questions. Both search methods reached that coverage with the same expansion rule. The 18 missing answers still require an editor to check or ask. All questions and reference answers are authored examples.

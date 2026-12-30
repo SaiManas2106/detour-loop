@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--policy-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detour Loop · Compare lift reports</title>
+<link rel="icon" href="/mark.svg">
+<link rel="stylesheet" href="/evidence.css">
+<link rel="stylesheet" href="/board.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><img src="/mark.svg" width="32" height="32" alt="">Detour Loop</div>
+  <a href="/">← Private desk</a>
+</div></header>
+<main class="wrap">
+  <div class="bar intro">
+    <div><p class="kicker">Bulletin review &nbsp; / &nbsp; Equipment reports</p>
+      <h1>Which draft needs a second look?</h1></div>
+    <label>Evidence set<select id="dataset">
+      <option value="ba">Buenos Aires · Emova</option>
+      <option value="prague">Prague · DPP</option>
+      <option value="mine">Use my reports</option>
+    </select></label>
+  </div>
+  <form id="custom" hidden autocomplete="off">
+    <h2>Check your draft references</h2>
+    <p>Enter one row per reference, separated by vertical bars. Use the same exact keys in both reports. Keep leading zeros. Each reference needs a passenger lift ID that you checked yourself.</p>
+    <p class="help">Everything stays in this tab unless you save a note. Leave out personal data. Use up to 1,000 rows and 100 characters per field. The draft label is for identification only. Clear your entries before leaving the desk.</p>
+    <label>Drafts · Operator | Line | Station | Printed ID | Draft label<textarea id="drafts" rows="2" spellcheck="false" maxlength="100000" required></textarea></label>
+    <p>For each report use <b>Operator | Line | Station | Printed ID | Asset code | Status</b>. Enter a dash for a missing asset code. Use <b>stopped</b>, <b>listed</b> or <b>unknown</b>.</p>
+    <div class="editors">
+      <label>Report A<textarea id="sourceA" rows="3" spellcheck="false" maxlength="100000" required></textarea></label>
+      <label>Report B<textarea id="sourceB" rows="3" spellcheck="false" maxlength="100000" required></textarea></label>
+    </div>
+    <div class="buttons"><button class="solid">Compare reports</button>
+      <button id="sample" type="button">Load fictional rows</button>
+      <button id="clear" type="button">Clear all</button></div>
+    <p id="invalid" role="alert"></p>
+  </form>
+  <noscript>This comparison needs JavaScript. No source data is sent.</noscript>
+  <section id="workspace" hidden aria-label="Review queue">
+    <p id="summary" class="hint" role="status"></p>
+    <details id="reorder" hidden>
+      <summary id="explain"></summary>
+      <p id="rowSummary"></p>
+      <div class="bar" id="positionTools">
+        <label>Inspect a difference<select id="position"></select></label>
+        <div class="buttons" role="group" aria-label="Compare the same reports">
+          <button id="naive" aria-pressed="true">By row</button>
+          <button id="exact" aria-pressed="false">By lift ID</button>
+        </div>
+      </div>
+      <div id="trace" aria-live="polite">
+        <div class="reports" id="tracedRows"></div>
+        <p id="outcome"></p>
+      </div>
+      <p class="help">This example uses lift rows only, in their original order. It never changes the review queue. We discovered the difference during testing.</p>
+    </details>
+    <div id="filters" role="group" aria-label="Filter draft references"></div>
+    <div class="grid">
+      <section id="evidence" aria-labelledby="name">
+        <div class="bar"><span class="kicker" id="where"></span><span id="flag"></span></div>
+        <h2 id="name" tabindex="-1"></h2>
+        <div id="draft"></div>
+        <div id="reports" class="reports"></div>
+        <p id="identity" hidden></p>
+        <div class="instruction" role="status">
+          <h3 id="reason"></h3><p id="action"></p>
+        </div>
+        <div class="buttons"><button id="save" class="solid">Save review note</button>
+          <span class="help">Private JSON file · No message is sent</span></div>
+      </section>
+      <aside aria-label="Choose a draft">
+        <div class="bar"><h3>Draft references</h3><span class="tag" id="portion"></span></div>
+        <label id="findLabel">Find in this list<input type="search" id="find" placeholder="Station, ID or draft label" maxlength="100" autocomplete="off" spellcheck="false"></label>
+        <p class="help" role="status" id="empty"></p>
+        <div id="list"></div>
+        <div id="pages" class="bar"><button id="prev">Previous</button><button id="next">Next</button></div>
+        <div class="help" id="queuehelp"></div>
+        <button id="swap" hidden>Why does A1 mean lift 4? →</button>
+      </aside>
+    </div>
+    <details id="context"><summary>How to read these reports</summary>
+      <p id="origin"></p><p id="caution"></p>
+      <p>The editor supplies the operator, line, station and printed lift ID. Duplicate numbers or changed equipment codes require confirmation. Internal codes never substitute for printed IDs. A dash means no internal code was supplied.</p>
+      <p>A listed lift may serve the wrong platform. Confirm the full journey, access conditions and current status with the operator before publication.</p>
+    </details>
+  </section>
+  <p class="foot">For editorial review only. No live status, route recommendation or automatic clearance.</p>
+</main>
+<script type="application/json" id="reportsData"><!--data--></script>
+<script src="/board-match.js"></script>
+<script src="/board.js"></script>
+</body></html>

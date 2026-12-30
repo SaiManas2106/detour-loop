@@ -1,5 +1,7 @@
 # Which lift should an editor check?
 
+**Follow-up** · The new [structured report comparison](board-review.md) now identifies the 17 stopped units in the Buenos Aires examples when the editor supplies the printed ID. The original text-only results below are preserved. The three Italian prose cases remain outside this lookup.
+
 **A general hold can hide a missed closure.** In 49 controlled draft comparisons the editor asked for manual review every time. Twenty drafts pointed at a lift marked closed in the source. None of those 20 got an equipment-specific warning. Treat the two outcomes separately when evaluating how much work an editor can avoid.
 
 [Locked plan and Valencia labels](https://github.com/SaiManas2106/detour-loop/commit/9cb9617) · [Frozen target](numbered-validation.md) · [Audit data](../data/relations/identity-audit.json) · [Tests](../tests/test_identity_audit.py)

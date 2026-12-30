@@ -1,5 +1,7 @@
 # Follow the changes
 
+The [structured lift comparison](board-review.md) addresses an earlier gap between a general hold and an equipment-specific warning. The operator’s two reports have the same 115 lift identities in different orders. The private editor can now distinguish the one changed report from continuing stops and unresolved IDs.
+
 The project starts with a plan and a hypothesis. Each version below records a decision that changed because of evidence. The links point to the measured runs. No fine-tuning, selection or prompt adjustments on an already scored example can count as a new first result.
 
 | Milestone | Evidence | What changed |

@@ -23,6 +23,7 @@ At Boston’s Maverick station, elevator 965’s outage notice sent passengers t
 | An editor’s question | Measured result | Explore |
 |---|---|---|
 | What should I open first? | **22 → 12 sentences** across five fictional drafts. All 12 relevant lines retained, matching a simple rule. | [Inspect each sentence](https://saimanas2106.github.io/detour-loop/demo/#impact) |
+| Did the lift change or did its row move? | **13 apparent status changes by row, 1 after matching** the passenger lift ID within its line and station. The queue retains 16 continuing stops. | [Inspect two Buenos Aires reports](docs/board-review.md) · Local tool, historical data |
 | What if there’s only a landmark? | **2 → 28 of 28** controlled edits explained across nine languages. Zero false changes on 14 controls. | [Try the edits](https://saimanas2106.github.io/detour-loop/demo/#location) · [Separate field check](docs/wayfinding-confirmation.md) |
 | Closed lift in the draft? | **0 → 24 of 24** conflicts explained in controlled drafts. No reuse warning on 24 different IDs. | [Switch drafts](https://saimanas2106.github.io/detour-loop/demo/#closure) · [Ferry field check](docs/closure-results.md) |
 | Could a backup fail during maintenance? | **84 reciprocal pairs** across 74 station names in 932 Busan records. Real plans, simulated failures. | [Busan](https://saimanas2106.github.io/detour-loop/demo/#busan) · [Buffalo](docs/street-review.md) |
@@ -41,6 +42,7 @@ In [20 observations](data/sprite-trace.json) the agent searched 11 times, reused
 
 - With Python 3.11+, run `python -B tools/entry_check.py` from the repository root to verify the judge guide offline. A clean checkout needs no credentials.
 - Build the tour with `python -B tools/showcase.py`. Open `artifacts/Detour-Loop-showcase.html` offline.
+- Compare [two lift reports](docs/board-review.md) using `python -B tools/board_review.py`. Open `artifacts/Lift-report-review.html`, expand the row comparison and choose **By lift ID**. Try your own reports in the same tab.
 - [Check a draft line by line](docs/staged-review.md) with `python -B tools/staged_review.py`. Open `artifacts/Evidence-desk.html`. Try the two lifts at Forge, then the missing fare. Private text stays in the tab unless you download a note.
 - Run `python app.py` for the [private desk](http://127.0.0.1:8765/). Keep write access private.
 - Check offline with `python -B tools/verify.py`. Recount results with `python -B tools/reach.py`. Check demo freshness with `python -B tools/showcase.py --check`.

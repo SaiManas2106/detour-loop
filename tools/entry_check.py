@@ -11,7 +11,7 @@ from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tools import change_audit, change_demo, shuttle_review, staged_review
+from tools import board_review, change_audit, change_demo, shuttle_review, staged_review
 
 SITE = "https://saimanas2106.github.io/detour-loop/"
 REPO = "https://github.com/SaiManas2106/detour-loop"
@@ -97,7 +97,8 @@ def evidence(html, trace, panel):
                 full_time=f"{median(workload['full_ms'])/1000:.2f}", cached_time=f"{median(workload['cached_ms'])/1000:.2f}",
                 hourly=f"{workload['counts']['observations']:,}", panel=len(panel), eligible=len(eligible),
                 operators=len({x.operator for x in eligible}), correct=change["current_correct"],
-                total=change["current_correct"] + change["current_missed"], **example["facts"])
+                total=change["current_correct"] + change["current_missed"],
+                **board_review.facts(board_review.locked()), **example["facts"])
 
 
 def guide(f):
@@ -122,6 +123,7 @@ def guide(f):
 | Did processing get faster? | [Six pairs]({SITE}demo/#performance) · median {f['full_time']} to {f['cached_time']} seconds on one laptop. All {f['hourly']} hourly checks matched. | Engine runtime only. Staff time saved is unmeasured. |
 | Should an editor open more lines in pairs? | [Simulation](staged-review.md) · On {f['exercises']} fictional questions, opening pairs exposed {f['pairs']} lines in {f['pair_clicks']} expansions. Opening the rest at the first gap exposed {f['rest']} lines in {f['rest_clicks']} expansions. | Both assume perfect gap recognition. Fewer lines required more actions. |
 | Which previous directions disappeared? | [Revision check](revision-check.md) · {f['identified']} of {f['removed']} removed recommendations identified across comparable pairs. {f['resets']} identity changes reviewed separately. | [Try the separate exercise]({SITE}changes/). Historical IDs prompt review and never establish current status. |
+| Did the lift change or did its row move? | [Buenos Aires](board-review.md) · {f['board_moved']} of {f['board_size']} lifts moved rows. Comparing by position suggested {f['board_rows']} status changes. Matching printed IDs within stations found {f['board_changed']}. | Two historical reports. The local comparison keeps {f['board_stopped']} continuing stops visible. No reopening is inferred. |
 | Can it transfer? | [Transfer check](numbered-validation.md) · Original {f['panel']} passages in {f['panel_languages']} languages plus two Charlotte alerts. Across both, {f['eligible']} eligible passages at {f['operators']} unfamiliar operators. None named a replacement lift. | 95% precision at unchanged recall on unseen agencies is unproven. |
 
 The [Boston revision sample](revision-check-plan.md) contains {f['versions']} versions of {f['alerts']} alerts. Both releases found {f['correct']} of {f['total']} passenger links. All positive descriptions overlapped prior material. Keep this sample separate from the language replay and the operator panel.
@@ -140,6 +142,8 @@ def verify_copy(f, readme, operator_doc, volunteer):
                f"all {f['hourly']} hourly checks", f"{f['observations']} observations",
                f"searched {f['searches']} times", f"all {f['hits']} candidate ranks and scores",
                f"{f['exercises']} fictional questions", "Staff savings remain unmeasured",
+               f"{f['board_rows']} apparent status changes by row", f"{f['board_changed']} after matching",
+               f"{f['board_stopped']} continuing stops", "docs/board-review.md",
                "Unseen operators unverified", "Pinecone Sprites connector", "simulated failures",
                SITE + "demo/", SITE + "changes/", "docs/entry-evidence.md"]
     for phrase in phrases:
@@ -190,6 +194,7 @@ def main():
     facts = evidence(demo.decode(), json.loads((ROOT / "data/sprite-trace.json").read_bytes()), change_audit.nv.entries())
     require(GUIDE.read_text(encoding="utf-8") == guide(facts), "Regenerate and inspect the evidence sheet")
     print(f"Recorded Sprite | {facts['observations']} observations | {facts['searches']} searches | {facts['hits']} ranks")
+    print(f"Structured reports | {facts['board_rows']} differences by row | {facts['board_changed']} by identity | {facts['board_stopped']} continuing stops")
     print(f"Simulation | {facts['exercises']} questions | {facts['pairs']} vs {facts['rest']} lines | "
           f"{facts['pair_clicks']} vs {facts['rest_clicks']} expansions")
     print(f"Frozen reader | {facts['eligible']} eligible passages | {facts['operators']} new operators | "

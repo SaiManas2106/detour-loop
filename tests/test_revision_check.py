@@ -156,6 +156,14 @@ class LoopbackTests(TestCase):
         for path in ("/changes", "/changes.css", "/changes.js"):
             self.assertEqual(self.request(path, headers={"Host":"nonlocal.invalid"})[0], 404)
 
+    def test_report_comparison_is_loopback_only(self):
+        private = {"Host":"nonlocal.invalid"}
+        self.assertIn(b'href="/board"',self.request("/")[1])
+        self.assertNotIn(b'href="/board"',self.request("/",headers=private)[1])
+        for path in ("/board", "/board.css", "/board.js", "/board-match.js"):
+            self.assertEqual(self.request(path)[0],200)
+            self.assertEqual(self.request(path,headers=private)[0],404)
+
     def test_wrong_origin_and_untrusted_inputs_fail_safely(self):
         h = {"X-Desk": "1", "Content-Type": "application/json"}
         self.assertEqual(self.request("/api/changes", b"{}", {**h,"Origin":"http://other.invalid"})[0], 403)

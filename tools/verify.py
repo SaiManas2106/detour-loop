@@ -125,6 +125,8 @@ def main():
         ("Detroit and Buffalo", [*PYTHON, "tools/street_review.py"]),
         ("frozen passenger precision and recall", [*PYTHON, "tools/numbered_validation.py"]),
         ("lift identity and draft warnings", [*PYTHON, "tools/identity_audit.py"]),
+        ("report comparison", [*PYTHON, "tools/board_review.py"]),
+        ("report comparison freshness", [*PYTHON, "tools/board_review.py", "--check"]),
         ("revised MBTA notices and warning coverage", [*PYTHON, "tools/update_audit.py"]),
         ("revision continuity and overlap", [*PYTHON, "tools/change_audit.py"]),
         ("read-only revision exercise", [*PYTHON, "tools/change_demo.py"]),
@@ -272,7 +274,7 @@ def main():
     ]
     node = shutil.which("node")
     omitted = []
-    for path in ("tools/transfer.py", "tools/editor_search.py", "tools/check_lab.cjs"):
+    for path in ("tools/transfer.py", "tools/editor_search.py", "tools/check_lab.cjs", "tools/check_board.cjs"):
         if not (ROOT / path).is_file():
             omitted.append(f"{path} is absent")
         elif path.endswith(".cjs") and not node:
