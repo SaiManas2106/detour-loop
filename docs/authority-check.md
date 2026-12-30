@@ -13,3 +13,11 @@ Keep the [published reader](https://github.com/SaiManas2106/detour-loop/commit/0
 The first two authorities are new to the project. Count the Budapest authority and its operating partner together. The Västtrafik item counts as one indexed snapshot across all listed trains. Taiwan High Speed Rail is familiar and the new paragraph is reported separately. Check [digests and screened identities](../data/assistance-authorities.json) and retain the original captures privately.
 
 None qualifies as a positive in the [numbered operator test](operator-holdout.md). Empty denominators remain undefined. An empty set of IDs is insufficient evidence that a reader understood the notice or could direct a passenger.
+
+## First readings
+
+The [labels were fixed](https://github.com/SaiManas2106/detour-loop/commit/e47b89b) before scoring. The phase and current readers returned no passenger or restricted ID on any passage. They correctly avoided turning a track, a date or an ordinal into equipment. Both missed the unnumbered instruction at Taichung. Leaving the ID blank was right. The editor would still need to notice the instruction to use the opposite lift.
+
+This comparison adds two new issuing authorities and one familiar operator. The authority controls do not establish precision or recall. The earlier [268-passage replay](field-panel.md#what-changed-across-the-268-passages) stays fixed. The Hungarian passage is outside that sample.
+
+Run `python -B tools/authority_check.py` to verify the [recorded output](../data/assistance-authorities-results.json) and prior-source checks. Add `--captures artifacts` on the study laptop to verify the private inputs and rerun both readers. The record contains only fingerprints, IDs and offsets.
