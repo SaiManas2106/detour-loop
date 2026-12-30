@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tools import reach, replay, second_look, workload, where_lift
+from tools import closure_edits, reach, replay, second_look, workload, where_lift
 
 
 def alternative():
@@ -147,6 +147,14 @@ def build(movie=None):
         raise ValueError("Check location review examples and hold totals before release")
     locations = json.dumps(comparisons, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     panel += '<script type="application/json" id="locationAudit">' + locations + '</script>'
+    closure = closure_edits.demo()
+    if (len(closure["rows"]) != 24
+            or closure["summary"]["before"] != dict(caught=0, extra=0, drafts=48)
+            or closure["summary"]["current"] != dict(caught=24, extra=0, drafts=48)
+            or any(row["text"].count(row["unit"]) != 1 for row in closure["rows"])):
+        raise ValueError("Check closure matches and control drafts before release")
+    edits = json.dumps(closure, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+    panel += '<script type="application/json" id="closureAudit">' + edits + '</script>'
     html = html.replace("</head>", "<style>" + css + "</style></head>", 1)
     html = html.replace("<body>", "<body>" + brief + '<div id="fullDesk" hidden>', 1)
     html = html.replace('<script type="application/json" id="recording">',

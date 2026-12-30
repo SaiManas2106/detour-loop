@@ -55,6 +55,14 @@ async function keys(p){
   await press('Space');
   assert.ok(await focused('[data-place="omit"][aria-pressed=true]'));
   assert.match(await card.getByRole('status').innerText(),/Location missing/);
+  await tabTo('#tryClosure');
+  await press('Enter');
+  await tabTo('[data-closure="1"]');
+  await press('Space');
+  assert.ok(await focused('[data-closure="1"][aria-pressed=true]'));
+  assert.match(await card.getByRole('status').innerText(),/Replacement unverified/);
+  await tabTo('#walkExplore');
+  await press('Enter');
   await tabTo('#walkExplore');
   await press('Enter');
   assert.match(await card.getByRole('status').innerText(),/One conflict remains/);
@@ -236,6 +244,37 @@ async function decisions(p,fit,width){
   assert.equal(new URL(p.url()).hash,'#evidence');
 }
 
+async function closures(p,width,fit){
+  const at=s=>p.locator(s);
+  await at('#tryClosure').click();
+  assert.equal(new URL(p.url()).hash,'#closure');
+  assert.equal(await at('#placeExample option').count(),24);
+  assert.match(await at('.placeProof').innerText(),/24 of 24.*0 of 24/);
+  const rows=JSON.parse(await at('#closureAudit').textContent()).rows;
+  for(const i of width===1366 ? rows.keys() : [0,5,10,15,16,23]){
+    const row=rows[i];
+    await at('#placeExample').selectOption(String(i));
+    assert.equal(await at('#placeOriginal').textContent(),row.text);
+    assert.equal(await at('#placeOriginal').getAttribute('lang'),row.lang);
+    assert.equal(await at('#placeOriginal mark').textContent(),row.unit);
+    for(const [j,edit] of row.edits.entries()){
+      await at('[data-closure="'+j+'"]').click();
+      assert.equal(await at('[data-closure][aria-pressed=true]').getAttribute('data-closure'),String(j));
+      assert.equal(await at('#placeDraft p').textContent(),edit.text);
+      assert.equal(await at('#placeDraft mark').textContent(),edit.proposed);
+      assert.deepEqual(edit.blocked,j===0?[row.unit]:[]);
+      assert.equal(await at('#placeReview strong').textContent(),j===0?'This draft names the closed lift':'Replacement unverified');
+      assert.ok((await at('#placeReview .walkResult p').textContent()).includes('lift '+row.unit));
+      await fit();
+    }
+  }
+  await at('#walkCard details summary').click();
+  assert.match(await at('#walkCard details').innerText(),/0 of 24[\s\S]+24 of 24[\s\S]+48 drafts/);
+  await fit();
+  await at('#walkExplore').click();
+  assert.equal(new URL(p.url()).hash,'#location');
+}
+
 async function places(p,width,fit){
   const at=s=>p.locator(s);
   await at('#tryPlaces').click();
@@ -261,6 +300,7 @@ async function places(p,width,fit){
   await at('#walkCard details summary').click();
   assert.match(await at('#walkCard details').innerText(),/2 of 28[\s\S]+28 of 28[\s\S]+42 drafts/);
   await fit();
+  await closures(p,width,fit);
   await at('#walkExplore').click();
   assert.equal(new URL(p.url()).hash,'#edit');
 }
@@ -411,11 +451,11 @@ async function tour(p,width){
       }
       await tour(p,width);
       if(!published&&width===1366){
-        for(const [hash,ready] of [['languages','#outLanguage'],['performance','#outSpeed'],['impact','#outQueue'],['decision','#decisionTitle'],['location','#placeExample']]){
+        for(const [hash,ready] of [['languages','#outLanguage'],['performance','#outSpeed'],['impact','#outQueue'],['decision','#decisionTitle'],['location','#placeExample'],['closure','[data-closure="0"]']]){
           await p.goto(url+'#'+hash);
           await p.reload();
           await p.locator(ready).waitFor();
-          assert.equal(await p.locator('#walkRoute [aria-current]').getAttribute('data-stage'),hash==='decision'?'3':hash==='location'?'2':'4');
+          assert.equal(await p.locator('#walkRoute [aria-current]').getAttribute('data-stage'),hash==='decision'?'3':['location','closure'].includes(hash)?'2':'4');
         }
       }
       await p.close();

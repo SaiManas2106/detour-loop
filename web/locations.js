@@ -1,5 +1,12 @@
 'use strict';
 // A read-only view over the same Python comparisons the editor uses.
+function markEvidence(text,place){
+  if(!place)return esc(text);
+  const start=text.indexOf(place);
+  if(start<0)throw Error('Missing source evidence');
+  return esc(text.slice(0,start))+'<mark>'+esc(place)+'</mark>'+esc(text.slice(start+place.length));
+}
+
 function createLocationGuide(data){
   const {before,now}=data.summary;
   const total=now.cases*2;
@@ -11,12 +18,6 @@ function createLocationGuide(data){
     missing:['Location missing','Restore the location before forwarding the draft for review. The lift has no printed number.'],
     same:['Location preserved','No location edit to correct. An editor still needs to confirm which lift is available.']
   };
-  function marked(text,place){
-    if(!place)return esc(text);
-    const start=text.indexOf(place);
-    if(start<0)throw Error('Missing location evidence');
-    return esc(text.slice(0,start))+'<mark>'+esc(place)+'</mark>'+esc(text.slice(start+place.length));
-  }
   return function mount(card){
     let choice='move';
     card.innerHTML='<div class="walkBoard"><label for="placeExample">Fictional notice</label>'+
@@ -35,15 +36,53 @@ function createLocationGuide(data){
       const row=data.examples[Number(sel.value)], draft=row.drafts[choice];
       const [title,action]=advice[draft.kind];
       original.lang=row.lang;
-      original.innerHTML=marked(row.text,row.locations[0]);
+      original.innerHTML=markEvidence(row.text,row.locations[0]);
       card.querySelectorAll('[data-place]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.place===choice)));
       card.querySelector('#placeReview').innerHTML='<div id="placeDraft"><span>Draft for review</span><p lang="'+
-        esc(row.lang)+'">'+marked(draft.text,draft.places[0])+'</p></div>'+
+        esc(row.lang)+'">'+markEvidence(draft.text,draft.places[0])+'</p></div>'+
         '<div class="walkResult"><span class="walkFlag">Editor check required</span>'+
         '<strong>'+esc(title)+'</strong><p>'+esc(action)+'</p></div>';
     }
     sel.onchange=draw;
     card.querySelectorAll('[data-place]').forEach(btn=>btn.onclick=()=>{choice=btn.dataset.place;draw()});
+    draw();
+  };
+}
+
+function createClosureGuide(data){
+  const lang={de:'German',it:'Italian'};
+  const {before,current}=data.summary;
+  const options=data.rows.map((r,i)=>'<option value="'+i+'">'+
+      esc(lang[r.lang]+' · '+r.label+' · '+r.unit)+'</option>').join('');
+  return function mount(card){
+    let choice=0;
+    card.innerHTML='<div class="walkBoard"><label for="placeExample">Fictional outage</label>'+
+      '<select id="placeExample">'+options+'</select><p id="placeOriginal"></p></div>'+
+      '<div class="walkBody"><div class="placeButtons" role="group" aria-label="Choose a draft">'+
+      '<button data-closure="0">Reuse the ID</button><button data-closure="1">Try another ID</button></div>'+
+      '<div id="placeReview" role="status" aria-atomic="true"></div>'+
+      '<details><summary>What the comparison measures</summary>'+
+      '<p>We wrote four German and Italian outage patterns and tried six lift IDs in each. For every notice we checked one English draft with the closed ID and one with a different ID.</p>'+
+      '<p>The earlier reader explained <b>'+before.caught+' of '+data.rows.length+'</b> conflicts. This reader explained <b>'+
+      current.caught+' of '+data.rows.length+'</b>. Both held all '+current.drafts+' drafts for review.</p>'+
+      '<p>These are controlled examples. A missing warning cannot establish that a lift works or that a route is accessible.</p></details></div>';
+    const sel=card.querySelector('#placeExample'), original=card.querySelector('#placeOriginal');
+    function draw(){
+      const row=data.rows[Number(sel.value)], draft=row.edits[choice];
+      const id=esc(row.unit), conflict=draft.blocked.includes(row.unit);
+      original.lang=row.lang;
+      original.innerHTML=markEvidence(row.text,row.unit);
+      card.querySelectorAll('[data-closure]').forEach(btn=>btn.setAttribute('aria-pressed',String(Number(btn.dataset.closure)===choice)));
+      card.querySelector('#placeReview').innerHTML='<div id="placeDraft"><span>Draft for review</span><p lang="en">'+
+        markEvidence(draft.text,draft.proposed)+'</p></div><div class="walkResult">'+
+        '<span class="walkFlag">Editor check required</span>'+
+        (conflict?'<strong>This draft names the closed lift</strong><p>The notice says lift '+id+
+          ' is out of service. Remove that instruction and confirm a replacement before sharing.</p>':
+          '<strong>Replacement unverified</strong><p>The notice rules out lift '+id+
+          '. It does not confirm lift '+esc(draft.proposed)+'. Check the operator’s directions before sharing.</p>')+'</div>';
+    }
+    sel.onchange=draw;
+    card.querySelectorAll('[data-closure]').forEach(btn=>btn.onclick=()=>{choice=Number(btn.dataset.closure);draw()});
     draw();
   };
 }

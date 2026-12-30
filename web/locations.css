@@ -15,7 +15,7 @@
 #brief #placeReview+details {margin-top:17px}
 #brief #placeReview+details summary {padding-bottom:0}
 #brief .placeProof {color:#11615f;font-size:16px;line-height:1.5;margin:18px 0 0;font-weight:620}
-#brief #tryPlaces {padding:8px 0;text-align:left;font-weight:700}
+#brief #tryPlaces,#brief #tryClosure {padding:8px 0;text-align:left;font-weight:700}
 @media (max-width:540px){
   #brief #walkCard:has(#placeExample) .walkBoard {display:flex;flex-direction:column;align-items:stretch;gap:8px}
   #brief .placeButtons button {font-size:14px;padding:7px 4px;line-height:1.3}
