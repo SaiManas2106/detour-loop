@@ -86,9 +86,10 @@ def apply(text, row, record):
         # Two cars printed in the same restricted rotation. No extrapolation
         # from a count, range, neighbouring project or list of usable cars.
         units = list(UNIT.finditer(s))
-        if (len(units) == 2 and WORK.search(s, units[1].end()) and (rotating or LIMITED.search(s))
+        if (len(units) == 2 and rotating and WORK.search(s, units[1].end())
                 and SEPARATE.fullmatch(s[units[0].end():units[1].start()])
-                and not re.search(r"以外|を除|利用可能|は通常|平常|代替|ご使用ください|ご利用ください", s)):
+                and rotating.start() >= units[1].end()
+                and not re.search(r"以外|を除|利用可能|は通常|平常|代替|ご使用ください|ご利用ください|しない|しません", s)):
             for unit in units:
                 key, span = identifier(unit, pos)
                 if tuple(span) not in blocked:
