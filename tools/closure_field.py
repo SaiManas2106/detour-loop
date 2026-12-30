@@ -17,7 +17,7 @@ VERSIONS = closure_edits.VERSIONS
 
 
 def locked():
-    cases = w.screen(LABELS, (LABELS.name, RESULTS.name), unique_issuers=False)
+    cases = w.screen(LABELS, (LABELS.name, RESULTS.name, "assistance-wayfinding-closure-transfer"), unique_issuers=False)
     direct = [r for r in cases if w.cohort(r) == "operator"]
     if (len(cases) != 15 or len({gate.key(r["agency"]) for r in cases}) != 14
             or len(direct) != 3 or len({r["agency"] for r in direct}) != 2

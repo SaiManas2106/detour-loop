@@ -11,7 +11,7 @@ import assistance_review as reader
 from notice_demo import inspect
 from tools import wayfinding_check as w, wayfinding_confirm as c
 
-VERSIONS = {"before": reader.predict_wayfinding, "current": reader.predict}
+VERSIONS = {"before": reader.predict_wayfinding, "current": reader.predict_closures}
 # Fictional, with equipment IDs varied independently of the track numbers.
 FORMS = (
     ("de", "Station bridge", "Aufzug {id}, der zum Gleis 4 führt, ist außer Betrieb.", "4"),

@@ -11,6 +11,7 @@ import work_phases
 import japanese_access
 import rotating_service
 import lift_locations
+import lift_relations
 import closure_evidence
 import qualified_lifts
 import access_instructions
@@ -416,10 +417,15 @@ def predict_wayfinding(text, weights, *, choose=audience_role.select):
     return lift_locations.apply(text, row, lift_locations.NAMED)
 
 
-def predict(text, weights, *, choose=audience_role.select):
+def predict_closures(text, weights, *, choose=audience_role.select):
     row = predict_wayfinding(text, weights, choose=choose)
     lift_locations.apply(text, row, (lift_locations.ENTRANCE,))
     return closure_evidence.apply(text, row, base.record_affected)
+
+
+def predict(text, weights, *, choose=audience_role.select):
+    row = predict_closures(text, weights, choose=choose)
+    return lift_relations.apply(text, row, base.record_affected)
 
 
 def changed_support(text,draft,source,target):
@@ -519,4 +525,5 @@ def compare_draft(text,draft,source,target):
         elif outcome["status"] == "same":
             outcome["status"] = "manual"
     outcome["movement_review"]=manual
+    lift_relations.compare_offers(source, outcome)
     return outcome
