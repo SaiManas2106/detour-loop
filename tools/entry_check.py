@@ -11,7 +11,7 @@ from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tools import change_audit, change_demo
+from tools import change_audit, change_demo, shuttle_review
 
 SITE = "https://saimanas2106.github.io/detour-loop/"
 REPO = "https://github.com/SaiManas2106/detour-loop"
@@ -60,7 +60,7 @@ def evidence(html, trace, panel):
     fields = block(html, "fieldAudit")["rows"]
     workload = study["workload"]
     require(len(workload["full_ms"]) == len(workload["cached_ms"]) == 6, "Timing pair count")
-    eligible = change_audit.nv.checks(panel)["all eligible"]
+    eligible = change_audit.nv.checks(shuttle_review.extend(panel))["all eligible"]
     decision = change_audit.nv.field.decision(change_audit.nv.totals(eligible)["passenger"])
     require(decision == "insufficient evidence" and not any(x.roles[0][0] for x in eligible),
             "Reassess unseen-operator language")
@@ -105,7 +105,7 @@ def guide(f):
 | Does the demo cover other languages? | [Language replay]({SITE}demo/#languages) · {f['passages']} passages in {f['languages']} languages over {f['rounds']} rounds. Agreement on three labels went from {f['earlier']} to {f['later']}. | Retrospective comparison with AI-assisted labels. |
 | Did processing get faster? | [Six pairs]({SITE}demo/#performance) · median {f['full_time']} to {f['cached_time']} seconds on one laptop. All {f['hourly']} hourly checks matched. | Engine runtime only. Staff time saved is unmeasured. |
 | Which previous directions disappeared? | [Revision check](revision-check.md) · {f['identified']} of {f['removed']} removed recommendations identified across comparable pairs. {f['resets']} identity changes reviewed separately. | [Try the separate exercise]({SITE}changes/). Historical IDs prompt review and never establish current status. |
-| Can it transfer? | [Separate panel](numbered-validation.md) · {f['panel']} passages in {f['panel_languages']} languages, {f['eligible']} eligible passages at {f['operators']} unfamiliar operators. None named a replacement lift. | 95% precision at unchanged recall on unseen agencies is unproven. |
+| Can it transfer? | [Transfer check](numbered-validation.md) · Original {f['panel']} passages in {f['panel_languages']} languages plus two Charlotte alerts. Across both, {f['eligible']} eligible passages at {f['operators']} unfamiliar operators. None named a replacement lift. | 95% precision at unchanged recall on unseen agencies is unproven. |
 
 The [Boston revision sample](revision-check-plan.md) contains {f['versions']} versions of {f['alerts']} alerts. Both releases found {f['correct']} of {f['total']} passenger links. All positive descriptions overlapped prior material. Keep this sample separate from the language replay and the operator panel.
 

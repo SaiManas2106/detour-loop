@@ -18,7 +18,7 @@ Detour Loop is a personal agent for transit bulletin editors that spots when one
 | Does the demo cover other languages? | [Language replay](https://saimanas2106.github.io/detour-loop/demo/#languages) · 268 passages in 13 languages over 16 rounds. Agreement on three labels went from 128 to 226. | Retrospective comparison with AI-assisted labels. |
 | Did processing get faster? | [Six pairs](https://saimanas2106.github.io/detour-loop/demo/#performance) · median 119.86 to 4.76 seconds on one laptop. All 8,664 hourly checks matched. | Engine runtime only. Staff time saved is unmeasured. |
 | Which previous directions disappeared? | [Revision check](revision-check.md) · 36 of 39 removed recommendations identified across comparable pairs. 4 identity changes reviewed separately. | [Try the separate exercise](https://saimanas2106.github.io/detour-loop/changes/). Historical IDs prompt review and never establish current status. |
-| Can it transfer? | [Separate panel](numbered-validation.md) · 205 passages in 14 languages, 6 eligible passages at 4 unfamiliar operators. None named a replacement lift. | 95% precision at unchanged recall on unseen agencies is unproven. |
+| Can it transfer? | [Transfer check](numbered-validation.md) · Original 205 passages in 14 languages plus two Charlotte alerts. Across both, 8 eligible passages at 5 unfamiliar operators. None named a replacement lift. | 95% precision at unchanged recall on unseen agencies is unproven. |
 
 The [Boston revision sample](revision-check-plan.md) contains 276 versions of 130 alerts. Both releases found 167 of 170 passenger links. All positive descriptions overlapped prior material. Keep this sample separate from the language replay and the operator panel.
 

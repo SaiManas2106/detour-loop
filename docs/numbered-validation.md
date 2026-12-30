@@ -1,6 +1,12 @@
 # Can we claim 95% precision at unfamiliar operators?
 
-**No.** Four eligible operators supplied six outage passages. None named a replacement lift and neither reader proposed one. Both precision and recall are undefined on that sample. Omitting each operator in turn, or retaining only the first passage per operator and template, gives the same conclusion.
+**No.** Five eligible operators supplied eight outage passages. None named a replacement lift and neither reader proposed one. Both precision and recall are undefined on that sample. Omitting each operator in turn, or retaining only the first passage per operator and template, gives the same conclusion.
+
+## Can an interstate number look like a lift?
+
+The [Charlotte extension](shuttle-plan.md) adds two June 2025 elevator outages to the six eligible passages in the original panel. At [Sharon Road West](https://www.charlottenc.gov/CATS/News/Service-Alert-%E2%80%93-Sharon-Road-West-Elevators-Out-of-Service) one alternative station has I-485 in its name. Neither release identified the highway or the phone number as a lift. At [Tyvola](https://www.charlottenc.gov/CATS/News/Service-Alert-Tyvola-Station-Elevators-Out-of-Service) neither release returned a number either. The two alerts count as one shuttle template when station names are collapsed. That leaves seven eligible examples across the five operators.
+
+Both releases still highlighted a shuttle description on both passages. Those are two broad prompts with no specific replacement lift. A clean equipment-ID result can coexist with extra reading. The [first outputs](../data/relations/charlotte-readings.json) preserve the spans, separately from the numbered-ID score. The [references](../data/relations/charlotte-labels.json) and comparison plan were [committed before scoring](https://github.com/SaiManas2106/detour-loop/commit/b059710).
 
 The question is whether a bulletin editor can trust a highlighted replacement ID. A separate question is whether the tool identified the equipment out of service. The second question matters even when the first answer is correct.
 
@@ -40,12 +46,13 @@ The remaining two controls also produced no passenger IDs. In [Kyiv](scope-plan.
 |---|---:|---:|---:|---|
 | [c2c and HTM](frozen-operators.md), [Detroit](street-review.md) | 3 | 0 / 0 | 0 | Eligible. No positive example. |
 | [Metrovalencia](identity-audit.md#a-new-operator-in-spain) | 3 | 0 / 0 | 0 | Eligible. Four outages on one operator board. |
+| [Charlotte](shuttle-plan.md) | 2 | 0 / 0 | 0 | Eligible. Two shuttle alerts, one family. |
 | [Genoa](scope-plan.md) | 3 | 2 / 2 | 0 | One prior operator |
 | [Buenos Aires](scope-plan.md) | 13 | 0 / 0 | 0 | Structured station status |
 | [Salvador](cabin-trial.md) | 2 | 0 / 2 | 0 | One municipal event with two missed cabins |
 | [Boston](lamp-wording.md) | 151 | 124 / 124 | 0 | Familiar network |
 
-The table shows selected groups. The [full breakdown](reader-coverage.md) covers **205 passages in 14 languages**, including guides, indexes and development retests. No previously correct passenger link was lost anywhere in this replay. That does not establish recall on unseen operators. Labels were prepared with AI assistance. [Independent reading](operator-panel.md) and [volunteer timing](timed-review.md) have different purposes and neither supplies a transfer score.
+The table shows selected groups. The [original breakdown](reader-coverage.md) covers **205 passages in 14 languages**, including guides, indexes and development retests. The two Charlotte alerts bring the extended comparison to 207. The blind panel stays fixed at 205. No previously correct passenger link was lost anywhere in this replay. That does not establish recall on unseen operators. Labels were prepared with AI assistance. [Independent reading](operator-panel.md) and [volunteer timing](timed-review.md) have different purposes and neither supplies a transfer score.
 
 ## Reproduce the decision
 
@@ -61,5 +68,7 @@ The first command checks the [reader freeze](https://github.com/SaiManas2106/det
 With the original private source archive, add `--captures artifacts` to repeat inference, check station coverage against the snapshot, reconstruct all three section boundaries and compare the entire bulletin. The [18 labels and protocol](https://github.com/SaiManas2106/detour-loop/commit/a1a586d) were committed before prediction. The [Valencia plan](identity-plan.md) and its three references were committed separately before testing that operator. All 202 earlier candidate records were preserved. No tuning or translated inputs were used.
 
 The [scoring program](../tools/numbered_validation.py) counts exact passage and ID pairs. It requires positive denominators, at least 95% precision, no recall decline and no previously correct link lost. A gain at one station cannot cancel a loss at another. The [tests](../tests/test_numbered_validation.py) include that failure and the threshold boundary.
+
+Run `python -B tools/shuttle_review.py` for the two Charlotte controls and all operator omissions. Its optional `--captures artifacts` replay needs the original operator HTML snapshots named `tyvola-source58.html` and `sharon-source58.html` plus the historical archive, including the 276 Boston revisions. The public check uses source digests and stored predictions.
 
 For the next round, prioritize original passenger bulletins that explicitly pair a closed unit with a numbered alternative, from multiple unaffiliated operators. Screen these packets too before locking new labels. Report different events and recurring templates separately. The [sampling limits](relations.md#prospective-rule-for-the-next-field-test) apply even if a small sample passes.
