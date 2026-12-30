@@ -1,0 +1,46 @@
+import json
+import unittest
+from unittest.mock import patch
+
+from tools import replay, showcase
+
+
+class ShowcaseTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.replay = replay.page()
+
+    def test_build_uses_current_replay_and_is_self_contained_without_video(self):
+        with patch.object(replay, "page", return_value=self.replay):
+            page = showcase.build()
+        marker = '<script type="application/json" id="recording">'
+        def payload(html):
+            return html.split(marker, 1)[1].split('</script>', 1)[0]
+        self.assertEqual(payload(page), payload(self.replay))
+        self.assertIn("connect-src 'none'", page)
+        self.assertNotIn("data:video", page)
+        for k in ("brief", "fullDesk", "walkStage", "backBrief", "tryBusan", "shiftNorway"):
+            self.assertEqual(page.count('id="' + k + '"'), 1)
+        self.assertNotRegex(page, r'(?:src|href)="/|pcsk_|DL1-|private-reviews/')
+
+    def test_missing_current_exercise_is_rejected(self):
+        for old in ('id="shiftNorway"', 'id="tryBusan"', "connect-src 'none'"):
+            with self.subTest(old=old), self.assertRaises(ValueError):
+                showcase.validate(self.replay.replace(old, 'removed', 1))
+
+    def test_story_cannot_silently_disagree_with_saved_evidence(self):
+        start, marker, tail = self.replay.partition('<script type="application/json" id="recording">')
+        raw, end, rest = tail.partition('</script>')
+        for field in ('outcomes', 'ranking', 'snapshot', 'coverage'):
+            data = json.loads(raw)
+            study = data["research"]
+            if field == 'outcomes':
+                study["busan"]["pairs"][0]["outcomes"][1]["cycle"] = False
+            if field == 'ranking':
+                data["observations"]["maverick"][1]["additional_review"][0]["rank"] = 4
+            if field == 'snapshot':
+                data["observations"]["maverick"][1]["status"] = 'unknown'
+            if field == 'coverage':
+                study["depth"]["follow"]["summary"]["combined"]["complete"] = 26
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                showcase.validate(start + marker + json.dumps(data) + end + rest)

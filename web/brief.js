@@ -1,0 +1,176 @@
+'use strict';
+// A focused way into the same offline desk. Keep source records immutable.
+(()=>{
+  const host=$('#walkStage'), path=$('#walkRoute');
+  const snapshots=recording.observations.maverick;
+  const study=recording.research.busan, pair=study.pairs[0];
+  const proof=recording.research.impact, search=recording.research.depth.follow.summary;
+  const baseline='To exit, use elevator 401.', warning='Do not use elevator 401.';
+  const scenarios=[
+    ['Boston · 6 February 2026','Would you publish this detour?',
+      'Detour Loop checks transit bulletins for editors. At Maverick, each unavailable lift pointed passengers back to the other.',
+      'Test the Busan plans','Inspect the Boston timeline','reviewTab'],
+    ['Busan · Maintenance planning','Can you catch the loop before a closure?',
+      'Try closing both lifts in a real maintenance plan. The failures are simulated. Which instructions would you hold?',
+      'Change a sentence','Explore all '+study.pairs.length+' pairs','tryBusan'],
+    ['Browser check · Fictional notices','Same lift number. Different advice.',
+      'Two notices refer to each other. Turn the second direction into a warning or type your own wording. The reader runs here, on your device.',
+      'See the search evidence','Try the full notice editor','labTab'],
+    ['Fly Sprite · Pinecone connector','Which draft line needs a second look?',
+      'Two lines match by number or place. Add the recorded ranking to see which indirect reference the editor should check.',
+      'Open the full review desk','Compare 45 search questions','tryDepth']
+  ];
+  let step=0;
+  const picked=[1,0,0,0];
+  let wording=baseline;
+  const arrow=(reverse=false)=>'<svg '+(reverse?'class="walkBack"':'')+' viewBox="0 0 96 16" aria-hidden="true"><path d="M2 8H92M84 1L92 8L84 15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const lift=(id,down)=>'<div class="walkLift '+(down?'':'walkUnknown')+'"><b>'+esc(id)+'</b><small>'+(down?'Outage':'Unconfirmed')+'</small></div>';
+  function diagram(a,b,both){
+    return '<div class="walkScene" aria-hidden="true">'+lift(a,true)+'<div class="walkArrow">'+arrow()+
+      '<span>'+(both?'Loop':'Use instead')+'</span>'+(both?arrow(true):'')+'</div>'+lift(b,both)+'</div>';
+  }
+  const board=(label,kind,chart='')=>'<div class="walkBoard"><div class="walkBoardTop"><strong>'+esc(label)+'</strong><span>'+esc(kind)+'</span></div>'+chart+'</div>';
+  const controls=(label,options)=>'<div class="walkControls" role="group" aria-label="'+label+'">'+
+    options.map((v,i)=>'<button data-pick="'+i+'" aria-pressed="'+(picked[step]===i)+'">'+esc(v)+'</button>').join('')+'</div>';
+  const result=(note,title,body)=>'<div class="walkResult"><span class="walkFlag">'+esc(note)+'</span><strong>'+esc(title)+'</strong><p>'+esc(body)+'</p></div>';
+  const details=(title,body)=>'<details><summary>'+esc(title)+'</summary>'+body+'</details>';
+  function boston(){
+    const snap=snapshots[picked[0]], both=snap.status==='loop';
+    const a=snap.notices[0].lift,b=snap.links.find(r=>r.from===a).to;
+    const held=snap.drafts.filter(d=>d.action==='hold');
+    const quotes=uniqueEdges(snap.links.filter(e=>e.use==='exit')).map(e=>{
+      const n=snap.notices.find(item=>item.id===e.source);
+      return '<p><b>Alert '+esc(n.id)+' · Lift '+esc(n.lift)+'</b><br>'+excerpt(n,e)+'</p>';
+    }).join('');
+    return board('Maverick  /  Blue Line','Recorded Sprite review',diagram(a,b,both))+'<div class="walkBody">'+
+      controls('Boston time',snapshots.slice(0,2).map((s,i)=>time(s.at).slice(0,5)+(i?' · Second alert':' · First alert')))+
+      result('Boston time · '+time(snap.at),snap.title,both?
+        'Hold '+held.length+' lines, including the entrance named only by place. Ask for a separate accessible route.':
+        'Lift '+a+' points to '+b+'. There is no second alert yet. Verify the alternative before relying on it.')+
+      details('Read the original exit directions',quotes)+details('Which draft lines are on hold?',held.map(d=>'<p><b>Hold · '+esc(d.basis)+'</b><br>'+esc(d.text)+'</p>').join('')+
+        '<p>Illustrative bulletin text. Unrelated sentences stay in the draft.</p>')+'</div>';
+  }
+  function busan(){
+    const state=pair.outcomes[picked[1]], [a,b]=pair.units, ids=pair.directions[0].rows;
+    return board('Dadaepo Beach · Line '+pair.line,'Simulated failures',diagram(a,b,state.cycle))+'<div class="walkBody">'+
+      controls('Simulate outages',['Lift '+a+' only','Both lifts'])+
+      result('Plan rows '+ids.join(' and '),state.cycle?'Hold both directions':'Check lift '+b+' before reuse',
+        state.cycle?'Each backup is also out in this scenario. Request a third option before scheduling work together.':
+        'If lift '+a+' fails, the plan directs passengers to '+b+'. Its availability still needs confirmation.')+
+      details('Check the planning records','<p lang="ko">'+esc(pair.name)+'</p><p>Concourse to street · Row '+ids[0]+' directs '+a+' to '+b+'. Row '+ids[1]+' directs '+b+' to '+a+'.</p><p>Equipment '+pair.equipment.map(esc).join(' and ')+'</p>')+
+      '<p class="walkText">'+study.rows+' records · '+study.pairs.length+' reciprocal pairs across '+study.stations+' station names. The records describe plans.</p></div>';
+  }
+  function edit(){
+    return board('Practice bulletin','Local calculation')+'<div class="walkBody"><span class="walkMini">Lift 401 · Outage</span>'+
+      '<p>To exit, take elevator 402.</p><label for="walkInput">Lift 402 · Edit the second notice</label>'+
+      '<textarea rows="2" maxlength="400" id="walkInput" spellcheck="false">'+esc(wording)+'</textarea>'+
+      '<button class="walkLink" id="flipWording"></button><div id="walkCheck" role="status" aria-atomic="true"></div></div>';
+  }
+  function checkEdit(){
+    const rows=[['401','To exit, take elevator 402.'],['402',wording]].map(([lift,text],i)=>
+      ({id:'S'+(i+1),lift,text,modified:0,start:0,end:30,closed:null,header:''}));
+    const data=globalThis.DetourAudit.inspect(rows,10);
+    const loop=data.cycles.length>0;
+    const selected=data.links.filter(v=>v.from==='402').map(v=>v.to);
+    const reason=loop?'The second notice points back to 401. Hold both directions.':
+      'The first notice still sends passengers to unavailable lift 402. Keep it on hold. '+
+      (selected.length?'Verify the other referenced lifts independently.':'No return direction detected. Check the original wording.');
+    $('#walkCheck').innerHTML=result('Rechecked on this device',loop?'401 → 402 → 401':'No loop detected. One conflict remains.',reason);
+    $('#flipWording').textContent=wording===warning?'Restore the direction ↺':'Change to a warning →';
+  }
+  // Match equal-sized lists on the same saved questions. Show every disagreement.
+  function comparePairs(){
+    const sample=recording.research.depth.follow.cases.filter(q=>q.expected.length);
+    const complete=(q,field)=>q.expected.every(id=>q.choices[field].includes(id));
+    const groups=[[],[],[],[]];
+    for(const q of sample){
+      const k=(complete(q,'hybrid')?1:0)+(complete(q,'local')?2:0);
+      groups[k].push(q);
+    }
+    const examples=[...groups[1],...groups[2],...groups[0]].map(q=>{
+      const source=recording.research.wide.find(v=>v.split==='follow'&&v.id===q.id);
+      const points=q.expected.map(id=>{
+        const hybrid=q.choices.hybrid.includes(id),local=q.choices.local.includes(id);
+        const label=hybrid?(local?'Both':'Pinecone only'):(local?'Word search only':'Neither');
+        return '<li><b>'+label+'</b>'+esc(source.docs.find(doc=>doc.id===id).text)+'</li>';
+      }).join('');
+      return details(source.station[0].toUpperCase()+source.station.slice(1)+' · '+
+        (complete(q,'hybrid')?'Pinecone found both steps':complete(q,'local')?'Word search found both steps':'Each missed a different step'),
+        '<p>'+esc(source.query)+'</p><ul class="walkLines">'+points+'</ul>');
+    });
+    return '<p>Both methods return two lines. Of '+sample.length+' answerable questions, both covered '+groups[3].length+
+      ' completely. Pinecone alone covered '+groups[1].length+' more, word search alone '+groups[2].length+
+      ', and both fell short on '+groups[0].length+'.</p><p>Open any exception to see the required lines each method found.</p>'+examples.join('');
+  }
+  function evidence(){
+    const snap=snapshots[1],lead=snap.additional_review[0], log=proof.connector;
+    const queue=snap.drafts.filter(d=>d.action==='hold' || (picked[3] && d.id===lead.id))
+        .sort((a,b)=>a.retrieval.position-b.retrieval.position);
+    const lines=queue.map(d=>'<li><b'+(d.id===lead.id?' class="walkLead"':'')+'>'+
+      (d.id===lead.id?'Check meaning · rank '+lead.rank:'Hold · '+esc(d.basis))+'</b>'+esc(d.text)+'</li>').join('');
+    return board('Maverick · Example draft','Recorded ranks')+'<div class="walkBody">'+
+      controls('Initial review list',['Number + place','Add Pinecone ranks'])+
+      '<ul class="walkLines">'+lines+'</ul><p class="walkText">'+(picked[3]?
+        'The local review rule adds one question about the courtyard lift. The two holds are unchanged.':
+        'Two lines match directly. A descriptive reference is still outside this list.')+'</p>'+
+      details('What ran on the private Sprite?', '<p>The agent checked '+proof.observations+' historical observations. It queried Pinecone '+log.connected+' times through the Sprites connector, reused '+log.cached+' rankings and skipped '+log.idle+' searches.</p><p>This page replays saved results. The additional review rule uses those ranks locally. No credentials or live queries are needed.</p>')+
+      details('Where does Pinecone help?',comparePairs())+
+      details('How much reading is left?', '<p>Across five examples the shortlist showed '+proof.methods.revised.lines+' of '+proof.methods.all.lines+' draft lines and found all '+proof.expected+' marked relevant. A simple local rule tied it.</p><p>Across 45 further fictional questions, combining both lists showed '+search.combined.lines+' lines versus '+search.third.lines+' for always opening three. Pinecone alone tied the combined result at the same per-question lengths. Time savings and performance on unfamiliar operators remain unverified.</p>')+'</div>';
+  }
+  const content=[boston,busan,edit,evidence];
+  function updateCard(){
+    $('#walkCard').innerHTML=content[step]();
+    if(step===2)checkEdit();
+  }
+  function render(focus){
+    $('#walkAnnouncement').textContent='';
+    path.querySelectorAll('button').forEach((btn,i)=>{
+      if(i===step)btn.setAttribute('aria-current','step');else btn.removeAttribute('aria-current');
+    });
+    const [tag,title,summary,next,more]=scenarios[step];
+    host.innerHTML='<div><div class="walkTag">'+tag+'</div><h1 tabindex="-1" id="walkTitle">'+title+'</h1><p class="walkIntro">'+summary+'</p></div>'+
+      '<section class="walkPaper" id="walkCard" aria-label="Review example"></section>'+
+      '<div class="walkFoot"><button id="walkNext" class="walkPrimary">'+next+'<span aria-hidden="true">→</span></button><button id="walkExplore" class="walkLink">'+more+' ↗</button></div>';
+    updateCard();
+    if(focus){window.scrollTo(0,0);$('#walkTitle').focus({preventScroll:true})}
+  }
+  function deskView(target='reviewTab'){
+    $('#brief').hidden=true;
+    $('#fullDesk').hidden=$('#deskReturn').hidden=false;
+    const button=$('#'+target);
+    if(target==='reviewTab'){
+      button.click();
+      $('#cases').value='maverick';
+      $('#cases').dispatchEvent(new Event('change'));
+    }else button.click();
+    window.scrollTo(0,0);
+    if(!document.querySelector('dialog[open]'))button.focus({preventScroll:true});
+  }
+  path.onclick=event=>{
+    const btn=event.target.closest('button');
+    if(btn){step=Number(btn.dataset.stage);render(true)}
+  };
+  host.onclick=event=>{
+    const btn=event.target.closest('button');
+    if(!btn)return;
+    if(btn.dataset.pick!==undefined){
+      picked[step]=Number(btn.dataset.pick);
+      updateCard();
+      host.querySelector('[data-pick="'+picked[step]+'"]').focus({preventScroll:true});
+      $('#walkAnnouncement').textContent=($('#walkCard .walkResult')||$('#walkCard .walkText')).innerText;
+    }else if(btn.id==='flipWording'){
+      wording=wording===warning?baseline:warning;
+      $('#walkInput').value=wording;checkEdit();
+    }else if(btn.id==='walkExplore')deskView(scenarios[step][5]);
+    else if(btn.id==='walkNext'){
+      if(step===3)deskView();else {step++;render(true)}
+    }
+  };
+  host.oninput=event=>{if(event.target.id==='walkInput'){wording=event.target.value;checkEdit()}};
+  $('#openDesk').onclick=()=>deskView();
+  $('#backBrief').onclick=()=>{
+    stop();$('#fullDesk').hidden=$('#deskReturn').hidden=true;
+    $('#brief').hidden=false;render(true);
+  };
+  render(false);
+})();

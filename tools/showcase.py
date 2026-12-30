@@ -1,5 +1,7 @@
-"""Bundle the approved-for-preview movie with the read-only replay. Does not publish."""
+"""Build or check the guided offline demo. No deployment, network calls or video rendering."""
+import argparse
 import base64
+import json
 from html import escape
 from pathlib import Path
 import re
@@ -22,7 +24,7 @@ def alternative():
     return "".join(blocks)
 
 
-def build(movie):
+def add_movie(html, movie):
     if movie[4:8] != b"ftyp" or b"moov" not in movie or b"mdat" not in movie:
         raise ValueError("Render the local walkthrough before packaging.")
     data = base64.b64encode(movie).decode("ascii")
@@ -38,7 +40,7 @@ def build(movie):
     #transcript summary{color:#065ba7;font-weight:650}
     @media(max-width:500px){#guide{padding:14px}#guide h2{font-size:23px}}
     </style>"""
-    html = replay.page().replace("img-src data:;", "img-src data:; media-src data:;")
+    html = html.replace("img-src data:;", "img-src data:; media-src data:;")
     if html.count('id="guideHead"') != 1 or 'id="recording"' not in html:
         raise ValueError("Expected the recorded desk and guide.")
     html = html.replace("</head>", style + "</head>")
@@ -55,8 +57,77 @@ def build(movie):
     return html.replace("</body>", script + "</body>")
 
 
-if __name__ == "__main__":
+def validate(html):
+    """Fail closed if a cited observation, demo or comparison changes."""
+    marker = '<script type="application/json" id="recording">'
+    if html.count(marker) != 1 or "connect-src 'none'" not in html:
+        raise ValueError("Check replay isolation and observations")
+    data = json.loads(html.split(marker)[1].split("</script>")[0])
+    study = data["research"]
+    early, conflict = data["observations"]["maverick"][:2]
+    pair = study["busan"]["pairs"][0]
+    scores = study["depth"]["follow"]["summary"]
+    leads = conflict["additional_review"]
+    checks = [
+        early["status"] == "limited" and len(early["notices"]) == 1,
+        conflict["status"] == "loop" and conflict["at"] == 1770372300,
+        {(r["from"], r["to"]) for r in conflict["links"] if r["use"] == "exit"}
+        == {("965", "966"), ("966", "965")},
+        sorted(d["basis"] for d in conflict["drafts"] if d["action"] == "hold") == ["number", "place"],
+        len(leads) == 1 and leads[0]["id"] == "m05" and leads[0]["rank"] == 3,
+        any(d["id"] == "m05" and d["retrieval"]["position"] == 3 and d["action"] == "unchanged"
+            for d in conflict["drafts"]),
+        pair["station"] == "95" and pair["directions"][0]["rows"] == [1, 3],
+        [r["cycle"] for r in pair["outcomes"]] == [False, True, False],
+        scores["combined"]["complete"] == scores["matched"]["complete"] == scores["third"]["complete"] == 27,
+        scores["matched"]["lines"] == scores["combined"]["lines"],
+        scores["all"]["absent"] == 18,
+        all(html.count('id="' + k + '"') == 1 for k in (
+            "tryBusan", "tryShift", "tryArrival", "tryDepth", "shiftNorway", "labTab", "workspace")),
+    ]
+    if not all(checks):
+        raise ValueError("The guided review is inconsistent with the current replay")
+
+
+def build(movie=None):
+    """Make a self-contained, read-only guided review from the current source."""
+    html = replay.page()
+    validate(html)
+    folder = ROOT / "web"
+    brief = (folder / "brief.html").read_text(encoding="utf-8")
+    mark = html.split('<link rel="icon" href="', 1)[1].split('"', 1)[0]
+    brief = brief.replace('src="/mark.svg"', f'src="{mark}"')
+    css = (folder / "brief.css").read_text(encoding="utf-8")
+    script = (folder / "brief.js").read_text(encoding="utf-8")
+    html = html.replace("</head>", "<style>" + css + "</style></head>", 1)
+    html = html.replace("<body>", "<body>" + brief + '<div id="fullDesk" hidden>', 1)
+    html = html.replace('<script type="application/json" id="recording">',
+                        '</div><script type="application/json" id="recording">', 1)
+    html = html.replace("</body>", "<script>" + script + "</script></body>", 1)
+    if movie is not None:
+        html = add_movie(html, movie)
+    if ('src="/' in html or 'href="/' in html or 'id="fullDesk"' not in html
+            or 'id="walkStage"' not in html or 'id="walkAnnouncement"' not in html):
+        raise ValueError("Check the guided desk or external dependencies")
+    return html
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--with-film", action="store_true", help="Embed the existing optional local film")
+    parser.add_argument("--check", action="store_true", help="Verify an existing file without overwriting it")
+    args = parser.parse_args()
     out = ROOT / "artifacts"
-    page = build((out / "Detour-Loop.mp4").read_bytes())
-    (out / "Detour-Loop-showcase.html").write_text(page, encoding="utf-8", newline="\n")
-    print("Local preview only. Open artifacts/Detour-Loop-showcase.html and choose 76s tour.")
+    page = build((out / "Detour-Loop.mp4").read_bytes() if args.with_film else None)
+    path = out / ("Detour-Loop-with-film.html" if args.with_film else "Detour-Loop-showcase.html")
+    if args.check:
+        if not path.is_file() or path.read_bytes() != page.encode("utf-8"):
+            raise SystemExit("Missing or stale showcase. Rebuild before sharing.")
+    else:
+        out.mkdir(exist_ok=True)
+        path.write_text(page, encoding="utf-8", newline="\n")
+    print("Verified current guided review, recorded Sprite observations and offline exercises.", path.name)
+
+
+if __name__ == "__main__":
+    main()

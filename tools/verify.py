@@ -232,6 +232,8 @@ def main():
         ("hourly workload", [*PYTHON, "tools/workload.py"]),
         ("draft workload", [*PYTHON, "tools/impact.py"]),
         ("replay", [*PYTHON, "tools/replay.py"]),
+        ("guided showcase", [*PYTHON, "tools/showcase.py"]),
+        ("showcase freshness", [*PYTHON, "tools/showcase.py", "--check"]),
         ("confirm", [*PYTHON, "tools/confirm.py"]),
     ]
     node = shutil.which("node")

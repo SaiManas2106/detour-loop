@@ -1,0 +1,99 @@
+#brief {min-height:100vh;background:#f6f7f4;color:var(--ink);font-size:16px}
+#brief .walkWidth {max-width:1120px;width:90%;margin:auto}
+#brief .walkTop .walkWidth,#brief .walkNote {display:flex;align-items:center;justify-content:space-between;gap:14px}
+#brief .walkTop .walkWidth {min-height:74px}
+#brief .brand {display:flex;gap:10px;font-size:23px}
+#brief button,#deskReturn button {min-height:44px}
+#brief button:hover,#deskReturn button:hover {text-decoration:underline;text-underline-offset:4px}
+#brief #openDesk,#brief .walkLink {color:var(--blue);font-size:15px}
+#brief #openDesk span {margin-left:5px}
+#brief #walkMain {padding:0 0 24px}
+#walkRoute {display:flex;align-items:center;gap:clamp(20px,4vw,70px);border-bottom:1px solid #d5dddd;margin-bottom:clamp(26px,6vh,70px)}
+#walkRoute button {display:flex;gap:9px;align-items:center;padding:19px 0 17px;border-bottom:3px solid transparent;color:#4f626f;font-size:15px}
+#walkRoute button span {display:grid;place-items:center;width:25px;height:25px;border:1px solid #adbcc5;border-radius:50%;font:600 13px var(--mono)}
+#walkRoute button[aria-current] {color:var(--blue);border-color:currentColor}
+#walkRoute [aria-current] span {color:white;background:var(--blue);border-color:var(--blue)}
+#walkAnnouncement {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#walkStage {display:grid;grid-template-columns:0.93fr 1.07fr;column-gap:clamp(34px,6vw,86px);row-gap:28px;align-items:end}
+#walkStage>* {min-width:0}
+#brief .walkTag,#brief .walkFlag {text-transform:uppercase;letter-spacing:.1em;font-size:12px;font-weight:720;color:#11615f}
+#brief h1 {font-size:clamp(36px,4.2vw,56px);line-height:1.04;letter-spacing:-.05em;margin:15px 0 18px;font-weight:735;text-wrap:balance}
+#brief h1:focus {outline:0}
+#brief .walkIntro {color:#364e60;font-size:clamp(17px,1.45vw,19px);line-height:1.5;margin:0}
+#brief .walkFoot {display:flex;align-items:start;gap:7px;flex-direction:column;grid-column:1;grid-row:2;align-self:start}
+#brief .walkPrimary {display:flex;align-items:center;justify-content:space-between;text-align:left;gap:28px;background:#075a9c;color:white;border-radius:9px;padding:12px 19px;font-size:16px;font-weight:650;min-height:50px}
+#brief .walkPrimary:hover {background:#064d87}
+#brief .walkPrimary span {font-size:21px;line-height:1}
+#brief .walkPaper {grid-column:2;grid-row:1/3;align-self:start;border-radius:18px;border:1px solid #d3dddf;background:white;overflow:hidden;box-shadow:0 10px 24px #172b3b0a}
+#brief .walkBoard {background:#102b40;padding:21px 26px;color:#fff}
+#brief .walkBoardTop {display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
+#brief .walkBoardTop strong {font-weight:690}
+#brief .walkBoardTop span {color:#c3d6e0;font-size:13px}
+#brief .walkScene {display:grid;grid-template-columns:1fr minmax(84px,1fr) 1fr;align-items:center;gap:9px;padding:23px 0 6px}
+#brief .walkLift {display:grid;justify-items:center;gap:4px}
+#brief .walkLift b {color:#ffcbab;font:650 clamp(32px,3vw,40px) var(--mono);letter-spacing:-.05em}
+#brief .walkLift small {color:#ffcbab;font-size:13px;font-weight:600}
+#brief .walkUnknown b,#brief .walkUnknown small {color:#cae3ef}
+#brief .walkArrow {display:grid;gap:5px;text-align:center;color:#ddedfa;font-size:13px}
+#brief .walkArrow svg {width:100%;height:17px}
+#brief .walkBack {transform:rotate(180deg)}
+#brief .walkBody {padding:21px 26px 23px}
+#brief .walkControls {display:flex;border:1px solid #b9c9d2;padding:3px;border-radius:10px;gap:3px}
+#brief .walkControls button {flex:1;font-size:14px;min-height:42px;border-radius:7px;color:var(--blue);padding:4px 6px}
+#brief .walkControls [aria-pressed=true] {background:#e1effa;color:#063e70;box-shadow:inset 0 0 0 1px #b3cfe8}
+#brief .walkFlag {display:block;margin:18px 0 3px;color:#90401e}
+#brief .walkResult strong {font-size:20px;letter-spacing:-.025em;font-weight:720;line-height:1.25}
+#brief .walkResult p,#brief .walkBody details,#brief .walkBody .walkText {font-size:15px;line-height:1.5;color:#3c5365;margin:.35rem 0 0}
+#brief .walkBody details {border:0;border-radius:0;border-top:1px solid var(--line);margin-top:10px;padding:0}
+#brief .walkBody details+details {margin-top:0}
+#brief .walkBody details details {padding-left:12px;border-left:3px solid #d5e7ee}
+#brief .walkBody summary::after {content:'+';font-size:20px;line-height:1;margin-left:auto}
+#brief .walkBody details[open]>summary::after {content:'−'}
+#brief .walkBody summary {font-weight:650;color:var(--blue);display:flex;align-items:center;gap:8px;padding:9px 0;min-height:44px}
+#brief .walkBody details p {margin:9px 0;overflow-wrap:anywhere}
+#brief .walkBody textarea {display:block;font:inherit;width:100%;padding:10px 12px;border:1px solid #8494a2;border-radius:7px;resize:vertical;margin:5px 0 10px}
+#brief .walkBody label {display:block;font-weight:650;font-size:15px;margin-top:12px}
+#brief .walkMini {font:600 13px var(--mono);color:#516675}
+#brief .walkLines {list-style:none;padding:0;margin:13px 0}
+#brief .walkLines li {font-size:15px;padding:8px 0;border-bottom:1px solid var(--line)}
+#brief .walkLines b {display:block;color:#88411e;font:600 13px var(--mono);margin-bottom:3px}
+#brief .walkLines li:last-child {border-bottom:0}
+#brief .walkLines .walkLead {color:var(--blue)}
+#brief .walkNote {margin-top:clamp(36px,7vh,84px);padding-top:18px;border-top:1px solid #d5dddd;color:#536877;font-size:13px;flex-wrap:wrap}
+#deskReturn {text-align:center;background:var(--nav);color:white;font-size:15px}
+@media(max-width:850px) {
+  #brief .walkWidth {width:min(92%,590px)}
+  #walkRoute {justify-content:space-between;gap:5px;margin-bottom:18px}
+  #walkStage {grid-template-columns:1fr;gap:16px}
+  #brief .walkPaper,#brief .walkFoot {grid-column:1;grid-row:auto;margin:0}
+  #brief .walkPrimary {width:100%}
+  #brief .walkFoot {align-items:center}
+  #brief .walkNote {margin-top:20px}
+}
+@media(max-width:540px) {
+  #brief .walkTop .walkWidth {min-height:60px}
+  #brief .brand {gap:6px;font-size:18px}
+  #brief .brand img {width:28px;height:28px}
+  #brief #openDesk {font-size:13px}
+  #walkRoute button {font-size:13px;flex-direction:column;gap:4px;padding:8px 1px}
+  #walkRoute button span {width:21px;height:21px;font-size:11px}
+  #brief h1 {font-size:clamp(30px,8.4vw,38px);margin:9px 0 10px}
+  #brief .walkIntro {font-size:16px}
+  #brief .walkTag {font-size:11px}
+  #brief .walkBody,#brief .walkBoard {padding:15px}
+  #brief .walkBoardTop {gap:3px 8px}
+  #brief .walkScene {padding:13px 0 0;gap:4px;grid-template-columns:1fr 72px 1fr}
+  #brief .walkLift small,#brief .walkArrow {font-size:12px}
+  #brief .walkFlag {margin-top:13px}
+  #brief .walkNote {gap:7px}
+  #brief #openDesk span {display:none}
+}
+@media(max-width:359px) {
+  #brief .brand img {display:none}
+  #brief .walkWidth {width:93%}
+  #brief .walkLift b {font-size:26px}
+  #brief .walkControls button {font-size:13px}
+}
+@media(forced-colors:active) {
+  #brief [aria-pressed=true], #brief [aria-current=step] {outline:2px solid Highlight;outline-offset:-3px}
+}
