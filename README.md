@@ -39,7 +39,9 @@ In [20 observations](data/sprite-trace.json) the agent searched 11 times, reused
 
 ## Reproduce the work
 
-- With Python 3.11+, run `python -B tools/showcase.py` at the root. Open `artifacts/Detour-Loop-showcase.html` offline.
+- With Python 3.11+, run `python -B tools/entry_check.py` from the repository root to verify the judge guide offline. A clean checkout needs no credentials.
+- Build the tour with `python -B tools/showcase.py`. Open `artifacts/Detour-Loop-showcase.html` offline.
+- [Check a draft line by line](docs/staged-review.md) with `python -B tools/staged_review.py`. Open `artifacts/Evidence-desk.html`. Try the two lifts at Forge, then the missing fare. Private text stays in the tab unless you download a note.
 - Run `python app.py` for the [private desk](http://127.0.0.1:8765/). Keep write access private.
 - Check offline with `python -B tools/verify.py`. Recount results with `python -B tools/reach.py`. Check demo freshness with `python -B tools/showcase.py --check`.
 - [Connector configuration](docs/connector.md) · [Implementation](RESEARCH.md#implementation) · [Development history](docs/progress.md) · [Independent review protocol](docs/field-panel.md)

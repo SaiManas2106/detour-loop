@@ -1,0 +1,72 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--ink:#11293c;--muted:#415b6c;--teal:#08665c;--line:#c5d3d8;--warm:#a13b17;--sea:#e3f2eb}
+body{margin:0;color:var(--ink);background:#f5f6f4;font:16px/1.48 "Segoe UI",system-ui,sans-serif}
+.wrap{width:min(1100px,92%);margin:auto}
+header{background:var(--ink);color:white}
+header .bar{min-height:64px}
+.bar,.brand,.buttons{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.bar{justify-content:space-between}
+.brand{font-weight:700;font-size:21px;letter-spacing:-.7px}
+a{color:inherit}
+h1,h2,h3{line-height:1.16;letter-spacing:-.034em;margin:.4rem 0}
+h1{font-size:clamp(29px,4vw,40px)}
+h2{font-size:clamp(23px,3vw,31px);max-width:46ch}
+h3{font-size:21px}
+p{margin:.5rem 0}
+p,h2,.sentence,#references{overflow-wrap:anywhere;white-space:pre-wrap}
+.intro{margin:24px 0 16px}
+.strip{display:grid;grid-template-columns:1.5fr 1fr auto;align-items:end;gap:12px}
+label{display:block;font-size:14px;font-weight:650}
+button,select,input,textarea{font:inherit;color:inherit;background:white}
+button,input:not([type=checkbox]),select,textarea{border:1px solid #90a6b0;border-radius:8px;min-height:44px;padding:8px 13px}
+input:not([type=checkbox]),textarea,select{display:block;font-size:16px;font-weight:400;width:100%;margin-top:5px}
+select{padding-left:9px}
+textarea{resize:vertical}
+button,summary{font-size:15px;font-weight:650;cursor:pointer}
+button:hover:enabled,summary:hover{text-decoration:underline;text-underline-offset:3px}
+button:disabled{opacity:.55;cursor:default}
+.solid{background:var(--ink);border-color:var(--ink);color:white}
+:focus-visible{outline:3px solid #007597;outline-offset:3px}
+header a:focus-visible{outline-color:white}
+.prompt{margin:24px 0 18px;border-left:4px solid #df582d;padding:2px 0 2px 20px}
+.kicker,#counter,.tag{font-weight:750;color:var(--teal);font-size:13px;font-variant-numeric:tabular-nums}
+.kicker{letter-spacing:1px;text-transform:uppercase}
+.help,.hint,.foot,#selection,#custom p,details p{color:var(--muted)}
+.help,.foot{font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(270px,1fr);align-items:start;gap:22px}
+.grid>section,#custom,aside,details{background:white;border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}
+#custom label,#expand,#custom .buttons{margin-top:12px}
+#custom #invalid,.warn{color:var(--warm)}
+#lines,.strip label{min-width:0}
+.sentence{cursor:pointer;display:grid;grid-template-columns:24px 50px 1fr;align-items:start;gap:5px;padding:14px 12px;border-radius:9px;border:1px solid var(--line);margin-top:10px;font-weight:400;font-size:16px}
+.sentence:hover{border-color:var(--teal)}
+.sentence:has(:checked){background:var(--sea);border-color:var(--teal)}
+input[type=checkbox]{width:19px;height:19px;margin:2px 0;accent-color:var(--teal)}
+.tag{margin-top:2px}
+#decision{display:grid;gap:9px;margin:15px 0}
+#verdict{font-weight:700;font-size:18px}
+.good{color:var(--teal)}
+#receipt{border-top:1px solid var(--line);padding-top:8px}
+#references p{font-size:15px;border-left:3px solid var(--teal);padding-left:10px}
+#impact{margin:22px 0 0}
+#impact summary{font-size:17px}
+table{width:100%;font-size:15px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-weight:bold;margin:16px 0 6px}
+td,th{text-align:right;border-top:1px solid var(--line);padding:8px 5px}
+th:first-child{text-align:left}
+.foot{margin:14px 0 32px}
+@media(max-width:820px){
+  .strip{grid-template-columns:1fr 1fr}.strip label:first-child{grid-column:1/-1}
+  .grid{grid-template-columns:1fr;gap:12px}
+}
+@media(max-width:520px){
+  .strip{grid-template-columns:1fr}.intro{margin-top:16px}
+  .grid>section,#custom,aside,details{padding:14px}
+  .sentence{grid-template-columns:24px 1fr;padding:12px}
+  .sentence span:last-child{grid-column:2}
+  .buttons{gap:8px}.buttons button{padding:8px 10px}
+  table{font-size:13px}th,td{padding:7px 3px}
+  .brand{font-size:18px}header a{font-size:14px}
+}
+@media(forced-colors:active){.sentence:has(:checked){outline:2px solid Highlight}}

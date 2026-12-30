@@ -1,6 +1,7 @@
 """Reconstruct the recorded private run without network access or credentials."""
 import base64
 import json
+import re
 from pathlib import Path
 import sys
 
@@ -116,7 +117,12 @@ def page():
     scripts='<script>globalThis.DetourRules='+json.dumps(desk.read('language.json')).replace('<',r'\u003c')+';</script>'
     for name in ('inspect.js','desk.js','draft_trial.js','lab.js','impact.js','depth.js','busan.js','shift.js'):
         html=html.replace(f'<script defer src="/{name}"></script>','')
-        scripts+='<script>'+(folder/name).read_text(encoding='utf-8')+'</script>'
+        body=(folder/name).read_text(encoding='utf-8')
+        # The recorded desk has no editable draft or watchlist write access.
+        if name=='desk.js':
+            body=re.sub(r'^/\*editable-begin\*/\n.*?^/\*editable-end\*/\n', '', body, flags=re.M|re.S)
+            check('/*editable-' not in body and 'invalidateDraft' not in body, 'Unpaired editable block')
+        scripts+='<script>'+body+'</script>'
     html=html.replace('</body>',f'<script type="application/json" id="recording">{raw}</script>{scripts}</body>')
     return html
 

@@ -141,6 +141,8 @@ def main():
         ("location edits", [*PYTHON, "tools/where_lift.py"]),
         ("authority controls", [*PYTHON, "tools/authority_check.py"]),
         ("third line comparison", [*PYTHON, "tools/second_look.py"]),
+        ("staged draft review", [*PYTHON, "tools/staged_review.py"]),
+        ("staged review freshness", [*PYTHON, "tools/staged_review.py", "--check"]),
         ("timed review study", [*PYTHON, "tools/timed_review.py"]),
         ("balanced evidence check", [*PYTHON, "tools/evidence_trial.py"]),
         ("station search", [*PYTHON, "tools/wide_eval.py"]),
@@ -285,7 +287,8 @@ def main():
         try:
             result = subprocess.run(command, cwd=ROOT, env=env, stdin=subprocess.DEVNULL,
                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                                    encoding="utf-8", errors="replace", timeout=180)
+                                    # Discovery runs the entire Python suite in one process.
+                                    encoding="utf-8", errors="replace", timeout=900 if task == "tests" else 180)
             if result.returncode:
                 tail = "\n".join(result.stdout.strip().splitlines()[-12:])
                 raise ValueError(f"exit {result.returncode}\n{tail[:1600]}")

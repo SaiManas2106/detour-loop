@@ -240,6 +240,9 @@ async function load(index,decision=null){
   current=state;render(current);
   $('#workspace').setAttribute('aria-busy','false');
   $('#check').disabled=$('#save').disabled=false;
+/*editable-begin*/
+  if(custom && (!request.custom || request.custom!==$('#draftInput').value)) invalidateDraft();
+/*editable-end*/
  }catch{if(ticket===serial)error()}
 }
 function editing(on){
@@ -252,6 +255,19 @@ function editing(on){
 $('#cases').onchange=e=>{stop();editing(false);station=e.target.value;load(1)};
 $('#edit').onclick=()=>{stop();if(current){editing(!custom);load(step)}};
 $('#scratch').onsubmit=e=>{e.preventDefault();stop();load(step)};
+/*editable-begin*/
+function invalidateDraft(){
+ if(!custom)return;
+ stop();
+ $('#save').disabled=true;
+ $('#drafts').replaceChildren();
+ $('#attention').textContent='Check required';
+ $('#showOther').hidden=true;
+ $('#explain').textContent='Check the current text before exporting a review.';
+ $('#ack').textContent='This draft has no current review.';
+}
+$('#draftInput').addEventListener('input',invalidateDraft);
+/*editable-end*/
 $('#times').onclick=async e=>{
  const i=e.target.closest("[data-index]")?.dataset.index;
  if(i!==undefined){stop();await load(+i);$('#times [aria-pressed=true]')?.focus({preventScroll:true})}
@@ -270,9 +286,18 @@ $('#play').onclick=async()=>{
 };
 $('#check').onclick=()=>{stop();load(step,{version:current.version,checked:!current.checked})};
 $('#save').onclick=()=>{
+/*editable-begin*/
+ if($('#save').disabled||!current)return;
+/*editable-end*/
  stop();const s=current;
  const report={title:'Detour Loop · historical editorial review only',source:'Data provided by MassDOT through MBTA LAMP',archive:'https://performancedata.mbta.com/',asOfUTC:new Date(s.at*1000).toISOString(),
   limitation:'No route or service guarantee. Sample drafts are illustrative. No endorsement.',...s};
+/*editable-begin*/
+ if(custom){
+   report.checked=false;
+   report.reviewScope='Custom text. No saved decision was applied. Only the custom field describes this copy.';
+ }
+/*editable-end*/
  downloadJSON('detour-'+s.station+'-'+s.at+'.json',report);
 };
 function downloadJSON(name,report){

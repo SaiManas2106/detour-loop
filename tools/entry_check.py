@@ -11,7 +11,7 @@ from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tools import change_audit, change_demo, shuttle_review
+from tools import change_audit, change_demo, shuttle_review, staged_review
 
 SITE = "https://saimanas2106.github.io/detour-loop/"
 REPO = "https://github.com/SaiManas2106/detour-loop"
@@ -44,6 +44,20 @@ def block(html, key):
 def evidence(html, trace, panel):
     data = block(html, "recording")
     study = data["research"]
+    # Derive the workload from the actual public recording, independently of
+    # the desk's case builder. Leave the 32 development questions out.
+    cases = [row for row in study["wide"] if row["split"] in staged_review.SIZES]
+    require(Counter(row["split"] for row in cases) == staged_review.SIZES and
+            len({row["id"] for row in cases}) == len(cases), "Wrong search exercise coverage")
+    costs = {policy: Counter() for policy in ("pairs", "rest")}
+    for row in cases:
+        order = [doc["id"] for doc in row["docs"]]
+        require(len(order) == 12 and set(row["expected"]) <= set(order) and
+                all(doc["station"] == row["station"] for doc in row["docs"]), "Wrong evidence pool")
+        for policy, cost in costs.items():
+            cost.update(staged_review.simulate(order, row["expected"], policy))
+    require(costs["pairs"]["incomplete"] == costs["rest"]["incomplete"] == 0,
+            "The simulated reader missed an available fact")
     boston = data["observations"]["maverick"]
     require([x["status"] for x in boston] == ["limited", "loop", "unknown", "updated"], "Boston order")
     require({(x["from"], x["to"]) for x in boston[1]["links"] if x["use"] == "exit"}
@@ -70,7 +84,9 @@ def evidence(html, trace, panel):
     change = change_audit.update.roles(rows)["passenger"]
     require(not any(x["expected"] for x, _ in rows if "body" not in x["flags"]), "Check wording overlap")
     languages = {meta["lang"] for meta in change_audit.nv.panel.catalog().values()}
-    return dict(panel_languages=len(languages), observations=len(trace), searches=counts["connected"], reuses=counts["cached"],
+    return dict(pairs=costs["pairs"]["lines"], rest=costs["rest"]["lines"],
+                pair_clicks=costs["pairs"]["expansions"], rest_clicks=costs["rest"]["expansions"],
+                panel_languages=len(languages), observations=len(trace), searches=counts["connected"], reuses=counts["cached"],
                 skips=counts["idle"], hits=hits, drafts=len(study["impact"]["cases"]),
                 first=first["lines"], full=measures["all"]["lines"], extra=first["strict"]["fp"],
                 languages=len({f["lang"] for f in fields}), rounds=len({f["key"].split("/")[0] for f in fields}),
@@ -104,6 +120,7 @@ def guide(f):
 | Did the connector run? | [Trace](../data/sprite-trace.json) · {f['observations']} observations, {f['searches']} searches, {f['reuses']} reuses, {f['skips']} skips. The private rerun matched {f['hits']} ranks and scores. | The public demo replays these results locally. |
 | Does the demo cover other languages? | [Language replay]({SITE}demo/#languages) · {f['passages']} passages in {f['languages']} languages over {f['rounds']} rounds. Agreement on three labels went from {f['earlier']} to {f['later']}. | Retrospective comparison with AI-assisted labels. |
 | Did processing get faster? | [Six pairs]({SITE}demo/#performance) · median {f['full_time']} to {f['cached_time']} seconds on one laptop. All {f['hourly']} hourly checks matched. | Engine runtime only. Staff time saved is unmeasured. |
+| Should an editor open more lines in pairs? | [Simulation](staged-review.md) · On {f['exercises']} fictional questions, opening pairs exposed {f['pairs']} lines in {f['pair_clicks']} expansions. Opening the rest at the first gap exposed {f['rest']} lines in {f['rest_clicks']} expansions. | Both assume perfect gap recognition. Fewer lines required more actions. |
 | Which previous directions disappeared? | [Revision check](revision-check.md) · {f['identified']} of {f['removed']} removed recommendations identified across comparable pairs. {f['resets']} identity changes reviewed separately. | [Try the separate exercise]({SITE}changes/). Historical IDs prompt review and never establish current status. |
 | Can it transfer? | [Transfer check](numbered-validation.md) · Original {f['panel']} passages in {f['panel_languages']} languages plus two Charlotte alerts. Across both, {f['eligible']} eligible passages at {f['operators']} unfamiliar operators. None named a replacement lift. | 95% precision at unchanged recall on unseen agencies is unproven. |
 
@@ -158,7 +175,13 @@ def main():
     parser.add_argument("--draft", action="store_true", help="also check the optional local entry draft")
     args = parser.parse_args()
     assets = ROOT / "artifacts"
-    demo = (assets / "Detour-Loop-showcase.html").read_bytes()
+    demo_path = assets / "Detour-Loop-showcase.html"
+    if demo_path.exists():
+        demo = demo_path.read_bytes()
+    else:
+        # A fresh source download has no local exports. Rebuild without writing any files.
+        from tools import showcase
+        demo = showcase.build().encode("utf-8")
     require(hashlib.sha256(demo).hexdigest() == DEPLOYED["demo/"], "Demo differs from the verified release")
     if "changes/" in DEPLOYED:
         require(hashlib.sha256(change_demo.page(change_demo.build())).hexdigest() == DEPLOYED["changes/"],
@@ -166,6 +189,11 @@ def main():
     require(change_audit.nv.reader_digest() == change_audit.nv.READER, "Reader changed")
     facts = evidence(demo.decode(), json.loads((ROOT / "data/sprite-trace.json").read_bytes()), change_audit.nv.entries())
     require(GUIDE.read_text(encoding="utf-8") == guide(facts), "Regenerate and inspect the evidence sheet")
+    print(f"Recorded Sprite | {facts['observations']} observations | {facts['searches']} searches | {facts['hits']} ranks")
+    print(f"Simulation | {facts['exercises']} questions | {facts['pairs']} vs {facts['rest']} lines | "
+          f"{facts['pair_clicks']} vs {facts['rest_clicks']} expansions")
+    print(f"Frozen reader | {facts['eligible']} eligible passages | {facts['operators']} new operators | "
+          "no numbered alternatives for the 95% test")
     verify_copy(facts, *((ROOT / p).read_text(encoding="utf-8") for p in
                          ("README.md", "docs/operator-panel.md", "docs/volunteer.md")))
     for file in ("docs/competition-review.md", "docs/verification.md", "docs/revision-check.md", "RESEARCH.md"):

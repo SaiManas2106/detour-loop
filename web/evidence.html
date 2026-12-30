@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--policy-->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detour Loop · Check draft evidence</title>
+<link rel="stylesheet" href="/evidence.css">
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><img src="/mark.svg" width="32" height="32" alt="">Detour Loop</div>
+  <a href="/">← Private desk</a>
+</div></header>
+<main class="wrap">
+  <div class="bar intro"><h1>Check draft evidence</h1>
+    <button id="mode" aria-controls="custom">Use my draft</button>
+  </div>
+  <div id="examples" class="strip">
+    <label>Practice question<select id="case"></select></label>
+    <label>Reading order<select id="order">
+      <option value="pine">Pinecone · Recorded</option>
+      <option value="word">Local word search</option>
+      <option value="source">Draft order</option>
+    </select></label>
+    <button id="next">Next question →</button>
+  </div>
+  <section id="custom" hidden>
+    <h2 tabindex="-1" id="customTitle">What does your draft support?</h2>
+    <p>Text stays in this tab. The local word search ranks lines. No account, upload or automatic saving. Use public text and leave out personal details.</p>
+    <form id="form" autocomplete="off">
+      <label>Station or draft name<input id="station" required maxlength="100" spellcheck="false"></label>
+      <label>Question<input id="ask" required maxlength="400" spellcheck="false"></label>
+      <label>Draft · One instruction per line<textarea id="copy" rows="5" required maxlength="12000" spellcheck="false"></textarea></label>
+      <div class="buttons"><button class="solid">Review draft</button><button type="reset">Clear draft</button></div>
+      <p role="alert" id="invalid"></p>
+    </form>
+  </section>
+  <article id="work" hidden>
+    <div class="prompt">
+      <p id="place" class="kicker"></p>
+      <h2 id="question" tabindex="-1"></h2>
+      <p class="hint" id="method"></p>
+    </div>
+    <div class="grid">
+      <section>
+        <div class="bar"><h3 id="resultsTitle">Draft lines</h3><span id="counter"></span></div>
+        <p class="help">Choose only lines that support the requested facts. A high rank can be unrelated.</p>
+        <div id="lines" role="group" aria-labelledby="resultsTitle"></div>
+        <div class="buttons" id="expand"><button id="more" aria-controls="lines">Next two</button>
+        <button id="all" aria-controls="lines">Show full draft</button></div>
+      </section>
+      <aside>
+        <h3>Editor’s decision</h3>
+        <p id="selection" role="status"></p>
+        <div id="decision">
+          <button id="cite" class="solid">Cite selected lines</button>
+          <button id="missing" aria-describedby="remaining">Evidence missing</button>
+          <button id="defer">Mark for second review</button>
+        </div>
+        <p class="help" id="remaining"></p>
+        <section id="receipt" tabindex="-1" hidden>
+          <p id="verdict"></p><p id="reason"></p>
+          <div id="references"></div>
+          <p class="help" id="reviewed"></p>
+          <button id="save">Download note</button>
+          <p class="help">The file includes this question, draft name and quoted lines. Keep it private.</p>
+        </section>
+      </aside>
+    </div>
+  </article>
+  <details id="impact"><summary>How much reading does this take?</summary>
+    <p>These are simulations on fictional drafts. Assume an editor always spots incomplete evidence. If nothing answers the question, every line must be opened. Check every draft in full and all methods show the same number of lines.</p>
+    <div id="numbers"></div>
+    <p>Opening fewer lines can require more actions. No human time savings were measured.</p>
+  </details>
+  <p class="foot">For editorial review only. Always verify the original notice before reuse. No route confirmation or automatic publication.</p>
+</main>
+<script type="application/json" id="sample"><!--examples--></script>
+<script src="/evidence.js"></script>
+</body>
+</html>

@@ -1,5 +1,6 @@
 """Private single-editor desk. Python 3.11+, no third-party runtime packages."""
 from argparse import ArgumentParser
+from functools import lru_cache
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 import json
 import os
@@ -15,6 +16,13 @@ ASSETS={'/':('index.html','text/html'),'/desk.css':('desk.css','text/css'),
         '/impact.js':('impact.js','text/javascript'),'/impact.css':('impact.css','text/css'),
         '/inspect.js':('inspect.js','text/javascript'),'/lab.js':('lab.js','text/javascript'),
         '/desk.js':('desk.js','text/javascript'),'/mark.svg':('mark.svg','image/svg+xml')}
+
+@lru_cache(maxsize=1)
+def evidence_page():
+    # This cache contains only the supplied fictional practice cases.
+    from tools.staged_review import build, page
+    return page(build())
+
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *args):
@@ -44,6 +52,11 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path=urlsplit(self.path).path
+        if self.local_editor() and path in ('/evidence', '/evidence.css', '/evidence.js'):
+            if path == '/evidence':
+                return self.send(evidence_page(), 'text/html')
+            return self.send((ROOT / 'web' / path[1:]).read_bytes(),
+                             'text/css' if path.endswith('.css') else 'text/javascript')
         if self.local_editor() and path in ('/changes', '/changes.css', '/changes.js'):
             if path == '/changes':
                 page = (ROOT / 'web' / 'changes.html').read_bytes()
@@ -56,6 +69,9 @@ class Handler(BaseHTTPRequestHandler):
             body=(ROOT/'web'/name).read_bytes()
             if name == 'index.html' and self.local_editor():
                 # The writable editor stays off the Sprite and offline replay.
+                body = body.replace(b'<div id="drafts"></div>',
+                                    b'<p><a href="/evidence" target="_blank" rel="noopener">'
+                                    b'Check supporting lines in a draft (new tab)</a></p><div id="drafts"></div>')
                 body = body.replace(b'<details class="iReader" id="noticeCheck">',
                                     b'<p><a href="/changes">Compare revisions of one notice</a></p>'
                                     b'<details class="iReader" id="noticeCheck">')
