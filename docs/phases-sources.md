@@ -4,19 +4,19 @@
 
 Registered on December 30, 2026 in Sweden before scoring. The nine primary Japanese sources include a city station bulletin, a rail escalator control, a ferry boarding guide and six facilities. The last two are excluded from primary estimates as a precaution over possible shared railway affiliations. These are project judgments awaiting independent review. The selection deliberately targets difficult language.
 
-| Key | Publisher | Stratum | What the original says |
-|---|---|---|---|
-| fukaya | [Fukaya City](https://www.city.fukaya.saitama.jp/material/files/group/3/201810_06_09.pdf#page=1) | station | Different dates for north and south station lifts, use the other entrance |
-| toyorapid | [Toyo Rapid Railway](https://www.toyokosoku.co.jp/wp/images/141201-higashikaijin_sta.-Esca.pdf#page=1) | control | Higashi-Kaijin timed escalator work by exit, no lift directions |
-| sakurajima | [Kagoshima City Sakurajima Ferry](https://www.city.kagoshima.lg.jp/sakurajima-ferry/access/documents/annai_ferryb.pdf#page=1) | transport | Boarding path with numbered steps and floor |
-| atami | [Itoen Hotels](https://www.itoenhotel.com/atami_kinjokan/news/detail/1693/) | facility | Atami Kinjokan rotates restrictions with specific nights of total closure |
-| harenas | [Hiroshima Prefectural Education Foundation](https://h-jigyoudan.or.jp/center/r06_elevator-construction/) | facility | Separate schedules for the small and large lifts, advance coordination |
-| yumeria | [Nerima Culture and Sports Foundation](https://www.neribun.or.jp/yumeria_new/detail_y.cgi?id=202610271793061736) | facility | Lift shared by performers and deliveries closes, three passenger cars are a count |
-| narimasu | [Narimasu Clinic](https://www.narimasuclinic.com/news/) | facility | Two lifts inspected in turn, separate bicycle parking restriction |
-| glover | [Glover Garden](https://glover-garden.jp/event-and-news/28720/) | facility | Stairs only during two escalator shutdowns |
-| nadya | [Nadya Park](https://www.nadyapark.jp/2026/10/01/%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%93%E3%83%AB-%E3%82%A8%E3%83%AC%E3%83%99%E3%83%BC%E3%82%BF%E3%83%BC%E5%B7%A5%E4%BA%8B%E4%B8%AD%E3%81%AE%E4%BB%A3%E6%9B%BF/) | facility | Alternate paths by destination and opening hours during a central lift closure |
-| shintetsu | [Kobe Electric Railway](https://www.shintetsu.co.jp/inquiry/faq/) | related | Station assistance by prior contact or intercom |
-| kqroof | [Keikyu Department Store](https://www.keikyu-depart.com/kqdep/service/service/qa/index.html) | related | Rooftop access depends on destination floor, one numbered blue car |
+| Key | Publisher | Language | Stratum | What the original says |
+|---|---|---|---|---|
+| fukaya | [Fukaya City](https://www.city.fukaya.saitama.jp/material/files/group/3/201810_06_09.pdf#page=1) | ja | station | Different dates for north and south station lifts, use the other entrance |
+| toyorapid | [Toyo Rapid Railway](https://www.toyokosoku.co.jp/wp/images/141201-higashikaijin_sta.-Esca.pdf#page=1) | ja | control | Higashi-Kaijin timed escalator work by exit, no lift directions |
+| sakurajima | [Kagoshima City Sakurajima Ferry](https://www.city.kagoshima.lg.jp/sakurajima-ferry/access/documents/annai_ferryb.pdf#page=1) | ja | transport | Boarding path with numbered steps and floor |
+| atami | [Itoen Hotels](https://www.itoenhotel.com/atami_kinjokan/news/detail/1693/) | ja | facility | Atami Kinjokan rotates restrictions with specific nights of total closure |
+| harenas | [Hiroshima Prefectural Education Foundation](https://h-jigyoudan.or.jp/center/r06_elevator-construction/) | ja | facility | Separate schedules for the small and large lifts, advance coordination |
+| yumeria | [Nerima Culture and Sports Foundation](https://www.neribun.or.jp/yumeria_new/detail_y.cgi?id=202610271793061736) | ja | facility | Lift shared by performers and deliveries closes, three passenger cars are a count |
+| narimasu | [Narimasu Clinic](https://www.narimasuclinic.com/news/) | ja | facility | Two lifts inspected in turn, separate bicycle parking restriction |
+| glover | [Glover Garden](https://glover-garden.jp/event-and-news/28720/) | ja | facility | Stairs only during two escalator shutdowns |
+| nadya | [Nadya Park](https://www.nadyapark.jp/2026/10/01/%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%93%E3%83%AB-%E3%82%A8%E3%83%AC%E3%83%99%E3%83%BC%E3%82%BF%E3%83%BC%E5%B7%A5%E4%BA%8B%E4%B8%AD%E3%81%AE%E4%BB%A3%E6%9B%BF/) | ja | facility | Alternate paths by destination and opening hours during a central lift closure |
+| shintetsu | [Kobe Electric Railway](https://www.shintetsu.co.jp/inquiry/faq/) | ja | related | Station assistance by prior contact or intercom |
+| kqroof | [Keikyu Department Store](https://www.keikyu-depart.com/kqdep/service/service/qa/index.html) | ja | related | Rooftop access depends on destination floor, one numbered blue car |
 
 ## How to read the labels
 

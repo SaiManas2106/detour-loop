@@ -17,7 +17,8 @@ ROUNDS = {"multilingual": multilingual_check.NEW, "linked": linked_check.NEW, "a
           "priority": priority_check.NEW, "travel": priority_check.TRAVEL,
           "works": priority_check.WORKS, "dated": priority_check.DATED,
           "banks": priority_check.BANKS, "sections": priority_check.SECTIONS,
-          "ranges": priority_check.RANGES, "assignments": priority_check.ASSIGNMENTS}
+          "ranges": priority_check.RANGES, "assignments": priority_check.ASSIGNMENTS,
+          "phases": priority_check.PHASES}
 FIELDS = ("passenger", "closed", "condition", "decision")
 OPTIONS = {"condition": ("yes", "no", "?"), "decision": ("keep", "clarify", "hold", "?")}
 VERSION = "field-1"

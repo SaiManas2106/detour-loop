@@ -1,6 +1,6 @@
 # Independent source check
 
-For the later 245 passages use the [private two-reader form](field-panel.md). This earlier sheet remains separate.
+For the later 254 passages use the [private two-reader form](field-panel.md). This earlier sheet remains separate.
 
 For an adult reviewer reading a language they know well. This is a private review of historical public notices. Please skip anything you cannot assess. Do not rely on these materials for travel. The project does not ask for your name, contact details or travel history.
 

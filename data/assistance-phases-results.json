@@ -1,0 +1,378 @@
+{
+  "scores": {
+    "before": [
+      {
+        "id": "fukaya",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [
+          [
+            180,
+            223
+          ]
+        ],
+        "held": true,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "toyorapid",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "sakurajima",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "atami",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [
+          "1",
+          "2"
+        ],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "harenas",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [
+          "1",
+          "2"
+        ],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "yumeria",
+        "recommendations": {},
+        "affected": [
+          {
+            "id": "4",
+            "span": [
+              181,
+              182
+            ]
+          }
+        ],
+        "proposals": [
+          "4"
+        ],
+        "warned": [
+          "4"
+        ],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "narimasu",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [
+          "1",
+          "2"
+        ],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "glover",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "nadya",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "shintetsu",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "kqroof",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [
+          "1"
+        ],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      }
+    ],
+    "current": [
+      {
+        "id": "fukaya",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [
+          [
+            180,
+            223
+          ]
+        ],
+        "held": true,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "toyorapid",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "sakurajima",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "atami",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [
+          "1",
+          "2"
+        ],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "harenas",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [
+          "1",
+          "2"
+        ],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "yumeria",
+        "recommendations": {},
+        "affected": [
+          {
+            "id": "4",
+            "span": [
+              181,
+              182
+            ]
+          }
+        ],
+        "proposals": [
+          "4"
+        ],
+        "warned": [
+          "4"
+        ],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "narimasu",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [
+          "1",
+          "2"
+        ],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "glover",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "nadya",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "shintetsu",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "kqroof",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [
+          "1"
+        ],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      }
+    ]
+  },
+  "prompts": {
+    "before": {
+      "fukaya": null,
+      "toyorapid": null,
+      "sakurajima": null,
+      "atami": null,
+      "harenas": null,
+      "yumeria": null,
+      "narimasu": null,
+      "glover": null,
+      "nadya": null,
+      "shintetsu": null,
+      "kqroof": null
+    },
+    "current": {
+      "fukaya": null,
+      "toyorapid": null,
+      "sakurajima": null,
+      "atami": null,
+      "harenas": null,
+      "yumeria": null,
+      "narimasu": null,
+      "glover": null,
+      "nadya": null,
+      "shintetsu": null,
+      "kqroof": null
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # Two independent readings of the same evidence
 
-The six English notices in the [public pilot](volunteer.md) test a simpler question. This separate, private form covers **245 passages in 13 languages** from fourteen later rounds. It compares instructions, unavailable lifts, access conditions and an editorial decision. No responses or source text are embedded in the blank form.
+The six English notices in the [public pilot](volunteer.md) test a simpler question. This separate, private form covers **254 passages in 13 languages** from fifteen later rounds. It compares instructions, unavailable lifts, access conditions and an editorial decision. No responses or source text are embedded in the blank form.
 
 ## Facilitator
 
@@ -19,6 +19,7 @@ The six English notices in the [public pilot](volunteer.md) test a simpler quest
    - `sections-field-20261230.json`
    - `ranges-field-20261230.json`
    - `assignments-field-20261230.json`
+   - `phases-field-20261230.json`
 2. Use up to 32 distinct IDs per answer. Include a lift in the closure column if the passage explicitly restricts that unit during any of the stated periods. For a printed range, enter the two endpoints only. Never assume that all units stop at the same time. A lift can appear in both columns if the roles apply to different dates. The review counts printed IDs only. Use the decision field to flag unresolved timing. Use two different consenting adults fluent in the same language. Neither should have built this tool, prepared labels or seen the other person's choices. Let each read alone. Use position A in one session and B in a fresh session with the same files and language. The second order is reversed. The form checks the selected text against its registered fingerprint. If it differs, do not substitute a current webpage or a translation.
 3. Readers may skip any passage, select uncertainty per question or close without saving. Collect only the two exported files privately. No names, chat handles, source text or free-form notes are requested. The session value is random. The files are pseudonymous. Keep them out of the public desk and repository.
 4. Put the files in the ignored private directory. With one or two returned files, check language coverage without viewing choices. This counts unreviewed, singly reviewed and paired versions in the whole catalog. It works before confirming independence.

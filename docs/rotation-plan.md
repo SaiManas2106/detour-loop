@@ -1,0 +1,9 @@
+# Follow-up on rotating work and limited access
+
+The [phases comparison](phases-sources.md) left seven of eight conditions and six of seven affected IDs unflagged. Preserve those first readings. Everything through that packet is now development for the next revision.
+
+1. Check for access limits expressed as facts, staggered work schedules and simultaneous exceptions, including when a heading and instruction are separated. Restrict changes to evidence, review holds and affected cars. Do not select a working car by elimination. Keep the model weights fixed.
+2. Keep the phase reader available as a separate endpoint. Check individual gains and losses against it on the earlier captures, including the three earlier named operator substitutions, and test the date permutations on both revisions. Check the effect on false holds as well as recall.
+3. Freeze before the next search. Seek original transit outages naming numbered replacement lifts first. Also seek new Japanese staggered schedules, access restrictions and controls. Exclude prior publishers, affiliates, copied or matching passages and masked templates. Register labels and text fingerprints before reading. Report the two comparisons independently. Do not tune against the new results.
+4. Use the same definitions as the first round. A restriction, route qualification or explicit access requirement merits attention. An inventory or maintenance announcement without any passenger consequence does not. Count a numbered car affected if it is subject to service restrictions during the work, without treating all cars as simultaneously unavailable. Count only explicit directives for numbered alternatives. A count of remaining lifts is neither a designation nor a direction.
+5. Report results by issuer, any reversal, sensitivity to dropping a publisher and any missing denominator. Retain the option that a claim has insufficient evidence.

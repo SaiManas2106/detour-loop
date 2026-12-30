@@ -221,6 +221,7 @@ def main():
         ("Shutdown headings and barriers", [*PYTHON, "tools/sections_check.py"]),
         ("Japanese ranges and Norwegian access", [*PYTHON, "tools/ranges_check.py"]),
         ("Passenger assignments by source", [*PYTHON, "tools/assignments_check.py"]),
+        ("Rotating closures and Japanese access", [*PYTHON, "tools/phases_check.py"]),
         ("Busan reciprocal pairs", [*PYTHON, "tools/busan.py"]),
         ("arrival regression", [*PYTHON, "tools/arrival_check.py"]),
         ("arrival follow-up", [*PYTHON, "tools/arrival_check.py", "--fresh"]),
