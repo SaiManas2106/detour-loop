@@ -13,11 +13,11 @@ VERSIONS = (("before", p.reader.predict_dated), ("current", p.reader.predict_ban
 PROMPTS = dict.fromkeys(w.PROMPTS, w.norwegian_actions.cue)
 
 
-def reference(rows):
+def reference(rows, size=21):
     for field in ("agency", "pattern", "sha256", "normalized", "id", "family"):
         if len({r[field] for r in rows}) != len(rows):
             raise ValueError("Check issuer and wording")
-    if len(rows) != 21 or not all(p.unseen(r) and r["src"] == "direct" for r in rows):
+    if len(rows) != size or not all(p.unseen(r) and r["src"] == "direct" for r in rows):
         raise ValueError("Check provenance")
     for row in rows:
         transit = row["section"] == "new"
@@ -64,7 +64,7 @@ def run(folder=None, record=False):
     return rows, packet
 
 
-def known_replacements(folder):
+def known_replacements(folder, versions=VERSIONS):
     """Regression sentinels. An older issuer can never join the new-operator group."""
     rows, passages = [], {}
     for batch, filename in [("arrival", "arrival-field-20261229.json"),
@@ -77,7 +77,7 @@ def known_replacements(folder):
                 passages[r["id"]] = texts[r["id"]]
     if len(rows) != 3:
         raise ValueError("Check the earlier replacement references")
-    packet = p.observations(rows, passages, VERSIONS, PROMPTS)
+    packet = p.observations(rows, passages, versions, PROMPTS)
     print("Previously seen operators", json.dumps(w.summary(rows, packet), sort_keys=True))
     if w.changes(rows, packet)["lost"]:
         raise ValueError("Lost a correct earlier replacement decision")

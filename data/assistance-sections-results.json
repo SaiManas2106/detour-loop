@@ -1,0 +1,742 @@
+{
+  "scores": {
+    "before": [
+      {
+        "id": "cotai",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "tonan",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [
+          "2",
+          "4"
+        ],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "hirosaki",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "enokojima",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "prince",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "whalesafari",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "fjordcharter",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "tui",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [
+          [
+            231,
+            317
+          ]
+        ],
+        "held": true,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "vikingship",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "neuf",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "sunnfjord",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "byscenen",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [
+          [
+            0,
+            148
+          ],
+          [
+            149,
+            237
+          ]
+        ],
+        "held": true,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "grotta",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "nordlys",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "trondelag",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [
+          [
+            60,
+            207
+          ]
+        ],
+        "held": true,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "stadion",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "viking",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "club",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "cinema",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "kultur",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "grieg",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "vite",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      }
+    ],
+    "current": [
+      {
+        "id": "cotai",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "tonan",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [
+          "2",
+          "4"
+        ],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "hirosaki",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "enokojima",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "prince",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "whalesafari",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "fjordcharter",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "tui",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [
+          [
+            231,
+            317
+          ]
+        ],
+        "held": true,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "vikingship",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [
+          [
+            0,
+            73
+          ]
+        ],
+        "held": true,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "neuf",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "sunnfjord",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "byscenen",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [
+          [
+            0,
+            148
+          ],
+          [
+            149,
+            237
+          ]
+        ],
+        "held": true,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "grotta",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "nordlys",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "trondelag",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [
+          [
+            60,
+            207
+          ]
+        ],
+        "held": true,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "stadion",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "viking",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "club",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "cinema",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "kultur",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "grieg",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "vite",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      }
+    ]
+  },
+  "prompts": {
+    "before": {
+      "cotai": null,
+      "tonan": null,
+      "hirosaki": null,
+      "enokojima": null,
+      "prince": null,
+      "whalesafari": [
+        0,
+        16
+      ],
+      "fjordcharter": [
+        26,
+        35
+      ],
+      "tui": null,
+      "vikingship": [
+        63,
+        72
+      ],
+      "neuf": [
+        137,
+        148
+      ],
+      "sunnfjord": [
+        132,
+        141
+      ],
+      "byscenen": null,
+      "grotta": [
+        63,
+        79
+      ],
+      "nordlys": [
+        0,
+        9
+      ],
+      "trondelag": null,
+      "stadion": [
+        0,
+        16
+      ],
+      "viking": [
+        0,
+        16
+      ],
+      "club": [
+        108,
+        124
+      ],
+      "cinema": [
+        0,
+        16
+      ],
+      "kultur": null,
+      "grieg": null,
+      "vite": null
+    },
+    "current": {
+      "cotai": null,
+      "tonan": null,
+      "hirosaki": null,
+      "enokojima": null,
+      "prince": null,
+      "whalesafari": [
+        0,
+        16
+      ],
+      "fjordcharter": [
+        26,
+        35
+      ],
+      "tui": null,
+      "vikingship": null,
+      "neuf": [
+        137,
+        148
+      ],
+      "sunnfjord": [
+        132,
+        141
+      ],
+      "byscenen": null,
+      "grotta": [
+        63,
+        79
+      ],
+      "nordlys": [
+        0,
+        9
+      ],
+      "trondelag": null,
+      "stadion": [
+        0,
+        16
+      ],
+      "viking": [
+        0,
+        16
+      ],
+      "club": [
+        108,
+        124
+      ],
+      "cinema": [
+        0,
+        16
+      ],
+      "kultur": null,
+      "grieg": null,
+      "vite": null
+    }
+  }
+}

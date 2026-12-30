@@ -139,6 +139,8 @@ const assert=require('node:assert/strict');
        ['Ta bussen hvis du trenger heis.',/travel recommendation applies to/],
        ['For å reise med rullestol må du kunne gå om bord.',/Check the boarding requirement/],
        ['Adkomst med rullestol går via heis, maks. 180 kg.',/Check the weight limit/],
+       ['Galleriet er ikke tilgjengelig for rullestolbrukere.',/access restriction and the place/],
+       ['Rullestolens bredde kan ikke være over 85 cm.',/measurements and limits/],
        ['Rullestolbrukere må sitte på rad 11.',/Keep the assigned seating/],
        ['Dersom du trenger heis, kan du gå via hagen.',/travel recommendation applies to/],
        ['Rullestoler må festes før avgang.',/wheelchair securement/]
@@ -149,6 +151,10 @@ const assert=require('node:assert/strict');
        assert.match(await p.innerText('#adviceFinding'),reason);
        assert.equal(await p.locator('#passengerCue').count(),0);
      }
+     await p.fill('#noticeText','エレベーターの休止日時\n午前１０時\n対象号機\n９号機、１２号機\n３号機');
+     await p.locator('#noticeRead').click();
+     await p.locator('#noticeResult').getByText('Reported unavailable in this text',{exact:true}).first().waitFor();
+     assert.match(await p.innerText('#noticeResult'),/Reported unavailable in this text · 12, 3, 9/);
      await p.fill('#noticeText','駅エレベーター（０９号機）は運転休止です。５号機、８号機をご利用ください。');
      await p.locator('#noticeRead').click();
      await p.locator('#noticeResult').getByText(/駅エレベーター/).first().waitFor();
