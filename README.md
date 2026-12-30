@@ -29,7 +29,7 @@ At Boston’s Maverick station, an alert for elevator 965 directed passengers to
 
 A private **Fly Sprite** checks time-visible alerts and keeps versioned review decisions in SQLite. The **Pinecone Sprites connector** ranks possible draft references by words and meaning. Search can surface a question. Only the notice evidence establishes a conflict.
 
-The [saved run](data/sprite-trace.json) covers 20 observations, 11 searches, three reused rankings and six observations without a search. The guided review replays this evidence and runs the editable check locally. The [search comparison](docs/review-depth.md) includes misses, irrelevant results and local baselines.
+The [saved run](data/sprite-trace.json) covers 20 observations, 11 searches, three reused rankings and six observations without a search. A [fresh private check](docs/verification.md) reproduced all 62 candidate ranks and scores and rebuilt the same public page. The guided review replays this evidence and runs the editable check locally. The [search comparison](docs/review-depth.md) includes misses, irrelevant results and local baselines.
 
 ## Reproduce the work
 
