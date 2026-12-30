@@ -24,6 +24,10 @@ The [recorded comparison](second-look.md) shows why the system checks the two li
 
 ## Questions for a deeper review
 
+**What if the lifts have no numbers?** [Buffalo’s street lifts](street-review.md) are named by side. With the station and headings supplied, the frozen reader found both fallback destinations. Simulating both outages held both conflicting instructions. This is one official plan. Detroit provides a counterexample where only the substitute stations are named.
+
+**What if the editor checks often already?** [Try Quincy Adams](https://saimanas2106.github.io/detour-loop/window/) with a five-minute review. Checking at the scheduled outage start leaves three more minutes than clock-aligned five-minute polling. [Follow every revision](current-review.md). In the 30-second delivery scenario, the two queues each consumed 90 simulated minutes, with decisions current for 70.7% versus 66.9% of the average case. Three pairs did worse. No staff-time claim follows.
+
 For a 30-second search example in the full desk, choose **Quick tour → Find the missing step**. Ask how the passenger will get from the ticket hall to platform 4. Reveal the third line. Then try the fare question. Show the difference between evidence buried in the draft and a fact the operator must supply. The [comparison](review-depth.md) counts lines shown, including wasted leads. If asked about unfamiliar notices, show the preserved [renovation error and later review flag](paragraphs.md).
 
 For a business question, open **What if I open the rest?** Under [selective review](evidence-trial.md) the apparent 23-line advantage over three falls to 12. Rechecking everything removes it. Show why success requires both a correct decision and less work. No human efficiency gain has been established. For a technical question, compare the [unchanged first scores on new publishers](conditions-results.md) with the structured Busan test. The strongest simple rule missed two staff-assisted plans at a single station.

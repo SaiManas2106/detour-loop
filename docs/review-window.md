@@ -8,6 +8,8 @@ A notice tells a rider to take the very lift that a second notice says is unavai
 
 [![A comparison of all five schedules, review effort and the Quincy Adams example](review-window.png)](https://saimanas2106.github.io/detour-loop/window/)
 
+**After the first decision**, a revision can reopen the case. [See the full comparison](current-review.md) including the last version of every pair, delivery delays and a comparison at 90 minutes of simulated work.
+
 ## Try the decision
 
 1. Leave the review time at five minutes. At Quincy Adams on 5 May 2025 the two outage windows began to overlap **13 seconds after** the second publication. A check at the scheduled start caught the pair at 07:47 Boston time. A five-minute read would have finished with **6 minutes 26 seconds** remaining. Select **Compare with hourly checks**. Both notices had been withdrawn by the next check.

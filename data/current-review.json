@@ -1,0 +1,3848 @@
+{
+  "source_sha256": "09d98ed84b4a1d6ef51e0b41ebb95baad440ccf3c09fa49955930cf4beb7213c",
+  "results": {
+    "all": {
+      "300": {
+        "policies": {
+          "first": {
+            "mean_percent": 71.693458,
+            "reviewed_seconds": 82746,
+            "total_seconds": 90200,
+            "versions": 28,
+            "finished": 16,
+            "ever": 16,
+            "last": 15,
+            "attempts": 20,
+            "invalid_seconds": 1200,
+            "work_seconds": 6000
+          },
+          "events": {
+            "mean_percent": 71.693458,
+            "reviewed_seconds": 82746,
+            "total_seconds": 90200,
+            "versions": 28,
+            "finished": 16,
+            "ever": 16,
+            "last": 15,
+            "attempts": 21,
+            "invalid_seconds": 1500,
+            "work_seconds": 6300
+          },
+          "5min": {
+            "mean_percent": 66.8684,
+            "reviewed_seconds": 80150,
+            "total_seconds": 90200,
+            "versions": 28,
+            "finished": 15,
+            "ever": 15,
+            "last": 15,
+            "attempts": 18,
+            "invalid_seconds": 900,
+            "work_seconds": 5400
+          },
+          "hour": {
+            "mean_percent": 43.504892,
+            "reviewed_seconds": 57404,
+            "total_seconds": 90200,
+            "versions": 28,
+            "finished": 12,
+            "ever": 12,
+            "last": 12,
+            "attempts": 13,
+            "invalid_seconds": 300,
+            "work_seconds": 3900
+          },
+          "lag30": {
+            "mean_percent": 70.666651,
+            "reviewed_seconds": 82266,
+            "total_seconds": 90200,
+            "versions": 28,
+            "finished": 16,
+            "ever": 16,
+            "last": 15,
+            "attempts": 18,
+            "invalid_seconds": 600,
+            "work_seconds": 5400
+          },
+          "lag120": {
+            "mean_percent": 68.91122,
+            "reviewed_seconds": 81776,
+            "total_seconds": 90200,
+            "versions": 28,
+            "finished": 15,
+            "ever": 15,
+            "last": 15,
+            "attempts": 17,
+            "invalid_seconds": 600,
+            "work_seconds": 5100
+          }
+        },
+        "offsets": {
+          "5min": [
+            66.8684,
+            67.545073,
+            69.907378,
+            69.484613,
+            67.882846
+          ],
+          "hour": [
+            43.504892,
+            42.944406,
+            42.38392,
+            44.452822,
+            43.892336,
+            43.331851,
+            42.771365,
+            42.210879,
+            41.650393,
+            41.089908,
+            40.529422,
+            48.769514,
+            47.998604,
+            47.227693,
+            46.456783,
+            45.685872,
+            44.914962,
+            44.144051,
+            43.373141,
+            42.60223,
+            44.432908,
+            43.661997,
+            42.891087,
+            42.120176,
+            41.349266,
+            40.578355,
+            39.807445,
+            41.670308,
+            40.899398,
+            40.128487,
+            46.394074,
+            45.623163,
+            45.491935,
+            44.721024,
+            43.950114,
+            43.179203,
+            49.168342,
+            51.906913,
+            51.136002,
+            50.365092,
+            49.594181,
+            48.823271,
+            50.681018,
+            49.910108,
+            51.765305,
+            50.994395,
+            50.223484,
+            54.977979,
+            53.746734,
+            52.515489,
+            51.284244,
+            50.123432,
+            48.997838,
+            48.461608,
+            47.007505,
+            46.342245,
+            45.746835,
+            45.186349,
+            44.625863,
+            44.065377
+          ]
+        },
+        "omitted_groups": [
+          {
+            "removed": [
+              339808,
+              339826,
+              339827
+            ],
+            "difference_pp": 4.240327
+          },
+          {
+            "removed": [
+              394231,
+              394237,
+              394238
+            ],
+            "difference_pp": 4.768832
+          },
+          {
+            "removed": [
+              484450,
+              484451
+            ],
+            "difference_pp": 5.093117
+          },
+          {
+            "removed": [
+              511708,
+              511759
+            ],
+            "difference_pp": 5.093117
+          },
+          {
+            "removed": [
+              522249,
+              522250
+            ],
+            "difference_pp": 5.093117
+          },
+          {
+            "removed": [
+              522251,
+              522252
+            ],
+            "difference_pp": 5.093117
+          },
+          {
+            "removed": [
+              522254,
+              522255
+            ],
+            "difference_pp": 5.093117
+          },
+          {
+            "removed": [
+              531043,
+              531044
+            ],
+            "difference_pp": 4.080385
+          },
+          {
+            "removed": [
+              550405,
+              554219
+            ],
+            "difference_pp": 5.093117
+          },
+          {
+            "removed": [
+              641743,
+              641744
+            ],
+            "difference_pp": 3.635391
+          },
+          {
+            "removed": [
+              655502,
+              655503
+            ],
+            "difference_pp": 4.950528
+          },
+          {
+            "removed": [
+              665121,
+              672214
+            ],
+            "difference_pp": 4.923217
+          },
+          {
+            "removed": [
+              690861,
+              690862
+            ],
+            "difference_pp": 5.006877
+          },
+          {
+            "removed": [
+              695483,
+              695484
+            ],
+            "difference_pp": 4.968221
+          },
+          {
+            "removed": [
+              699758,
+              699759
+            ],
+            "difference_pp": 5.048111
+          },
+          {
+            "removed": [
+              700846,
+              700847
+            ],
+            "difference_pp": 4.927856
+          },
+          {
+            "removed": [
+              702889,
+              702890
+            ],
+            "difference_pp": 4.881932
+          }
+        ],
+        "confirmations": {
+          "first": [
+            {
+              "ids": [
+                339808,
+                339826
+              ],
+              "confirmed": [
+                1572041706
+              ],
+              "reviewed": 2714,
+              "lifetime": 3014
+            },
+            {
+              "ids": [
+                339826,
+                339827
+              ],
+              "confirmed": [
+                1572042006
+              ],
+              "reviewed": 2414,
+              "lifetime": 2989
+            },
+            {
+              "ids": [
+                394231,
+                394237
+              ],
+              "confirmed": [
+                1624916437
+              ],
+              "reviewed": 4670,
+              "lifetime": 4970
+            },
+            {
+              "ids": [
+                394237,
+                394238
+              ],
+              "confirmed": [
+                1624916737
+              ],
+              "reviewed": 4373,
+              "lifetime": 4949
+            },
+            {
+              "ids": [
+                484450,
+                484451
+              ],
+              "confirmed": [
+                null,
+                null
+              ],
+              "reviewed": 0,
+              "lifetime": 262
+            },
+            {
+              "ids": [
+                511708,
+                511759
+              ],
+              "confirmed": [
+                null
+              ],
+              "reviewed": 0,
+              "lifetime": 11
+            },
+            {
+              "ids": [
+                522249,
+                522250
+              ],
+              "confirmed": [
+                null,
+                null,
+                1694767800
+              ],
+              "reviewed": 6205,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                522251,
+                522252
+              ],
+              "confirmed": [
+                null,
+                null,
+                null,
+                1694767200
+              ],
+              "reviewed": 6805,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                522254,
+                522255
+              ],
+              "confirmed": [
+                null,
+                null,
+                1694767500
+              ],
+              "reviewed": 6505,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                531043,
+                531044
+              ],
+              "confirmed": [
+                1697853453,
+                null
+              ],
+              "reviewed": 70,
+              "lifetime": 384
+            },
+            {
+              "ids": [
+                550405,
+                554219
+              ],
+              "confirmed": [
+                null
+              ],
+              "reviewed": 0,
+              "lifetime": 16
+            },
+            {
+              "ids": [
+                641743,
+                641744
+              ],
+              "confirmed": [
+                1746445920
+              ],
+              "reviewed": 386,
+              "lifetime": 686
+            },
+            {
+              "ids": [
+                655502,
+                655503
+              ],
+              "confirmed": [
+                1752587215
+              ],
+              "reviewed": 6908,
+              "lifetime": 7208
+            },
+            {
+              "ids": [
+                665121,
+                672214
+              ],
+              "confirmed": [
+                1760521874
+              ],
+              "reviewed": 7090,
+              "lifetime": 7390
+            },
+            {
+              "ids": [
+                690861,
+                690862
+              ],
+              "confirmed": [
+                1769251688
+              ],
+              "reviewed": 6915,
+              "lifetime": 7215
+            },
+            {
+              "ids": [
+                695483,
+                695484
+              ],
+              "confirmed": [
+                1770372438
+              ],
+              "reviewed": 6906,
+              "lifetime": 7206
+            },
+            {
+              "ids": [
+                699758,
+                699759
+              ],
+              "confirmed": [
+                1771935841
+              ],
+              "reviewed": 6983,
+              "lifetime": 7283
+            },
+            {
+              "ids": [
+                700846,
+                700847
+              ],
+              "confirmed": [
+                1772299886
+              ],
+              "reviewed": 6894,
+              "lifetime": 7194
+            },
+            {
+              "ids": [
+                702889,
+                702890
+              ],
+              "confirmed": [
+                1773751226
+              ],
+              "reviewed": 6908,
+              "lifetime": 7208
+            }
+          ],
+          "events": [
+            {
+              "ids": [
+                339808,
+                339826
+              ],
+              "confirmed": [
+                1572041706
+              ],
+              "reviewed": 2714,
+              "lifetime": 3014
+            },
+            {
+              "ids": [
+                339826,
+                339827
+              ],
+              "confirmed": [
+                1572042006
+              ],
+              "reviewed": 2414,
+              "lifetime": 2989
+            },
+            {
+              "ids": [
+                394231,
+                394237
+              ],
+              "confirmed": [
+                1624916437
+              ],
+              "reviewed": 4670,
+              "lifetime": 4970
+            },
+            {
+              "ids": [
+                394237,
+                394238
+              ],
+              "confirmed": [
+                1624916737
+              ],
+              "reviewed": 4373,
+              "lifetime": 4949
+            },
+            {
+              "ids": [
+                484450,
+                484451
+              ],
+              "confirmed": [
+                null,
+                null
+              ],
+              "reviewed": 0,
+              "lifetime": 262
+            },
+            {
+              "ids": [
+                511708,
+                511759
+              ],
+              "confirmed": [
+                null
+              ],
+              "reviewed": 0,
+              "lifetime": 11
+            },
+            {
+              "ids": [
+                522249,
+                522250
+              ],
+              "confirmed": [
+                null,
+                null,
+                1694767800
+              ],
+              "reviewed": 6205,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                522251,
+                522252
+              ],
+              "confirmed": [
+                null,
+                null,
+                null,
+                1694767200
+              ],
+              "reviewed": 6805,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                522254,
+                522255
+              ],
+              "confirmed": [
+                null,
+                null,
+                1694767500
+              ],
+              "reviewed": 6505,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                531043,
+                531044
+              ],
+              "confirmed": [
+                1697853453,
+                null
+              ],
+              "reviewed": 70,
+              "lifetime": 384
+            },
+            {
+              "ids": [
+                550405,
+                554219
+              ],
+              "confirmed": [
+                null
+              ],
+              "reviewed": 0,
+              "lifetime": 16
+            },
+            {
+              "ids": [
+                641743,
+                641744
+              ],
+              "confirmed": [
+                1746445920
+              ],
+              "reviewed": 386,
+              "lifetime": 686
+            },
+            {
+              "ids": [
+                655502,
+                655503
+              ],
+              "confirmed": [
+                1752587215
+              ],
+              "reviewed": 6908,
+              "lifetime": 7208
+            },
+            {
+              "ids": [
+                665121,
+                672214
+              ],
+              "confirmed": [
+                1760521874
+              ],
+              "reviewed": 7090,
+              "lifetime": 7390
+            },
+            {
+              "ids": [
+                690861,
+                690862
+              ],
+              "confirmed": [
+                1769251688
+              ],
+              "reviewed": 6915,
+              "lifetime": 7215
+            },
+            {
+              "ids": [
+                695483,
+                695484
+              ],
+              "confirmed": [
+                1770372438
+              ],
+              "reviewed": 6906,
+              "lifetime": 7206
+            },
+            {
+              "ids": [
+                699758,
+                699759
+              ],
+              "confirmed": [
+                1771935841
+              ],
+              "reviewed": 6983,
+              "lifetime": 7283
+            },
+            {
+              "ids": [
+                700846,
+                700847
+              ],
+              "confirmed": [
+                1772299886
+              ],
+              "reviewed": 6894,
+              "lifetime": 7194
+            },
+            {
+              "ids": [
+                702889,
+                702890
+              ],
+              "confirmed": [
+                1773751226
+              ],
+              "reviewed": 6908,
+              "lifetime": 7208
+            }
+          ],
+          "5min": [
+            {
+              "ids": [
+                339808,
+                339826
+              ],
+              "confirmed": [
+                1572042000
+              ],
+              "reviewed": 2420,
+              "lifetime": 3014
+            },
+            {
+              "ids": [
+                339826,
+                339827
+              ],
+              "confirmed": [
+                1572042300
+              ],
+              "reviewed": 2120,
+              "lifetime": 2989
+            },
+            {
+              "ids": [
+                394231,
+                394237
+              ],
+              "confirmed": [
+                1624916700
+              ],
+              "reviewed": 4407,
+              "lifetime": 4970
+            },
+            {
+              "ids": [
+                394237,
+                394238
+              ],
+              "confirmed": [
+                1624917000
+              ],
+              "reviewed": 4110,
+              "lifetime": 4949
+            },
+            {
+              "ids": [
+                484450,
+                484451
+              ],
+              "confirmed": [
+                null,
+                null
+              ],
+              "reviewed": 0,
+              "lifetime": 262
+            },
+            {
+              "ids": [
+                511708,
+                511759
+              ],
+              "confirmed": [
+                null
+              ],
+              "reviewed": 0,
+              "lifetime": 11
+            },
+            {
+              "ids": [
+                522249,
+                522250
+              ],
+              "confirmed": [
+                null,
+                null,
+                1694767800
+              ],
+              "reviewed": 6205,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                522251,
+                522252
+              ],
+              "confirmed": [
+                null,
+                null,
+                null,
+                1694767200
+              ],
+              "reviewed": 6805,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                522254,
+                522255
+              ],
+              "confirmed": [
+                null,
+                null,
+                1694767500
+              ],
+              "reviewed": 6505,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                531043,
+                531044
+              ],
+              "confirmed": [
+                null,
+                null
+              ],
+              "reviewed": 0,
+              "lifetime": 384
+            },
+            {
+              "ids": [
+                550405,
+                554219
+              ],
+              "confirmed": [
+                null
+              ],
+              "reviewed": 0,
+              "lifetime": 16
+            },
+            {
+              "ids": [
+                641743,
+                641744
+              ],
+              "confirmed": [
+                1746446100
+              ],
+              "reviewed": 206,
+              "lifetime": 686
+            },
+            {
+              "ids": [
+                655502,
+                655503
+              ],
+              "confirmed": [
+                1752587400
+              ],
+              "reviewed": 6723,
+              "lifetime": 7208
+            },
+            {
+              "ids": [
+                665121,
+                672214
+              ],
+              "confirmed": [
+                1760522100
+              ],
+              "reviewed": 6864,
+              "lifetime": 7390
+            },
+            {
+              "ids": [
+                690861,
+                690862
+              ],
+              "confirmed": [
+                1769251800
+              ],
+              "reviewed": 6803,
+              "lifetime": 7215
+            },
+            {
+              "ids": [
+                695483,
+                695484
+              ],
+              "confirmed": [
+                1770372600
+              ],
+              "reviewed": 6744,
+              "lifetime": 7206
+            },
+            {
+              "ids": [
+                699758,
+                699759
+              ],
+              "confirmed": [
+                1771935900
+              ],
+              "reviewed": 6924,
+              "lifetime": 7283
+            },
+            {
+              "ids": [
+                700846,
+                700847
+              ],
+              "confirmed": [
+                1772300100
+              ],
+              "reviewed": 6680,
+              "lifetime": 7194
+            },
+            {
+              "ids": [
+                702889,
+                702890
+              ],
+              "confirmed": [
+                1773751500
+              ],
+              "reviewed": 6634,
+              "lifetime": 7208
+            }
+          ],
+          "hour": [
+            {
+              "ids": [
+                339808,
+                339826
+              ],
+              "confirmed": [
+                null
+              ],
+              "reviewed": 0,
+              "lifetime": 3014
+            },
+            {
+              "ids": [
+                339826,
+                339827
+              ],
+              "confirmed": [
+                null
+              ],
+              "reviewed": 0,
+              "lifetime": 2989
+            },
+            {
+              "ids": [
+                394231,
+                394237
+              ],
+              "confirmed": [
+                1624917900
+              ],
+              "reviewed": 3207,
+              "lifetime": 4970
+            },
+            {
+              "ids": [
+                394237,
+                394238
+              ],
+              "confirmed": [
+                1624918200
+              ],
+              "reviewed": 2910,
+              "lifetime": 4949
+            },
+            {
+              "ids": [
+                484450,
+                484451
+              ],
+              "confirmed": [
+                null,
+                null
+              ],
+              "reviewed": 0,
+              "lifetime": 262
+            },
+            {
+              "ids": [
+                511708,
+                511759
+              ],
+              "confirmed": [
+                null
+              ],
+              "reviewed": 0,
+              "lifetime": 11
+            },
+            {
+              "ids": [
+                522249,
+                522250
+              ],
+              "confirmed": [
+                null,
+                null,
+                1694768700
+              ],
+              "reviewed": 5305,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                522251,
+                522252
+              ],
+              "confirmed": [
+                null,
+                null,
+                null,
+                1694769000
+              ],
+              "reviewed": 5005,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                522254,
+                522255
+              ],
+              "confirmed": [
+                null,
+                null,
+                1694769300
+              ],
+              "reviewed": 4705,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                531043,
+                531044
+              ],
+              "confirmed": [
+                null,
+                null
+              ],
+              "reviewed": 0,
+              "lifetime": 384
+            },
+            {
+              "ids": [
+                550405,
+                554219
+              ],
+              "confirmed": [
+                null
+              ],
+              "reviewed": 0,
+              "lifetime": 16
+            },
+            {
+              "ids": [
+                641743,
+                641744
+              ],
+              "confirmed": [
+                null
+              ],
+              "reviewed": 0,
+              "lifetime": 686
+            },
+            {
+              "ids": [
+                655502,
+                655503
+              ],
+              "confirmed": [
+                1752588300
+              ],
+              "reviewed": 5823,
+              "lifetime": 7208
+            },
+            {
+              "ids": [
+                665121,
+                672214
+              ],
+              "confirmed": [
+                1760522700
+              ],
+              "reviewed": 6264,
+              "lifetime": 7390
+            },
+            {
+              "ids": [
+                690861,
+                690862
+              ],
+              "confirmed": [
+                1769252700
+              ],
+              "reviewed": 5903,
+              "lifetime": 7215
+            },
+            {
+              "ids": [
+                695483,
+                695484
+              ],
+              "confirmed": [
+                1770375900
+              ],
+              "reviewed": 3444,
+              "lifetime": 7206
+            },
+            {
+              "ids": [
+                699758,
+                699759
+              ],
+              "confirmed": [
+                1771938300
+              ],
+              "reviewed": 4524,
+              "lifetime": 7283
+            },
+            {
+              "ids": [
+                700846,
+                700847
+              ],
+              "confirmed": [
+                1772301900
+              ],
+              "reviewed": 4880,
+              "lifetime": 7194
+            },
+            {
+              "ids": [
+                702889,
+                702890
+              ],
+              "confirmed": [
+                1773752700
+              ],
+              "reviewed": 5434,
+              "lifetime": 7208
+            }
+          ],
+          "lag30": [
+            {
+              "ids": [
+                339808,
+                339826
+              ],
+              "confirmed": [
+                1572041736
+              ],
+              "reviewed": 2684,
+              "lifetime": 3014
+            },
+            {
+              "ids": [
+                339826,
+                339827
+              ],
+              "confirmed": [
+                1572042036
+              ],
+              "reviewed": 2384,
+              "lifetime": 2989
+            },
+            {
+              "ids": [
+                394231,
+                394237
+              ],
+              "confirmed": [
+                1624916467
+              ],
+              "reviewed": 4640,
+              "lifetime": 4970
+            },
+            {
+              "ids": [
+                394237,
+                394238
+              ],
+              "confirmed": [
+                1624916767
+              ],
+              "reviewed": 4343,
+              "lifetime": 4949
+            },
+            {
+              "ids": [
+                484450,
+                484451
+              ],
+              "confirmed": [
+                null,
+                null
+              ],
+              "reviewed": 0,
+              "lifetime": 262
+            },
+            {
+              "ids": [
+                511708,
+                511759
+              ],
+              "confirmed": [
+                null
+              ],
+              "reviewed": 0,
+              "lifetime": 11
+            },
+            {
+              "ids": [
+                522249,
+                522250
+              ],
+              "confirmed": [
+                null,
+                null,
+                1694767830
+              ],
+              "reviewed": 6175,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                522251,
+                522252
+              ],
+              "confirmed": [
+                null,
+                null,
+                null,
+                1694767230
+              ],
+              "reviewed": 6775,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                522254,
+                522255
+              ],
+              "confirmed": [
+                null,
+                null,
+                1694767530
+              ],
+              "reviewed": 6475,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                531043,
+                531044
+              ],
+              "confirmed": [
+                1697853483,
+                null
+              ],
+              "reviewed": 40,
+              "lifetime": 384
+            },
+            {
+              "ids": [
+                550405,
+                554219
+              ],
+              "confirmed": [
+                null
+              ],
+              "reviewed": 0,
+              "lifetime": 16
+            },
+            {
+              "ids": [
+                641743,
+                641744
+              ],
+              "confirmed": [
+                1746445950
+              ],
+              "reviewed": 356,
+              "lifetime": 686
+            },
+            {
+              "ids": [
+                655502,
+                655503
+              ],
+              "confirmed": [
+                1752587245
+              ],
+              "reviewed": 6878,
+              "lifetime": 7208
+            },
+            {
+              "ids": [
+                665121,
+                672214
+              ],
+              "confirmed": [
+                1760521904
+              ],
+              "reviewed": 7060,
+              "lifetime": 7390
+            },
+            {
+              "ids": [
+                690861,
+                690862
+              ],
+              "confirmed": [
+                1769251718
+              ],
+              "reviewed": 6885,
+              "lifetime": 7215
+            },
+            {
+              "ids": [
+                695483,
+                695484
+              ],
+              "confirmed": [
+                1770372468
+              ],
+              "reviewed": 6876,
+              "lifetime": 7206
+            },
+            {
+              "ids": [
+                699758,
+                699759
+              ],
+              "confirmed": [
+                1771935871
+              ],
+              "reviewed": 6953,
+              "lifetime": 7283
+            },
+            {
+              "ids": [
+                700846,
+                700847
+              ],
+              "confirmed": [
+                1772299916
+              ],
+              "reviewed": 6864,
+              "lifetime": 7194
+            },
+            {
+              "ids": [
+                702889,
+                702890
+              ],
+              "confirmed": [
+                1773751256
+              ],
+              "reviewed": 6878,
+              "lifetime": 7208
+            }
+          ],
+          "lag120": [
+            {
+              "ids": [
+                339808,
+                339826
+              ],
+              "confirmed": [
+                1572041826
+              ],
+              "reviewed": 2594,
+              "lifetime": 3014
+            },
+            {
+              "ids": [
+                339826,
+                339827
+              ],
+              "confirmed": [
+                1572042126
+              ],
+              "reviewed": 2294,
+              "lifetime": 2989
+            },
+            {
+              "ids": [
+                394231,
+                394237
+              ],
+              "confirmed": [
+                1624916557
+              ],
+              "reviewed": 4550,
+              "lifetime": 4970
+            },
+            {
+              "ids": [
+                394237,
+                394238
+              ],
+              "confirmed": [
+                1624916857
+              ],
+              "reviewed": 4253,
+              "lifetime": 4949
+            },
+            {
+              "ids": [
+                484450,
+                484451
+              ],
+              "confirmed": [
+                null,
+                null
+              ],
+              "reviewed": 0,
+              "lifetime": 262
+            },
+            {
+              "ids": [
+                511708,
+                511759
+              ],
+              "confirmed": [
+                null
+              ],
+              "reviewed": 0,
+              "lifetime": 11
+            },
+            {
+              "ids": [
+                522249,
+                522250
+              ],
+              "confirmed": [
+                null,
+                null,
+                1694767020
+              ],
+              "reviewed": 6985,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                522251,
+                522252
+              ],
+              "confirmed": [
+                null,
+                null,
+                null,
+                1694767320
+              ],
+              "reviewed": 6685,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                522254,
+                522255
+              ],
+              "confirmed": [
+                null,
+                null,
+                1694767620
+              ],
+              "reviewed": 6385,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                531043,
+                531044
+              ],
+              "confirmed": [
+                null,
+                null
+              ],
+              "reviewed": 0,
+              "lifetime": 384
+            },
+            {
+              "ids": [
+                550405,
+                554219
+              ],
+              "confirmed": [
+                null
+              ],
+              "reviewed": 0,
+              "lifetime": 16
+            },
+            {
+              "ids": [
+                641743,
+                641744
+              ],
+              "confirmed": [
+                1746446040
+              ],
+              "reviewed": 266,
+              "lifetime": 686
+            },
+            {
+              "ids": [
+                655502,
+                655503
+              ],
+              "confirmed": [
+                1752587335
+              ],
+              "reviewed": 6788,
+              "lifetime": 7208
+            },
+            {
+              "ids": [
+                665121,
+                672214
+              ],
+              "confirmed": [
+                1760521994
+              ],
+              "reviewed": 6970,
+              "lifetime": 7390
+            },
+            {
+              "ids": [
+                690861,
+                690862
+              ],
+              "confirmed": [
+                1769251808
+              ],
+              "reviewed": 6795,
+              "lifetime": 7215
+            },
+            {
+              "ids": [
+                695483,
+                695484
+              ],
+              "confirmed": [
+                1770372558
+              ],
+              "reviewed": 6786,
+              "lifetime": 7206
+            },
+            {
+              "ids": [
+                699758,
+                699759
+              ],
+              "confirmed": [
+                1771935961
+              ],
+              "reviewed": 6863,
+              "lifetime": 7283
+            },
+            {
+              "ids": [
+                700846,
+                700847
+              ],
+              "confirmed": [
+                1772300006
+              ],
+              "reviewed": 6774,
+              "lifetime": 7194
+            },
+            {
+              "ids": [
+                702889,
+                702890
+              ],
+              "confirmed": [
+                1773751346
+              ],
+              "reviewed": 6788,
+              "lifetime": 7208
+            }
+          ]
+        }
+      },
+      "60": {
+        "policies": {
+          "first": {
+            "mean_percent": 84.976683,
+            "reviewed_seconds": 88500,
+            "total_seconds": 90200,
+            "versions": 28,
+            "finished": 17,
+            "ever": 17,
+            "last": 15,
+            "attempts": 21,
+            "invalid_seconds": 240,
+            "work_seconds": 1260
+          },
+          "events": {
+            "mean_percent": 84.976683,
+            "reviewed_seconds": 88500,
+            "total_seconds": 90200,
+            "versions": 28,
+            "finished": 17,
+            "ever": 17,
+            "last": 15,
+            "attempts": 23,
+            "invalid_seconds": 360,
+            "work_seconds": 1380
+          },
+          "5min": {
+            "mean_percent": 75.600873,
+            "reviewed_seconds": 85653,
+            "total_seconds": 90200,
+            "versions": 28,
+            "finished": 16,
+            "ever": 16,
+            "last": 15,
+            "attempts": 20,
+            "invalid_seconds": 240,
+            "work_seconds": 1200
+          },
+          "hour": {
+            "mean_percent": 46.513815,
+            "reviewed_seconds": 61244,
+            "total_seconds": 90200,
+            "versions": 28,
+            "finished": 12,
+            "ever": 12,
+            "last": 12,
+            "attempts": 13,
+            "invalid_seconds": 60,
+            "work_seconds": 780
+          },
+          "lag30": {
+            "mean_percent": 83.475161,
+            "reviewed_seconds": 88170,
+            "total_seconds": 90200,
+            "versions": 28,
+            "finished": 17,
+            "ever": 17,
+            "last": 15,
+            "attempts": 18,
+            "invalid_seconds": 60,
+            "work_seconds": 1080
+          },
+          "lag120": {
+            "mean_percent": 78.714722,
+            "reviewed_seconds": 86820,
+            "total_seconds": 90200,
+            "versions": 28,
+            "finished": 17,
+            "ever": 17,
+            "last": 15,
+            "attempts": 17,
+            "invalid_seconds": 0,
+            "work_seconds": 1020
+          }
+        },
+        "offsets": {
+          "5min": [
+            75.600873,
+            75.327878,
+            80.066508,
+            81.138549,
+            78.098474
+          ],
+          "hour": [
+            46.513815,
+            45.953329,
+            45.392843,
+            47.461746,
+            46.90126,
+            46.340774,
+            45.780288,
+            45.219802,
+            44.659317,
+            44.098831,
+            43.538345,
+            53.042739,
+            55.727031,
+            53.750817,
+            51.774603,
+            49.959097,
+            49.188186,
+            48.417276,
+            47.646365,
+            46.875455,
+            48.706132,
+            47.935222,
+            47.164311,
+            46.393401,
+            45.62249,
+            44.85158,
+            44.080669,
+            45.943533,
+            45.172622,
+            44.401712,
+            51.051107,
+            50.408133,
+            49.765159,
+            48.994249,
+            48.223338,
+            47.452427,
+            53.186332,
+            56.180137,
+            55.409227,
+            54.638316,
+            53.867406,
+            53.096495,
+            54.954243,
+            54.183332,
+            56.03853,
+            55.267619,
+            54.496709,
+            61.092541,
+            59.861296,
+            58.630051,
+            57.398806,
+            56.167561,
+            54.936316,
+            57.583909,
+            55.530295,
+            53.476682,
+            51.423069,
+            49.369455,
+            47.809702,
+            47.109225
+          ]
+        },
+        "omitted_groups": [
+          {
+            "removed": [
+              339808,
+              339826,
+              339827
+            ],
+            "difference_pp": 9.326461
+          },
+          {
+            "removed": [
+              394231,
+              394237,
+              394238
+            ],
+            "difference_pp": 9.854967
+          },
+          {
+            "removed": [
+              484450,
+              484451
+            ],
+            "difference_pp": 6.207121
+          },
+          {
+            "removed": [
+              511708,
+              511759
+            ],
+            "difference_pp": 9.896689
+          },
+          {
+            "removed": [
+              522249,
+              522250
+            ],
+            "difference_pp": 9.896688
+          },
+          {
+            "removed": [
+              522251,
+              522252
+            ],
+            "difference_pp": 9.896688
+          },
+          {
+            "removed": [
+              522254,
+              522255
+            ],
+            "difference_pp": 9.896688
+          },
+          {
+            "removed": [
+              531043,
+              531044
+            ],
+            "difference_pp": 7.769953
+          },
+          {
+            "removed": [
+              550405,
+              554219
+            ],
+            "difference_pp": 9.896689
+          },
+          {
+            "removed": [
+              641743,
+              641744
+            ],
+            "difference_pp": 8.438963
+          },
+          {
+            "removed": [
+              655502,
+              655503
+            ],
+            "difference_pp": 9.7541
+          },
+          {
+            "removed": [
+              665121,
+              672214
+            ],
+            "difference_pp": 9.726789
+          },
+          {
+            "removed": [
+              690861,
+              690862
+            ],
+            "difference_pp": 9.810448
+          },
+          {
+            "removed": [
+              695483,
+              695484
+            ],
+            "difference_pp": 9.771793
+          },
+          {
+            "removed": [
+              699758,
+              699759
+            ],
+            "difference_pp": 9.851683
+          },
+          {
+            "removed": [
+              700846,
+              700847
+            ],
+            "difference_pp": 9.731427
+          },
+          {
+            "removed": [
+              702889,
+              702890
+            ],
+            "difference_pp": 9.685504
+          }
+        ],
+        "confirmations": {}
+      },
+      "600": {
+        "policies": {
+          "first": {
+            "mean_percent": 62.451144,
+            "reviewed_seconds": 75776,
+            "total_seconds": 90200,
+            "versions": 28,
+            "finished": 15,
+            "ever": 15,
+            "last": 15,
+            "attempts": 20,
+            "invalid_seconds": 3000,
+            "work_seconds": 12000
+          },
+          "events": {
+            "mean_percent": 62.451144,
+            "reviewed_seconds": 75776,
+            "total_seconds": 90200,
+            "versions": 28,
+            "finished": 15,
+            "ever": 15,
+            "last": 15,
+            "attempts": 20,
+            "invalid_seconds": 3000,
+            "work_seconds": 12000
+          },
+          "5min": {
+            "mean_percent": 59.306706,
+            "reviewed_seconds": 73344,
+            "total_seconds": 90200,
+            "versions": 28,
+            "finished": 14,
+            "ever": 14,
+            "last": 14,
+            "attempts": 18,
+            "invalid_seconds": 2400,
+            "work_seconds": 10800
+          },
+          "hour": {
+            "mean_percent": 39.743738,
+            "reviewed_seconds": 52604,
+            "total_seconds": 90200,
+            "versions": 28,
+            "finished": 12,
+            "ever": 12,
+            "last": 12,
+            "attempts": 13,
+            "invalid_seconds": 600,
+            "work_seconds": 7800
+          },
+          "lag30": {
+            "mean_percent": 61.835521,
+            "reviewed_seconds": 75326,
+            "total_seconds": 90200,
+            "versions": 28,
+            "finished": 15,
+            "ever": 15,
+            "last": 15,
+            "attempts": 18,
+            "invalid_seconds": 1800,
+            "work_seconds": 10800
+          },
+          "lag120": {
+            "mean_percent": 61.528873,
+            "reviewed_seconds": 75810,
+            "total_seconds": 90200,
+            "versions": 28,
+            "finished": 14,
+            "ever": 14,
+            "last": 14,
+            "attempts": 17,
+            "invalid_seconds": 1800,
+            "work_seconds": 10200
+          }
+        },
+        "offsets": {
+          "5min": [
+            59.306706,
+            60.443714,
+            62.264175,
+            61.252046,
+            60.500499
+          ],
+          "hour": [
+            39.743738,
+            39.183252,
+            38.622766,
+            40.691668,
+            40.131182,
+            39.570697,
+            39.010211,
+            38.449725,
+            37.889239,
+            37.328754,
+            36.768268,
+            43.427984,
+            42.657073,
+            41.886163,
+            41.115252,
+            40.344342,
+            39.573431,
+            38.802521,
+            38.03161,
+            37.2607,
+            39.091377,
+            38.320467,
+            37.549556,
+            36.778646,
+            36.007735,
+            35.236825,
+            34.465914,
+            36.328778,
+            35.557867,
+            34.786957,
+            40.412862,
+            39.641951,
+            40.150404,
+            39.379493,
+            38.608583,
+            37.837672,
+            44.145855,
+            46.565382,
+            45.794471,
+            45.023561,
+            44.25265,
+            43.552174,
+            45.515572,
+            44.850312,
+            46.81116,
+            46.1459,
+            45.48064,
+            48.039113,
+            46.913518,
+            46.04878,
+            45.38352,
+            44.788109,
+            44.227624,
+            43.667138,
+            43.106652,
+            42.546166,
+            41.985681,
+            41.425195,
+            40.864709,
+            40.304223
+          ]
+        },
+        "omitted_groups": [
+          {
+            "removed": [
+              339808,
+              339826,
+              339827
+            ],
+            "difference_pp": 2.361986
+          },
+          {
+            "removed": [
+              394231,
+              394237,
+              394238
+            ],
+            "difference_pp": 2.890491
+          },
+          {
+            "removed": [
+              484450,
+              484451
+            ],
+            "difference_pp": 3.319129
+          },
+          {
+            "removed": [
+              511708,
+              511759
+            ],
+            "difference_pp": 3.319129
+          },
+          {
+            "removed": [
+              522249,
+              522250
+            ],
+            "difference_pp": 3.319128
+          },
+          {
+            "removed": [
+              522251,
+              522252
+            ],
+            "difference_pp": 3.319128
+          },
+          {
+            "removed": [
+              522254,
+              522255
+            ],
+            "difference_pp": 3.319128
+          },
+          {
+            "removed": [
+              531043,
+              531044
+            ],
+            "difference_pp": 3.319129
+          },
+          {
+            "removed": [
+              550405,
+              554219
+            ],
+            "difference_pp": 3.319129
+          },
+          {
+            "removed": [
+              641743,
+              641744
+            ],
+            "difference_pp": 2.622659
+          },
+          {
+            "removed": [
+              655502,
+              655503
+            ],
+            "difference_pp": 3.17654
+          },
+          {
+            "removed": [
+              665121,
+              672214
+            ],
+            "difference_pp": 3.149229
+          },
+          {
+            "removed": [
+              690861,
+              690862
+            ],
+            "difference_pp": 3.232888
+          },
+          {
+            "removed": [
+              695483,
+              695484
+            ],
+            "difference_pp": 3.194232
+          },
+          {
+            "removed": [
+              699758,
+              699759
+            ],
+            "difference_pp": 3.274123
+          },
+          {
+            "removed": [
+              700846,
+              700847
+            ],
+            "difference_pp": 3.153867
+          },
+          {
+            "removed": [
+              702889,
+              702890
+            ],
+            "difference_pp": 3.107943
+          }
+        ],
+        "confirmations": {}
+      }
+    },
+    "reciprocal": {
+      "300": {
+        "policies": {
+          "first": {
+            "mean_percent": 78.293982,
+            "reviewed_seconds": 70528,
+            "total_seconds": 76738,
+            "versions": 21,
+            "finished": 13,
+            "ever": 13,
+            "last": 13,
+            "attempts": 15,
+            "invalid_seconds": 600,
+            "work_seconds": 4500
+          },
+          "events": {
+            "mean_percent": 78.293982,
+            "reviewed_seconds": 70528,
+            "total_seconds": 76738,
+            "versions": 21,
+            "finished": 13,
+            "ever": 13,
+            "last": 13,
+            "attempts": 15,
+            "invalid_seconds": 600,
+            "work_seconds": 4500
+          },
+          "5min": {
+            "mean_percent": 73.314188,
+            "reviewed_seconds": 68746,
+            "total_seconds": 76738,
+            "versions": 21,
+            "finished": 12,
+            "ever": 12,
+            "last": 12,
+            "attempts": 15,
+            "invalid_seconds": 900,
+            "work_seconds": 4500
+          },
+          "hour": {
+            "mean_percent": 52.987839,
+            "reviewed_seconds": 51140,
+            "total_seconds": 76738,
+            "versions": 21,
+            "finished": 11,
+            "ever": 11,
+            "last": 11,
+            "attempts": 11,
+            "invalid_seconds": 0,
+            "work_seconds": 3300
+          },
+          "lag30": {
+            "mean_percent": 77.051129,
+            "reviewed_seconds": 70138,
+            "total_seconds": 76738,
+            "versions": 21,
+            "finished": 13,
+            "ever": 13,
+            "last": 13,
+            "attempts": 15,
+            "invalid_seconds": 600,
+            "work_seconds": 4500
+          },
+          "lag120": {
+            "mean_percent": 75.155959,
+            "reviewed_seconds": 69918,
+            "total_seconds": 76738,
+            "versions": 21,
+            "finished": 12,
+            "ever": 12,
+            "last": 12,
+            "attempts": 14,
+            "invalid_seconds": 600,
+            "work_seconds": 4200
+          }
+        },
+        "offsets": {
+          "5min": [
+            73.314188,
+            73.148217,
+            76.407805,
+            76.207887,
+            74.347366
+          ],
+          "hour": [
+            52.987839,
+            52.285173,
+            51.582508,
+            54.448297,
+            53.745631,
+            53.042965,
+            52.340299,
+            51.637633,
+            50.934968,
+            50.232302,
+            49.529636,
+            48.82697,
+            48.124304,
+            47.421638,
+            46.718973,
+            46.016307,
+            45.313641,
+            44.610975,
+            43.908309,
+            43.205644,
+            46.033705,
+            45.331039,
+            44.628373,
+            43.925707,
+            43.223042,
+            42.520376,
+            41.81771,
+            44.689451,
+            43.986786,
+            43.28412,
+            52.130986,
+            51.42832,
+            51.593794,
+            50.891128,
+            50.188462,
+            49.485796,
+            57.957484,
+            62.017685,
+            61.315019,
+            60.612353,
+            59.909687,
+            59.207021,
+            62.07182,
+            61.369155,
+            64.230492,
+            63.527826,
+            62.825161,
+            66.141654,
+            64.814248,
+            63.486843,
+            62.159437,
+            60.832032,
+            59.504626,
+            59.007336,
+            57.203834,
+            56.501168,
+            55.798502,
+            55.095837,
+            54.393171,
+            53.690505
+          ]
+        },
+        "omitted_groups": [
+          {
+            "removed": [
+              394231,
+              394237,
+              394238
+            ],
+            "difference_pp": 4.92593
+          },
+          {
+            "removed": [
+              484450,
+              484451
+            ],
+            "difference_pp": 5.362855
+          },
+          {
+            "removed": [
+              522249,
+              522250
+            ],
+            "difference_pp": 5.362855
+          },
+          {
+            "removed": [
+              522251,
+              522252
+            ],
+            "difference_pp": 5.362855
+          },
+          {
+            "removed": [
+              522254,
+              522255
+            ],
+            "difference_pp": 5.362855
+          },
+          {
+            "removed": [
+              531043,
+              531044
+            ],
+            "difference_pp": 3.907554
+          },
+          {
+            "removed": [
+              641743,
+              641744
+            ],
+            "difference_pp": 3.344465
+          },
+          {
+            "removed": [
+              655502,
+              655503
+            ],
+            "difference_pp": 5.165425
+          },
+          {
+            "removed": [
+              690861,
+              690862
+            ],
+            "difference_pp": 5.243446
+          },
+          {
+            "removed": [
+              695483,
+              695484
+            ],
+            "difference_pp": 5.189922
+          },
+          {
+            "removed": [
+              699758,
+              699759
+            ],
+            "difference_pp": 5.30054
+          },
+          {
+            "removed": [
+              700846,
+              700847
+            ],
+            "difference_pp": 5.134033
+          },
+          {
+            "removed": [
+              702889,
+              702890
+            ],
+            "difference_pp": 5.070445
+          }
+        ],
+        "confirmations": {
+          "first": [
+            {
+              "ids": [
+                394231,
+                394237
+              ],
+              "confirmed": [
+                1624916437
+              ],
+              "reviewed": 4670,
+              "lifetime": 4970
+            },
+            {
+              "ids": [
+                394237,
+                394238
+              ],
+              "confirmed": [
+                1624916737
+              ],
+              "reviewed": 4373,
+              "lifetime": 4949
+            },
+            {
+              "ids": [
+                484450,
+                484451
+              ],
+              "confirmed": [
+                null
+              ],
+              "reviewed": 0,
+              "lifetime": 234
+            },
+            {
+              "ids": [
+                522249,
+                522250
+              ],
+              "confirmed": [
+                null,
+                null,
+                1694767800
+              ],
+              "reviewed": 6205,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                522251,
+                522252
+              ],
+              "confirmed": [
+                null,
+                null,
+                null,
+                1694767200
+              ],
+              "reviewed": 6805,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                522254,
+                522255
+              ],
+              "confirmed": [
+                null,
+                null,
+                1694767500
+              ],
+              "reviewed": 6505,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                531043,
+                531044
+              ],
+              "confirmed": [
+                1697853453
+              ],
+              "reviewed": 70,
+              "lifetime": 370
+            },
+            {
+              "ids": [
+                641743,
+                641744
+              ],
+              "confirmed": [
+                1746445920
+              ],
+              "reviewed": 386,
+              "lifetime": 686
+            },
+            {
+              "ids": [
+                655502,
+                655503
+              ],
+              "confirmed": [
+                1752587215
+              ],
+              "reviewed": 6908,
+              "lifetime": 7208
+            },
+            {
+              "ids": [
+                690861,
+                690862
+              ],
+              "confirmed": [
+                1769251688
+              ],
+              "reviewed": 6915,
+              "lifetime": 7215
+            },
+            {
+              "ids": [
+                695483,
+                695484
+              ],
+              "confirmed": [
+                1770372438
+              ],
+              "reviewed": 6906,
+              "lifetime": 7206
+            },
+            {
+              "ids": [
+                699758,
+                699759
+              ],
+              "confirmed": [
+                1771935841
+              ],
+              "reviewed": 6983,
+              "lifetime": 7283
+            },
+            {
+              "ids": [
+                700846,
+                700847
+              ],
+              "confirmed": [
+                1772299886
+              ],
+              "reviewed": 6894,
+              "lifetime": 7194
+            },
+            {
+              "ids": [
+                702889,
+                702890
+              ],
+              "confirmed": [
+                1773751226
+              ],
+              "reviewed": 6908,
+              "lifetime": 7208
+            }
+          ],
+          "events": [
+            {
+              "ids": [
+                394231,
+                394237
+              ],
+              "confirmed": [
+                1624916437
+              ],
+              "reviewed": 4670,
+              "lifetime": 4970
+            },
+            {
+              "ids": [
+                394237,
+                394238
+              ],
+              "confirmed": [
+                1624916737
+              ],
+              "reviewed": 4373,
+              "lifetime": 4949
+            },
+            {
+              "ids": [
+                484450,
+                484451
+              ],
+              "confirmed": [
+                null
+              ],
+              "reviewed": 0,
+              "lifetime": 234
+            },
+            {
+              "ids": [
+                522249,
+                522250
+              ],
+              "confirmed": [
+                null,
+                null,
+                1694767800
+              ],
+              "reviewed": 6205,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                522251,
+                522252
+              ],
+              "confirmed": [
+                null,
+                null,
+                null,
+                1694767200
+              ],
+              "reviewed": 6805,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                522254,
+                522255
+              ],
+              "confirmed": [
+                null,
+                null,
+                1694767500
+              ],
+              "reviewed": 6505,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                531043,
+                531044
+              ],
+              "confirmed": [
+                1697853453
+              ],
+              "reviewed": 70,
+              "lifetime": 370
+            },
+            {
+              "ids": [
+                641743,
+                641744
+              ],
+              "confirmed": [
+                1746445920
+              ],
+              "reviewed": 386,
+              "lifetime": 686
+            },
+            {
+              "ids": [
+                655502,
+                655503
+              ],
+              "confirmed": [
+                1752587215
+              ],
+              "reviewed": 6908,
+              "lifetime": 7208
+            },
+            {
+              "ids": [
+                690861,
+                690862
+              ],
+              "confirmed": [
+                1769251688
+              ],
+              "reviewed": 6915,
+              "lifetime": 7215
+            },
+            {
+              "ids": [
+                695483,
+                695484
+              ],
+              "confirmed": [
+                1770372438
+              ],
+              "reviewed": 6906,
+              "lifetime": 7206
+            },
+            {
+              "ids": [
+                699758,
+                699759
+              ],
+              "confirmed": [
+                1771935841
+              ],
+              "reviewed": 6983,
+              "lifetime": 7283
+            },
+            {
+              "ids": [
+                700846,
+                700847
+              ],
+              "confirmed": [
+                1772299886
+              ],
+              "reviewed": 6894,
+              "lifetime": 7194
+            },
+            {
+              "ids": [
+                702889,
+                702890
+              ],
+              "confirmed": [
+                1773751226
+              ],
+              "reviewed": 6908,
+              "lifetime": 7208
+            }
+          ],
+          "5min": [
+            {
+              "ids": [
+                394231,
+                394237
+              ],
+              "confirmed": [
+                1624916700
+              ],
+              "reviewed": 4407,
+              "lifetime": 4970
+            },
+            {
+              "ids": [
+                394237,
+                394238
+              ],
+              "confirmed": [
+                1624917000
+              ],
+              "reviewed": 4110,
+              "lifetime": 4949
+            },
+            {
+              "ids": [
+                484450,
+                484451
+              ],
+              "confirmed": [
+                null
+              ],
+              "reviewed": 0,
+              "lifetime": 234
+            },
+            {
+              "ids": [
+                522249,
+                522250
+              ],
+              "confirmed": [
+                null,
+                null,
+                1694767800
+              ],
+              "reviewed": 6205,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                522251,
+                522252
+              ],
+              "confirmed": [
+                null,
+                null,
+                null,
+                1694767200
+              ],
+              "reviewed": 6805,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                522254,
+                522255
+              ],
+              "confirmed": [
+                null,
+                null,
+                1694767500
+              ],
+              "reviewed": 6505,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                531043,
+                531044
+              ],
+              "confirmed": [
+                null
+              ],
+              "reviewed": 0,
+              "lifetime": 370
+            },
+            {
+              "ids": [
+                641743,
+                641744
+              ],
+              "confirmed": [
+                1746446100
+              ],
+              "reviewed": 206,
+              "lifetime": 686
+            },
+            {
+              "ids": [
+                655502,
+                655503
+              ],
+              "confirmed": [
+                1752587400
+              ],
+              "reviewed": 6723,
+              "lifetime": 7208
+            },
+            {
+              "ids": [
+                690861,
+                690862
+              ],
+              "confirmed": [
+                1769251800
+              ],
+              "reviewed": 6803,
+              "lifetime": 7215
+            },
+            {
+              "ids": [
+                695483,
+                695484
+              ],
+              "confirmed": [
+                1770372600
+              ],
+              "reviewed": 6744,
+              "lifetime": 7206
+            },
+            {
+              "ids": [
+                699758,
+                699759
+              ],
+              "confirmed": [
+                1771935900
+              ],
+              "reviewed": 6924,
+              "lifetime": 7283
+            },
+            {
+              "ids": [
+                700846,
+                700847
+              ],
+              "confirmed": [
+                1772300100
+              ],
+              "reviewed": 6680,
+              "lifetime": 7194
+            },
+            {
+              "ids": [
+                702889,
+                702890
+              ],
+              "confirmed": [
+                1773751500
+              ],
+              "reviewed": 6634,
+              "lifetime": 7208
+            }
+          ],
+          "hour": [
+            {
+              "ids": [
+                394231,
+                394237
+              ],
+              "confirmed": [
+                1624917900
+              ],
+              "reviewed": 3207,
+              "lifetime": 4970
+            },
+            {
+              "ids": [
+                394237,
+                394238
+              ],
+              "confirmed": [
+                1624918200
+              ],
+              "reviewed": 2910,
+              "lifetime": 4949
+            },
+            {
+              "ids": [
+                484450,
+                484451
+              ],
+              "confirmed": [
+                null
+              ],
+              "reviewed": 0,
+              "lifetime": 234
+            },
+            {
+              "ids": [
+                522249,
+                522250
+              ],
+              "confirmed": [
+                null,
+                null,
+                1694768700
+              ],
+              "reviewed": 5305,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                522251,
+                522252
+              ],
+              "confirmed": [
+                null,
+                null,
+                null,
+                1694769000
+              ],
+              "reviewed": 5005,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                522254,
+                522255
+              ],
+              "confirmed": [
+                null,
+                null,
+                1694769300
+              ],
+              "reviewed": 4705,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                531043,
+                531044
+              ],
+              "confirmed": [
+                null
+              ],
+              "reviewed": 0,
+              "lifetime": 370
+            },
+            {
+              "ids": [
+                641743,
+                641744
+              ],
+              "confirmed": [
+                null
+              ],
+              "reviewed": 0,
+              "lifetime": 686
+            },
+            {
+              "ids": [
+                655502,
+                655503
+              ],
+              "confirmed": [
+                1752588300
+              ],
+              "reviewed": 5823,
+              "lifetime": 7208
+            },
+            {
+              "ids": [
+                690861,
+                690862
+              ],
+              "confirmed": [
+                1769252700
+              ],
+              "reviewed": 5903,
+              "lifetime": 7215
+            },
+            {
+              "ids": [
+                695483,
+                695484
+              ],
+              "confirmed": [
+                1770375900
+              ],
+              "reviewed": 3444,
+              "lifetime": 7206
+            },
+            {
+              "ids": [
+                699758,
+                699759
+              ],
+              "confirmed": [
+                1771938300
+              ],
+              "reviewed": 4524,
+              "lifetime": 7283
+            },
+            {
+              "ids": [
+                700846,
+                700847
+              ],
+              "confirmed": [
+                1772301900
+              ],
+              "reviewed": 4880,
+              "lifetime": 7194
+            },
+            {
+              "ids": [
+                702889,
+                702890
+              ],
+              "confirmed": [
+                1773752700
+              ],
+              "reviewed": 5434,
+              "lifetime": 7208
+            }
+          ],
+          "lag30": [
+            {
+              "ids": [
+                394231,
+                394237
+              ],
+              "confirmed": [
+                1624916467
+              ],
+              "reviewed": 4640,
+              "lifetime": 4970
+            },
+            {
+              "ids": [
+                394237,
+                394238
+              ],
+              "confirmed": [
+                1624916767
+              ],
+              "reviewed": 4343,
+              "lifetime": 4949
+            },
+            {
+              "ids": [
+                484450,
+                484451
+              ],
+              "confirmed": [
+                null
+              ],
+              "reviewed": 0,
+              "lifetime": 234
+            },
+            {
+              "ids": [
+                522249,
+                522250
+              ],
+              "confirmed": [
+                null,
+                null,
+                1694767830
+              ],
+              "reviewed": 6175,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                522251,
+                522252
+              ],
+              "confirmed": [
+                null,
+                null,
+                null,
+                1694767230
+              ],
+              "reviewed": 6775,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                522254,
+                522255
+              ],
+              "confirmed": [
+                null,
+                null,
+                1694767530
+              ],
+              "reviewed": 6475,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                531043,
+                531044
+              ],
+              "confirmed": [
+                1697853483
+              ],
+              "reviewed": 40,
+              "lifetime": 370
+            },
+            {
+              "ids": [
+                641743,
+                641744
+              ],
+              "confirmed": [
+                1746445950
+              ],
+              "reviewed": 356,
+              "lifetime": 686
+            },
+            {
+              "ids": [
+                655502,
+                655503
+              ],
+              "confirmed": [
+                1752587245
+              ],
+              "reviewed": 6878,
+              "lifetime": 7208
+            },
+            {
+              "ids": [
+                690861,
+                690862
+              ],
+              "confirmed": [
+                1769251718
+              ],
+              "reviewed": 6885,
+              "lifetime": 7215
+            },
+            {
+              "ids": [
+                695483,
+                695484
+              ],
+              "confirmed": [
+                1770372468
+              ],
+              "reviewed": 6876,
+              "lifetime": 7206
+            },
+            {
+              "ids": [
+                699758,
+                699759
+              ],
+              "confirmed": [
+                1771935871
+              ],
+              "reviewed": 6953,
+              "lifetime": 7283
+            },
+            {
+              "ids": [
+                700846,
+                700847
+              ],
+              "confirmed": [
+                1772299916
+              ],
+              "reviewed": 6864,
+              "lifetime": 7194
+            },
+            {
+              "ids": [
+                702889,
+                702890
+              ],
+              "confirmed": [
+                1773751256
+              ],
+              "reviewed": 6878,
+              "lifetime": 7208
+            }
+          ],
+          "lag120": [
+            {
+              "ids": [
+                394231,
+                394237
+              ],
+              "confirmed": [
+                1624916557
+              ],
+              "reviewed": 4550,
+              "lifetime": 4970
+            },
+            {
+              "ids": [
+                394237,
+                394238
+              ],
+              "confirmed": [
+                1624916857
+              ],
+              "reviewed": 4253,
+              "lifetime": 4949
+            },
+            {
+              "ids": [
+                484450,
+                484451
+              ],
+              "confirmed": [
+                null
+              ],
+              "reviewed": 0,
+              "lifetime": 234
+            },
+            {
+              "ids": [
+                522249,
+                522250
+              ],
+              "confirmed": [
+                null,
+                null,
+                1694767020
+              ],
+              "reviewed": 6985,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                522251,
+                522252
+              ],
+              "confirmed": [
+                null,
+                null,
+                null,
+                1694767320
+              ],
+              "reviewed": 6685,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                522254,
+                522255
+              ],
+              "confirmed": [
+                null,
+                null,
+                1694767620
+              ],
+              "reviewed": 6385,
+              "lifetime": 7405
+            },
+            {
+              "ids": [
+                531043,
+                531044
+              ],
+              "confirmed": [
+                null
+              ],
+              "reviewed": 0,
+              "lifetime": 370
+            },
+            {
+              "ids": [
+                641743,
+                641744
+              ],
+              "confirmed": [
+                1746446040
+              ],
+              "reviewed": 266,
+              "lifetime": 686
+            },
+            {
+              "ids": [
+                655502,
+                655503
+              ],
+              "confirmed": [
+                1752587335
+              ],
+              "reviewed": 6788,
+              "lifetime": 7208
+            },
+            {
+              "ids": [
+                690861,
+                690862
+              ],
+              "confirmed": [
+                1769251808
+              ],
+              "reviewed": 6795,
+              "lifetime": 7215
+            },
+            {
+              "ids": [
+                695483,
+                695484
+              ],
+              "confirmed": [
+                1770372558
+              ],
+              "reviewed": 6786,
+              "lifetime": 7206
+            },
+            {
+              "ids": [
+                699758,
+                699759
+              ],
+              "confirmed": [
+                1771935961
+              ],
+              "reviewed": 6863,
+              "lifetime": 7283
+            },
+            {
+              "ids": [
+                700846,
+                700847
+              ],
+              "confirmed": [
+                1772300006
+              ],
+              "reviewed": 6774,
+              "lifetime": 7194
+            },
+            {
+              "ids": [
+                702889,
+                702890
+              ],
+              "confirmed": [
+                1773751346
+              ],
+              "reviewed": 6788,
+              "lifetime": 7208
+            }
+          ]
+        }
+      },
+      "60": {
+        "policies": {
+          "first": {
+            "mean_percent": 95.109949,
+            "reviewed_seconds": 75322,
+            "total_seconds": 76738,
+            "versions": 21,
+            "finished": 14,
+            "ever": 14,
+            "last": 14,
+            "attempts": 16,
+            "invalid_seconds": 120,
+            "work_seconds": 960
+          },
+          "events": {
+            "mean_percent": 95.109949,
+            "reviewed_seconds": 75322,
+            "total_seconds": 76738,
+            "versions": 21,
+            "finished": 14,
+            "ever": 14,
+            "last": 14,
+            "attempts": 16,
+            "invalid_seconds": 120,
+            "work_seconds": 960
+          },
+          "5min": {
+            "mean_percent": 83.332313,
+            "reviewed_seconds": 73289,
+            "total_seconds": 76738,
+            "versions": 21,
+            "finished": 13,
+            "ever": 13,
+            "last": 13,
+            "attempts": 16,
+            "invalid_seconds": 180,
+            "work_seconds": 960
+          },
+          "hour": {
+            "mean_percent": 56.839404,
+            "reviewed_seconds": 54740,
+            "total_seconds": 76738,
+            "versions": 21,
+            "finished": 11,
+            "ever": 11,
+            "last": 11,
+            "attempts": 11,
+            "invalid_seconds": 0,
+            "work_seconds": 660
+          },
+          "lag30": {
+            "mean_percent": 93.124973,
+            "reviewed_seconds": 75082,
+            "total_seconds": 76738,
+            "versions": 21,
+            "finished": 14,
+            "ever": 14,
+            "last": 14,
+            "attempts": 15,
+            "invalid_seconds": 60,
+            "work_seconds": 900
+          },
+          "lag120": {
+            "mean_percent": 86.822788,
+            "reviewed_seconds": 74002,
+            "total_seconds": 76738,
+            "versions": 21,
+            "finished": 14,
+            "ever": 14,
+            "last": 14,
+            "attempts": 14,
+            "invalid_seconds": 0,
+            "work_seconds": 840
+          }
+        },
+        "offsets": {
+          "5min": [
+            83.332313,
+            81.835279,
+            88.83875,
+            90.610419,
+            86.590211
+          ],
+          "hour": [
+            56.839404,
+            56.136738,
+            55.434073,
+            58.299862,
+            57.597196,
+            56.89453,
+            56.191864,
+            55.489198,
+            54.786533,
+            54.083867,
+            53.381201,
+            52.678535,
+            57.226175,
+            54.692007,
+            52.157839,
+            49.867872,
+            49.165206,
+            48.46254,
+            47.759874,
+            47.057209,
+            49.88527,
+            49.182604,
+            48.479938,
+            47.777272,
+            47.074607,
+            46.371941,
+            45.669275,
+            48.541016,
+            47.838351,
+            47.135685,
+            56.503435,
+            55.974397,
+            55.445359,
+            54.742693,
+            54.040027,
+            53.337361,
+            61.462658,
+            65.86925,
+            65.166584,
+            64.463918,
+            63.761252,
+            63.058587,
+            65.923385,
+            65.22072,
+            68.082057,
+            67.379392,
+            66.676726,
+            72.492177,
+            71.164772,
+            69.837366,
+            68.509961,
+            67.182555,
+            65.85515,
+            69.991065,
+            67.505358,
+            65.019651,
+            62.533945,
+            60.048238,
+            58.244736,
+            57.54207
+          ]
+        },
+        "omitted_groups": [
+          {
+            "removed": [
+              394231,
+              394237,
+              394238
+            ],
+            "difference_pp": 12.856746
+          },
+          {
+            "removed": [
+              484450,
+              484451
+            ],
+            "difference_pp": 6.963687
+          },
+          {
+            "removed": [
+              522249,
+              522250
+            ],
+            "difference_pp": 12.683608
+          },
+          {
+            "removed": [
+              522251,
+              522252
+            ],
+            "difference_pp": 12.683608
+          },
+          {
+            "removed": [
+              522254,
+              522255
+            ],
+            "difference_pp": 12.683608
+          },
+          {
+            "removed": [
+              531043,
+              531044
+            ],
+            "difference_pp": 9.627475
+          },
+          {
+            "removed": [
+              641743,
+              641744
+            ],
+            "difference_pp": 10.665218
+          },
+          {
+            "removed": [
+              655502,
+              655503
+            ],
+            "difference_pp": 12.486178
+          },
+          {
+            "removed": [
+              690861,
+              690862
+            ],
+            "difference_pp": 12.564199
+          },
+          {
+            "removed": [
+              695483,
+              695484
+            ],
+            "difference_pp": 12.510676
+          },
+          {
+            "removed": [
+              699758,
+              699759
+            ],
+            "difference_pp": 12.621293
+          },
+          {
+            "removed": [
+              700846,
+              700847
+            ],
+            "difference_pp": 12.454785
+          },
+          {
+            "removed": [
+              702889,
+              702890
+            ],
+            "difference_pp": 12.391198
+          }
+        ],
+        "confirmations": {}
+      },
+      "600": {
+        "policies": {
+          "first": {
+            "mean_percent": 68.136337,
+            "reviewed_seconds": 64758,
+            "total_seconds": 76738,
+            "versions": 21,
+            "finished": 12,
+            "ever": 12,
+            "last": 12,
+            "attempts": 15,
+            "invalid_seconds": 1800,
+            "work_seconds": 9000
+          },
+          "events": {
+            "mean_percent": 68.136337,
+            "reviewed_seconds": 64758,
+            "total_seconds": 76738,
+            "versions": 21,
+            "finished": 12,
+            "ever": 12,
+            "last": 12,
+            "attempts": 15,
+            "invalid_seconds": 1800,
+            "work_seconds": 9000
+          },
+          "5min": {
+            "mean_percent": 65.486653,
+            "reviewed_seconds": 63140,
+            "total_seconds": 76738,
+            "versions": 21,
+            "finished": 11,
+            "ever": 11,
+            "last": 11,
+            "attempts": 15,
+            "invalid_seconds": 2400,
+            "work_seconds": 9000
+          },
+          "hour": {
+            "mean_percent": 48.173383,
+            "reviewed_seconds": 46640,
+            "total_seconds": 76738,
+            "versions": 21,
+            "finished": 11,
+            "ever": 11,
+            "last": 11,
+            "attempts": 11,
+            "invalid_seconds": 0,
+            "work_seconds": 6600
+          },
+          "lag30": {
+            "mean_percent": 67.472634,
+            "reviewed_seconds": 64398,
+            "total_seconds": 76738,
+            "versions": 21,
+            "finished": 12,
+            "ever": 12,
+            "last": 12,
+            "attempts": 15,
+            "invalid_seconds": 1800,
+            "work_seconds": 9000
+          },
+          "lag120": {
+            "mean_percent": 67.571823,
+            "reviewed_seconds": 65152,
+            "total_seconds": 76738,
+            "versions": 21,
+            "finished": 11,
+            "ever": 11,
+            "last": 11,
+            "attempts": 14,
+            "invalid_seconds": 1800,
+            "work_seconds": 8400
+          }
+        },
+        "offsets": {
+          "5min": [
+            65.486653,
+            65.945422,
+            68.469651,
+            67.439616,
+            66.76323
+          ],
+          "hour": [
+            48.173383,
+            47.470717,
+            46.768051,
+            49.63384,
+            48.931175,
+            48.228509,
+            47.525843,
+            46.823177,
+            46.120511,
+            45.417845,
+            44.71518,
+            44.012514,
+            43.309848,
+            42.607182,
+            41.904516,
+            41.201851,
+            40.499185,
+            39.796519,
+            39.093853,
+            38.391187,
+            41.219249,
+            40.516583,
+            39.813917,
+            39.111251,
+            38.408585,
+            37.705919,
+            37.003254,
+            39.874995,
+            39.172329,
+            38.469663,
+            46.44839,
+            45.745725,
+            46.779337,
+            46.076672,
+            45.374006,
+            44.67134,
+            53.576015,
+            57.203228,
+            56.500563,
+            55.797897,
+            55.095231,
+            54.392565,
+            57.257364,
+            56.554698,
+            59.416036,
+            58.71337,
+            58.010704,
+            58.203499,
+            56.876093,
+            55.902707,
+            55.200041,
+            54.497375,
+            53.794709,
+            53.092044,
+            52.389378,
+            51.686712,
+            50.984046,
+            50.28138,
+            49.578715,
+            48.876049
+          ]
+        },
+        "omitted_groups": [
+          {
+            "removed": [
+              394231,
+              394237,
+              394238
+            ],
+            "difference_pp": 2.207468
+          },
+          {
+            "removed": [
+              484450,
+              484451
+            ],
+            "difference_pp": 2.853506
+          },
+          {
+            "removed": [
+              522249,
+              522250
+            ],
+            "difference_pp": 2.853506
+          },
+          {
+            "removed": [
+              522251,
+              522252
+            ],
+            "difference_pp": 2.853506
+          },
+          {
+            "removed": [
+              522254,
+              522255
+            ],
+            "difference_pp": 2.853506
+          },
+          {
+            "removed": [
+              531043,
+              531044
+            ],
+            "difference_pp": 2.853506
+          },
+          {
+            "removed": [
+              641743,
+              641744
+            ],
+            "difference_pp": 1.889165
+          },
+          {
+            "removed": [
+              655502,
+              655503
+            ],
+            "difference_pp": 2.656076
+          },
+          {
+            "removed": [
+              690861,
+              690862
+            ],
+            "difference_pp": 2.734097
+          },
+          {
+            "removed": [
+              695483,
+              695484
+            ],
+            "difference_pp": 2.680574
+          },
+          {
+            "removed": [
+              699758,
+              699759
+            ],
+            "difference_pp": 2.79119
+          },
+          {
+            "removed": [
+              700846,
+              700847
+            ],
+            "difference_pp": 2.624683
+          },
+          {
+            "removed": [
+              702889,
+              702890
+            ],
+            "difference_pp": 2.561096
+          }
+        ],
+        "confirmations": {}
+      }
+    }
+  }
+}

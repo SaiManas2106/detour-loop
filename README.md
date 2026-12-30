@@ -14,7 +14,7 @@ At Boston’s Maverick station, elevator 965’s outage notice sent passengers t
 2. **Busan** — Select **Both lifts**. Simulated closures turn backup instructions into a loop.
 3. **Try an edit** — Turn a direction into a warning. One conflict remains. [Try an unnumbered lift](https://saimanas2106.github.io/detour-loop/demo/#location).
 4. **Evidence** — Add the recorded Pinecone ranks. Try [an editor’s decision](https://saimanas2106.github.io/detour-loop/demo/#decision). Which list explains both the route and the fare?
-5. **Impact** — [Test 123 simulated errors](https://saimanas2106.github.io/detour-loop/demo/#copy). [Can one editor finish in time?](https://saimanas2106.github.io/detour-loop/window/)
+5. **Impact** — [Test 123 simulated errors](https://saimanas2106.github.io/detour-loop/demo/#copy). [Can one editor finish in time?](https://saimanas2106.github.io/detour-loop/window/) · [After revisions](docs/current-review.md)
 
 [![Maverick’s two conflicting directions and the editor’s decision](docs/guided-review.png)](https://saimanas2106.github.io/detour-loop/demo/)
 
@@ -25,9 +25,9 @@ At Boston’s Maverick station, elevator 965’s outage notice sent passengers t
 | What should I open first? | **22 → 12 sentences** across five fictional drafts. All 12 relevant lines retained, matching a simple rule. | [Inspect each sentence](https://saimanas2106.github.io/detour-loop/demo/#impact) |
 | What if there’s only a landmark? | **2 → 28 of 28** controlled edits explained across nine languages. Zero false changes on 14 controls. | [Try the edits](https://saimanas2106.github.io/detour-loop/demo/#location) · [Separate field check](docs/wayfinding-confirmation.md) |
 | Closed lift in the draft? | **0 → 24 of 24** conflicts explained in controlled drafts. No reuse warning on 24 different IDs. | [Switch drafts](https://saimanas2106.github.io/detour-loop/demo/#closure) · [Ferry field check](docs/closure-results.md) |
-| Could a backup fail during maintenance? | **84 reciprocal pairs** across 74 station names in 932 Busan records. Real plans, simulated failures. | [Try both lifts](https://saimanas2106.github.io/detour-loop/demo/#busan) |
-| Does it transfer across languages? | **268 passages in 13 languages** across 16 rounds. Three-field agreement rose from 128 to 226 on replay. | [Compare individual readings](https://saimanas2106.github.io/detour-loop/demo/#languages) |
-| Can it keep checking when little changes? | **119.86 → 4.76 seconds** median engine time on one laptop. Reusing readings gave identical results at all 8,664 hourly checks. | [Inspect six timing pairs](https://saimanas2106.github.io/detour-loop/demo/#performance) |
+| Could a backup fail during maintenance? | **84 reciprocal pairs** across 74 station names in 932 Busan records. Real plans, simulated failures. | [Busan](https://saimanas2106.github.io/detour-loop/demo/#busan) · [Buffalo](docs/street-review.md) |
+| Which languages did you test? | **268 passages in 13 languages** across 16 rounds. Three-field agreement rose from 128 to 226 on replay. | [Compare individual readings](https://saimanas2106.github.io/detour-loop/demo/#languages) |
+| How fast are rechecks? | **119.86 → 4.76 seconds** median engine time on one laptop. Reusing readings gave identical results at all 8,664 hourly checks. | [Inspect six timing pairs](https://saimanas2106.github.io/detour-loop/demo/#performance) |
 
 [124/124 passenger links](docs/lamp-wording.md) in 151 Boston notices. [95%+ precision at 65/65 line widths](docs/reflow.md) on 196 familiar notices. AI-assisted labels. [New operators](docs/frozen-operators.md) · [Salvador misses](docs/cabin-trial.md) · [Workload](docs/impact.md) · [Timing study](docs/timed-review.md). Staff savings remain unmeasured.
 
