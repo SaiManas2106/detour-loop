@@ -27,3 +27,17 @@ Yasu and Munich give new location instructions on public authority sources. St. 
 Each location label identifies a particular occurrence of the distinguishing place, including the named footbridge, the street, the first direction attached to the lift, or the end of the building. A correct reading requires an instruction for that lift and the exact printed place. No credit for finding the station elsewhere. An unnumbered highlight on an excerpt with no such instruction is an extra prompt. A passenger ID and an affected ID are separate links. The guide excerpt begins at the numbered instruction. The existence of guide IDs does not qualify as a replacement in an outage notice.
 
 Use the original language, remove layout markup and join wrapped lines, retaining digits and punctuation. Check public labels against the entire earlier register, normalized passages, host families and masked templates. Reject repeats. Direct access here describes reading the publisher's page or file. Judgments about operators and network relationships still require manual review. Text stays in a private local archive. No traveller should base a trip on these historical examples.
+
+## First readings
+
+The [labels](https://github.com/SaiManas2106/detour-loop/commit/9f78e30) were committed before recording the [coordinates and equipment](../data/assistance-wayfinding-first.json). Both readers gave identical results on every excerpt.
+
+| Group | Instruction present and highlighted | Exact place with instruction | Correct unavailable IDs | Extra location prompts on other excerpts |
+|---|---:|---:|---:|---:|
+| Two new direct operator outages | None present | None present | 0/2 | 0/2 |
+| Eight other new publishers | 2/2 | 0/2 | None present | 0/6 |
+| Three familiar settings | 2/2 | 1/2 | None present | 0/1 |
+
+Both versions missed the German and Italian affected IDs. Neither promoted a closed unit to a recommendation. The two passenger links in the third-party guide were found, with no extras elsewhere. Neither precision nor recall on numbered alternative lifts can be estimated from the new operators. Both versions found the campus location but missed the footbridge, the street shared with other access points and the direction before the lift noun. The [controlled edits](location-transfer.md) improved. This first check does not demonstrate transfer of that improvement.
+
+From the project root run `python -B tools/wayfinding_check.py` to check novelty and rescore saved coordinates. Add `--captures artifacts` with the original private excerpts to reproduce the extraction. Recording is exclusive so an existing file cannot be overwritten by the command.

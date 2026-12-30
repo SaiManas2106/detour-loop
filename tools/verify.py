@@ -115,6 +115,7 @@ def main():
         ("signs retest", [*PYTHON, "tools/sign_check.py", "--current"]),
         ("follow-up search", [*PYTHON, "tools/followup.py"]),
         ("initial review depth", [*PYTHON, "tools/review_depth.py"]),
+        ("first outside locations", [*PYTHON, "tools/wayfinding_check.py"]),
         ("location edits", [*PYTHON, "tools/where_lift.py"]),
         ("authority controls", [*PYTHON, "tools/authority_check.py"]),
         ("third line comparison", [*PYTHON, "tools/second_look.py"]),
