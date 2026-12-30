@@ -6,7 +6,8 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const folder=path.resolve('artifacts');
 const source=['multilingual','linked','actions','advice','cues','nordic','priority','travel'].map(k=>path.join(folder,k+'-field-20261229.json'));
-source.push(path.join(folder,'works-field-20261230.json'),path.join(folder,'dated-field-20261230.json'));
+source.push(path.join(folder,'works-field-20261230.json'),path.join(folder,'dated-field-20261230.json'),
+ path.join(folder,'banks-field-20261230.json'));
 const url=pathToFileURL(path.join(folder,'Field-review.html')).href;
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,headless:true});
@@ -44,7 +45,8 @@ const url=pathToFileURL(path.join(folder,'Field-review.html')).href;
     await page.click('#next');
     assert.match(await page.innerText('#message'),/Complete all/);
     await page.fill('#passenger','none');
-    await page.fill('#closed','?');
+    const closed=lang==='ja'?Array.from({length:16},(_,i)=>String(i+1)).join(','):'?';
+    await page.fill('#closed',closed);
     await page.selectOption('#condition','?');
     await page.selectOption('#decision','clarify');
     await page.locator('#next').press('Enter');
@@ -58,13 +60,13 @@ const url=pathToFileURL(path.join(folder,'Field-review.html')).href;
     assert.equal(download.suggestedFilename(),'detour-field-'+slot+'.json');
     const out=JSON.parse(fs.readFileSync(await download.path(),'utf8'));
     assert.equal(out.slot,slot);
-    assert.deepEqual(Object.values(out.answers),[{passenger:'none',closed:'?',condition:'?',decision:'clarify'}]);
+    assert.deepEqual(Object.values(out.answers),[{passenger:'none',closed,condition:'?',decision:'clarify'}]);
     assert.equal(JSON.stringify(out).includes('"text"'),false);
     await download.delete();
    }
    await page.close();
   }
-  assert.equal(n,161);
+  assert.equal(n,182);
   const nor=await browser.newPage({offline:true,viewport:{width:360,height:800}});
   nor.setDefaultTimeout(5000);
   const orders=[];
@@ -90,6 +92,6 @@ const url=pathToFileURL(path.join(folder,'Field-review.html')).href;
   assert.ok(orders[0].every((v,i)=>v===orders[1][11-i]),'Check reversed presentation order');
   await nor.close();
   assert.deepEqual(errors,[]);
-  console.log('Offline forms passed. 161 source versions, 12 languages, three widths, tamper rejection, reversed Norwegian sessions and private export.');
+  console.log('Offline forms passed. 182 source versions, 12 languages, three widths, tamper rejection, reversed Norwegian sessions and private export.');
  }finally{await browser.close()}
 })().catch(err=>{console.error(err.message.slice(0,250));process.exitCode=1});

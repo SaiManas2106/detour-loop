@@ -15,7 +15,8 @@ from tools.actions_check import audit, unseen
 ROUNDS = {"multilingual": multilingual_check.NEW, "linked": linked_check.NEW, "actions": actions_check.NEW,
           "advice": advice_check.NEW, "cues": cues_check.NEW, "nordic": nordic_check.NEW,
           "priority": priority_check.NEW, "travel": priority_check.TRAVEL,
-          "works": priority_check.WORKS, "dated": priority_check.DATED}
+          "works": priority_check.WORKS, "dated": priority_check.DATED,
+          "banks": priority_check.BANKS}
 FIELDS = ("passenger", "closed", "condition", "decision")
 OPTIONS = {"condition": ("yes", "no", "?"), "decision": ("keep", "clarify", "hold", "?")}
 VERSION = "field-1"
@@ -52,7 +53,7 @@ def ids(raw):
         return None
     if raw == "none":
         return ()
-    if not isinstance(raw, str) or not re.fullmatch(r"[A-Z0-9-]{1,10}(,[A-Z0-9-]{1,10}){0,14}", raw):
+    if not isinstance(raw, str) or not re.fullmatch(r"[A-Z0-9-]{1,10}(,[A-Z0-9-]{1,10}){0,31}", raw):
         raise ValueError("Expected printed IDs, none or ?")
     parts = raw.split(",")
     if len(set(parts)) != len(parts) or not all(

@@ -59,7 +59,7 @@ class IndependentReviewTest(unittest.TestCase):
         partial = panel.coverage(self.a, self.b)
         self.assertEqual(sum(r["paired"] for r in partial.values()), 2)
         self.assertEqual(sum(r["one_only"] for r in partial.values()), 1)
-        self.assertEqual(sum(r["absent"] for r in partial.values()), 158)
+        self.assertEqual(sum(r["absent"] for r in partial.values()), 179)
         self.assertNotIn(x, json.dumps(partial))
         self.assertNotIn("condition", json.dumps(partial))
         with self.assertRaises(ValueError):
@@ -124,11 +124,18 @@ class IndependentReviewTest(unittest.TestCase):
         self.assertEqual(report["priority"]["eligible"], 12)
         self.assertEqual(report["priority"]["referrals"]["agreed"], 1)
 
+    def test_full_closure_lists_are_accepted_with_a_limit(self):
+        for size in (16, 32):
+            names = [str(n) for n in range(1, size + 1)]
+            self.assertEqual(panel.ids(",".join(names)), tuple(sorted(names)))
+        with self.assertRaises(ValueError):
+            panel.ids(",".join(str(n) for n in range(1, 34)))
+
     def test_blank_form_separates_first_readings_from_eligible_passages(self):
         items = panel.catalog()
         self.assertEqual(Counter(i["batch"] for i in items.values()),
                          dict(multilingual=16, linked=14, actions=10, advice=20, cues=19, nordic=16,
-                              priority=20, travel=11, works=19, dated=16))
+                              priority=20, travel=11, works=19, dated=16, banks=21))
         self.assertEqual(len({i["lang"] for i in items.values()}), 12)
         html = panel.form()
         for text in ('"expected"', '"recommendations"', '"current"', '"sha256"', "https://", "fetch("):
