@@ -1,12 +1,18 @@
 # Detour Loop at Hack-mas 2026
 
-Review date · December 28, 2026 · Fly event page and submission form rechecked December 29
+Review date · December 30, 2026 · Fly event page and submission form rechecked December 30
+
+## The first minute
+
+Start the [guided review](https://saimanas2106.github.io/detour-loop/demo/). Move from **Boston** at 05:02 to 05:05, try **Both lifts** in **Busan**, change a direction into a warning in **Try an edit**, then open **Evidence**. An editor needs to decide what to hold, what to keep and when to check again. Anyone who wants to investigate further can open the full desk. The longer examples below are optional.
 
 **Lead with the editor’s decision.** At Maverick, one outage notice directs readers to lift 966. The notice for 966 points back to 965. An editor needs to know which lines to hold, what else remains usable in the draft and when to revisit the decision. Let judges see the original instructions before introducing the technology.
 
-**Then switch to Busan.** Open **Quick tour → Test two Busan outages** and select **Both lifts**. Ask which instruction could still go into the bulletin. Show [rows 1 and 3](busan.md) and switch back to one failure. These are real contingency plans tested against simulated failures. The same cycle check works before maintenance. Distinguish the local simulation from the recorded Sprite run. Never imply that 84 simultaneous incidents happened.
+**Then switch to Busan.** Open **Busan** and select **Both lifts**. Ask which instruction could still go into the bulletin. Show [rows 1 and 3](busan.md) and switch back to one failure. These are real contingency plans tested against simulated failures. The same cycle check works before maintenance. Distinguish the local simulation from the recorded Sprite run. Never imply that 84 simultaneous incidents happened.
 
-For a 30-second search example, choose **Quick tour → Find the missing step**. Ask how the passenger will get from the ticket hall to platform 4. Reveal the third line. Then try the fare question. Show the difference between evidence buried in the draft and a fact the operator must supply. The [comparison](review-depth.md) counts lines shown, including wasted leads. If asked about unfamiliar notices, show the preserved [renovation error and later review flag](paragraphs.md).
+## Questions for a deeper review
+
+For a 30-second search example in the full desk, choose **Quick tour → Find the missing step**. Ask how the passenger will get from the ticket hall to platform 4. Reveal the third line. Then try the fare question. Show the difference between evidence buried in the draft and a fact the operator must supply. The [comparison](review-depth.md) counts lines shown, including wasted leads. If asked about unfamiliar notices, show the preserved [renovation error and later review flag](paragraphs.md).
 
 For a business question, open **What if I open the rest?** Under [selective review](evidence-trial.md) the apparent 23-line advantage over three falls to 12. Rechecking everything removes it. Show why success requires both a correct decision and less work. No human efficiency gain has been established. For a technical question, compare the [unchanged first scores on new publishers](conditions-results.md) with the structured Busan test. The strongest simple rule missed two staff-assisted plans at a single station.
 
@@ -26,7 +32,7 @@ The [Fly.io rules](https://fly.io/hackmas/) call for a personal agent built duri
 
 The [volunteer pilot](https://saimanas2106.github.io/detour-loop/) lets adults review six historical notices without automatically sending their answers. It is separate from the agent demo and competition announcement.
 
-**Pending approval for the demo, post and entry.** The [official form](https://docs.google.com/forms/d/e/1FAIpQLSfyfa0GMCBakU0rt54H54aFKYaVroS7R0yL96fNtbItREuRxg/viewform) requires a public GitHub repository, public demo URL and public post URL. Include a short demo and tag @flydotio on X, Bluesky, LinkedIn or Reddit. Supply entrant details, agent name, connector and a one- or two-sentence description. Verify all three links signed out. Submit by January 1 at 11:59 pm Pacific, equivalent to January 2 at 08:59 CET. Keep the demo available through the January 4–7 announcement period. The form leaves the required hosting duration unspecified.
+**[Public demo](https://saimanas2106.github.io/detour-loop/demo/) verified on December 30.** The signed-out page matched the offline build byte for byte. The original pilot stayed unchanged. The tagged announcement and form submission are separate and still pending. The [official form](https://docs.google.com/forms/d/e/1FAIpQLSfyfa0GMCBakU0rt54H54aFKYaVroS7R0yL96fNtbItREuRxg/viewform) requires a public GitHub repository, public demo URL and public post URL. Include a short demo and tag @flydotio on X, Bluesky, LinkedIn or Reddit. Supply entrant details, agent name, connector and a one- or two-sentence description. Verify all three links signed out. Submit by January 1 at 11:59 pm Pacific, equivalent to January 2 at 08:59 CET. Keep the demo available through the January 4–7 announcement period. The form leaves the required hosting duration unspecified.
 
 ## What other builders are showing
 
@@ -34,6 +40,8 @@ These are public descriptions by builders. They establish design comparisons. Ac
 
 | Project | Demonstrated idea in the project description | What Detour Loop should show |
 |---|---|---|
+| [DarnTape](https://github.com/Mattenhaim/darntape) | A family recording gives an immediate reason to care about restoration | Start with the one decision that could send a passenger back to a broken lift |
+| [Last Priced](https://github.com/epistemedeus/last-priced) | A concrete bid difference makes the consequence legible before opening a replay | Show which instructions must be held and how many lines need inspection. Leave unmeasured savings out. |
 | [Assembly Point](https://github.com/PhiBao/assembly-point) | Household readiness checks with Box citations, unknown outcomes and a held-out comparison | An unseen incident, a strong simple baseline and the cost of a false hold |
 | [Fine Print](https://github.com/Arinzaay007/fine-print) | Side-by-side offer terms with selectable text and evidence offsets | The exact conflicting clauses and the source version behind each |
 | [Shift Handoff Guard](https://github.com/Maivinh2507/shift-handoff-guard-hackmas) | A synthetic handoff corrected over time in a recorded replay | Actual archived revisions, with later information hidden until its timestamp |
@@ -57,12 +65,19 @@ Open **Impact**. Compare reading all 22 sentences with the original top two and 
 
 The [workload comparison](impact.md) also distinguishes faster software from time savings for an editor. The laptop reproduced every hourly output with a median engine time of 4.76 seconds versus 119.86 seconds on six paired runs. The benchmark contains repeated instructions. No external editor has supplied a measured time saving.
 
+## Priorities for the remaining work
+
+1. **Keep the review stable.** Fix incorrect decisions, broken links and accessibility issues first. Defer broad extraction changes until a new operator sample can be labeled independently. Freeze the scoring rules before reading results. Measure missed and extra IDs by operator, keeping general facilities, controls and repeated templates separate.
+2. **Verify the release.** Rebuild the portable page from the public source and test keyboard and narrow screens, offline operation and the full desk. Keep the saved Sprite trace distinct from any later private verification. Only repeat a live run with approval and verified free allowance.
+3. **Check comprehension.** Ask an unfamiliar adult to identify the two Boston lines, distinguish Busan’s simulated closures, explain why the warning leaves a conflict and say whether search proves a closure. Record first attempts, wrong approvals and time to the first decision. Separate a usability check from an independent editorial study. For the latter, compare matched unseen notices with and without assistance in randomized order. Report both mistakes and review time, including inconclusive answers. No result can be inferred from visits or unverified codes.
+4. **Complete the public entry.** Recheck the static URL before submission. Keep the volunteer route separate. Open the public repository, demo and tagged post without a session before submitting the form. Target January 1 at 20:00 CET, leaving almost 13 hours for corrections.
+
 ## Verification targets before release
 
 1. In **Test notices**, let a judge edit two to six notices and their timing in the browser. Change one direction, compare decisions before and after, then remove an end time. An unresolved interval should produce a review lead without certifying a closure. Verify that entered text stays local.
 2. Load an independently labeled archive pair and explain any disagreement. Preserve the first result before tuning. The [evaluation protocol](round-two-plan.md) separates historical transfer from draft search. AI-assisted labels and repeated station language limit generalization.
 3. Check the private ranking comparison on unfamiliar prompts, including controls with no relevant draft. The [original benchmark](retrieval.md) tied place-name rules at 10 of 12. The [new test](search-quality.md) found a one-question first-place gain on ten harder paraphrases, alongside irrelevant suggestions for every unsupported question. Search rank alone cannot justify a hold.
 
-All 74 editable archive examples have passed the browser checks. The [2023 results](confirm-results.md) preserve the first missed instruction and the subsequent regression. Check the public demo and post signed out and recheck the form after approval.
+All 74 editable archive examples have passed the browser checks. The [2023 results](confirm-results.md) preserve the first missed instruction and the subsequent regression. The public version passed the guided tasks in fresh desktop and mobile Chrome contexts. Recheck the final post and form after approval.
 
 Data provided by **MassDOT** through [MBTA LAMP](https://performancedata.mbta.com/). This independent historical analysis makes no claim of passenger impact, agency adoption or guaranteed access.
