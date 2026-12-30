@@ -95,7 +95,7 @@ def replay(cases, folder):
         for label, (identifier, text) in zip(labels, check.captured(folder, filename, labels), strict=True):
             key = batch + "/" + identifier
             if key in cases:
-                p = check.observe(label, text, reader.predict, weights)
+                p = check.observe(label, text, reader.predict_rotation, weights)
                 observed[key] = validate(project(p))
     if observed.keys() != cases.keys():
         raise ValueError("Missing or unexpected archived inputs")

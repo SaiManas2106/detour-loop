@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools.phases_check import b, p, w, swaps
 
-VERSIONS = (("before", p.reader.predict_phases), ("current", p.reader.predict))
+VERSIONS = (("before", p.reader.predict_phases), ("current", p.reader.predict_rotation))
 
 
 def run(folder=None, record=False):
@@ -69,7 +69,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if (args.record or args.development) and not args.captures:
         parser.error("Provide the original private captures")
-    swaps(p.reader.predict)
+    swaps(p.reader.predict_rotation)
     run(args.captures, args.record)
     if args.development:
         development(args.captures)

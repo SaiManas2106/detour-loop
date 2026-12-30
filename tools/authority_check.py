@@ -10,7 +10,7 @@ from tools import operator_gate as gate, priority_check as p
 
 LOCK = gate.DATA / "assistance-authorities.json"
 OUTPUT = gate.DATA / "assistance-authorities-results.json"
-VERSIONS = {"phase": p.reader.predict_phases, "current": p.reader.predict}
+VERSIONS = {"phase": p.reader.predict_phases, "current": p.reader.predict_rotation}
 FILENAME = "authority-field-20261230.json"
 
 
@@ -19,7 +19,7 @@ def locked():
     history = gate.History()
     patterns = set()
     for path in sorted(gate.DATA.glob("*.json")):
-        if path in (LOCK, OUTPUT):
+        if path in (LOCK, OUTPUT) or path.name.startswith('assistance-wayfinding-'):
             continue
         for item in gate.records(json.loads(path.read_bytes())):
             history.add(item)

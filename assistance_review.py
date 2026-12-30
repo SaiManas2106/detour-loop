@@ -10,6 +10,7 @@ import work_windows
 import work_phases
 import japanese_access
 import rotating_service
+import lift_locations
 import qualified_lifts
 import access_instructions
 import multilingual_review
@@ -400,9 +401,13 @@ def predict_phases(text, weights, *, choose=audience_role.select):
     return japanese_access.apply(text, row)
 
 
-def predict(text, weights, *, choose=audience_role.select):
+def predict_rotation(text, weights, *, choose=audience_role.select):
     row = predict_phases(text, weights, choose=choose)
     return rotating_service.apply(text, row, base.record_affected)
+
+
+def predict(text, weights, *, choose=audience_role.select):
+    return lift_locations.apply(text, predict_rotation(text, weights, choose=choose))
 
 
 def changed_support(text,draft,source,target):
@@ -466,6 +471,7 @@ def compare_draft(text,draft,source,target):
         left, right = places(source), places(target)
         omitted = sorted((set(places(source, True)) & set(right)) - set(places(target, True)))
         outcome["places"] = dict(source=left, draft=right, omitted=omitted)
+        outcome["hold"] = True
         if outcome["status"] not in ("hold", "changed"):
             outcome["status"] = "changed" if left and right and left != right else "manual"
     approaches = approach_reader.compare(source, target)

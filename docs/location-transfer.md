@@ -13,3 +13,22 @@ Baseline [348854a](https://github.com/SaiManas2106/detour-loop/commit/348854a). 
 ## Separate human check
 
 The existing six-notice pilot measures agreement on printed numbers. Its answers do not measure where to find an unnamed lift. Prepare a separate offline, untimed exercise with the search methods and expected answers hidden. Use different scenarios for the public walk-through. Measure whether a reader catches a changed or missing location and whether an unchanged line is needlessly escalated for a wording change. Keep answers private and report only verified external responses. No participant results from automated checks.
+
+## Development checks
+
+A shortcut such as “Hold everything” would flag every difficult notice and explain none of the edits. We require an explicit comparison of the printed place in the notice and the revised draft. The local reader still asks an editor to verify the route even if both locations match.
+
+| Fictional edits in nine languages | Earlier | Revised |
+|---|---:|---:|
+| Flagged a change with both places identified | 1/14 | 14/14 |
+| Identified a missing location with the original place intact | 1/14 | 14/14 |
+| Recognized the same place in an unchanged line | 1/14 | 14/14 |
+| Falsely reported a place change on an unchanged line | 0/14 | 0/14 |
+
+The [42 edits](../tools/where_lift.py) use 14 authored instructions. They exercise nine languages with several shared constructions. We chose the examples to exercise the code. These results cannot establish accuracy on new sources. Check the [contrast cases](../tests/test_lift_locations.py) for freight, staff, negation, exit labels, Unicode offsets and wrong-side instructions.
+
+The [new reader](../lift_locations.py) looks for an instruction, lift noun and bounded location within a sentence. It adds only spans. It never uses an agency name to select a rule or supplies a number from a landmark. It compares normalized printed wording, so paraphrases may need review. A recognized phrase can be incomplete. The desk never certifies that a lift works.
+
+Across 1,368 distinct earlier texts, the revised reader added six place spans and three instruction highlights. All earlier evidence remained, with no change to the other prediction fields. This is a stability check on familiar examples. The earlier Taichung instruction now has a highlight and a place. Its [first missed result](authority-check.md) stays intact.
+
+Run `python -B tools/where_lift.py` from the repository root. Add `--captures artifacts` with the original private captures for the archive check. The older published results continue to use their original reader.
