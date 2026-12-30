@@ -59,7 +59,7 @@ class IndependentReviewTest(unittest.TestCase):
         partial = panel.coverage(self.a, self.b)
         self.assertEqual(sum(r["paired"] for r in partial.values()), 2)
         self.assertEqual(sum(r["one_only"] for r in partial.values()), 1)
-        self.assertEqual(sum(r["absent"] for r in partial.values()), 251)
+        self.assertEqual(sum(r["absent"] for r in partial.values()), 265)
         self.assertNotIn(x, json.dumps(partial))
         self.assertNotIn("condition", json.dumps(partial))
         with self.assertRaises(ValueError):
@@ -136,7 +136,7 @@ class IndependentReviewTest(unittest.TestCase):
         self.assertEqual(Counter(i["batch"] for i in items.values()),
                          dict(multilingual=16, linked=14, actions=10, advice=20, cues=19, nordic=16,
                               priority=20, travel=11, works=19, dated=16, banks=21, sections=22, ranges=26,
-                              assignments=15, phases=9))
+                              assignments=15, phases=9, staggered=14))
         self.assertFalse({"shintetsu", "kqroof"} & {i["key"] for i in items.values() if i["batch"] == "phases"})
         exclusions = {"chuo", "osakaclinic"}
         self.assertFalse(exclusions & {i["key"] for i in items.values() if i["batch"] == "assignments"})
