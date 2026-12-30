@@ -829,6 +829,10 @@ function exitVerdict(c){
          hit.reason==='mobility'?'Check the boarding requirement and who it applies to.':
          hit.reason==='seating'?'Keep the assigned seating with the passenger group.':
          hit.reason==='capacity'?'Check the weight limit and whether it includes the passenger.':
+         hit.reason==='barrier'?'Keep the access restriction and the place it applies to.':
+         hit.reason==='dimension'?'Verify the wheelchair measurements and limits.':
+         hit.reason==='power'?'Check which types of wheelchair can board.':
+         hit.reason==='entry'?'Preserve who has priority and when.':
          hit.reason==='escort'?'Keep the requirement for an accompanying person.':
          'Check whether advance notice is required or preferred.';
        return `<div><b>${hit.adjacent?'Read both sentences together':'Keep the passenger and the action together'}</b>

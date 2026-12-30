@@ -20,6 +20,8 @@ import work_rows
 import boarding_requests
 import partial_service
 import access_limits
+import access_barriers
+import shutdown_lists
 import norwegian_actions
 import access_evidence
 import passenger_scope
@@ -355,10 +357,16 @@ def predict_dated(text, weights, *, choose=audience_role.select):
     return work_rows.prohibit(text, row)
 
 
-def predict(text, weights, *, choose=audience_role.select):
+def predict_banks(text, weights, *, choose=audience_role.select):
     row = predict_dated(text, weights, choose=choose)
     access_limits.apply(text, row)
     return partial_service.apply(text, row, base.record_affected)
+
+
+def predict(text, weights, *, choose=audience_role.select):
+    row = predict_banks(text, weights, choose=choose)
+    access_barriers.apply(text, row)
+    return shutdown_lists.apply(text, row, base.record_affected)
 
 
 def changed_support(text,draft,source,target):

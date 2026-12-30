@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT))
 from tools import works_check as w
 
 p = w.p
-VERSIONS = (("before", p.reader.predict_dated), ("current", p.reader.predict))
+VERSIONS = (("before", p.reader.predict_dated), ("current", p.reader.predict_banks))
 PROMPTS = dict.fromkeys(w.PROMPTS, w.norwegian_actions.cue)
 
 
