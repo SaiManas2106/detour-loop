@@ -4,6 +4,9 @@ const {pathToFileURL}=require('node:url');
 const path=require('node:path');
 const assert=require('node:assert/strict');
 const film=process.argv.includes('--with-film');
+const published=process.argv.includes('--published');
+const address='https://saimanas2106.github.io/detour-loop/demo/';
+if(published&&film)throw Error('The public release is the read-only, video-free review.');
 
 // Exercise the actual tab order, including replacing a card while its control has focus.
 async function keys(p){
@@ -53,8 +56,87 @@ async function keys(p){
   assert.match(await card.innerText(),/11 times/);
   await tabTo('#walkNext');
   await press('Enter');
-  assert.equal(await p.locator('#brief').isVisible(),false);
-  assert.ok(await focused('#reviewTab'));
+  assert.ok(await focused('#outTitle'));
+  await press('Tab');
+  assert.ok(await focused('#outStation'));
+  await press('Tab');
+  await press('Space');
+  assert.match(await p.locator('#outQueue').innerText(),/3 extra/);
+  await press('Space');
+  await tabTo('#outDesk');
+  await press('Enter');
+  await p.locator('#impactTitle:focus').waitFor();
+  assert.ok(await focused('#impactTitle'));
+}
+
+async function outcomes(p,fit,width){
+  const at=s=>p.locator(s);
+  const metric=name=>at('[data-outcome="'+name+'"]');
+  const queue=at('#outQueue');
+  assert.match(await queue.innerText(),/12 of 12 relevant lines found/);
+  assert.match(await queue.innerText(),/45% fewer lines/);
+  assert.equal(await at('#outStation option').count(),6);
+  await at('#outStrict').check();
+  assert.match(await queue.innerText(),/9 of 9 relevant lines found · 3 extra/);
+  await at('#outStation').selectOption('maverick');
+  await at('#outQueue summary').click();
+  assert.equal(await at('#outQueue li').count(),6);
+  assert.match(await queue.innerText(),/Maverick · Extra question/);
+  await fit();
+  await at('#outStrict').uncheck();
+  await at('#outStation').selectOption('all');
+  await metric('languages').click();
+  assert.match(p.url(),/#languages$/);
+  assert.match(await at('#outCase').innerText(),/Hotel Hewitt Koshien/);
+  assert.equal(await at('#outCase .outTable .outOk').count(),3);
+  assert.equal(await at('#outLanguage option').count(),15);
+  assert.equal(await at('#outPublisher option').count(),72);
+  await at('#outCase summary').click();
+  assert.match(await at('#outCase').innerText(),/128 → 226 of 268/);
+  assert.match(await at('#outCase').innerText(),/33 of 43/);
+  await fit();
+  if(width===1366||width===320){
+    let rows=0;
+    for(const l of await at('#outLanguage option').all()){
+      const code=await l.getAttribute('value');
+      if(code==='all'||code==='rail')continue;
+      await at('#outLanguage').selectOption(code);
+      rows+=await at('#outPublisher option').count();
+      assert.equal(await at('#outCase .outLesson').count(),1);
+      assert.match(await at('#outCase .outSource').getAttribute('href'),/github\.com\/SaiManas2106\/detour-loop\/blob\/49792ae6e6e86afaf41ef3746a50963166af613e\/docs\/[a-z]+-sources\.md\?plain=1#L\d+$/);
+      await fit();
+    }
+    assert.equal(rows,268);
+  }
+  await at('#outLanguage').selectOption('sv');
+  assert.equal(await at('#outPublisher').inputValue(),'nordic/sjrail');
+  assert.match(await at('#outCase').innerText(),/Sweden/i);
+  await at('#outLanguage').selectOption('rail');
+  assert.equal(await at('#outPublisher option').count(),8);
+  await at('#outPublisher').selectOption('ranges/kvv');
+  assert.match(await at('#outCase').innerText(),/no numbered replacement/);
+  await fit();
+  await at('#outLanguage').selectOption('all');
+  assert.equal(await at('#outPublisher option').count(),268);
+  await at('#outPublisher').selectOption('dated/linkage');
+  assert.match(await at('#outCase').innerText(),/Changed · check/);
+  await metric('performance').click();
+  assert.match(p.url(),/#performance$/);
+  const speed=at('#outSpeed');
+  for(const fact of ['119.86 s','4.76 s','25.2×','478,764','479,383','619'])assert.ok((await speed.innerText()).includes(fact),fact);
+  assert.equal(await at('#outTiming option').count(),7);
+  await at('#outTiming').selectOption('0');
+  assert.match(await speed.innerText(),/127.94 s/);
+  await at('#outSpeed summary').click();
+  await fit();
+  await at('#outDesk').click();
+  await at('#queueSummary').waitFor();
+  await at('#backBrief').click();
+  assert.equal(await at('#outTiming').inputValue(),'0');
+  await at('#outTiming').selectOption('median');
+  await metric('languages').click();
+  assert.equal(await at('#outPublisher').inputValue(),'dated/linkage');
+  await metric('impact').click();
 }
 
 async function tour(p,width){
@@ -62,7 +144,7 @@ async function tour(p,width){
   const click=s=>at(s).click();
   const fit=async()=>{
     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),width);
-    assert.deepEqual(await p.evaluate(()=>Array.from(document.querySelectorAll('#brief button,#walkCard,#walkStage textarea'))
+    assert.deepEqual(await p.evaluate(()=>Array.from(document.querySelectorAll('#brief button,#walkCard,#walkStage textarea,#walkOutcomes .outPanel,#walkOutcomes table'))
       .filter(el=>el.clientWidth && el.scrollWidth>el.clientWidth+1).map(el=>el.id||el.textContent)),[]);
   };
   await at('#walkTitle').waitFor();
@@ -121,6 +203,10 @@ async function tour(p,width){
   for(const word of ['Pinecone only','Word search only','both covered 23','112','135','11 times','12 of 22'])assert.ok(proof.includes(word),word);
   assert.equal(await at('#walkCard details details').count(),4);
   await fit();
+  await click('#walkNext');
+  await outcomes(p,fit,width);
+  await click('[data-stage="3"]');
+  assert.equal(await at('.walkLines .walkLead').count(),1);
   await click('#walkExplore');
   await at('#depthDialog[open]').waitFor();
   assert.equal(await at('#depthQuestion option').count(),45);
@@ -163,6 +249,9 @@ async function tour(p,width){
   }
   await click('#backBrief');
   await click('[data-stage="0"]');
+  await click('[data-outcome="performance"]');
+  assert.match(await at('#outTitle').innerText(),/faster/);
+  await click('[data-stage="0"]');
   await fit();
 }
 
@@ -171,26 +260,42 @@ async function tour(p,width){
   const filename=film?'Detour-Loop-with-film.html':'Detour-Loop-showcase.html';
   const errors=[],network=[];
   try{
-    for(const width of [1366,1000,820,390,320]){
-      const p=await browser.newPage({offline:true,reducedMotion:'reduce',viewport:{width,height:844}});
+    const url=pathToFileURL(path.resolve('artifacts',filename)).href;
+    for(const width of (published?[1366,390]:[1366,1000,820,390,320])){
+      const p=await browser.newPage({offline:!published,reducedMotion:'reduce',isMobile:width<500,hasTouch:width<500,viewport:{width,height:width===1366?768:844}});
       p.on('pageerror',e=>errors.push(String(e)));
       p.on('console',m=>{if(m.type()==='error')errors.push(m.text().slice(0,120))});
-      p.on('request',req=>{if(/^https?:/.test(req.url()))network.push(req.url().slice(0,50))});
+      p.on('request',req=>{if(/^https?:/.test(req.url()))network.push(req.url())});
       p.setDefaultTimeout(11000);
-      await p.goto(pathToFileURL(path.resolve('artifacts',filename)).href);
-      if(width===390){
+      if(published){
+        const res=await p.goto(address,{timeout:30000});
+        assert.equal(res.status(),200);
+        assert.ok((await res.body()).equals(require('node:fs').readFileSync(path.resolve('artifacts',filename))));
+        await p.context().setOffline(true);
+      }else await p.goto(url);
+      if(width===390&&!published){
         await p.emulateMedia({forcedColors:'active'});
         await keys(p);
         await p.emulateMedia({forcedColors:'none'});
+        await p.goto(url);
         await p.reload();
         console.log('Keyboard-only review, accessible directions and live feedback in forced colors.');
       }
       await tour(p,width);
+      if(!published&&width===1366){
+        for(const [hash,ready] of [['languages','#outLanguage'],['performance','#outSpeed'],['impact','#outQueue']]){
+          await p.goto(url+'#'+hash);
+          await p.reload();
+          await p.locator(ready).waitFor();
+          assert.equal(await p.locator('#walkRoute [aria-current]').getAttribute('data-stage'),'4');
+        }
+      }
       await p.close();
       console.log('Guided review verified at',width);
     }
     assert.deepEqual(errors,[]);
-    assert.deepEqual(network,[]);
-    console.log('Boston, Busan, editable notice, recorded search, five exercises and full desk. No HTTP requests.');
+    assert.deepEqual(network,published?[address,address]:[]);
+    console.log('Boston, Busan, editing, search, multilingual results, timings and full desk passed.',
+      published?'Public bytes matched. Only the initial page loaded online.':'No HTTP requests.');
   }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

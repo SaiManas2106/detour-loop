@@ -1,0 +1,95 @@
+/* Measured results in the guided review */
+#walkMetrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-top:clamp(25px,5vh,52px)}
+#walkStage[hidden]+#walkMetrics{margin:0 0 34px}
+#walkMetrics button{position:relative;text-align:left;background:#fff;border:1px solid #d2dfe2;border-radius:12px;padding:17px 40px 17px 21px;color:#143a53}
+#walkMetrics button:hover{border-color:var(--blue)}
+#walkMetrics button[aria-pressed=true]{background:#e8f4f3;border-color:#1b7575;box-shadow:inset 0 0 0 1px #1b7575}
+#walkMetrics span{display:block;font-size:clamp(20px,2vw,25px);font-weight:735;letter-spacing:-.03em}
+#walkMetrics small{display:block;margin-top:3px;color:#435e70;font-size:14px}
+#walkMetrics b{color:var(--blue);position:absolute;top:15px;right:18px;font-size:20px}
+#walkOutcomes{display:grid;grid-template-columns:.94fr 1.06fr;gap:24px clamp(36px,6vw,86px);align-items:start}
+#walkOutcomes>*{min-width:0}
+#walkOutcomes h1{font-size:clamp(34px,3.8vw,48px)}
+#walkOutcomes .outIntro{padding-top:10px}
+.outPanel{overflow:hidden;background:white;border-radius:16px;border:1px solid #d3dddf;box-shadow:0 10px 24px #172b3b0a}
+.outForm{display:grid;gap:6px;margin:20px 0 14px}
+#walkOutcomes .outForm label{font-size:15px;font-weight:650}
+#walkOutcomes .outForm select{appearance:auto;width:100%;min-width:0;max-width:100%;box-sizing:border-box;font:inherit;color:#132f43;height:45px;padding:0 8px;background:#fff;border:1px solid #8da6b6;border-radius:8px}
+.outForm select+label{margin-top:5px}
+#walkOutcomes .outToggle{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+#walkOutcomes .outToggle input{width:18px;height:18px;flex-shrink:0;accent-color:#0c638d}
+#walkOutcomes .outNote{color:#485f71;font-size:14px;line-height:1.55;margin:9px 0}
+.outChart,.outHead{background:#102b40;color:#fff;padding:22px 26px}
+#walkOutcomes .outKicker{color:#9edfd9;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:670}
+#walkOutcomes .outHead h2{color:#fff;font-size:23px;margin:10px 0 4px;line-height:1.22;letter-spacing:-.02em;overflow-wrap:anywhere}
+#walkOutcomes .outHead p,#walkOutcomes .outChart p{color:#d6e5ed;font-size:15px;line-height:1.4;margin:0}
+#walkOutcomes .outChart p{margin-top:20px}
+.outRow{display:flex;align-items:baseline;justify-content:space-between;margin-top:18px;gap:7px;flex-wrap:wrap;font-size:15px}
+.outRow b{font-size:14px;font-weight:650;font-variant-numeric:tabular-nums}
+.outRow>div{border-radius:3px;width:100%;background:#324e63;overflow:hidden}
+.outRow>div>div{border-radius:3px;background:#a6c8df;height:9px;min-width:2px}
+.outRow:last-of-type>div>div{background:#70d7c9}
+#walkOutcomes .outTable{table-layout:fixed;border-collapse:collapse;font-size:15px;width:100%;line-height:1.35;color:#19384d}
+#walkOutcomes .outLesson{font-size:15px;line-height:1.45;color:#324d5f;margin:0 0 10px}
+#walkOutcomes .outTable th,#walkOutcomes .outTable td{padding:10px 5px;text-align:left;overflow-wrap:anywhere;white-space:normal;vertical-align:top;border-bottom:1px solid #dde4e8}
+#walkOutcomes .outTable tr>:first-child{width:30%;padding-left:0}
+#walkOutcomes .outTable th{font-weight:640}
+#walkOutcomes .outTable thead th{background:transparent;font-size:14px;color:#465e6c}
+#walkOutcomes .outTable small{display:block;margin-top:3px;font-size:12px;font-weight:610}
+#walkOutcomes .outTable .outOk{color:#12645b}
+#walkOutcomes .outTable .outCheck{color:#934220}
+#walkOutcomes .outSource{display:inline-block;font-size:14px;margin:15px 0 6px}
+.outLinks{grid-column:1/-1;display:flex;gap:10px 24px;align-items:center;flex-wrap:wrap;font-size:15px}
+.outLinks a,.outSource{text-underline-offset:3px}
+#walkOutcomes .outLinks button{text-align:left;padding:0}
+@media(max-width:850px){
+  #walkOutcomes{grid-template-columns:1fr;gap:16px}
+  #walkMetrics{gap:7px}
+  #walkMetrics button{padding:12px 9px}
+  #walkMetrics b{display:none}
+  #walkMetrics span{font-size:18px}
+  #walkMetrics small{font-size:13px}
+  #walkStage[hidden]+#walkMetrics{margin-bottom:13px}
+  #walkOutcomes .outIntro{padding-top:2px}
+  .outLinks{gap:0;flex-direction:column;align-items:start}
+}
+@media(max-width:540px){
+  #walkOutcomes h1{font-size:30px}
+  #walkMetrics button{padding:11px 8px;display:flex;flex-direction:column;align-items:flex-start}
+  #walkMetrics span{font-size:16px;line-height:1.18}
+  #walkMetrics small{font-size:12px;line-height:1.35}
+  .outChart,.outHead{padding:18px 15px}
+  #walkOutcomes .outTable,#walkOutcomes .outTable thead th{font-size:13px}
+  #walkOutcomes .outTable td,#walkOutcomes .outTable th{padding:9px 3px}
+  .outRow,.outRow b{font-size:13px}
+}
+@media(max-width:359px){
+  #walkRoute button{font-size:12px}
+  #walkMetrics span{font-size:14px}
+  #walkMetrics button{padding:9px 5px}
+  #walkMetrics{gap:4px}
+  #walkOutcomes .outTable tr>:first-child{width:31%}
+  #walkOutcomes .outTable,#walkOutcomes .outTable thead th{font-size:12px}
+}
+@media(min-width:851px) and (max-height:870px){
+  #brief .walkTop .walkWidth{min-height:60px}
+  #walkRoute{margin-bottom:26px}
+  #walkRoute button{padding:10px 0}
+  #brief .walkBoard{padding:17px 24px}
+  #brief .walkScene{padding-top:14px}
+  #brief .walkBody{padding:16px 24px}
+  #brief .walkFlag{margin-top:14px}
+  #walkMetrics{margin-top:24px}
+  #walkMetrics button{padding:13px 38px 13px 18px}
+  #walkStage[hidden]+#walkMetrics{margin-bottom:25px}
+  #brief .walkNote{margin-top:30px}
+}
+@media(min-width:851px) and (max-height:735px){
+  #walkRoute{margin-bottom:16px}
+  #walkMetrics{margin-top:16px}
+  #brief .walkScene{padding-top:10px}
+  #brief .walkTop .walkWidth{min-height:52px}
+}
+@media(max-width:359px){
+  #walkOutcomes .outTable small{font-size:11px}
+}

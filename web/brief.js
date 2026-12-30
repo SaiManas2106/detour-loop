@@ -2,13 +2,15 @@
 // A focused way into the same offline desk. Keep source records immutable.
 (()=>{
   const host=$('#walkStage'), path=$('#walkRoute');
+  const metrics=$('#walkMetrics'), outcomes=$('#walkOutcomes');
+  const showResults=createOutcomeGuide(recording.research,JSON.parse($('#fieldAudit').textContent));
   const snapshots=recording.observations.maverick;
   const study=recording.research.busan, pair=study.pairs[0];
   const proof=recording.research.impact, search=recording.research.depth.follow.summary;
   const baseline='To exit, use elevator 401.', warning='Do not use elevator 401.';
   const scenarios=[
     ['Boston · 6 February 2026','Would you publish this detour?',
-      'Detour Loop checks transit bulletins for editors. At Maverick, each unavailable lift pointed passengers back to the other.',
+      'Detour Loop checks transit bulletins before an editor publishes them. At Maverick, each outage notice pointed to the other broken lift.',
       'Test the Busan plans','Inspect the Boston timeline','reviewTab'],
     ['Busan · Maintenance planning','Can you catch the loop before a closure?',
       'Try closing both lifts in a real maintenance plan. The failures are simulated. Which instructions would you hold?',
@@ -18,9 +20,12 @@
       'See the search evidence','Try the full notice editor','labTab'],
     ['Fly Sprite · Pinecone connector','Which draft line needs a second look?',
       'Two lines match by number or place. Add the recorded ranking to see which indirect reference the editor should check.',
-      'Open the full review desk','Compare 45 search questions','tryDepth']
+      'Explore the impact','Compare 45 search questions','tryDepth']
   ];
   let step=0;
+  const steps=['boston','busan','edit','evidence'];
+  const sections=['impact','languages','performance'];
+  let section='impact';
   const picked=[1,0,0,0];
   let wording=baseline;
   const arrow=(reverse=false)=>'<svg '+(reverse?'class="walkBack"':'')+' viewBox="0 0 96 16" aria-hidden="true"><path d="M2 8H92M84 1L92 8L84 15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -132,6 +137,17 @@
     path.querySelectorAll('button').forEach((btn,i)=>{
       if(i===step)btn.setAttribute('aria-current','step');else btn.removeAttribute('aria-current');
     });
+    const report=step===4;
+    host.hidden=report;
+    metrics.hidden=step!==0 && !report;
+    outcomes.hidden=!report;
+    showResults(report?section:null);
+    if(report){
+      host.replaceChildren();
+      if(focus){window.scrollTo(0,0);$('#outTitle').focus({preventScroll:true})}
+      return;
+    }
+    outcomes.replaceChildren();
     const [tag,title,summary,next,more]=scenarios[step];
     host.innerHTML='<div><div class="walkTag">'+tag+'</div><h1 tabindex="-1" id="walkTitle">'+title+'</h1><p class="walkIntro">'+summary+'</p></div>'+
       '<section class="walkPaper" id="walkCard" aria-label="Review example"></section>'+
@@ -149,11 +165,37 @@
       $('#cases').dispatchEvent(new Event('change'));
     }else button.click();
     window.scrollTo(0,0);
-    if(!document.querySelector('dialog[open]'))button.focus({preventScroll:true});
+    // The impact view focuses its heading when the comparison is ready.
+    if(target!=='impactTab'&&!document.querySelector('dialog[open]'))button.focus({preventScroll:true});
+  }
+  function navigate(index, tab='impact', focus=true){
+    step=index;
+    section=tab;
+    // Share only known view names. Typed bulletin text stays in memory.
+    const key=steps[step]||section;
+    if(location.hash!=='#'+key && (step!==0 || location.hash)){
+      try{history.replaceState(null,'','#'+key)}catch{ /* Local file previews can restrict history. */ }
+    }
+    render(focus);
+  }
+  function route(){
+    const key=location.hash.slice(1);
+    if(sections.includes(key))navigate(4,key,false);
+    else navigate(Math.max(0,steps.indexOf(key)),'impact',false);
   }
   path.onclick=event=>{
     const btn=event.target.closest('button');
-    if(btn){step=Number(btn.dataset.stage);render(true)}
+    if(btn)navigate(Number(btn.dataset.stage));
+  };
+  metrics.onclick=event=>{
+    const btn=event.target.closest('button');
+    if(!btn)return;
+    const switching=step===4;
+    navigate(4,btn.dataset.outcome,!switching);
+    if(switching)$('#walkAnnouncement').textContent=$('#outTitle').textContent;
+  };
+  outcomes.onclick=event=>{
+    if(event.target.closest('#outDesk'))deskView('impactTab');
   };
   host.onclick=event=>{
     const btn=event.target.closest('button');
@@ -169,9 +211,7 @@
       wording=wording===warning?baseline:warning;
       $('#walkInput').value=wording;checkEdit();
     }else if(btn.id==='walkExplore')deskView(scenarios[step][5]);
-    else if(btn.id==='walkNext'){
-      if(step===3)deskView();else {step++;render(true)}
-    }
+    else if(btn.id==='walkNext')navigate(step+1);
   };
   host.oninput=event=>{if(event.target.id==='walkInput'){wording=event.target.value;checkEdit()}};
   $('#openDesk').onclick=()=>deskView();
@@ -179,5 +219,6 @@
     stop();$('#fullDesk').hidden=$('#deskReturn').hidden=true;
     $('#brief').hidden=false;render(true);
   };
-  render(false);
+  window.addEventListener('hashchange',route);
+  route();
 })();

@@ -19,9 +19,29 @@ class ShowcaseTest(unittest.TestCase):
         self.assertEqual(payload(page), payload(self.replay))
         self.assertIn("connect-src 'none'", page)
         self.assertNotIn("data:video", page)
-        for k in ("brief", "fullDesk", "walkStage", "backBrief", "tryBusan", "shiftNorway"):
+        for k in ("brief", "fullDesk", "walkStage", "backBrief", "tryBusan", "shiftNorway",
+                  "walkMetrics", "walkOutcomes", "fieldAudit"):
             self.assertEqual(page.count('id="' + k + '"'), 1)
         self.assertNotRegex(page, r'(?:src|href)="/|pcsk_|DL1-|private-reviews/')
+        audit = json.loads(page.split('id="fieldAudit">', 1)[1].split('</script>', 1)[0])
+        self.assertEqual(len(audit["rows"]), 268)
+        self.assertNotIn("field-2026", page)
+
+    def test_outcome_charts_cannot_drift_from_the_replay(self):
+        for case in ("cache", "queue", "strict", "station", "timing"):
+            study = json.loads(self.replay.split('id="recording">', 1)[1].split('</script>', 1)[0])["research"]
+            if case == "cache":
+                study["workload"]["counts"]["reused"] -= 1
+            if case == "queue":
+                study["impact"]["cases"][0]["methods"]["revised"].pop()
+            if case == "strict":
+                study["impact"]["methods"]["number"]["strict"]["tp"] += 1
+            if case == "station":
+                study["bulletins"][0]["station"] = "elsewhere"
+            if case == "timing":
+                study["workload"]["cached_ms"].pop()
+            with self.subTest(case=case), self.assertRaises(ValueError):
+                showcase.check_outcomes(study)
 
     def test_missing_current_exercise_is_rejected(self):
         for old in ('id="shiftNorway"', 'id="tryBusan"', "connect-src 'none'"):

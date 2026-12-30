@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tools import replay
+from tools import reach, replay, workload
 
 
 def alternative():
@@ -57,6 +57,32 @@ def add_movie(html, movie):
     return html.replace("</body>", script + "</body>")
 
 
+def check_outcomes(study):
+    """Keep the editor comparison tied to the actual draft lines and original timings."""
+    workload.validate(study["workload"])
+    impact = study["impact"]
+    cases = impact["cases"]
+    known = {(r["station"], r["id"]) for r in study["bulletins"]}
+    all_lines = [(c["station"], i) for c in cases for i in c["methods"]["all"]]
+    relevant = {i for c in cases for i in c["expected"]}
+    ambiguous = set(impact["ambiguous"])
+    if (len(cases) != 5 or set(all_lines) != known or len(all_lines) != len(known)
+            or len(relevant) != impact["expected"] or not ambiguous <= relevant):
+        raise ValueError("Check draft coverage")
+    for mode in ("all", "number", "place", "revised", "simple"):
+        ids = [i for c in cases for i in c["methods"][mode]]
+        method = impact["methods"][mode]
+        if (len(ids) != len(set(ids)) or len(ids) != method["lines"]
+                or any(not set(c["methods"][mode] + c["expected"]) <= set(c["methods"]["all"])
+                       for c in cases)):
+            raise ValueError("Check shortlist membership")
+        for label, gold in (("original", relevant), ("strict", relevant - ambiguous)):
+            actual = method[label]
+            if (actual["tp"], actual["fp"], actual["fn"]) != (
+                    len(set(ids) & gold), len(set(ids) - gold), len(gold - set(ids))):
+                raise ValueError("Check shortlist results")
+
+
 def validate(html):
     """Fail closed if a cited observation, demo or comparison changes."""
     marker = '<script type="application/json" id="recording">'
@@ -64,6 +90,7 @@ def validate(html):
         raise ValueError("Check replay isolation and observations")
     data = json.loads(html.split(marker)[1].split("</script>")[0])
     study = data["research"]
+    check_outcomes(study)
     early, conflict, elapsed, update = data["observations"]["maverick"][:4]
     pair = study["busan"]["pairs"][0]
     scores = study["depth"]["follow"]["summary"]
@@ -102,13 +129,16 @@ def build(movie=None):
     brief = (folder / "brief.html").read_text(encoding="utf-8")
     mark = html.split('<link rel="icon" href="', 1)[1].split('"', 1)[0]
     brief = brief.replace('src="/mark.svg"', f'src="{mark}"')
-    css = (folder / "brief.css").read_text(encoding="utf-8")
-    script = (folder / "brief.js").read_text(encoding="utf-8")
+    css = "\n".join((folder / f).read_text(encoding="utf-8") for f in ("brief.css", "outcomes.css"))
+    script = "\n".join((folder / f).read_text(encoding="utf-8") for f in ("outcomes.js", "brief.js"))
+    # Keep the new field comparison separate from the verified Sprite replay.
+    field = json.dumps(reach.public(), ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+    panel = '<script type="application/json" id="fieldAudit">' + field + '</script>'
     html = html.replace("</head>", "<style>" + css + "</style></head>", 1)
     html = html.replace("<body>", "<body>" + brief + '<div id="fullDesk" hidden>', 1)
     html = html.replace('<script type="application/json" id="recording">',
                         '</div><script type="application/json" id="recording">', 1)
-    html = html.replace("</body>", "<script>" + script + "</script></body>", 1)
+    html = html.replace("</body>", panel + "<script>" + script + "</script></body>", 1)
     if movie is not None:
         html = add_movie(html, movie)
     if ('src="/' in html or 'href="/' in html or 'id="fullDesk"' not in html
