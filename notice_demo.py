@@ -152,6 +152,7 @@ def inspect(text, draft=None, lift_ids=None):
                 if comparison.get("status") == "same":
                     comparison["status"] = "manual"
     return dict(marks=sorted(marks, key=lambda x: x["span"]), work_windows=periods,
+                partial_service=data.get("partial_service", []),
                 review_only=review_only, substitute_check=data.get("substitute_check", []),
                 advice=data.get("advice", []),
                 passenger_cue=passenger_cue(text, data),

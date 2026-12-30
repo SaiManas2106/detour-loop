@@ -138,6 +138,8 @@ const assert=require('node:assert/strict');
        ['Bruk knappen ved døren hvis du har rullestol.',/signalling the driver/],
        ['Ta bussen hvis du trenger heis.',/travel recommendation applies to/],
        ['For å reise med rullestol må du kunne gå om bord.',/Check the boarding requirement/],
+       ['Adkomst med rullestol går via heis, maks. 180 kg.',/Check the weight limit/],
+       ['Rullestolbrukere må sitte på rad 11.',/Keep the assigned seating/],
        ['Dersom du trenger heis, kan du gå via hagen.',/travel recommendation applies to/],
        ['Rullestoler må festes før avgang.',/wheelchair securement/]
      ]){
@@ -164,6 +166,11 @@ const assert=require('node:assert/strict');
      const veto=await p.innerText('#noticeResult');
      assert.match(veto,/Suggested by the text · 3(?![0-9,])/);
      assert.doesNotMatch(veto,/Suggested by the text · 7/);
+     await p.fill('#noticeText','エレベーター（２・４号機）の工事中は１台のみの運転となります。\n２・４号機の工事\nもう一方のエレベーターを運転します。');
+     await p.locator('#noticeRead').click();
+     await p.locator('#partialService').waitFor();
+     assert.match(await p.innerText('#partialService'),/2, 4 · 1 of 2 in service.*take turns/s);
+     assert.doesNotMatch(await p.innerText('#noticeResult'),/Reported unavailable in this text/);
      await p.fill('#noticeText','Bussene har egne rullestolplasser og lavgulv.');
      await p.locator('#noticeRead').click();
      await p.locator('#noticeResult').getByText(/Bussene har egne/).first().waitFor();

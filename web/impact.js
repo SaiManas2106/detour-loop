@@ -827,6 +827,9 @@ function exitVerdict(c){
          hit.reason==='boarding'?'Check who must assist with boarding.':
          hit.reason==='route'?'Check who the travel recommendation applies to.':
          hit.reason==='mobility'?'Check the boarding requirement and who it applies to.':
+         hit.reason==='seating'?'Keep the assigned seating with the passenger group.':
+         hit.reason==='capacity'?'Check the weight limit and whether it includes the passenger.':
+         hit.reason==='escort'?'Keep the requirement for an accompanying person.':
          'Check whether advance notice is required or preferred.';
        return `<div><b>${hit.adjacent?'Read both sentences together':'Keep the passenger and the action together'}</b>
          <p><span>${literal(hit.audience)}</span> → <span>${literal(hit.action)}</span></p><p>${verify}</p></div>`;
@@ -856,11 +859,17 @@ function exitVerdict(c){
        (output.availability?.length?`<section class="exitFinding" id="availabilityFinding">
        <b>Availability described · check floors and dates</b>${snippets(output.availability.map(q=>q.context))}
        <p>These details alone do not authorize a detour.</p></section>`:'')+
-       (output.status_limits?.length?`<section class="exitFinding" id="statusScope">
+      (output.partial_service?.length?`<section class="exitFinding" id="partialService">
+       <b>Reduced service · check the work period</b>
+       ${output.partial_service.map(g=>`<p>${esc(g.ids.join(', '))} · ${g.running} of ${g.ids.length} in service.
+       ${g.rotating?'The lifts take turns. Verify which lift is affected on each date.':'The count alone does not identify which lift is available.'}</p>`).join('')}
+       ${snippets(output.partial_service.filter(g=>g.rotation_span).map(g=>g.rotation_span))}
+       </section>`:'')+
+      (output.status_limits?.length?`<section class="exitFinding" id="statusScope">
        <b>Verify the restriction before naming a closed lift</b>${snippets(output.status_limits)}</section>`:'');
     result.innerHTML=`${reviewNumbers(text,draft,output.marks)}${checks||bounds?checks+bounds+'<span class="sourceLabel">Original notice</span>':`<h2>${title}</h2>`}<p class="original">${html}${esc(chars.slice(at).join(''))}</p>
       ${output.conflicts.length?`<p><b>Affected and suggested</b> · ${esc(output.conflicts.join(', '))}. Hold for verification.</p>`:''}
-      ${output.affected?.length&&!output.conflicts.length&&!output.prose?`<p><b>Reported unavailable in this text</b> · ${output.affected.map(esc).join(', ')}</p>`:''}
+      ${output.affected?.length&&!output.conflicts.length&&!output.prose?`<p><b>${output.partial_service?.length?'Affected during the works':'Reported unavailable in this text'}</b> · ${output.affected.map(esc).join(', ')}</p>`:''}
      ${output.staff?.length?`<p><b>Staff or contractors</b> · ${output.staff.map(esc).join(', ')}. Confirm who can use this lift.</p>`:''}
      ${output.goods?.length?`<p><b>Named for moving goods</b> · ${output.goods.map(esc).join(', ')}. This instruction does not establish passenger access.</p>`:''}
      ${unnamed.length?`<section class="exitFinding"><b>Check passenger access before copying this instruction</b>${snippets(unnamed.map(p=>p.span))}</section>`:''}

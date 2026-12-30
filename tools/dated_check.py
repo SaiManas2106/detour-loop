@@ -10,7 +10,7 @@ from tools import works_check as w
 
 p = w.p
 FIRST = (("before", p.reader.predict_works), ("current", p.reader.predict_work_rows))
-RELEASE = (("before", p.reader.predict_routes), ("current", p.reader.predict))
+RELEASE = (("before", p.reader.predict_routes), ("current", p.reader.predict_dated))
 PROMPTS = dict.fromkeys(w.PROMPTS, w.norwegian_actions.cue)
 
 
