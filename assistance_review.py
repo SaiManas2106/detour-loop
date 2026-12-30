@@ -24,6 +24,7 @@ import access_barriers
 import shutdown_lists
 import numbered_ranges
 import indirect_access
+import lift_context
 import norwegian_actions
 import access_evidence
 import passenger_scope
@@ -375,10 +376,17 @@ def predict_sections(text, weights, *, choose=audience_role.select):
     return shutdown_lists.apply(text, row, base.record_affected)
 
 
-def predict(text, weights, *, choose=audience_role.select):
+def predict_ranges(text, weights, *, choose=audience_role.select):
     row = predict_sections(text, weights, choose=choose)
     indirect_access.apply(text, row)
     return numbered_ranges.apply(text, row, base.record_affected)
+
+
+def predict(text, weights, *, choose=audience_role.select):
+    row = predict_sections(text, weights, choose=choose)
+    indirect_access.apply(text, row, extended=True)
+    numbered_ranges.apply(text, row, base.record_affected, extended=True)
+    return lift_context.apply(text, row, base.record_affected)
 
 
 def changed_support(text,draft,source,target):

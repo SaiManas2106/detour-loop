@@ -39,13 +39,19 @@ HEADER = re.compile(r"^(?:※|■|・|●|○|【|[ (])*?(?:(?:乗用|対象)?(?
 AREA = re.compile(r"[ (、,:・/=一-龯]{0,20}")
 NEW_TOPIC = re.compile(r"エスカレータ|発電機|空調機|自動販売機|券売機|駐車機|改札機|電車|列車")
 RANGE_TAIL = re.compile(r"^(?:[~〜–―−-]|から) *[0-9①-⑳㉑-㉟㊱-㊿]")
+NOUN = re.compile(r"^(?:エレベータ[ー]?|昇降機) *")
+OBLIGATION = re.compile(r"^(?:を)?ご?(?:利用|使用)いただくことに(?:なり|なっ|なる)")
+ACCESS = re.compile(r"^(?:は|につきましては|に関しましては|については)?[、, ]*"
+                    r"(?:地下)?[0-9]{1,3}階(?:から|より|まで)の?ご?(?:利用|使用)(?:も|が|は)?"
+                    r"可能(?=です|でござい|となります|[。 ]|$)")
+LIMITED = re.compile(r"階(?:行き|から|より|まで)|患者|ご?家族|来館者|車椅子|車いす|専用|の方")
 
 
 def pair(match, pos):
     return unicodedata.normalize("NFKC", match[0]), [pos+match.start(), pos+match.end()]
 
 
-def contexts(plain):
+def contexts(plain, *, extended=False):
     """Use a short lift topic and at most one adjacent operating list."""
     subject = heading = None
     for part in re.finditer(r"[^。\n\r!?;]+[。!?;]?", plain):
@@ -55,6 +61,13 @@ def contexts(plain):
         if subject is not None and (pos-subject > 220 or re.search(r"\n\s*\n", plain[subject:pos])):
             subject = heading = None
         topics = list(TOPIC.finditer(s))
+        if extended and topics and topics[0]["other"] and not topics[-1]["other"]:
+            # A passenger can take an escalator, then a group of lifts. Require
+            # an explicit new noun after a clause boundary and keep its offsets.
+            boundary = max(s.rfind(ch, 0, topics[-1].start()) for ch in ("、", ","))
+            if boundary > topics[0].end() and RANGE.search(s[boundary+1:]):
+                s, pos = s[boundary+1:], pos+boundary+1
+                topics = list(TOPIC.finditer(s))
         if topics and not topics[0]["other"]:
             subject, heading = pos, None
         if subject is None:
@@ -73,7 +86,7 @@ def contexts(plain):
             heading = ("affected", pos)
 
 
-def evidence(s, a, end, stop, heading):
+def evidence(s, a, end, stop, heading, extended=False):
     left = s[:a]
     nearby = left.rsplit("、", 1)[-1].rsplit(",", 1)[-1]
     topics = list(TOPIC.finditer(left))
@@ -91,6 +104,12 @@ def evidence(s, a, end, stop, heading):
         return "available"
     if ACTION.match(tail) and DIRECT.match(tail.replace("頂き", "いただき")):
         return "use"
+    if extended and not re.search(r"取消|変更前|予定は|なりません|ございません|利用不可|禁止|しないで|[?？]", s):
+        instruction = NOUN.sub("", tail).replace("頂", "いただ")
+        if ACTION.match(instruction) or OBLIGATION.match(instruction):
+            return "use"
+        if ACCESS.match(instruction):
+            return "available"
     if not tail.strip(" 。,、)】") or (stop < len(s) and not local.strip() and AREA.fullmatch(tail)):
         if (SCOPE.search(nearby) and re.search(r"(?:対象号機|停止対象|休止対象) *[:( ]*$", nearby)
                 or heading and heading[0] == "affected" and HEADER.fullmatch(left)):
@@ -99,13 +118,13 @@ def evidence(s, a, end, stop, heading):
             return "available"
 
 
-def apply(text, data, record):
+def apply(text, data, record, *, extended=False):
     plain = text.translate(WIDE).replace("\u3000", " ").replace("\u00a0", " ")
     if "号機" not in plain or not LIFT_NAME.search(plain) or not (CIRCLE.search(plain) or RANGE.search(plain)):
         return data
     blocked = {tuple(hit["span"]) for name in ("staff", "goods", "excluded") for hit in data.get(name, [])
                if name != "excluded" or hit.get("reason") != "status"}
-    for s, pos, heading in contexts(plain):
+    for s, pos, heading in contexts(plain, extended=extended):
         ranges = list(RANGE.finditer(s))
         items = ranges + [m for m in SERIES.finditer(s) if not any(r.start() < m.end() and m.start() < r.end() for r in ranges)]
         items.sort(key=lambda m: m.start())
@@ -119,7 +138,7 @@ def apply(text, data, record):
                 continue
             if interval and (len(ids) != 2 or int(ids[0][0]) >= int(ids[1][0])):
                 continue
-            role = evidence(s, item.start(), item.end(), stop, heading)
+            role = evidence(s, item.start(), item.end(), stop, heading, extended)
             if not role:
                 continue
             span = [pos+item.start(), pos+item.end()]
@@ -131,6 +150,8 @@ def apply(text, data, record):
                 if interval:
                     # Do not let an interval look like two individual instructions.
                     unasserted(data, ids)
+                    if extended and LIMITED.search(s):
+                        guard(data, context, [])
                 else:
                     suggest(data, ids)
                     if LIMIT.search(s):

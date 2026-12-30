@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT))
 from tools import banks_check as b
 
 p, w = b.p, b.w
-VERSIONS = (("before", p.reader.predict_sections), ("current", p.reader.predict))
+VERSIONS = (("before", p.reader.predict_sections), ("current", p.reader.predict_ranges))
 
 
 def run(folder=None, record=False):

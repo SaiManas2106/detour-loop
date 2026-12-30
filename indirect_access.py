@@ -85,7 +85,54 @@ def classify(s, rider, previous):
         return action, "booking", None
 
 
-def apply(text, data):
+RESTRICTION = words(r"(?:ikkje|ikke) (?:høve|anledning|mulighet|moglegheit) (?:til|for) å (?:ta med|frakte|ha med)|"
+                    r"(?:utilgjengelig\w*|utilgjengeleg\w*) for")
+PHONE = words(r"ring(?: oss| til oss)?(?: gjerne| helst)? (?:på forhånd|på førehand|før avgang|før besøket)")
+LINK = words(r"(?:tilrettelagt|tilrettelagd|tilpasset|tilpassa) for (?:el)?rullestol\w*")
+PURCHASE = words(r"(?:skal|må|bør) (?:kjøpes|kjøpast|bestilles|bestillast|tingast|reserveres|reserverast)"
+                 r"(?: (?:separat|for seg|på førehand|på forhånd|i forkant|før|via|ved|hos|gjennom|direkte|per))")
+DIRECTED_PATH = words(r"(?:bes|bedne om|må|skal|bør) (?:om å |å )?(?:benytte\w*|bruke\w*|nytte\w*|følg\w*) "
+                      r"(?:(?:den|ein|en|asfaltert\w*|merket\w*|skilta|skiltet|tilrettelagt\w*) ){0,3}"
+                      r"(?:gangve[gi]\w*|gangsti\w*|stien|passasjen|omve[gi]\w*)|"
+                      r"(?:må|skal|bør) (?:gå |trille |kjøre |køyre )?rundt (?:byg\w*|hus\w*)")
+REQUEST = words(r"(?:gi|gje|meld) (?:oss )?(?:beskjed|melding|fra|frå) (?:til|ved|i|hos|hjå|på) "
+                r"(?:\w*skranken|\w*kiosken|billett\w*|resepsjon\w*|innslipp\w*|inngang\w*|vert\w*)")
+LINKED_BOOKING = words(r"(?:må|skal|nødt til å|nøydd til å|trenger å|treng å) (?:ta kontakt|kontakte|ringe)")
+ACCESS_LINK = words(r"(?:disse|desse|slike|de aktuelle) (?:billett\w*|plass\w*|set\w*)")
+PASSENGER = words(r"rullestolbruk\w*|bruk\w* av rullestol|med (?:el)?rullestol|"
+                  r"sitter i (?:el)?rullestol|i (?:el)?rullestol|bevegelseshem\w*|rørslehem\w*")
+
+
+def extra_action(s, rider, previous):
+    """Keep transaction and route obligations local to their actual audience."""
+    if rider and (rule := RESTRICTION.search(s)) and (BOARD.search(s) or PASSENGER.search(s)) and (
+            "å " in rule[0] or PASSENGER.match(s[rule.end():].lstrip())):
+        if not NO.search(RESTRICTION.sub("", s)) and not re.search(r"\b(?:dersom|hvis|viss|om|tidligere|var|kan bli|ble|blitt tilgjengelig)\b", s, re.I):
+            return rule, "boarding_limit" if "å " in rule[0] else "barrier", None
+    # Do not let a later prohibition on combining tickets cancel a separate
+    # affirmative purchase instruction. Reject a negation of the purchase itself.
+    if rider and PLACES.search(s) and (buy := PURCHASE.search(s)):
+        if not NO.search(s[:buy.end()]) and not re.search(r"\b(?:unntatt|med mindre|dersom|hvis|viss)\b", s, re.I):
+            return buy, "booking", None
+    if NO.search(s):
+        return
+    if not rider:
+        if previous and previous[2] and ACCESS_LINK.search(s) and (call := LINKED_BOOKING.search(s)):
+            return call, "booking", previous[:2]
+        if previous and ACTION_PREFIX.match(s) and ADVANCE.search(s) and (call := CONTACT.search(s) or ASK.search(s)):
+            context = previous[1].string
+            if PASSENGER.search(context) or LINK.search(context) or BOARD.search(context) and TARGET.search(context):
+                return call, "booking", previous[:2]
+        return
+    if (call := PHONE.search(s)) and PASSENGER.search(s):
+        return call, "booking", None
+    if (path := DIRECTED_PATH.search(s)) and PASSENGER.search(s[:path.start()]):
+        return path, "route", None
+    if (tell := REQUEST.search(s)) and rider.start() < tell.start():
+        return tell, "booking", None
+
+
+def apply(text, data, *, extended=False):
     plain = text.replace("\u00a0", " ").replace("\u202f", " ")
     if not need(plain):
         return data
@@ -111,6 +158,8 @@ def apply(text, data):
                 break
         rider = need(s)
         result = classify(s, rider, previous)
+        if extended and not result:
+            result = extra_action(s, rider, previous)
         previous = None
         if rider and (not NO.search(s) or NEGATIVE_ACCESS.search(s)) and not s.endswith((";", "!")):
             previous = left, rider, bool(PLACES.search(s))
