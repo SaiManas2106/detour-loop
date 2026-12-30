@@ -128,6 +128,7 @@ def main():
         ("blind review", [*PYTHON, "tools/human_review.py", "build"]),
         ("frozen volunteer reader", [*PYTHON, "tools/panel.py", "--check"]),
         ("volunteer pilot", [*PYTHON, "tools/build_volunteer.py"]),
+        ("offline location comparison", [*PYTHON, "tools/location_review.py"]),
         ("Pinecone selector", [*PYTHON, "tools/lookup_eval.py"]),
         ("Pinecone confirmation", [*PYTHON, "tools/lookup_eval.py", "--final"]),
         ("direct warnings", [*PYTHON, "tools/warning_check.py"]),

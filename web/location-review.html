@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<link rel="icon" href="data:,">
+<title>Which lift? · Private reading exercise</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f4f6f4;color:#142f40;font:17px/1.53 system-ui,sans-serif;margin:0}
+main{width:min(640px,92%);margin:clamp(16px,7vh,68px) auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px;border-bottom:1px solid #bacbd1;padding-bottom:15px}
+header b{font-size:21px;letter-spacing:-.05em}
+small{color:#165c5a;font-weight:650}h1{font-size:clamp(26px,5vw,39px);line-height:1.12;letter-spacing:-.04em;margin:26px 0 16px}
+h1:focus{outline:0}
+button,label{font:inherit;font-weight:600;cursor:pointer;min-height:48px}
+button{color:white;background:#075a9c;border:1px solid transparent;padding:10px 18px;border-radius:8px;margin:9px 0}
+button:disabled{opacity:.59;cursor:default}
+button:not(:disabled):hover{text-decoration:underline}
+button.alt{color:#075a9c;background:transparent;padding-inline:0}
+:focus-visible,label:has(input:focus-visible){outline:3px solid #085294;outline-offset:3px}
+fieldset{border:0;padding:0;min-width:0;margin:20px 0 0}
+legend{font-weight:700;padding:0;margin:0 0 5px}
+label{display:flex;gap:12px;align-items:center;border:1px solid #b1c2c9;background:white;border-radius:8px;padding:8px 13px;margin:8px 0}
+label:has(:checked){background:#e2f4ee;border-color:#20706a}
+input{width:20px;height:20px;flex-shrink:0;accent-color:#075a9c}
+article{border:1px solid #c9d6d8;border-radius:14px;background:white;padding:16px 21px}
+article p{font-size:1.14em;margin:3px 0 0}
+article+article{margin-top:12px}
+mark{background:#b1edda;color:#113e38;text-decoration:underline;text-underline-offset:3px}
+#progress{color:#415e70;font-size:15px}#code{display:block;overflow-wrap:anywhere;letter-spacing:.02em;background:#102b40;padding:16px;color:white;border-radius:9px;user-select:all;font-size:1.08em}
+footer{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap}
+#plain{font-size:15px;color:#425b6b}
+@media (max-width:400px){body{font-size:16px}article{padding:10px 14px}main{width:89%}}
+</style>
+</head>
+<body>
+<main>
+<header><b>Detour Loop</b><span id="progress">Private exercise</span></header>
+<section id="start">
+<h1>Which lift would you use?</h1>
+<p>Compare six fictional notices with revised drafts. Decide whether the words still point to the same lift. Ignore changes in tone. No time limit or travel advice.</p>
+<p>Some pairs show suggested location highlights. They can miss important words. Read both sentences, even when a phrase is marked.</p>
+<p>Taking part is optional. This offline page sends and saves nothing. At the end you can share a code privately for an aggregate comparison. It contains your six choices and the highlight order, without a name. The channel you use to share it may show your identity.</p>
+<p>Close this page at any time to stop. If you have already tried this exercise, please skip it.</p>
+<label><input id="adult" type="checkbox" autocomplete="off">I am 18 or older, read English and choose to take part.</label>
+<button id="begin" disabled>Start the six comparisons</button>
+<noscript>This offline exercise needs JavaScript.</noscript>
+</section>
+<section id="task" hidden>
+<h1 tabindex="-1" id="heading">Compare the location</h1>
+<article><small>Original notice</small><p id="a"></p></article>
+<article><small>Proposed draft</small><p id="b"></p></article>
+<div id="plain"></div>
+<fieldset id="choices"><legend>What happened to the location?</legend>
+<label><input type="radio" name="choice" value="S">The location stayed the same</label>
+<label><input type="radio" name="choice" value="C">It points to a different lift</label>
+<label><input type="radio" name="choice" value="M">The location is missing</label>
+<label><input type="radio" name="choice" value="U">I’m unsure</label>
+</fieldset>
+<footer><button id="prev" class="alt">Back</button><button id="next" disabled>Next comparison</button></footer>
+</section>
+<section id="finish" hidden>
+<h1 tabindex="-1" id="thanks">Thanks for reviewing the drafts.</h1>
+<p>Nothing was sent. Share this code only if you wish, privately with the organizer. Please leave out your name and contact details.</p>
+<code id="code"></code>
+</section>
+<button id="erase" class="alt" hidden>Clear my choices</button>
+</main>
+<script>
+'use strict';
+const cases=__ITEMS__;
+const by=id=>document.getElementById(id);
+let arm, idx, answers;
+function render(){
+  const show=idx%2===Number(arm==='B');
+  by('progress').textContent=(idx+1)+' of '+cases.length;
+  by('heading').textContent='Compare the location';
+  const hints=[];
+  for(const [j,id] of ['a','b'].entries()){
+    const out=by(id), item=cases[idx][j];
+    out.replaceChildren();
+    let pos=0;
+    for(const [a,b] of show?item.spans:[]){
+      const mark=document.createElement('mark');
+      mark.textContent=item.text.slice(a,b);
+      hints.push((j?'Draft':'Notice')+' suggests “'+mark.textContent+'”.');
+      out.append(item.text.slice(pos,a),mark);pos=b;
+    }
+    out.append(item.text.slice(pos));
+  }
+  by('plain').textContent=show?'Suggested highlights. '+hints.join(' '):'Read the two sentences without highlights.';
+  for(const el of document.querySelectorAll('input[name=choice]'))el.checked=answers[idx]===el.value;
+  by('prev').disabled=!idx;
+  by('next').disabled=!answers[idx];
+  by('next').textContent=idx+1===cases.length?'Finish privately':'Next comparison';
+  by('heading').focus();
+}
+by('adult').onchange=()=>{by('begin').disabled=!by('adult').checked};
+by('begin').onclick=()=>{
+  if(!by('adult').checked)return;
+  arm=Math.random()<.5?'A':'B';
+  idx=0;answers=Array(cases.length).fill('');
+  by('start').hidden=true;by('task').hidden=by('erase').hidden=false;
+  render();
+};
+by('choices').onchange=e=>{answers[idx]=e.target.value;by('next').disabled=false};
+by('prev').onclick=()=>{if(idx>0){idx--;render()}};
+by('next').onclick=()=>{
+  if(!answers[idx])return;
+  if(idx+1<cases.length){idx++;render();return}
+  if(!answers.every(Boolean))return;
+  const check=answers.reduce((v,a,i)=>v+(i+1)*('CMSU'.indexOf(a)+1),Number(arm==='B'))%10;
+  by('task').hidden=true;by('finish').hidden=false;
+  by('progress').textContent='Complete';
+  by('code').textContent=['LP1',arm,answers.join(''),check].join('-');
+  by('thanks').focus();
+};
+function clear(){
+  answers=[];arm=null;idx=0;
+  for(const el of document.querySelectorAll('input'))el.checked=false;
+  for(const id of ['a','b','plain','code'])by(id).replaceChildren();
+  by('begin').disabled=by('next').disabled=true;
+  by('task').hidden=by('finish').hidden=by('erase').hidden=true;
+  by('start').hidden=false;by('progress').textContent='Private exercise';
+}
+by('erase').onclick=()=>{clear();by('adult').focus()};
+window.addEventListener('pageshow',clear);
+</script>
+</body>
+</html>
