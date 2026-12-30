@@ -233,6 +233,7 @@ def main():
         ("draft workload", [*PYTHON, "tools/impact.py"]),
         ("replay", [*PYTHON, "tools/replay.py"]),
         ("guided showcase", [*PYTHON, "tools/showcase.py"]),
+        ("multilingual replay", [*PYTHON, "tools/reach.py"]),
         ("showcase freshness", [*PYTHON, "tools/showcase.py", "--check"]),
         ("confirm", [*PYTHON, "tools/confirm.py"]),
     ]

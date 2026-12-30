@@ -69,3 +69,23 @@ The [reader at 49792ae](https://github.com/SaiManas2106/detour-loop/commit/49792
 - Compare each round’s saved `current` reading with a fresh run of the same frozen reader on all private originals. Validate raw and normalized fingerprints first. The earlier versions differ between rounds. This is a regression audit, not a head-to-head trial against one baseline.
 - Use the three existing `field_panel.prediction` definitions. Compare the exact set of passenger IDs, the exact set of restricted IDs and whether an access condition was flagged. Report newly correct and newly incorrect fields separately. Count positives, misses and extra flags so empty lists cannot mask poor coverage. Report unchanged errors as well. Show operator outages separately and preserve the direct, indexed and reprinted source distinctions.
 - No changes to the reader, reference labels or inclusion rules on the basis of these results. Publish only structured predictions, public source metadata and counts. Keep private captures, participation records and volunteer answers out of the export.
+
+## What changed across the 268 passages?
+
+The [comparison rules](https://github.com/SaiManas2106/detour-loop/commit/f3b7e71) were committed before the full replay. The 16 earlier rounds tested different versions of the reader. Each passage now has one more reading from the same December 30 code. The comparison covers three fields together. They are the complete set of recommended passenger lift IDs, the complete set of restricted lift IDs and the presence of an access condition.
+
+**128 → 226 passages matched all three project labels.** Of the 268, 127 stayed fully correct, 99 became fully correct, one moved out of full agreement and 41 still differed. At least one field improved in 103 passages across ten languages. A passage can improve on one field and worsen on another. An empty set can also be correct. These numbers include controls and known development material. The labels were prepared with AI assistance. This is a retrospective software check.
+
+| Field | Newly correct complete fields | Newly incorrect complete fields | Unresolved in both | Positive items found before → now | Extra items before → now |
+|---|---:|---:|---:|---:|---:|
+| Passenger lift IDs | 7 | 0 | 5 | 27 → 33 of 43 | 5 → 1 |
+| Restricted lift IDs | 18 | 0 | 8 | 11 → 61 of 92 | 0 → 0 |
+| Access conditions | 88 | 2 | 31 | 44 → 132 of 162 | 1 → 3 |
+
+**An ID can disappear from a partially correct answer.** Seven correct passenger IDs were recovered and one dropped. The Alesia example lost ID 12, although neither version matched the full set. Musashino City and Convention Linkage gained two extra condition flags. The former also gained the correct restricted IDs. See the [printed references](ranges-sources.md), [building notices](works-sources.md) and [date cases](dated-sources.md).
+
+**Coverage.** The catalog includes 256 direct sources, nine indexed items and three reprints. It covers 103 Norwegian, 72 Japanese, 21 English, 17 Korean, 13 German, 10 Swedish, 10 French, seven Danish, five Italian, three Portuguese, three Dutch, three Spanish and one Chinese passage. Language indicates the text tested. The featured locations describe individual examples.
+
+**Operator outages.** Eight passages carry that specific label. None names a numbered replacement, so replacement precision and recall cannot be estimated here. The reader missed 19 restricted IDs across three of those passages. Five of eight matched all three fields, up from four. Keep these cases separate from facility notices, station guides and Busan’s structured contingency plans.
+
+**Reproduction.** Run `python -B tools/reach.py` from a public checkout to join the [saved outputs](../data/reach.json), archived predictions and project labels. With the original local files, `python -B tools/reach.py --captures artifacts` verifies each source fingerprint and repeats inference without overwriting the results. Only the aggregate counts and public structured fields appear in the showcase. The historical passages and independent volunteer responses stay private.
