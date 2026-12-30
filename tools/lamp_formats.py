@@ -37,7 +37,7 @@ def collect(labels, originals, folder):
             if changed == t:
                 continue
             entry = {"digest": audit.lamp.digest(changed)}
-            for v, fn in (("before", audit.study.reader.predict_closures), ("current", audit.study.reader.predict)):
+            for v, fn in (("before", audit.study.reader.predict_closures), ("current", audit.study.reader.predict_document)):
                 entry[v] = sorted(set(fn(changed, weights)["model"]))
             item[name] = entry
         results.append(item)

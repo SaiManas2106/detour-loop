@@ -11,7 +11,7 @@ from tools import relation_study as study
 
 w = field.w
 REPORT = field.gate.DATA / "relations" / "document-retest.json"
-VERSIONS = {"before": study.reader.predict_closures, "current": study.reader.predict}
+VERSIONS = {"before": study.reader.predict_closures, "current": study.reader.predict_document}
 
 
 def collect(folder, cases, first):
@@ -22,7 +22,7 @@ def collect(folder, cases, first):
     if prior.keys() != old.keys():
         raise ValueError("Check capture inventory")
     for key, text in prior.items():
-        current = study.reader.predict(text, weights)
+        current = study.reader.predict_document(text, weights)
         if study.project(current) != old[key][1]:
             raise ValueError("Historical link drift in "+key)
     fresh = list(field.p.check.captured(folder, field.FILENAME, cases))

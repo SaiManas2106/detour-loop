@@ -13,6 +13,7 @@ import rotating_service
 import lift_locations
 import lift_relations
 import lift_document
+import lift_reflow
 import closure_evidence
 import qualified_lifts
 import access_instructions
@@ -429,9 +430,14 @@ def predict_relations(text, weights, *, choose=audience_role.select):
     return lift_relations.apply(text, row, base.record_affected)
 
 
-def predict(text, weights, *, choose=audience_role.select):
+def predict_document(text, weights, *, choose=audience_role.select):
     row = predict_relations(text, weights, choose=choose)
     return lift_document.apply(text, row, base.record_affected)
+
+
+def predict(text, weights, *, choose=audience_role.select):
+    # Keep one code point per source character so evidence still indexes the input.
+    return predict_document(lift_reflow.unwrap(text), weights, choose=choose)
 
 
 def changed_support(text,draft,source,target):

@@ -121,6 +121,8 @@ def main():
         ("first readings after model freeze", [*PYTHON, "tools/relation_field.py"]),
         ("document scope and corrections", [*PYTHON, "tools/document_study.py"]),
         ("historical Boston wording", [*PYTHON, "tools/lamp_audit.py"]),
+        ("Boston format sensitivity", [*PYTHON, "tools/lamp_formats.py"]),
+        ("line wrapping and stable source offsets", [*PYTHON, "tools/reflow_study.py"]),
         ("ferry and location readings", [*PYTHON, "tools/closure_field.py"]),
         ("second location group", [*PYTHON, "tools/wayfinding_confirm.py"]),
         ("first outside locations", [*PYTHON, "tools/wayfinding_check.py"]),

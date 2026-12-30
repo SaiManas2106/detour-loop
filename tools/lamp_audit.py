@@ -32,7 +32,7 @@ def exact_lower(hits, n):
 
 def infer(labels, sources):
     weights = study.reader.load()
-    versions = (study.reader.predict_closures, study.reader.predict)
+    versions = (study.reader.predict_closures, study.reader.predict_document)
     out = []
     for row, raw in zip(labels, sources, strict=True):
         t = raw["text"]
