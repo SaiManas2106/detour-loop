@@ -11,7 +11,7 @@ VERSIONS = (("before", p.reader.predict_ranges), ("current", p.reader.predict))
 START = (("before", p.reader.predict_sections), VERSIONS[1])
 
 
-def inspect_groups(rows, packet, texts):
+def inspect_groups(rows, packet, texts, *, strict=True):
     """Report grouped evidence separately from flat recommendations.
 
     A correct number withdrawn as a standalone suggestion must survive as
@@ -20,7 +20,7 @@ def inspect_groups(rows, packet, texts):
     """
     weights = p.reader.load()
     changes = w.changes(rows, packet)
-    if set(changes["lost"]) - {"use"} or p.measure(rows, packet)["lost"]:
+    if strict and (set(changes["lost"]) - {"use"} or p.measure(rows, packet)["lost"]):
         raise ValueError("Check lost warnings, instructions or referrals")
     for row, a, z in zip(rows, *packet["scores"].values(), strict=True):
         text = texts[row["id"]]
@@ -42,7 +42,7 @@ def inspect_groups(rows, packet, texts):
         expected = set(row["expected"])
         flat = set(z["recommendations"])
         withdrawn = (expected & set(a["recommendations"])) - flat
-        if withdrawn - use:
+        if strict and withdrawn - use:
             raise ValueError("Lost a correct direction in " + row["id"])
         if roles or withdrawn:
             print("Group", row["id"], roles, "withdrawn singletons", sorted(withdrawn),

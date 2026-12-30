@@ -44,8 +44,11 @@ def audit_first():
             owners.add(publisher)
             patterns.add(r["pattern"])
             fingerprints.add(r["normalized"])
+            if set(r["expected"]) & set(r["affected"]):
+                print(name, r["id"], "rotating roles, excluded from single-phase scores")
+                continue
             data.append((r, a, b))
-        print(name, len(data), "distinct publishers")
+        print(name, len(data), "distinct publishers with comparable roles")
         for field in ("IDs", "conditions"):
             direct = [p for p in data if p[0]["src"] == "direct"]
             dropped = [difference(data[:i]+data[i+1:], field) for i in range(len(data))]

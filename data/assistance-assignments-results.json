@@ -1,0 +1,630 @@
+{
+  "scores": {
+    "before": [
+      {
+        "id": "akasaka",
+        "recommendations": {
+          "4": [
+            114,
+            115
+          ]
+        },
+        "affected": [],
+        "proposals": [
+          "1",
+          "4"
+        ],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "chuo",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [
+          "1",
+          "2"
+        ],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "tohoku",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "kyorin",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": true,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "shinshu",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "toyota",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [
+          {
+            "id": "6",
+            "span": [
+              26,
+              27
+            ]
+          }
+        ],
+        "staff": []
+      },
+      {
+        "id": "cfajapan",
+        "recommendations": {
+          "3": [
+            174,
+            175
+          ],
+          "8": [
+            337,
+            338
+          ]
+        },
+        "affected": [],
+        "proposals": [
+          "3",
+          "8"
+        ],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "osakaclinic",
+        "recommendations": {
+          "6": [
+            88,
+            89
+          ]
+        },
+        "affected": [],
+        "proposals": [
+          "6"
+        ],
+        "warned": [],
+        "conditions": [
+          [
+            75,
+            105
+          ]
+        ],
+        "held": true,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "bygdoy",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "blindern",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [
+          [
+            312,
+            404
+          ]
+        ],
+        "held": true,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "sandnes",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "nieu",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "trondheimstage",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [
+          [
+            30,
+            224
+          ]
+        ],
+        "held": true,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "symphony",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "stavangermuseum",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "edda",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "kuben",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      }
+    ],
+    "current": [
+      {
+        "id": "akasaka",
+        "recommendations": {
+          "4": [
+            114,
+            115
+          ]
+        },
+        "affected": [],
+        "proposals": [
+          "1",
+          "4"
+        ],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "chuo",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [
+          "1",
+          "2"
+        ],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "tohoku",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "kyorin",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": true,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "shinshu",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "toyota",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [
+          {
+            "id": "6",
+            "span": [
+              26,
+              27
+            ]
+          }
+        ],
+        "staff": []
+      },
+      {
+        "id": "cfajapan",
+        "recommendations": {
+          "3": [
+            174,
+            175
+          ],
+          "8": [
+            337,
+            338
+          ]
+        },
+        "affected": [],
+        "proposals": [
+          "3",
+          "8"
+        ],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "osakaclinic",
+        "recommendations": {
+          "6": [
+            88,
+            89
+          ]
+        },
+        "affected": [],
+        "proposals": [
+          "6"
+        ],
+        "warned": [],
+        "conditions": [
+          [
+            75,
+            105
+          ]
+        ],
+        "held": true,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "bygdoy",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "blindern",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [
+          [
+            263,
+            311
+          ],
+          [
+            312,
+            404
+          ]
+        ],
+        "held": true,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "sandnes",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "nieu",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "trondheimstage",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [
+          [
+            30,
+            224
+          ]
+        ],
+        "held": true,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "symphony",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "stavangermuseum",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "edda",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      },
+      {
+        "id": "kuben",
+        "recommendations": {},
+        "affected": [],
+        "proposals": [],
+        "warned": [],
+        "conditions": [],
+        "held": false,
+        "available": [],
+        "locations": [],
+        "goods": [],
+        "staff": []
+      }
+    ]
+  },
+  "prompts": {
+    "before": {
+      "akasaka": null,
+      "chuo": null,
+      "tohoku": null,
+      "kyorin": null,
+      "shinshu": null,
+      "toyota": null,
+      "cfajapan": null,
+      "osakaclinic": null,
+      "bygdoy": [
+        17,
+        33
+      ],
+      "blindern": null,
+      "sandnes": [
+        0,
+        15
+      ],
+      "nieu": [
+        28,
+        37
+      ],
+      "trondheimstage": null,
+      "symphony": [
+        115,
+        131
+      ],
+      "stavangermuseum": [
+        27,
+        36
+      ],
+      "edda": null,
+      "kuben": null
+    },
+    "current": {
+      "akasaka": null,
+      "chuo": null,
+      "tohoku": null,
+      "kyorin": null,
+      "shinshu": null,
+      "toyota": null,
+      "cfajapan": null,
+      "osakaclinic": null,
+      "bygdoy": [
+        17,
+        33
+      ],
+      "blindern": null,
+      "sandnes": [
+        0,
+        15
+      ],
+      "nieu": [
+        28,
+        37
+      ],
+      "trondheimstage": null,
+      "symphony": [
+        115,
+        131
+      ],
+      "stavangermuseum": [
+        27,
+        36
+      ],
+      "edda": null,
+      "kuben": null
+    }
+  }
+}
