@@ -67,11 +67,33 @@ def verify(cases, packet):
     return totals
 
 
+def check_holds(cases, folder):
+    """Post-score safety probe. A generic hold earns no credit for understanding the text."""
+    from notice_demo import inspect
+    samples = dict(p.check.captured(folder, FILENAME, cases))
+    proposals = {
+        "mukilteo": [f"Use elevator {unit}." for unit in ("1", "2", "3", "7")],
+        "seattle-east": ["Use the elevators on the east side.",
+                         "Use the elevators on the south side.", "Use the elevators."],
+    }
+    for key, drafts in proposals.items():
+        statuses = Counter()
+        for draft in drafts:
+            result = inspect(samples[key], draft)["prose"]
+            if not result or not result["hold"]:
+                raise ValueError(f"{key} must remain subject to human review")
+            statuses[result["status"]] += 1
+        print(key, len(drafts), "fictional drafts held", dict(statuses))
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--captures", type=Path)
     cli.add_argument("--record", action="store_true")
+    cli.add_argument("--drafts", action="store_true", help="Check review holds after scoring")
     args = cli.parse_args()
+    if args.drafts and (not args.captures or args.record):
+        cli.error("Use --drafts with saved captures after the first readings are recorded")
     if args.record and not args.captures:
         cli.error("Use original excerpts to record results")
     cases = locked()
@@ -85,3 +107,5 @@ if __name__ == "__main__":
             raise ValueError("First output changed")
     for group, stats in verify(cases, json.loads(RESULTS.read_bytes())).items():
         print(group, dict(stats))
+    if args.drafts:
+        check_holds(cases, args.captures)

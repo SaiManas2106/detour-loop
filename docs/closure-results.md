@@ -48,3 +48,9 @@ The [labels were committed first](https://github.com/SaiManas2106/detour-loop/co
 **What an editor still has to do.** At Seattle the reader selected the sentence about available lifts but missed the side. The clinic got a highlight without its location. The Sompo, Sofmap and theatre instructions were missed. The Izumi Hall exit reference was retained. Both readers also highlighted an exit instruction at Baisouin as a potential lift recommendation. A missing warning cannot clear a draft. The desk needs source review even when no number is extracted.
 
 Run `python -B tools/closure_field.py` for per-operator and grouped counts. With the original passages use `--captures artifacts` to verify every original coordinate against both saved readers. The [controlled exercise](closure-transfer.md#development-and-stability) answers a different question about reused IDs in constructed drafts. Keep these field scores separate.
+
+## What happened to proposed directions?
+
+After saving the first readings we tried **seven fictional English drafts** in the actual local editor. At Mukilteo the four proposals used the closed ID, each of the two supported IDs and one unsupported ID. At Seattle we kept the correct side, substituted the closed side and omitted the side. All seven received the same manual hold. None was cleared. The desk also failed to distinguish the three supported alternatives from the four problematic drafts, so the editor still had to resolve every case.
+
+Reproduce with `python -B tools/closure_field.py --captures artifacts --drafts` and the private inputs. The command checks the original readings before exercising the current editor. These probes are post-score diagnostics on familiar sources. They add zero independent agency observations. A future reader needs to distinguish these choices while keeping review mandatory.

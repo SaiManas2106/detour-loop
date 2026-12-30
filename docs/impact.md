@@ -10,6 +10,14 @@ An editor sees two separate problems. A draft can mention the wrong lift without
 
 Across 14 fictional notices, the earlier reader localized one change and one omission. The revised reader localized all 14 changes and 14 omissions. Neither reported a change on the 14 unchanged drafts. That is **26 additional edits explained**, with all 42 drafts still held for a person. See the [controlled test](location-transfer.md) and [separate Japanese check](wayfinding-confirmation.md). The [offline exercise](location-review.md) is designed to test whether a person makes a better decision with these highlights. No labor savings have been measured.
 
+## When the draft reuses a closed lift
+
+[Compare two drafts](https://saimanas2106.github.io/detour-loop/demo/#closure). In the first fictional notice lift 37 serves track 4. The German notice closes lift 37. The English draft sends readers to it. The editor sees which instruction to remove. Choose **Try another ID**. The notice gives no evidence that lift 4 even exists. An editor needs to verify a replacement.
+
+[![The closed ID and copied ID are highlighted in the German notice and English draft. The editor sees why to hold it.](closure-review.png)](https://saimanas2106.github.io/detour-loop/demo/#closure)
+
+**What changed for an editor?** Both versions held 48 drafts. The revised desk gave a specific reason in 24 additional cases and never accused the other 24 of reusing that ID. [Four constructed sentence forms](closure-transfer.md) account for all 48. With [seven new drafts against real ferry notices](closure-results.md#what-happened-to-proposed-directions), all still needed manual comparison. We measured the number of specific explanations. We have no measured reduction in staff time.
+
 ## Inspect the decision
 
 [Open the initial queue](https://saimanas2106.github.io/detour-loop/demo/#impact) and choose a draft. Compare all sentences, number matching and the agent. Expand the list to see what the editor can set aside on the first pass. Across the five fictional drafts, that is **10 fewer sentences out of 22**. Exclude ambiguous references to see why three of the 12 suggestions could be extra work even when all nine clear references are found.
