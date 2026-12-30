@@ -1,0 +1,23 @@
+{
+  "codes": [["63", "74", "85"], ["06", "08", "04"], ["X45", "M61", "P32"], ["79K", "61H", "84J"]],
+  "layouts": [
+    ["bullet", "Repairs at gate 9\n• The #{a} lift will be unavailable.\n• Please use the #{b} and #{c} lifts instead.", "bc", "a"],
+    ["sentence", "Lift #{a} is out of service, so take lift #{b} to level 5.", "b", "a"],
+    ["reordered", "Take the #{b} elevator to platform 4. We have closed the #{a} elevator for repairs.", "b", "a"],
+    ["table", "Equipment | Status\nLift #{a} | Closed\nLift #{b} | Available to passengers", "b", "a"],
+    ["public", "The #{a} elevator is unavailable. The #{b} elevator is open to customers.", "b", "a"],
+    ["nonpublic", "The #{a} elevator is unavailable. The #{b} elevator is open to contractors only.", "", "a"],
+    ["handoff", "Crew only\nTake the #{c} lift.\nPassengers\nUse the #{b} and #{a} lifts.", "ab", ""],
+    ["permit", "Access restricted to employees with keys. Take lift #{b}.", "", ""],
+    ["question", "Is lift #{a} unavailable? Ask at counter 18 before you travel.", "", ""],
+    ["correction", "Earlier advice to use lift #{b} has been withdrawn. Use lift #{c} instead.", "c", ""],
+    ["exit", "Take exit #{a}. The lift at platform #{b} is closed.", "", ""],
+    ["inventory", "Gate 6 • Lifts #{a} and #{b} connect levels 1 and 2. Lift #{c} serves level 3.", "", ""],
+    ["german", "Aufzug #{a} ist außer Betrieb. Bitte nutzen Sie die Aufzüge #{b} und #{c} am anderen Ende.", "bc", "a"],
+    ["french", "Prenez l’ascenseur n°{b} vers la sortie. L’ascenseur n°{a} est hors service.", "b", "a"],
+    ["japanese", "エレベーター{a}号機は停止中です。{b}号機と{c}号機をご利用ください。", "bc", "a"],
+    ["korean", "엘리베이터 {a}호기는 운행 중지입니다. {b}호기를 이용하세요.", "b", "a"],
+    ["spanish", "El ascensor #{a} está fuera de servicio. Utilice el ascensor #{b} para acceder al andén 5.", "b", "a"],
+    ["traditional", "{a}號電梯暫停服務，請改搭{b}號電梯。", "b", "a"]
+  ]
+}

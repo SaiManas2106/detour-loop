@@ -1,0 +1,367 @@
+[
+  {
+    "id": "long-island",
+    "agency": "Bridgeport and Port Jefferson Ferry",
+    "lang": "en",
+    "url": "https://www.pjferry.com/info/elevator-alert",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "operator-outage",
+    "finding": "Vessel lift under repair. The number in the call instructions selects a phone menu.",
+    "sha256": "a3523a960cc521f867100f40b270a24d5b9b87a9171d7dbee90384f9e841d01e",
+    "normalized": "17df93b1791908c95a7fbda5d4143114b4296dffdd672922bda828978364f318",
+    "pattern": "dd96d57f18ddabe7049295071f917586bc529eb4c68a2ca9089a342d4f3ec8da",
+    "landmark": null,
+    "review": []
+  },
+  {
+    "id": "car-deck",
+    "agency": "Owen Sound Transportation Company",
+    "lang": "en",
+    "url": "https://www.ontarioferries.com/support/accessibility",
+    "expected": [],
+    "affected": [],
+    "unnumbered": true,
+    "src": "direct",
+    "group": "operator-guide",
+    "finding": "Standing guidance for limited onboard access during unloading directs passengers to lifts on the dock.",
+    "sha256": "898764af2b94248c94cd8e578926676cc7add79c2d29bb16e21db52bd40c8e67",
+    "normalized": "01349d3352feb0ce3340ebed29839e466393500da614d4e6c693f699fa75db40",
+    "pattern": "01349d3352feb0ce3340ebed29839e466393500da614d4e6c693f699fa75db40",
+    "landmark": "6b0b164ee4796f75fb6e987804a412c68ae6335e6be32da21b0a30d377f1d06c",
+    "place": [
+      176,
+      184
+    ],
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "restored",
+    "agency": "BC Ferries",
+    "lang": "en",
+    "url": "https://www.bcferries.com/web_image/hce/h51/9004333006878.pdf#page=6",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "operator-report",
+    "finding": "The operator describes a past failure and restoration on one vessel.",
+    "sha256": "7ab805470b5c912cb51d4d031a09390b50098546cc750cc419624c7be7ca1f8b",
+    "normalized": "4ad18f9a8bce364d4a05b842fde172bb7d9cfc04ab7ee278601e94434d58aa00",
+    "pattern": "e70f1b892186515fefa45527d9bfb5a8772d6f8435b32507a64a344edbeaea35",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "deck-guide",
+    "agency": "Öresundslinjen",
+    "lang": "sv",
+    "url": "https://helpdesk.oresundslinjen.se/hc/sv/articles/40181811722513-Hiss-p%C3%A5-f%C3%A4rjan",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "operator-guide",
+    "finding": "Description of ordinary car deck access without an alternative.",
+    "sha256": "880d8037f0fc537897821736590329f7b44f62c754e37bce6f84c425354c86d3",
+    "normalized": "2b9bfc1fa8faf731bbc43635ab580f111c62cfce4f74fa06322bf4758ae3b0aa",
+    "pattern": "2b9bfc1fa8faf731bbc43635ab580f111c62cfce4f74fa06322bf4758ae3b0aa",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "aalen",
+    "agency": "KreisVerkehr Schwäbisch Hall",
+    "lang": "de",
+    "url": "https://kreisverkehr-sha.de/aktuelles/verkehr/",
+    "expected": [],
+    "affected": [],
+    "unnumbered": true,
+    "src": "direct",
+    "group": "authority-outage",
+    "finding": "The working lift serves two tracks. The numbers refer to tracks.",
+    "operator": "DB InfraGO",
+    "sha256": "9fc0f490d07cdc06a5707de9bfeaf75dd85a39e0f41429f412e857eb77fc343c",
+    "normalized": "5333aadb8ed1e50959c9e85ef508c2c31a0fc9aab8a105eca2d34814fc88223e",
+    "pattern": "3d965815fc2ddcbef774f84dc4a29e3d7f72fb22eb866b8db1d4a2d85d7ad03d",
+    "landmark": "09395d5b52b65e5059b48811c7cb4045f1b9d612ec106f1ba4ab92a0bf88a0db",
+    "place": [
+      399,
+      414
+    ],
+    "review": [
+      "prior operator or possible affiliate",
+      "verify issuing operator",
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "angle-garage",
+    "agency": "Sound Transit",
+    "lang": "en",
+    "url": "https://www.soundtransit.org/ride-with-us/service-alerts",
+    "expected": [],
+    "affected": [
+      "2"
+    ],
+    "unnumbered": true,
+    "src": "direct",
+    "group": "operator-outage",
+    "finding": "A garage closure directs passengers to the neighboring lift.",
+    "sha256": "f2ea01ca30818a6ad85b7cbc3d089dca2357184838fdfda9ff3239251eb8fb77",
+    "normalized": "35d33f8ea29a1238af578bd5d3ae6eb1d4fcbfdca2d0f7ea69d19954ae222f2e",
+    "pattern": "896ca98309d3770dd0a33c39bd4986d7108bd843ae93cd223c6ffd523fcccad5",
+    "landmark": "b80ad2e9ee18fef3673121ee6d779a808e0ca2ab928fdaebf52c53506a46bc89",
+    "place": [
+      114,
+      122
+    ],
+    "review": [
+      "prior operator or possible affiliate",
+      "prior host"
+    ]
+  },
+  {
+    "id": "pioneer-exit",
+    "agency": "Sound Transit",
+    "lang": "en",
+    "url": "https://www.soundtransit.org/ride-with-us/service-alerts",
+    "expected": [],
+    "affected": [
+      "701"
+    ],
+    "unnumbered": true,
+    "src": "direct",
+    "group": "operator-outage",
+    "finding": "A closure is followed by two steps up, the last at a lettered exit.",
+    "sha256": "10094d46b1a69567af8de32ece22291e97a6f518ac426d317384ac3be4f9b286",
+    "normalized": "d701cc75aba4d84d4c0566dfd28b1fc3964ffc7e536d2b791a9e63882d5f425b",
+    "pattern": "a5f8214241d00a4248b618c7912a7bd1ab7cf190353cafacb804ac8d0809744b",
+    "landmark": "b673922037f12b73b187b23c8cf0523a695f01e0b74f3340c75cbac7771515bd",
+    "place": [
+      227,
+      233
+    ],
+    "review": [
+      "prior operator or possible affiliate",
+      "prior host"
+    ]
+  },
+  {
+    "id": "airport-bridge",
+    "agency": "Sound Transit",
+    "lang": "en",
+    "url": "https://www.soundtransit.org/ride-with-us/service-alerts",
+    "expected": [],
+    "affected": [
+      "1"
+    ],
+    "unnumbered": true,
+    "src": "direct",
+    "group": "operator-outage",
+    "finding": "The alternative is next to the walkway to the boulevard.",
+    "sha256": "8e52fe7d5a3fcb2e163767cc00fba74e782483bc341a44c66dc897ddc2c4dc91",
+    "normalized": "356c8315289477aae6a6b3c6acb13628f593dce56c2b92af490aa1ac53eee192",
+    "pattern": "a05f212abd4bcf818786a7492b30d6f5576c80ba0d38e5867c356732c4f9122f",
+    "landmark": "9dd60ec4e024db080f5040e6d2ca765015a87ac7a05804c01227d6145b222bc6",
+    "place": [
+      213,
+      230
+    ],
+    "review": [
+      "prior operator or possible affiliate",
+      "prior host"
+    ]
+  },
+  {
+    "id": "theater",
+    "agency": "Circuit Performing Arts Theater",
+    "lang": "en",
+    "url": "https://www.circuitperformingartstheater.com/accessibility-services/",
+    "expected": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "facility-guide",
+    "finding": "Five guest lifts serve different floors of the theater.",
+    "sha256": "be5114d5b38ac141a52178c79b8873d84fed4c975687b2eeb2aba44112c49b4a",
+    "normalized": "c477048e4fd2d0d138aa1bc7c52bd38617f0d235c8ebcb6acf8f1d42850abb6f",
+    "pattern": "3dd3d143119a3f5f55715e74574e23ca9c02f9923b88134b979ef42739ad906a",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "hakata",
+    "agency": "Mitsubishi Jisho Property Management",
+    "lang": "ja",
+    "url": "https://www.leasing-mjpm.com/files/news_230613131321.pdf#page=8",
+    "expected": [
+      "1",
+      "2"
+    ],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "facility-guide",
+    "finding": "Visitors are directed to a pair of parking lifts marked by a range.",
+    "sha256": "6ea308630a0e1521d8bded74df104a2e84e5f87cf4c5d1dd66ce05e5ffde42c8",
+    "normalized": "de82bf1dba63c3be47be95216305d90bf4c88a4cb43e31316742e8176310ed12",
+    "pattern": "d49203f89d0669bf4eecd802967f314faeb44ea61276e8d00acc0005de79f19a",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "sequential",
+    "agency": "Rancho Santiago Community College District",
+    "lang": "en",
+    "url": "https://rsccd.edu/Departments/BusinessServices/Documents/PRC/PRC_2018-19/PRC_Materials_9-5-2018.pdf#page=24",
+    "expected": [],
+    "affected": [
+      "1",
+      "2"
+    ],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "facility-outage",
+    "finding": "Two lifts will be withdrawn sequentially without explicit passenger directions.",
+    "sha256": "65a8a6784c84a84ee303bcadb22da352ecb9403cb242daa154519416ba6834be",
+    "normalized": "02b8289b13b25653ff6357045f7fdf265bffd71214ade7522df5893ac990c312",
+    "pattern": "1cc3a90414af9136777fef2fd8fd29a52a164b5300d3348c31b792c3f5655f6a",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "mckim-first",
+    "agency": "University of Virginia School of Medicine",
+    "lang": "en",
+    "url": "https://news.med.virginia.edu/community/mckim-hall-elevators-being-upgraded/",
+    "expected": [
+      "2"
+    ],
+    "affected": [
+      "1"
+    ],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "facility-outage",
+    "finding": "During the first upgrade a second lift serves all floors.",
+    "operator": "University of Virginia",
+    "sha256": "d1d06a92edbdadbe986ddfc8553bdeccb3560ccf5f600552ee248c737d1d8338",
+    "normalized": "42a98144f618194d7d1f831a482cb510918006bfeff13f341aa79fe3c9be83a1",
+    "pattern": "cb2724cfd27e716f70b60e23cc277f29942fb3aafc4ed9ecb09ac601b6c19abb",
+    "landmark": null,
+    "review": [
+      "verify issuing operator",
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "mckim-second",
+    "agency": "University of Virginia School of Medicine",
+    "lang": "en",
+    "url": "https://news.med.virginia.edu/community/mckim-hall-elevators-being-upgraded/",
+    "expected": [
+      "1"
+    ],
+    "affected": [
+      "2"
+    ],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "facility-outage",
+    "finding": "The later phase reverses the roles with one floor excluded.",
+    "operator": "University of Virginia",
+    "sha256": "0aef23ae672f215c90c2ea7dbc05824ef685075a426eb5aa986fa7272d9442e0",
+    "normalized": "cbac74e759997a2306eb68b52e2c03701d16d4072ecb7cd9d4c88bcb1c2474b7",
+    "pattern": "ee768041b10acb7164a26a04b19e0baa30248f9db1c187ed1bb969048a7c74f1",
+    "landmark": null,
+    "review": [
+      "verify issuing operator",
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "frankfurt-plan",
+    "agency": "Rhein-Main-Verkehrsverbund",
+    "lang": "de",
+    "url": "https://www.rmv.de/c/fileadmin/documents/Stationsplaene/Frankfurt-Flughafen.pdf#page=1",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "authority-guide",
+    "finding": "Two pairs of numbered lifts are listed in an inventory with floor and platform numbers. No instruction or outage.",
+    "sha256": "af6a251208e2aaf1c3b774d6fee7c700539036d2bda015f9c55b5d5433b7d74f",
+    "normalized": "e7b650900540d3b95929be9c5b936d7b930ffcaa87b859f033af305db96edae0",
+    "pattern": "d740d94c2f42dec70bd8fa76931a03f019250446f0be904c535a7339adb115c0",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "airport-step",
+    "agency": "Civil Aviation Authority of Singapore",
+    "lang": "en",
+    "url": "https://isomer-user-content.by.gov.sg/175/78071cc5-669e-444e-a596-709e8e28ff9b/ic-2-2023-relocation-of-my-pel-hub-to-changi-airport-terminal-2-basement.pdf#page=4",
+    "expected": [
+      "15",
+      "16"
+    ],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "authority-guide",
+    "finding": "A numbered step directs visitors to a pair of lifts at an airport. Two floor numbers must be ignored.",
+    "sha256": "34a89076e40126e9ed7d80c6d624af21735da0395f491f707bc479a3c90cee09",
+    "normalized": "299d192ae68bc4985be52b01cf992c6aa270668dbeb3ce148ba1f02ee882d5f4",
+    "pattern": "6515118dec45bd7c6462ad68c14ed282dbef207dc50b34723e4bec3df966a4a9",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "club-repair",
+    "agency": "Singapore Recreation Club",
+    "lang": "en",
+    "url": "https://src.org.sg/SRC-Transformations/Details/30/Lift-Upgrading-Works",
+    "expected": [
+      "1"
+    ],
+    "affected": [
+      "2"
+    ],
+    "unnumbered": false,
+    "src": "indexed",
+    "group": "facility-outage",
+    "finding": "One passenger lift is under upgrade. The other is offered as the working unit during the same period.",
+    "sha256": "d5968711a6b2f1da7fb377c4412b007a99254c354cb2b2d313515b20e3d41cd2",
+    "normalized": "87856bff4ef4d47b944929e6d367c1175b5ae0bb7283f59a54830b81f2192083",
+    "pattern": "fa0bdd5e4953a44ca4ed08b57fe02c6b1bb79dfdcbb3308fe4596cee8c824b57",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  }
+]
