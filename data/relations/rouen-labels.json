@@ -1,0 +1,84 @@
+[
+  {
+    "id": "rouen-11279",
+    "agency": "Réseau Astuce",
+    "lang": "fr",
+    "url": "https://www.myastuce.fr/fr/transport-public-info?context=DisruptionDetail&disruptionId=11279",
+    "expected": [],
+    "affected": [
+      "1CMR5"
+    ],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "operator-outage",
+    "event": "11279",
+    "family": "Boulingrin outage",
+    "finding": "Joffre-Mutualité. The parenthetical code labels a closure. No passenger alternative.",
+    "sha256": "5302e045b06bb8ce56e4cb317f8335163adbd644ec897abd54618ee2da9ae8ac",
+    "normalized": "f144c867b17de1970a2c3339b44a868cfcd1b6f341da3058979184cc98667a5b",
+    "pattern": "e75e08e55c8a1f734697ece122754c9cffd7fcf36e507a3fa850ca64b8cb50da",
+    "landmark": null,
+    "review": []
+  },
+  {
+    "id": "rouen-11303",
+    "agency": "Réseau Astuce",
+    "lang": "fr",
+    "url": "https://www.myastuce.fr/fr/transport-public-info?context=DisruptionDetail&disruptionId=11303",
+    "expected": [],
+    "affected": [
+      "EK653"
+    ],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "operator-outage",
+    "event": "11303",
+    "family": "Boulingrin outage",
+    "finding": "Beauvoisine. The parenthetical code labels a closure. No passenger alternative.",
+    "sha256": "0e650bf853afb6efa8b731bcc2a83c63bc66825db7df0569e4c9215bd6af72da",
+    "normalized": "a88bcaf3ee58e7d837f45a4b52074a317a114cf1a684d9097070610ca9945fa9",
+    "pattern": "b0d5487e2a73f086ae2a9e02d670a3139454e7fd7e952cc5e2b87c97d96da6a3",
+    "landmark": null,
+    "review": []
+  },
+  {
+    "id": "rouen-11162",
+    "agency": "Réseau Astuce",
+    "lang": "fr",
+    "url": "https://www.myastuce.fr/fr/transport-public-info?context=DisruptionDetail&disruptionId=11162",
+    "expected": [],
+    "affected": [
+      "1CMR4"
+    ],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "operator-outage",
+    "event": "11162",
+    "family": "Boulingrin outage",
+    "finding": "Théâtre des Arts. The parenthetical code labels a closure. No passenger alternative.",
+    "sha256": "df6667e38bfe994a69a0bb42474c3a05d20ec71a3c25c49e24fcd3a3308bfbe7",
+    "normalized": "80ae0bb4142d27a1c53398fba0339cf5f3419a6bda1efef661b4745afaf237c1",
+    "pattern": "bd6fb133fb8cab966669f1eb0c47681149ca4695edd2b88ec43bb324809ce011",
+    "landmark": null,
+    "review": []
+  },
+  {
+    "id": "rouen-23793",
+    "agency": "Réseau Astuce",
+    "lang": "fr",
+    "url": "https://www.myastuce.fr/fr/transport-public-info?context=DisruptionDetail&disruptionId=23793",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "operator-outage",
+    "event": "23793",
+    "family": "porter schedule",
+    "finding": "Palais de Justice and Beauvoisine. Assistance hours and dates, no passenger lift ID.",
+    "sha256": "024e7af72bb4bb27e2818694d568511bb11d58efd8db508965bfac7bb9b143c3",
+    "normalized": "f2b52c8c6b04f0221208bbd46bc264cf915470ef3f75bf44dcbb6077b7f77396",
+    "pattern": "8f2faacfbc6f7bd4aeabfe97ecf2994606be51062435ad1e75725e62facf9e63",
+    "landmark": null,
+    "review": []
+  }
+]

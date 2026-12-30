@@ -1,0 +1,110 @@
+{
+  "catalog": [
+    8206,
+    548,
+    153
+  ],
+  "feeds": [
+    {
+      "id": "mdb-1428",
+      "sha256": "5968478993934173f704ec2526aee993331cc8a95009f41ff5cbe9e34fd3cddc",
+      "entities": 151,
+      "alerts": 151,
+      "distinct_texts": 125,
+      "candidates": [],
+      "retrieved": "2026-12-30T22:31:39+00:00"
+    },
+    {
+      "id": "mdb-2694",
+      "sha256": "feff5cea935dfeebfee78bda1090e79de5cc40158351cc6b94f7c4fc795d0e66",
+      "entities": 11,
+      "alerts": 11,
+      "distinct_texts": 23,
+      "candidates": [],
+      "retrieved": "2026-12-30T22:31:41+00:00"
+    },
+    {
+      "id": "mdb-3197",
+      "sha256": "634cdf836e488c3a8f1fe497311c7effadbc0ab62e98052b047f40bf53c05478",
+      "entities": 0,
+      "alerts": 0,
+      "distinct_texts": 0,
+      "candidates": [],
+      "retrieved": "2026-12-30T22:31:41+00:00"
+    },
+    {
+      "id": "mdb-3447",
+      "sha256": "8a38b8e6020b1ee17ca59cad389b6a9042f18b8701b8d9a1ffeba2357430c993",
+      "entities": 4,
+      "alerts": 4,
+      "distinct_texts": 4,
+      "candidates": [],
+      "retrieved": "2026-12-30T22:31:42+00:00"
+    },
+    {
+      "id": "mdb-2338",
+      "sha256": "ffeb6221c6a4e82910fab256f2c5c914e7cbb94debe1910de45047b8aa253640",
+      "entities": 1,
+      "alerts": 1,
+      "distinct_texts": 1,
+      "candidates": [],
+      "retrieved": "2026-12-30T22:31:42+00:00"
+    },
+    {
+      "id": "mdb-2599",
+      "sha256": "8eebe2f8cdc2e136543d137fee7dbbc262434bcea11a7862df56236d64414655",
+      "entities": 1,
+      "alerts": 1,
+      "distinct_texts": 1,
+      "candidates": [],
+      "retrieved": "2026-12-30T22:31:43+00:00"
+    },
+    {
+      "id": "tdg-82677",
+      "sha256": "a55c73fb4787afe3cad283e95d8fdd55203a4d68f8ccfdf251b0cb8eb214e461",
+      "entities": 1067,
+      "alerts": 61,
+      "distinct_texts": 61,
+      "candidates": [
+        "SA:11279",
+        "SA:11303",
+        "SA:11162",
+        "SA:23793"
+      ],
+      "retrieved": "2026-12-30T22:31:43+00:00"
+    },
+    {
+      "id": "tdg-83027",
+      "sha256": "29004e904741eee0a6e89f0c0c84328e9af6b5c37ba85708124278569c69adce",
+      "entities": 73,
+      "alerts": 73,
+      "distinct_texts": 73,
+      "candidates": [],
+      "retrieved": "2026-12-30T22:31:44+00:00"
+    },
+    {
+      "id": "tdg-83406",
+      "sha256": "a99c02f9d91d195ab7de062c27ece6443afd268a6df6bbaab623ed624e397aa7",
+      "entities": 1341,
+      "alerts": 302,
+      "distinct_texts": 104,
+      "candidates": [],
+      "retrieved": "2026-12-30T22:31:44+00:00"
+    },
+    {
+      "id": "tdg-83902",
+      "sha256": "ca984a9f1f223d4178955faa75df7e202273e8cdcc2855a411c5fd108539e36b",
+      "entities": 43,
+      "alerts": 43,
+      "distinct_texts": 43,
+      "candidates": [
+        "alert:11279",
+        "alert:11303",
+        "alert:11162",
+        "alert:23793",
+        "actu:674"
+      ],
+      "retrieved": "2026-12-30T22:31:45+00:00"
+    }
+  ]
+}
