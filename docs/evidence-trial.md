@@ -1,6 +1,6 @@
 # Can editors recover the missing evidence?
 
-[Plan](evidence-trial-plan.md) · [Recorded search comparison](review-depth.md) · [Exercise builder and private scorer](../tools/evidence_trial.py) · [Separate six-notice pilot](volunteer.md)
+[Timed volunteer study](timed-review.md) · [Plan](evidence-trial-plan.md) · [Recorded search comparison](review-depth.md) · [Exercise builder and private scorer](../tools/evidence_trial.py) · [Separate six-notice pilot](volunteer.md)
 
 ## A business question worth measuring
 

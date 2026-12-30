@@ -132,6 +132,7 @@ def main():
         ("location edits", [*PYTHON, "tools/where_lift.py"]),
         ("authority controls", [*PYTHON, "tools/authority_check.py"]),
         ("third line comparison", [*PYTHON, "tools/second_look.py"]),
+        ("timed review study", [*PYTHON, "tools/timed_review.py"]),
         ("balanced evidence check", [*PYTHON, "tools/evidence_trial.py"]),
         ("station search", [*PYTHON, "tools/wide_eval.py"]),
         ("search release", [*PYTHON, "tools/search_audit.py", "--release"]),
