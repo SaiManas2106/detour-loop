@@ -1,0 +1,158 @@
+[
+  {
+    "id": "nagaoka",
+    "agency": "City of Nagaoka",
+    "lang": "ja",
+    "url": "https://www.city.nagaoka.niigata.jp/elibrary/kouhou/nagaoka/file/h1812.pdf#page=12",
+    "expected": [],
+    "affected": [],
+    "unnumbered": true,
+    "src": "direct",
+    "group": "authority-outage",
+    "finding": "Station works. A specific exit identifies the alternative. The rail network is familiar.",
+    "operator": "JR East",
+    "sha256": "5c799f4cb8575169d66c5f25a09d274b14f8d7805610a1efb878ae83a3db6be0",
+    "normalized": "03d596bf5d97c9dbe9e49f4c206ac37bacc3adaae31574ee2fec4d1ac62c2a67",
+    "pattern": "ff3ea144ec05424774a556df1981388c7ffe28bfad5ee9d39e3e61889345fbcb",
+    "landmark": "524cf02384b2e9c8839b5aced832728ac495eec59192f64db7e2711319b66d0f",
+    "place": [
+      46,
+      48
+    ],
+    "review": [
+      "prior operator or possible affiliate",
+      "verify issuing operator",
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "fukui",
+    "agency": "City of Fukui",
+    "lang": "ja",
+    "url": "https://www.city.fukui.lg.jp/sisei/kohou/kohoshiarchive/2012_d/fil/1384.pdf#page=9",
+    "expected": [],
+    "affected": [],
+    "unnumbered": true,
+    "src": "direct",
+    "group": "authority-outage",
+    "finding": "Municipal works. The west side is the alternative.",
+    "sha256": "35cac874360078aa27cfb4a4497982671b42d83193f2fd34e99a4d49bc7a0946",
+    "normalized": "2aa664ec86b14693487de7e5b4531a150a6b7045978cb46a916a5e2988ed70f3",
+    "pattern": "2aa664ec86b14693487de7e5b4531a150a6b7045978cb46a916a5e2988ed70f3",
+    "landmark": "55e1f3e4acf2616f372c780e7e0f17a7e2e83da3515bb2672bca0a488d57e5ca",
+    "place": [
+      53,
+      55
+    ],
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "sky",
+    "agency": "Yokohama Sky Building",
+    "lang": "ja",
+    "url": "https://www.yokohama-sky.co.jp/information/5468",
+    "expected": [],
+    "affected": [],
+    "unnumbered": true,
+    "src": "direct",
+    "group": "facility-guide",
+    "finding": "The floor identifies the entrance. The instruction points left.",
+    "sha256": "d6e08ed726c540ed764bc84d2edf3b8bd626c77dd3a39d195e495fecb10eb6f9",
+    "normalized": "c13ef86567ca460e2407e1859370ee5949e9f96bf3ee086aa7ac016ba92127d9",
+    "pattern": "502586c5c3d107c9aa02189ba87ff6baa9bf9d4f3edace1575a404d31b5e36b5",
+    "landmark": "33adb100c38694edbf851d866ed90a5adfa764f0f98f11ce89b6a6fbc0d33ec5",
+    "place": [
+      19,
+      21
+    ],
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "itabashi",
+    "agency": "Itabashi Culture Hall",
+    "lang": "ja",
+    "url": "https://www.itabashi-ci.org/culturehall/guide/barrier_free.html",
+    "expected": [],
+    "affected": [],
+    "unnumbered": true,
+    "src": "direct",
+    "group": "facility-guide",
+    "finding": "A second-floor destination follows the lift at the right of the entrance.",
+    "sha256": "8b564554ca9129d46fa925de22a724cd977d75918324417d16ad15f2bcf5977d",
+    "normalized": "f03d52e96f6f591caca7adc412a3734dd877a539fb2a129933acd4153ac541a9",
+    "pattern": "deab46ad8c5d10e6e32dfa4225cd7a5a2321fb6ffeacb323bca1dcfdcd1533aa",
+    "landmark": "ef7e7c42338a451bc803be653b7a365cacb16add26b5d42e148383ff561c3535",
+    "place": [
+      6,
+      10
+    ],
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "sugita",
+    "agency": "Sugita Theatre",
+    "lang": "ja",
+    "url": "https://www.sugigeki.jp/%E3%82%A2%E3%82%AF%E3%82%BB%E3%82%B9-%E4%BC%91%E9%A4%A8%E6%97%A5/",
+    "expected": [],
+    "affected": [],
+    "unnumbered": true,
+    "src": "direct",
+    "group": "facility-guide",
+    "finding": "After the footbridge, the lift is to the left of the entrance.",
+    "sha256": "576a3600cc6030455f0d15ce1cb12ab3d53c623dca6b74e287ffc15e3256a0fa",
+    "normalized": "127d5e714f4ba6509bb5ddf89af6f1449ca302668593cc4d9fa79de614181e1d",
+    "pattern": "effa0e204e4b9bbf55bd82632ec2e74b17d8fdf6d350ceb284baea1c96328d88",
+    "landmark": "3bf106fccf3b47a68cd685f6af8863b8cb037fc938c4d563dca131a720e04fa9",
+    "place": [
+      29,
+      33
+    ],
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "hachioji",
+    "agency": "Hachioji College Community Center",
+    "lang": "ja",
+    "url": "https://www.hachiojibunka.or.jp/gakuen/wp-content/uploads/2024/12/%E6%96%BD2-%E5%88%A9%E7%94%A8%E6%A1%88%E5%86%85_20241210.pdf#page=10",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "facility-guide",
+    "finding": "The instruction applies to freight handling, not passengers.",
+    "sha256": "28d4f67bd29c9946593e2db95d9087e065af4b750b3d8db9f66210333733ca18",
+    "normalized": "1ac4489f01f624be9c159f040e85966730874149af5c83321fcaa082b599469c",
+    "pattern": "671b22780a066a5b72096ecbb21a13bc50315a97110c5445070b62d1f1e6f30e",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "oyodo",
+    "agency": "Oyodo River Learning Center",
+    "lang": "ja",
+    "url": "https://oyodo.miyabunkyo.com/guide/",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "facility-guide",
+    "finding": "Availability hours for a footbridge lift, no direction to use it.",
+    "sha256": "f660cf34e4cce28eb0251815736a518f8abed33b13a06bbc9702b25c2641a854",
+    "normalized": "a28dd53a5033d27a8360f98f5fc3b6e97b77b9dd2ca5a228fa246f21f7104717",
+    "pattern": "a28dd53a5033d27a8360f98f5fc3b6e97b77b9dd2ca5a228fa246f21f7104717",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  }
+]

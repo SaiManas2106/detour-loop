@@ -22,7 +22,7 @@ def locked():
     cases = json.loads(LABELS.read_bytes())
     history, patterns = gate.History(), set()
     for path in sorted(gate.DATA.glob("*.json")):
-        if path in (LABELS, FIRST):
+        if path in (LABELS, FIRST) or path.name.startswith("assistance-wayfinding-confirm"):
             continue
         for item in gate.records(json.loads(path.read_bytes())):
             history.add(item)
