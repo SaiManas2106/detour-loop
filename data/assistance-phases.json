@@ -1,0 +1,290 @@
+[
+  {
+    "id": "fukaya",
+    "agency": "Fukaya City",
+    "station": "Different dates for north and south station lifts, use the other entrance",
+    "url": "https://www.city.fukaya.saitama.jp/material/files/group/3/201810_06_09.pdf#page=1",
+    "mode": "station",
+    "section": "guidance",
+    "family": "fukaya",
+    "src": "direct",
+    "group": "guidance",
+    "condition": true,
+    "lang": "ja",
+    "expected": [],
+    "affected": [],
+    "available": [],
+    "locations": [],
+    "goods": [],
+    "staff": [],
+    "sha256": "aff36bc74d3293962710ff2c99c7d813af46e1e1da84cf81aaa37c078d4d6e8b",
+    "normalized": "f101f3cf858b354fd0a79a1efb92eeb62757a6e439545163b658e7529ca0f026",
+    "pattern": "cf5cea5d567df1f4830ed389c94bd225973d2a48b47dac1b539b0eb6f1680618",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "toyorapid",
+    "agency": "Toyo Rapid Railway",
+    "station": "Higashi-Kaijin timed escalator work by exit, no lift directions",
+    "url": "https://www.toyokosoku.co.jp/wp/images/141201-higashikaijin_sta.-Esca.pdf#page=1",
+    "mode": "control",
+    "section": "guidance",
+    "family": "toyorapid",
+    "src": "direct",
+    "group": "guidance",
+    "condition": false,
+    "lang": "ja",
+    "expected": [],
+    "affected": [],
+    "available": [],
+    "locations": [],
+    "goods": [],
+    "staff": [],
+    "sha256": "5182e649d70f6924ee35f1cf5c8d8e63789449ecf2488314a08d7907931fa5a4",
+    "normalized": "9f9035611c517f5257865a6faf2cc45bf297fd5b7dbb755e50558de807c652c0",
+    "pattern": "f41ca41c47e73f77b5ea34c11408c0d51eb333b2fd89a1d0b7b4e543e536c71c",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "sakurajima",
+    "agency": "Kagoshima City Sakurajima Ferry",
+    "station": "Boarding path with numbered steps and floor",
+    "url": "https://www.city.kagoshima.lg.jp/sakurajima-ferry/access/documents/annai_ferryb.pdf#page=1",
+    "mode": "transport",
+    "section": "guidance",
+    "family": "sakurajima",
+    "src": "direct",
+    "group": "guidance",
+    "condition": true,
+    "lang": "ja",
+    "expected": [],
+    "affected": [],
+    "available": [],
+    "locations": [],
+    "goods": [],
+    "staff": [],
+    "sha256": "cc4bc2b86921a403d2153a490892340bbc8b995221bdf406a2a04263324cbccf",
+    "normalized": "067b9067751bd56378bc6cc0cbba19292f5f54a3d8f34ca1ec1567a12c401ae1",
+    "pattern": "75f98980654042ffef01b3b9629f252299d813740162d7f797c2da41fb1b9b29",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "atami",
+    "agency": "Itoen Hotels",
+    "station": "Atami Kinjokan rotates restrictions with specific nights of total closure",
+    "url": "https://www.itoenhotel.com/atami_kinjokan/news/detail/1693/",
+    "mode": "facility",
+    "section": "guidance",
+    "family": "atami",
+    "src": "direct",
+    "group": "guidance",
+    "condition": true,
+    "lang": "ja",
+    "expected": [],
+    "affected": [
+      "1",
+      "2"
+    ],
+    "available": [],
+    "locations": [],
+    "goods": [],
+    "staff": [],
+    "sha256": "e674eb71b7e62a9b058cb14786ba0d8e20d2ae2d5abf439e475ef164949d6ef4",
+    "normalized": "42f554197f68d1973bbf0441c8cf855fbe8d53e89d56c32ec4b82761eccedb73",
+    "pattern": "211cfcf5903ca550badf16aee62ab3ebba3e5b0efca400b83f15d591f9d74772",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "harenas",
+    "agency": "Hiroshima Prefectural Education Foundation",
+    "station": "Separate schedules for the small and large lifts, advance coordination",
+    "url": "https://h-jigyoudan.or.jp/center/r06_elevator-construction/",
+    "mode": "facility",
+    "section": "guidance",
+    "family": "harenas",
+    "src": "direct",
+    "group": "guidance",
+    "condition": true,
+    "lang": "ja",
+    "expected": [],
+    "affected": [
+      "1",
+      "2"
+    ],
+    "available": [],
+    "locations": [],
+    "goods": [],
+    "staff": [],
+    "sha256": "f564bc1de6369b393c412adc226f7f182e307456e7f4b844cace51df1e7eb9b0",
+    "normalized": "921261171b23e77dbb2a228aa2546022086d74a543f9047e8280d4728558fc0a",
+    "pattern": "7cff7b5adccce033e63ac8525dd407388bd0e10d57910cd55a0972db8ae6eeb0",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "yumeria",
+    "agency": "Nerima Culture and Sports Foundation",
+    "station": "Lift shared by performers and deliveries closes, three passenger cars are a count",
+    "url": "https://www.neribun.or.jp/yumeria_new/detail_y.cgi?id=202610271793061736",
+    "mode": "facility",
+    "section": "guidance",
+    "family": "yumeria",
+    "src": "direct",
+    "group": "guidance",
+    "condition": true,
+    "lang": "ja",
+    "expected": [],
+    "affected": [
+      "4"
+    ],
+    "available": [],
+    "locations": [],
+    "goods": [],
+    "staff": [],
+    "sha256": "06919b05ba8018bc8a8f851f659f47884988be8202e877dcec1697143f34440d",
+    "normalized": "ecb83c81b5672f0e41f3d2d60a71c2eef61e36a170bfe46540a9313fed7d4f30",
+    "pattern": "e3d31d7561a6708eb8bd3aa5f9daf84dbd7eb9a64db72e010c073b4cc6b0bee7",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "narimasu",
+    "agency": "Narimasu Clinic",
+    "station": "Two lifts inspected in turn, separate bicycle parking restriction",
+    "url": "https://www.narimasuclinic.com/news/",
+    "mode": "facility",
+    "section": "guidance",
+    "family": "narimasu",
+    "src": "direct",
+    "group": "guidance",
+    "condition": true,
+    "lang": "ja",
+    "expected": [],
+    "affected": [
+      "1",
+      "2"
+    ],
+    "available": [],
+    "locations": [],
+    "goods": [],
+    "staff": [],
+    "sha256": "cd439c9eebda18854f3838d6e859c8d755eb302f5fd2478d6d381c7f233c74cf",
+    "normalized": "60ae92c7ec20556aea37d4325a59d819e3d4b3d6adf9c8227435ad6a34237204",
+    "pattern": "1194cbe1d47055c0305162279eaf171dbbf96e6aeb5a0abd3c4fb619228e2d76",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "glover",
+    "agency": "Glover Garden",
+    "station": "Stairs only during two escalator shutdowns",
+    "url": "https://glover-garden.jp/event-and-news/28720/",
+    "mode": "facility",
+    "section": "guidance",
+    "family": "glover",
+    "src": "direct",
+    "group": "guidance",
+    "condition": true,
+    "lang": "ja",
+    "expected": [],
+    "affected": [],
+    "available": [],
+    "locations": [],
+    "goods": [],
+    "staff": [],
+    "sha256": "48a88eeb2ff1e877f746ecdd241c94e132e6fcd2480a3a4d4522658ba3fad6b9",
+    "normalized": "c1ad31e2d0974442d81540cc43ca5e8792e96498268c281f310bf966521c0f1c",
+    "pattern": "d88d6d9d06900c7223bbcf5710c6382848825ded47f6489d0f53c621f6335d39",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "nadya",
+    "agency": "Nadya Park",
+    "station": "Alternate paths by destination and opening hours during a central lift closure",
+    "url": "https://www.nadyapark.jp/2026/10/01/%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%93%E3%83%AB-%E3%82%A8%E3%83%AC%E3%83%99%E3%83%BC%E3%82%BF%E3%83%BC%E5%B7%A5%E4%BA%8B%E4%B8%AD%E3%81%AE%E4%BB%A3%E6%9B%BF/",
+    "mode": "facility",
+    "section": "guidance",
+    "family": "nadya",
+    "src": "direct",
+    "group": "guidance",
+    "condition": true,
+    "lang": "ja",
+    "expected": [],
+    "affected": [],
+    "available": [],
+    "locations": [],
+    "goods": [],
+    "staff": [],
+    "sha256": "f96a661307457539542a8422630798e872f2c513b9b51c3828b9d5ee62d33d6f",
+    "normalized": "bf75518f608cebc1a181cd24d40800fcd75797e24b3a33f94d74c86eae05bc86",
+    "pattern": "8ff7350cda888e696b262df3e4728d25f0c95a2323fa7ac84aa69c60587e399f",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "shintetsu",
+    "agency": "Kobe Electric Railway",
+    "station": "Station assistance by prior contact or intercom",
+    "url": "https://www.shintetsu.co.jp/inquiry/faq/",
+    "mode": "related",
+    "section": "related",
+    "family": "shintetsu",
+    "src": "direct",
+    "group": "guidance",
+    "condition": true,
+    "lang": "ja",
+    "expected": [],
+    "affected": [],
+    "available": [],
+    "locations": [],
+    "goods": [],
+    "staff": [],
+    "sha256": "a8cc7c55c162c16ca0230608203900a49961adf0251600cb5e746f3b2099da61",
+    "normalized": "fa7fb37841cdcb59f8e15bc06c95161989e0833929956dd86eac568c0a795d73",
+    "pattern": "fa7fb37841cdcb59f8e15bc06c95161989e0833929956dd86eac568c0a795d73",
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "kqroof",
+    "agency": "Keikyu Department Store",
+    "station": "Rooftop access depends on destination floor, one numbered blue car",
+    "url": "https://www.keikyu-depart.com/kqdep/service/service/qa/index.html",
+    "mode": "related",
+    "section": "related",
+    "family": "kqroof",
+    "src": "direct",
+    "group": "guidance",
+    "condition": true,
+    "lang": "ja",
+    "expected": [
+      "1"
+    ],
+    "affected": [],
+    "available": [],
+    "locations": [],
+    "goods": [],
+    "staff": [],
+    "sha256": "cf51ebc74cca52837dc29e7adbcfbb23879d04dcd51578510f92226a915a35f6",
+    "normalized": "613909b445bb81d5b272dcf2e6ed767fdd47293d1dc0982748e81c55ec16764b",
+    "pattern": "89806a06f88c9dfde4662fbec9e2141fb997e703ba8bfe1c4bd3d355ed1265db",
+    "review": [
+      "outside direct operator outages"
+    ]
+  }
+]
