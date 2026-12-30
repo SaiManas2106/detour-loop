@@ -741,6 +741,7 @@ function exitVerdict(c){
     <p>In a separate test, we changed “elevator” to “lift” and “unavailable” to “out of service.” Both roles still matched in ${esc(p.matching)} of ${esc(p.n)} drafts. These tests use familiar wording from one operator.</p></details>
     <button class="link" id="tryDirections">Try a harder swap with matching lift IDs →</button></section>`;
  const periodDate=(spans,chars)=>{
+    if(!spans.length)return 'During work · exact dates unconfirmed';
     const printed=chars.slice(spans[0][0],spans[spans.length-1][1]).join('');
     // Keep unfamiliar calendars and separators exactly as printed. No date arithmetic.
     const parts=printed.split(/\s*(?:至|到)\s*/);
@@ -846,6 +847,8 @@ function exitVerdict(c){
       '<b>Hold the proposed substitute</b>'+snippets(output.substitute_check.map(q=>q.span))+
       '<p>The same instruction mentions restricted use. Ask the operator who may ride, which floors it serves and when the exception applies.</p></section>':'')+
       workFinding(output.review_only,text,draft)+
+      (output.prose?.phase_check?.changed?'<section class="exitFinding" id="phaseMismatch"><b>Hold the draft · check the dates</b><p>A closure, replacement or work period differs. Check which lift belongs to each period before copying these instructions.</p></section>':'')+
+      (output.overlapping_lifts?.length?'<section class="exitFinding" id="phaseOverlap"><b>Check overlapping dates</b><p>A suggested lift also has work listed on overlapping days. Confirm the timing for '+output.overlapping_lifts.map(esc).join(', ')+'.</p></section>':'')+
       (periods.length?periodPanel(periods,chars):'')+
       unresolvedEntries(output.entry_review,text,draft)+
       (output.directions?compareDirections(output.directions):'')+
@@ -869,7 +872,7 @@ function exitVerdict(c){
        <p>These details alone do not authorize a detour.</p></section>`:'')+
       (output.lift_ranges?.length?`<section class="exitFinding" id="liftRanges">
        <b>Keep the lift range together</b>
-       ${output.lift_ranges.map(g=>`<p>${g.role==='affected'?'Closure':g.role==='available'?'Reported operating':'Passenger direction'} · ${literal(g.span)}</p>`).join('')}
+       ${output.lift_ranges.map(g=>`<p>${g.staggered?'Successive work · check each date':g.role==='affected'?'Closure':g.role==='available'?'Reported operating':'Passenger direction'} · ${literal(g.span)}</p>`).join('')}
        <p>Only the endpoints are printed. Verify any lift between them before reusing a direction.</p>
        ${output.range_conflicts?.length?`<p>Conflicting direction in the source. Check lift ${output.range_conflicts.map(esc).join(', ')} before copying.</p>`:''}
        ${output.prose?.inside_range?.length?`<p>Hold the draft. Check lift ${output.prose.inside_range.map(esc).join(', ')} against the closure range.</p>`:''}

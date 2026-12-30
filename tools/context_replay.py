@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools.ranges_check import b, p, w
 
-VERSIONS = (("before", p.reader.predict_ranges), ("current", p.reader.predict))
+VERSIONS = (("before", p.reader.predict_ranges), ("current", p.reader.predict_assignments))
 START = (("before", p.reader.predict_sections), VERSIONS[1])
 
 
@@ -24,7 +24,7 @@ def inspect_groups(rows, packet, texts, *, strict=True):
         raise ValueError("Check lost warnings, instructions or referrals")
     for row, a, z in zip(rows, *packet["scores"].values(), strict=True):
         text = texts[row["id"]]
-        result = p.reader.predict(text, weights)
+        result = p.reader.predict_assignments(text, weights)
         if set(z["recommendations"]) != set(result["model"]):
             raise ValueError("Check passenger evidence")
         roles = []

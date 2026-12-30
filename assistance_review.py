@@ -7,6 +7,8 @@ import instruction_review
 import letter_directions
 import lift_lists
 import work_windows
+import work_phases
+import japanese_access
 import qualified_lifts
 import access_instructions
 import multilingual_review
@@ -382,11 +384,19 @@ def predict_ranges(text, weights, *, choose=audience_role.select):
     return numbered_ranges.apply(text, row, base.record_affected)
 
 
-def predict(text, weights, *, choose=audience_role.select):
+def predict_assignments(text, weights, *, choose=audience_role.select):
     row = predict_sections(text, weights, choose=choose)
     indirect_access.apply(text, row, extended=True)
     numbered_ranges.apply(text, row, base.record_affected, extended=True)
     return lift_context.apply(text, row, base.record_affected)
+
+
+def predict(text, weights, *, choose=audience_role.select):
+    row = predict_assignments(text, weights, choose=choose)
+    work_phases.apply(text, row, base.record_affected)
+    if row.get("work_windows"):
+        row["overlapping_lifts"] = work_phases.concurrent(text, row["work_windows"])
+    return japanese_access.apply(text, row)
 
 
 def changed_support(text,draft,source,target):
@@ -468,6 +478,13 @@ def compare_draft(text,draft,source,target):
         inside = numbered_ranges.overlaps(source, target["model"])
         outcome.update(hold=True, inside_range=inside)
         if inside:
+            outcome["status"] = "hold"
+        elif outcome["status"] == "same":
+            outcome["status"] = "manual"
+    phase = work_phases.comparison(text, draft, source, target)
+    if phase:
+        outcome.update(phase_check=phase, hold=True)
+        if phase["changed"]:
             outcome["status"] = "hold"
         elif outcome["status"] == "same":
             outcome["status"] = "manual"

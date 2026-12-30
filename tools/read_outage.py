@@ -101,6 +101,7 @@ def read(text, method):
             report[field] = result.get(field, [])
         if result.get("work_windows"):
             report["work_windows"] = result["work_windows"]
+            report["overlapping_lifts"] = result.get("overlapping_lifts", [])
         if result.get("explicit_forms"):
             report["explicit_forms"] = result["explicit_forms"]
             report["review"] = "Verify each indicated letter, direction and service period in the original."
