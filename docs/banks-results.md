@@ -28,7 +28,7 @@ Replaying 176 earlier passages, useful conditions reached the editor in 92/103 c
 
 Three separate earlier operator examples from Otsu, Sound Transit and ÜSTRA retained all three replacement IDs and both warning IDs. A stability pass over 1,114 older texts found one added condition and no removed IDs or conditions. These overlap earlier material, so they cannot increase the fresh sample. Recognition uses local rules over a fixed reader. Reference labels are provisional and were prepared with AI assistance.
 
-The [private two-reader form](field-panel.md) now supports 182 passages from eleven rounds. Up to 32 IDs fit one answer. A browser rehearsal exported a list of 16 IDs. The public English exercise is separate. Neither an automated rehearsal nor an unverified response code is an independent adjudication.
+The [private two-reader form](field-panel.md) supported 182 passages from eleven rounds at this stage. Up to 32 IDs fit one answer. A browser rehearsal exported a list of 16 IDs. The public English exercise is separate. Neither an automated rehearsal nor an unverified response code is an independent adjudication.
 
 ## Verify the comparison
 
@@ -37,3 +37,5 @@ Run `python -B tools/banks_check.py` for public paired readings. With the origin
 ## Next comparison specified before further development
 
 Keep these first readings unchanged. Separate a follow-up that recognises a bounded Japanese lift section with a shutdown heading and explicit units, and Norwegian access limitations expressed through a specific barrier or directed action. Reject retractions, floors, counts, unrelated equipment, generic facility descriptions and staff policies. Require literal spans. Use fictional counterexamples and count these 21 cases only as development in the follow-up. Freeze any new candidate before a separate search and label the new material before scoring. Report missed cases, false prompts, individual warnings and complete lists. Again reserve numbered transit replacements for direct instructions from new operators.
+
+The [follow-up results](sections-results.md) preserve the distinction between replaying these passages and testing later publishers.
