@@ -4,7 +4,9 @@
 
 The question is whether a bulletin editor can trust a highlighted replacement ID. A separate question is whether the tool identified the equipment out of service. The second question matters even when the first answer is correct.
 
-The [latest diagnostic](identity-audit.md) shows why a general hold and an equipment-specific warning need separate measurements. It also checks the difference between internal codes and printed numbers at 42 stations.
+The [draft diagnostic](identity-audit.md) shows why a general hold and an equipment-specific warning need separate measurements. It also checks the difference between internal codes and printed numbers at 42 stations.
+
+A separate [test of 110 Boston revisions](update-audit.md) found all 51 passenger links and 100 of 121 closed IDs. In one update the editor lost a specific warning even though the closure remained in the new text. These are familiar-operator results, outside the 205-passage comparison and the new-operator target.
 
 ## One new bulletin gives two useful tests
 

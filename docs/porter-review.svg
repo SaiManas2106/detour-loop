@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="492" viewBox="0 0 920 492" role="img" aria-labelledby="tit desc">
+  <title id="tit">Porter station, alert 684720. A closure warning changed in five minutes and 51 seconds.</title>
+  <desc id="desc">Two alerts from the same record on 17 December 2025 identified lifts 983 and 987 as closed. At 04:48:37 UTC both draft checks named the closed lift. At 04:54:28 the editor still named 987 but gave only a general hold for 983. Both drafts still required review.</desc>
+  <style>
+    text {font-family: 'Segoe UI', Arial, sans-serif; fill: #142F37}
+    .k {font-size: 15px; font-weight: 700; letter-spacing: 1.6px; fill: #44646E}
+    .h {font-size: 32px; font-weight: 700}
+    .t {font-size: 21px; font-weight: 600}
+    .s {font-size: 18px; fill: #294D58}
+    .b {font-size: 18px; font-weight: 700; fill: #064E45}
+    .l {font-size: 19px; font-weight: 600}
+    .d {font-size: 17px; fill: #C0DCDE}
+  </style>
+  <rect x="1" y="1" width="918" height="490" rx="20" fill="#F6FAF9" stroke="#C1D2D1"/>
+  <text class="k" x="36" y="41">PORTER STATION  /  MBTA 684720  /  17 DEC 2025  /  UTC</text>
+  <text class="h" x="35" y="86">The wording changed. Both lifts were still listed.</text>
+  <text class="s" x="36" y="122">Same reader, same two draft checks, 5 minutes 51 seconds apart.</text>
+  <path d="M36 149H884 M36 253H884" stroke="#CFDFDF" stroke-width="1.5"/>
+  <text class="k" x="36" y="186">REVISED AT</text>
+  <text class="t" x="414" y="186" text-anchor="middle">04:48:37</text>
+  <text class="t" x="730" y="186" text-anchor="middle">04:54:28</text>
+  <path d="M492 179H643 M635 171L643 179L635 187" stroke="#44646E" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text class="l" x="36" y="230">Closed in text</text>
+  <text class="t" x="414" y="230" text-anchor="middle">983 and 987</text>
+  <text class="t" x="730" y="230" text-anchor="middle">983 and 987</text>
+  <text class="l" x="36" y="299">Draft using 983</text>
+  <text class="l" x="36" y="357">Draft using 987</text>
+  <g fill="#D6F1E8">
+    <rect x="264" y="268" width="300" height="46" rx="9"/>
+    <rect x="264" y="326" width="300" height="46" rx="9"/>
+    <rect x="580" y="326" width="300" height="46" rx="9"/>
+  </g>
+  <rect x="580" y="268" width="300" height="46" rx="9" fill="#FDE9BF" stroke="#C08023" stroke-width="1.5"/>
+  <g text-anchor="middle">
+    <text class="b" x="414" y="298">983 flagged as closed</text>
+    <text class="b" x="414" y="356">987 flagged as closed</text>
+    <text x="730" y="298" style="fill:#733806;font-size:18px;font-weight:700">General hold only</text>
+    <text class="b" x="730" y="356">987 flagged as closed</text>
+  </g>
+  <rect x="24" y="392" width="872" height="82" rx="12" fill="#12363F"/>
+  <text x="44" y="426" style="fill:#FFFFFF;font-size:21px;font-weight:600">Keep 983 under review. A missing warning cannot confirm reopening.</text>
+  <text x="44" y="455" class="d">Historical source revisions and constructed drafts. No live equipment information.</text>
+</svg>

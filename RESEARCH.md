@@ -2,7 +2,7 @@
 
 [Start with the guided review](README.md) · [Compare 13 languages](docs/field-panel.md#what-changed-across-the-268-passages) · [Check date-dependent directions](docs/phases-results.md) · [Compare location edits](docs/location-transfer.md) · [Check fresh location results](docs/wayfinding-confirmation.md) · [Inspect the development history](docs/progress.md)
 
-[Unnumbered backups in Buffalo and a Detroit control](docs/street-review.md) · [How long a decision stayed current](docs/current-review.md)
+[Test 110 revised notices and 171 drafts](docs/update-audit.md) · [Unnumbered backups in Buffalo and a Detroit control](docs/street-review.md) · [How long a decision stayed current](docs/current-review.md)
 
 **Would you publish a detour that sends someone back to the broken elevator?**
 
