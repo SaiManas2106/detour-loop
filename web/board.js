@@ -6,7 +6,8 @@
   const states = {listed:'Listed',stopped:'Stopped',unknown:'Unknown'};
   const fields = ['drafts','sourceA','sourceB'];
   const size = 5;
-  let board, jobs, selection, filtered, filter, start, subset, trace;
+  let board, jobs, selection, filtered, filter, start, subset, trace, brief;
+  const emova=()=>['ba','shift'].includes(el('dataset').value);
 
   function node(tag, value, cls) {
     const n = document.createElement(tag);
@@ -22,6 +23,7 @@
     return b;
   }
   function titles() {
+    if (el('dataset').value === 'shift') return ['Report B','Report C'];
     return el('dataset').value === 'prague' ? ['Direct copy','Indexed copy'] : ['Report A','Report B'];
   }
   function nameOf(job) {
@@ -34,7 +36,7 @@
     card.append(node('p',title,'kicker'));
     if (side.problem) card.append(node('strong',side.problem,'warn'));
     for (const row of side.hits) {
-      const state=el('dataset').value==='ba' && row[5]==='listed' ? 'Reported working' : states[row[5]];
+      const state=emova() && row[5]==='listed' ? 'Reported working' : states[row[5]];
       card.append(node('b',state),
         node('p','Lift ' + row[3] + (row[4] === '-' ? ' · No code' : ' · Code ' + row[4]),'help'));
     }
@@ -67,14 +69,14 @@
     el('reports').replaceChildren(report(a,job.left),report(b,job.right));
     // Show an internal-code mismatch only as a caution. Never use it to pick a lift.
     const code=job.left.hits[0]?.[4];
-    const suffix=el('dataset').value==='ba' && /^A([0-9]+)$/.exec(code)?.[1];
+    const suffix=emova() && /^A([0-9]+)$/.exec(code)?.[1];
     const related=suffix && suffix!==job.ref[3] && board.first.find(
       r=>r[1]===job.ref[1] && r[2]===job.ref[2] && r[3]===suffix);
     el('identity').hidden=!related;
     el('identity').textContent=related
       ? 'Code '+code+' belongs to lift '+job.ref[3]+'. Lift '+suffix+' here has code '+related[4]+'. Dropping the letter would flag a different lift.'
       : '';
-    el('swap').hidden=el('dataset').value!=='ba' || !!related;
+    el('swap').hidden=!emova() || !!related;
     el('reason').textContent=heading;
     el('action').textContent=action;
   }
@@ -143,7 +145,7 @@
         : 'Same lift, same reported status. The entry moved from row '+(i+1)+' to row '+(j+1)+'.';
   }
   function explain() {
-    const enabled=el('dataset').value==='ba';
+    const enabled=emova();
     el('reorder').hidden=!enabled;
     if (!enabled) return;
     trace=BoardReview.byPosition(board,jobs);
@@ -162,6 +164,65 @@
   el('position').addEventListener('change',()=>preview(false));
   el('exact').addEventListener('click',()=>preview(true));
   el('naive').addEventListener('click',()=>preview(false));
+  function jumpToDraft(i) {
+    const job=jobs[i];
+    show(job.kind);
+    const pos=filtered.indexOf(job);
+    start=pos-pos%size;
+    selection=job;
+    drawList();
+    drawDetail();
+    el('name').focus();
+  }
+  function displayStation(pos) {
+    const group=brief.groups[pos];
+    el('stationGroup').selectedIndex=pos;
+    el('groupCount').textContent=(pos+1)+' of '+brief.groups.length;
+    el('backNote').disabled=pos===0;
+    el('nextNote').disabled=pos===brief.groups.length-1;
+    const entries=group.items.map(i=>{
+      const job=jobs[i], b=node('button');
+      b.type='button';
+      const state=job.kind==='stopped' ? 'Stopped in both' : job.reason||tabs[job.kind];
+      b.append(node('b','Lift '+job.ref[3]),node('span',state),node('span','→'));
+      if (!board.names) b.append(node('small','#'+(i+1)+' · '+job.ref[4]));
+      b.addEventListener('click',()=>jumpToDraft(i));
+      return b;
+    });
+    el('noteItems').replaceChildren(...entries);
+    el('noteItems').scrollTop=0;
+  }
+  function prepareBrief() {
+    brief=BoardReview.handoff(jobs);
+    const {flagged,changed,omitted,routes,groups}=brief;
+    const plural=(n,unit)=>n+' '+unit+(n===1?'':'s');
+    el('shiftTitle').textContent='Shift handoff · '+plural(flagged,'flagged reference')+' in '+plural(groups.length,'station note');
+    el('shiftQuestion').textContent=!flagged?'What still needs review?':
+      !changed?'No status changes. What stays on hold?':'What would a list of changes miss?';
+    if (!changed && jobs.some(j=>j.kind==='unresolved'))
+      el('shiftQuestion').textContent='What still needs confirmation?';
+    el('gap').textContent=!flagged
+      ? 'Both reports list each reference. Check where each lift leads before reusing a direction.'
+      : !changed ? 'A list of changes would be empty. Carry forward '+
+        plural(omitted,'flag')+' for the next editor.'
+      : !omitted ? 'Every flagged reference has a status difference. Confirm which report applies.'
+      : 'Checking only '+plural(changed,'difference')+' would leave out '+plural(omitted,'other flag')+
+        '. Keep every flagged reference together with its station.';
+    el('coverage').textContent=plural(routes.length,flagged?'other route check':'route check')+
+      ' · '+(jobs.length===1?'This reference still requires review.':'All '+jobs.length+' references still require review.');
+    el('groupCard').hidden=!groups.length;
+    el('stationGroup').replaceChildren(...groups.map(({items},i)=>{
+      const [line,station]=nameOf(jobs[items[0]]);
+      const opt=node('option',station+' · '+line+' ('+items.length+')');
+      opt.value=String(i);
+      return opt;
+    }));
+    if (groups.length) displayStation(0);
+    el('handoff').open=el('dataset').value==='shift';
+  }
+  el('stationGroup').addEventListener('change',()=>displayStation(el('stationGroup').selectedIndex));
+  el('backNote').addEventListener('click',()=>displayStation(el('stationGroup').selectedIndex-1));
+  el('nextNote').addEventListener('click',()=>displayStation(el('stationGroup').selectedIndex+1));
   function open(source) {
     const rows=BoardReview.compare(source.refs,source.first,source.second);
     const counts=BoardReview.count(rows);
@@ -173,6 +234,10 @@
         'Two historical Emova reports, 30 December 2026. Each lift has an example draft. Start with the one status that changed.',
         'Both captures cover 42 Buenos Aires stations with numbered lifts. Report B was downloaded at 22:02 UTC. Times of service changes are unknown.',
         'At Correo Central, code A1 means lift 4 and A4 means lift 1. Removing the letter could send the editor to the wrong lift.'],
+      shift:[
+        'Buenos Aires · 30 December 2026. Compare the 22:02 and 22:31 UTC reports. The lift rows moved again. Which directions would you carry into the next shift?',
+        'Two historical Emova reports, B and C. Each printed ID has one fictional draft. The times are download times.',
+        'The same 115 lifts at 42 stations appear in both. Grouping by station keeps each flagged reference visible. A station note is an editorial task, never an instruction to passengers.'],
       prague:[
         'Two saved views of the Prague metro. Check the disagreement, then inspect the repeated number under Unresolved.',
         'The direct DPP capture and a search-index copy each contain 86 lift rows. There are 85 distinct station and lift references. The example drafts use these exact IDs.',
@@ -192,6 +257,7 @@
     }));
     el('workspace').hidden=false;
     show(Object.keys(tabs).find(k=>counts[k]));
+    prepareBrief();
     explain();
   }
   function invalidate() {
@@ -200,7 +266,10 @@
     el('sample').disabled=fields.some(id=>el(id).value.length>0);
     el('workspace').hidden=true;
     el('reorder').open=false;
-    trace=null;
+    trace=brief=null;
+    el('handoff').open=false;
+    for (const id of ['shiftTitle','stationGroup','groupCount','noteItems','shiftQuestion','coverage','gap',
+                      'position','tracedRows','outcome','rowSummary','explain']) el(id).replaceChildren();
     el('context').open=false;
     for(const id of ['reports','name','where','draft','list','summary','filters','flag','invalid',
                       'identity','empty','portion','queuehelp','origin','caution','action','reason']) el(id).replaceChildren();
@@ -259,6 +328,19 @@
   });
   el('prev').addEventListener('click',()=>{jump(start-size);el('list').firstElementChild.focus();});
   el('next').addEventListener('click',()=>{jump(start+size);el('list').firstElementChild.focus();});
+  function saveFile(body,type,name) {
+    const url=URL.createObjectURL(new Blob([body],{type}));
+    const a=node('a');
+    a.href=url;
+    a.download=name;
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),2000);
+  }
+  el('saveShift').addEventListener('click',()=>{
+    if (!brief || el('workspace').hidden) return;
+    const body=BoardReview.brief(board,jobs,el('dataset').selectedOptions[0].textContent,titles());
+    saveFile(body,'text/plain;charset=utf-8','detour-shift-brief.txt');
+  });
   el('save').addEventListener('click',()=>{
     if(!selection || el('workspace').hidden) return;
     const note={version:1,dataset:el('dataset').selectedOptions[0].textContent,
@@ -266,12 +348,8 @@
       reportFields:['operator','line','station','printed','asset','status'],
       sources:titles(),digests:board.names?[board.original,board.followup]:null,
       review:selection,next:decision(selection),scope:'Evidence for an editor. No clearance or current status.'};
-    const url=URL.createObjectURL(new Blob([JSON.stringify(note,null,2)+'\n'],{type:'application/json'}));
-    const a=node('a');
-    a.href=url;
-    a.download='detour-board-review.json';
-    a.click();
-    setTimeout(()=>URL.revokeObjectURL(url),2000);
+    saveFile(JSON.stringify(note,null,2)+'\n','application/json','detour-board-review.json');
   });
+  if (location.hash==='#shift') el('dataset').value='shift';
   changeDataset();
 })();

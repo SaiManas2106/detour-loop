@@ -175,7 +175,68 @@ function shuffledQueues() {
   }
 }
 
+function shiftChecks() {
+  const snapshot = JSON.parse(execFileSync(process.env.PYTHON || 'python',
+    ['-B','-c','from tools.board_review import samples, handoff_facts;import json;print(json.dumps({k:[v,handoff_facts(v)] for k,v in samples().items()}))'],
+    {encoding:'utf8'}));
+  function inspect(board,counts) {
+    const jobs=replay(board);
+    const packet=core.handoff(jobs);
+    const ids=packet.groups.flatMap(g=>g.items);
+    const all=[...ids,...packet.routes].sort((a,b)=>a-b);
+    assert.deepEqual(all,jobs.map((_,i)=>i));
+    assert.deepEqual(ids.slice().sort((a,b)=>a-b),jobs.flatMap((j,i)=>j.kind==='listed'?[]:[i]));
+    assert.equal(packet.flagged,ids.length);
+    assert.equal(packet.flagged,packet.changed+packet.omitted);
+    if(counts) {
+      assert.deepEqual([all.length,ids.length,packet.groups.length,packet.changed,packet.omitted,packet.routes.length],
+        [counts.total,counts.flagged,counts.notes,counts.changed,counts.omitted,counts.routes]);
+    }
+    for (const g of packet.groups) for (const i of g.items) {
+      assert.deepEqual(g.site, jobs[i].ref.slice(0,3));
+      assert(jobs[i].hold);
+    }
+    const text=core.brief(board,jobs,'Test',['First','Second']);
+    assert.deepEqual([...text.matchAll(/^#(\d+)\s/gm)].map(m=>Number(m[1])-1).sort((a,b)=>a-b),all);
+    assert(text.includes('No route or publication is cleared.'));
+    return packet;
+  }
+  for(const [board,counts] of Object.values(snapshot)) {
+    inspect(board,counts);
+    inspect({...board,refs:board.refs.slice().reverse(),second:board.second.slice().reverse()},counts);
+  }
+  const [third]=snapshot.shift;
+  const trace=core.byPosition(third,replay(third));
+  const sample=core.brief(third,replay(third),'Buenos Aires · B and C',['Report B','Report C']);
+  if (process.argv.includes('--example')) fs.writeFileSync('artifacts/shift-brief.txt',sample);
+  else assert.equal(sample,fs.readFileSync('docs/shift-brief.txt','utf8').replace(/\r\n/g,'\n'));
+  for (const separator of ['\u0085','\u2028','\u2029']) {
+    assert.throws(()=>parse('Demo | Blue | Harbour | 07 | Morning'+separator+'note',5,'Drafts'));
+  }
+  assert.deepEqual([trace.moved,trace.changes.length,trace.actual],[66,12,0]);
+  assert(trace.changes.every(r=>r.i!==r.j));
+  const rows=[
+    ['One','B','Hill','07','X','stopped'],['One','B','Hill','7','Y','stopped'],
+    ['Two','B','Hill','07','X','stopped'],['One','C','Hill','07','X','stopped']
+  ];
+  const refs=[...rows,rows[0]].map(r=>[...r.slice(0,4),'Same draft']);
+  const mixed=inspect({refs,first:rows,second:rows.slice(1)});
+  assert.equal(mixed.groups.length,3);
+  assert.deepEqual(mixed.groups[0].items,[0,1,4]);
+  for (const [i,row] of third.second.entries()) {
+    const short=third.second.filter((_,k)=>k!==i);
+    for(const test of [short,[...short,row,row],[...short,[...row.slice(0,5),'unknown']]]) {
+      const altered={...third,second:test};
+      const jobs=replay(altered), packet=inspect(altered);
+      assert.equal(count(jobs).unresolved,1);
+      assert(packet.groups.some(group=>group.items.some(k=>jobs[k].kind==='unresolved')));
+    }
+  }
+  console.log('Three handoffs matched independent counts. All 345 fault cases retained every reference.');
+}
+
 saved();
+shiftChecks();
 rotate();
 edgeCases();
 shuffledQueues();

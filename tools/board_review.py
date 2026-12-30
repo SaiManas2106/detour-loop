@@ -1,4 +1,4 @@
-"""Build the portable review queue from two pairs of recorded status reports."""
+"""Build a portable review queue and verify the handoff against recorded reports."""
 import argparse
 from base64 import b64encode
 from collections import Counter
@@ -97,8 +97,74 @@ def proposals(pair):
     return [[*key, "Use lift " + key[-1] + "."] for key in keys]
 
 
+def next_pair(folder=None):
+    raw = DATA.with_name("board-third.json").read_bytes().replace(b"\r\n", b"\n")
+    if sha256(raw).hexdigest() != "11408613e194f28b8d956a4a5d907f545571ce6b675dc24ae229815b518d6626":
+        raise ValueError("Check third report projection")
+    report = json.loads(raw)
+    prior = locked()
+    if report["original"] != prior["followup"]:
+        raise ValueError("Check report sequence")
+    if folder is not None:
+        source = (folder / "ba-access60.json").read_bytes()
+        meta = json.loads((folder / "ba-access60.meta.json").read_bytes())
+        if (sha256(source).hexdigest() != report["followup"] or meta["retrieved"] != report["retrieved"]
+                or project(json.loads(source)) != (report["second"], prior["names"])):
+            raise ValueError("Third report differs from archived rows or time")
+    return dict(report, first=prior["second"], names=prior["names"])
+
+
+def handoff_facts(board):
+    """Count from source rows, independently of the browser and queue filters."""
+    from collections import defaultdict
+    sides = []
+    for side in ("first", "second"):
+        numbers = defaultdict(list)
+        codes = Counter()
+        for row in board[side]:
+            numbers[tuple(row[:4])].append(row)
+            if row[4] != "-":
+                codes[tuple(row[:3]) + (row[4],)] += 1
+        sides.append((numbers, codes))
+    refs = board["refs"] if "refs" in board else proposals(board)
+    groups, counts = Counter(), Counter()
+    for ref in refs:
+        station, key = tuple(ref[:3]), tuple(ref[:4])
+        states = []
+        for numbers, codes in sides:
+            hit = numbers[key]
+            if (len(hit) != 1 or hit[0][5] not in ("listed", "stopped")
+                    or codes[station + (hit[0][4],)] > 1):
+                break
+            states.append(hit[0][4:])
+        if len(states) != 2 or states[0][0] != states[1][0]:
+            counts["unresolved"] += 1
+        elif states[0] != states[1]:
+            counts["different"] += 1
+        elif states[0][1] == "stopped":
+            counts["stopped"] += 1
+        else:
+            counts["listed"] += 1
+            continue
+        groups[station] += 1
+    return dict(total=len(refs), changed=counts["different"], stopped=counts["stopped"],
+                unresolved=counts["unresolved"], routes=counts["listed"], notes=len(groups),
+                flagged=sum(groups.values()), omitted=counts["unresolved"] + counts["stopped"])
+
+
+def shift_evidence():
+    pair = next_pair()
+    first, second = pair["first"], pair["second"]
+    if sorted(r[:5] for r in first) != sorted(r[:5] for r in second):
+        raise ValueError("Check changed IDs or asset codes before comparing positions")
+    counts = handoff_facts(pair)
+    return dict(shift_rows=sum(a[5] != b[5] for a, b in zip(first, second, strict=True)),
+                shift_moved=sum(a[:4] != b[:4] for a, b in zip(first, second, strict=True)),
+                **{"shift_" + key: value for key, value in counts.items()})
+
+
 def samples():
-    pairs = {"ba": locked(), "prague": prague()}
+    pairs = {"ba": locked(), "shift": next_pair(), "prague": prague()}
     for pair in pairs.values():
         pair["refs"] = proposals(pair)
     return pairs
@@ -153,12 +219,14 @@ def page(portable=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--captures", type=Path, help="Verify private copies of both operator reports")
+    parser.add_argument("--captures", type=Path, help="Verify private copies of all three Emova reports")
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     pair = locked()
     if args.captures and capture(args.captures) != pair:
         raise ValueError("Projections differ from source")
+    if args.captures:
+        next_pair(args.captures)
     content = page(portable=True)
     if args.check:
         if OUT.read_bytes() != content:
@@ -167,6 +235,9 @@ def main():
         OUT.parent.mkdir(exist_ok=True)
         OUT.write_bytes(content)
     print("Recorded Emova comparison", facts(pair))
+    for label, sample in samples().items():
+        print(label, handoff_facts(sample))
+    print("B to C", shift_evidence())
 
 
 if __name__ == "__main__":

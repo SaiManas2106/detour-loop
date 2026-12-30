@@ -10,6 +10,11 @@ async function exported(page) {
   const [file]=await Promise.all([page.waitForEvent('download'),page.locator('#save').click()]);
   return JSON.parse(fs.readFileSync(await file.path(),'utf8'));
 }
+async function shiftText(page) {
+  const [file]=await Promise.all([page.waitForEvent('download'),page.locator('#saveShift').click()]);
+  assert.equal(file.suggestedFilename(),'detour-shift-brief.txt');
+  return fs.readFileSync(await file.path(),'utf8');
+}
 async function size(page) {
   const [w, viewport]=await page.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);
   assert(w<=viewport,'Overflow '+w+' at '+viewport);
@@ -93,7 +98,48 @@ async function exercise(browser,origin) {
     assert.equal(note.review.kind,'stopped');
     assert.equal(note.review.left.hits[0][3],note.review.ref[3]);
     await size(page);
+    // A second comparison has no changes. Its full handoff still has 16 flags.
+    await loc('#dataset').selectOption('shift');
+    assert.match(await loc('#shiftTitle').textContent(),/16 flagged references in 12 station notes/);
+    assert.deepEqual(await loc('#reports .kicker').allTextContents(),['Report B','Report C']);
+    assert.equal(await loc('#stationGroup option').count(),12);
+    assert.equal(await loc('#position option').count(),12);
+    assert.equal(await loc('#noteItems button').count(),3);
+    assert.match(await loc('#stationGroup option:checked').textContent(),/Diagonal Norte/);
+    assert.match(await loc('#explain').textContent(),/12 apparent changes become 0/);
+    await size(page);
+    if(process.argv.includes('--preview')&&[1366,390,320].includes(w)){
+      await loc('#handoff').screenshot({path:'artifacts/shift-'+w+'.png',animations:'disabled'});
+    }
+    await loc('#nextNote').click();
+    assert.equal(await loc('#groupCount').textContent(),'2 of 12');
+    await loc('#backNote').click();
+    await loc('#noteItems button').nth(1).press('Enter');
+    assert.match(await loc('#name').textContent(),/Diagonal Norte/);
+    assert(await loc('#name').evaluate(n=>n===document.activeElement));
+    await loc('#filters [value=listed]').click();
+    await loc('#find').fill('Nothing matches this');
+    assert(!await loc('#save').isVisible());
+    const full=await shiftText(page);
+    assert.equal(full,fs.readFileSync('docs/shift-brief.txt','utf8').replace(/\r\n/g,'\n'));
+    assert.equal(full.match(/^#\d+ /gm).length,115);
+    assert.match(full,/16 flagged references in 12 station notes/);
+    assert.match(full,/99 further route checks/);
+    assert.match(full,/Report C +\/ +SHA-256/);
+    await loc('#stationGroup').selectOption('11');
+    assert(await loc('#nextNote').isDisabled());
+    await loc('#noteItems button').first().click();
+    assert(await loc('#save').isVisible());
+    assert.match(await loc('#reason').textContent(),/Hold/);
+    await size(page);
     await loc('#dataset').selectOption('prague');
+    assert(!await loc('#saveShift').isVisible());
+    await loc('#shiftTitle').click();
+    assert.equal(await loc('#stationGroup option').count(),3);
+    const czText=await shiftText(page);
+    assert(czText.includes('Repeated number') && czText.includes('Lift 012'));
+    assert(!czText.includes('Emova'));
+    await loc('#shiftTitle').click();
     assert(!await loc('#reorder').isVisible());
     assert.match(await loc('#name').textContent(),/398$/);
     await loc('#filters [value=unresolved]').click();
@@ -112,6 +158,8 @@ async function exercise(browser,origin) {
     await loc('#filters [value=listed]').click();
     assert.match(await loc('#name').textContent(),/Lift 7$/);
     await loc('#sourceB').fill('Demo | Blue | Harbour | 07 | N | unknown');
+    assert.equal(await loc('#noteItems').textContent(),'');
+    assert(!await loc('#saveShift').isVisible());
     assert(!await loc('#save').isVisible());
     assert.equal(await loc('#reports').textContent(),'');
     await loc('#custom .solid').click();
@@ -123,6 +171,11 @@ async function exercise(browser,origin) {
     assert(!await loc('#save').isVisible());
     await loc('#custom .solid').click();
     assert.equal(await loc('#draft img').count(),0);
+    await loc('#shiftTitle').click();
+    assert.equal(await loc('#noteItems img').count(),0);
+    const ownBrief=await shiftText(page);
+    assert(ownBrief.includes(markup) && ownBrief.includes('Unknown status'));
+    assert(!ownBrief.includes('DPP') && !ownBrief.includes('Emova'));
     const mine=await exported(page);
     assert.equal(mine.review.ref[4],markup);
     assert.equal(mine.example,false);
@@ -135,11 +188,29 @@ async function exercise(browser,origin) {
     assert.match(await loc('#invalid').textContent(),/Report A, row 1/);
     assert(!await loc('#save').isVisible());
     await loc('#clear').click();
+    assert(!await loc('#workspace').textContent().then(s=>s.includes(markup)));
+    await loc('#drafts').fill('Demo | Blue | Harbour | 7 | Only route');
+    const listed='Demo | Blue | Harbour | 7 | X | listed';
+    await loc('#sourceA').fill(listed);
+    await loc('#sourceB').fill(listed);
+    await loc('#custom .solid').click();
+    await loc('#shiftTitle').click();
+    assert(!await loc('#groupCard').isVisible());
+    assert.match(await shiftText(page),/Only route/);
+    await loc('#clear').click();
     assert(await loc('#sample').isEnabled());
     for(const id of ['drafts','sourceA','sourceB'])assert.equal(await loc('#'+id).inputValue(),'');
   }
   assert.deepEqual(requests,[]);
   assert.deepEqual(errors,[]);
+  if(!origin){
+    const url=pathToFileURL(path.resolve('artifacts/Lift-report-review.html')).href+'#shift';
+    const fresh=await browser.newPage();
+    await fresh.goto(url);
+    assert.equal(await fresh.locator('#dataset').inputValue(),'shift');
+    assert(await fresh.locator('#saveShift').isVisible());
+    await fresh.close();
+  }
   await page.close();
   console.log(origin?'Private loopback desk passed':'Five widths, keyboard, conflict, private edits and offline export passed');
 }

@@ -8,6 +8,30 @@ from tools import board_review as board
 
 
 class BoardTests(TestCase):
+    def test_followup_with_no_changes_carries_every_stop(self):
+        pair = board.next_pair()
+        self.assertEqual(pair["first"], board.locked()["second"])
+        self.assertEqual(sorted(pair["first"]), sorted(pair["second"]))
+        self.assertEqual(board.shift_evidence(), dict(shift_rows=12, shift_moved=66, shift_changed=0,
+            shift_total=115, shift_stopped=16, shift_notes=12, shift_flagged=16, shift_unresolved=0,
+            shift_routes=99, shift_omitted=16))
+        actual = {k: board.handoff_facts(v) for k, v in board.samples().items()}
+        self.assertEqual([(k, v["flagged"], v["notes"], v["omitted"]) for k, v in actual.items()],
+                         [("ba", 17, 13, 16), ("shift", 16, 12, 16), ("prague", 3, 3, 2)])
+        for row in actual.values():
+            self.assertEqual(row["flagged"] + row["routes"], row["total"])
+
+    def test_shift_keeps_duplicate_labels_cross_line_and_unknown_evidence(self):
+        a = ["Operator", "A", "Same", "1", "X", "listed"]
+        b = ["Operator", "B", "Same", "1", "X", "stopped"]
+        c = ["Operator", "A", "Same", "2", "X", "listed"]
+        refs = [row[:4] + ["Same"] for row in [a, a, b, c]]
+        # a and c share an asset code in one source. The repeated draft still counts.
+        first, second = [a, b, c], [a, b]
+        tally = board.handoff_facts(dict(first=first, second=second, refs=refs))
+        self.assertEqual(tally, dict(total=4, changed=0, stopped=1, unresolved=3,
+                                    routes=0, notes=2, flagged=4, omitted=4))
+
     def test_existing_failures_and_new_report_counts(self):
         pair=board.locked()
         self.assertEqual(board.facts(pair), dict(board_size=115, board_first=17, board_old=0,

@@ -98,7 +98,7 @@ def evidence(html, trace, panel):
                 hourly=f"{workload['counts']['observations']:,}", panel=len(panel), eligible=len(eligible),
                 operators=len({x.operator for x in eligible}), correct=change["current_correct"],
                 total=change["current_correct"] + change["current_missed"],
-                **board_review.facts(board_review.locked()), **example["facts"])
+                **board_review.facts(board_review.locked()), **board_review.shift_evidence(), **example["facts"])
 
 
 def guide(f):
@@ -124,6 +124,7 @@ def guide(f):
 | Should an editor open more lines in pairs? | [Simulation](staged-review.md) · On {f['exercises']} fictional questions, opening pairs exposed {f['pairs']} lines in {f['pair_clicks']} expansions. Opening the rest at the first gap exposed {f['rest']} lines in {f['rest_clicks']} expansions. | Both assume perfect gap recognition. Fewer lines required more actions. |
 | Which previous directions disappeared? | [Revision check](revision-check.md) · {f['identified']} of {f['removed']} removed recommendations identified across comparable pairs. {f['resets']} identity changes reviewed separately. | [Try the separate exercise]({SITE}changes/). Historical IDs prompt review and never establish current status. |
 | Did the lift change or did its row move? | [Buenos Aires](board-review.md) · {f['board_moved']} of {f['board_size']} lifts moved rows. Comparing by position suggested {f['board_rows']} status changes. Matching printed IDs within stations found {f['board_changed']}. | Two historical reports. The local comparison keeps {f['board_stopped']} continuing stops visible. No reopening is inferred. |
+| Is an empty change list a clear desk? | [Next shift](shift-review.md) · In the next pair, {f['shift_rows']} apparent changes by row became {f['shift_changed']} by ID. Editors still had {f['shift_flagged']} flagged references in {f['shift_notes']} station notes and {f['shift_routes']} further route checks. | A third download from the same operator. These are counts for example drafts. Every reference stays under review. |
 | Can it transfer? | [Transfer check](numbered-validation.md) · Original {f['panel']} passages in {f['panel_languages']} languages plus two Charlotte and four Rouen alerts. Across all three groups, {f['eligible']} eligible passages at {f['operators']} unfamiliar operators. None named a replacement lift. | 95% precision at unchanged recall on unseen agencies is unproven. The reader also missed all three printed closure codes in Rouen. |
 
 The [Boston revision sample](revision-check-plan.md) contains {f['versions']} versions of {f['alerts']} alerts. Both releases found {f['correct']} of {f['total']} passenger links. All positive descriptions overlapped prior material. Keep this sample separate from the language replay and the operator panel.
@@ -144,6 +145,8 @@ def verify_copy(f, readme, operator_doc, volunteer):
                f"{f['exercises']} fictional questions", "Staff savings remain unmeasured",
                f"{f['board_rows']} apparent status changes by row", f"{f['board_changed']} after matching",
                f"{f['board_stopped']} continuing stops", "docs/board-review.md",
+               f"{f['shift_flagged']} flagged references in {f['shift_notes']} station notes",
+               f"{f['shift_routes']} further route checks", "docs/shift-review.md",
                "Unseen operators unverified", "Pinecone Sprites connector", "simulated failures",
                SITE + "demo/", SITE + "changes/", "docs/entry-evidence.md"]
     for phrase in phrases:
@@ -195,6 +198,7 @@ def main():
     require(GUIDE.read_text(encoding="utf-8") == guide(facts), "Regenerate and inspect the evidence sheet")
     print(f"Recorded Sprite | {facts['observations']} observations | {facts['searches']} searches | {facts['hits']} ranks")
     print(f"Structured reports | {facts['board_rows']} differences by row | {facts['board_changed']} by identity | {facts['board_stopped']} continuing stops")
+    print(f"Next shift | {facts['shift_changed']} changes | {facts['shift_flagged']} flagged references | {facts['shift_notes']} station notes | {facts['shift_routes']} route checks")
     print(f"Simulation | {facts['exercises']} questions | {facts['pairs']} vs {facts['rest']} lines | "
           f"{facts['pair_clicks']} vs {facts['rest_clicks']} expansions")
     print(f"Frozen reader | {facts['eligible']} eligible passages | {facts['operators']} new operators | "

@@ -15,6 +15,8 @@ At **San José de Flores** in Buenos Aires, row 19 of the first report showed li
 
 ## Where the editor starts
 
+**[Follow the next shift →](shift-review.md)** In a third report, 12 apparent differences turned into zero after matching lift IDs. Sixteen references still need a stop warning. The next editor can inspect them in 12 station notes.
+
 The [Emova accessibility board](https://emova.com.ar/index.php/accesibilidad/) describes lifts at each subway station. We compared two downloads of its [public feed](https://apiaccesibilidad.emova.com.ar/Accesibilidad.svc/getlineas) on December 30, 2026. A proposed instruction for each printed lift number gives us 115 example drafts at 42 stations. The reports are real. We constructed the drafts.
 
 | What the two reports say | References | Editorial action |
@@ -64,4 +66,4 @@ node tools/check_board.cjs
 python -B -m unittest discover -s tests -p test_board_review.py
 ```
 
-With the two original files, `python -B tools/board_review.py --captures artifacts` also verifies the source digests and projections. With Playwright and Chromium, `node tools/check_board_ui.cjs` checks the offline page and private desk, including keyboard controls, edits and exports. The two networks were already known to the project. These checks supply no additional human responses or new-operator passenger instructions.
+With all three original downloads, `python -B tools/board_review.py --captures artifacts` also verifies the source digests and projections. With Playwright and Chromium, `node tools/check_board_ui.cjs` checks the offline page and private desk, including keyboard controls, edits and exports. The two networks were already known to the project. These checks supply no additional human responses or new-operator passenger instructions.

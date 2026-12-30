@@ -19,7 +19,8 @@
     <div><p class="kicker">Bulletin review &nbsp; / &nbsp; Equipment reports</p>
       <h1>Which draft needs a second look?</h1></div>
     <label>Evidence set<select id="dataset">
-      <option value="ba">Buenos Aires · Emova</option>
+      <option value="ba">Buenos Aires · A and B</option>
+      <option value="shift">Buenos Aires · B and C</option>
       <option value="prague">Prague · DPP</option>
       <option value="mine">Use my reports</option>
     </select></label>
@@ -42,6 +43,26 @@
   <noscript>This comparison needs JavaScript. No source data is sent.</noscript>
   <section id="workspace" hidden aria-label="Review queue">
     <p id="summary" class="hint" role="status"></p>
+    <details id="handoff">
+      <summary id="shiftTitle">Shift handoff</summary>
+      <div class="handoffBody">
+        <div class="handoffIntro">
+          <p class="kicker">For the next editor</p>
+          <h2 id="shiftQuestion"></h2>
+          <p id="gap"></p>
+          <p id="coverage" class="help"></p>
+          <button type="button" class="solid" id="saveShift">Save shift brief</button>
+          <p class="help">Private text file with all drafts and both reports. Filters do not limit the file. Nothing is sent.</p>
+        </div>
+        <div id="groupCard">
+          <div class="bar"><label for="stationGroup">Station note</label><span id="groupCount" class="tag"></span></div>
+          <select id="stationGroup"></select>
+          <p class="help" id="groupTip">Choose a lift to inspect its evidence below.</p>
+          <div id="noteItems"></div>
+          <div class="bar"><button id="backNote">Previous station</button><button id="nextNote">Next station</button></div>
+        </div>
+      </div>
+    </details>
     <details id="reorder" hidden>
       <summary id="explain"></summary>
       <p id="rowSummary"></p>
@@ -56,7 +77,7 @@
         <div class="reports" id="tracedRows"></div>
         <p id="outcome"></p>
       </div>
-      <p class="help">This example uses lift rows only, in their original order. It never changes the review queue. We discovered the difference during testing.</p>
+      <p class="help">This example uses lift rows only, in their original order. It never changes the review queue. A difference by row can involve two different lifts.</p>
     </details>
     <div id="filters" role="group" aria-label="Filter draft references"></div>
     <div class="grid">
