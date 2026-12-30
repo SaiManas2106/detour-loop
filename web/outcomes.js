@@ -46,7 +46,8 @@ function createOutcomeGuide(study, field) {
       options([['all','All five stations'],...draft.cases.map(c=>[c.station,c.name])],draftId)+'</select>'+
       '<label class="outToggle"><input type="checkbox" id="outStrict"'+(strict?' checked':'')+
       '>Count only unambiguous references</label></div>'+
-      '<p class="outNote">This measures the initial reading list. An editor can still open the rest of the draft. Human review time was not measured.</p>',
+      '<p class="outNote">This measures the initial reading list. An editor can still open the rest of the draft. Human review time was not measured.</p>'+
+      '<button id="outCopies">Try a copy error from the Boston replay <span aria-hidden="true">→</span></button>',
       '<div id="outQueue"></div>',report('See workload methods','docs/impact.md'));
     function update(){
       draftId=$('#outStation').value;
@@ -84,6 +85,53 @@ function createOutcomeGuide(study, field) {
   }
 
   let timing='median';
+  let copyIndex='0';
+  function copies(){
+    const data=JSON.parse($('#copyAudit').textContent), t=data.totals;
+    const edits=t.lift_blocked+t.address_changed, notices=t.original_same+t.original_conflict;
+    const stations=['Assembly','Downtown Crossing','Tufts Medical Center','Assembly'];
+    const names=['A closed lift','A street address','An unchanged contradiction','A matching number'];
+    const roles=['Closed lift','Street address','Closed lift','Closed lift'];
+    const reasons=[
+      'The draft sends passengers to the lift reported unavailable. Restore the original instruction, then check the source again.',
+      'The draft turns a street number into a lift. Verify the equipment ID against the original before handing it on.',
+      'The source itself gives conflicting instructions. Ask the operator to resolve them before reusing this sentence.',
+      'The draft preserves the suggested ID. Continue normal editorial checks, including access conditions and timing.'
+    ];
+    layout('Copy check · Historical Boston notices','Right number, wrong lift?',
+      'Every edited draft reuses a number from the source. Checking only for new numbers misses all '+edits+' edits.',
+      '<div class="outForm"><label for="copyExample">Choose an example</label><select id="copyExample">'+
+      options(names.map((s,i)=>[String(i),s]),copyIndex)+'</select></div>'+
+      '<div id="copySummary"><div class="copyTotals"><div><strong>'+t.lift_blocked+'</strong>closed lift warnings</div>'+
+      '<div><strong>'+t.address_changed+'</strong>other changes</div>'+
+      '<div><strong>'+t.original_conflict+'</strong>source conflict</div></div>'+
+      '<p class="outNote">'+edits+' simulated edits and '+notices+' unchanged notices. '+
+      t.original_same+' originals had no number conflict. These are replay results, not reports of published errors.</p>'+
+      '<button class="walkLink" id="copyBack">← Compare the reading lists</button></div>',
+      '<div id="copyExampleBody" role="status" aria-atomic="true"></div>',
+      report('Inspect the copy test','docs/number-edits.md'));
+    const main=$('#copyExampleBody').closest('.outPanel');
+    main.classList.add('copyEvidence');
+    main.insertAdjacentElement('afterend',$('#copySummary'));
+    function draw(){
+      copyIndex=$('#copyExample').value;
+      const i=Number(copyIndex), c=data.cases[i], first=c.number;
+      const unchanged=c.was===null;
+      const target=unchanged?(i===2?first:data.cases[0].was):c.was;
+      const draft=unchanged?target:first;
+      const action={same:'Continue review',changed:'Check the change',hold:'Hold for review'}[c.status];
+      const row=(label,note,id)=>'<div class="copyRow"><div><small>'+esc(label)+'</small>'+esc(note)+
+        '</div><strong>'+esc(id)+'</strong></div>';
+      $('#copyExampleBody').innerHTML='<div class="copyHeader"><div class="outKicker">'+esc(stations[i])+
+        ' · Alert '+esc(String(c.id))+'</div><strong>'+(unchanged?'Unchanged notice':'Simulated edit')+'</strong></div>'+
+        '<div class="copyRows">'+row('Heading',roles[i],first)+row('Original instruction','Use lift',target)+
+        row('Draft instruction','Use lift',draft)+'</div><div class="copyAction '+(c.status==='same'?'copyOk':'')+
+        '"><strong>'+esc(action)+'</strong><p>'+esc(reasons[i])+'</p></div>';
+    }
+    $('#copyExample').onchange=draw;
+    draw();
+  }
+
   function speed(){
     const c=workload.counts, pairs=workload.full_ms;
     layout('Engine performance · Boston archive','What makes repeated checks faster?',
@@ -190,9 +238,9 @@ function createOutcomeGuide(study, field) {
 
   return function show(name){
     for(const button of metrics.querySelectorAll('button')){
-      button.setAttribute('aria-pressed',String(name===button.dataset.outcome));
+      button.setAttribute('aria-pressed',String((name==='copy'?'impact':name)===button.dataset.outcome));
     }
     if(!name)return;
-    ({impact:queue,languages,performance:speed})[name]();
+    ({impact:queue,copy:copies,languages,performance:speed})[name]();
   };
 }

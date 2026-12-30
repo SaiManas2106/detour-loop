@@ -3,6 +3,8 @@
 Adults (18+) can privately review six historical Boston notices. This exercise is
 for feedback only. It gives no current travel advice.
 
+The [private operator form](operator-panel.md) separately supports blind review of 179 source passages. Keep its judgments separate from the six-notice pilot.
+
 The [offline location exercise](location-review.md) separately compares draft decisions with and without highlights. Its six fictional pairs and private codes are different.
 
 The [independent source sheet](field-review.md) is for checking multilingual labels before revealing the predictions. It has no answer key.

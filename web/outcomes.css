@@ -93,3 +93,36 @@
 @media(max-width:359px){
   #walkOutcomes .outTable small{font-size:11px}
 }
+/* Show the two roles in a notice alongside the proposed draft. */
+#brief #outCopies{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:12px 15px;border:1px solid #b5d4ce;border-radius:9px;color:#0f5655;text-align:left;background:#eaf6f3;font-size:15px}
+.copyHeader{background:#12384e;color:white;padding:19px 24px}
+.copyHeader strong{display:block;margin-top:5px;font-size:22px;letter-spacing:-.03em}
+.copyRows{padding:4px 24px 12px}
+.copyRow{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#14384e;padding:13px 0;line-height:1.3}
+.copyRow+.copyRow{border-top:1px solid #dfe6ea}
+.copyRow small{display:block;color:#546a75;margin-bottom:3px;font-size:13px}
+.copyRow strong{font:650 22px var(--mono);letter-spacing:.02em}
+.copyAction{background:#fff2e6;border-top:1px solid #ebcdb9;padding:18px 24px;color:#743518}
+.copyAction.copyOk{background:#e8f5f0;color:#155549;border-color:#bcdfd5}
+.copyAction strong{font-size:19px}
+#walkOutcomes .copyAction p{font-size:15px;line-height:1.45;margin:5px 0 0;color:inherit}
+.copyTotals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:19px 0;gap:6px;color:#375469;font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.copyTotals div+div{padding-left:12px;border-left:1px solid #cfdcdb}
+.copyTotals strong{display:block;font-size:27px;color:#0f5655;font-weight:700}
+@media(max-width:440px){
+  .copyTotals{font-size:13px}
+  .copyTotals div+div{padding-left:6px}
+  .copyAction,.copyHeader,.copyRows{padding-left:16px;padding-right:16px}
+}
+@media(max-width:360px){
+  .copyTotals{display:flex;flex-direction:column}
+  .copyTotals div+div{padding:0;border:0}
+  .copyTotals strong{display:inline-block;font-size:19px;min-width:52px}
+}
+@media(min-width:851px){
+  #walkOutcomes:has(.copyEvidence){row-gap:0}
+  #walkOutcomes .copyEvidence{grid-column:2;grid-row:1/3}
+  #copySummary{grid-column:1;align-self:start}
+  #copySummary .copyTotals{margin-top:5px}
+  #walkOutcomes:has(.copyEvidence) .outLinks{margin-top:20px}
+}

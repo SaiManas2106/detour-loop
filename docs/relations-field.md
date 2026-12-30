@@ -56,3 +56,5 @@ The remaining missed IDs are in the indexed upgrade. There were zero extra locat
 Across the 216 additional stress cases the original, role and document readers got both roles exactly right on 120, 156 and 216 respectively. The role model's passenger precision was 192/216 (88.89%) and recall was 192/204 (94.12%). Replacing all three codes gave the same role assignment within each of the 18 templates, even when wrong. The document reader got 204/204 with zero extras after the errors were seen. These constructed edits measure regressions only.
 
 Run `python -B tools/relation_field.py` and `python -B tools/document_study.py` to recount the locked results and rerun the contrasts. Add `--captures artifacts` with the original archive for inference and source integrity checks.
+
+[Next field check with the document reader frozen](frozen-operators.md) · [Private review procedure](operator-panel.md)

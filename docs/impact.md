@@ -1,5 +1,7 @@
 # How many draft sentences need a closer look?
 
+[Try a copying error](https://saimanas2106.github.io/detour-loop/demo/#copy) to see how an editor checks the shortlisted instructions. The [controlled replay](number-edits.md) covers 123 simulated edits and 86 unchanged Boston notices.
+
 An editor sees two separate problems. A draft can mention the wrong lift without giving its number. A search can also retrieve a perfectly unrelated sentence. The useful question is how much text the editor sees **and** what the shortlist misses. [Study plan](impact-plan.md) · [Line-level results](../data/impact.json) · [Original labels](retrieval.md)
 
 ## When the only clue is a landmark

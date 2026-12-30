@@ -30,7 +30,7 @@
   ];
   let step=0;
   const steps=['boston','busan','edit','evidence'];
-  const sections=['impact','languages','performance'];
+  const sections=['impact','languages','performance','copy'];
   let section='impact';
   const picked=[1,0,0,0];
   let wording=baseline;
@@ -229,6 +229,8 @@
     if(switching)$('#walkAnnouncement').textContent=$('#outTitle').textContent;
   };
   outcomes.onclick=event=>{
+    if(event.target.closest('#outCopies'))navigate(4,'copy');
+    if(event.target.closest('#copyBack'))navigate(4);
     if(event.target.closest('#outDesk'))deskView('impactTab');
   };
   host.onclick=event=>{

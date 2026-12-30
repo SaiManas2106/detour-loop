@@ -24,3 +24,20 @@ Search included station outages, ferry services, asset status lists and accessib
 Primary evidence requires a directly retrieved operating agency outage. Screen aliases, names and host relationships against prior top-level data, plus exact, normalized, digit-masked and embedded passages including the last field and Boston wording batches. Treat Providence conservatively because it is a shared Amtrak and MBTA station. ŽSR is a rail infrastructure manager. The Tri-Rail guidance and the campus entrance procedure describe conditional situations. Keep guides, venue works, prior operators and index excerpts outside the primary result. Include this registry in future novelty checks.
 
 For each eligible operator, count unique (passage, instructed lift ID) pairs, extra and missed links, and previously correct links lost. Repeat with each operator omitted. Require at least one true and one predicted link, at least 95% precision, no loss of recall and zero lost correct links. Report undefined denominators. A location can still be useful even when there is no equipment ID. Test exact distinguishing spans separately. Keep every locked row regardless of performance.
+
+## First result
+
+[Labels locked in Git](https://github.com/SaiManas2106/detour-loop/commit/989689e) · [First readings](../data/relations/frozen-readings.json) · [Offline scorer](../tools/frozen_operators.py) · [Blind review](operator-panel.md)
+
+The 12 original passages passed the duplicate screen against 1,570 earlier texts and each other. Both readers returned the same equipment sets on this sample.
+
+| Direct new operator | Reference passenger IDs | Correct | Extra | Missed | Lost vs earlier |
+|---|---:|---:|---:|---:|---:|
+| c2c | 0 | 0 | 0 | 0 | 0 |
+| HTM | 0 | 0 | 0 | 0 | 0 |
+
+**The 95% target remains unverified.** Neither reader invented a lift ID. Neither passage gives a numbered substitute. Precision and recall are both undefined, including after omitting either operator. There is no positive link here on which to test recall preservation. The separate [Boston replay](lamp-wording.md) again recovered all 124 links in 151 notices with no extra or lost links. The operator is familiar.
+
+HTM describes a genuine alternative by location. Both readers missed that location and prompted on a bus substitution at c2c. Across all 12 passages neither reader identified either distinguishing place exactly. The Tri-Rail passage received a broad highlight. Both readers prompted on two passages without a target, c2c and Greater Anglia. Both missed two passenger IDs on the campus guide, and three affected IDs in the Italian and Japanese passages combined. These diagnostic errors remain in the record. No labels or inference behavior changed after the first reading.
+
+Run `python -B tools/frozen_operators.py` to recount every case and the operator omissions. With the local archive, add `--captures artifacts` to repeat the overlap checks and both predictions. Reuse `prior` and add this batch to the history before further prospecting. Expand the target sample with original outage notices explicitly offering other lifts by ID, preferably from several unrelated networks. Keep those separate from the [controlled editor exercise](number-edits.md).

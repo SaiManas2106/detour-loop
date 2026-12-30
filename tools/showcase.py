@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tools import closure_edits, reach, replay, second_look, workload, where_lift
+from tools import closure_edits, number_edits, reach, replay, second_look, workload, where_lift
 
 
 def alternative():
@@ -147,6 +147,8 @@ def build(movie=None):
         raise ValueError("Check location review examples and hold totals before release")
     locations = json.dumps(comparisons, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     panel += '<script type="application/json" id="locationAudit">' + locations + '</script>'
+    copy = json.dumps(number_edits.demo(), separators=(",", ":")).replace("<", r"\u003c")
+    panel += '<script type="application/json" id="copyAudit">' + copy + '</script>'
     closure = closure_edits.demo()
     if (len(closure["rows"]) != 24
             or closure["summary"]["before"] != dict(caught=0, extra=0, drafts=48)

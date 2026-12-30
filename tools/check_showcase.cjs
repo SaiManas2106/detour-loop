@@ -107,6 +107,20 @@ async function outcomes(p,fit,width){
   assert.match(await queue.innerText(),/12 of 12 relevant lines found/);
   assert.match(await queue.innerText(),/45% fewer lines/);
   assert.equal(await at('#outStation option').count(),6);
+  await at('#outCopies').click();
+  assert.match(p.url(),/#copy$/);
+  assert.equal(await at('#outTitle:focus').count(),1);
+  assert.match(await at('#copySummary').innerText(),/123 simulated edits and 86 unchanged/);
+  const examples=[['716','719','716','Hold for review'],['101','804','101','Check the change'],
+    ['858','858','858','Hold for review'],['716','719','719','Continue review']];
+  for(const [i,values] of examples.entries()){
+    await at('#copyExample').selectOption(String(i));
+    assert.deepEqual(await at('.copyRow strong').allTextContents(),values.slice(0,3));
+    assert.equal(await at('.copyAction strong').textContent(),values[3]);
+    await fit();
+  }
+  await at('#copyBack').click();
+  assert.match(p.url(),/#impact$/);
   await at('#outStrict').check();
   assert.match(await queue.innerText(),/9 of 9 relevant lines found · 3 extra/);
   await at('#outStation').selectOption('maverick');
@@ -451,7 +465,7 @@ async function tour(p,width){
       }
       await tour(p,width);
       if(!published&&width===1366){
-        for(const [hash,ready] of [['languages','#outLanguage'],['performance','#outSpeed'],['impact','#outQueue'],['decision','#decisionTitle'],['location','#placeExample'],['closure','[data-closure="0"]']]){
+        for(const [hash,ready] of [['languages','#outLanguage'],['performance','#outSpeed'],['impact','#outQueue'],['copy','#copyExample'],['decision','#decisionTitle'],['location','#placeExample'],['closure','[data-closure="0"]']]){
           await p.goto(url+'#'+hash);
           await p.reload();
           await p.locator(ready).waitFor();

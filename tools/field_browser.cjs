@@ -5,12 +5,14 @@ const path=require('node:path');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const folder=path.resolve('artifacts');
-const source=['multilingual','linked','actions','advice','cues','nordic','priority','travel'].map(k=>path.join(folder,k+'-field-20261229.json'));
-source.push(path.join(folder,'works-field-20261230.json'),path.join(folder,'dated-field-20261230.json'),
+const fresh=process.argv.includes('--operators');
+const source=fresh?['frozen-sources-20261230.json','relations-field-20261230.json','lamp-wording.json']
+ .map(name=>path.join(folder,name)):['multilingual','linked','actions','advice','cues','nordic','priority','travel'].map(k=>path.join(folder,k+'-field-20261229.json'));
+if(!fresh)source.push(path.join(folder,'works-field-20261230.json'),path.join(folder,'dated-field-20261230.json'),
  path.join(folder,'banks-field-20261230.json'),path.join(folder,'sections-field-20261230.json'),
  path.join(folder,'ranges-field-20261230.json'),path.join(folder,'assignments-field-20261230.json'),
  path.join(folder,'phases-field-20261230.json'),path.join(folder,'rotation-field-20261230.json'));
-const url=pathToFileURL(path.join(folder,'Field-review.html')).href;
+const url=pathToFileURL(path.join(folder,fresh?'Operator-review.html':'Field-review.html')).href;
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,headless:true});
  const errors=[];
@@ -23,7 +25,7 @@ const url=pathToFileURL(path.join(folder,'Field-review.html')).href;
    page.on('request',req=>{if(/^https?:/.test(req.url()))errors.push('Network request')});
    await page.goto(url);
    const languages=await page.locator('#lang option').evaluateAll(options=>options.map(o=>o.value));
-   assert.equal(languages.length,13);
+   assert.equal(languages.length,fresh?11:13);
    for(const lang of (width===390?languages:['en'])){
     const slot=width===390?'A':'B';
     await page.reload();
@@ -67,6 +69,12 @@ const url=pathToFileURL(path.join(folder,'Field-review.html')).href;
     await download.delete();
    }
    await page.close();
+  }
+  if(fresh){
+   assert.equal(n,179);
+   assert.deepEqual(errors,[]);
+   console.log('Offline operator form passed across 179 source versions and 11 languages.');
+   return;
   }
   assert.equal(n,268);
   const nor=await browser.newPage({offline:true,viewport:{width:360,height:800}});
