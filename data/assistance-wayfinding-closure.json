@@ -1,0 +1,323 @@
+[
+  {
+    "id": "mukilteo",
+    "agency": "Washington State Ferries",
+    "lang": "en",
+    "url": "https://wsdot.com/ferries/schedule/bulletin.aspx?source=post_page---------------------------",
+    "expected": [
+      "2",
+      "3"
+    ],
+    "affected": [
+      "1"
+    ],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "operator-outage",
+    "finding": "Mukilteo, 21 December. Lift 1 is closed. Lifts 2 and 3 are offered to customers.",
+    "sha256": "46ffcedf526dee2110940c5b06e46664756d850878dd01914c50c857b52564e1",
+    "normalized": "f37551ea1d1a6427158671337f455a57e7de7a30d9377e87c37d9d7985fed964",
+    "pattern": "1c9e151e42cc9837bb665847bc5011c5ddd247ec07c0f9583d0237b43a484cea",
+    "landmark": null,
+    "review": []
+  },
+  {
+    "id": "seattle-east",
+    "agency": "Washington State Ferries",
+    "lang": "en",
+    "url": "https://wsdot.com/ferries/schedule/bulletin.aspx?source=post_page---------------------------",
+    "expected": [],
+    "affected": [],
+    "unnumbered": true,
+    "src": "direct",
+    "group": "operator-outage",
+    "finding": "Seattle, 23 December. An east-side alternative is distinguished from the affected south side.",
+    "sha256": "5b617599981704528f681485f52e5df8da426a83b46dc90cf41174720768146b",
+    "normalized": "15e94b63dba66f7f94418fa8f7bb6c7799a3b240028d99eb101a8591667781d7",
+    "pattern": "15e94b63dba66f7f94418fa8f7bb6c7799a3b240028d99eb101a8591667781d7",
+    "landmark": "a38eee540ab588580bc70229fb0d6c74ff32d4d5489d5b0410191b1644e2b8e1",
+    "place": [
+      144,
+      153
+    ],
+    "review": []
+  },
+  {
+    "id": "kumamoto-port",
+    "agency": "Kumamoto Ferry",
+    "lang": "ja",
+    "url": "https://www.kumamotoferry.co.jp/wp-content/uploads/info_20210823.pdf#page=2",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "operator-outage",
+    "finding": "The terminal lift is closed. Stairs and a walking approach are alternatives, with no passenger lift recommendation.",
+    "sha256": "6896486e4f5094a2b9121762cd29044313eb981d47da2ddc771d157b331262ec",
+    "normalized": "de585f10202daaaf2856ca1c711f79c62e489b0be5b70c2c544737d695295f22",
+    "pattern": "de585f10202daaaf2856ca1c711f79c62e489b0be5b70c2c544737d695295f22",
+    "landmark": null,
+    "review": []
+  },
+  {
+    "id": "ariake-fleet",
+    "agency": "Ariake Ferry",
+    "lang": "ja",
+    "url": "https://www.ariake-ferry.com/elevator/",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "operator-advisory",
+    "finding": "The vessel counts are not car identifiers. Wheelchair users are asked to call ahead.",
+    "sha256": "01cbdb63fba21d163b086ad55371b0b90261de43d7640619895a310c631678ee",
+    "normalized": "d018786d8c3f14a076eff9ee7940b574cb3a7e1c278f07db8ee00d69d4f5de6d",
+    "pattern": "28f55e1f9b1c2fc5b1c08c09fcf36dc4e4c4f4d43a726b1a193c1784746f25a9",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "exhibition",
+    "agency": "Mersey Ferries",
+    "lang": "en",
+    "url": "https://www.merseyferries.co.uk/tickets-and-pricing/river-cruise-beatles-story/",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "facility-outage",
+    "finding": "An attraction served by the ferry reports step access only.",
+    "sha256": "6abd07800eb0a8dadf69904795b74e884d9b4fdf7800ea32add6234bffa8ed7f",
+    "normalized": "7fa94aa182803de546d1fc94406aea488ab4dc056a4d436b678e8750e68ad672",
+    "pattern": "7fa94aa182803de546d1fc94406aea488ab4dc056a4d436b678e8750e68ad672",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "akiba-venue",
+    "agency": "Maruta",
+    "lang": "ja",
+    "url": "https://maruta-mogura.co.jp/maruta/wp-content/uploads/2023/12/2024%E5%A4%A7%E4%BC%9A%E6%A1%88%E5%86%85.pdf#page=3",
+    "expected": [],
+    "affected": [],
+    "unnumbered": true,
+    "src": "direct",
+    "group": "facility-guide",
+    "finding": "The right side of the entrance identifies the lift. The fifth floor is a destination.",
+    "sha256": "09b7d969afd4a496f5f6070c7824278e5379125557a4bbb8b6177622f870ee69",
+    "normalized": "7f7850668de7377d4d37d1e101e73897dfbd63b28e932461957f84d877a4d521",
+    "pattern": "dc73f79bcf8e8e47601989ca25cf9783e39f518e605f5cab7324312b46563f75",
+    "landmark": "ef7e7c42338a451bc803be653b7a365cacb16add26b5d42e148383ff561c3535",
+    "place": [
+      11,
+      15
+    ],
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "sompo-building",
+    "agency": "Sompo Risk Management",
+    "lang": "ja",
+    "url": "https://image.sompo-rc.co.jp/uploads/seminar/pdf/pamph_semi_20180521.pdf#page=2",
+    "expected": [],
+    "affected": [],
+    "unnumbered": true,
+    "src": "direct",
+    "group": "facility-guide",
+    "finding": "Entrance side and an explicit destination floor, with an intervening adverb.",
+    "sha256": "b50a109876f41d19eef2e4e621c8198b1508b912fc5cd1bf4a657f1e0962716a",
+    "normalized": "2043d018a85f267d3e9dc97f609c1e48a950e842a63a6aabbac587d53ae46ca6",
+    "pattern": "a87ca8b0ab1fb6a27ff0dc75e463e191acb7c8ed54c38930137f19eecd336374",
+    "landmark": "3bf106fccf3b47a68cd685f6af8863b8cb037fc938c4d563dca131a720e04fa9",
+    "place": [
+      1,
+      5
+    ],
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "nishikita",
+    "agency": "Nishikita Ono Clinic",
+    "lang": "ja",
+    "url": "https://nishikita-ono-clinic.com/%E9%99%A2%E5%86%85%E5%86%99%E7%9C%9F/",
+    "expected": [],
+    "affected": [],
+    "unnumbered": true,
+    "src": "direct",
+    "group": "facility-guide",
+    "finding": "The lift on the right after entering, followed by a clinic floor.",
+    "sha256": "7878ca8e3f00b55288d45ab60387f3725a40517ac4c35359768f47ad62d4de5b",
+    "normalized": "42112ce7c5e7a872d118e774147040d453ab058a213af35b769ea0b6e6e08a11",
+    "pattern": "3131431a17285a883ce14a362830c223cfe81139702ccead459980e1ead1023a",
+    "landmark": "f4fdd40c6b4cc1eaade0e30bcdfee1ea174b7d1347f4ae499cadd1145454e86b",
+    "place": [
+      11,
+      13
+    ],
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "sofmap",
+    "agency": "Sofmap",
+    "lang": "ja",
+    "url": "https://a.sofmap.com/contents/?id=hajimete-event&sid=access_akiba04",
+    "expected": [],
+    "affected": [],
+    "unnumbered": true,
+    "src": "direct",
+    "group": "facility-guide",
+    "finding": "Choose the lift on the left as you face the building.",
+    "sha256": "1e820a4aee360bc33140a06a6a7c4ecf07cfa70d1c9a9e25b4980445223105e0",
+    "normalized": "1e820a4aee360bc33140a06a6a7c4ecf07cfa70d1c9a9e25b4980445223105e0",
+    "pattern": "209cc99e55a3f41b511b8af8e2f79e628f2122cb040c61cfa22b863ff53f8e34",
+    "landmark": "330691516c2baa58f84f7929dd6405e35e87ae6c943e522c4528ba0b1c1bbf8d",
+    "place": [
+      0,
+      6
+    ],
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "tennozu",
+    "agency": "Tennozu Galaxy Theatre",
+    "lang": "ja",
+    "url": "https://www.gingeki.jp/faq",
+    "expected": [],
+    "affected": [],
+    "unnumbered": true,
+    "src": "direct",
+    "group": "facility-guide",
+    "finding": "The lift at the right front of the theatre, followed by permission to use it.",
+    "sha256": "49cf7b8365a322e766d39db656281f7ba4e6dcbeb1288cbd40e6ff24b969f157",
+    "normalized": "876db781e3a40a2bc19f53ec10eb5bcee69ed0bf88d6381fc571c1386c1f7efd",
+    "pattern": "b5050af9efdfa0d325250864852b01f35857125407129c40e91ac23a5e63b3b0",
+    "landmark": "a6f8d8f88d7a29c1b4b39e4a815e58e5a5885e3f4743ee191c20a03344921b20",
+    "place": [
+      19,
+      25
+    ],
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "baisouin",
+    "agency": "Baisouin",
+    "lang": "ja",
+    "url": "https://baisouin.or.jp/access/",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "facility-guide",
+    "finding": "An instruction to use a particular exit if using a lift. No specific lift is recommended.",
+    "operator": "Tokyo Metro",
+    "sha256": "7c0308e5e9ba1d20cd5bd87bce9ef1630ca1ddb71fdb97fc44748cbf02d91609",
+    "normalized": "1135b901df12f8de53c7d80cb3085d0c6e19071e96b70cbd09339a3c49ba06e5",
+    "pattern": "ddc5ce8dfbd90efd7fc8651570dd2f5d8514979a42530f3ae0f38e19519b68c3",
+    "landmark": null,
+    "review": [
+      "prior operator or possible affiliate",
+      "verify issuing operator",
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "izumi",
+    "agency": "Izumi Hall",
+    "lang": "ja",
+    "url": "https://www.izumihall.jp/visitor/barrierfree",
+    "expected": [],
+    "affected": [],
+    "unnumbered": true,
+    "src": "direct",
+    "group": "facility-guide",
+    "finding": "The lift near a numbered exit. The exit number does not identify equipment.",
+    "operator": "Osaka Metro",
+    "sha256": "6812908ba66789f680e659763ff3aadd5bf72c65c519905a8faa8b4419e5dcfa",
+    "normalized": "6812908ba66789f680e659763ff3aadd5bf72c65c519905a8faa8b4419e5dcfa",
+    "pattern": "1186fda3996d124cf3939c1c0d7b68e59a953473181ed0154e0ad259d03e321c",
+    "landmark": "9d858ff3e02f0e90975582f6e605cc99414b6590b8637d2601e35dc4c91de0b3",
+    "place": [
+      0,
+      6
+    ],
+    "review": [
+      "prior operator or possible affiliate",
+      "verify issuing operator",
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "saluzzo",
+    "agency": "Comune di Saluzzo",
+    "lang": "it",
+    "url": "https://comune.saluzzo.cn.it/argomento/accesso-allinformazione/",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "facility-outage",
+    "finding": "Town hall outage with a date and street address. Neither identifies a unit.",
+    "sha256": "31379705ffcd9d220bd28c4f2db6ab4f71a39f8ef893efa62d9a401e2c5b8e57",
+    "normalized": "d2de11743c71a343a828512490a08f9f655ae71b9c70f87d0aba8404597274a9",
+    "pattern": "5f8735bdd07f63141e55aff109cc1e4517c5e389372958bdfc2f4f6d83e19242",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "bvg-works",
+    "agency": "Berliner Verkehrsbetriebe (BVG)",
+    "lang": "de",
+    "url": "https://www.bvg.de/de/unternehmen/herzensprojekte/streckenbauwerke_u-bahn",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "operator-report",
+    "finding": "The operator describes a past temporary outage during tunnel work. No unit number.",
+    "sha256": "b9abd2d76619451ff97a60a7d7d2d2b3def2c0ea5d65fca1a6af21dbb188e44e",
+    "normalized": "2ba1abda7e4b65b78d364ec110937582b379f24e9c3acbab9e62c244e68326d2",
+    "pattern": "2ba1abda7e4b65b78d364ec110937582b379f24e9c3acbab9e62c244e68326d2",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "biesdorf",
+    "agency": "S-Bahn Berlin",
+    "lang": "de",
+    "url": "https://sbahn.berlin/fahren/bahnhofsuebersicht/barrierefrei-unterwegs/aufzugs-fahrtreppenstoerung/?acc=acc2000-tab150",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "affiliate-outage",
+    "finding": "The track number in a station outage describes the platform, not the lift.",
+    "operator": "DB InfraGO",
+    "sha256": "cd576a5977162d058fa68e9a7c6146b9064deb14887ea1d8f4e5e560139c6525",
+    "normalized": "53e0e7e7dffa5bbacf5159dd32f3a45759f6cdeb93654aeea99a796001872ed6",
+    "pattern": "dac6fc0d4726cc79ca5445f2de3ea1950cb806a209f5581eff54d047b212c0dc",
+    "landmark": null,
+    "review": [
+      "prior operator or possible affiliate",
+      "verify issuing operator",
+      "outside direct operator outages"
+    ]
+  }
+]
