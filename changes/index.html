@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detour Loop · Review an update</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#172b3b;--sub:#485f70;--line:#cbd8db;--nav:#10283a;--blue:#065ba7;--teal:#08675f;--accent:#a13712;--pale:#e3f2ed}
+body{margin:0;color:var(--ink);background:#f5f6f4;font:16px/1.48 "Segoe UI",system-ui,sans-serif}
+[hidden]{display:none!important}.wrap{width:min(1024px,92%);margin:auto}
+header{background:var(--nav);color:white}header .wrap,.place,.local,.row,.actions,.control,#choices,.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header .wrap,.place,.local,.row{justify-content:space-between}header .wrap{min-height:64px}.brand{font-weight:700;font-size:21px;letter-spacing:-.7px}
+.label,.eyebrow,.tag{font-size:12px;letter-spacing:1.35px;font-weight:700;text-transform:uppercase}
+.eyebrow,.tag{color:var(--teal);margin:0}.label{color:var(--sub);margin:0}header .label{color:#dbe4e6}
+main{padding:32px 0 24px}h1,h2,h3{letter-spacing:-.04em;line-height:1.16;margin:.35rem 0}h1{font-size:clamp(30px,5vw,45px)}h2{font-size:29px}h3{font-size:21px}
+p{margin:.5rem 0}a{color:var(--blue)}.lead,.fine,.bottom,.hint{color:var(--sub)}.lead{max-width:740px;font-size:17px}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;background:white;font-size:15px;min-height:44px;font-weight:650;border:1px solid #96aeb6;border-radius:8px;padding:8px 15px}
+button:hover:not(:disabled),summary:hover,a:hover{text-decoration:underline;text-underline-offset:3px}
+button:disabled{opacity:.55;cursor:default}.solid,#choices [aria-pressed=true]{background:var(--nav);border-color:var(--nav);color:white}.plain{border:none;background:none;color:var(--blue)}
+:focus-visible{outline:3px solid #007597;outline-offset:3px}
+#choices,.local{margin:21px 0}.local{margin-top:0}#choices{gap:7px}#choices button{text-align:left}#choices span{opacity:.84;font-size:12px;margin-right:8px}
+#work,#manual{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(14px,3vw,26px);box-shadow:0 6px 26px #10283a06}
+.place{margin-bottom:20px}#station{overflow-wrap:anywhere}#ref{overflow-wrap:anywhere}.columns,.fields,#versions,.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.columns{gap:12px}.card,.notice,fieldset,.metric{border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0;margin:0}
+.card{background:#f8faf9}.card.latest{background:#edf5fa;border-color:#aec6d9}
+.card .row{margin-bottom:12px}.time{font-variant-numeric:tabular-nums;font-size:14px;font-weight:650}
+.slot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 0 4px;border-top:1px solid #d6e0e1;margin-top:8px}
+.slot>span:first-child{margin-right:auto;font-size:15px;color:var(--sub)}
+.id{padding:3px 10px;border-radius:6px;max-width:100%;overflow-wrap:anywhere;font-weight:bold;font-variant-numeric:tabular-nums}
+.affected{background:#ffe5d9;color:#8b300f}.passenger{background:#c9ebdf;color:#04564b}.both{background:#882709;color:white}.none{font-size:14px;color:var(--sub)}
+.mask{border:1px dashed #91aab5;background:#f8faf9;display:grid;align-content:center;justify-items:center;gap:10px;text-align:center}
+.notice{margin-top:14px;background:#fff3dc;border-color:#eec074}.notice.warn{background:#fff0e8;border-color:#da9d82}.notice .tag{color:#803907}
+.notice p,.sourceText{overflow-wrap:anywhere}#practice{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
+.actions{margin-top:16px;gap:8px}.actions button[aria-pressed=true]{border:2px solid var(--teal);background:var(--pale)}
+#reply:not(:empty){border-left:4px solid var(--teal);padding:10px 15px;background:#eef8f3;margin-top:13px}
+#reply p{margin:0}details{margin-top:15px;border:1px solid var(--line);border-radius:10px;background:white;padding:13px 17px}
+summary{cursor:pointer;font-weight:650;min-height:30px;line-height:1.8}.metrics,.fields{grid-template-columns:repeat(3,minmax(0,1fr));margin:15px 0}
+.metric strong{display:block;color:var(--teal);font-size:26px}.fine,.bottom,.hint{font-size:14px}.bottom{margin-top:18px}
+#manual{margin-bottom:20px}#manual h1{font-size:28px}label,legend{font-size:14px;font-weight:650}label{display:block}
+input,textarea{display:block;width:100%;font-size:16px;padding:10px;margin:6px 0 12px;border-radius:6px;min-height:44px;font-weight:400;background:#fff;color:var(--ink);border:1px solid #92a7af}
+textarea{resize:vertical;min-height:128px}.sourceText{white-space:pre-wrap;line-height:1.7}.sourceText mark{background:#ffdfaa;color:inherit;border-bottom:2px solid #ad4510}#error{color:#913013}
+@media(max-width:720px){.columns,.fields,#versions,.metrics{grid-template-columns:1fr;gap:9px}#choices{display:grid;grid-template-columns:1fr 1fr}#choices button{padding:7px;font-size:14px}#choices span{margin-right:4px}.place{gap:8px;margin-bottom:12px}.card{padding:12px}main{padding-top:20px}.actions button{flex-grow:1}.lead{font-size:16px}#choices{margin:12px 0}.time{font-size:13px}.local{gap:6px}.control{gap:6px}.control button{padding:6px 10px}}
+@media(max-width:420px){header .label{font-size:10px;letter-spacing:.5px}.brand{font-size:18px;gap:5px}.wrap{width:94%}#choices span{display:none}.slot>span:first-child{font-size:14px}fieldset{padding:10px}}
+@media(forced-colors:active){button[aria-pressed=true]{outline:3px double ButtonText}.id{border:1px solid CanvasText}}
+#reply.retry:not(:empty){border-left-color:#ac4313;background:#fff0e8}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzOCAzOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY2ZDQzIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTIyIDZoLThhMTEgMTEgMCAwIDAgMCAyMmg3bS02LTYgNyA2LTcgNiIvPjxwYXRoIGQ9Ik0xNiAxMGg4YTExIDExIDAgMCAxIDAgMjJoLTFNMjMgNGwtNyA2IDcgNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAwKSIvPjwvc3ZnPgo=" width="32" height="32" alt="">Detour Loop</div><span class="label">Revision review</span></div></header>
+<main class="wrap">
+
+<div id="intro">
+<p class="eyebrow">Historical exercise / Boston</p>
+<h1>Would you reuse this detour?</h1>
+<p class="lead">Read the first version. Reveal the update and decide which lift needs checking before the next bulletin.</p>
+<div id="choices" role="group" aria-label="Select a recorded comparison"></div>
+</div>
+<section id="work" aria-labelledby="station">
+<div class="place"><div><p class="eyebrow" id="ref"></p><h2 tabindex="-1" id="station"></h2></div><div class="control"><button type="button" class="outline" id="prev">Previous</button><button type="button" class="solid" id="next">Next update →</button></div></div>
+<div id="change" aria-live="polite" aria-atomic="true"></div>
+<div id="source"></div>
+<div id="practice">
+<p class="label">Your decision</p><h3 id="prompt"></h3>
+<div id="decisions" class="actions"></div>
+<div id="reply" role="status"></div>
+</div>
+</section>
+<div id="evidence">
+<details><summary>What the 146 changes tell us</summary><div id="facts"></div>
+<p class="fine">These four examples were chosen to explain different outcomes. Porter comes from a separate earlier study. The reader was frozen. Labels were prepared with AI assistance. No measurement of staff time or performance at unfamiliar operators.</p>
+<a href="https://github.com/SaiManas2106/detour-loop/blob/main/docs/revision-check.md" rel="noreferrer">Review the methods and errors →</a></details>
+</div>
+<p class="bottom">Review aid only. Check both source versions. A missing warning never confirms that a lift reopened. No live travel information or automatic approval.</p>
+</main>
+<script type="application/json" id="examples">{"pairs":[{"alert":522207,"station":"JFK/UMass","readings":[{"modified":1694520931,"reason":"initial","reset":false,"conflicts":[],"affected":{"current":["831"],"added":["831"],"dropped":[],"check":{}},"passenger":{"current":["830"],"added":["830"],"dropped":[],"check":{}}},{"modified":1694521019,"reason":"conflict","reset":false,"conflicts":["831"],"affected":{"current":["831"],"added":[],"dropped":[],"check":{}},"passenger":{"current":["831"],"added":["831"],"dropped":["830"],"check":{"830":0}}}],"gaps":[]},{"alert":684720,"station":"Porter","readings":[{"modified":1765946917,"reason":"initial","reset":false,"conflicts":[],"affected":{"current":["983","987"],"added":["983","987"],"dropped":[],"check":{}},"passenger":{"current":[],"added":[],"dropped":[],"check":{}}},{"modified":1765947268,"reason":"question","reset":false,"conflicts":[],"affected":{"current":["987"],"added":[],"dropped":["983"],"check":{"983":0}},"passenger":{"current":[],"added":[],"dropped":[],"check":{}}}],"gaps":[{"version":2,"role":"affected","code":"983"}]},{"alert":521869,"station":"Shawmut","readings":[{"modified":1694430302,"reason":"initial","reset":false,"conflicts":[],"affected":{"current":["954"],"added":["954"],"dropped":[],"check":{}},"passenger":{"current":["953"],"added":["953"],"dropped":[],"check":{}}},{"modified":1694431565,"reason":"identity","reset":true,"conflicts":[],"affected":{"current":["953"],"added":["953"],"dropped":[],"check":{}},"passenger":{"current":["954"],"added":["954"],"dropped":[],"check":{}}}],"gaps":[]},{"alert":551762,"station":"Haymarket","readings":[{"modified":1706906371,"reason":"initial","reset":false,"conflicts":[],"affected":{"current":["906"],"added":["906"],"dropped":[],"check":{}},"passenger":{"current":["903","908"],"added":["903","908"],"dropped":[],"check":{}}},{"modified":1706907070,"reason":"question","reset":false,"conflicts":[],"affected":{"current":["906"],"added":[],"dropped":[],"check":{}},"passenger":{"current":[],"added":[],"dropped":["903","908"],"check":{"903":0,"908":0}}}],"gaps":[{"version":1,"role":"passenger","code":"904"}]}],"facts":{"versions":276,"alerts":130,"changes":146,"resets":4,"questions":24,"identified":36,"removed":39}}</script>
+<script>'use strict';
+{
+  const byId = id => document.getElementById(id);
+  const el = (tag, text, cls) => {
+    const n = document.createElement(tag);
+    if (text !== undefined) n.textContent = text;
+    if (cls) n.className = cls;
+    return n;
+  };
+  const button = (text, click, cls = '') => {
+    const n = el('button', text, cls);
+    n.type = 'button';
+    n.addEventListener('click', click);
+    return n;
+  };
+  const {pairs, facts} = JSON.parse(byId('examples').textContent);
+  const exercises = [
+    ['What should happen to a draft recommending 831?', 'Hold it for verification', 'Reuse it as written', 0,
+      'The later notice recommends 831 while still naming it as closed. Hold the instruction and ask the operator for a verified alternative.'],
+    ['Does the missing warning mean 983 reopened?', 'Yes, use 983', 'Check the source again', 1,
+      'Both versions still report 983 as closed. A specific warning disappeared in the second reading. The prior version can point you to the right number without asserting its current status.'],
+    ['Can you carry the earlier decision forward?', 'No, verify both roles', 'Yes, it is the same alert', 0,
+      'The alert ID stayed the same but the facility changed. The closed and recommended lifts swapped roles. Check the revised notice from scratch.'],
+    ['Did the first reading identify every alternative?', 'Yes, trust the list', 'Check the complete wording', 1,
+      'The first notice also named lift 904 after a platform description. The reader missed it. A change list cannot recover an ID never detected in either reading.']
+  ];
+  let selected = 0, index = 0, item = pairs[0], privateTexts = null;
+  const stamp = s => new Date(s * 1000).toISOString().replace('T', ' · ').slice(0,21) + ' UTC';
+  function card(row, label) {
+    const n = el('section', undefined, 'card' + (label === 'Update' ? ' latest' : ''));
+    const line = el('div', undefined, 'row');
+    line.append(el('span', label, 'tag'), el('span', stamp(row.modified), 'time'));
+    n.append(line);
+    for (const [role, name] of [['affected', 'Read as closed'], ['passenger', 'Read as suggested']]) {
+      const field = el('div', undefined, 'slot');
+      field.append(el('span', name));
+      for (const code of row[role].current) field.append(el('span', code, 'id ' + (row.conflicts.includes(code) ? 'both' : role)));
+      if (!row[role].current.length) field.append(el('span', 'No ID found', 'none'));
+      n.append(field);
+    }
+    return n;
+  }
+  function notice(row) {
+    const n = el('section', undefined, 'notice' + (row.conflicts.length ? ' warn' : ''));
+    n.append(el('div', 'Editorial check', 'tag'));
+    if (row.reset) n.append(el('h3', 'The equipment reference changed.'), el('p', 'Start a fresh review. No prior lift reading was carried across this change.'));
+    if (row.conflicts.length) n.append(el('h3', 'Same ID in both roles · ' + row.conflicts.join(', ')), el('p', 'Hold the conflicting instruction. Verify which lift the operator intends.'));
+    let questions = false;
+    for (const [role, description] of [['affected', 'closed'], ['passenger', 'suggested']]) {
+      for (const [code, origin] of Object.entries(row[role].check)) {
+        const p = el('p');
+        p.append(el('strong', 'Recheck ' + code + '. '), document.createTextNode('Last read as ' + description +
+          ' in version ' + (origin + 1) + '. The current reading no longer identifies that role.'));
+        n.append(p);
+        questions = true;
+      }
+    }
+    if (questions) n.append(el('p', 'Earlier readings are questions for the editor. They cannot establish current service.', 'fine'));
+    if (!row.reset && !row.conflicts.length && !questions) n.append(el('h3', row.reason === 'added' ? 'New lift evidence' : 'Verify the full wording.'),
+      el('p', 'Check dates, locations and access conditions. Matching numbers alone cannot clear a draft.'));
+    return n;
+  }
+  function textView(ordinal) {
+    const details = el('details');
+    const reading = item.readings[ordinal], body = el('p', undefined, 'sourceText');
+    const text = Array.from(privateTexts[ordinal]);
+    details.append(el('summary', 'Version ' + (ordinal + 1) + ' · read original wording'));
+    let cursor = 0;
+    for (const {start, end} of [...reading.spans].sort((a,b) => a.start - b.start)) {
+      if (end <= cursor) continue;
+      if (start > cursor) body.append(document.createTextNode(text.slice(cursor, start).join('')));
+      body.append(el('mark', text.slice(Math.max(start,cursor), end).join('')));
+      cursor = end;
+    }
+    body.append(document.createTextNode(text.slice(cursor).join('')));
+    details.append(body);
+    return details;
+  }
+  function paint() {
+    const live = privateTexts !== null;
+    const readings = item.readings;
+    byId('work').hidden = false;
+    byId('station').textContent = item.station;
+    byId('ref').textContent = (live ? item.operator : 'MBTA archive') + ' / Alert ' + item.alert;
+    byId('prev').hidden = index < 1;
+    byId('next').hidden = index === 0;
+    byId('next').textContent = index === readings.length - 1 ? (live ? 'Start again' : 'Next case →') : 'Next update →';
+    byId('prev').textContent = live && index > 1 ? 'Previous' : 'Replay';
+    const panels = el('div', undefined, 'columns');
+    panels.append(card(readings[Math.max(0,index-1)], index < 2 ? 'First' : 'Version ' + index));
+    const box = byId('change');
+    box.replaceChildren(panels);
+    if (index === 0) {
+      const mask = el('div', undefined, 'card mask');
+      const seconds = readings[1].modified - readings[0].modified;
+      const duration = seconds < 120 ? seconds + ' seconds' : Math.floor(seconds/60) + ' min ' + (seconds%60) + ' sec';
+      mask.append(el('span', 'Updated ' + duration + ' later', 'hint'), button('Reveal update →', () => {
+        index = 1; paint(); byId('station').focus();
+      }, 'solid'));
+      panels.append(mask);
+    } else {
+      panels.append(card(readings[index], 'Update'));
+      box.append(notice(readings[index]));
+    }
+    const source = byId('source');
+    source.replaceChildren();
+    if (live) {
+      source.append(el('p', 'Check the original words, including any unmarked numbers. Highlights show only what the reader identified.', 'fine'));
+      for(let j = index; j >= 0; j--) source.append(textView(j));
+      if (index) source.prepend(wordingDiff(index));
+    } else source.append(el('p', 'Recorded readings from historical notices. These summaries omit the original text.', 'fine'));
+    byId('practice').hidden = live || index === 0;
+    byId('reply').replaceChildren();
+    const tests = byId('decisions');
+    tests.replaceChildren();
+    if (!live && index > 0) {
+      const [question,a,b,right,reason] = exercises[selected];
+      byId('prompt').textContent = question;
+      [a,b].forEach((answer,i) => {
+        const choose = button(answer, () => {
+          for (const opt of tests.children) opt.setAttribute('aria-pressed',String(opt === choose));
+          byId('reply').classList.toggle('retry', i !== right);
+          byId('reply').replaceChildren(el('strong', i === right ? 'That keeps the decision with the editor.' : 'Check again.'), el('p', reason));
+        });
+        choose.setAttribute('aria-pressed','false');
+        tests.append(choose);
+      });
+    }
+  }
+  function select(i) {
+    selected = i; index = 0; item = pairs[i]; privateTexts = null;
+    Array.from(byId('choices').children).forEach((n,j) => n.setAttribute('aria-pressed', String(i === j)));
+    paint();
+  }
+  pairs.forEach((p,i) => {
+    const n = button(p.station, () => select(i));
+    n.prepend(el('span', '0' + (i+1)));
+    byId('choices').append(n);
+  });
+  byId('prev').onclick = () => { index--; paint(); byId('station').focus(); };
+  byId('next').onclick = () => {
+    if (index < item.readings.length-1) {index++; paint();}
+    else if (privateTexts) {index = 0; paint();}
+    else select((selected+1)%pairs.length);
+    byId('station').focus();
+  };
+  const stats = el('div', undefined, 'metrics');
+  for (const [num,label] of [[facts.alerts, 'alerts in the Boston comparison'], [facts.resets, 'changes of equipment reference'],
+      [facts.identified + ' / ' + facts.removed, 'removed recommendations identified on comparable updates']]) {
+    const n = el('div', undefined, 'metric');
+    n.append(el('strong', String(num)), document.createTextNode(label));
+    stats.append(n);
+  }
+  byId('facts').append(stats, el('p', 'Specific questions appeared on ' + facts.questions +
+    ' updates. Three missed removals shared one phrasing. Compare every revision against the original. No draft was automatically cleared.'));
+  select(0);
+}
+</script>
+</body></html>
