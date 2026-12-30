@@ -31,7 +31,7 @@ class ShowcaseTest(unittest.TestCase):
     def test_story_cannot_silently_disagree_with_saved_evidence(self):
         start, marker, tail = self.replay.partition('<script type="application/json" id="recording">')
         raw, end, rest = tail.partition('</script>')
-        for field in ('outcomes', 'ranking', 'snapshot', 'coverage'):
+        for field in ('outcomes', 'ranking', 'snapshot', 'coverage', 'recheck'):
             data = json.loads(raw)
             study = data["research"]
             if field == 'outcomes':
@@ -42,5 +42,7 @@ class ShowcaseTest(unittest.TestCase):
                 data["observations"]["maverick"][1]["status"] = 'unknown'
             if field == 'coverage':
                 study["depth"]["follow"]["summary"]["combined"]["complete"] = 26
+            if field == 'recheck':
+                data["observations"]["maverick"][2]["drafts"][0]["action"] = 'unchanged'
             with self.subTest(field=field), self.assertRaises(ValueError):
                 showcase.validate(start + marker + json.dumps(data) + end + rest)

@@ -76,10 +76,11 @@ async function tour(p,width){
   assert.match(await at('#walkCard').innerText(),/Verify the fallback/);
   await at('#walkCard summary').first().click();
   assert.doesNotMatch(await at('#walkCard').innerText(),/695484/);
+  assert.doesNotMatch(await at('#walkCard').textContent(),/shuttle|10:15|08:00/);
   await click('[data-pick="1"]');
-  await at('#walkCard summary').first().click();
-  await at('#walkCard summary').last().click();
+  for(const el of await at('#walkCard summary').all())await el.click();
   const boston=await at('#walkCard').innerText();
+  assert.match(boston,/08:00[\s\S]+10:15[\s\S]+shuttle/);
   for(const copy of ['695483','695484','Lewis Courtyard','Take elevator 965'])assert.ok(boston.includes(copy),copy);
   await fit();
   await click('#walkNext');

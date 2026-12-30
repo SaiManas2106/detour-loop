@@ -50,7 +50,10 @@
         'Hold '+held.length+' lines, including the entrance named only by place. Ask for a separate accessible route.':
         'Lift '+a+' points to '+b+'. There is no second alert yet. Verify the alternative before relying on it.')+
       details('Read the original exit directions',quotes)+details('Which draft lines are on hold?',held.map(d=>'<p><b>Hold · '+esc(d.basis)+'</b><br>'+esc(d.text)+'</p>').join('')+
-        '<p>Illustrative bulletin text. Unrelated sentences stay in the draft.</p>')+'</div>';
+        '<p>Illustrative bulletin text. Unrelated sentences stay in the draft.</p>')+
+      (both?details('When does the agent check again?',snapshots.slice(2,4).map(s=>
+        '<p><b>'+time(s.at).slice(0,5)+' · '+esc(s.title)+'</b><br>'+esc(s.why)+'</p>'
+      ).join('')+'<p>Both lines stay with the editor. An expired estimate does not confirm that a lift reopened.</p>'):'')+'</div>';
   }
   function busan(){
     const state=pair.outcomes[picked[1]], [a,b]=pair.units, ids=pair.directions[0].rows;

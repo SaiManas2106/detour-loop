@@ -64,7 +64,7 @@ def validate(html):
         raise ValueError("Check replay isolation and observations")
     data = json.loads(html.split(marker)[1].split("</script>")[0])
     study = data["research"]
-    early, conflict = data["observations"]["maverick"][:2]
+    early, conflict, elapsed, update = data["observations"]["maverick"][:4]
     pair = study["busan"]["pairs"][0]
     scores = study["depth"]["follow"]["summary"]
     leads = conflict["additional_review"]
@@ -74,6 +74,11 @@ def validate(html):
         {(r["from"], r["to"]) for r in conflict["links"] if r["use"] == "exit"}
         == {("965", "966"), ("966", "965")},
         sorted(d["basis"] for d in conflict["drafts"] if d["action"] == "hold") == ["number", "place"],
+        elapsed["at"] == 1770382800 and elapsed["status"] == "unknown",
+        update["at"] == 1770390900 and update["status"] == "updated",
+        all({d["id"] for d in point["drafts"] if d["action"] == "review"}
+            == {d["id"] for d in conflict["drafts"] if d["action"] == "hold"}
+            for point in (elapsed, update)),
         len(leads) == 1 and leads[0]["id"] == "m05" and leads[0]["rank"] == 3,
         any(d["id"] == "m05" and d["retrieval"]["position"] == 3 and d["action"] == "unchanged"
             for d in conflict["drafts"]),
