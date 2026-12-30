@@ -36,12 +36,14 @@ Run `python -B tools/replay.py` with Python 3.11+ and open `artifacts/Detour-Loo
 | [16 Scandinavian publishers](docs/nordic-results.md) | 0/11 → 6/11 access conditions | Six useful holds across three languages. Optional prompts surface three more instructions and five facility descriptions. |
 | [12 Norwegian publishers](docs/priority-results.md) | 0/6 → 3/6 useful holds | With prompts, both readers reached all six instructions. Unnecessary prompts fell from six to five. |
 | [11 more Norwegian publishers](docs/travel-results.md) | 0/6 → 2/6 useful holds | Both gains came from venue directions. The two transport instructions still required prompts. |
+| [19 new publishers](docs/works-results.md) | 1/8 Japanese closure IDs in both versions | No gain on first reading. Both readers surfaced 6/6 Norwegian instructions, four through optional checks. |
+| [16 further publishers](docs/dated-results.md) | 2/6 → 4/6 Japanese closure IDs | Both extra warnings came from one manager. Norwegian holds rose from 2/8 to 3/8 and 8/8 reached an editor. |
 
-Neither ID test added a false suggestion. Neither improved on direct sources alone. Run `python -B tools/transfer_summary.py` to remove each publisher in turn. Both ID gains can disappear when one source is left out. The Scandinavian test retains five to six additional correct holds. These are separate first readings with different versions. These guidance tests cannot establish transit outage precision.
+Neither of the two earlier passenger ID tests added a false suggestion. Neither improved on direct sources alone. Run `python -B tools/transfer_summary.py` to remove each publisher in turn. Both ID gains can disappear when one source is left out. The Scandinavian test retains five to six additional correct holds. These are separate first readings with different versions. These guidance tests cannot establish transit outage precision.
 
 **What still fails?** On [separate lift works](docs/priority-results.md#numbered-lift-outages) both versions missed the two hotel replacement IDs and a parking alternative in a work specification. An [airport authority record](docs/detour-controls.md) named the lift absorbing traffic, but the reader missed the closure warning. Five quoted Norwegian detours now trigger holds after development. Four were missed on first reading. No new transport authority issued a direct numbered replacement instruction in this sample.
 
-The [private paired review form](docs/field-panel.md) covers 126 passages in 12 languages. It counts disagreement, uncertainty, missing readings and useful instructions lost under a new review policy. Independent human validation is pending.
+The [private paired review form](docs/field-panel.md) covers 161 passages in 12 languages. It counts disagreement, uncertainty, missing readings and useful instructions lost under a new review policy. Independent human validation is pending.
 
 <details>
 <summary>Explore more examples and previous field results</summary>
