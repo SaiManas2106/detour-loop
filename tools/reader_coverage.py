@@ -19,7 +19,7 @@ RESULT = panel.cabins.LABELS.with_name("candidate-audit.json")
 def references():
     cases = {}
     for path in (panel.field.LABELS, panel.operators.LABELS, panel.cabins.LABELS,
-                 panel.street.LABELS, panel.lamp.LABELS):
+                 panel.street.LABELS, panel.scope.LABELS, panel.lamp.LABELS):
         for row in json.loads(path.read_bytes()):
             key = row.get("sha256") or row["digest"]
             if key in cases:

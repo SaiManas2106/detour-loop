@@ -8,7 +8,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools import field_panel as panel, frozen_operators as operators, panel as pilot, street_review as street
-from tools import transit_cabins as cabins
+from tools import transit_cabins as cabins, scope_review as scope
 
 field, lamp = operators.field, operators.lamp
 
@@ -29,6 +29,7 @@ def catalog():
                                 ("operators", operators.LABELS, operators.FILENAME),
                                 ("cabins", cabins.LABELS, cabins.FILENAME),
                                 ("street", street.LABELS, street.FILENAME),
+                                ("scope", scope.LABELS, scope.FILENAME),
                                 ("Boston", lamp.LABELS, "lamp-wording.json")):
         for row in json.loads(labels.read_bytes()):
             h = row.get("sha256") or row["digest"]
@@ -58,6 +59,10 @@ def outputs():
             if item["digest"] != row["sha256"]:
                 raise ValueError("Wrong result version")
             readings[row["sha256"]] = (group + " / " + field.group(row), item["readings"])
+    cases = json.loads(scope.LABELS.read_bytes())
+    packet = scope.verify(cases, json.loads(scope.RESULTS.read_bytes()))
+    for row in cases:
+        readings[row["sha256"]] = (scope.group(row), packet[row["id"]]["readings"])
     for row in json.loads(lamp.RESULTS.read_bytes()):
         readings[row["digest"]] = ("Boston", {v: {"passenger": row[v]} for v in operators.VERSIONS})
     return readings

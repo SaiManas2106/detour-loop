@@ -1,0 +1,58 @@
+# Can we claim 95% precision at unfamiliar operators?
+
+**No.** Three eligible operators supplied three outage notices. None named a replacement lift and neither reader proposed one. Both precision and recall are undefined on that sample. Omitting each operator in turn, or retaining only the first passage per operator and template, gives the same conclusion.
+
+The question is whether a bulletin editor can trust a highlighted replacement ID. A separate question is whether the tool identified the equipment out of service. The second question matters even when the first answer is correct.
+
+## One new bulletin gives two useful tests
+
+On 20 March 2026 [AMT Genova](https://www.amt.genova.it/amt/ascensori-stazione-metro-di-sarzano-santagostino-temporanea-sospensione-del-servizio-dal-20-marzo/) described work at Sarzano/Sant’Agostino. The same two lift numbers appear on opposite sides of different instructions. Both readers gave these results.
+
+| Section supplied to the reader | Passenger lift expected | Passenger lift returned | Closed ID returned |
+|---|---|---|---|
+| 1 closed | 2 | 2 | None |
+| 2 closed | 1 | 1 | None |
+| 3 closed | No ID | No ID | None |
+
+Given the entire bulletin, both returned **1 and 2** for passengers and no closed IDs. Those are the right passenger IDs in aggregate. The output alone cannot tell an editor which direction applies. Treating the two directions as simultaneous would create a false conflict. Verify the applicable heading before holding a draft.
+
+The sections supplied by the evaluator gave 2/2 correct passenger links and 0/3 closed IDs. This is one new event at a familiar operator. The whole article is a separate check on the same text and adds no observations.
+
+## Can a working neighbor trigger a false instruction?
+
+The [Buenos Aires subway board](https://emova.com.ar/index.php/accesibilidad/) lists lift descriptions and statuses. We reviewed every station with a stopped lift in one [operator feed snapshot](https://apiaccesibilidad.emova.com.ar/Accesibilidad.svc/getlineas). The [locked method](scope-plan.md) preserves the 40 lift descriptions and their statuses in 13 station blocks.
+
+- Both readers made **zero false passenger suggestions** on all 13 boards, including the ten that mix working and stopped lifts. A working lift might lead somewhere else.
+- Both missed **17 of 17 stopped IDs**. The feed already supplies a status flag. For this format, an editor should use the supplied equipment status and check the connection manually. A blank reading gives no assurance that equipment is working.
+- Emova was new to the project. Its status board contains no direction to use a specific substitute. Counting all 23 working lifts as correct alternatives would reward guessing.
+
+The remaining two controls also produced no passenger IDs. In [Kyiv](scope-plan.md#two-further-controls), 8 identifies a reopened exit. The host was already in the project history. Only indexed wording was available for Pittsburgh’s Mt Lebanon outage. The [locked references](../data/relations/scope-labels.json) and [first results](../data/relations/scope-readings.json) keep both cases visible.
+
+## Evidence for the target
+
+| Evidence | Original passages or sections | Passenger links correct / expected | Extra | Role in the decision |
+|---|---:|---:|---:|---|
+| [c2c and HTM](frozen-operators.md), [Detroit](street-review.md) | 3 | 0 / 0 | 0 | Eligible. No positive example. |
+| [Genoa](scope-plan.md) | 3 | 2 / 2 | 0 | One prior operator |
+| [Buenos Aires](scope-plan.md) | 13 | 0 / 0 | 0 | Structured station status |
+| [Salvador](cabin-trial.md) | 2 | 0 / 2 | 0 | One municipal event with two missed cabins |
+| [Boston](lamp-wording.md) | 151 | 124 / 124 | 0 | Familiar network |
+
+The table shows selected groups. The [full breakdown](reader-coverage.md) covers **202 passages in 14 languages**, including guides, indexes and development retests. No previously correct passenger link was lost anywhere in this replay. That does not establish recall on unseen operators. Labels were prepared with AI assistance. [Independent reading](operator-panel.md) and [volunteer timing](timed-review.md) have different purposes and neither supplies a transfer score.
+
+## Reproduce the decision
+
+Run from the repository root with Python, without credentials or network access.
+
+```sh
+python -B tools/numbered_validation.py
+python -B tools/numbered_validation.py --require-target
+```
+
+The first command checks the [reader freeze](https://github.com/SaiManas2106/detour-loop/commit/c55d8b2) and recounts the public results for both versions. It fingerprints the reader’s 71 local modules and 13 referenced JSON assets with normalized line endings. The second command intentionally exits with code 1 while the primary target is unproven. A successful software test only verifies the calculation.
+
+With the original private source archive, add `--captures artifacts` to repeat inference, check station coverage against the snapshot, reconstruct all three section boundaries and compare the entire bulletin. The [18 labels and protocol](https://github.com/SaiManas2106/detour-loop/commit/a1a586d) were committed before prediction. All 184 older candidate records were preserved. No tuning or translated inputs were used.
+
+The [scoring program](../tools/numbered_validation.py) counts exact passage and ID pairs. It requires positive denominators, at least 95% precision, no recall decline and no previously correct link lost. A gain at one station cannot cancel a loss at another. The [tests](../tests/test_numbered_validation.py) include that failure and the threshold boundary.
+
+For the next round, prioritize original passenger bulletins that explicitly pair a closed unit with a numbered alternative, from multiple unaffiliated operators. Screen these packets too before locking new labels. Report different events and recurring templates separately. The [sampling limits](relations.md#prospective-rule-for-the-next-field-test) apply even if a small sample passes.

@@ -38,7 +38,7 @@ class ReviewTests(unittest.TestCase):
 
     def test_municipal_votes_stay_separate_and_retest_uses_frozen_reader(self):
         items = reviews.catalog()
-        self.assertEqual(len({r['lang'] for r in items.values()}), 12)
+        self.assertEqual(len({r['lang'] for r in items.values()}), 14)
         cases = {r["key"]: key for key, r in items.items()}
         a, b = self.sheets()
         for sheet in (a, b):
@@ -54,7 +54,7 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(readings["current"]["passenger"], ["2"])
 
     def test_blind_catalog_and_different_sessions(self):
-        self.assertEqual(len(reviews.catalog()), 184)
+        self.assertEqual(len(reviews.catalog()), 202)
         self.assertEqual(reviews.check_pilot(), (6, 6))
         for key in ('"expected"', '"affected"', '"readings"', '"finding"', '"agency"'):
             self.assertNotIn(key, reviews.form())
