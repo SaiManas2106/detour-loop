@@ -234,6 +234,13 @@ class Desk:
         """Advance through unseen observations, returning only information as of this step."""
         if station not in engine.CASES or type(step) is not int or step not in range(4):
             raise ValueError('Unknown observation')
+        # A custom comparison is transient. Reject mixed operations before any
+        # database work, including a search for the public watchlist.
+        if custom is not None:
+            if decision is not None:
+                raise ValueError('Custom drafts cannot update a watchlist decision.')
+            if not isinstance(custom,str) or not custom.strip() or len(custom)>1600:
+                raise ValueError('Enter up to 1,600 characters.')
         times=engine.CASES[station]['times']
         with LOCK, closing(self.connect()) as db:
             history=[]
@@ -253,11 +260,12 @@ class Desk:
                                (station,state['version'],int(decision['checked'])))
                 state['checked']=decision['checked']
             if custom is not None:
-                if not isinstance(custom,str) or not custom.strip() or len(custom)>1600:
-                    raise ValueError('Enter up to 1,600 characters.')
                 lines=[{'id':str(i),'text':s.strip()} for i,s in enumerate(
                     re.split(r'(?<=[.!?])\s+|\n+',custom.strip())) if s.strip()]
                 state['custom']=engine.annotate(state,station,lines)
+                # The watchlist revision describes the example draft, so a
+                # custom response must not offer that token to a caller.
+                state.update(checked=False, version=None)
             state.update(step=step,events=history)
             return state
 

@@ -165,9 +165,18 @@ async function live(browser) {
     await page.locator('#scratch button').click();await idle();
     const saved=await exported(page);
     assert.equal(saved.checked,false);
+    assert.equal(saved.version,null);
     assert.match(saved.custom[0].text,/Updated draft/);
     await entry.fill('Another change');
     assert(await page.locator('#save').isDisabled());
+    await page.locator('#edit').click();await idle();
+    assert.equal(await page.locator('#check').innerText(),'Undo review');
+    const stored=await exported(page);
+    const mixed=await page.request.post(origin+'/api/review',{headers:{'X-Desk':'1'},
+      data:{station:'maverick',step:1,decision:{version:stored.version,checked:false},custom:' '}});
+    assert.equal(mixed.status(),400);
+    await page.reload();await idle();
+    assert.equal(await page.locator('#check').innerText(),'Undo review');
     await page.goto(origin+'/evidence',{timeout:60000});
     assert.equal(await page.locator('#case option').count(),85);
     await page.locator('#all').click();

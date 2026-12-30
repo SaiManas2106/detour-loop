@@ -48,6 +48,36 @@ class DeskTests(unittest.TestCase):
         self.assertFalse(desk.Desk(self.path).run("maverick", 1)["checked"])
         self.search.assert_not_called()
 
+    def test_invalid_or_mixed_drafts_never_change_a_saved_decision(self):
+        state = self.desk.run("maverick", 1)
+        decision = {"version": state["version"], "checked": True}
+        before = self.dump()
+        for text in ("", " ", "x"*1601, 123, "Use lift 966."):
+            with self.assertRaises(ValueError):
+                self.desk.run("maverick", 1, decision=decision, custom=text)
+            self.assertEqual(self.dump(), before)
+        self.desk.run("maverick", 1, decision=decision)
+        before = self.dump()
+        with self.assertRaises(ValueError):
+            self.desk.run("maverick", 1, decision={**decision, "checked":False}, custom="Another copy")
+        self.assertEqual(self.dump(), before)
+        with patch.dict(os.environ, {"DETOUR_PINECONE": "hybrid"}):
+            with self.assertRaises(ValueError):
+                self.desk.run("assembly", 0, custom=" ")
+        self.search.assert_not_called()
+        self.assertEqual(self.dump(), before)
+
+    def test_temporary_copy_cannot_inherit_or_undo_a_saved_review(self):
+        state = self.desk.run("maverick", 1)
+        self.desk.run("maverick", 1, decision={"version":state["version"], "checked":True})
+        draft = self.desk.run("maverick", 1, custom="Use elevator 966.")
+        self.assertFalse(draft["checked"])
+        self.assertIsNone(draft["version"])
+        self.assertEqual(draft["custom"][0]["action"], "hold")
+        with self.assertRaises(ValueError):
+            self.desk.run("maverick", 1, decision={"version":draft["version"], "checked":False})
+        self.assertTrue(desk.Desk(self.path).run("maverick", 1)["checked"])
+
     def test_rewind_after_update_hides_future_advice_and_decisions(self):
         latest = self.desk.run("maverick", 3)
         self.assertIn("Wood Island", latest["revision"])
