@@ -19,3 +19,20 @@ All seven publishers are absent from earlier registers. Nagaoka covers the famil
 [Labels and fingerprints](../data/assistance-wayfinding-confirm.json) were set before running the readers. The distinguishing location for the Sky Building is the direction after entering, excluding the floor. The two entrance-relative descriptions require both the entrance and its side. Score directions given to people as passengers or visitors. The condition about stairs in the seating area does not change the location label. This check does not evaluate detection of the stair hazard. All labels are AI-assisted. The private archive includes layout-normalized original sentences. No private pilot responses or raw quotations are in this evaluation package.
 
 The initial source screen checked masked templates and both directions of normalized substring containment against 1,381 earlier texts including all thirteen first readings and among the new items. No exact or contained repeat was found. Related phrasings and shared grammar remain possible.
+
+## First results
+
+The [labels were committed first](https://github.com/SaiManas2106/detour-loop/commit/6d62b31). The [saved outputs](../data/assistance-wayfinding-confirm-first.json) show three endpoints on exactly the same seven excerpts. No tuning followed this test.
+
+| Exact location and instruction | Earlier reader | First location reader | Revised reader |
+|---|---:|---:|---:|
+| Nagaoka station works, familiar rail network | 0/1 | 1/1 | 1/1 |
+| Fukui civic works | 0/1 | 1/1 | 1/1 |
+| Venue directions | 0/3 | 1/3 | 1/3 |
+| False prompts on goods and hours | 0/2 | 0/2 | 0/2 |
+
+Across all five instructions, the earlier reader found four instruction highlights and no exact places. The later readers kept all four highlights and found three exact places. Excluding the station on the familiar network leaves two exact locations in four positive examples. The specific follow-up changes for named structures and directional modifiers have no demonstrated incremental gain here.
+
+The entrance-relative descriptions at Itabashi and Sugita remained unresolved. Neither reader invented a lift number. The two controls had no location prompts. These results concern location wording only. They provide no numbered replacement precision, route guarantee or estimate of staff minutes saved.
+
+Run `python -B tools/wayfinding_confirm.py` from the repository root to rescore the saved output and check the labels. Add `--captures artifacts` with the original private excerpts to repeat both the overlap and prediction checks.

@@ -18,11 +18,11 @@ VERSIONS = {"before": p.reader.predict_rotation, "now": p.reader.predict_locatio
 EMBEDDED = gate.DATA / "assistance-wayfinding-overlap.json"
 
 
-def locked():
-    cases = json.loads(LABELS.read_bytes())
+def screen(labels, ignored):
+    cases = json.loads(labels.read_bytes())
     history, patterns = gate.History(), set()
     for path in sorted(gate.DATA.glob("*.json")):
-        if path in (LABELS, FIRST) or path.name.startswith("assistance-wayfinding-confirm"):
+        if path.name.startswith(ignored):
             continue
         for item in gate.records(json.loads(path.read_bytes())):
             history.add(item)
@@ -38,6 +38,11 @@ def locked():
             raise ValueError("Check source history, labels and templates")
         patterns.add(row["pattern"])
         issuers.add(gate.key(row["agency"]))
+    return cases
+
+
+def locked():
+    cases = screen(LABELS, (LABELS.name, FIRST.name, "assistance-wayfinding-confirm"))
     if len(cases) != 13 or sum(r["unnumbered"] for r in cases) != 4:
         raise ValueError("The fixed set changed")
     return cases
@@ -74,11 +79,15 @@ def overlap(candidates, earlier):
 
 
 def replay(cases, folder, versions=VERSIONS):
-    weights, packet = p.reader.load(), {}
     earlier, _ = where_lift.earlier_texts(folder)
     inputs = list(p.check.captured(folder, FILENAME, cases))
     if overlap(inputs, earlier) != json.loads(EMBEDDED.read_bytes()):
         raise ValueError("Check shortened excerpts against earlier full passages")
+    return analyze(cases, versions, earlier, inputs)
+
+
+def analyze(cases, versions, earlier, inputs):
+    weights, packet = p.reader.load(), {}
     seen = {p.template(t) for t in earlier}
     for row, (key, text) in zip(cases, inputs, strict=True):
         if row["pattern"] in seen or p.template(text) != row["pattern"]:
