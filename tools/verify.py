@@ -116,6 +116,7 @@ def main():
         ("follow-up search", [*PYTHON, "tools/followup.py"]),
         ("initial review depth", [*PYTHON, "tools/review_depth.py"]),
         ("closure copy comparison", [*PYTHON, "tools/closure_edits.py"]),
+        ("ferry and location readings", [*PYTHON, "tools/closure_field.py"]),
         ("second location group", [*PYTHON, "tools/wayfinding_confirm.py"]),
         ("first outside locations", [*PYTHON, "tools/wayfinding_check.py"]),
         ("location edits", [*PYTHON, "tools/where_lift.py"]),

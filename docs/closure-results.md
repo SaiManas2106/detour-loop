@@ -31,3 +31,20 @@ AI-assisted readings use original passages, without list bullets or question lab
 | [Comune di Saluzzo](https://comune.saluzzo.cn.it/argomento/accesso-allinformazione/) | facility outage | Town hall outage with a date and street address. Neither identifies a unit. |
 | [Berliner Verkehrsbetriebe (BVG)](https://www.bvg.de/de/unternehmen/herzensprojekte/streckenbauwerke_u-bahn) | operator report | The operator describes a past temporary outage during tunnel work. No unit number. |
 | [S-Bahn Berlin](https://sbahn.berlin/fahren/bahnhofsuebersicht/barrierefrei-unterwegs/aufzugs-fahrtreppenstoerung/?acc=acc2000-tab150) | affiliate outage | The track number in a station outage describes the platform, not the lift. |
+
+## First results
+
+The [labels were committed first](https://github.com/SaiManas2106/detour-loop/commit/05895f9). The [outputs](../data/assistance-wayfinding-closure-first.json) preserve both readers. Every case is included. Only the Akiba venue changed. It gained a covering instruction and an exact location.
+
+| Group | Passages | Instruction found, earlier → revised | Exact place, earlier → revised | Extra prompts on controls, both |
+|---|---:|---:|---:|---:|
+| Washington State Ferries | 2 | 1/1 → 1/1 | 0/1 → 0/1 | No controls |
+| Kumamoto Ferry | 1 | No positives | No positives | 0/1 |
+| Other publishers and document roles | 9 | 1/5 → 2/5 | 0/5 → 1/5 | 0/4 |
+| Familiar or related networks | 3 | 1/1 → 1/1 | 1/1 → 1/1 | 1/2 |
+
+**Numbered roles on new operators.** At Mukilteo both readers missed both alternatives (0 correct, 0 extra, 2 missed) and the affected unit (0 correct, 0 extra, 1 missed). Recall was 0/2 and 0/1 respectively. Neither emitted any IDs, so precision is undefined. Kumamoto had no numbered alternatives, no predicted IDs and no extra location prompt. No previously correct link or place was lost. All numbered positives came from a single notice on one network. The 95% goal is unproven.
+
+**What an editor still has to do.** At Seattle the reader selected the sentence about available lifts but missed the side. The clinic got a highlight without its location. The Sompo, Sofmap and theatre instructions were missed. The Izumi Hall exit reference was retained. Both readers also highlighted an exit instruction at Baisouin as a potential lift recommendation. A missing warning cannot clear a draft. The desk needs source review even when no number is extracted.
+
+Run `python -B tools/closure_field.py` for per-operator and grouped counts. With the original passages use `--captures artifacts` to verify every original coordinate against both saved readers. The [controlled exercise](closure-transfer.md#development-and-stability) answers a different question about reused IDs in constructed drafts. Keep these field scores separate.

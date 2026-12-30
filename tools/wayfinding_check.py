@@ -18,7 +18,7 @@ VERSIONS = {"before": p.reader.predict_rotation, "now": p.reader.predict_locatio
 EMBEDDED = gate.DATA / "assistance-wayfinding-overlap.json"
 
 
-def screen(labels, ignored):
+def screen(labels, ignored, *, unique_issuers=True):
     cases = json.loads(labels.read_bytes())
     history, patterns = gate.History(), set()
     for path in sorted(gate.DATA.glob("*.json")):
@@ -31,7 +31,7 @@ def screen(labels, ignored):
     issuers = set()
     for row, check in zip(cases, gate.screen_batch(history, cases), strict=True):
         if (row["review"] != check["review"] or "repeated passage" in check["review"]
-                or row["pattern"] in patterns or gate.key(row["agency"]) in issuers
+                or row["pattern"] in patterns or (unique_issuers and gate.key(row["agency"]) in issuers)
                 or row["unnumbered"] != bool(row["landmark"])
                 or row["unnumbered"] != ("place" in row)
                 or set(row["affected"]) & set(row["expected"])):

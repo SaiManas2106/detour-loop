@@ -30,3 +30,5 @@ The [draft exercise](../tools/closure_edits.py) crosses four fictional German an
 On all 1,388 earlier archived texts, four outputs changed. Two gained the correct affected lift, two gained an entrance location and one of those gained a missing instruction highlight. No previous recommendation, restriction, condition or place disappeared. These four texts informed development. They cannot establish performance on another operator.
 
 Run `python -B tools/closure_edits.py` and `python -B -m unittest discover -s tests -p test_closure_evidence.py`. Add `--captures artifacts` to the first command for the private archive comparison. The [first location scores](wayfinding-results.md) and [second group](wayfinding-confirmation.md) remain frozen.
+
+[First outside readings](closure-results.md) cover three ferry outage passages from two operators, followed by separate guides, controls and related networks.
