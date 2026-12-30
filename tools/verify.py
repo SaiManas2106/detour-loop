@@ -120,6 +120,7 @@ def main():
         ("equipment role transfer checks", [*PYTHON, "tools/relation_study.py"]),
         ("first readings after model freeze", [*PYTHON, "tools/relation_field.py"]),
         ("document scope and corrections", [*PYTHON, "tools/document_study.py"]),
+        ("frozen candidate coverage", [*PYTHON, "tools/reader_coverage.py"]),
         ("municipal elevator cabins", [*PYTHON, "tools/transit_cabins.py"]),
         ("additional frozen operators", [*PYTHON, "tools/frozen_operators.py"]),
         ("copy error replay", [*PYTHON, "tools/number_edits.py"]),

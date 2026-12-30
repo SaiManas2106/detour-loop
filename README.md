@@ -29,7 +29,7 @@ At Boston’s Maverick station, elevator 965’s outage notice sent passengers t
 | Does it transfer across languages? | **268 passages in 13 languages** across 16 rounds. Three-field agreement rose from 128 to 226 on replay. | [Compare individual readings](https://saimanas2106.github.io/detour-loop/demo/#languages) |
 | Can it keep checking when little changes? | **119.86 → 4.76 seconds** median engine time on one laptop. Reusing readings gave identical results at all 8,664 hourly checks. | [Inspect six timing pairs](https://saimanas2106.github.io/detour-loop/demo/#performance) |
 
-[124/124 passenger links](docs/lamp-wording.md) in 151 Boston notices. [95%+ precision at 65/65 line widths](docs/reflow.md) on 196 familiar notices. AI-assisted labels. [New operators](docs/frozen-operators.md) · [Workload](docs/impact.md). Staff time savings remain unmeasured.
+[124/124 passenger links](docs/lamp-wording.md) in 151 Boston notices. [95%+ precision at 65/65 line widths](docs/reflow.md) on 196 familiar notices. AI-assisted labels. [New operators](docs/frozen-operators.md) · [Salvador misses](docs/cabin-trial.md) · [Workload](docs/impact.md) · [Timing study](docs/timed-review.md). Staff time savings remain unmeasured.
 
 ## Where it runs
 

@@ -7,7 +7,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tools import field_panel as panel, frozen_operators as operators, panel as pilot
+from tools import field_panel as panel, frozen_operators as operators, panel as pilot, transit_cabins as cabins
 
 field, lamp = operators.field, operators.lamp
 
@@ -26,6 +26,7 @@ def catalog():
     items = {}
     for batch, labels, name in (("transfer", field.LABELS, field.FILENAME),
                                 ("operators", operators.LABELS, operators.FILENAME),
+                                ("cabins", cabins.LABELS, cabins.FILENAME),
                                 ("Boston", lamp.LABELS, "lamp-wording.json")):
         for row in json.loads(labels.read_bytes()):
             h = row.get("sha256") or row["digest"]
@@ -44,8 +45,10 @@ def form():
 def outputs():
     """Load predictions only after the two forms and independence check pass."""
     readings = {}
-    for group, labels, result in (("first", field.LABELS, field.RESULTS),
-                                  ("second", operators.LABELS, operators.RESULTS)):
+    # Compare the same two releases across packets. The first 16 are a familiar retest.
+    for group, labels, result in (("retest", field.LABELS, cabins.LABELS.with_name("document-retest.json")),
+                                  ("second", operators.LABELS, operators.RESULTS),
+                                  ("municipal", cabins.LABELS, cabins.RESULTS)):
         packet = json.loads(result.read_bytes())
         for row in json.loads(labels.read_bytes()):
             item = packet[row["id"]]

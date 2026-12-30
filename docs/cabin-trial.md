@@ -15,6 +15,8 @@ Count unique passenger (notice, ID) links with [the existing rule](relations.md#
 
 ## First reading
 
+[Where the reader missed identifiers across 181 passages](reader-coverage.md) · [Private Portuguese review](operator-panel.md)
+
 [Reference lock](https://github.com/SaiManas2106/detour-loop/commit/404ac8d) · [Predictions](../data/relations/cabin-readings.json) · [Reproduction](../tools/transit_cabins.py)
 
 Both versions returned empty sets for both roles on both notices. The 2018 passenger set is correctly empty. Missing the 2022 instruction means passenger recall is **0/2**. Affected cabin recall is **0/4** across the two events. Neither role has a predicted link, so both precisions are undefined. Zero earlier successes were lost because there were none to preserve. The 95% target remains unverified. Keeping the first notice per template changes nothing.

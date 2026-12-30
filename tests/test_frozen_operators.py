@@ -36,8 +36,25 @@ class ReviewTests(unittest.TestCase):
             key: dict(passenger="none", closed="?", condition="no", decision="clarify")
         }) for slot, token in [("A", "1"), ("B", "2")]]
 
+    def test_municipal_votes_stay_separate_and_retest_uses_frozen_reader(self):
+        items = reviews.catalog()
+        self.assertEqual(len({r['lang'] for r in items.values()}), 12)
+        cases = {r["key"]: key for key, r in items.items()}
+        a, b = self.sheets()
+        for sheet in (a, b):
+            sheet["answers"][cases["lacerda22"]] = dict(passenger="3,4", closed="1,2",
+                                                         condition="?", decision="clarify")
+        result = reviews.tally([a, b], independent=True, score=True)
+        self.assertEqual(result["coverage"]["pt"]["paired"], 1)
+        self.assertEqual(result["coverage"]["pt"]["absent"], 1)
+        self.assertEqual(result["agreements"]["municipal / other direct"]["passenger"]["current_missed"], 2)
+        self.assertEqual(result["agreements"]["second / new operators"]["passenger"]["current_missed"], 0)
+        label, readings = reviews.outputs()[cases["mckim-first"]]
+        self.assertTrue(label.startswith("retest / "))
+        self.assertEqual(readings["current"]["passenger"], ["2"])
+
     def test_blind_catalog_and_different_sessions(self):
-        self.assertEqual(len(reviews.catalog()), 179)
+        self.assertEqual(len(reviews.catalog()), 181)
         self.assertEqual(reviews.check_pilot(), (6, 6))
         for key in ('"expected"', '"affected"', '"readings"', '"finding"', '"agency"'):
             self.assertNotIn(key, reviews.form())
