@@ -19,3 +19,13 @@ Run `python -B tools/location_review.py` from the repository root. Open `artifac
 The reference answers were authored with the scenarios. Independent readers may reasonably disagree. Review ambiguous cases separately and preserve the original rubric. The exercise tests attention to location wording. It cannot validate a route or prove the lift is operational.
 
 Run `node tools/check_location_review.cjs` with local Chrome and Playwright to check both orders without sending anything. The [Python tests](../tests/test_location_review.py) cover all 8,192 combinations of order and choices. Automated runs provide zero human decisions.
+
+## Compare decisions privately
+
+Use `python -B tools/location_review.py --panel` in a private terminal. Enter one eligible first attempt per person and finish with an empty line. Use a separate run for each audience. Two people can make identical choices. Check participation separately instead of deduplicating by answer code. The program stores no results. Keep the terminal and its output private.
+
+- Read **people** as the sample size. **Better**, **tied** and **worse** compare each person's correct decisions with highlights to their plain decisions. Divide the summed exact change by people for the mean difference out of three. A positive missed change means more problems went unnoticed with highlights.
+- Check **both orders** and **balanced** before interpreting a difference. Pair-level counts appear only when both orders are present. Compare correct counts with their denominators. A difficult item seen mostly on one side can distort the totals.
+- Treat a missing order, an increase in misses, conflicting item results or a small sample as reasons to collect more evidence before making a benefit claim. An invalid completion stops the calculation without a partial score.
+
+This is a private analysis tool. It adds no respondents to the existing lift-number pilot.

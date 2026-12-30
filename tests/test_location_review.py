@@ -49,3 +49,40 @@ class LocationExercise(unittest.TestCase):
         first, second = [review.score(f"LP1-{arm}-{sample}-{review.digit(arm, sample)}") for arm in "AB"]
         self.assertEqual(1, first["highlight"]["unsure"])
         self.assertEqual(first["highlight"], second["plain"])
+
+    def test_one_order_cannot_compare_individual_items(self):
+        for arm in "AB":
+            choices = "U" * 6
+            sample = f"LP1-{arm}-{choices}-{review.digit(arm, choices)}"
+            group = review.panel(iter([sample]))
+            self.assertFalse(group["both_orders"] or group["balanced"])
+            self.assertIsNone(group["pairs"])
+            self.assertEqual(1, group["paired"]["tied"])
+            self.assertEqual(3, group["decisions"]["plain"]["unsure"])
+            self.assertNotIn(sample, str(group))
+
+    def test_panel_respects_pairing_and_item_assignment(self):
+        key = "".join(row[-1] for row in review.PAIRS)
+        # One missed change in the first position, reversed by order.
+        choices = "S" + key[1:]
+        samples = [f"LP1-{arm}-{choices}-{review.digit(arm, choices)}" for arm in "AB"]
+        group = review.panel(samples)
+        self.assertTrue(group["both_orders"] and group["balanced"])
+        self.assertEqual(2, group["people"])
+        self.assertEqual(dict(better=1, tied=0, worse=1, sum_exact_change=0, sum_missed_change=0),
+                         group["paired"])
+        for display in ("plain", "highlight"):
+            self.assertEqual([0, 1, 1, 1, 1, 1], [row[display]["exact"] for row in group["pairs"]])
+            self.assertEqual(1, group["decisions"][display]["missed_problem"])
+        # Codes contain decisions only. Different people can give identical answers.
+        group = review.panel(samples + [samples[0]])
+        self.assertTrue(group["both_orders"])
+        self.assertFalse(group["balanced"])
+        self.assertEqual(1, group["paired"]["sum_missed_change"])
+        self.assertEqual(-1, group["paired"]["sum_exact_change"])
+        self.assertNotIn("LP1", str(group))
+
+    def test_panel_rejects_empty_or_incomplete_series(self):
+        for invalid in ([], ["LP1"], ["LP1-A-SSSSSS-" + str(review.digit("A", "SSSSSS")), "mistyped"]):
+            with self.assertRaises(ValueError):
+                review.panel(invalid)
