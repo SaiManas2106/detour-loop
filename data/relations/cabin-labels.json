@@ -1,0 +1,53 @@
+[
+  {
+    "id": "lacerda22",
+    "post": 1029,
+    "date": "2022-08-12",
+    "agency": "Secretaria Municipal de Mobilidade de Salvador",
+    "lang": "pt",
+    "url": "https://mobilidade.salvador.ba.gov.br/elevador-lacerda-passara-por-manutencao-a-partir-de-segunda-feira-15/",
+    "expected": [
+      "3",
+      "4"
+    ],
+    "affected": [
+      "1",
+      "2"
+    ],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "municipal-operator-outage",
+    "finding": "Maintenance closes inner tower cabins 1 and 2. Riders are directed to outer tower cabins 3 and 4.",
+    "sha256": "d1ad413b3e5a12945e669a7fa369d9b8a60e140de53f1c2a491e6908658f21e4",
+    "normalized": "a232fd76c657c28d6f8e2c76d7274aeba8bee401d921783ea611cc66f2a4be87",
+    "pattern": "76ec810d4dee341bc2fe9327e7b5753b2e29660a7c02c400ca3cbc54595be630",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  },
+  {
+    "id": "lacerda18",
+    "post": 885,
+    "date": "2018-06-11",
+    "agency": "Secretaria Municipal de Mobilidade de Salvador",
+    "lang": "pt",
+    "url": "https://mobilidade.salvador.ba.gov.br/apos-manutencao-elevador-lacerda-estara-funcionando-totalmente-no-periodo-junino/",
+    "expected": [],
+    "affected": [
+      "1",
+      "2"
+    ],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "municipal-operator-outage",
+    "finding": "Maintenance on cabins 1 and 2. Two other cabins remain in use without IDs. The suggested inclined railway is a different service.",
+    "sha256": "d4c4fb457c1a0e7e5de7ed24f6eae1c88ebc6e73e67b42137f6bb1187a426e51",
+    "normalized": "3668de209b09fc6015629769b473e2ce1fb5e6d0d18d0c0b13938f19d6e6a9a8",
+    "pattern": "34c78ee810648df99916bda01946350849415f6639925e7411f42d9b14e026a5",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ]
+  }
+]
