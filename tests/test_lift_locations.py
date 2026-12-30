@@ -95,6 +95,20 @@ class LocationEvidence(unittest.TestCase):
         matches = wayfinding_check.overlap(examples, ["Caution! Take lift ２７. To exit.", "北側的電梯"])
         self.assertEqual({"small", "bigger", "copied"}, set(matches))
 
+    def test_matched_ids_and_a_landmark_keep_prior_decision_without_approval(self):
+        source = "Elevator 83 unavailable. Use elevator 47. Then use the lift near the stairs."
+        for draft in (source, source.replace("Elevator", "Lift").replace("unavailable", "out of service")):
+            result = inspect(source, draft)["prose"]
+            self.assertEqual(["47"], result["source"])
+            self.assertEqual("same", result["status"])
+            self.assertEqual(["stairs"], result["places"]["source"])
+            self.assertTrue(result["hold"])
+        for draft in (source.replace("stairs", "information desk"), source.replace(" near the stairs", ""),
+                      source.replace("Then", "Before boarding,")):
+            self.assertNotEqual("same", inspect(source, draft)["prose"]["status"])
+        unnamed = "Use the lift by the information desk."
+        self.assertEqual("manual", inspect(unnamed, unnamed)["prose"]["status"])
+
     def test_location_does_not_invent_a_number_or_erase_a_prior_warning(self):
         for t in ("Lift 64 is unavailable. Use the other lift next to the library.",
                   "Use elevator 42. Do not use lift 45. Use the lift beside the ticket office.",

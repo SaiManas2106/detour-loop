@@ -477,7 +477,13 @@ def compare_draft(text,draft,source,target):
         omitted = sorted((set(places(source, True)) & set(right)) - set(places(target, True)))
         outcome["places"] = dict(source=left, draft=right, omitted=omitted)
         outcome["hold"] = True
-        if outcome["status"] not in ("hold", "changed"):
+        # A newly recognized landmark must not downgrade an exact, matched ID
+        # comparison on an unchanged passage. Equal place sets alone cannot
+        # establish this, because two assignments may have traded places.
+        unchanged = (outcome["status"] == "same" and outcome["source"]
+                     and left == right and not omitted
+                     and instruction_review.words(text) == instruction_review.words(draft))
+        if not unchanged and outcome["status"] not in ("hold", "changed"):
             outcome["status"] = "changed" if left and right and left != right else "manual"
     approaches = approach_reader.compare(source, target)
     if approaches:
