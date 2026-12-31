@@ -36,6 +36,12 @@ async function keys(p){
   await press('Tab');
   await press('Enter');
   assert.match(await status.textContent(),/points back to lift 965/);
+  for(const action of ['Skipped search','Reused ranking']){
+    await press('Tab');
+    await press('Enter');
+    assert.ok((await status.textContent()).includes(action));
+    assert.ok(await focused('#walkCard button[aria-pressed=true]'));
+  }
   await advance();
   assert.match(await image.getAttribute('aria-label'),/status of lift 2 is unconfirmed/);
   await tabTo('[data-pick="1"]');
@@ -94,6 +100,22 @@ async function keys(p){
   await press('Space');
   assert.match(await p.locator('#outQueue').innerText(),/3 extra/);
   await press('Space');
+  await tabTo('#outHeading');
+  await press('Enter');
+  await tabTo('#headingHold');
+  await press('Space');
+  assert.ok(await focused('#headingVerdict'));
+  await tabTo('[data-fields="body"]');
+  await press('Enter');
+  assert.ok(await focused('[data-fields="body"][aria-pressed=true]'));
+  assert.match(await p.locator('#headingRead').innerText(),/General hold/);
+  await tabTo('#headingReset');
+  await press('Space');
+  assert.ok(await focused('#headingKeep'));
+  await press('Enter');
+  assert.ok(await focused('#headingVerdict'));
+  await tabTo('#headingBack');
+  await press('Enter');
   await tabTo('#outDesk');
   await press('Enter');
   await p.locator('#impactTitle:focus').waitFor();
@@ -107,6 +129,30 @@ async function outcomes(p,fit,width){
   assert.match(await queue.innerText(),/12 of 12 relevant lines found/);
   assert.match(await queue.innerText(),/45% fewer lines/);
   assert.equal(await at('#outStation option').count(),6);
+  await at('#outHeading').click();
+  assert.match(p.url(),/#heading$/);
+  for(const [id,wording] of [['Keep','Reconsider'],['Hold','Keep the hold']]){
+    assert.doesNotMatch(await at('#walkOutcomes').innerText(),/maintenance|is closed|specific warnings/);
+    await fit();
+    await at('#heading'+id).click();
+    assert.equal(await at('#headingVerdict:focus').count(),1);
+    assert.ok((await at('#headingVerdict').innerText()).includes(wording));
+    assert.match(await at('#headingStudy').innerText(),/110 Boston[\s\S]+51 passenger links[\s\S]+96 specific warnings/);
+    for(const [key,action,warnings,links] of [['original','Same lift',100,51],['body','General hold',4,51],
+        ['heading','No recommendation',97,0],['original','Same lift',100,51]]){
+      await at('[data-fields="'+key+'"]').click();
+      const read=await at('#headingRead').innerText();
+      assert.equal(await at('[data-fields][aria-pressed="true"]').count(),1);
+      assert.equal(read.includes('maintenance'),key!=='body');
+      assert.equal(read.includes('shuttle'),key!=='heading');
+      assert.ok(read.includes(action)&&read.includes(warnings+' of 121')&&read.includes(links+' of 51'));
+      await fit();
+    }
+    await at('#headingReset').click();
+    assert.equal(await at('#headingKeep:focus').count(),1);
+  }
+  await at('#headingBack').click();
+  assert.match(p.url(),/#impact$/);
   await at('#outCopies').click();
   assert.match(p.url(),/#copy$/);
   assert.equal(await at('#outTitle:focus').count(),1);
@@ -338,12 +384,28 @@ async function tour(p,width){
   assert.match(await at('#walkCard').innerText(),/Verify the fallback/);
   await at('#walkCard summary').first().click();
   assert.doesNotMatch(await at('#walkCard').innerText(),/695484/);
-  assert.doesNotMatch(await at('#walkCard').textContent(),/shuttle|10:15|08:00/);
+  assert.deepEqual(await at('#walkCard [data-pick]').allTextContents(),['05:02','05:05','08:00','10:15']);
+  assert.doesNotMatch(await at('#walkCard').textContent(),/shuttle|695484|Wood Island|Reused ranking/);
+  assert.match(await at('#walkCard .walkFlag').innerText(),/05:02/);
+  assert.match(await at('#walkCard .walkBoardTop').innerText(),/Searched Pinecone/);
   await click('[data-pick="1"]');
   for(const el of await at('#walkCard summary').all())await el.click();
   const boston=await at('#walkCard').innerText();
-  assert.match(boston,/08:00[\s\S]+10:15[\s\S]+shuttle/);
+  assert.doesNotMatch(boston,/shuttle|Wood Island/);
   for(const copy of ['695483','695484','Lewis Courtyard','Take elevator 965'])assert.ok(boston.includes(copy),copy);
+  for(const [index,activity,label] of [[2,'Skipped search','Wait for fresh evidence'],[3,'Reused ranking','Review the revised wording']]){
+    await click('[data-pick="'+index+'"]');
+    assert.equal(await at('#walkCard .walkArrow svg').count(),0);
+    assert.equal(await at('#walkCard .walkUnknown').count(),index===2?2:0);
+    for(const el of await at('#walkCard summary').all())await el.click();
+    const later=await at('#walkCard').innerText();
+    for(const word of [activity,label,'Recheck · number','Recheck · place','695483','695484'])assert.ok(later.includes(word),word);
+    assert.equal(later.includes('Wood Island'),index===3);
+    assert.equal(later.includes('07:02'),index===2);
+    await fit();
+  }
+  await click('[data-pick="1"]');
+  assert.doesNotMatch(await at('#walkCard').textContent(),/shuttle|Wood Island/);
   await fit();
   await click('#walkNext');
   assert.equal(await p.evaluate(()=>document.activeElement.id),'walkTitle');
@@ -465,7 +527,7 @@ async function tour(p,width){
       }
       await tour(p,width);
       if(!published&&width===1366){
-        for(const [hash,ready] of [['languages','#outLanguage'],['performance','#outSpeed'],['impact','#outQueue'],['copy','#copyExample'],['decision','#decisionTitle'],['location','#placeExample'],['closure','[data-closure="0"]']]){
+        for(const [hash,ready] of [['languages','#outLanguage'],['performance','#outSpeed'],['impact','#outQueue'],['copy','#copyExample'],['heading','#headingKeep'],['decision','#decisionTitle'],['location','#placeExample'],['closure','[data-closure="0"]']]){
           await p.goto(url+'#'+hash);
           await p.reload();
           await p.locator(ready).waitFor();
@@ -477,7 +539,7 @@ async function tour(p,width){
     }
     assert.deepEqual(errors,[]);
     assert.deepEqual(network,published?[address,address]:[]);
-    console.log('Boston, Busan, editing, search, 85 editorial decisions, multilingual results, timings and full desk passed.',
+    console.log('Four Boston checks, 858 heading decisions, Busan, editing, search, 85 editorial decisions, multilingual results, timings and full desk passed.',
       published?'Public bytes matched. Only the initial page loaded online.':'No HTTP requests.');
   }finally{await browser.close()}
 })().catch(err=>{console.error(err);process.exitCode=1});

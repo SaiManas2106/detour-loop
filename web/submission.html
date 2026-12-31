@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Detour Loop · Private entry draft</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f5;color:#132e41;font:16px/1.48 system-ui,sans-serif}
+main{width:min(1100px,93%);margin:32px auto}
+header,aside,article{border-radius:16px}
+header{background:#102b40;color:white;padding:25px 30px}
+header strong,h2{font-size:13px;font-weight:720;letter-spacing:.065em;text-transform:uppercase}
+header strong{color:#98e6d8}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.13;letter-spacing:-.03em;margin:8px 0}
+h2{margin:0;color:#11665f}
+p{margin:5px 0 0}
+.wrap{display:grid;grid-template-columns:1.8fr 1fr;gap:22px;align-items:start;margin-top:22px}
+aside,article{background:white;border:1px solid #d3dddf;min-width:0}
+article{overflow:hidden}
+section{padding:18px 22px;display:grid;grid-template-columns:1fr auto;column-gap:18px;align-items:center}
+section+section{border-top:1px solid #dae2e4}
+section:last-child{background:#fffaef}
+section p{grid-column:1;overflow-wrap:anywhere;white-space:pre-wrap}
+button{color:#074a83;background:#f0f7ff;border:1px solid #aac5dc;border-radius:8px;font:650 15px system-ui;cursor:pointer;min-height:44px;min-width:78px;grid-area:1/2/3/3}
+button:hover{background:#deedff}
+aside{padding:22px 24px}
+aside p,li{font-size:15px}
+ol{padding-left:22px;margin:12px 0}
+li{margin:10px 0}
+a{color:#075a9c;font-weight:600;text-underline-offset:3px}
+hr{border:none;border-top:1px solid #dae2e4;margin:20px 0}
+:focus-visible{outline:3px solid #bb480c;outline-offset:3px}
+#status{position:fixed;bottom:15px;left:50%;transform:translateX(-50%);border-radius:10px;max-width:90%;width:max-content;background:#102b40;color:white}
+#status:not(:empty){padding:12px 18px}
+@media(max-width:800px){.wrap{grid-template-columns:1fr;gap:14px}main{margin:12px auto}header,section,aside{padding:17px}section{column-gap:9px}button{min-width:62px}body{font-size:15px}}
+@media(max-width:480px){section p{grid-column:1/3}button{grid-row:1}}
+@media print{button,#status{display:none}.wrap{display:block}section,aside{break-inside:avoid}header{color:#122c3e}}
+</style>
+<main>
+<header>
+<strong>Private draft · Hack-mas 2026</strong>
+<h1>Detour Loop</h1>
+<p>Review the public demo. The tagged post and entry still need approval.</p>
+</header>
+<div class="wrap">
+<article aria-label="Copyable draft fields">@FIELDS@</article>
+<aside aria-label="Final review">
+<h2>Submission order</h2>
+<ol>
+<li>Review the <a href="@DEMO@">public demo</a> and draft post. Confirm the platform and actual @flydotio tag before sharing.</li>
+<li>After approval, publish once. Verify the post while signed out. Save that public URL for the required post field.</li>
+<li>With separate approval, complete the <a href="@FORM@">official form</a>. Add your name and email there. Include the Fly email only if different. Check the three URLs before submitting.</li>
+</ol>
+<p><b>Deadline</b> · January 1 at 11:59 pm Pacific, January 2 at 08:59 in Sweden. <a href="@RULES@">Fly rules</a></p>
+<hr>
+<h2>One-minute rehearsal</h2>
+<p><a href="@DEMO@#boston">Boston</a> · See the loop, the expired estimate and the revised advice.</p>
+<p><a href="@DEMO@#evidence">Evidence</a> · Add the Pinecone ranks. Two holds remain and a third line needs a look.</p>
+<p><a href="@DEMO@#impact">Impact</a> · The first reading list falls from 22 to 12 lines across five fictional drafts. A simple rule tied.</p>
+<p><a href="@DEMO@#heading">Hand over the decision</a> · Would you keep the line about lift 858? Reveal the missing heading.</p>
+<hr>
+<p><a href="Detour-Loop-showcase.html">Open the offline demo</a> · <a href="Submission-judge.md">Full notes</a></p>
+<p>Keep this page private. Copying a field sends nothing. No personal details are stored here.</p>
+</aside>
+</div>
+<p role="status" id="status"></p>
+</main>
+<script>
+const statusLine=document.getElementById('status');
+let timer;
+for(const button of document.querySelectorAll('button')){
+  button.addEventListener('click',async()=>{
+    const field=document.getElementById(button.dataset.id);
+    try{
+      await navigator.clipboard.writeText(field.textContent);
+      statusLine.textContent=field.previousElementSibling.textContent+' copied.';
+    }catch{
+      const range=document.createRange(),selection=window.getSelection();
+      range.selectNodeContents(field);
+      selection.removeAllRanges();
+      selection.addRange(range);
+      statusLine.textContent='Text selected. Use your device’s Copy command.';
+    }
+    clearTimeout(timer);
+    timer=setTimeout(()=>{statusLine.textContent=''},4000);
+  });
+}
+</script>
+</html>

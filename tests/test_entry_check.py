@@ -17,7 +17,13 @@ class ReleaseTests(TestCase):
         counts = gate.evidence(html, trace, panel)
         self.assertEqual((counts["pairs"], counts["rest"], counts["pair_clicks"], counts["rest_clicks"]),
                          (512, 550, 171, 38))
-        self.assertEqual((counts["panel"], counts["eligible"], counts["operators"]), (205, 12, 6))
+        self.assertEqual((counts["panel"], counts["expanded"], counts["eligible"], counts["operators"]), (205, 212, 13, 7))
+        boston = gate.block(html, "recording")["observations"]["maverick"]
+        for field, bad in (("connector", "cached"), ("at", 0), ("version", "stale"), ("held", [])):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                gate.check_timeline(boston, [{**trace[0], field: bad}, *trace[1:]])
+        with self.assertRaises(ValueError):
+            gate.check_timeline(boston, trace[1:])
         self.assertEqual(gate.guide(counts), gate.GUIDE.read_text(encoding="utf-8"))
         review = (gate.ROOT / "docs/competition-review.md").read_text(encoding="utf-8")
         gate.check_review(counts, review)
@@ -36,6 +42,48 @@ class ReleaseTests(TestCase):
             gate.evidence(html, trace[:-1], panel)
         with self.assertRaises(ValueError):
             gate.check_draft("Demo pending")
+
+    def test_draft_checks_the_copyable_fields_not_other_notes(self):
+        sample = f"""## Entry details
+- **Agent** · Detour Loop
+- **Connector** · Pinecone via Sprites
+- **Code** · [Source]({gate.REPO})
+- **Demo** · [Tour]({gate.SITE}demo/)
+- **Public announcement URL** · Pending separate approval
+
+## Description for the form
+{gate.DESCRIPTION}
+
+## Optional judge note
+Compare 05:02, 05:05, 08:00 and 10:15. Try 858. Inspect Pinecone.
+
+## Proposed announcement
+> Detour Loop @flydotio {gate.SITE}demo/
+
+## Notes
+{gate.REPO} {gate.SITE}demo/ @flydotio {gate.DESCRIPTION} {gate.FORM} {gate.RULES}
+11:59 Pacific, 08:59 in Sweden. Savings unmeasured.
+"""
+        fields = gate.check_draft(sample)
+        from tools import submission_packet
+        page = submission_packet.build(sample.replace("Try 858.", "Try 858. <b>check</b>"))
+        self.assertIn("&lt;b&gt;check&lt;/b&gt;", page)
+        self.assertEqual(page.count('data-id="field'), 7)
+        self.assertNotIn("<form", page)
+        self.assertIn("connect-src 'none'", page)
+        self.assertNotIn("@FIELDS@", page)
+        self.assertEqual(fields["Demo"], gate.SITE + "demo/")
+        self.assertEqual(fields["Announcement"], "Detour Loop @flydotio " + fields["Demo"])
+        for old, replacement in (("](https://github.com/", "](https://example.org/"),
+                                 ("[Tour](" + fields["Demo"], "[Tour](" + gate.SITE + "review/"),
+                                 ("@flydotio", "@elsewhere"), ("@flydotio", "@flydotio" + " " * 280),
+                                 ("@flydotio " + fields["Demo"], "@flydotio " + gate.SITE),
+                                 ("Pinecone via Sprites", "Other"), ("10:15", "10:51"),
+                                 ("Pending separate approval", "Posted elsewhere"),
+                                 ("## Proposed announcement", "## Entry details"),
+                                 (gate.DESCRIPTION, gate.DESCRIPTION + " Claim.")):
+            with self.subTest(field=old[:40]), self.assertRaises(ValueError):
+                gate.check_draft(sample.replace(old, replacement, 1))
 
     def test_known_reading_gap_with_different_digit_lengths(self):
         # Post-hoc diagnostic for the frozen release. Never count as field accuracy.

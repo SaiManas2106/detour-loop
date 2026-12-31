@@ -1,6 +1,18 @@
 # Can we claim 95% precision at unfamiliar operators?
 
-**Still unproven.** Six unfamiliar operators supplied 12 eligible outage passages. None named a replacement lift and neither reader proposed one. Both precision and recall are undefined on that sample. Omitting each operator in turn, or retaining only the first passage per operator and template (nine passages), gives the same conclusion.
+**Still unproven.** Of 212 passages, 13 qualified across seven unfamiliar transit operators. None named a replacement lift and neither reader proposed one. Precision has zero predictions to divide by and recall has zero reference links. Omitting each operator in turn, or retaining only the first passage per operator and template (ten passages), gives the same conclusion.
+
+## Can an equipment count trigger a false instruction?
+
+The [Aichi Loop Railway schedule](https://www.aikanrailway.co.jp/pdf/station/elevator.pdf) captured on December 31 names four stations and gives approximate January inspection times. The numbers 2, 1, 2 and 2 describe how many lifts each row covers. Neither reader treated them as asset IDs. We [fixed the labels and extraction rules before scoring](https://github.com/SaiManas2106/detour-loop/commit/95c832c).
+
+| Same page, different extraction | Characters | Extra passenger IDs | Extra closure IDs | Review highlights |
+|---|---:|---:|---:|---:|
+| Visible text in reading order | 280 | 0 | 0 | 0 |
+| All glyphs including invisible punctuation | 326 | 0 | 0 | 0 |
+| Native PDF content order | 349 | 0 | 0 | 0 |
+
+Both versions gave these [first readings](../data/relations/aichi-readings.json). Only the first row counts. The notice describes an interruption. Empty ID lists say nothing about whether a particular lift is available. The [selection notes](aichi-plan.md) explain the two incomplete Saitama posters and the separate BART plan. Run `python -B tools/aichi_review.py` to check the recorded results. The optional `--captures artifacts --verify-pdf` requires the original private captures, GTFS bindings and the two PDF libraries. This month's digest prevents a replacement file at the same address from silently changing the test.
 
 ## What did the third search find?
 
@@ -86,6 +98,6 @@ With the original private source archive, add `--captures artifacts` to repeat i
 
 The [scoring program](../tools/numbered_validation.py) counts exact passage and ID pairs. It requires positive denominators, at least 95% precision, no recall decline and no previously correct link lost. A gain at one station cannot cancel a loss at another. The [tests](../tests/test_numbered_validation.py) include that failure and the threshold boundary.
 
-Run `python -B tools/rouen_review.py` for the four Rouen alerts and all operator omissions. Its optional `--captures artifacts` also requires the ten original downloads, the catalog, GTFS bindings, the rendered text and all prior sources. `python -B tools/shuttle_review.py` retains the earlier Charlotte comparison. The public check uses source digests and stored predictions.
+Run `python -B tools/rouen_review.py` for the earlier four Rouen alerts and operator omissions at that stage. Its optional `--captures artifacts` also requires the ten original downloads, the catalog, GTFS bindings, the rendered text and all prior sources. `python -B tools/shuttle_review.py` retains the earlier Charlotte comparison. The public check uses source digests and stored predictions. The full Aichi overlap check also screens the later feed controls and supplementary cases from [Sweden and Toronto](copy-results.md). Repeating it on private captures requires the archived feeds and GTFS bindings.
 
 For the next round, prioritize original passenger bulletins that explicitly pair a closed unit with a numbered alternative, from multiple unaffiliated operators. Screen these packets too before locking new labels. Report different events and recurring templates separately. The [sampling limits](relations.md#prospective-rule-for-the-next-field-test) apply even if a small sample passes.

@@ -11,19 +11,19 @@ from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tools import board_review, change_audit, change_demo, field_loss, rouen_review, shuttle_review, staged_review
+from tools import aichi_review, board_review, change_audit, change_demo, field_loss, rouen_review, shuttle_review, staged_review
 
 SITE = "https://saimanas2106.github.io/detour-loop/"
 REPO = "https://github.com/SaiManas2106/detour-loop"
 RULES = "https://fly.io/hackmas/"
 FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfyfa0GMCBakU0rt54H54aFKYaVroS7R0yL96fNtbItREuRxg/viewform"
-DESCRIPTION = ("Detour Loop is a personal agent for transit bulletin editors that spots when one broken "
-               "elevator’s detour sends passengers to another broken elevator. It runs on a Fly Sprite and "
-               "uses the Pinecone Sprites connector to find draft lines for an editor to check before publication.")
+DESCRIPTION = ("Detour Loop helps transit bulletin editors catch detours that send riders from one broken elevator "
+               "to another. This personal agent runs on a Fly Sprite and uses the Pinecone Sprites connector "
+               "to find draft lines to recheck when an alert changes.")
 DEPLOYED = {
     "changes/": "3070fa85c683f8b3d24430fc05972eed1245a568192541be937de27ef9312461",
     "": "36dff5e826f8092acc285fd28bfc3e1466dd7f011c19228867b887541c02cc71",
-    "demo/": "c1b6086261a48834847c78e966e329bb07ef1b9c992ddae3c12e145bd1b5bdb6",
+    "demo/": "d4647498621d34644e106e6ef36b64bc31bae1b9f2308ea955f30ba778622ea7",
     "window/": "7b4c78ead324f848eb1e5fd08dfe7470020316b775981576a4f64b9c92b0537c",
     "review/": "92e5362feec9f41eda8453ed20b092df2320cd8b128f96bd1a4050438ea2e12d",
 }
@@ -39,6 +39,17 @@ def block(html, key):
     tag = '<script type="application/json" id="' + key + '">'
     require(html.count(tag) == 1, "Missing or duplicate " + key)
     return json.loads(html.split(tag)[1].split("</script>")[0])
+
+
+def check_timeline(boston, trace):
+    observed = [s for s in trace if s["station"] == "maverick"]
+    require(len(observed) == len(boston) == 4, "Expected four recorded Boston checks")
+    for snap, run in zip(boston, observed, strict=True):
+        require(all(snap[k] == run[k] for k in ("at", "status", "connector", "version")),
+                "Boston time, status, search or revision changed")
+        for field, action in (("held", "hold"), ("recheck", "review")):
+            ids = sorted(d["id"] for d in snap["drafts"] if d["action"] == action)
+            require(ids == sorted(run[field]), "Boston draft decisions changed")
 
 
 def evidence(html, trace, panel):
@@ -59,6 +70,9 @@ def evidence(html, trace, panel):
     require(costs["pairs"]["incomplete"] == costs["rest"]["incomplete"] == 0,
             "The simulated reader missed an available fact")
     boston = data["observations"]["maverick"]
+    check_timeline(boston, trace)
+    from tools import showcase
+    require(block(html, "headingAudit") == showcase.heading_example(), "Heading comparison changed")
     require([x["status"] for x in boston] == ["limited", "loop", "unknown", "updated"], "Boston order")
     require({(x["from"], x["to"]) for x in boston[1]["links"] if x["use"] == "exit"}
             == {("965", "966"), ("966", "965")}, "Boston loop")
@@ -80,7 +94,8 @@ def evidence(html, trace, panel):
     fields = block(html, "fieldAudit")["rows"]
     workload = study["workload"]
     require(len(workload["full_ms"]) == len(workload["cached_ms"]) == 6, "Timing pair count")
-    eligible = change_audit.nv.checks(rouen_review.extend(shuttle_review.extend(panel)))["all eligible"]
+    expanded = aichi_review.extend(rouen_review.extend(shuttle_review.extend(panel)))
+    eligible = change_audit.nv.checks(expanded)["all eligible"]
     decision = change_audit.nv.field.decision(change_audit.nv.totals(eligible)["passenger"])
     require(decision == "insufficient evidence" and not any(x.roles[0][0] for x in eligible),
             "Reassess unseen-operator language")
@@ -103,7 +118,7 @@ def evidence(html, trace, panel):
                 stations=study["busan"]["stations"], records=study["busan"]["rows"],
                 exercises=sum(len(r["third"]) for r in block(html, "decisionAudit").values()),
                 full_time=f"{median(workload['full_ms'])/1000:.2f}", cached_time=f"{median(workload['cached_ms'])/1000:.2f}",
-                hourly=f"{workload['counts']['observations']:,}", panel=len(panel), eligible=len(eligible),
+                hourly=f"{workload['counts']['observations']:,}", panel=len(panel), expanded=len(expanded), eligible=len(eligible),
                 operators=len({x.operator for x in eligible}), correct=change["current_correct"],
                 total=change["current_correct"] + change["current_missed"],
                 **board_review.facts(board_review.locked()), **board_review.shift_evidence(), **example["facts"])
@@ -116,11 +131,20 @@ def guide(f):
 
 [Open the guided review]({SITE}demo/) · [Code]({REPO}) · [Private run evidence](verification.md)
 
-1. **Boston** · Compare 05:02 with 05:05. Hold the two directions that point from 965 to 966 and back. Advance to 08:00. An expired estimate does not confirm that service resumed.
-2. **Busan** · Select **Both lifts**. These are real contingency plans tested with simulated failures. The source contains {f['busan']} reciprocal pairs across {f['stations']} station names in {f['records']} records.
-3. **Try an edit** · Rewrite a direction as a warning. The loop disappears, but one direction still needs review.
-4. **Evidence** · Add the recorded Pinecone ranks. A search result can suggest another line to inspect. The notices determine whether the instructions conflict.
-5. **Impact** · Across {f['drafts']} fictional drafts, the first reading list went from {f['full']} lines to {f['first']}. It retained all {f['first']} originally labeled lines. A simple rule tied. Stricter labels leave {f['clear']} clear lines and {f['extra']} extra lines.
+## One decision in four checks
+
+| Select in Boston | What the editor sees | What the Sprite did |
+|---|---|---|
+| **05:02** | One notice sends riders from elevator 965 to 966. Verify that fallback. | Searched Pinecone. |
+| **05:05** | The second sends them back. Expand **Which draft lines are on hold?** One names a lift, the other an entrance. | Searched again and held two lines. |
+| **08:00** | Both estimated end times have passed. There is no confirmation of service. | Skipped the search and kept both lines under review. |
+| **10:15** | Both revised notices mention a shuttle at Wood Island. Verify that option before rewriting either line. | Reused the ranking and kept the two decisions with the editor. |
+
+Open [Evidence]({SITE}demo/#evidence) and choose **Add Pinecone ranks**. A local rule using the recorded ranking surfaces the courtyard reference. The two holds still come from the notices. In [Impact]({SITE}demo/#impact), the first reading list fell from {f['full']} to {f['first']} lines across {f['drafts']} fictional drafts. It retained every originally labeled line. A simple rule tied. Stricter labels leave {f['clear']} clear lines and {f['extra']} extra lines.
+
+**Let the judge make the next decision.** [Would you reuse lift 858?]({SITE}demo/#heading) Choose an action, reveal the original heading, then select **Body only**. Watch what disappears while the number stays the same. This local experiment uses paraphrases of one historical alert and an example draft.
+
+**Optional stress tests.** In [Busan]({SITE}demo/#busan), select **Both lifts**. The failures are simulated against real plans with {f['busan']} reciprocal pairs across {f['stations']} station names in {f['records']} records. In [Try an edit]({SITE}demo/#edit), rewrite a direction as a warning. One direction still needs review.
 
 ## What was measured?
 
@@ -134,7 +158,7 @@ def guide(f):
 | Which previous directions disappeared? | [Revision check](revision-check.md) · {f['identified']} of {f['removed']} removed recommendations identified across comparable pairs. {f['resets']} identity changes reviewed separately. | [Try the separate exercise]({SITE}changes/). Historical IDs prompt review and never establish current status. |
 | Did the lift change or did its row move? | [Buenos Aires](board-review.md) · {f['board_moved']} of {f['board_size']} lifts moved rows. Comparing by position suggested {f['board_rows']} status changes. Matching printed IDs within stations found {f['board_changed']}. | Two historical reports. The local comparison keeps {f['board_stopped']} continuing stops visible. No reopening is inferred. |
 | Is an empty change list a clear desk? | [Next shift](shift-review.md) · In the next pair, {f['shift_rows']} apparent changes by row became {f['shift_changed']} by ID. Editors still had {f['shift_flagged']} flagged references in {f['shift_notes']} station notes and {f['shift_routes']} further route checks. | A third download from the same operator. These are counts for example drafts. Every reference stays under review. |
-| Can it transfer? | [Transfer check](numbered-validation.md) · Original {f['panel']} passages in {f['panel_languages']} languages plus two Charlotte and four Rouen alerts. Across all three groups, {f['eligible']} eligible passages at {f['operators']} unfamiliar operators. None named a replacement lift. | 95% precision at unchanged recall on unseen agencies is unproven. The reader also missed all three printed closure codes in Rouen. |
+| Can it transfer? | [Transfer check](numbered-validation.md) · Original {f['panel']} passages in {f['panel_languages']} languages plus two Charlotte alerts, four Rouen alerts and one Aichi schedule. Of {f['expanded']} passages, {f['eligible']} qualified at {f['operators']} unfamiliar operators. None named a replacement lift. | 95% precision at unchanged recall on unseen agencies is unproven. The reader also missed all three printed closure codes in Rouen. |
 
 The [Boston revision sample](revision-check-plan.md) contains {f['versions']} versions of {f['alerts']} alerts. Both releases found {f['correct']} of {f['total']} passenger links. All positive descriptions overlapped prior material. Keep this sample separate from the language replay and the operator panel.
 
@@ -159,7 +183,7 @@ def verify_copy(f, readme, operator_doc, volunteer):
                f"{f['shift_flagged']} flagged references in {f['shift_notes']} station notes",
                f"{f['shift_routes']} further route checks", "docs/shift-review.md",
                "Unseen operators unverified", "Pinecone Sprites connector", "simulated failures",
-               SITE + "demo/", SITE + "changes/", "docs/entry-evidence.md"]
+               SITE + "demo/", SITE + "demo/#heading", "08:00", "10:15", SITE + "changes/", "docs/entry-evidence.md"]
     for phrase in phrases:
         require(phrase in readme, "Reconcile README with evidence for " + phrase)
     require(f"{f['panel']} records cover {f['panel_languages']} languages" in operator_doc and
@@ -176,11 +200,45 @@ def check_review(f, review):
 
 
 def check_draft(text):
-    for phrase in (DESCRIPTION, REPO, SITE + "demo/", FORM, RULES, "@flydotio", "Pinecone", "11:59",
-                   "08:59", "approval", "unmeasured"):
+    """Validate the actual fields to be copied, independent of rehearsal notes."""
+    for phrase in (FORM, RULES, "11:59", "08:59", "approval", "unmeasured"):
         require(phrase in text, "Check the private entry draft for " + phrase)
     require(not re.search(r"(?:demo.{0,6}(?:pending|not live)|entry submitted|95% precision proven)", text, re.I),
             "Check entry status and wording")
+    sections = re.split(r"^## (.+)$", text, flags=re.M)
+    keys = sections[1::2]
+    require(len(set(keys)) == len(keys), "Duplicate section in private entry draft")
+    parts = dict(zip(keys, map(str.strip, sections[2::2]), strict=True))
+    details = parts.get("Entry details", "")
+
+    def field(name):
+        hits = re.findall(r"^- \*\*" + re.escape(name) + r"\*\* · (.+)$", details, re.M)
+        require(len(hits) == 1, "Missing or duplicate " + name)
+        return hits[0]
+
+    def url(name, expected):
+        link = re.fullmatch(r"\[[^\]]+\]\((https://[^\s)]+)\)", field(name))
+        require(link and link[1] == expected, "Wrong destination for " + name)
+        return expected
+
+    require(field("Agent") == "Detour Loop" and field("Connector") == "Pinecone via Sprites",
+            "Check agent and connector names")
+    require(field("Public announcement URL").startswith("Pending separate approval"),
+            "Recheck the public announcement separately before filing")
+    description = parts.get("Description for the form", "")
+    require(description == DESCRIPTION and len(re.findall(r"[.!?](?=\s|$)", description)) in (1, 2),
+            "Reconcile the one or two sentence description")
+    posts = re.findall(r"^> (.+)$", parts.get("Proposed announcement", ""), re.M)
+    demo = url("Demo", SITE + "demo/")
+    require(len(posts) == 1 and len(posts[0]) <= 280 and
+            re.findall(r"https?://\S+", posts[0]) == [demo] and
+            re.findall(r"(?<!\S)@\w+", posts[0]) == ["@flydotio"] and "Detour Loop" in posts[0],
+            "Check tag and demo URL in the short post itself")
+    note = parts.get("Optional judge note", "")
+    require(all(word in note for word in ("05:02", "05:05", "08:00", "10:15", "Pinecone", "858")) and
+            not re.search(r"95%|minutes saved|time saved|https?://", note, re.I), "Check the judge note")
+    return {"Agent": field("Agent"), "Description": description, "Connector": field("Connector"),
+            "Code": url("Code", REPO), "Demo": demo, "Judge note": note, "Announcement": posts[0]}
 
 
 def online():
@@ -230,6 +288,7 @@ def main():
         require(SITE + "changes/" in (ROOT / file).read_text(encoding="utf-8"), "Missing revision link in " + file)
     if args.draft:
         check_draft((assets / "Submission-judge.md").read_text(encoding="utf-8"))
+        print("Draft fields verified. Public post URL pending. No post or form has been sent by this check.")
     if args.site:
         online()
         print("Signed-out public repository and", len(DEPLOYED), "pages verified.")

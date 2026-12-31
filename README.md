@@ -10,11 +10,12 @@ At Boston’s Maverick station, elevator 965’s outage notice sent passengers t
 
 [Open the guided review](https://saimanas2106.github.io/detour-loop/demo/) without signing in. Edits stay local.
 
-1. **Boston** — Compare 05:02 with 05:05. Which directions would you hold?
-2. **Busan** — Select **Both lifts**. Simulated closures turn backup instructions into a loop.
-3. **Try an edit** — Turn a direction into a warning. One conflict remains. [Try an unnumbered lift](https://saimanas2106.github.io/detour-loop/demo/#location).
-4. **Evidence** — Add the recorded Pinecone ranks. Try [an editor’s decision](https://saimanas2106.github.io/detour-loop/demo/#decision). Which list explains both the route and the fare?
-5. **Impact** — [Test 123 simulated errors](https://saimanas2106.github.io/detour-loop/demo/#copy). [Can one editor finish in time?](https://saimanas2106.github.io/detour-loop/window/) · [After revisions](docs/current-review.md)
+1. **Catch the loop.** In Boston, select **05:02**, then **05:05**. Expand **Which draft lines are on hold?** One names a lift. The other only names an entrance.
+2. **Recheck the decision.** At **08:00** both estimates have expired. At **10:15** the revised notices mention a shuttle. The two lines still need an editor.
+3. **See what the connector adds.** In [Evidence](https://saimanas2106.github.io/detour-loop/demo/#evidence), choose **Add Pinecone ranks**. A third line deserves a look. The two holds stay put.
+4. **Make the call.** [Would you reuse lift 858?](https://saimanas2106.github.io/detour-loop/demo/#heading) Choose what to do with one draft line. Reveal the missing heading and check how many warnings depend on it.
+
+Explore [Busan’s simulated failures](https://saimanas2106.github.io/detour-loop/demo/#busan) · [Edit a direction](https://saimanas2106.github.io/detour-loop/demo/#edit) · [Try an unnumbered lift](https://saimanas2106.github.io/detour-loop/demo/#location) · [Compare search results](https://saimanas2106.github.io/detour-loop/demo/#decision) · [Simulate editor capacity](https://saimanas2106.github.io/detour-loop/window/)
 
 [![Maverick’s two conflicting directions and the editor’s decision](docs/guided-review.png)](https://saimanas2106.github.io/detour-loop/demo/)
 
@@ -23,7 +24,7 @@ At Boston’s Maverick station, elevator 965’s outage notice sent passengers t
 | An editor’s question | Measured result | Explore |
 |---|---|---|
 | What should I open first? | **22 → 12 sentences** across five fictional drafts. All 12 relevant lines retained, matching a simple rule. | [Inspect each sentence](https://saimanas2106.github.io/detour-loop/demo/#impact) |
-| What if the editor copies only the body? | **100 specific warnings with the heading, 4 without it** in constructed drafts based on 110 historical Boston revisions. All 51 passenger links survived. | [Reveal the missing heading](docs/field-loss.md) |
+| What if the editor copies only the body? | **100 specific warnings with the heading, 4 without it** in constructed drafts based on 110 historical Boston revisions. All 51 passenger links survived. | [Try lift 858](https://saimanas2106.github.io/detour-loop/demo/#heading) · [See the counts](docs/field-loss.md) |
 | Did the lift change or did its row move? | **13 apparent status changes by row, 1 after matching** the passenger lift ID within its line and station. The queue retains 16 continuing stops. | [Inspect two Buenos Aires reports](docs/board-review.md) · Local tool, historical data |
 | What does the next shift inherit? | **16 flagged references in 12 station notes** despite zero status changes in the next comparison. All 99 further route checks stay visible. | [Inspect the handoff](docs/shift-review.md) · [Read the sample brief](docs/shift-brief.txt) |
 | What if there’s only a landmark? | **2 → 28 of 28** controlled edits explained across nine languages. Zero false changes on 14 controls. | [Try the edits](https://saimanas2106.github.io/detour-loop/demo/#location) · [Separate field check](docs/wayfinding-confirmation.md) |

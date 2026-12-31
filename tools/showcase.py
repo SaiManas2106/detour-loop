@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tools import closure_edits, number_edits, reach, replay, second_look, workload, where_lift
+from tools import closure_edits, field_loss, number_edits, reach, replay, second_look, workload, where_lift
 
 
 def alternative():
@@ -83,6 +83,33 @@ def check_outcomes(study):
                 raise ValueError("Check shortlist results")
 
 
+def heading_example():
+    """Derive the three views from the same locked revision. Exclude raw notice text."""
+    rows = field_loss.saved_rows()
+    [(ref, views)] = [(ref, result) for ref, result in rows
+                      if (ref["id"], ref["modified"]) == (533160, 1698780226)]
+    [unit] = ref["expected"]
+    if unit != "858" or ref["affected"] != [unit]:
+        raise ValueError("Check the two roles in the Tufts case")
+    modes = {}
+    for key in ("body", "heading", "original"):
+        row = views[key]
+        both = key == "original"
+        reading = dict(passenger=[] if key == "heading" else [unit],
+                       affected=[] if key == "body" else [unit], conflicts=[unit] if both else [])
+        if row["current"] != reading or row["drafts"] != {unit: "held" if key == "body" else "blocked"}:
+            raise ValueError("Check the recorded warning for " + key)
+        total = field_loss.counts(rows, key, "current")
+        modes[key] = dict(**reading, action=row["drafts"][unit],
+                          warnings=total["desk"]["blocked"], links=total["passenger"]["correct"])
+    facts = field_loss.facts()
+    affected = sum(len(r["affected"]) for r, _ in rows)
+    if (affected, facts["copy_revisions"], facts["lost_warnings"], facts["retained_links"]) != (121, 110, 96, 51):
+        raise ValueError("Check heading denominators before release")
+    return dict(alert=ref["id"], modified=ref["modified"], unit=unit,
+                modes=modes, affected=affected, **facts)
+
+
 def validate(html):
     """Fail closed if a cited observation, demo or comparison changes."""
     marker = '<script type="application/json" id="recording">'
@@ -96,7 +123,13 @@ def validate(html):
     scores = study["depth"]["follow"]["summary"]
     leads = conflict["additional_review"]
     checks = [
-        early["status"] == "limited" and len(early["notices"]) == 1,
+        early["status"] == "limited" and len(early["notices"]) == 1 and early["at"] == 1770372122,
+        [s["connector"] for s in (early, conflict, elapsed, update)] == ["connected", "connected", "idle", "cached"],
+        all([n["lift"] for n in s["notices"]] == ["965", "966"] and not s["links"]
+            for s in (elapsed, update)),
+        all(n["end"] < elapsed["at"] and n["certainty"] == "ESTIMATED" for n in elapsed["notices"]),
+        all("shuttle" in n["text"] and "Wood Island" in n["text"] and
+            elapsed["at"] < n["modified"] <= update["at"] for n in update["notices"]),
         conflict["status"] == "loop" and conflict["at"] == 1770372300,
         {(r["from"], r["to"]) for r in conflict["links"] if r["use"] == "exit"}
         == {("965", "966"), ("966", "965")},
@@ -157,6 +190,8 @@ def build(movie=None):
         raise ValueError("Check closure matches and control drafts before release")
     edits = json.dumps(closure, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     panel += '<script type="application/json" id="closureAudit">' + edits + '</script>'
+    heading = json.dumps(heading_example(), separators=(",", ":"))
+    panel += '<script type="application/json" id="headingAudit">' + heading + '</script>'
     html = html.replace("</head>", "<style>" + css + "</style></head>", 1)
     html = html.replace("<body>", "<body>" + brief + '<div id="fullDesk" hidden>', 1)
     html = html.replace('<script type="application/json" id="recording">',

@@ -36,6 +36,12 @@
 #brief .walkUnknown b,#brief .walkUnknown small {color:#cae3ef}
 #brief .walkArrow {display:grid;gap:5px;text-align:center;color:#ddedfa;font-size:13px}
 #brief .walkArrow svg {width:100%;height:17px}
+#brief .walkArrow b {font-weight:620;line-height:1.35}
+#brief [aria-label="Boston time"] button {min-width:0;padding:4px 1px;font-variant-numeric:tabular-nums}
+#brief .walkUnknown small {font-size:clamp(11px,3.3vw,13px)}
+@media(forced-colors:active){
+  #brief .walkControls [aria-pressed=true] {border:2px solid ButtonText;text-decoration:underline}
+}
 #brief .walkBack {transform:rotate(180deg)}
 #brief .walkBody {padding:21px 26px 23px}
 #brief .walkControls {display:flex;border:1px solid #b9c9d2;padding:3px;border-radius:10px;gap:3px}

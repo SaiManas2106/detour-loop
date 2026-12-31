@@ -1,14 +1,23 @@
 # Detour Loop in one minute
 
-Detour Loop is a personal agent for transit bulletin editors that spots when one broken elevator’s detour sends passengers to another broken elevator. It runs on a Fly Sprite and uses the Pinecone Sprites connector to find draft lines for an editor to check before publication.
+Detour Loop helps transit bulletin editors catch detours that send riders from one broken elevator to another. This personal agent runs on a Fly Sprite and uses the Pinecone Sprites connector to find draft lines to recheck when an alert changes.
 
 [Open the guided review](https://saimanas2106.github.io/detour-loop/demo/) · [Code](https://github.com/SaiManas2106/detour-loop) · [Private run evidence](verification.md)
 
-1. **Boston** · Compare 05:02 with 05:05. Hold the two directions that point from 965 to 966 and back. Advance to 08:00. An expired estimate does not confirm that service resumed.
-2. **Busan** · Select **Both lifts**. These are real contingency plans tested with simulated failures. The source contains 84 reciprocal pairs across 74 station names in 932 records.
-3. **Try an edit** · Rewrite a direction as a warning. The loop disappears, but one direction still needs review.
-4. **Evidence** · Add the recorded Pinecone ranks. A search result can suggest another line to inspect. The notices determine whether the instructions conflict.
-5. **Impact** · Across 5 fictional drafts, the first reading list went from 22 lines to 12. It retained all 12 originally labeled lines. A simple rule tied. Stricter labels leave 9 clear lines and 3 extra lines.
+## One decision in four checks
+
+| Select in Boston | What the editor sees | What the Sprite did |
+|---|---|---|
+| **05:02** | One notice sends riders from elevator 965 to 966. Verify that fallback. | Searched Pinecone. |
+| **05:05** | The second sends them back. Expand **Which draft lines are on hold?** One names a lift, the other an entrance. | Searched again and held two lines. |
+| **08:00** | Both estimated end times have passed. There is no confirmation of service. | Skipped the search and kept both lines under review. |
+| **10:15** | Both revised notices mention a shuttle at Wood Island. Verify that option before rewriting either line. | Reused the ranking and kept the two decisions with the editor. |
+
+Open [Evidence](https://saimanas2106.github.io/detour-loop/demo/#evidence) and choose **Add Pinecone ranks**. A local rule using the recorded ranking surfaces the courtyard reference. The two holds still come from the notices. In [Impact](https://saimanas2106.github.io/detour-loop/demo/#impact), the first reading list fell from 22 to 12 lines across 5 fictional drafts. It retained every originally labeled line. A simple rule tied. Stricter labels leave 9 clear lines and 3 extra lines.
+
+**Let the judge make the next decision.** [Would you reuse lift 858?](https://saimanas2106.github.io/detour-loop/demo/#heading) Choose an action, reveal the original heading, then select **Body only**. Watch what disappears while the number stays the same. This local experiment uses paraphrases of one historical alert and an example draft.
+
+**Optional stress tests.** In [Busan](https://saimanas2106.github.io/detour-loop/demo/#busan), select **Both lifts**. The failures are simulated against real plans with 84 reciprocal pairs across 74 station names in 932 records. In [Try an edit](https://saimanas2106.github.io/detour-loop/demo/#edit), rewrite a direction as a warning. One direction still needs review.
 
 ## What was measured?
 
@@ -22,7 +31,7 @@ Detour Loop is a personal agent for transit bulletin editors that spots when one
 | Which previous directions disappeared? | [Revision check](revision-check.md) · 36 of 39 removed recommendations identified across comparable pairs. 4 identity changes reviewed separately. | [Try the separate exercise](https://saimanas2106.github.io/detour-loop/changes/). Historical IDs prompt review and never establish current status. |
 | Did the lift change or did its row move? | [Buenos Aires](board-review.md) · 69 of 115 lifts moved rows. Comparing by position suggested 13 status changes. Matching printed IDs within stations found 1. | Two historical reports. The local comparison keeps 16 continuing stops visible. No reopening is inferred. |
 | Is an empty change list a clear desk? | [Next shift](shift-review.md) · In the next pair, 12 apparent changes by row became 0 by ID. Editors still had 16 flagged references in 12 station notes and 99 further route checks. | A third download from the same operator. These are counts for example drafts. Every reference stays under review. |
-| Can it transfer? | [Transfer check](numbered-validation.md) · Original 205 passages in 14 languages plus two Charlotte and four Rouen alerts. Across all three groups, 12 eligible passages at 6 unfamiliar operators. None named a replacement lift. | 95% precision at unchanged recall on unseen agencies is unproven. The reader also missed all three printed closure codes in Rouen. |
+| Can it transfer? | [Transfer check](numbered-validation.md) · Original 205 passages in 14 languages plus two Charlotte alerts, four Rouen alerts and one Aichi schedule. Of 212 passages, 13 qualified at 7 unfamiliar operators. None named a replacement lift. | 95% precision at unchanged recall on unseen agencies is unproven. The reader also missed all three printed closure codes in Rouen. |
 
 The [Boston revision sample](revision-check-plan.md) contains 276 versions of 130 alerts. Both releases found 167 of 170 passenger links. All positive descriptions overlapped prior material. Keep this sample separate from the language replay and the operator panel.
 

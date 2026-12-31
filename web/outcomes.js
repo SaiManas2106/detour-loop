@@ -14,8 +14,7 @@ function createOutcomeGuide(study, field) {
     (key===value?' selected':'')+'>'+esc(name)+'</option>').join('');
   const report=(name,path)=>'<a target="_blank" rel="noopener noreferrer" href="https://github.com/SaiManas2106/detour-loop/blob/main/'+
     path+'">'+esc(name)+' <span aria-hidden="true">↗</span></a>';
-  const chart=(name,note,items)=>{
-    const max=Math.max(...items.map(r=>r[1]));
+  const chart=(name,note,items,max=Math.max(...items.map(r=>r[1])))=>{
     return '<div class="outChart"><div class="outKicker">'+esc(name)+'</div>'+items.map(([label,value,description])=>
       '<div class="outRow"><span>'+esc(label)+'</span><b>'+esc(description)+'</b>'+
       '<div aria-hidden="true"><div style="width:'+(value*100/max).toFixed(2)+'%"></div></div></div>'
@@ -47,6 +46,7 @@ function createOutcomeGuide(study, field) {
       '<label class="outToggle"><input type="checkbox" id="outStrict"'+(strict?' checked':'')+
       '>Count only unambiguous references</label></div>'+
       '<p class="outNote">This measures the initial reading list. An editor can still open the rest of the draft. Human review time was not measured.</p>'+
+      '<button id="outHeading" class="walkPrimary">Would you reuse lift 858? <span aria-hidden="true">→</span></button>'+
       '<button id="outCopies">Try a copy error from the Boston replay <span aria-hidden="true">→</span></button>',
       '<div id="outQueue"></div>',report('See workload methods','docs/impact.md'));
     function update(){
@@ -86,6 +86,61 @@ function createOutcomeGuide(study, field) {
 
   let timing='median';
   let copyIndex='0';
+  function heading(){
+    const example=JSON.parse($('#headingAudit').textContent);
+    const {alert,unit,modes,copy_revisions,affected,retained_links,lost_warnings}=example;
+    const body='The notice suggests lift '+unit+' for another platform and offers a shuttle option.';
+    const title='Lift '+unit+' is unavailable for maintenance.';
+    const draft='<div class="outHead" id="headingDraft"><div class="outKicker">Example draft</div><strong>Use lift '+unit+'.</strong></div>';
+    layout('Tufts Medical Center · Boston','Would you keep this line?',
+      'You receive the directions from an elevator alert. The heading is missing. The number in your draft matches the directions.',
+      '<div id="headingStudy"><p class="outNote">Choose an action to reveal the missing heading. This exercise runs on your device.</p></div>',
+      draft+'<div class="walkBody" id="headingTask">'+
+      '<div class="outKicker">Copied directions</div><p>'+body+'</p>'+
+      '<div class="headingChoices" role="group" aria-label="Your draft decision">'+
+      '<button class="walkPrimary" id="headingKeep">Keep the line</button>'+
+      '<button class="walkPrimary" id="headingHold">Hold for review</button></div>'+
+      '</div><div class="headingSource">MBTA alert '+alert+' · 31 October 2023 · Paraphrased<br>Local replay · Historical data</div>',
+      '<button class="walkLink" id="headingBack">← Compare the reading lists</button>'+
+      report('Check this revision and all counts','docs/field-loss.md'));
+
+    function reveal(held){
+      const task=$('#headingTask');
+      task.innerHTML='<h2 id="headingVerdict" tabindex="-1">'+
+        (held?'Keep the hold.':'Reconsider this line.')+' The heading says lift '+unit+' is closed.</h2>'+
+        '<p>Ask the issuer to resolve the conflict. Verify the shuttle separately.</p>'+
+        '<div class="walkControls" role="group" aria-label="Compare alert fields">'+
+        [['original','Both fields'],['body','Body only'],['heading','Heading only']].map(([key,label])=>
+          '<button data-fields="'+key+'" aria-controls="headingRead">'+label+'</button>').join('')+'</div>'+
+        '<div id="headingRead" role="status" aria-atomic="true"></div>'+
+        '<button class="walkLink" id="headingReset">Try again</button>';
+      $('#headingStudy').innerHTML=chart('Specific warnings on '+affected+' closure drafts',
+        'Controlled replay of '+copy_revisions+' Boston alert revisions. Every draft still goes to an editor.',
+        [['With heading',modes.original.warnings,modes.original.warnings+' of '+affected],
+         ['Body only',modes.body.warnings,modes.body.warnings+' of '+affected]],affected)+
+        '<p class="outNote">Copying only the directions kept all '+retained_links+
+        ' passenger links but lost '+lost_warnings+' specific warnings. Keep the two fields together.</p>';
+      const buttons=task.querySelectorAll('[data-fields]');
+      function compare(key){
+        const mode=modes[key];
+        for(const button of buttons)button.setAttribute('aria-pressed',String(button.dataset.fields===key));
+        const first=mode.affected.length?'<p><b>Heading</b> · '+title+'</p>':'';
+        const second=mode.passenger.length?'<p><b>Body</b> · '+body+'</p>':'';
+        const outcome=mode.conflicts.length?'Specific warning · Same lift closed and recommended':
+          mode.action==='blocked'?'Specific warning · No recommendation visible':'General hold · No closure visible';
+        $('#headingRead').innerHTML=first+second+'<p class="headingAction">'+outcome+'</p>'+
+          '<p class="outNote">Across this sample · '+mode.warnings+' of '+affected+' specific warnings and '+
+          mode.links+' of '+retained_links+' passenger links.</p>';
+      }
+      for(const b of buttons)b.onclick=()=>compare(b.dataset.fields);
+      compare('original');
+      $('#headingReset').onclick=()=>{heading();$('#headingKeep').focus()};
+      $('#headingVerdict').focus();
+    }
+    $('#headingHold').onclick=()=>reveal(true);
+    $('#headingKeep').onclick=()=>reveal(false);
+  }
+
   function copies(){
     const data=JSON.parse($('#copyAudit').textContent), t=data.totals;
     const edits=t.lift_blocked+t.address_changed, notices=t.original_same+t.original_conflict;
@@ -238,9 +293,9 @@ function createOutcomeGuide(study, field) {
 
   return function show(name){
     for(const button of metrics.querySelectorAll('button')){
-      button.setAttribute('aria-pressed',String((name==='copy'?'impact':name)===button.dataset.outcome));
+      button.setAttribute('aria-pressed',String((['copy','heading'].includes(name)?'impact':name)===button.dataset.outcome));
     }
     if(!name)return;
-    ({impact:queue,copy:copies,languages,performance:speed})[name]();
+    ({impact:queue,copy:copies,heading,languages,performance:speed})[name]();
   };
 }

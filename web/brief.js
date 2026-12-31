@@ -16,7 +16,7 @@
   const baseline='To exit, use elevator 401.', warning='Do not use elevator 401.';
   const scenarios=[
     ['Boston · 6 February 2026','Would you publish this detour?',
-      'Detour Loop checks transit bulletins before an editor publishes them. At Maverick, each outage notice pointed to the other broken lift.',
+      'Detour Loop watches for changes in elevator alerts. Step through one morning at Maverick and decide which directions to hold before publication.',
       'Test the Busan plans','Inspect the Boston timeline','reviewTab'],
     ['Busan · Maintenance planning','Can you catch the loop before a closure?',
       'Try closing both lifts in a real maintenance plan. The failures are simulated. Which instructions would you hold?',
@@ -30,7 +30,7 @@
   ];
   let step=0;
   const steps=['boston','busan','edit','evidence'];
-  const sections=['impact','languages','performance','copy'];
+  const sections=['impact','languages','performance','copy','heading'];
   let section='impact';
   const picked=[1,0,0,0];
   let wording=baseline;
@@ -49,22 +49,37 @@
   const details=(title,body)=>'<details><summary>'+esc(title)+'</summary>'+body+'</details>';
   function boston(){
     const snap=snapshots[picked[0]], both=snap.status==='loop';
-    const a=snap.notices[0].lift,b=snap.links.find(r=>r.from===a).to;
-    const held=snap.drafts.filter(d=>d.action==='hold');
+    const later=snap.status==='updated'||snap.status==='unknown', revised=snap.status==='updated';
+    const a=snap.notices[0].lift,b=later?snap.notices[1].lift:snap.links.find(r=>r.from===a).to;
+    const held=snap.drafts.filter(d=>d.action===(later?'review':'hold'));
+    const searchStep={connected:'Searched Pinecone',idle:'Skipped search',cached:'Reused ranking'}[snap.connector];
+    const bar=board('Maverick  /  Blue Line','Sprite replay · '+searchStep,
+      later?'<div class="walkScene" role="img" aria-label="'+
+        (revised?'Both alerts now mention a shuttle. Verify the change.':'Neither lift has a confirmed status at this time.')+
+        '">'+lift(a,revised)+'<div class="walkArrow"><b>'+(revised?'Shuttle listed':'Estimates expired')+
+        '</b></div>'+lift(b,revised)+'</div>':diagram(a,b,both));
+    const clocks=controls('Boston time',snapshots.slice(0,4).map(s=>time(s.at).slice(0,5)));
+    const lines=details(later?'Which lines still need review?':'Which draft lines are on hold?',held.map(d=>
+      '<p><b>'+(later?'Recheck':'Hold')+' · '+esc(d.basis)+'</b><br>'+esc(d.text)+'</p>').join('')+
+      '<p>Illustrative bulletin text. Unrelated sentences stay in the draft.</p>');
+    const start=bar+'<div class="walkBody">'+clocks;
+    if(later){
+      const evidence=snap.notices.map(n=>'<p><b>Alert '+esc(n.id)+' · Lift '+esc(n.lift)+'</b><br>'+
+        (revised?esc(n.text):'Estimated end at '+time(n.end).slice(0,5)+'. No confirmation of service.')+'</p>').join('');
+      return start+result('Boston time · '+time(snap.at),snap.title,revised?
+        'Both alerts now mention a shuttle at Wood Island. Check that option with the issuer before rewriting the '+held.length+' lines.':
+        'The estimates expired. Keep both lines under review until a new source confirms what changed.')+
+        lines+details(revised?'Read the revised notices':'Why keep the holds?',evidence)+'</div>';
+    }
     const quotes=uniqueEdges(snap.links.filter(e=>e.use==='exit')).map(e=>{
       const n=snap.notices.find(item=>item.id===e.source);
       return '<p><b>Alert '+esc(n.id)+' · Lift '+esc(n.lift)+'</b><br>'+excerpt(n,e)+'</p>';
     }).join('');
-    return board('Maverick  /  Blue Line','Recorded Sprite review',diagram(a,b,both))+'<div class="walkBody">'+
-      controls('Boston time',snapshots.slice(0,2).map((s,i)=>time(s.at).slice(0,5)+(i?' · Second alert':' · First alert')))+
+    return start+
       result('Boston time · '+time(snap.at),snap.title,both?
         'Hold '+held.length+' lines, including the entrance named only by place. Ask for a separate accessible route.':
         'Lift '+a+' points to '+b+'. There is no second alert yet. Verify the alternative before relying on it.')+
-      details('Read the original exit directions',quotes)+details('Which draft lines are on hold?',held.map(d=>'<p><b>Hold · '+esc(d.basis)+'</b><br>'+esc(d.text)+'</p>').join('')+
-        '<p>Illustrative bulletin text. Unrelated sentences stay in the draft.</p>')+
-      (both?details('When does the agent check again?',snapshots.slice(2,4).map(s=>
-        '<p><b>'+time(s.at).slice(0,5)+' · '+esc(s.title)+'</b><br>'+esc(s.why)+'</p>'
-      ).join('')+'<p>Both lines stay with the editor. An expired estimate does not confirm that a lift reopened.</p>'):'')+'</div>';
+      details('Read the original exit directions',quotes)+lines+'</div>';
   }
   function busan(){
     const state=pair.outcomes[picked[1]], [a,b]=pair.units, ids=pair.directions[0].rows;
@@ -229,6 +244,8 @@
     if(switching)$('#walkAnnouncement').textContent=$('#outTitle').textContent;
   };
   outcomes.onclick=event=>{
+    if(event.target.closest('#outHeading'))navigate(4,'heading');
+    if(event.target.closest('#headingBack'))navigate(4);
     if(event.target.closest('#outCopies'))navigate(4,'copy');
     if(event.target.closest('#copyBack'))navigate(4);
     if(event.target.closest('#outDesk'))deskView('impactTab');
@@ -242,7 +259,8 @@
       host.querySelector('[data-pick="'+picked[step]+'"]').focus({preventScroll:true});
       const direction=$('#walkCard .walkScene')?.getAttribute('aria-label');
       const decision=($('#walkCard .walkResult')||$('#walkCard .walkText')).innerText;
-      $('#walkAnnouncement').textContent=direction?direction+' '+decision:decision;
+      const activity=step===0?$('#walkCard .walkBoardTop span').textContent+'. ':'';
+      $('#walkAnnouncement').textContent=activity+(direction?direction+' '+decision:decision);
     }else if(btn.id==='flipWording'){
       wording=wording===warning?baseline:warning;
       $('#walkInput').value=wording;checkEdit();

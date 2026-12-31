@@ -20,12 +20,24 @@ class ShowcaseTest(unittest.TestCase):
         self.assertIn("connect-src 'none'", page)
         self.assertNotIn("data:video", page)
         for k in ("brief", "fullDesk", "walkStage", "backBrief", "tryBusan", "shiftNorway",
-                  "walkMetrics", "walkOutcomes", "fieldAudit", "walkDecision", "decisionAudit"):
+                  "walkMetrics", "walkOutcomes", "fieldAudit", "walkDecision", "decisionAudit", "headingAudit"):
             self.assertEqual(page.count('id="' + k + '"'), 1)
         self.assertNotRegex(page, r'(?:src|href)="/|pcsk_|DL1-|private-reviews/')
         audit = json.loads(page.split('id="fieldAudit">', 1)[1].split('</script>', 1)[0])
         self.assertEqual(len(audit["rows"]), 268)
         self.assertNotIn("field-2026", page)
+
+    def test_missing_heading_uses_the_same_notice_and_the_same_draft(self):
+        trial = showcase.heading_example()
+        self.assertEqual((trial["unit"], trial["alert"], trial["affected"]), ("858", 533160, 121))
+        self.assertEqual([(m["action"], m["warnings"], m["links"]) for m in trial["modes"].values()],
+                         [("held", 4, 51), ("blocked", 97, 0), ("blocked", 100, 51)])
+        rows = showcase.field_loss.saved_rows()
+        case, = [v for ref, v in rows if (ref["id"], ref["modified"]) == (trial["alert"], trial["modified"])]
+        for key in ("original", "body", "heading"):
+            with self.subTest(key=key), patch.object(showcase.field_loss, "saved_rows", return_value=rows), \
+                    patch.dict(case[key], {"drafts": {"858": "unchanged"}}), self.assertRaises(ValueError):
+                showcase.heading_example()
 
     def test_decision_cases_are_checked_against_source_text_and_ranks(self):
         for field in ("copy", "rank", "station", "key", "reason", "pool"):
