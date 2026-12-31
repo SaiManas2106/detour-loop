@@ -6,7 +6,7 @@ At Boston’s Maverick station, one outage notice sent passengers from elevator 
 
 [**Try the demo →**](https://saimanas2106.github.io/detour-loop/demo/) · [**Verify the numbers →**](https://saimanas2106.github.io/detour-loop/verify/) · [One-minute guide](docs/entry-evidence.md) · [Sprite run](docs/verification.md)
 
-**Where it fits.** Before the next station update goes out, an editor needs to decide which sentence to pause, which other options deserve a check and when to revisit an earlier decision. The agent works alongside the editor’s existing publishing tools. [Compare it with an alert system, search and a calendar](docs/competition-review.md#questions-a-buyer-should-ask).
+**Where it fits.** Before the next station update goes out, an editor needs to decide which sentence to pause, which options deserve a check and when to revisit an earlier decision. The editor keeps using their existing publishing tools. [Compare the workflows](docs/competition-review.md#questions-a-buyer-should-ask).
 
 ## Try the decision in one minute
 
@@ -23,6 +23,8 @@ Both estimates expired at 07:02:24. The first edit came at 10:13:55. [Inspect th
 [![Maverick’s two conflicting directions and the editor’s decision](docs/guided-review.png)](https://saimanas2106.github.io/detour-loop/demo/)
 
 ## What the agent changes
+
+**What happened between checkpoints?** At 10:13:55 only one notice mentioned the shuttle. The second caught up 14 seconds later. [Try the local watch](docs/between-checks.md) to see a review mark survive an uneventful check and expire when the evidence changes.
 
 **What if there’s no loop and no deadline?** At Back Bay, a new alert made a four-day-old instruction worth checking. [Decide whether to reuse elevator 853](docs/editor-value.md). In a local replay of 571 alerts without end times, 34 links involved 26 earlier notices. A lift-number index found exactly the same pairs. The example shows why the draft still needs review after a notice is withdrawn.
 
@@ -68,6 +70,7 @@ In [20 observations](data/sprite-trace.json) the agent searched 11 times, reused
 
 - With Node 18+, run `node tools/recount.cjs` to check 66 source files and recompute six results offline. Add `--build` for `artifacts/Verify-detour.html`. [Inspect the calculations](web/recount.js). No packages or credentials required.
 - With Python 3.11+, run `python -B tools/entry_check.py` from the repository root to verify the judge guide offline. A clean checkout needs no credentials.
+- Run `python -B tools/watch_rehearsal.py --practice`. Mark the 05:05 draft reviewed. The practice session reopens a temporary database between checks, including one second before expiry and the instant it expires.
 - Run `python -B tools/editor_value.py --try-line` and enter `Use elevator 853.` to test the [Back Bay example](docs/editor-value.md). Use `--list` to see every linked pair.
 - Build the tour with `python -B tools/showcase.py`. Open `artifacts/Detour-Loop-showcase.html` offline.
 - Compare [two lift reports](docs/board-review.md) using `python -B tools/board_review.py`. Open `artifacts/Lift-report-review.html`, expand the row comparison and choose **By lift ID**. Try your own reports in the same tab.

@@ -21,6 +21,8 @@ Detour Loop is a personal second reader for that editor. It checks the underlyin
 
 ## Questions a buyer should ask
 
+**Does every poll reopen the work?** [Rehearse the seconds between checkpoints](between-checks.md). At 07:02:23 the earlier mark still applies. One second later both estimates expire. At 10:13:55 the first alert changes while the overall label stays the same. The second alert follows 14 seconds later. Across five selected cases, the local watch kept the mark on 4,246 unchanged checks and rejected 18 stale saves. These simulated checks test which evidence an acknowledgement covers. They cannot establish how many interruptions an editor would avoid.
+
 **How often is there really a loop?** A [strict Boston screen](incidence.md) found five overlapping reciprocal pairs with explicit end times in 2026 through December 27. It cannot supply an incident rate. Two pairs mentioned other options. A useful editor’s tool preserves those details and calls out the specific leg to verify.
 
 **What happens without an end time?** In [the Back Bay replay](editor-value.md), a new notice for 853 makes a four-day-old instruction for 854 worth revisiting. There’s no return arrow and no deadline. Among 571 recent alerts with no end times, 34 links involved 26 earlier notices. They appeared on 25 of 88 UTC days. A lift-number index found exactly the same pairs. The reader left every case uncertain. Check the original direction before reusing it.

@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools import aichi_review, board_review, change_audit, change_demo, field_loss, rouen_review, shuttle_review, staged_review
 from tools import clock_audit, editor_briefing, platform_review, review_marks, search_recovery, timed_review
-from tools import editor_value, shortlist
+from tools import editor_value, shortlist, watch_rehearsal
 
 SITE = "https://saimanas2106.github.io/detour-loop/"
 REPO = "https://github.com/SaiManas2106/detour-loop"
@@ -95,6 +95,7 @@ def evidence(html, trace, panel):
             "The demo needs both verification links")
     recovery = search_recovery.verify(trace, data["observations"])
     reviews = review_marks.verify(trace)
+    watch = watch_rehearsal.verify(watch_rehearsal.run(), watch_rehearsal.REPORT.read_text(encoding="utf-8"))
     periods = clock_audit.verified_data()
     require(block(html, "clockAudit") == clock_audit.demo(periods), "Timing display differs from the offline replay")
     clock = dict(periods["total"])
@@ -151,7 +152,7 @@ def evidence(html, trace, panel):
     require((value["total"]["clock"], value["total"]["alerts"]) == (clock["clock"], clock["ids"]),
             "The two business comparisons use different histories")
     return dict(**recovery, briefing=editor_briefing.facts(briefing), marks=reviews["stats"], clock=clock,
-                value=value,
+                value=value, watch=watch,
                 shortlist=comparison["totals"],
                 pairs=costs["pairs"]["lines"], rest=costs["rest"]["lines"],
                 pair_clicks=costs["pairs"]["expansions"], rest_clicks=costs["rest"]["expansions"],
@@ -174,6 +175,7 @@ def evidence(html, trace, panel):
 
 def guide(f):
     b = f["briefing"]
+    w = f["watch"]
     v = f["value"]
     lists = f["shortlist"]
     m = f["marks"]
@@ -211,6 +213,8 @@ Open [Evidence]({SITE}demo/#evidence) and choose **Add Pinecone ranks**. A local
 **Optional stress tests.** In [Busan]({SITE}demo/#busan), select **Both lifts**. The failures are simulated against real plans with {f['busan']} reciprocal pairs across {f['stations']} station names in {f['records']} records. In [Try an edit]({SITE}demo/#edit), rewrite a direction as a warning. One direction still needs review.
 
 Practice marks are local to the page. Return to 05:05 to check the original mark. Reload to clear it. The [local desk test](review-marks.md) separately checks what the actual database remembers.
+
+**What happened between checkpoints?** [Try the local watch](between-checks.md). The first shuttle update arrived {w['delay']} seconds before the second. Across the same {w['stations']} selected histories, {w['quiet']:,} of {w['checks']:,} simulated checks had unchanged evidence. The watch retained the mark each time and rejected {w['rejected']} stale saves. This exercise runs without search. It is separate from the {f['observations']} recorded Sprite observations.
 
 **Why check at 08:00?** The [Maverick timeline](review-clock.md) shows a **{c['gap']}** gap from expiry at {c['expiry']} to the first update at {c['edit']}. At 08:00 the old estimate can no longer support the draft. The editor still needs confirmation.
 
@@ -265,6 +269,8 @@ def verify_copy(f, readme, operator_doc, volunteer):
                f"{f['holds']} holds and {f['rechecks']} rechecks", f"{f['retries']} retries",
                "docs/search-recovery.md", "docs/review-marks.md", f"{m['clocks']} of {m['changes']} changes",
                f"{m['rejected']} older marks", f"{m['persisted']} matching marks",
+               "docs/between-checks.md", "tools/watch_rehearsal.py --practice",
+               f"The second caught up {f['watch']['delay']} seconds later",
                "docs/editor-value.md", "docs/competition-review.md", "A lift-number index found exactly the same pairs.",
                f"{v['recent']['alerts']} alerts without end times, {v['pairs']} links involved {v['older']} earlier notices",
                "docs/review-clock.md", SITE + "demo/#timing", f"{c['clock']} time-triggered checks", f"{c['stale']} obsolete reminders",
@@ -289,6 +295,10 @@ def verify_copy(f, readme, operator_doc, volunteer):
 
 def check_review(f, review):
     c = f["clock"]
+    w = f["watch"]
+    require(f"{w['quiet']:,} unchanged checks and rejected {w['rejected']} stale saves" in review and
+            f"The second alert follows {w['delay']} seconds later" in review and "between-checks.md" in review,
+            "Recheck the local watch example")
     v = f["value"]
     for phrase in (f"{v['recent']['alerts']} recent alerts with no end times, {v['pairs']} links involved {v['older']} earlier notices",
                    f"{v['days']} of {v['span']} UTC days",
@@ -386,6 +396,8 @@ def main():
     print(f"Recorded Sprite | {facts['observations']} observations | {facts['searches']} searches | {facts['hits']} ranks")
     v = facts["value"]
     print(f"Back Bay | {v['pairs']} possible links to {v['older']} earlier notices | literal index tied")
+    w = facts["watch"]
+    print(f"Local watch | {w['checks']} checks | {w['quiet']} quiet | {w['windows']} reviews | {w['rejected']} stale saves rejected")
     b = facts["briefing"]
     m = facts["marks"]
     print(f"Review marks | {m['persisted']} persisted | {m['rejected']} older saves rejected | "

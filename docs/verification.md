@@ -12,6 +12,10 @@ git diff 29a96432545b4c38a91fccf317911e17039ce06d HEAD -- engine.py language.py 
 
 This verifies continuity of those files only. It cannot authenticate the original private execution or establish that a later release ran on the Sprite. The [Back Bay comparison](editor-value.md) runs locally and is separate from the six browser calculations below.
 
+## What changed between checkpoints
+
+The [historical watch](between-checks.md) uses the current desk’s local assessment with a separate SQLite history. It omits the observation second when deciding whether identical evidence needs another mark. The four recorded checkpoints per station retain their original version scheme. Run `python -B tools/watch_rehearsal.py --practice` for the local exercise or omit `--practice` to check all five histories. This path makes no connector calls. The comparison with the pinned LAMP file matched all 31 versions of the ten source alerts through the last observation at each station.
+
 ## Recount the results without running the app
 
 [Open the read-only verifier](https://saimanas2106.github.io/detour-loop/verify/) or use the commands below. The same six results are available offline.

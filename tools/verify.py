@@ -275,6 +275,7 @@ def main():
         ("draft workload", [*PYTHON, "tools/impact.py"]),
         ("number, word, place and ranked lists", [*PYTHON, "tools/shortlist.py"]),
         ("Back Bay and a lift-number index", [*PYTHON, "tools/editor_value.py"]),
+        ("local watch between Boston checkpoints", [*PYTHON, "tools/watch_rehearsal.py"]),
         ("replay", [*PYTHON, "tools/replay.py"]),
         ("guided showcase", [*PYTHON, "tools/showcase.py"]),
         ("review marks and expired estimates", [*PYTHON, "tools/review_marks.py"]),

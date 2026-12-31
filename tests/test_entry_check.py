@@ -37,6 +37,8 @@ class ReleaseTests(TestCase):
         b = counts["briefing"]
         self.assertEqual((b["pine"], b["word"], b["answerable"], b["flagged"], b["events"]), (47, 43, 52, 8, 14))
         self.assertEqual((counts["marks"]["clocks"], counts["marks"]["rejected"]), (5, 30))
+        watch = counts["watch"]
+        self.assertEqual((watch["checks"], watch["windows"], watch["rejected"], watch["delay"]), (4269, 23, 18, 14))
         c = counts["clock"]
         self.assertEqual((c["ids"], c["tasks"], c["clock"], c["stale"], c["gap"]),
                          (12348, 32622, 885, 358, "3 h 11 min 31 s"))
@@ -49,7 +51,7 @@ class ReleaseTests(TestCase):
         self.assertEqual(gate.guide(counts), gate.GUIDE.read_text(encoding="utf-8"))
         review = (gate.ROOT / "docs/competition-review.md").read_text(encoding="utf-8")
         gate.check_review(counts, review)
-        for phrase in ("34 links", "19,544", "@flydotio", "08:59 in Sweden", gate.FORM):
+        for phrase in ("34 links", "19,544", "@flydotio", "08:59 in Sweden", gate.FORM, "4,246", "14 seconds later"):
             with self.subTest(phrase=phrase), self.assertRaises(ValueError):
                 gate.check_review(counts, review.replace(phrase, "stale"))
         with self.assertRaises(ValueError):
@@ -61,7 +63,8 @@ class ReleaseTests(TestCase):
                                        ("README.md", "docs/operator-panel.md", "docs/volunteer.md")]
         gate.verify_copy(counts, readme, operators, volunteer)
         for value in ("demo/#shortlist", "numbers find 6", "keywords find 8", "place names find all 9",
-                      "34 links", "26 earlier notices", "docs/editor-value.md", "exactly the same pairs"):
+                      "34 links", "26 earlier notices", "docs/editor-value.md", "exactly the same pairs",
+                      "docs/between-checks.md", "14 seconds later", "watch_rehearsal.py --practice"):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 gate.verify_copy(counts, readme.replace(value, "stale"), operators, volunteer)
         for key in ("boston", "reminders", "drafts", "search", "languages", "speed"):

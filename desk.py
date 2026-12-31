@@ -199,14 +199,19 @@ def search(db, station, result):
     db.execute('INSERT OR IGNORE INTO retrieval VALUES (?,?,?,?)',(mode,station,key,json.dumps(hits)))
     return hits,'connected'
 
-def review(connection, station, at, remote=True, reader=None):
+def assess(station, at, reader=None, *, search_db=None):
+    """Same as-of decision for both recorded observations and local watch checks."""
     rows=[r for r in ADVISORIES if r['station']==station]
     result=engine.inspect(rows,at,reader=reader)
     notes=[r for r in DRAFTS if r['station']==station]
-    hits,mode=search(connection,station,result) if remote else ([], 'local')
+    hits,mode=search(search_db,station,result) if search_db is not None else ([], 'local')
     annotated=engine.annotate(result,station,notes,hits)
+    return result,annotated,additional(result,annotated),mode
+
+def review(connection, station, at, remote=True, reader=None):
+    # Keep the original timestamped observation keys for saved desk reviews.
+    result,annotated,leads,mode=assess(station,at,reader,search_db=connection if remote else None)
     holds=[line['id'] for line in annotated if line['action']=='hold']
-    leads=additional(result,annotated)
     key=fingerprint([result,annotated,leads] if leads else [result,annotated])
     with connection:
         connection.execute("INSERT OR IGNORE INTO reviews VALUES(?,?,?,?,?)",

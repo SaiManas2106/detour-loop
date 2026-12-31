@@ -32,6 +32,8 @@ Open [Evidence](https://saimanas2106.github.io/detour-loop/demo/#evidence) and c
 
 Practice marks are local to the page. Return to 05:05 to check the original mark. Reload to clear it. The [local desk test](review-marks.md) separately checks what the actual database remembers.
 
+**What happened between checkpoints?** [Try the local watch](between-checks.md). The first shuttle update arrived 14 seconds before the second. Across the same 5 selected histories, 4,246 of 4,269 simulated checks had unchanged evidence. The watch retained the mark each time and rejected 18 stale saves. This exercise runs without search. It is separate from the 20 recorded Sprite observations.
+
 **Why check at 08:00?** The [Maverick timeline](review-clock.md) shows a **3 h 11 min 31 s** gap from expiry at 07:02:24 to the first update at 10:13:55. At 08:00 the old estimate can no longer support the draft. The editor still needs confirmation.
 
 At 10:15, select **Compare 12,348 Boston alerts**. [Change the year](https://saimanas2106.github.io/detour-loop/demo/#timing) and compare the same source updates under three reminder policies. The 08:00 checkpoint belongs to the demo. The archive establishes when the estimates expired and the first revision appeared.

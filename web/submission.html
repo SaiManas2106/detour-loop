@@ -106,6 +106,8 @@ hr{border:none;border-top:1px solid #dae2e4;margin:20px 0}
 <details>
 <summary>Will an old review clear a newer warning?</summary>
 <p>Return to 05:05. The mark is still there, even though 08:00 needed a new check. Reload to clear the practice marks.</p>
+<p>For a harder question, <a href="https://github.com/SaiManas2106/detour-loop/blob/main/docs/between-checks.md">step between the four checkpoints</a>. At 07:02:23 the local watch still remembers the review. One second later both estimates expire. At 10:13:55 the first notice changes but the status stays unknown. The second update follows 14 seconds later.</p>
+<p>Run <code>python -B tools/watch_rehearsal.py --practice</code> locally. Choose <b>y</b> at 05:05. The temporary SQLite exercise skips search. Keep this separate from the recorded Sprite run.</p>
 <p>In the <a href="https://github.com/SaiManas2106/detour-loop/blob/main/docs/review-marks.md">local database test</a>, all 20 matching marks survived reopening. The desk rejected 30 attempts to apply older marks to newer versions. The test replays the original search rankings.</p>
 </details>
 <details>
