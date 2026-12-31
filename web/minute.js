@@ -127,15 +127,15 @@ function createMinuteReview(recording, audit, timing, fragment){
     selected.clear();
   }
   function close(){
-    const direct=location.hash==='#shift';
+    const direct=location.hash==='#shift'||location.hash==='#facts';
     dismiss();
     if(direct||location.hash==='#minute')fragment('boston');
     $(direct?'#openShift':'#openMinute')?.focus();
   }
-  function open(direct=false){
+  function open(direct=false,facts=false){
     reset();
-    fragment(direct?'shift':'minute');
-    if(direct)shift.start();
+    fragment(facts?'facts':direct?'shift':'minute');
+    if(direct)shift.start(facts);
     dialog.showModal();
     $('#minuteTitle').focus({preventScroll:true});
   }

@@ -20,6 +20,10 @@ This verifies continuity of those files only. It cannot authenticate the origina
 
 The [historical watch](between-checks.md) uses the current desk’s local assessment with a separate SQLite history. It omits the observation second when deciding whether identical evidence needs another mark. The four recorded checkpoints per station retain their original version scheme. Run `python -B tools/watch_rehearsal.py --practice` for the local exercise or omit `--practice` to check all five histories. This path makes no connector calls. The comparison with the pinned LAMP file matched all 31 versions of the ten source alerts through the last observation at each station.
 
+## Check for missing evidence
+
+Run `python -B tools/evidence_audit.py` to check two familiar sets of recorded search results and the fixed external FAQ comparison. The [English detail check](evidence-check.md) runs locally. It uses no answer key and leaves the original Sprite records unchanged. Try `python -B tools/citation_desk.py --shift maverick` to open N59, inspect the available draft and defer a citation. This code has been tested offline. The earlier live runs predate it.
+
 ## Follow the judge’s path
 
 [Open the one-minute Boston review](https://saimanas2106.github.io/detour-loop/demo/#minute) and follow the [three steps in the guide](entry-evidence.md). At 07:02:24, check whether the notices changed or the estimate expired. Open the 10:15 update to verify the reminder counts, then compare the two searches. Return to Boston to inspect the four recorded Sprite checkpoints.

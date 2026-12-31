@@ -355,12 +355,12 @@
     if(studyBox.open)studyBox.close();
     shortlist.dismiss();
     minute.dismiss();
-    if(key==='minute'||key==='shift'){
+    if(key==='minute'||key==='shift'||key==='facts'){
       picked[0]=1;
       step=0;
       section='impact';
       render(false);
-      minute.open(key==='shift');
+      minute.open(key!=='minute',key==='facts');
     }else if(key==='shortlist'){
       picked[0]=1;
       step=0;

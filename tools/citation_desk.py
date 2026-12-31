@@ -10,7 +10,24 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from citation_search import gateway, rank, search
 from citation_watch import ReviewBook, digest
+from evidence_check import assess
 from tools import citation_run
+
+
+def explain(question, active, selected, show):
+    """Keep warnings separate from citations and use no relevance key."""
+    check = assess(question, active, selected)
+    if check.missing:
+        show("Ask the operator · No matching detail in this draft for " + ", ".join(check.missing) + ".")
+    for label in check.outside:
+        show("Check more of the draft for " + label + ".")
+        for line in check.cues[label]:
+            show(line + "  " + active[line])
+    if not check.cues:
+        show("Manual review · No automated check applies. Verify every requested fact.")
+    elif check.action == "review":
+        show("Possible evidence · Verify the scope and wording for " + ", ".join(check.cues) + ".")
+    return check
 
 
 def choices(book, key, lookup, read, show):
@@ -33,6 +50,8 @@ def choices(book, key, lookup, read, show):
     first = view["first_read"]
     for key_id in first:
         show(key_id + "  " + docs[key_id]["text"])
+    current = {i: doc["text"] for i, doc in docs.items() if i in active}
+    explain(question["query"], current, first, show)
     if view["cited"]:
         show("Prior citations · " + ", ".join(view["cited"]) + " · " + view["state"])
     while True:
@@ -42,7 +61,18 @@ def choices(book, key, lookup, read, show):
         for line in sorted(active):
             show(line + "  " + docs[line]["text"])
     if action:
-        book.cite(key, action.split(), view["token"])
+        lines = action.split()
+        if not set(lines) <= active or len(set(lines)) != len(lines):
+            raise ValueError("Cite distinct current lines at this station")
+        # A top result might be absent from the actual selection. Preserve the same
+        # version token across the intervention so a concurrent withdrawal wins.
+        check = explain(question["query"], current, lines, show)
+        if check.action != "review":
+            confirmation = read("Enter to defer, or type VERIFIED if you checked every detail yourself > ")
+            if confirmation.strip() != "VERIFIED":
+                show("Deferred. No citation changed.")
+                return
+        book.cite(key, lines, view["token"])
         show("Citations saved. The editor decides what to publish.")
 
 
@@ -76,7 +106,9 @@ def session(book, lookup, read=input, show=print):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--live", action="store_true", help="Private Sprite only. Search each opened question once.")
+    options = parser.add_mutually_exclusive_group()
+    options.add_argument("--live", action="store_true", help="Private Sprite only. Search each opened question once.")
+    options.add_argument("--shift", metavar="STATION", help="Open six saved questions at one station, e.g. maverick")
     parser.add_argument("--book", type=Path, help="Local SQLite path for this edition")
     args = parser.parse_args()
     if args.live:
@@ -86,6 +118,23 @@ def main():
         citation_run.check(digest(data) == citation_run.INPUT)
         lookup = search
         mode = "sprite"
+    elif args.shift:
+        from hashlib import sha256
+        from tools import shift_capture
+        from tools.shift_demo import RECEIPT
+        data = shift_capture.prepare()
+        if args.shift not in data["pools"]:
+            parser.error("Choose " + ", ".join(sorted(data["pools"])))
+        data["pools"] = {args.shift: data["pools"][args.shift]}
+        data["questions"] = {k: row for k, row in data["questions"].items() if row["station"] == args.shift}
+        raw = (ROOT / "data/shift-run.json").read_bytes().replace(b"\r\n", b"\n")
+        citation_run.check(sha256(raw).hexdigest() == RECEIPT)
+        saved = json.loads(raw)["collect"]
+
+        def lookup(q, *_):
+            return saved[q["id"]]
+
+        mode = "recorded"
     else:
         data, saved = citation_run.inputs()
 
@@ -93,7 +142,8 @@ def main():
             return saved[q["id"]]
 
         mode = "recorded"
-    db = args.book or ROOT / ".state" / ("citations-" + mode + ".sqlite")
+    edition = "shift-" + args.shift if args.shift else mode
+    db = args.book or ROOT / ".state" / ("citations-" + edition + ".sqlite")
     db.parent.mkdir(exist_ok=True, parents=True)
     print("Pinecone · " + ("Private connector" if args.live else "Recorded results · Offline"))
     with ReviewBook(db, data["pools"], data["questions"], mode) as book:

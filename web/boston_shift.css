@@ -47,6 +47,34 @@
 #minuteReview #bsMatch {font-size:14px;color:#3e586c;margin:12px 0 7px;font-weight:700}
 #minuteReview #bsResult :is(.bsLine,.bsMissed) {font-size:14px;padding:7px 10px}
 #minuteReview .bsMissed {margin-top:9px}
+#minuteReview .bsQuestionPick {width:100%;font-size:13px;font-weight:600;color:#93e5d7}
+#minuteReview .bsQuestionPick select {margin:4px 0 8px}
+#minuteReview .bsPair {list-style:none;padding:0;margin:6px 0 0;width:100%;font-size:15px}
+#minuteReview .bsPair li {border-top:1px solid #ffffff47;padding:10px 0;line-height:1.45}
+#minuteReview .bsPair .bsId {color:#93e5d7}
+#minuteReview .bsOnHold {display:block;font-size:13px;font-weight:650;color:#ffcbab;margin-bottom:3px}
+#minuteReview #bsWarning {margin:0;padding:12px 14px;font-weight:600;font-size:15px}
+#minuteReview .bsMore {margin:6px 0 0;border:0}
+#minuteReview .bsMore summary {color:var(--blue)}
+#minuteReview .bsMore p {color:#364e61}
+#minuteReview .bsPrompt {margin:15px 0 9px;font-size:15px;font-weight:600}
+#minuteReview #bsDecision {display:grid;gap:6px}
+#minuteReview #bsDecision button {border:1px solid #97aebe;border-radius:8px;line-height:1.32;text-align:left;
+  padding:10px 12px;color:#114970;font-size:15px}
+#minuteReview #bsDecision button[aria-pressed=true] {border:2px solid #03675c;padding:9px 11px;background:#dcf7ee;color:#07584d}
+#minuteReview #bsAnswer:not(:empty) {margin:12px 0 0;padding:12px 14px;background:#edf3f7;color:#213e52;
+  border-radius:9px;font-size:14px;scroll-margin:10px 0}
+#minuteReview #bsAnswer p {margin-top:4px}
+#minuteReview .mrRight .bsProof {color:var(--blue);text-align:left}
+#minuteReview .bsTrace+.bsProof {margin-top:2px}
+@media(max-width:740px) {
+  #minuteReview .bsPair li {font-size:14px;padding:7px 0}
+  #minuteReview .bsQuestionPick {display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:9px}
+  #minuteReview .bsQuestionPick select {margin:0}
+  #minuteReview .bsQuestionPick+blockquote {margin-top:12px}
+  #minuteReview .mrRight:has(#bsWarning) {justify-content:start}
+  #minuteReview #bsDecision button {font-size:14px}
+}
 @media(min-width:741px) {
   #minuteReview[data-frame=shift] #minuteBody>* {padding-block:24px}
 }

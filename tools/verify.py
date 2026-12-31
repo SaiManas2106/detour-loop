@@ -283,6 +283,7 @@ def main():
         ("judge rehearsal freshness", [*PYTHON, "tools/judge_rehearsal.py", "--check"]),
         ("Pinecone ranks and source withdrawals", [*PYTHON, "tools/citation_audit.py"]),
         ("New questions and Boston copy review", [*PYTHON, "tools/shift_audit.py"]),
+        ("Draft detail warnings and FAQ comparison", [*PYTHON, "tools/evidence_audit.py"]),
         ("Sprite restart and saved citations", [*PYTHON, "tools/citation_page.py"]),
         ("Pinecone review freshness", [*PYTHON, "tools/citation_page.py", "--check"]),
         ("review marks and expired estimates", [*PYTHON, "tools/review_marks.py"]),

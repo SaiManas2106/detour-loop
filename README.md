@@ -14,6 +14,8 @@ On 60 new questions about familiar drafts, Pinecone’s meaning ranking showed e
 
 For a second case, [find the last boat, then withdraw its departure time](https://saimanas2106.github.io/detour-loop/citations/). [Inspect the separate five-query run and 85 fictional questions](docs/citations.md).
 
+**What if the draft lacks the answer?** [Try a rider’s question](https://saimanas2106.github.io/detour-loop/demo/#facts). An elevator number cannot tell you whether a power chair and companion will fit. The local check flagged 18 of 20 missing facts in development. [See how it fared on published transit FAQs](docs/evidence-check.md).
+
 ## Try the decision in one minute
 
 [Open the historical Boston case](https://saimanas2106.github.io/detour-loop/demo/#minute). No sign-in. The draft is fictional. Your choices disappear on reload.

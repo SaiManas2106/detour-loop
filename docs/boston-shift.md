@@ -52,6 +52,10 @@ Each row has four answerable questions and two unsupported questions. Scores cou
 | Pier | 3 | 4 | 4 | 4 | 4 |
 | Summit | 3 | 3 | 4 | 3 | 3 |
 
+## What if a question needs a fact the draft lacks?
+
+The [local evidence check](evidence-check.md) now asks an editor to verify specific details before citing a result. On these familiar examples it flagged 18 of 20 missing facts and pointed to three extra lines for the two incomplete results. The table above keeps the original two-slot comparison. A [separate FAQ comparison](evidence-check.md#does-it-travel-to-other-wording) shows why the system still needs human review.
+
 ## What survives the restart?
 
 The private Fly.io Sprite made one station- and edition-filtered search per question through the existing search-only Pinecone connector. Each response supplied the full-text and semantic ranks and the hybrid order. The [capture](../tools/shift_capture.py) saved 684 candidate positions across 60 queries in a temporary SQLite database, followed by four scripted editorial citation choices. Those choices never entered ranking. A second program process on the same Sprite read all 60 results with search disabled. This tested an application restart on one machine.

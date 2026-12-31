@@ -2,7 +2,7 @@
 from hashlib import sha256
 import json
 
-from tools import shift_audit as audit
+from tools import evidence_audit, shift_audit as audit
 
 RECEIPT = "6c8ba71d2004f9b8918a01552755b365fb12b96d43a0e68b244f8233c4866767"
 
@@ -51,6 +51,13 @@ def build(recording):
             and "N36" in stats["meaning"]["won"] and not key["N59"]
             and all(row["order"]["meaning"] for row in questions.values() if not row["expected"]),
             "Recheck the comparison, both misses and the unanswered example")
-    return dict(questions=questions, texts=texts, uses=uses, trials=state["trials"],
+    checks = evidence_audit.shift()
+    counts = evidence_audit.measure(checks, key)
+    require(all(v["shown"] == questions[k]["order"]["meaning"] for k, v in checks.items())
+            and counts["flagged"] == 18 and counts["false_alarm"] == []
+            and counts["unflagged"] == ["N10", "N26"] and counts["extra"] == 3
+            and counts["recovered"] == ["N01", "N04"] and counts["after"] == 40
+            and checks["N59"]["missing"] == ["size or clearance"], "Recheck the detail warnings")
+    return dict(questions=questions, texts=texts, checks=checks, uses=uses, trials=state["trials"],
                 reused=state["reused"], totals={k: {m: v[m] for m in (
                     "complete", "one", "pair", "shown", "found", "absent_lines")} for k, v in stats.items()})

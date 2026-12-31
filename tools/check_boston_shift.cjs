@@ -132,7 +132,76 @@ async function check(p,width){
   await press('Escape');
   assert.ok(p.url().endsWith('#boston'));
   assert.equal(await at('#openShift:focus').count(),1);
-  console.log(width,'checked 300 rankings, six withdrawals and restorations, keyboard and return path');
+  await p.goto(url+'#facts');
+  await at('#bsFactId').waitFor();
+  assert.equal(await at('#bsFactId').inputValue(),'N59');
+  assert.match(await at('#bsWarning').textContent(),/Ask the operator.*size or clearance/);
+  assert.match(await at('.bsOnHold').textContent(),/On hold.*695483/);
+  await fit();
+  await at('[data-verdict=pair]').focus();
+  await press('Space');
+  assert.match(await at('#bsAnswer:focus').textContent(),/differs.*Ask the operator/);
+  await advance();
+  assert.equal(await at('#bsFactId').inputValue(),'N01');
+  await at('.bsMore summary').click();
+  assert.match(await at('.bsMore').textContent(),/orchard08.*end of the service day/);
+  await fit();
+  await advance();
+  assert.equal(await at('#bsFactId').inputValue(),'N04');
+  await at('.bsMore summary').click();
+  assert.equal(await at('.bsMore p').count(),2);
+  await advance();
+  assert.equal(await at('#bsFactId').inputValue(),'N26');
+  assert.match(await at('#bsWarning').textContent(),/No automated check applies/);
+  await at('[data-verdict=ask]').click();
+  assert.match(await at('#bsAnswer').textContent(),/Matches.*missed this gap/);
+  await advance();
+  await at('[data-verdict=pair]').click();
+  assert.match(await at('#bsAnswer').textContent(),/Lewis Courtyard line remains on hold/);
+  await fit();
+  const outcomes=await p.evaluate(({reference,expected})=>{
+    const one=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+    let ask=0, extra=0, choices=0;
+    for(const [id,q] of Object.entries(reference.questions)){
+      const chooser=one('#bsFactId');
+      chooser.value=id;
+      chooser.dispatchEvent(new Event('change',{bubbles:true}));
+      const warning=one('#bsWarning').textContent, r=reference.checks[id];
+      if(one('#bsAnswer').textContent||one('#minuteBody blockquote').textContent!==q.question)
+        throw Error('Revealed key before editor decision or wrong question '+id);
+      if(warning.startsWith('Ask the operator'))ask++;
+      if((r.action==='ask')!==warning.startsWith('Ask the operator')||
+         (r.action==='expand')!==warning.startsWith('Check more lines')||
+         (!r.checked.length)!==warning.includes('No automated check applies'))
+        throw Error('Misleading warning '+id);
+      const visible=all('.bsPair .bsId').map(n=>n.textContent);
+      const added=all('.bsMore .bsId').map(n=>n.textContent);
+      for(const row of all('.bsPair li')){
+        const code=row.querySelector('.bsId').textContent;
+        const hold=({m01:'695484',m03:'695483'})[code];
+        if(hold?!row.querySelector('.bsOnHold')?.textContent.includes(hold):row.querySelector('.bsOnHold'))
+          throw Error('Wrong hold on '+id);
+      }
+      if(visible.join()!==q.order.meaning.join()||added.join()!==r.more.join())throw Error('Wrong lines '+id);
+      extra+=added.length;
+      const answer=!expected[id].length?'ask':expected[id].every(x=>visible.includes(x))?'pair':'more';
+      for(const button of all('[data-verdict]')){
+        button.click();
+        const reply=one('#bsAnswer').textContent;
+        if((answer===button.dataset.verdict)!==reply.startsWith('Matches')||
+           all('[data-verdict][aria-pressed=true]').length!==1)throw Error('Wrong verdict '+id);
+        choices++;
+      }
+    }
+    return [ask,extra,choices];
+  },{reference:audit,expected:labels});
+  assert.deepEqual(outcomes,[18,3,180]);
+  await back.click();
+  await at('#bsFacts').click();
+  assert.equal(await at('#bsFactId').inputValue(),'N59');
+  await press('Escape');
+  assert.ok(p.url().endsWith('#boston'));
+  console.log(width,'checked 300 rankings, six withdrawals and restorations, 180 decisions, keyboard and return path');
 }
 (async()=>{
   const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,headless:true});
