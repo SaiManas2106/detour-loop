@@ -8,6 +8,7 @@ Detour Loop helps transit bulletin editors catch detours that send riders from o
 
 | What would change your mind? | Check the result in your browser |
 |---|---|
+| Would a text search be enough? | [Compare a draft with its alert](https://saimanas2106.github.io/detour-loop/demo/#shortlist). Numbers find 6 of 9 clear lines, keywords find 8 and numbers plus local places find all 9. [Check the five cases](shortlist.md). |
 | Would waiting for a new alert work? | [Read both exit instructions](https://saimanas2106.github.io/detour-loop/verify/#boston), then [inspect a cancelled reminder](https://saimanas2106.github.io/detour-loop/verify/#reminders). |
 | Did search change the decision? | [Exclude ambiguous lines](https://saimanas2106.github.io/detour-loop/verify/#drafts). Then [compare Glen with Forge](https://saimanas2106.github.io/detour-loop/verify/#search) at two, three and nine lines. |
 | How far do these results travel? | [Inspect one of 268 revisited passages](https://saimanas2106.github.io/detour-loop/verify/#languages). [Recalculate the engine medians](https://saimanas2106.github.io/detour-loop/verify/#speed) separately from staff time. |

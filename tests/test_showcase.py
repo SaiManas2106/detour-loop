@@ -21,7 +21,8 @@ class ShowcaseTest(unittest.TestCase):
         self.assertNotIn("data:video", page)
         for k in ("brief", "fullDesk", "walkStage", "backBrief", "tryBusan", "shiftNorway",
                   "walkMetrics", "walkOutcomes", "fieldAudit", "walkDecision", "decisionAudit", "headingAudit",
-                  "clockAudit", "clockPeriod", "clockStudy", "clockClose"):
+                  "clockAudit", "clockPeriod", "clockStudy", "clockClose", "shortlistAudit", "shortStudy",
+                  "shortClose", "shortStation", "shortRules", "verifyReview"):
             self.assertEqual(page.count('id="' + k + '"'), 1)
         self.assertNotRegex(page, r'(?:src|href)="/|pcsk_|DL1-|private-reviews/')
         audit = json.loads(page.split('id="fieldAudit">', 1)[1].split('</script>', 1)[0])

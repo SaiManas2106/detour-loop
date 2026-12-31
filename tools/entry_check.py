@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools import aichi_review, board_review, change_audit, change_demo, field_loss, rouen_review, shuttle_review, staged_review
 from tools import clock_audit, editor_briefing, platform_review, review_marks, search_recovery, timed_review
+from tools import shortlist
 
 SITE = "https://saimanas2106.github.io/detour-loop/"
 REPO = "https://github.com/SaiManas2106/detour-loop"
@@ -26,7 +27,7 @@ DEPLOYED = {
     "briefing/": "3762b39550bab7d0636773b438e1fe8f7e7a6ba76d4162bd3a4727060e47185d",
     "changes/": "3070fa85c683f8b3d24430fc05972eed1245a568192541be937de27ef9312461",
     "": "36dff5e826f8092acc285fd28bfc3e1466dd7f011c19228867b887541c02cc71",
-    "demo/": "0b704542495394dd0cb2e71b9aa7a63031ab74744a8035eca4952b3de7c94942",
+    "demo/": "8d1687e92f72aee003598dc8b7c79f20e652b36c1780fc0fe0c2e4543c6e1908",
     "window/": "7b4c78ead324f848eb1e5fd08dfe7470020316b775981576a4f64b9c92b0537c",
     "review/": "2272ba1954a1035f5d67b33b3c58ff5c8b43f3716efc7aa5efd6b47eb2e768de",
 }
@@ -74,6 +75,11 @@ def evidence(html, trace, panel):
             "The simulated reader missed an available fact")
     boston = data["observations"]["maverick"]
     check_timeline(boston, trace)
+    comparison = shortlist.calculate(data)
+    shortlist.check_report(comparison, (ROOT / "docs/shortlist.md").read_text(encoding="utf-8"))
+    require(block(html, "shortlistAudit") == comparison, "Reconcile the number and keyword comparison")
+    require(SITE + "verify/#drafts" in html and SITE + "verify/#search" in html,
+            "The demo needs both verification links")
     recovery = search_recovery.verify(trace, data["observations"])
     reviews = review_marks.verify(trace)
     periods = clock_audit.verified_data()
@@ -129,6 +135,7 @@ def evidence(html, trace, panel):
     require((recovery["all_lines"], recovery["with_ranks"], recovery["clear_kept"]) ==
             (measures["all"]["lines"], first["lines"], first["strict"]["tp"]), "Check conflict snapshots")
     return dict(**recovery, briefing=editor_briefing.facts(briefing), marks=reviews["stats"], clock=clock,
+                shortlist=comparison["totals"],
                 pairs=costs["pairs"]["lines"], rest=costs["rest"]["lines"],
                 pair_clicks=costs["pairs"]["expansions"], rest_clicks=costs["rest"]["expansions"],
                 panel_languages=len(languages), observations=len(trace), searches=counts["connected"], reuses=counts["cached"],
@@ -150,6 +157,7 @@ def evidence(html, trace, panel):
 
 def guide(f):
     b = f["briefing"]
+    lists = f["shortlist"]
     m = f["marks"]
     c = f["clock"]
     return f"""# Detour Loop in one minute
@@ -162,6 +170,7 @@ def guide(f):
 
 | What would change your mind? | Check the result in your browser |
 |---|---|
+| Would a text search be enough? | [Compare a draft with its alert]({SITE}demo/#shortlist). Numbers find {lists['number']['found']} of {f['clear']} clear lines, keywords find {lists['keyword']['found']} and numbers plus local places find all {f['clear']}. [Check the five cases](shortlist.md). |
 | Would waiting for a new alert work? | [Read both exit instructions]({SITE}verify/#boston), then [inspect a cancelled reminder]({SITE}verify/#reminders). |
 | Did search change the decision? | [Exclude ambiguous lines]({SITE}verify/#drafts). Then [compare Glen with Forge]({SITE}verify/#search) at two, three and nine lines. |
 | How far do these results travel? | [Inspect one of {f['passages']} revisited passages]({SITE}verify/#languages). [Recalculate the engine medians]({SITE}verify/#speed) separately from staff time. |
@@ -240,6 +249,10 @@ def verify_copy(f, readme, operator_doc, volunteer):
                f"{b['flagged']} of {b['events']} alerts", "docs/editor-briefing.md", SITE + "briefing/",
                "Unseen operators unverified", "Pinecone Sprites connector", "simulated failures",
                "node tools/recount.cjs", "66 source files", "web/recount.js",
+               SITE + "demo/#shortlist", "docs/shortlist.md",
+               f"numbers find {f['shortlist']['number']['found']} of {f['clear']} clear references",
+               f"keywords find {f['shortlist']['keyword']['found']}",
+               f"local place names find all {f['clear']}",
                *(SITE + "verify/#" + key for key in ("boston", "reminders", "drafts", "search", "languages", "speed")),
                SITE + "demo/", SITE + "demo/#heading", "08:00", "10:15", SITE + "changes/", "docs/entry-evidence.md"]
     for phrase in phrases:

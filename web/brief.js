@@ -39,6 +39,7 @@
   // Use only facts visible at the selected checkpoint. The later edit is not
   // available for the 08:00 decision. The annual counts are a local replay.
   const timing=JSON.parse($('#clockAudit').textContent);
+  const shortlist=createShortlistGuide(recording,JSON.parse($('#shortlistAudit').textContent),setFragment);
   const studyBox=$('#clockStudy'), period=$('#clockPeriod');
   const numberOf=n=>n.toLocaleString('en-US');
   const interval=n=>[n>=3600?Math.floor(n/3600)+' h':'',Math.floor(n%3600/60)+' min',n%60+' s'].filter(Boolean).join(' ');
@@ -48,7 +49,8 @@
     const title=$('#walkTitle'), intro=host.querySelector('.walkIntro'), track=$('#clockTrack');
     title.textContent=edited?'What if we’d waited?':elapsed?'Why check again?':scenarios[0][1];
     intro.textContent=edited?'The first edit came '+interval(update-due)+' after both estimates expired. Waiting for new wording would have missed the 08:00 check.':
-      elapsed?'Both estimates expired '+interval(snap.at-due)+' ago. A quiet feed doesn’t tell you whether either elevator is working.':scenarios[0][2];
+      elapsed?'Both estimates expired '+interval(snap.at-due)+' ago. A quiet feed doesn’t tell you whether either elevator is working.':
+      snap.status==='loop'?'Two alerts send riders back and forth between broken elevators. Detour Loop checks your station bulletin and flags the directions to hold.':scenarios[0][2];
     track.hidden=!(elapsed||edited);
     track.replaceChildren();
     if(track.hidden)return;
@@ -160,15 +162,18 @@
     const a=snap.notices[0].lift,b=later?snap.notices[1].lift:snap.links.find(r=>r.from===a).to;
     const held=affectedLines(snap);
     const searchStep={connected:'Searched Pinecone',idle:'Skipped search',cached:'Reused ranking'}[snap.connector];
-    const bar=board('Maverick  /  Blue Line','Sprite replay · '+searchStep,
+    const bar=board('Maverick  /  Blue Line','Fly Sprite replay · '+searchStep,
       later?'<div class="walkScene" role="img" aria-label="'+
         (revised?'Both alerts now mention a shuttle. Verify the change.':'Neither lift has a confirmed status at this time.')+
         '">'+lift(a,revised)+'<div class="walkArrow"><b>'+(revised?'Shuttle listed':'Estimates expired')+
         '</b></div>'+lift(b,revised)+'</div>':diagram(a,b,both));
     const clocks=controls('Boston time',snapshots.slice(0,4).map(s=>time(s.at).slice(0,5)));
     const lines='<details id="practiceLines"><summary>'+(later?'Which lines still need review?':'Which draft lines are on hold?')+
-      '</summary>'+held.map(d=>'<p class="practiceLine"><b>'+(later?'Recheck':'Hold')+' · '+esc(d.basis)+
-      '</b><br>'+esc(d.text)+'</p>').join('')+
+      '</summary>'+held.map(d=>{
+        const n=snap.notices.find(item=>d.matched.includes(item.lift));
+        return '<p class="practiceLine"><b>'+(later?'Recheck':'Hold')+' · '+esc(d.basis)+
+          (n?' · Lift '+esc(n.lift)+' · Alert '+esc(n.id):'')+'</b><br>'+esc(d.text)+'</p>';
+      }).join('')+
       '<p>Example bulletin. Other lines stay in the draft.</p><div id="practicePanel"></div></details>';
     const note='<p id="practiceNote" hidden></p>';
     const start=bar+'<div class="walkBody">'+clocks;
@@ -189,6 +194,7 @@
       result('Boston time · '+time(snap.at),snap.title,both?
         'Hold '+held.length+' lines, including the entrance named only by place. Ask for a separate accessible route.':
         'Lift '+a+' points to '+b+'. There is no second alert yet. Verify the alternative before relying on it.')+
+      (both?'<button id="openShortlist" class="walkLink" aria-haspopup="dialog">What would a number search miss? <span aria-hidden="true">→</span></button>':'')+
       note+details('Read the original exit directions',quotes)+lines+'</div>';
   }
   function busan(){
@@ -305,12 +311,13 @@
       ' reused lift IDs and '+current.extra+' of '+closureAudit.rows.length+' unrelated IDs.</p>':locating?'<p class="placeProof">The desk pinpointed '+(now.changed+now.omitted)+' of '+2*now.cases+
         ' location edits in a controlled test, up from '+(before.changed+before.omitted)+'.</p>':'';
     host.innerHTML='<div><div class="walkTag">'+tag+'</div><h1 tabindex="-1" id="walkTitle">'+title+'</h1><p class="walkIntro">'+summary+'</p>'+proofLine+
-      (step===0?'<ol id="clockTrack" aria-label="What the editor knows in Boston" hidden></ol>':'')+'</div>'+
+      (step===0?'<ol id="clockTrack" aria-label="What the editor knows in Boston" hidden></ol>'+
+        '<button id="walkReview" class="walkPrimary" aria-controls="practiceLines"><b id="walkReviewLabel"></b><span aria-hidden="true">→</span></button>':'')+'</div>'+
       '<section class="walkPaper" id="walkCard" aria-label="Review example"></section>'+
       '<div class="walkFoot">'+(step===3?'<button id="tryDecision" class="walkPrimary">Try an editor’s decision <span aria-hidden="true">→</span></button>':'')+
       (locating?'<button id="tryClosure" class="walkLink">Check a closed lift →</button>':'')+
       (step===2&&!locating&&!closing?'<button id="tryPlaces" class="walkLink">Try a lift without a number →</button>':'')+
-      (step===0?'<button id="walkReview" class="walkPrimary" aria-controls="practiceLines"><b id="walkReviewLabel"></b><span aria-hidden="true">→</span></button><div class="practiceLinks">':'')+
+      (step===0?'<div class="practiceLinks">':'')+
       '<button id="walkNext" class="'+(step===3||step===0?'walkLink':'walkPrimary')+'">'+next+'<span aria-hidden="true">→</span></button><button id="walkExplore" class="walkLink">'+more+(locating||closing?'':' ↗')+'</button>'+(step===0?'</div>':'')+'</div>';
     updateCard();
     if(focus){window.scrollTo(0,0);$('#walkTitle').focus({preventScroll:true})}
@@ -341,7 +348,14 @@
   function route(){
     const key=location.hash.slice(1);
     if(studyBox.open)studyBox.close();
-    if(key==='timing'){
+    shortlist.dismiss();
+    if(key==='shortlist'){
+      picked[0]=1;
+      step=0;
+      section='impact';
+      render(false);
+      shortlist.open();
+    }else if(key==='timing'){
       // Enter this view directly so an immediate reload cannot capture a
       // transient Boston fragment before the comparison opens.
       picked[0]=3;
@@ -375,6 +389,7 @@
   host.onclick=event=>{
     const btn=event.target.closest('button');
     if(!btn)return;
+    if(btn.id==='openShortlist')return shortlist.open();
     if(btn.id==='openClock'){
       openClock();
     }else if(btn.id==='walkReview'){

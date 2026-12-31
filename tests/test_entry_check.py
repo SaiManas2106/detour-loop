@@ -42,6 +42,9 @@ class ReleaseTests(TestCase):
         readme, operators, volunteer = [(gate.ROOT / p).read_text(encoding="utf-8") for p in
                                        ("README.md", "docs/operator-panel.md", "docs/volunteer.md")]
         gate.verify_copy(counts, readme, operators, volunteer)
+        for value in ("demo/#shortlist", "numbers find 6", "keywords find 8", "place names find all 9"):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                gate.verify_copy(counts, readme.replace(value, "stale"), operators, volunteer)
         for key in ("boston", "reminders", "drafts", "search", "languages", "speed"):
             target = gate.SITE + "verify/#" + key
             with self.subTest(page=key):
@@ -65,6 +68,11 @@ class ReleaseTests(TestCase):
                 gate.verify_copy({**counts, key: "9999"}, readme, operators, volunteer)
         with self.assertRaises(ValueError):
             gate.evidence(html, trace[:-1], panel)
+        lists = gate.block(html, "shortlistAudit")
+        raw = json.dumps(lists, separators=(",", ":"))
+        lists["totals"]["keyword"]["found"] += 1
+        with self.assertRaisesRegex(ValueError, "number and keyword comparison"):
+            gate.evidence(html.replace(raw, json.dumps(lists)), trace, panel)
         timing = gate.block(html, "clockAudit")
         raw = json.dumps(timing, separators=(",", ":"))
         timing["periods"]["2025"]["clock"] += 1
@@ -111,6 +119,8 @@ Compare 05:02, 05:05, 08:00 and 10:15. Try 858. Inspect Pinecone.
         self.assertIn("What if search fails?", page)
         self.assertIn('href="Editor-briefing.html"', page)
         self.assertIn('href="Verify-detour.html#search"', page)
+        self.assertIn('href="Detour-Loop-showcase.html#shortlist"', page)
+        self.assertIn('href="' + gate.SITE + 'demo/#shortlist"', page)
         self.assertIn('href="' + gate.SITE + 'briefing/"', page)
         self.assertNotIn('@BRIEFING@', page)
         self.assertIn('id="rehearse"', page)

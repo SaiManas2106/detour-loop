@@ -6,6 +6,8 @@ Review date · December 31, 2026 · Fly event page and submission form rechecked
 
 ## The first minute
 
+**Start with one sentence.** “For step-free entry, use the Lewis Courtyard entrance.” Would the editor find that line by searching for elevator 966? [Put it next to the alert heading](https://saimanas2106.github.io/detour-loop/demo/#shortlist) and select **Numbers + places**. The location is the connection. In [five fictional drafts](shortlist.md), number search missed three clear lines. Keyword search missed one. The local place list accounted for the difference. For a counterexample, switch to Wonderland. Both affected numbers are printed there.
+
 Start the [guided review](https://saimanas2106.github.io/detour-loop/demo/). Select **05:02**, then **05:05**. The second notice completes the loop. Choose **Review the 2 flagged lines**, **Mark reviewed**, then **Advance to 08:00**. The two notices are unchanged. Why has the agent reopened the decision? Both estimates expired. Select **10:15**. The notices now mention a shuttle. Check the revised wording before rewriting either line.
 
 **If the judge asks for proof**, use the [separate recount](verification.md#recount-the-results-without-running-the-app). Follow alert 620448 to see why a reminder was cancelled. For search, compare Glen with Forge. With two lines, Pinecone finds every fact in 47 answerable questions and local word search in 43. At three lines that becomes 50 and 49. At nine both cover all 52. This tests where facts appear in a short list. It measures neither paid hours saved nor improved passenger outcomes.

@@ -273,6 +273,7 @@ def main():
         ("review schedules", [*PYTHON, "tools/recheck.py"]),
         ("hourly workload", [*PYTHON, "tools/workload.py"]),
         ("draft workload", [*PYTHON, "tools/impact.py"]),
+        ("number, word, place and ranked lists", [*PYTHON, "tools/shortlist.py"]),
         ("replay", [*PYTHON, "tools/replay.py"]),
         ("guided showcase", [*PYTHON, "tools/showcase.py"]),
         ("review marks and expired estimates", [*PYTHON, "tools/review_marks.py"]),

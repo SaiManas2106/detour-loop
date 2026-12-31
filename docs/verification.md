@@ -23,6 +23,8 @@ Use **Save results and file hashes** to keep a local JSON report with all six pe
 
 ## Recorded verification history
 
+**December 31 · Can text search do the job?** [Compare the four choices](https://saimanas2106.github.io/detour-loop/demo/#shortlist). Each uses the same historical checkpoint and fictional draft. The [recount](shortlist.md) checks the source headings, time bounds, draft wording, matched places, held lines and search ranks for all five stations. The new comparison of literal keywords is exploratory. The model and stored observations are unchanged.
+
 **December 31 · Rehearse the question about timing.** In Boston, select 08:00 and then 10:15. The first checkpoint shows only the expired estimates. The second reveals the time of the first revised notice. [Compare all six periods or choose a year](https://saimanas2106.github.io/detour-loop/demo/#timing). The table separates checks triggered by time from obsolete prompts. The comparison runs in the browser with a separate copy of the audited counts. The recorded Sprite observations and Pinecone results remain unchanged.
 
 **December 31 · When should an editor check again?** In a [local replay of 12,348 Boston alerts](review-clock.md), the queue matched a separate SQL reconstruction on all 32,622 tasks. Of these, 31,737 followed source updates and 885 followed time alone. A calendar that kept every announced deadline would have added 358 obsolete reminders. We rebuilt the six annual samples from the pinned archive, covering 2021 through December 27, 2026 with a separate cutoff each year. This test ran offline. It measures prompts, with no claim about staff time. [Comparison plan](clock-plan.md) · [Run the audit](../tools/clock_audit.py)

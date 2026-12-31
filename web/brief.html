@@ -1,7 +1,10 @@
 <div id="brief">
   <header class="walkTop"><div class="walkWidth">
     <div class="brand"><img src="/mark.svg" width="36" height="36" alt="">Detour Loop</div>
-    <button id="openDesk">Open review desk <span aria-hidden="true">↗</span></button>
+    <div class="walkTools">
+      <a id="verifyReview" href="https://saimanas2106.github.io/detour-loop/verify/" target="_blank" rel="noopener noreferrer">Verify<span> results</span> ↗</a>
+      <button id="openDesk">Open review desk <span aria-hidden="true">↗</span></button>
+    </div>
   </div></header>
   <main class="walkWidth" id="walkMain">
     <div id="walkRoute" role="group" aria-label="Explore the agent">
@@ -16,6 +19,34 @@
       <noscript>Enable JavaScript to try the review. No sign-in or network access is needed.</noscript>
     </div>
     <section id="walkDecision" hidden aria-label="Compare draft evidence"></section>
+    <dialog id="shortStudy" aria-labelledby="shortTitle">
+      <div class="shortTop"><span class="walkTag">Historical alerts · Example drafts</span>
+        <button id="shortClose" autofocus>Close <span aria-hidden="true">×</span></button>
+      </div>
+      <h2 id="shortTitle">Which lines would a search miss?</h2>
+      <div id="shortMethods" role="group" aria-label="Choose a search method">
+        <button data-method="number">Numbers only</button>
+        <button data-method="keyword">Lift keywords</button>
+        <button data-method="place">Numbers + places</button>
+        <button data-method="revised">Add Pinecone</button>
+      </div>
+      <div id="shortStats"></div>
+      <div class="shortStation"><label for="shortStation">Inspect a draft</label><select id="shortStation"></select>
+        <span id="shortMoment"></span></div>
+      <div id="shortExample"></div>
+      <div id="shortReadout" role="status" aria-atomic="true"></div>
+      <details id="shortLines"><summary></summary><ol></ol></details>
+      <details id="shortRules"><summary>How were the lines counted?</summary>
+        <p>Each draft uses the second recorded checkpoint at its station. We counted nine clear references and kept three ambiguous ones separate. An extra line is a question for the editor. It does not prove a conflict.</p>
+        <p>The editor can read every sentence. The counts measure the first list shown, without measuring staff time. A simple rule adding unnumbered lift mentions to number and place matches returned the same 12 lines as the ranked list.</p>
+        <p>On the private Fly Sprite, the Pinecone connector ranked the draft lines. A local rule using those recorded ranks adds two questions. Holds come from the notices. This replay makes no live requests.</p>
+        <a href="https://github.com/SaiManas2106/detour-loop/blob/main/docs/shortlist.md" target="_blank" rel="noopener noreferrer">Read the method and line IDs ↗</a>
+      </details>
+      <div class="shortLinks">
+        <a href="https://saimanas2106.github.io/detour-loop/verify/#drafts" target="_blank" rel="noopener noreferrer">Check the draft labels ↗</a>
+        <a href="https://saimanas2106.github.io/detour-loop/verify/#search" target="_blank" rel="noopener noreferrer">Where does ranking help? ↗</a>
+      </div>
+    </dialog>
     <dialog id="clockStudy" aria-labelledby="clockHeading">
       <div class="clockTop"><span class="walkTag">Boston · Local replay</span><button type="button" id="clockClose" autofocus>Close <span aria-hidden="true">×</span></button></div>
       <h2 id="clockHeading">Which reminders still matter?</h2>

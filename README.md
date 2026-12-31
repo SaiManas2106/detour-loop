@@ -14,6 +14,8 @@ Use the historical [Boston replay](https://saimanas2106.github.io/detour-loop/de
 2. **Advance to 08:00.** Neither notice changed. Why did the agent reopen the decision? At **10:15**, both notices finally mention a shuttle.
 3. **Check the role of search.** In [Evidence](https://saimanas2106.github.io/detour-loop/demo/#evidence), choose **Add Pinecone ranks**. A third line deserves a look. The two holds stay put.
 
+**Would a text search be enough?** [Compare the draft with the alert](https://saimanas2106.github.io/detour-loop/demo/#shortlist). “For step-free entry, use the Lewis Courtyard entrance.” That sentence never says *elevator* or *966*. Across five fictional drafts, numbers find 6 of 9 clear references, keywords find 8 and numbers plus local place names find all 9. [Inspect every method and exception](docs/shortlist.md).
+
 Both estimates expired at 07:02:24. The first edit came at 10:13:55. [Inspect the three-hour gap](https://saimanas2106.github.io/detour-loop/verify/#boston). Across **12,348 Boston alerts**, a local replay kept all **885 time-triggered checks** and avoided **358 obsolete reminders** compared with keeping every announced deadline. [Compare reminder policies](https://saimanas2106.github.io/detour-loop/demo/#timing) · [Recount by year](https://saimanas2106.github.io/detour-loop/verify/#reminders) · [Check the timing method](docs/review-clock.md).
 
 [![Maverick’s two conflicting directions and the editor’s decision](docs/guided-review.png)](https://saimanas2106.github.io/detour-loop/demo/)

@@ -484,6 +484,82 @@ async function practice(p,fit){
   await fit();
 }
 
+async function shortLists(p,fit){
+  const at=s=>p.locator(s);
+  const study=at('#shortStudy');
+  assert.equal(await at('#verifyReview').getAttribute('href'),'https://saimanas2106.github.io/detour-loop/verify/');
+  assert.ok(await at('#walkReview').evaluate(b=>b.getBoundingClientRect().bottom<=innerHeight));
+  await at('#openShortlist').focus();
+  await p.keyboard.press('Enter');
+  await study.waitFor();
+  assert.ok(p.url().endsWith('#shortlist'));
+  assert.ok(await at('#shortClose').evaluate(el=>el===document.activeElement));
+  await p.keyboard.press('Tab');
+  assert.equal(await p.evaluate(()=>document.activeElement.dataset.method),'number');
+  const raw=JSON.parse(await at('#recording').textContent());
+  const proof=raw.research.impact;
+  const counts={number:[6,6,0],keyword:[13,8,5],place:[10,9,1],revised:[12,9,3]};
+  const seen=new Set();
+  await at('#shortLines summary').click();
+  for(const [method,[opened,found,other]] of Object.entries(counts)){
+    const button=at('#shortMethods [data-method="'+method+'"]');
+    await button.focus();
+    await p.keyboard.press('Space');
+    assert.equal(await button.getAttribute('aria-pressed'),'true');
+    assert.equal(await at('#shortMethods [aria-pressed=true]').count(),1);
+    assert.deepEqual(await at('#shortStats strong').allTextContents(),[opened+' / 22',found+' / 9',String(other)]);
+    const status={Found:0,Extra:0,Missed:0,Outside:0};
+    for(const c of proof.cases){
+      await at('#shortStation').selectOption(c.station);
+      const snap=raw.observations[c.station][1];
+      assert.equal(await at('#shortLines li').count(),snap.drafts.length);
+      const lines=await at('#shortLines li').evaluateAll(nodes=>nodes.map(el=>({
+        id:el.dataset.line,status:el.dataset.status,text:el.querySelector('span').textContent
+      })));
+      for(const [i,d] of snap.drafts.entries()){
+        const match=method==='keyword'?/\b(?:lift|elevator)s?\b/i.test(d.text):c.methods[method].includes(d.id);
+        const clear=c.expected.includes(d.id)&&!proof.ambiguous.includes(d.id);
+        const state=match?(clear?'Found':'Extra'):(clear?'Missed':'Outside');
+        assert.deepEqual(lines[i],{id:d.id,status:state,text:d.text});
+        status[state]++;
+        seen.add(d.id);
+      }
+      const result=await at('#shortExample').innerText();
+      if(c.station==='maverick'&&method!=='revised'){
+        assert.deepEqual(await at('#shortExample mark').allTextContents(),['Lewis Courtyard','Lewis Courtyard']);
+        assert.ok(result.includes(snap.notices[1].header));
+        assert.match(result,method==='place'?/Found the place/:/Missed a clear/);
+      }
+      if(c.station==='wonderland')assert.match(result,/numbers are enough/);
+      if(c.station==='quincy-adams')assert.match(result,/806 or 807/);
+      if(method==='revised'&&snap.additional_review.length){
+        assert.match(result,/Rank 3/);
+        assert.ok(result.includes(snap.drafts.find(d=>d.id===snap.additional_review[0].id).text));
+      }
+      assert.deepEqual(await study.evaluate(d=>[d,...d.querySelectorAll('div,ol,li,button,select')]
+        .filter(el=>el.clientWidth&&el.id!=='shortReadout'&&el.scrollWidth>el.clientWidth+1)
+        .map(el=>el.id||el.tagName)),[]);
+    }
+    assert.deepEqual(status,{Found:found,Extra:other,Missed:9-found,Outside:22-opened-(9-found)});
+  }
+  assert.equal(seen.size,22);
+  await at('#shortRules summary').click();
+  assert.match(await at('#shortRules').innerText(),/same 12 lines/);
+  await fit();
+  await p.keyboard.press('Escape');
+  await study.waitFor({state:'hidden'});
+  assert.ok(p.url().endsWith('#boston'));
+  assert.ok(await at('#openShortlist').evaluate(el=>el===document.activeElement));
+  await at('#openShortlist').click();
+  assert.equal(await at('#shortStation').inputValue(),'maverick');
+  assert.equal(await at('#shortLines').evaluate(e=>e.open),false);
+  assert.equal(await at('#shortRules').evaluate(e=>e.open),false);
+  assert.equal(await at('#shortMethods [aria-pressed=true]').getAttribute('data-method'),'number');
+  await at('#shortClose').click();
+  assert.equal(await study.isVisible(),false);
+  assert.equal(await at('#walkCard [aria-pressed=true]').textContent(),'05:05');
+}
+
 async function tour(p,width){
   const at=s=>p.locator(s);
   const click=s=>at(s).click();
@@ -497,10 +573,12 @@ async function tour(p,width){
   assert.equal(await at('#fullDesk').isVisible(),false);
   assert.equal(await at('#film').count(),Number(film));
   assert.match(await at('#walkCard').innerText(),/Hold conflicting directions/);
+  await shortLists(p,fit);
   await fit();
   await at('[data-pick="0"]').focus();
   await p.keyboard.press('Enter');
   assert.match(await at('#walkCard').innerText(),/Verify the fallback/);
+  assert.equal(await at('#openShortlist').count(),0);
   await at('#walkCard summary').first().click();
   assert.doesNotMatch(await at('#walkCard').innerText(),/695484/);
   assert.deepEqual(await at('#walkCard [data-pick]').allTextContents(),['05:02','05:05','08:00','10:15']);
@@ -658,6 +736,13 @@ async function tour(p,width){
         }
       }
       if(!published&&width===1366){
+        await p.goto(url+'#shortlist');
+        await p.locator('#shortClose').waitFor();
+        await p.reload();
+        await p.locator('#shortClose').waitFor();
+        assert.ok(p.url().endsWith('#shortlist'));
+        await p.keyboard.press('Escape');
+        assert.ok(p.url().endsWith('#boston'));
         await p.goto(url+'#timing');
         await p.locator('#clockClose').waitFor();
         await p.reload();
