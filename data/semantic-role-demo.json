@@ -1,0 +1,65 @@
+{
+  "lines": {
+    "quote": "The bike surcharge is 30 SEK per trip.",
+    "purpose": "The bike surcharge helps us cover the cost of securing bicycles on board.",
+    "checklist": "Show photo ID, a confirmation number and the payment card you used."
+  },
+  "questions": {
+    "reason": [
+      "Why is there a surcharge for a bike?",
+      "purpose"
+    ],
+    "cost": [
+      "How much is the bike surcharge?",
+      "quote"
+    ],
+    "requirements": [
+      "What documents do I have to show for a bike booking?",
+      "checklist"
+    ]
+  },
+  "scores": {
+    "reason": {
+      "quote": [
+        -2.7328126430511475,
+        3.6040115356445312
+      ],
+      "purpose": [
+        -0.4099760353565216,
+        7.143054008483887
+      ],
+      "checklist": [
+        0.26589593291282654,
+        -11.322005271911621
+      ]
+    },
+    "cost": {
+      "quote": [
+        5.536195278167725,
+        8.864498138427734
+      ],
+      "purpose": [
+        -5.270975112915039,
+        2.3667664527893066
+      ],
+      "checklist": [
+        -0.27564340829849243,
+        -11.356206893920898
+      ]
+    },
+    "requirements": {
+      "quote": [
+        -1.7635053396224976,
+        -9.336589813232422
+      ],
+      "purpose": [
+        -2.679422616958618,
+        -9.189589500427246
+      ],
+      "checklist": [
+        5.185667037963867,
+        -7.759734153747559
+      ]
+    }
+  }
+}
