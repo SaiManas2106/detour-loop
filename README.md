@@ -16,6 +16,8 @@ For a second case, [find the last boat, then withdraw its departure time](https:
 
 **What if the draft lacks the answer?** [Try a rider’s question](https://saimanas2106.github.io/detour-loop/demo/#facts). An elevator number cannot tell you whether a power chair and companion will fit. The local check flagged 18 of 20 missing facts in development. [See how it fared on published transit FAQs](docs/evidence-check.md).
 
+**What if the editor picks the wrong line?** Run `python -B tools/review_question.py --case L01` to see two local models find a public exit when the first two results describe an evening van and a staff-only lift. On 60 new questions from four operators, the optional check surfaced three more published answers while keeping all 41 earlier hits. [Compare the reading cost, abstentions and mistakes](docs/semantic-review.md).
+
 ## Try the decision in one minute
 
 [Open the historical Boston case](https://saimanas2106.github.io/detour-loop/demo/#minute). No sign-in. The draft is fictional. Your choices disappear on reload.

@@ -1,5 +1,7 @@
 # Can we answer the rider’s question?
 
+**New local comparison.** [Try a second opinion before citing a passage](semantic-review.md). The optional check compares active lines on meaning and keeps the existing missing-detail warnings. The browser exercise below still replays the original checks.
+
 [Try the evidence check](https://saimanas2106.github.io/detour-loop/demo/#facts) and choose an action before looking at the practice key. Try **Next example** to see a case where looking deeper helps.
 
 **A rider asks whether a power chair and companion can fit side by side.** The top Pinecone result names the right elevator. The second discusses platform safety. Neither gives the cabin dimensions. The local check looks through all six active draft lines, flags the missing clearance detail and asks the editor to consult the operator. Alert 695483 also keeps the busway sentence on hold.

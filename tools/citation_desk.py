@@ -14,7 +14,7 @@ from evidence_check import assess
 from tools import citation_run
 
 
-def explain(question, active, selected, show):
+def explain(question, active, selected, show, comparing=False):
     """Keep warnings separate from citations and use no relevance key."""
     check = assess(question, active, selected)
     if check.missing:
@@ -24,13 +24,35 @@ def explain(question, active, selected, show):
         for line in check.cues[label]:
             show(line + "  " + active[line])
     if not check.cues:
-        show("Manual review · No automated check applies. Verify every requested fact.")
+        if comparing:
+            show("Manual review · No matching detail rule. Verify every requested fact.")
+        else:
+            show("Manual review · No automated check applies. Verify every requested fact.")
     elif check.action == "review":
         show("Possible evidence · Verify the scope and wording for " + ", ".join(check.cues) + ".")
     return check
 
 
-def choices(book, key, lookup, read, show):
+def compare(verifier, question, active, selected, show):
+    """Offer one more current source. A model failure must not bypass a detail warning."""
+    if verifier is None or not selected:
+        return None
+    try:
+        hint = verifier.check(question, active, selected).compare
+        if hint is not None and (hint in selected or hint not in active):
+            raise ValueError("Invalid comparison")
+    except Exception:
+        show("Comparison unavailable. Check the full draft manually.")
+        return None
+    if hint is None:
+        show("No clear alternative. The comparison cannot confirm an answer.")
+    else:
+        show("Both models favor another line. Compare it before citing. Any missing facts still need checking.")
+        show(hint + "  " + active[hint])
+    return hint
+
+
+def choices(book, key, lookup, read, show, verifier=None):
     question = book.questions[key]
     docs = book.pools[question["station"]][0]
     show(question["query"])
@@ -51,22 +73,32 @@ def choices(book, key, lookup, read, show):
     for key_id in first:
         show(key_id + "  " + docs[key_id]["text"])
     current = {i: doc["text"] for i, doc in docs.items() if i in active}
-    explain(question["query"], current, first, show)
+    explain(question["query"], current, first, show, comparing=verifier is not None)
+    compare(verifier, question["query"], current, first, show)
     if view["cited"]:
         show("Prior citations · " + ", ".join(view["cited"]) + " · " + view["state"])
     while True:
         action = read("Cite line IDs separated by spaces, * for all active lines, Enter to leave unchanged > ").strip()
-        if action != "*":
-            break
-        for line in sorted(active):
-            show(line + "  " + docs[line]["text"])
-    if action:
+        if not action:
+            return
+        if action == "*":
+            for line in sorted(active):
+                show(line + "  " + docs[line]["text"])
+            continue
         lines = action.split()
         if not set(lines) <= active or len(set(lines)) != len(lines):
             raise ValueError("Cite distinct current lines at this station")
         # A top result might be absent from the actual selection. Preserve the same
         # version token across the intervention so a concurrent withdrawal wins.
-        check = explain(question["query"], current, lines, show)
+        check = explain(question["query"], current, lines, show, comparing=verifier is not None)
+        hint = compare(verifier, question["query"], current, lines, show)
+        if hint is not None:
+            response = read("Type edit to choose again, Enter to keep these IDs, or defer to cancel > ").strip()
+            if response == "edit":
+                continue
+            if response:
+                show("Deferred. No citation changed.")
+                return
         if check.action != "review":
             confirmation = read("Enter to defer, or type VERIFIED if you checked every detail yourself > ")
             if confirmation.strip() != "VERIFIED":
@@ -74,9 +106,10 @@ def choices(book, key, lookup, read, show):
                 return
         book.cite(key, lines, view["token"])
         show("Citations saved. The editor decides what to publish.")
+        return
 
 
-def session(book, lookup, read=input, show=print):
+def session(book, lookup, read=input, show=print, verifier=None):
     show("Fictional practice station drafts · No live travel information")
     while True:
         outstanding = book.pending()
@@ -89,7 +122,7 @@ def session(book, lookup, read=input, show=print):
             if cmd == "quit":
                 return
             if cmd in book.questions:
-                choices(book, cmd, lookup, read, show)
+                choices(book, cmd, lookup, read, show, verifier=verifier)
                 continue
             parts = cmd.split()
             if len(parts) != 2 or parts[0] not in ("withdraw", "restore"):
@@ -110,7 +143,12 @@ def main():
     options.add_argument("--live", action="store_true", help="Private Sprite only. Search each opened question once.")
     options.add_argument("--shift", metavar="STATION", help="Open six saved questions at one station, e.g. maverick")
     parser.add_argument("--book", type=Path, help="Local SQLite path for this edition")
+    comparison = parser.add_mutually_exclusive_group()
+    comparison.add_argument("--semantic", action="store_true", help="Replay two local scorers on fictional drafts")
+    comparison.add_argument("--models", type=Path, help="Compare the current draft with two installed CPU models")
     args = parser.parse_args()
+    if args.live and args.semantic:
+        parser.error("Use recorded comparisons only with recorded searches")
     if args.live:
         if os.getenv("DETOUR_PINECONE") != "hybrid":
             parser.error("Private hybrid connector required")
@@ -146,8 +184,20 @@ def main():
     db = args.book or ROOT / ".state" / ("citations-" + edition + ".sqlite")
     db.parent.mkdir(exist_ok=True, parents=True)
     print("Pinecone · " + ("Private connector" if args.live else "Recorded results · Offline"))
+    verifier = None
+    if args.models or args.semantic:
+        from semantic_review import Verifier
+        from tools.semantic_practice import Recorded
+        try:
+            verifier = Verifier.open(args.models) if args.models else Recorded()
+            print("Second opinion · " + ("Local CPU" if args.models else "Recorded scores") + " · Advice only")
+        except Exception:
+            print("Comparison unavailable. Continue with detail checks and manual review.")
     with ReviewBook(db, data["pools"], data["questions"], mode) as book:
-        session(book, lookup)
+        if verifier is None:
+            session(book, lookup)
+        else:
+            session(book, lookup, verifier=verifier)
 
 
 if __name__ == "__main__":

@@ -284,6 +284,8 @@ def main():
         ("Pinecone ranks and source withdrawals", [*PYTHON, "tools/citation_audit.py"]),
         ("New questions and Boston copy review", [*PYTHON, "tools/shift_audit.py"]),
         ("Draft detail warnings and FAQ comparison", [*PYTHON, "tools/evidence_audit.py"]),
+        ("Unseen operator questions and fictional conditions", [*PYTHON, "tools/semantic_audit.py"]),
+        ("Source and warning retention on practice drafts", [*PYTHON, "tools/semantic_practice.py"]),
         ("Sprite restart and saved citations", [*PYTHON, "tools/citation_page.py"]),
         ("Pinecone review freshness", [*PYTHON, "tools/citation_page.py", "--check"]),
         ("review marks and expired estimates", [*PYTHON, "tools/review_marks.py"]),
