@@ -1,0 +1,8 @@
+# Fresh wording and changed conditions
+
+The 60 public FAQ questions have been scored. A pretrained model might have encountered them online. This second check uses [18 new, fictional questions](../data/semantic-scenarios.json) written after that run with the same frozen models and decision rule. No operator data, outcomes or human participants. The author of the test also supplied the [key](../data/semantic-scenario-key.json). This is a targeted stress test with AI assistance, separate from the operator comparison. Freeze both files before running either scorer on these texts. Keep all misses.
+
+- Start with the two lines returned by the existing local BM25 at the relevant station. Add the existing deterministic suggestions. Then run the unchanged semantic comparison. Count complete support before and after each step for 12 answerable questions. Count lines read, losses and optional additions. Include the lexical next available line on exactly the same questions as a cost control.
+- On the six unanswered questions, count explicit missing-detail warnings and any tempting extra lines separately. Neither a score nor an absence of warnings can establish support.
+- For each question with one required line, separately compare it against the highest lexical alternative, reporting both directions and abstentions. In particular S01 and S02 differ only by a time. Test whether the correct change of lift is reflected in actual suggestions. Retaining both candidate lines does not resolve a conditional instruction.
+- Do not use any of these results to change thresholds, model selection, questions or answers. This exercise cannot show human performance, field accuracy or the value of live Pinecone retrieval.

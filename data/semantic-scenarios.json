@@ -1,0 +1,62 @@
+{
+  "Kiln Arcade": {
+    "lines": {
+      "K1": "Lift 408 at the pottery hall is closed for repair throughout the fair.",
+      "K2": "Fair visitors arriving on platform 6 can reach the market without stairs using lift 481 beside the clay display.",
+      "K3": "Lift 418 serves platform 6 during the fair but only for exhibitors moving crates.",
+      "K4": "For the return from the market to platform 6, use lift 806 beside the kiln mural. The pottery hall gate is exit only.",
+      "K5": "A temporary ticket counter opens beside the clay display at 09:15.",
+      "K6": "Meet the platform assistant by the glazed clock. The assistant is on duty from 07:30.",
+      "K7": "Wheelchair users can board the level shuttle to Copper Lane at bay C.",
+      "K8": "The free shuttle to Copper Lane makes its final departure at 21:40."
+    },
+    "questions": {
+      "K01": "Which elevator can a visitor ride from track six to the market while the fair is on?",
+      "K02": "Coming back from the market for a train on platform 6, which lift do I take?",
+      "K03": "Where will someone meet me to help with boarding, and when do they start?",
+      "K04": "I need the accessible bus to Copper Lane. Where does it leave from and when is the last one?",
+      "K05": "How wide is the opening into lift 481?",
+      "K06": "Can I take a bicycle on the shuttle to Copper Lane?"
+    }
+  },
+  "Seagrass Cut": {
+    "lines": {
+      "S1": "Until 14:00 on Saturday, lift W2 links the pier with the train hall.",
+      "S2": "From 14:00 on Saturday, step-free access from the pier to the train hall moves to lift W9.",
+      "S3": "A separate lift, W8, connects the pier with the parking deck all day on Saturday.",
+      "S4": "Collect a ramp token at the round window opposite the model ship.",
+      "S5": "A ramp token expires 25 minutes after collection.",
+      "S6": "To borrow a station wheelchair, leave a deposit of £8 at the blue cabin.",
+      "S7": "Return the wheelchair to the blue cabin before 19:00 for a full refund of the deposit.",
+      "S8": "Return ferry tickets can be exchanged at the round window until 18:30."
+    },
+    "questions": {
+      "S01": "On Saturday at 13:45, which elevator gets me from the dock to the trains?",
+      "S02": "On Saturday at 14:15, which elevator gets me from the dock to the trains?",
+      "S03": "Where do I pick up the pass for the boarding ramp and how long can I keep it before it lapses?",
+      "S04": "What do I put down for a loan chair, and what must I do to get the money back?",
+      "S05": "How many people fit inside the elevator to the car park?",
+      "S06": "Can someone bring the ramp token out to my boat?"
+    }
+  },
+  "Larch Works": {
+    "lines": {
+      "L1": "The down escalator to Juniper Street is stopped. The lift beside it remains available to staff only.",
+      "L2": "For a step-free exit to Juniper Street, follow the green tiles through the bakery courtyard to elevator 67B.",
+      "L3": "For a step-free entrance from Juniper Street, take elevator 67A under the red canopy.",
+      "L4": "The green route shuts at dusk. After dusk a van replaces the step-free exit to Juniper Street.",
+      "L5": "To request the evening van, press the brass bell beside the old timetable.",
+      "L6": "The van drops passengers at the fountain on Juniper Street.",
+      "L7": "A daytime minibus from the bakery courtyard serves the college. All college trips cost £3.",
+      "L8": "The evening van carries folded strollers in its luggage compartment."
+    },
+    "questions": {
+      "L01": "In daylight, how do I get out to Juniper Street without steps?",
+      "L02": "I'm on Juniper Street trying to get into the station in the morning. Which elevator do I need?",
+      "L03": "Once it gets dark, what replaces the accessible way out and how do I summon it?",
+      "L04": "Where do I call for the evening ride and where will the driver let me out?",
+      "L05": "How much would I pay to take the evening van to Juniper Street?",
+      "L06": "Can a mobility scooter go in the van without being folded?"
+    }
+  }
+}
