@@ -1,0 +1,11 @@
+# Confirm the conservative fare check on new sources
+
+The [first version](../fare_policy.py) failed the [main test](fare-plan.md). On 51 screened clear pairs, useful warnings rose from 23 to 24 and false prompts rose from four to five. One earlier warning was lost. A group booking offer was allowed to stand in for a return-ticket discount. The [separate concession test](discount-plan.md) improved from ten useful and four false to twelve useful and two false, with no losses. Both records stay in the repository.
+
+The [revision](../fare_guard.py) requires a policy match for the requested product, customer and channel. A new comparison requires agreement on rank. It retains a previous warning when the selected answer ranks lower in both local models, or if multiple selections could have supplied the fact. Both tests above are now development evidence. Never retune the two models or alter the source keys.
+
+## One forward test
+
+- Freeze this change before selecting six new English public transport or fare program FAQ domains. Seek a mix of discount, eligibility, inclusion and reservation questions. Require eight usable items and four broad matches per domain. Only inspect structure and topic coverage before choosing. Use the same [sampling function](../tools/policy_panel.py), [rubric and success threshold](fare-plan.md). Exclude the earlier 1,207 normalized questions. Use one page per domain, up to 60 eligible items, first 12 matches and first four controls. No hand-picked distractors.
+- Commit source fingerprints, BM25 rivals and a passage-level key before inference. Keep every item, including difficult or ambiguous pairs. Only one direct and one insufficient answer qualifies for paired scoring. Report excluded counts, known sides and every changed warning. The primary metric covers all eligible broad matches. Preserve controls and individual topic and domain views.
+- Compare against the original [editor](../answer_roles.py) from [3cbf863](https://github.com/SaiManas2106/detour-loop/commit/3cbf863), using identical model scores. Require at least one correct warning, at least 95% precision before rounding and zero previously useful warnings lost on the primary panel. A point estimate does not demonstrate a population guarantee. The key is project-authored without human adjudication. No tuning on this test.

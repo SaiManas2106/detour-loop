@@ -1,0 +1,143 @@
+{
+  "lines": {
+    "offer": "Yes. Students get discounted tickets on every route.",
+    "rate": "Students get a 30% discount on the standard fare.",
+    "qualify": "Full-time students must show their university ID to get the reduced fare.",
+    "extras": "The standard fare includes parking but excludes meals.",
+    "release": "Tickets go on sale three months before travel."
+  },
+  "questions": {
+    "discount": [
+      "Is there a discount for students?",
+      "offer"
+    ],
+    "amount": [
+      "How much is the student discount?",
+      "offer"
+    ],
+    "proof": [
+      "What proof must students show for the discount?",
+      "qualify"
+    ],
+    "inclusion": [
+      "Is parking included in the cost of my ticket?",
+      "extras"
+    ],
+    "booking": [
+      "How far in advance can I book a ticket?",
+      "release"
+    ]
+  },
+  "scores": {
+    "discount": {
+      "offer": [
+        2.385507583618164,
+        7.432550430297852
+      ],
+      "rate": [
+        4.663880825042725,
+        6.293652534484863
+      ],
+      "qualify": [
+        1.2835426330566406,
+        -6.148113250732422
+      ],
+      "extras": [
+        -0.41463881731033325,
+        -10.503934860229492
+      ],
+      "release": [
+        -0.9960693717002869,
+        -11.148361206054688
+      ]
+    },
+    "amount": {
+      "offer": [
+        -3.0895559787750244,
+        -1.6069393157958984
+      ],
+      "rate": [
+        3.9384708404541016,
+        5.934636116027832
+      ],
+      "qualify": [
+        -1.374784231185913,
+        -8.14664363861084
+      ],
+      "extras": [
+        -3.4939939975738525,
+        -11.015374183654785
+      ],
+      "release": [
+        -5.418330669403076,
+        -11.126362800598145
+      ]
+    },
+    "proof": {
+      "offer": [
+        -2.2687759399414062,
+        -1.7803950309753418
+      ],
+      "rate": [
+        -3.5347602367401123,
+        -0.8746210932731628
+      ],
+      "qualify": [
+        -3.785391092300415,
+        -0.42098894715309143
+      ],
+      "extras": [
+        -1.2999777793884277,
+        -11.163725852966309
+      ],
+      "release": [
+        -4.496933460235596,
+        -11.330799102783203
+      ]
+    },
+    "inclusion": {
+      "offer": [
+        0.2505253553390503,
+        -6.946445465087891
+      ],
+      "rate": [
+        -2.4065256118774414,
+        -9.992923736572266
+      ],
+      "qualify": [
+        0.012153531424701214,
+        -10.828903198242188
+      ],
+      "extras": [
+        2.124586820602417,
+        1.2166565656661987
+      ],
+      "release": [
+        -1.9527455568313599,
+        -8.812553405761719
+      ]
+    },
+    "booking": {
+      "offer": [
+        -1.2756595611572266,
+        -8.439788818359375
+      ],
+      "rate": [
+        -3.077425718307495,
+        -9.517580032348633
+      ],
+      "qualify": [
+        -1.2904853820800781,
+        -10.900562286376953
+      ],
+      "extras": [
+        -1.8265680074691772,
+        -10.779106140136719
+      ],
+      "release": [
+        -2.287322521209717,
+        1.5059778690338135
+      ]
+    }
+  }
+}

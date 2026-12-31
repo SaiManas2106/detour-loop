@@ -13,6 +13,8 @@ from semantic_review import LIMIT, Verifier, evaluate
 from tools.wide_eval import bm25
 
 DRAFTS = "d945585a9c570b40dda5245aee6cf81294ff4da12a639aa736dff1c1456773d6"
+FARE_DEMO = "cab2f16f791ac48810bb2fb1688588e1fd7c854580ad63437826869235bb52cb"
+FARE_EXAMPLES = ("discount", "amount", "proof", "inclusion", "booking")
 DEMO = "3ecf4f19c15789420cf5ee3baba15e8de5f57a0fe6fd42d47239219e42d57dcb"
 SCORES = "64c7791377eabe5805cfa2ccf63ee5226a690140a3433b64fab961388703ee93"
 
@@ -61,7 +63,7 @@ def private(stream):
 
 def intent_view(query, lines, chosen, scores):
     """Keep earlier context visible even if the answer form changes the prompt."""
-    from answer_roles import review
+    from fare_guard import review
     advice = review(query, lines, chosen, scores)
     prior = advice.scoped.original
     check = advice.checks
@@ -106,8 +108,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--case", choices=tuple(examples()), help="Read one fictional case with recorded scores")
-    source.add_argument("--example", choices=("reason", "requirements", "cost"),
-                        help="Try three different questions about the same fictional bike draft")
+    source.add_argument("--example", choices=("reason", "requirements", "cost", *FARE_EXAMPLES),
+                        help="Compare questions about the fictional bike and ticket drafts")
     source.add_argument("--stdin", action="store_true", help="Read one local JSON draft, output IDs only")
     parser.add_argument("--models", type=Path, help="Local model directory, required for new text")
     parser.add_argument("--intent", action="store_true", help="Inspect the requested fact and trip conditions")
@@ -118,7 +120,7 @@ def main():
         parser.error("Use --models with --stdin. Supply any selection inside the JSON.")
     try:
         if args.example:
-            demo = locked("role-demo", DEMO)
+            demo = locked("fare-demo", FARE_DEMO) if args.example in FARE_EXAMPLES else locked("role-demo", DEMO)
             query, default = demo["questions"][args.example]
             chosen = args.select or [default]
             lines = demo["lines"]
