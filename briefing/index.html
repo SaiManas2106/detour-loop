@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Would you publish this? · Detour Loop</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112f40;--muted:#466172;--teal:#086257;--teal2:#137466;--line:#c8d9d8;--paper:#fff;--warn:#923811}
+body{margin:0;color:var(--ink);background:#eff4f3;font:16px/1.49 system-ui,sans-serif}
+header{background:#102e40;color:white;border-bottom:4px solid #6ad8bb}
+header>div,main,footer{max-width:1060px;margin:auto;padding:21px 28px}
+header>div,.row,.switch{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-size:21px;letter-spacing:-.7px;display:flex;align-items:center;gap:12px}
+.brand b{color:#8ce4ca;font-weight:650}
+.tag,small{font:650 12px/1.4 ui-monospace,Consolas,monospace;text-transform:uppercase;letter-spacing:1.1px}
+.tag{color:#c4e3df}
+main{padding-top:30px}
+.switch{justify-content:start;gap:8px;margin-bottom:24px}
+button,select{cursor:pointer;padding:12px 17px;border-radius:9px;line-height:1.33;font-family:inherit;font-weight:650;font-size:15px;min-height:45px;border:1px solid #a9bfbe;background:#fff;color:var(--ink);max-width:100%}
+button:hover,select:hover{border-color:var(--teal2);background:#e2f5ee}
+button[aria-pressed=true],button.strong{background:var(--teal);color:white;border-color:var(--teal)}
+button.strong:hover,button[aria-pressed=true]:hover{background:#084d45}
+:focus-visible{outline:3px solid #c25310;outline-offset:4px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,4.2vw,45px);line-height:1.11;letter-spacing:-.043em;margin:8px 0 12px}
+#question{margin-top:15px}h2{font-size:22px;line-height:1.22;letter-spacing:-.025em;margin-bottom:8px}
+h3{font-size:17px}
+p+p{margin-top:9px}
+small{color:var(--teal)}
+.lead{max-width:72ch;font-size:17px;color:var(--muted)}
+main section{border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:clamp(18px,3vw,30px);margin-top:23px}
+.banner{display:flex;gap:22px;align-items:center}
+.number{color:white;background:#14394b;font-size:38px;letter-spacing:-.045em;line-height:1;padding:19px;border-radius:14px;font-weight:750;font-variant-numeric:tabular-nums}
+.banner h2{margin-top:4px;font-size:clamp(20px,3vw,27px)}
+.note,.foot{color:var(--muted);font-size:14px}
+.choice{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:19px}
+.box{padding:18px;border:1px solid var(--line);border-radius:12px;background:#f8fbfb}
+.box h3{margin:4px 0 9px}
+.box strong{font-size:26px;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.amber{color:#74350b;background:#fff6e6;border-color:#e4bd7e}
+.amber small{color:#894209}
+.pass{color:#065349;background:#e5f6ef;border-color:#85bfb5}
+.explain{padding:18px 0 0;margin-top:22px;border-top:1px solid var(--line)}
+.explain h2{color:var(--teal)}
+#conflictTitle{color:var(--warn)}
+details{margin-top:18px;border:1px solid var(--line);border-radius:12px;background:white;padding:0 20px}
+details[open]{padding-bottom:18px}
+details p{max-width:80ch}
+summary{font-weight:680;cursor:pointer;padding:15px 0;color:var(--teal)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;margin-top:11px}
+th,td{text-align:left;padding:9px 10px;overflow-wrap:anywhere;border-bottom:1px solid #dfe9e8}
+thead{background:#eef5f4;color:#244a56}
+.mark{background:#fff0d6;color:#813305;font-weight:700}
+a{color:#0a5d8a;font-weight:650;text-underline-offset:3px}
+footer{padding-top:0;font-size:14px;color:var(--muted)}
+footer>div{border-top:1px solid #b5cecb;padding-top:14px}
+footer p{margin-top:10px}
+.metric{font-size:32px;display:block;font-weight:730;line-height:1.18}
+.score{border-left:4px solid var(--teal2);padding-left:15px;margin:18px 0}
+.score b{font-size:19px}
+ol{padding-left:22px;margin:12px 0 0}
+li+li{margin-top:9px}
+li::marker{font-weight:700}
+[hidden]{display:none!important}
+:focus:not(:focus-visible){outline:none}
+@media(max-width:640px){
+ header>div,main,footer{padding-inline:16px}header>div{gap:7px;padding-block:14px}main{padding-top:18px}
+ .pair{grid-template-columns:1fr;gap:9px}.banner{align-items:flex-start;gap:13px}.number{font-size:23px;padding:13px 10px}
+ .tag,small{font-size:11px}.lead{font-size:16px}.box{padding:14px}.switch,.choice{display:grid;grid-template-columns:1fr 1fr}
+ button{padding-inline:9px;font-size:14px;height:100%}.switch{margin-bottom:19px}.choice button:last-child:nth-child(odd){grid-column:1/-1}
+ details{padding-inline:13px}th,td{font-size:13px;padding:7px 4px}table{table-layout:fixed}select{font-size:14px}
+ .row{gap:9px}.brand{font-size:19px}.note{font-size:13px}footer{padding-top:0}
+}
+@media(forced-colors:active){button[aria-pressed=true]{border:3px solid Highlight}.mark{text-decoration:underline}}
+</style>
+</head>
+<body>
+<header><div>
+<strong class="brand"><svg viewBox="0 0 42 32" width="38" height="31" aria-hidden="true"><rect x="3" y="6" width="36" height="20" rx="10" stroke="#8ce4ca" stroke-width="4" fill="none"/><circle cx="13" cy="6" r="5" fill="#fff"/><circle cx="29" cy="26" r="5" fill="#fff"/></svg><span>Detour <b>Loop</b></span></strong>
+<span class="tag">Editor briefing · Local replay</span>
+</div></header>
+<main>
+<nav class="switch" aria-label="Two editor decisions"><button id="first" aria-pressed="true" aria-controls="risk">01 · Check a warning</button><button id="second" aria-pressed="false" aria-controls="value">02 · Compare searches</button></nav>
+<div id="risk">
+<small>Historical alert · South Station, Boston</small>
+<h1 tabindex="-1">Would you send riders to lift 901?</h1>
+<p class="lead">You’re checking a short notice before passengers see it. One language version led the local reader to suggest lift 901. Decide what to do with the draft.</p>
+<section>
+<div class="banner"><span class="number">901</span><div><small>Example draft</small><h2>“Use lift 901 to reach the lobby.”</h2><p class="note">Suggested by a reading of the Simplified Chinese text. This line is fictional.</p></div></div>
+<div class="choice" id="call"><button id="keep">Keep this direction</button><button id="hold">Hold for review</button></div>
+<div id="reveal" hidden>
+<div class="explain"><h2 id="conflictTitle" tabindex="-1"></h2>
+<p>The original heading lists 901 as unavailable. One model reading assigned it the opposite role. Reopen the source before rewriting the draft.</p></div>
+<div class="pair"><div class="box amber"><small>Simplified Chinese reading</small><h3>Suggested as an alternative</h3><strong id="suggested"></strong></div>
+<div class="box"><small>English reading</small><h3>Marked unavailable</h3><strong id="unavailable"></strong></div></div>
+<p class="explain">The conflict is in the reader’s output. The source lists 918, 927 and 919 in different instructions. Verify the correct leg and time before naming any lift.</p>
+<div class="choice"><button class="strong" id="toValue">Compare the searches →</button><button id="reset">Try again</button></div>
+</div>
+</section>
+<details id="audit"><summary>Inspect all eight readings of this alert</summary>
+<p>Every row comes from the same historical alert. A dash means the reader returned no ID in that role.</p>
+<table><thead><tr><th scope="col">Language tag</th><th scope="col">Alternative IDs</th><th scope="col">Unavailable IDs</th></tr></thead><tbody id="versions"></tbody></table>
+</details>
+<details id="safety"><summary>What can the new warning miss?</summary>
+<p id="flagged"></p><p id="misses"></p>
+<p>The rule was designed after these errors were seen. The model stays frozen. This Boston check uses repeated translations from a familiar operator.</p>
+</details>
+</div>
+<div id="value" hidden>
+<small>Fictional questions · Recorded Pinecone vs local BM25</small>
+<h1 tabindex="-1">Which list has both facts?</h1>
+<p class="lead">You get two lines from each search. Choose the list that answers every part of the passenger’s question. Then try the other station.</p>
+<section>
+<div class="row"><small id="where"></small><button id="switchQuestion"></button></div>
+<h2 id="question" tabindex="-1"></h2><div class="pair" id="pairs"></div>
+<div class="choice" id="vote"><button id="chooseA">Choose A</button><button id="chooseB">Choose B</button></div>
+<div hidden id="answer" class="explain"><h2 id="answerTitle" tabindex="-1"></h2><p id="why"></p><div class="choice"><button id="nextCase" class="strong"></button><a href="https://saimanas2106.github.io/detour-loop/demo/#decision">Explore all 85 questions</a></div></div>
+</section>
+<section>
+<small>Same two slots · Same 85 questions</small>
+<h2>How often was every fact visible?</h2>
+<div class="pair" id="totals"></div>
+<div class="score"><b id="delta"></b><p id="outcomes"></p></div>
+<p class="note" id="absent"></p>
+</section>
+</div>
+<noscript>Enable JavaScript for the two local exercises, or follow the methods link.</noscript>
+</main>
+<footer><div class="row"><a href="https://saimanas2106.github.io/detour-loop/demo/#boston">Open the Sprite replay ↗</a><a href="https://github.com/SaiManas2106/detour-loop/blob/main/docs/editor-briefing.md">Methods and limits ↗</a></div>
+<p>Historical notices and fictional drafts. No travel guidance or automatic publication. Your choices stay on this page. Data provided by MassDOT through the MBTA.</p></footer>
+<script id="data" type="application/json">{"examples":[{"id":"glenR04","station":"glen","result":"pine","pine":["glen10","glen11"],"word":["glen03","glen11"],"missing_pine":[],"missing_word":["glen10"],"question":"What should our directions say about getting from the ticket hall to the replacement coach and proving the ride is already paid for?","reason":"The floor markers give the route and a rail ticket shown to the driver covers the fare.","text":{"glen03":"Lift G3 between the ticket hall and platform 1 is closed for inspection.","glen10":"Show a valid rail ticket to the driver to ride the replacement coach at no extra charge.","glen11":"Follow the blue floor markers from the ticket hall to the replacement coach on Mill Street."}},{"id":"forgeR01","station":"forge","result":"word","pine":["forge01","forge02"],"word":["forge01","forge03"],"missing_pine":["forge03"],"missing_word":[],"question":"Which two lifts should appear in our directions from the Canal Road entrance all the way to platform 4?","reason":"Lift C reaches the hall and lift D continues to platform 4.","text":{"forge01":"Take lift C from the Canal Road entrance to the ticket hall.","forge02":"To exit towards Canal Road, follow the signs for the covered walkway.","forge03":"From the ticket hall, take lift D down to platforms 3 and 4."}}],"overall":{"questions":85,"supported":52,"absent":33,"both":42,"neither":4,"only_pine":5,"only_word":1,"pine":47,"word":43,"delta":4},"events":[{"alert":"1007380","views":[{"lang":"en","heading":true,"body":false,"passenger":[],"affected":[]},{"lang":"es-419","heading":true,"body":false,"passenger":[],"affected":[]},{"lang":"fr-FR","heading":true,"body":false,"passenger":[],"affected":[]},{"lang":"ht-HT","heading":true,"body":false,"passenger":[],"affected":[]},{"lang":"pt-BR","heading":true,"body":false,"passenger":[],"affected":[]},{"lang":"vi-VN","heading":true,"body":false,"passenger":[],"affected":[]},{"lang":"zh-CN","heading":true,"body":false,"passenger":[],"affected":[]},{"lang":"zh-TW","heading":true,"body":false,"passenger":[],"affected":[]}],"reasons":[],"conflicts":[],"missing":[]},{"alert":"1036024","views":[{"lang":"en","heading":true,"body":true,"passenger":[],"affected":["751"]},{"lang":"es-419","heading":false,"body":true,"passenger":[],"affected":[]},{"lang":"fr-FR","heading":false,"body":true,"passenger":[],"affected":[]},{"lang":"ht-HT","heading":false,"body":true,"passenger":[],"affected":[]},{"lang":"pt-BR","heading":false,"body":true,"passenger":[],"affected":[]},{"lang":"vi-VN","heading":false,"body":true,"passenger":[],"affected":[]},{"lang":"zh-CN","heading":false,"body":true,"passenger":[],"affected":[]},{"lang":"zh-TW","heading":false,"body":true,"passenger":[],"affected":[]}],"reasons":["missing heading","different closures"],"conflicts":[],"missing":["es-419","fr-FR","ht-HT","pt-BR","vi-VN","zh-CN","zh-TW"]},{"alert":"1039875","views":[{"lang":"en","heading":true,"body":false,"passenger":[],"affected":["997"]},{"lang":"es-419","heading":true,"body":false,"passenger":[],"affected":[]},{"lang":"fr-FR","heading":true,"body":false,"passenger":[],"affected":[]},{"lang":"ht-HT","heading":true,"body":false,"passenger":[],"affected":[]},{"lang":"pt-BR","heading":true,"body":false,"passenger":[],"affected":[]},{"lang":"vi-VN","heading":true,"body":false,"passenger":[],"affected":[]},{"lang":"zh-CN","heading":true,"body":false,"passenger":[],"affected":[]},{"lang":"zh-TW","heading":true,"body":false,"passenger":[],"affected":[]}],"reasons":["different closures"],"conflicts":[],"missing":[]},{"alert":"1049755","views":[{"lang":"en","heading":true,"body":true,"passenger":["866"],"affected":["777"]},{"lang":"es-419","heading":true,"body":true,"passenger":[],"affected":[]},{"lang":"fr-FR","heading":true,"body":true,"passenger":["866"],"affected":[]},{"lang":"ht-HT","heading":true,"body":true,"passenger":["866"],"affected":[]},{"lang":"pt-BR","heading":true,"body":true,"passenger":[],"affected":[]},{"lang":"vi-VN","heading":true,"body":true,"passenger":[],"affected":[]},{"lang":"zh-CN","heading":true,"body":true,"passenger":[],"affected":[]},{"lang":"zh-TW","heading":true,"body":true,"passenger":[],"affected":[]}],"reasons":["different alternatives","different closures"],"conflicts":[],"missing":[]},{"alert":"1049772","views":[{"lang":"en","heading":true,"body":true,"passenger":[],"affected":["779"]}],"reasons":[],"conflicts":[],"missing":[]},{"alert":"1049798","views":[{"lang":"en","heading":true,"body":false,"passenger":[],"affected":["991"]}],"reasons":[],"conflicts":[],"missing":[]},{"alert":"1051587","views":[{"lang":"en","heading":true,"body":true,"passenger":["790"],"affected":["846"]}],"reasons":[],"conflicts":[],"missing":[]},{"alert":"1052129","views":[{"lang":"en","heading":true,"body":true,"passenger":["903","904","906","907"],"affected":["905"]}],"reasons":[],"conflicts":[],"missing":[]},{"alert":"1052312","views":[{"lang":"en","heading":true,"body":true,"passenger":[],"affected":["50"]},{"lang":"es-419","heading":true,"body":true,"passenger":[],"affected":[]},{"lang":"fr-FR","heading":true,"body":true,"passenger":[],"affected":[]},{"lang":"ht-HT","heading":true,"body":true,"passenger":[],"affected":[]},{"lang":"pt-BR","heading":true,"body":true,"passenger":[],"affected":[]},{"lang":"vi-VN","heading":true,"body":true,"passenger":[],"affected":[]},{"lang":"zh-CN","heading":true,"body":true,"passenger":[],"affected":[]},{"lang":"zh-TW","heading":true,"body":true,"passenger":[],"affected":[]}],"reasons":["different closures"],"conflicts":[],"missing":[]},{"alert":"1052313","views":[{"lang":"en","heading":true,"body":true,"passenger":[],"affected":["51"]},{"lang":"es-419","heading":false,"body":true,"passenger":[],"affected":[]},{"lang":"fr-FR","heading":false,"body":true,"passenger":[],"affected":[]},{"lang":"ht-HT","heading":false,"body":true,"passenger":[],"affected":[]},{"lang":"pt-BR","heading":false,"body":true,"passenger":[],"affected":[]},{"lang":"vi-VN","heading":false,"body":true,"passenger":[],"affected":[]},{"lang":"zh-CN","heading":false,"body":true,"passenger":[],"affected":[]},{"lang":"zh-TW","heading":false,"body":true,"passenger":[],"affected":[]}],"reasons":["missing heading","different closures"],"conflicts":[],"missing":["es-419","fr-FR","ht-HT","pt-BR","vi-VN","zh-CN","zh-TW"]},{"alert":"1052434","views":[{"lang":"en","heading":true,"body":false,"passenger":[],"affected":["996"]}],"reasons":[],"conflicts":[],"missing":[]},{"alert":"1052995","views":[{"lang":"en","heading":true,"body":true,"passenger":["972"],"affected":["948"]},{"lang":"es-419","heading":true,"body":true,"passenger":[],"affected":[]},{"lang":"fr-FR","heading":true,"body":true,"passenger":["972"],"affected":["948"]},{"lang":"ht-HT","heading":true,"body":true,"passenger":[],"affected":[]},{"lang":"pt-BR","heading":true,"body":true,"passenger":[],"affected":[]},{"lang":"vi-VN","heading":true,"body":true,"passenger":[],"affected":[]},{"lang":"zh-CN","heading":true,"body":true,"passenger":["972"],"affected":[]},{"lang":"zh-TW","heading":true,"body":true,"passenger":["972"],"affected":[]}],"reasons":["different alternatives","different closures"],"conflicts":[],"missing":[]},{"alert":"1053522","views":[{"lang":"en","heading":true,"body":true,"passenger":[],"affected":["980"]},{"lang":"es-419","heading":false,"body":true,"passenger":[],"affected":["980"]},{"lang":"fr-FR","heading":false,"body":true,"passenger":[],"affected":["980"]},{"lang":"ht-HT","heading":false,"body":true,"passenger":[],"affected":[]},{"lang":"pt-BR","heading":false,"body":true,"passenger":[],"affected":[]},{"lang":"vi-VN","heading":false,"body":true,"passenger":[],"affected":[]},{"lang":"zh-CN","heading":false,"body":true,"passenger":[],"affected":[]},{"lang":"zh-TW","heading":false,"body":true,"passenger":[],"affected":["980"]}],"reasons":["missing heading","different closures"],"conflicts":[],"missing":["es-419","fr-FR","ht-HT","pt-BR","vi-VN","zh-CN","zh-TW"]},{"alert":"1053542","views":[{"lang":"en","heading":true,"body":true,"passenger":["918","919","927"],"affected":["901"]},{"lang":"es-419","heading":true,"body":true,"passenger":["919"],"affected":[]},{"lang":"fr-FR","heading":true,"body":true,"passenger":[],"affected":[]},{"lang":"ht-HT","heading":true,"body":true,"passenger":[],"affected":[]},{"lang":"pt-BR","heading":true,"body":true,"passenger":["918"],"affected":[]},{"lang":"vi-VN","heading":true,"body":true,"passenger":[],"affected":[]},{"lang":"zh-CN","heading":true,"body":true,"passenger":["901"],"affected":[]},{"lang":"zh-TW","heading":true,"body":true,"passenger":["918","919","927"],"affected":[]}],"reasons":["conflicting roles","different alternatives","different closures"],"conflicts":["901"],"missing":[]}],"facts":{"answerable":52,"pine":47,"word":43,"neither":4,"only_pine":5,"only_word":1,"no_answer":33,"min_gain":2,"max_gain":5,"events":14,"flagged":8,"conflicts":1,"missing_events":3,"missing_titles":21,"views":77,"absent_number":14,"closure_errors":46,"closure_flagged":38,"alternative_errors":15,"alternative_flagged":15}}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const {examples,events,overall,facts:f}=JSON.parse($('data').textContent);
+const conflict=events.find(e=>e.conflicts.length);
+const langs=conflict.views;
+function add(tag,parent,text){
+ const el=document.createElement(tag);el.textContent=text;parent.append(el);return el;
+}
+for(const v of langs){
+ const tr=add('tr',$('versions'),'');
+ add('th',tr,v.lang).scope='row';
+ for (const role of ['passenger','affected']){
+  const cell=add('td',tr,v[role].join(', ')||'—');
+  if (v[role].includes('901'))cell.className='mark';
+ }
+}
+$('suggested').textContent=langs.find(v=>v.lang==='zh-CN').passenger.join(', ');
+$('unavailable').textContent=langs.find(v=>v.lang==='en').affected.join(', ');
+$('flagged').textContent='The check grouped '+f.views+' language views into '+f.events+' alerts and flagged '+f.flagged+' for review. Those alerts contained all '+f.alternative_errors+' views with errors in alternative IDs.';
+$('misses').textContent='It flagged alerts covering '+f.closure_flagged+' of '+f.closure_errors+' views with closure errors. At Lynn, all eight readings missed the same closed lifts. Agreement can hide an error.';
+function showValue(value){
+ $('first').setAttribute('aria-pressed',String(!value));$('second').setAttribute('aria-pressed',String(value));
+ $('risk').hidden=value;$('value').hidden=!value;
+ document.querySelector(value?'#value h1':'#risk h1').focus();
+ window.scrollTo(0,0);
+}
+$('first').onclick=()=>showValue(false);
+$('second').onclick=$('toValue').onclick=()=>showValue(true);
+function decide(hold){
+ $('call').hidden=true;$('reveal').hidden=false;
+ $('conflictTitle').textContent=hold?'Hold confirmed. Check the original heading.':'Stop. The two readings disagree.';
+ $('conflictTitle').focus();
+}
+$('keep').onclick=()=>decide(false);$('hold').onclick=()=>decide(true);
+$('reset').onclick=()=>{
+ $('call').hidden=false;$('reveal').hidden=true;$('audit').open=false;$('safety').open=false;
+ $('keep').focus();
+};
+let index=0;
+const names={pine:'Pinecone · recorded',word:'BM25 · word search'};
+function lists(reveal){
+ $('pairs').replaceChildren();
+ const q=examples[index];
+ for(const [i,method] of ['pine','word'].entries()){
+  const box=add('div',$('pairs'),'');
+  box.className='box'+(reveal?(method===q.result?' pass':' amber'):'');
+  add('small',box,'List '+(i?'B':'A')+(reveal?' · '+names[method]:''));
+  const list=add('ol',box,'');
+  for(const id of q[method])add('li',list,q.text[id]);
+  if(reveal)add('h3',box,q.result===method?'Both facts present':'One fact missing');
+ }
+}
+function question(move=false){
+ const q=examples[index];
+ $('where').textContent=q.station+' station';
+ $('switchQuestion').textContent='Try '+(index?'Glen':'Forge');
+ $('question').textContent=q.question;
+ $('vote').hidden=false;$('answer').hidden=true;
+ lists(false);if(move)$('question').focus();
+}
+function choose(method){
+ const q=examples[index];lists(true);
+ $('vote').hidden=true;$('answer').hidden=false;
+ $('answerTitle').textContent=(method===q.result?'Correct. ':'Check again. ')+(q.result==='pine'?'A':'B')+' includes both facts.';
+ $('why').textContent=q.reason;
+ $('nextCase').textContent='Try '+(index?'Glen':'Forge')+' →';
+ $('answerTitle').focus();
+}
+$('chooseA').onclick=()=>choose('pine');
+$('chooseB').onclick=()=>choose('word');
+$('switchQuestion').onclick=$('nextCase').onclick=()=>{index=1-index;question(true)};
+for(const method of ['pine','word']){
+ const box=add('div',$('totals'),'');box.className='box';
+ add('span',box,overall[method]+' / '+f.answerable).className='metric';add('h3',box,names[method]);
+}
+$('delta').textContent=f.only_pine+' complete only with Pinecone · '+f.only_word+' only with BM25';
+$('outcomes').textContent='Both covered '+overall.both+' questions. Neither covered '+f.neither+'. Leaving out one station at a time kept the difference between '+f.min_gain+' and '+f.max_gain+' questions in Pinecone’s favor.';
+$('absent').textContent=f.no_answer+' questions had no answer in the draft and are outside the '+f.answerable+'. These counts measure the first two lines shown. Editor speed and accuracy remain unmeasured.';
+question();
+</script>
+</body></html>
