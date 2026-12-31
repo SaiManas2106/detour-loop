@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Detour Loop · Judge rehearsal</title>
+<style>
+*{box-sizing:border-box}
+:root{font:17px/1.48 system-ui,sans-serif;color:#142c3d;background:#f4f6f4;--ink:#112c40;--blue:#06599b;--green:#00675e}
+body{margin:0} header,main,footer{width:min(980px,94%);margin:auto}
+header,footer,.row,.tools,.actions,.meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.row,.meta{justify-content:space-between}
+header{padding:21px 0;border-bottom:1px solid #bdcbd3}
+.brand{font-size:21px;font-weight:780;letter-spacing:-.7px;display:flex;align-items:center;gap:11px}
+.brand svg{height:30px;width:32px}
+header span,footer,.minor{font-size:14px;color:#425969}
+main{padding:25px 0 15px}
+button,select{font:inherit;font-weight:650;font-size:15px;background:white;color:var(--blue);border:1px solid #aebfca;border-radius:8px;min-height:44px;padding:9px 16px;cursor:pointer;max-width:100%}
+button:hover,select:hover{background:#e8f4fa}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #da6300;outline-offset:3px}
+#question:focus{outline:none}
+select{font-weight:550;color:var(--ink);min-width:190px}
+label{font-weight:650;color:var(--ink);font-size:15px}
+#count{font-variant-numeric:tabular-nums;font-weight:650}
+.progress{display:flex;gap:4px;padding:16px 0 20px}
+.progress span{flex:1;background:#c5d3d9;border-radius:2px;height:5px}
+.progress .current{background:var(--blue)}.progress .retry{background:#b24b0d}.progress .ready{background:#008372}
+article{border-radius:18px;border:1px solid #c6d5dc;background:white;overflow:hidden;box-shadow:0 12px 35px #0e32440c}
+.face{padding:26px 36px 29px;background:var(--ink);color:white}
+.tag{text-transform:uppercase;letter-spacing:1.55px;font-weight:740;font-size:13px;color:#75e8d6}
+#clock{display:inline-block;font-variant-numeric:tabular-nums;font-size:21px;font-weight:650;color:#fff4db;min-width:54px}
+#timer{font-size:14px;background:transparent;color:white;border:1px solid #6f8b9b}
+#timer:hover{background:#21435a}
+h1{font-size:clamp(26px,4vw,40px);max-width:32ch;margin:17px 0 8px;letter-spacing:-.032em;line-height:1.14;text-wrap:balance}
+.face p{color:#d5e0e8;font-size:15px;margin:12px 0 0}
+#answerPanel{padding:22px 36px 0}
+#answer{margin:0;font-size:clamp(18px,2.4vw,23px);line-height:1.44;letter-spacing:-.02em;max-width:65ch}
+.proof{margin-top:19px;border-left:4px solid #f47e45;padding:13px 15px;background:#fff6ee;border-radius:0 6px 6px 0;line-height:1.45;font-size:16px}
+.proof a{display:inline-block;color:var(--blue);font-weight:650;text-underline-offset:3px;margin-top:8px}
+.actions{padding:21px 36px 23px}.primary{background:var(--blue);color:white;border-color:var(--blue);padding-inline:21px}
+.primary:hover{background:#004b82}
+#status{margin:14px 0 0;font-size:15px;color:#435c6c}
+footer{padding:9px 0 22px}
+[hidden]{display:none!important}
+@media(max-width:620px){
+header{padding:13px 0;gap:4px}.brand{font-size:18px}
+main{padding:15px 0 9px}header span{font-size:13px}
+.row{gap:9px}.row .tools{gap:10px;width:100%}#pick{flex:1;min-width:0}
+.face,.actions,#answerPanel{padding:17px}.meta{gap:6px}.tag{font-size:12px}
+#answerPanel{padding-bottom:0}.actions button{flex-grow:1}.progress{padding:11px 0 14px;gap:3px}
+.face p{font-size:14px}h1{margin-top:13px}#timer{padding:6px 10px}
+footer{gap:7px}.tools{gap:7px}article{border-radius:12px}
+}
+@media(forced-colors:active){button,select,article{border:1px solid CanvasText}.progress{display:none}.face{border-bottom:1px solid CanvasText}}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg aria-hidden="true" viewBox="0 0 36 34" fill="none" stroke="#f46236" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6H14a10 10 0 0 0 0 20h3l-5-5m5 5-5 5M14 8l5-5m-5 5 5 5M14 8h8a10 10 0 0 1 4 19"/></svg>Detour Loop</div>
+<span>Judge rehearsal · Offline practice</span>
+</header>
+<main>
+<div class="row"><div class="tools"><label for="pick">Topic</label><select id="pick"></select></div><span id="count"></span></div>
+<div class="progress" id="track" aria-hidden="true"></div>
+<article aria-labelledby="question">
+<div class="face">
+<div class="meta"><span class="tag" id="stage"></span><div class="tools" id="timing"><span id="clock" role="timer"></span><button id="timer">Start timer</button></div></div>
+<h1 id="question" tabindex="-1"></h1>
+<p id="hint"></p>
+</div>
+<div id="answerPanel" hidden>
+<p id="answer"></p>
+<div class="proof" id="proof"><div id="cue"></div><a id="link" target="_blank" rel="noopener noreferrer"></a></div>
+</div>
+<div class="actions">
+<button class="primary" id="advance"></button>
+<button id="retry" hidden>Try again later</button>
+<button id="revisit" class="primary" hidden>Repeat flagged topics</button>
+<button id="back" hidden>Back</button>
+</div>
+</article>
+<p id="status" role="status"></p>
+</main>
+<footer><span>No microphone or saved answers. Only evidence links go online.</span><button id="reset">Start over</button></footer>
+<script id="cards" type="application/json">@CARDS@</script>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const cards=JSON.parse(byId('cards').textContent);
+const timer=byId('timer'), clock=byId('clock'), next=byId('advance'), pick=byId('pick');
+let item=0, step=0, outcome=[], handle=null, left=0, end=0;
+const total=mark=>outcome.filter(v=>v===mark).length;
+const remaining=()=>outcome.indexOf('open');
+const stop=()=>{clearInterval(handle);handle=null};
+function tick(){
+  if(handle!==null)left=Math.max(0,end-performance.now());
+  clock.textContent='0:'+String(Math.ceil(left/1000)).padStart(2,'0');
+  if(left===0){
+    stop();
+    timer.textContent='Restart timer';
+    byId('hint').textContent='Time is up. Finish your thought, then reveal the answer.';
+  }
+}
+timer.onclick=()=>{
+  if(handle!==null){tick();stop();if(left>0)timer.textContent='Resume';return}
+  if(left===0)left=(step===0?20:15)*1000;
+  end=performance.now()+left;
+  timer.textContent='Pause';
+  byId('hint').textContent='Answer out loud. The timer never advances the question.';
+  handle=setInterval(tick,100);tick();
+};
+function render(focus=true){
+  stop();
+  const c=cards[item], done=step===4, reveal=step===1||step===3;
+  pick.value=String(item);pick.disabled=done;
+  byId('count').textContent=done?'Round complete':'Topic '+(item+1)+' of '+cards.length;
+  byId('track').replaceChildren(...outcome.map((result,i)=>{
+    const part=document.createElement('span');
+    part.className=i===item&&!done?'current':result;
+    return part;
+  }));
+  const again=total('retry');
+  byId('status').textContent=total('ready')+' ready · '+again+' flagged · '+total('open')+' to practice';
+  byId('stage').textContent=['Question','Suggested answer','Follow-up','Short reply','Self-assessment'][step];
+  byId('question').textContent=done?(again?'One more pass?':'You covered every topic.'):(step<2?c.question:c.follow);
+  byId('hint').textContent=done?(again?'Revisit the topics you flagged. Your other choices stay in place.':'Try the Boston walkthrough, then take one question without notes.'):
+    reveal?(step===1?'Keep the answer short. Use the evidence if challenged.':'Could you explain the trade-off and name a limit? Rate yourself.'):'Answer out loud before revealing the reply. The timer is optional.';
+  byId('timing').hidden=reveal||done;
+  timer.textContent='Start timer';
+  left=(step<2?20:15)*1000;tick();
+  byId('answerPanel').hidden=!reveal;
+  byId('answer').textContent=reveal?(step===1?c.answer:c.reply):'';
+  byId('proof').hidden=step!==3;
+  byId('cue').textContent=step===3?c.cue:'';
+  byId('link').textContent=c.label+' ↗';byId('link').href=c.url;
+  next.textContent=['Reveal answer','Take the follow-up','Reveal reply','Ready','Practice all again'][step];
+  byId('back').hidden=step===0||done;
+  byId('retry').hidden=step!==3;
+  byId('revisit').hidden=!(done&&again);
+  next.hidden=done&&again>0;
+  if(focus)byId('question').focus();
+}
+function reset(focus=true){
+  outcome=cards.map(()=>'open');item=step=0;render(focus);
+}
+function mark(result){
+  outcome[item]=result;
+  const unfinished=remaining();
+  if(unfinished<0)step=4;
+  else {item=unfinished;step=0}
+  render();
+}
+for(const [i,c] of cards.entries())pick.add(new Option(c.topic,String(i)));
+pick.onchange=()=>{item=Number(pick.value);step=0;render()};
+byId('reset').onclick=()=>reset();
+byId('revisit').onclick=()=>{
+  outcome=outcome.map(v=>v==='retry'?'open':v);
+  item=remaining();step=0;render();
+};
+byId('retry').onclick=()=>mark('retry');
+byId('back').onclick=()=>{step--;render()};
+next.onclick=()=>{
+  if(step===4)return reset();
+  if(step===3)return mark('ready');
+  step++;render();
+};
+reset(false);
+</script>
+</body>
+</html>

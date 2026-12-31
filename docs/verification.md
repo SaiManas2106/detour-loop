@@ -18,6 +18,8 @@ The [historical watch](between-checks.md) uses the current desk’s local assess
 
 ## Recount the results without running the app
 
+**Question the comparison.** [The strongest simple rule](number-search.md) and the frozen reader change places when scored per revision and per complete alert history. Run `python -B tools/number_search.py --alert 522207` to see why the same number can be a passenger direction and an outage. The [practice questions](judge-questions.md) use the same release checks. Run `python -B tools/judge_rehearsal.py` to build the optional offline rehearsal and `node tools/check_rehearsal.cjs` to test with Playwright and Chrome.
+
 [Open the read-only verifier](https://saimanas2106.github.io/detour-loop/verify/) or use the commands below. The same six results are available offline.
 
 From a clean source download, run `node tools/recount.cjs` with Node 18 or newer. No packages, credentials or private captures are needed. Add `--json` for the results alone. Use `--build` to create `artifacts/Verify-detour.html`, then `--check` to compare it byte for byte with a fresh build. The page works offline. Its source links require a connection.

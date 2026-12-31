@@ -19,6 +19,8 @@ Detour Loop helps transit bulletin editors catch detours that send riders from o
 | Did search change the decision? | [Exclude ambiguous lines](https://saimanas2106.github.io/detour-loop/verify/#drafts). Then [compare Glen with Forge](https://saimanas2106.github.io/detour-loop/verify/#search) at two, three and nine lines. |
 | How far do these results travel? | [Inspect one of 268 revisited passages](https://saimanas2106.github.io/detour-loop/verify/#languages). [Recalculate the engine medians](https://saimanas2106.github.io/detour-loop/verify/#speed) separately from staff time. |
 
+**Would a simpler tool work?** [Try the hardest questions](judge-questions.md). The [local reader comparison](number-search.md) changes direction when repeated Boston revisions are grouped. The reader and equipment-word rule matched both roles on 270 and 267 of 276 versions respectively. They matched every version for 124 and 125 of 130 alerts. This separate experiment uses familiar material.
+
 ## Inspect the four recorded Sprite checkpoints
 
 [Open Boston](https://saimanas2106.github.io/detour-loop/demo/#boston). The one-second transition above is a [separate local check](between-checks.md) between the second and third observations. The editor decides what goes out.

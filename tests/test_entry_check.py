@@ -8,6 +8,24 @@ import revision_check
 
 
 class ReleaseTests(TestCase):
+    def test_judge_rehearsal_keeps_submission_material_out(self):
+        from tools import judge_rehearsal as drill
+        text = drill.SOURCE.read_text(encoding="utf-8")
+        questions = drill.parse(text)
+        self.assertEqual(len(questions), 14)
+        self.assertEqual(len({c[k] for c in questions for k in ("question", "follow")}), 28)
+        page = drill.build()
+        self.assertIn("connect-src 'none'", page)
+        self.assertNotRegex(page, r"@CARDS@|<form|@flydotio|navigator\.|localStorage|submit\(|Submission-|DL1-")
+        self.assertNotIn(gate.FORM, page)
+        for ref in ("https://example.org/", "verification.md#typo", "../../.git/config", "private.md"):
+            with self.subTest(ref=ref), self.assertRaises(ValueError):
+                drill.link(ref)
+        for bad in (text.replace("## The AI", "## Other"), text.replace(questions[0]["question"], ""),
+                    text.replace(questions[-1]["reply"], "word " * 34)):
+            with self.assertRaises(ValueError):
+                drill.parse(bad)
+
     def test_sprite_comparison_detects_content_change(self):
         from pathlib import Path
         from tempfile import TemporaryDirectory
@@ -51,6 +69,17 @@ class ReleaseTests(TestCase):
         self.assertEqual(gate.guide(counts), gate.GUIDE.read_text(encoding="utf-8"))
         review = (gate.ROOT / "docs/competition-review.md").read_text(encoding="utf-8")
         gate.check_review(counts, review)
+        from tools import judge_rehearsal
+        questions = judge_rehearsal.SOURCE.read_text(encoding="utf-8")
+        for field in ("reader", "rule", "reader_all", "rule_all", "alerts", "versions"):
+            altered = {**counts, "numbers": {**counts["numbers"], field: 9999}}
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "rehearsal claim"):
+                judge_rehearsal.verify(questions, altered)
+        for snippet in ("12,348 Boston alerts", "47 of 52", "14 eligible passages", "11 searched",
+                        "14 seconds later", "12 holds", "34 links"):
+            bad = questions.replace(snippet, "stale")
+            with self.subTest(snippet=snippet), self.assertRaisesRegex(ValueError, "rehearsal claim"):
+                judge_rehearsal.verify(bad, counts)
         for phrase in ("34 links", "19,544", "@flydotio", "08:59 in Sweden", gate.FORM, "4,246", "14 seconds later"):
             with self.subTest(phrase=phrase), self.assertRaises(ValueError):
                 gate.check_review(counts, review.replace(phrase, "stale"))
@@ -143,6 +172,7 @@ Compare 05:02, 05:05, 08:00 and 10:15. Try 858. Inspect Pinecone.
         self.assertIn('href="' + gate.SITE + 'demo/#timing"', page)
         self.assertIn('href="' + gate.SITE + 'demo/#minute"', page)
         self.assertIn('href="Detour-Loop-showcase.html#minute"', page)
+        self.assertIn('href="Judge-rehearsal.html"', page)
         self.assertIn('href="Detour-Loop-showcase.html#timing"', page)
         self.assertIn('href="../docs/review-clock.svg"', page)
         self.assertIn("What if search fails?", page)

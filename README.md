@@ -26,6 +26,8 @@ Both estimates expired at 07:02:24. The first edit came at 10:13:55. [Inspect th
 
 ## What the agent changes
 
+**Could an existing alert console do this?** Try the [buyer’s comparison](docs/competition-review.md#where-this-fits-in-the-market). A simple [equipment-word rule](docs/number-search.md) held its own on Boston revisions. The test for an editor is whether a second outage brings the affected sentence back for review while there is still time to act. [Questions and worked answers](docs/judge-questions.md).
+
 **What happened between checkpoints?** At 10:13:55 only one notice mentioned the shuttle. The second caught up 14 seconds later. [Try the local watch](docs/between-checks.md) to see a review mark survive an uneventful check and expire when the evidence changes.
 
 **What if there’s no loop and no deadline?** At Back Bay, a new alert made a four-day-old instruction worth checking. [Decide whether to reuse elevator 853](docs/editor-value.md). In a local replay of 571 alerts without end times, 34 links involved 26 earlier notices. A lift-number index found exactly the same pairs. The example shows why the draft still needs review after a notice is withdrawn.

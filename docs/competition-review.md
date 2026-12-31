@@ -28,6 +28,10 @@ Open [the one-minute review](https://saimanas2106.github.io/detour-loop/demo/#mi
 
 ## Questions a buyer should ask
 
+[Practice 14 questions and follow-ups](judge-questions.md) · [Check the local reader against three rules](number-search.md)
+
+**Why use AI if a simple rule works?** Use the simplest tool that covers the job. The frozen standalone reader led the strongest field-based rule on **270 vs 267 of 276 versions** for both lift roles. Requiring every revision to match reverses the order to **124 vs 125 of 130 alerts**. Both missed 904 at Haymarket. Neither score establishes generalization. Show the editor how to question a specific sentence, inspect the original and retain the history when a second alert changes.
+
 **Does every poll reopen the work?** [Rehearse the seconds between checkpoints](between-checks.md). At 07:02:23 the earlier mark still applies. One second later both estimates expire. At 10:13:55 the first alert changes while the overall label stays the same. The second alert follows 14 seconds later. Across five selected cases, the local watch kept the mark on 4,246 unchanged checks and rejected 18 stale saves. These simulated checks test which evidence an acknowledgement covers. They cannot establish how many interruptions an editor would avoid.
 
 **How often is there really a loop?** A [strict Boston screen](incidence.md) found five overlapping reciprocal pairs with explicit end times in 2026 through December 27. It cannot supply an incident rate. Two pairs mentioned other options. A useful editor’s tool preserves those details and calls out the specific leg to verify.
@@ -50,10 +54,19 @@ Open [the one-minute review](https://saimanas2106.github.io/detour-loop/demo/#mi
 
 ## Where this fits in the market
 
+**Start with one editor taking over a shift.** Hand them two alerts, a draft and a review that the previous shift marked complete. Which sentence is still defensible? What changed since that mark? How can the next editor see why? Try the same handoff in the incumbent system. A team that can already answer these questions quickly and correctly has little reason to switch.
+
+| Give both tools the same case | Ask the editor to demonstrate |
+|---|---|
+| [Maverick](https://saimanas2106.github.io/detour-loop/demo/#minute) · The draft names an entrance. | Connect Lewis Courtyard to 966. Pause the two supported lines. Keep the ambiguous courtyard reference separate. |
+| [Back Bay](editor-value.md) · An older alert never changed. | Flag the instruction to use 853 when its own outage arrives. Require confirmation even after withdrawal. |
+| [JFK/UMass](https://saimanas2106.github.io/detour-loop/changes/) · One number fills two roles. | Preserve the contradiction. A quick fix that discards 831 from the suggested lifts would hide the reason to stop. |
+
 The following products describe related work. The last column is a proposed test a team can run alongside its own tools. We have no evidence about features an operator uses internally.
 
 | Documented capability | A question for the operator |
 |---|---|
+| [Ito Notify](https://www.itoworld.com/solutions/notify) describes AI-based disruption detection and passenger alerts. | When the system finds a disruption, which already-reviewed wording depends on it and who needs to revisit it? |
 | [Arcadis TRANSIT-alerts](https://www.arcadis.com/en/digital/digital-products/transit-data-suite) names MBTA Alerts and describes automated elevator notices. [Qommute](https://qommute.com/en/our-solution/) describes passenger information consistency across channels. | If every channel faithfully carries the same two detours, who checks whether those directions point back to each other? |
 | [Swiftly](https://www.goswift.ly/blog/new-service-adjustments-enhancements) describes service adjustments and templated alerts. [Transit Terminal](https://resources.transitapp.com/article/171-send-alerts-with-the-transit-terminal) supports publishing and translating alerts. | When a different alert changes, can the editor find the exact sentence in an earlier draft that needs a fresh check? |
 | [MobilityData’s validator](https://mobilitydata.org/mobilitydata-and-usf-partner-to-improve-real-time-transit-information/) checks real-time feeds. [TransitOPS](https://transitops.co/initiatives/pathways/) uses pathways for accessible routing. | What does the actual wording support at the moment of publication, and which claim still needs confirmation from operations? |

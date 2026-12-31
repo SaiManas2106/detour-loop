@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT))
 from tools import aichi_review, board_review, change_audit, change_demo, field_loss, rouen_review, shuttle_review, staged_review
 from tools import clock_audit, editor_briefing, platform_review, review_marks, search_recovery, timed_review
 from tools import editor_value, minute_review, shortlist, watch_rehearsal
+from tools import judge_rehearsal, number_search
 
 SITE = "https://saimanas2106.github.io/detour-loop/"
 REPO = "https://github.com/SaiManas2106/detour-loop"
@@ -154,7 +155,7 @@ def evidence(html, trace, panel):
     require((value["total"]["clock"], value["total"]["alerts"]) == (clock["clock"], clock["ids"]),
             "The two business comparisons use different histories")
     return dict(**recovery, briefing=editor_briefing.facts(briefing), marks=reviews["stats"], clock=clock,
-                value=value, watch=watch,
+                value=value, watch=watch, numbers=number_search.verified(),
                 shortlist=comparison["totals"],
                 pairs=costs["pairs"]["lines"], rest=costs["rest"]["lines"],
                 pair_clicks=costs["pairs"]["expansions"], rest_clicks=costs["rest"]["expansions"],
@@ -176,6 +177,7 @@ def evidence(html, trace, panel):
 
 
 def guide(f):
+    n = f["numbers"]
     b = f["briefing"]
     w = f["watch"]
     v = f["value"]
@@ -202,6 +204,8 @@ def guide(f):
 | Would waiting for a new alert work? | [Read both exit instructions]({SITE}verify/#boston), then [inspect a cancelled reminder]({SITE}verify/#reminders). |
 | Did search change the decision? | [Exclude ambiguous lines]({SITE}verify/#drafts). Then [compare Glen with Forge]({SITE}verify/#search) at two, three and nine lines. |
 | How far do these results travel? | [Inspect one of {f['passages']} revisited passages]({SITE}verify/#languages). [Recalculate the engine medians]({SITE}verify/#speed) separately from staff time. |
+
+**Would a simpler tool work?** [Try the hardest questions](judge-questions.md). The [local reader comparison](number-search.md) changes direction when repeated Boston revisions are grouped. The reader and equipment-word rule matched both roles on {n['reader']} and {n['rule']} of {n['versions']} versions respectively. They matched every version for {n['reader_all']} and {n['rule_all']} of {n['alerts']} alerts. This separate experiment uses familiar material.
 
 ## Inspect the four recorded Sprite checkpoints
 
@@ -288,6 +292,7 @@ def verify_copy(f, readme, operator_doc, volunteer):
                "Unseen operators unverified", "Pinecone Sprites connector", "simulated failures",
                "node tools/recount.cjs", "66 source files", "web/recount.js",
                SITE + "demo/#minute", SITE + "demo/#shortlist", "docs/shortlist.md",
+               "docs/number-search.md", "docs/judge-questions.md",
                f"numbers find {f['shortlist']['number']['found']} of {f['clear']} clear references",
                f"keywords find {f['shortlist']['keyword']['found']}",
                f"local place names find all {f['clear']}",
@@ -302,6 +307,12 @@ def verify_copy(f, readme, operator_doc, volunteer):
 
 
 def check_review(f, review):
+    judge_rehearsal.verify(judge_rehearsal.SOURCE.read_text(encoding="utf-8"), f)
+    n = f["numbers"]
+    for phrase in (f"{n['reader']} vs {n['rule']} of {n['versions']} versions",
+                   f"{n['reader_all']} vs {n['rule_all']} of {n['alerts']} alerts",
+                   "judge-questions.md", "number-search.md"):
+        require(phrase in review, "Reconcile the simple rule comparison and judge answers")
     c = f["clock"]
     for phrase in (SITE + "demo/#minute", f"{c['ids']:,} Boston alerts", f"{c['clock']} deadline checks",
                    c["expiry"], "Advance one second", "Staff time saved is unmeasured"):
