@@ -1,0 +1,581 @@
+[
+  {
+    "id": "tdg-80032",
+    "retrieved": "2026-12-31T09:57:48+00:00",
+    "alerts": 14,
+    "repeated": 0,
+    "distinct": 14,
+    "selected": 0,
+    "variants": 0,
+    "entities": 14,
+    "capture": "c3d6a7e5e4843a4a28bc96a32628bd4272ec30a3fbc9a3bd3e9b5cf5477f14f7",
+    "matches": []
+  },
+  {
+    "id": "tdg-80706",
+    "retrieved": "2026-12-31T09:57:48+00:00",
+    "alerts": 1,
+    "repeated": 0,
+    "distinct": 1,
+    "selected": 0,
+    "variants": 0,
+    "entities": 1,
+    "capture": "8ea22e63598b1b1f8b0490e2ca45f644571f4953ce09386b6e3c54fa04141900",
+    "matches": []
+  },
+  {
+    "id": "tdg-82473",
+    "retrieved": "2026-12-31T09:57:49+00:00",
+    "alerts": 9,
+    "repeated": 0,
+    "distinct": 9,
+    "selected": 0,
+    "variants": 0,
+    "entities": 9,
+    "capture": "7fa4fb4d0ed3682d55a3507888c91a5ea7cffff35a0e685d5ba76daf2b2a8b74",
+    "matches": []
+  },
+  {
+    "id": "tdg-83754",
+    "retrieved": "2026-12-31T09:57:49+00:00",
+    "alerts": 67,
+    "repeated": 0,
+    "distinct": 67,
+    "selected": 0,
+    "variants": 0,
+    "entities": 1186,
+    "capture": "b100e680b0c669942001cb55bfadd16a6bdbef7854678fef853b7c7afd1dd9c9",
+    "matches": []
+  },
+  {
+    "id": "tdg-84040",
+    "retrieved": "2026-12-31T09:57:50+00:00",
+    "alerts": 2,
+    "repeated": 0,
+    "distinct": 1,
+    "selected": 0,
+    "variants": 0,
+    "entities": 2,
+    "capture": "c222530d39172db6886f2926470df6672a7ec997d8f64c4da5f257257475c8d6",
+    "matches": []
+  },
+  {
+    "id": "tdg-84057",
+    "retrieved": "2026-12-31T09:57:51+00:00",
+    "alerts": 59,
+    "repeated": 0,
+    "distinct": 59,
+    "selected": 0,
+    "variants": 0,
+    "entities": 59,
+    "capture": "1f6dab3e26831afe37b209500cf4fc2b1bab99f01daa6cbbc3d76a278ac56060",
+    "matches": []
+  },
+  {
+    "id": "tdg-84201",
+    "retrieved": "2026-12-31T09:57:52+00:00",
+    "alerts": 0,
+    "repeated": 0,
+    "distinct": 0,
+    "selected": 0,
+    "variants": 0,
+    "entities": 0,
+    "capture": "b6f4b3c7dbc1c4e9e20d9c675e3c684ba95017b98b4a47b9d241b118e5764571",
+    "matches": []
+  },
+  {
+    "id": "mdb-1777",
+    "retrieved": "2026-12-31T09:57:52+00:00",
+    "failed": 504
+  },
+  {
+    "id": "mdb-2344",
+    "retrieved": "2026-12-31T09:58:02+00:00",
+    "alerts": 10,
+    "repeated": 0,
+    "distinct": 10,
+    "selected": 0,
+    "variants": 0,
+    "entities": 10,
+    "capture": "3a753210cc713ce419e47f711782d3c526c39aef65602d9216a644a929eb8895",
+    "matches": []
+  },
+  {
+    "id": "mdb-2388",
+    "retrieved": "2026-12-31T09:58:03+00:00",
+    "alerts": 5,
+    "repeated": 0,
+    "distinct": 5,
+    "selected": 0,
+    "variants": 0,
+    "entities": 5,
+    "capture": "731b98efe8bd245c2cb8917cc749f45fdf4e8a167e322b6234f4161a3eac1265",
+    "matches": []
+  },
+  {
+    "id": "mdb-2705",
+    "retrieved": "2026-12-31T09:58:03+00:00",
+    "alerts": 124,
+    "repeated": 0,
+    "distinct": 122,
+    "selected": 1,
+    "variants": 1,
+    "entities": 124,
+    "capture": "21a3b12f193a9f59dd22512635757cb32b2832f469ef7edeea171bd9571074aa",
+    "matches": [
+      [
+        8,
+        [
+          "a3e7afde39abccd2883d878bd13c84cc54dc9ef48cd07a408033702f9f90b003"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "mdb-2833",
+    "retrieved": "2026-12-31T09:58:04+00:00",
+    "alerts": 67,
+    "repeated": 1,
+    "distinct": 90,
+    "selected": 39,
+    "variants": 56,
+    "entities": 67,
+    "capture": "0a9e1498e978b9ff99034db4844bde7840954d6fc25a585b64799cae86f9a704",
+    "matches": [
+      [
+        3,
+        [
+          "70c90fb3a179c612f4f5774bd2df133cda023e9c0ef700052ddd6d5320f86911"
+        ]
+      ],
+      [
+        4,
+        [
+          "98be77b877bcaf0d01a5f5ccfede84dfa7269aec40350de591afdd613efbf030"
+        ]
+      ],
+      [
+        5,
+        [
+          "fa670aeba5084cbfc8bb058da62badc74385716b082ef858ea43c9efff329530"
+        ]
+      ],
+      [
+        6,
+        [
+          "f5153924b42a1a9349423b28ff65313f512a742e6b901f89c2fe0cea18243ae1"
+        ]
+      ],
+      [
+        8,
+        [
+          "cc6ca1d548d61d07e1ec6e788a536e3f0492b71cf56e3f26c4084ec76fb76493"
+        ]
+      ],
+      [
+        9,
+        [
+          "ce881ea79f18d84438691130be340ad77f93b37e5d31507d9d7740e2d144b969"
+        ]
+      ],
+      [
+        10,
+        [
+          "af0943da05ccbccece9cd3405bb881effc5928dd93bfb124860216904722220d"
+        ]
+      ],
+      [
+        11,
+        [
+          "b076650c57ccc5e81cffb7565b3db4c0e23d685502537bd2e3575a51a8920b53"
+        ]
+      ],
+      [
+        12,
+        [
+          "df9a7aa850753c171aa384133e8282bdf11d165fd9740f6d7b5d9b5e21a0be16"
+        ]
+      ],
+      [
+        13,
+        [
+          "396430753010e36afb5c2775dfc06d3c65ace6d6c26ef9d9d3637478c8a43219"
+        ]
+      ],
+      [
+        16,
+        [
+          "a54214e31d266fc0e1c96c4ba05b71660f3c4ca1773bd5d586afaa87a4f59d6e"
+        ]
+      ],
+      [
+        17,
+        [
+          "08ad4b09f586199d91ab3a32973141e9492d51d22d4a740f9080481926c1eed7"
+        ]
+      ],
+      [
+        19,
+        [
+          "d8ec3f5b739800cd52ab667c5637544933411e918306f037e0c3f68ce70df061"
+        ]
+      ],
+      [
+        20,
+        [
+          "8a268bdb638f25b41ad61b41dd20616e296eca309e3649a1315cf31b8afe653f"
+        ]
+      ],
+      [
+        21,
+        [
+          "b3b5373830be772b8d3f0850285deb2012f9bf549d9c638d7a346ecc698a1e4e"
+        ]
+      ],
+      [
+        22,
+        [
+          "27acec47c1b4c22da6369e29b89de266f0e4d0bd7d6323133a619bfb575ce583"
+        ]
+      ],
+      [
+        23,
+        [
+          "5426bd60965f07c5565659506ccb2f0e649adc52853a10d8717b6de153e0e7af"
+        ]
+      ],
+      [
+        24,
+        [
+          "8b5dd36cfd56b2fbd04f94556198872a910d7519efbd0bff75a4b548cb1a25bc"
+        ]
+      ],
+      [
+        25,
+        [
+          "772132c8358a7d8d65479b5d35e619bc9cf424340de71cbeccb61506df475535"
+        ]
+      ],
+      [
+        26,
+        [
+          "7cae31fd59e1165af22c0fc4abd49adf1b2d874ed4271595228c8f28cdf2ff01"
+        ]
+      ],
+      [
+        27,
+        [
+          "0cde45e47244189165d9872e1965d67a196ff5f9dc166af5658a9d23fc859009"
+        ]
+      ],
+      [
+        28,
+        [
+          "ef65e203980d0f8745703579f638373c0fa7ed83acba0232fc1077f69a11bfcd"
+        ]
+      ],
+      [
+        33,
+        [
+          "1e0f14702714a1cda6d5ae8969050672d21e5eb91fb434413ddc97141c483003",
+          "25dd90e845b40e4f83428ba57a8118d26322137f4a1b22339f4ef05d0aeebd4b"
+        ]
+      ],
+      [
+        34,
+        [
+          "e470e895e2203019c21a2e3b7f955f6ebb31e954db6b42621d9191f58f65f630",
+          "cd4dd5f01fb6d6fbce5e2631598101db0aacbb6d9a0b00b44e26eeec4bf7d7e7"
+        ]
+      ],
+      [
+        35,
+        [
+          "e98508e9be0f179858b2db8112613fbef19579cb3d31d0362be9ca485122d7d1",
+          "223a8cfeac900ef649ca9cdfbed31b23731367df25c35549beaa3b503a4ba3af"
+        ]
+      ],
+      [
+        38,
+        [
+          "7947755ffe426080b1299fa9af9632026b5765db2efd61b932ebc1b17c60e12e",
+          "e26b885d6b84992785285bb8ca02a879f175f3fde9abcfe82ab464a136fcd3dd"
+        ]
+      ],
+      [
+        39,
+        [
+          "2a9dbfaa8f726bb9d1b23f8dfed6caa8883bc4a5e58d368553c4e2049511a0c0",
+          "29b7262bf3cea083fe122c2497c25a21b7a8abf2e7722ae2cf96f6e93f091f1b"
+        ]
+      ],
+      [
+        40,
+        [
+          "9e9819569931c87894f28f910537d25d34df32b4806b76330a5648772e787716",
+          "8bba4adf930030f32b4b0f38ce3528029cf79680078c5adf65c131de5c72315a"
+        ]
+      ],
+      [
+        42,
+        [
+          "d6a4f40c02cf8b4b8e03f5aa4c064321d43821002379c7f2ecb01f279d574dad",
+          "f6125790c9f3330ba9276dcff4018dcbe829ce12ee007ed564afd99b56f004e1"
+        ]
+      ],
+      [
+        43,
+        [
+          "291427d7ee90386586970cf76eb9c81c34a560fb27a9b16ce6d134020686049d",
+          "7ea4cf8895f0574aad33f23e32ff5c2fbd11894037b7cb6da987a5471acd2f1f"
+        ]
+      ],
+      [
+        45,
+        [
+          "7f038826e170dded0d3220b168078a40fbabca87f5246009e4a94aa7c2d0c083",
+          "65c823f60c315e9f563aaf2242381f365b204574c05ca05b831e7a689bff141d"
+        ]
+      ],
+      [
+        46,
+        [
+          "5d2631403fc19f59626c63c0fce8024ad04917604111f912e8d6ff08a0526da5",
+          "364868c405840a513ce6ea31f416a1e4133c3b033c403a64d750a8c69cbf2268"
+        ]
+      ],
+      [
+        55,
+        [
+          "de5553de0b277165bd158a0729eb957f158a0cc7ce3ed9e54e1a76e1810e4332",
+          "de5553de0b277165bd158a0729eb957f158a0cc7ce3ed9e54e1a76e1810e4332"
+        ]
+      ],
+      [
+        56,
+        [
+          "61e9dbd6839da6f9a14fa575aaf687af3f58497c33c9b195eeac3798f64a9b08",
+          "61e9dbd6839da6f9a14fa575aaf687af3f58497c33c9b195eeac3798f64a9b08"
+        ]
+      ],
+      [
+        57,
+        [
+          "19c22f70447f9a4c64b60349d3373a94831542967caac3e315b39d1659371aff",
+          "19c22f70447f9a4c64b60349d3373a94831542967caac3e315b39d1659371aff"
+        ]
+      ],
+      [
+        60,
+        [
+          "9013010dafb09bf2441230ddfa2910c85073b4ff3b93f1577a7f0138cd22e08b",
+          "db37649fe22d6d1ba2ad92e7864d662d79c91f635e2a6e357bf2e3a3ec2ba736"
+        ]
+      ],
+      [
+        61,
+        [
+          "a80202fa6beb0ebcb1650b281d7b1d5f50b15e82554bcfc4585a79b56af236f8",
+          "a80202fa6beb0ebcb1650b281d7b1d5f50b15e82554bcfc4585a79b56af236f8"
+        ]
+      ],
+      [
+        62,
+        [
+          "32314d6ea75f4dea7e3ed3002d31a9ebf723183b5840e9b91de28bab943575c8",
+          "32314d6ea75f4dea7e3ed3002d31a9ebf723183b5840e9b91de28bab943575c8"
+        ]
+      ],
+      [
+        63,
+        [
+          "7f9c841af5d50d88713bb0f40f7cd0a8a10baf6fcfc9ec42f6b4245652c6d787",
+          "7f9c841af5d50d88713bb0f40f7cd0a8a10baf6fcfc9ec42f6b4245652c6d787"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "mdb-3056",
+    "retrieved": "2026-12-31T09:58:04+00:00",
+    "alerts": 1,
+    "repeated": 0,
+    "distinct": 2,
+    "selected": 1,
+    "variants": 2,
+    "entities": 1,
+    "capture": "5d6215b6ce3c319f277606f68299b4cfcc11abb8c470d4fa4d0584784d684389",
+    "matches": [
+      [
+        0,
+        [
+          "c6ae7452d70f66b61b5f9ee0061e502e28a14a4a268e2d0e9711eff253f255fb",
+          "f8f7c5f5b96cbf83a78ff8964301c2507d097b04e37ec5b4d8637a9d0d1dbc35"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "mdb-3101",
+    "retrieved": "2026-12-31T09:58:04+00:00",
+    "alerts": 296,
+    "repeated": 0,
+    "distinct": 296,
+    "selected": 6,
+    "variants": 6,
+    "entities": 71497,
+    "capture": "2fc078d99193d1cc94fc1c245c62356cc0056b07c98ebdede091e1ad94b2d147",
+    "matches": [
+      [
+        71433,
+        [
+          "288257656542e0e536358b6c997c1d6b6fc2f46788712c39b817c424f5ca5101"
+        ]
+      ],
+      [
+        71449,
+        [
+          "dfba12cdc60732d4af9f717164dfe39e19f619ae241d22970f41a979c44d0e5f"
+        ]
+      ],
+      [
+        71483,
+        [
+          "6da0ad7410014f208dd03bb024f09743d95623da7c1deda8061d7cc8c3fe179c"
+        ]
+      ],
+      [
+        71484,
+        [
+          "f27564ceaf1a01ef81b054f5dac4cd49d1f4d750f59a785695b302d7cfc3ed0e"
+        ]
+      ],
+      [
+        71489,
+        [
+          "eefa2b6efb1a71c83211fbffa15ea88745979af4c791da6fe8a9ce241539436c"
+        ]
+      ],
+      [
+        71492,
+        [
+          "2e608b19e125367ffc0b670bc2da3f81bc6b2bcbbe8d6f009496ffbac3d1d7da"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "mdb-3227",
+    "retrieved": "2026-12-31T09:58:16+00:00",
+    "alerts": 32,
+    "repeated": 0,
+    "distinct": 90,
+    "selected": 0,
+    "variants": 0,
+    "entities": 32,
+    "capture": "3f240c583fcb5c081ad3ac8098231c30666e31c5aeb465611b878b1d665b1bcb",
+    "matches": []
+  },
+  {
+    "id": "mdb-3391",
+    "retrieved": "2026-12-31T09:58:17+00:00",
+    "failed": 404
+  },
+  {
+    "id": "tld-3391-sa",
+    "retrieved": "2026-12-31T09:58:17+00:00",
+    "alerts": 0,
+    "repeated": 0,
+    "distinct": 0,
+    "selected": 0,
+    "variants": 0,
+    "entities": 0,
+    "capture": "a1ebb7b956fbdc29084fcdf5792d767a995a708e9da3d7a4f33b970f2fcd39b5",
+    "matches": []
+  },
+  {
+    "id": "tld-4437-sa",
+    "retrieved": "2026-12-31T09:58:18+00:00",
+    "alerts": 0,
+    "repeated": 0,
+    "distinct": 0,
+    "selected": 0,
+    "variants": 0,
+    "entities": 0,
+    "capture": "d6189bfabdd0d97fa4189b2e1427b4c7d5fb689f94c3bfa359627502414dc192",
+    "matches": []
+  },
+  {
+    "id": "tld-1080-sa",
+    "retrieved": "2026-12-31T09:58:18+00:00",
+    "alerts": 4,
+    "repeated": 0,
+    "distinct": 4,
+    "selected": 0,
+    "variants": 0,
+    "entities": 4,
+    "capture": "110fdf7096aae51ff96f22d5cf36949c4f0985c3ea762ade82dffa94d129aeec",
+    "matches": []
+  },
+  {
+    "id": "tld-4921-sa",
+    "retrieved": "2026-12-31T09:58:20+00:00",
+    "alerts": 8,
+    "repeated": 0,
+    "distinct": 7,
+    "selected": 2,
+    "variants": 2,
+    "entities": 8,
+    "capture": "91b76f0e8566cdc51e22c0148844dad373dac897850b6ec5960ccf4c1bec71df",
+    "matches": [
+      [
+        0,
+        [
+          "a3c2c0d6d3769ed42161b08248df31f470fe18b3833aebe13eabb0d0659de5fb"
+        ]
+      ],
+      [
+        3,
+        [
+          "ff539b97567208e407ddb036386ac81c145ef3b39824f38cac840df631de0cbf"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "tld-5847-sa",
+    "retrieved": "2026-12-31T09:58:20+00:00",
+    "failed": 404
+  },
+  {
+    "id": "tld-6879-sa",
+    "retrieved": "2026-12-31T09:58:20+00:00",
+    "alerts": 17,
+    "repeated": 0,
+    "distinct": 17,
+    "selected": 3,
+    "variants": 3,
+    "entities": 17,
+    "capture": "ec45f2030e0867a89872cc44c5420806a6c55490183bcf384cd647bf96ceee27",
+    "matches": [
+      [
+        2,
+        [
+          "239ddac25ab41a3dd8a32c93105a8f39d7d5b05c0b927d5a83071accd368db3b"
+        ]
+      ],
+      [
+        6,
+        [
+          "286f2029cd4b46f862e6964656a99b498f32644e2bff3c1c1edf28c873f2b927"
+        ]
+      ],
+      [
+        7,
+        [
+          "6ce2acb14e8896d9b399f035ed20be0b051a27bf645380ec656400edeb2a8632"
+        ]
+      ]
+    ]
+  }
+]

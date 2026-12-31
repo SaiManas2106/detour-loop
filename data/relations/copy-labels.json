@@ -1,0 +1,114 @@
+[
+  {
+    "id": "sep-6",
+    "agency": "Akademiska Hus",
+    "group": "facilities",
+    "lang": "en",
+    "url": "https://www.akademiskahus.se/en/Campus-Real-Estate/Stockholm/frescati/issues/4215",
+    "expected": [],
+    "affected": [
+      "87"
+    ],
+    "sha256": "b0a1412e249640e8bcbd14e980f5cd2aa4c25456694a7d4a022f4ba528c73968",
+    "pattern": "58a0af72e8dbbdbc039f07a47332eb55724feecbf7c3db5bbdd5d8bd4e640785",
+    "normalized": "844a3c886f8395bce9947909fb43da1a4f4e1dfe7886cdbc988f141a70c1649b"
+  },
+  {
+    "id": "sep-17",
+    "agency": "Akademiska Hus",
+    "group": "facilities",
+    "lang": "en",
+    "url": "https://www.akademiskahus.se/en/Campus-Real-Estate/Stockholm/frescati/issues/4215",
+    "expected": [
+      "86"
+    ],
+    "affected": [
+      "87"
+    ],
+    "sha256": "9290f511897e5a4c7dbc058bb2bbf8264bdb233039fe6a5dc20b0bc82138744f",
+    "pattern": "e045bb9c51c84dedb7bdd2460be089ff6009e200b7282a1d663e3f68c580d45b",
+    "normalized": "efdd6bd363f30a0a60b13e329815a4110919cba69a9cb96c562bff529fe2d586"
+  },
+  {
+    "id": "oct-25",
+    "agency": "Akademiska Hus",
+    "group": "facilities",
+    "lang": "en",
+    "url": "https://www.akademiskahus.se/en/Campus-Real-Estate/Stockholm/frescati/issues/4215",
+    "expected": [],
+    "affected": [],
+    "sha256": "b26723e77d383611e079a8955a51fe35b7f4e0eaa079646925069307ca580adb",
+    "pattern": "0a23906a44e8a302ed517db58067cfdcf684e6eb44c6ec0b7f80c3e5d7e4b89b",
+    "normalized": "aacf3bde18a855f864039966c72f0298efc67ed842188b1ef9ee83890c624708"
+  },
+  {
+    "id": "norr",
+    "agency": "Akademiska Hus",
+    "group": "facilities",
+    "lang": "sv",
+    "url": "https://www.akademiskahus.se/campus--fastigheter/linkoping/campus-norrkoping/issues",
+    "expected": [
+      "H6A"
+    ],
+    "affected": [
+      "H6B"
+    ],
+    "sha256": "d69c6287475ab4032a5b9d1fa94aad0fd0e01f306692cb9ea718a52e74d22363",
+    "pattern": "65ed2e8084be8d4e2243bb7e9afd671e989f3406930657d5f808e62b234c1893",
+    "normalized": "ccb2d4399847b8224a94932cbc947b15e07818f6f625226b6be6bf5f094bbe45"
+  },
+  {
+    "id": "goods",
+    "agency": "Akademiska Hus",
+    "group": "facilities",
+    "lang": "sv",
+    "url": "https://www.akademiskahus.se/campus--fastigheter/linkoping/campus-norrkoping/issues/5145/",
+    "expected": [],
+    "affected": [],
+    "sha256": "0fb63ac25c22683728c0386d5803e8300e9662372d2ce86d96ee5b53783e60cb",
+    "pattern": "adfe243558a38fde15fbfd52a8771246f2e950a2d009f3e91ba48ba2d710d181",
+    "normalized": "0e0f3973b63c132c5b127126d7e09568f1045c1066830a12feb87e81e697a369"
+  },
+  {
+    "id": "museum",
+    "agency": "Toronto Transit Commission",
+    "group": "operator-outage",
+    "lang": "en",
+    "url": "https://bustime.ttc.ca/gtfsrt/alerts",
+    "expected": [],
+    "affected": [
+      "2Y1L"
+    ],
+    "sha256": "239ddac25ab41a3dd8a32c93105a8f39d7d5b05c0b927d5a83071accd368db3b",
+    "pattern": "761896eb7d20cadae87f85c36915d04dc2306e512ce1962c49bec0b0cb908d3f",
+    "normalized": "b6d18def25413c435b68f59ac12426b852db0e2ec622d49926dfa4796971ef39"
+  },
+  {
+    "id": "forest",
+    "agency": "Toronto Transit Commission",
+    "group": "operator-outage",
+    "lang": "en",
+    "url": "https://bustime.ttc.ca/gtfsrt/alerts",
+    "expected": [],
+    "affected": [
+      "ELV02-B"
+    ],
+    "sha256": "286f2029cd4b46f862e6964656a99b498f32644e2bff3c1c1edf28c873f2b927",
+    "pattern": "dd867269c66c4913c8aeb4ae0dc153b6057acb7a77b209ce40e8af3290e32959",
+    "normalized": "91d315f088d22574e74598f064a9e612e1326213447fcf936916a271c018d2ce"
+  },
+  {
+    "id": "cedarvale",
+    "agency": "Toronto Transit Commission",
+    "group": "operator-outage",
+    "lang": "en",
+    "url": "https://bustime.ttc.ca/gtfsrt/alerts",
+    "expected": [],
+    "affected": [
+      "06-ELV-B"
+    ],
+    "sha256": "6ce2acb14e8896d9b399f035ed20be0b051a27bf645380ec656400edeb2a8632",
+    "pattern": "9fb64437f8eaeac08852826d3aa0e144ca0f9e4da10e8c05b0e28d91b9d5eb0f",
+    "normalized": "3c7e40895b6ca5d7c9904dbcd2fdb513741ee22eaa53ebb2cdfe64405f2d82b0"
+  }
+]
