@@ -1,0 +1,3142 @@
+[
+  {
+    "id": "jbda-chitacity-chita-aiaibus-sa",
+    "at": "2026-12-31T12:37:48+00:00",
+    "status": "download",
+    "capture": "31713bddf35a7faa164d9d03be0fafba90434792a869cbd1bfb4715982116837",
+    "entities": 1,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "jbda-isecity-communitybus-sa",
+    "at": "2026-12-31T12:37:48+00:00",
+    "status": "download",
+    "capture": "e492f22078fe7ba948d7556749571cc3388351058a359600e2897ffb358b2172",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "jbda-keisei-transitbus-keiseitransitbus-sa",
+    "at": "2026-12-31T12:37:48+00:00",
+    "status": "download",
+    "capture": "26216a3541f4de335de1c2f35f56cbc792ccdf26811122116f24037d4c2971d7",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "jbda-komonotown-communitybus-sa",
+    "at": "2026-12-31T12:38:30+00:00",
+    "status": "download",
+    "capture": "7f7b5df0e1866f9f474372c7cc3f80acb54f213c66a4dd99afd955e2170b7edc",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "jbda-kuma-bus-kuma-bus-sa",
+    "at": "2026-12-31T12:37:48+00:00",
+    "status": "download",
+    "capture": "1dfef239c95e5f0a993c7b219df9f9db6f1ab19065ed8a6b438c67aa81001530",
+    "entities": 2,
+    "alerts": 2,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 3,
+    "matches": []
+  },
+  {
+    "id": "jbda-kumamoto-toshibus-kumamoto-toshibus-sa",
+    "at": "2026-12-31T12:38:30+00:00",
+    "status": "download",
+    "capture": "1bf84b69e8e264c23a6582e0b9b327e1321024c5856154435b90e1e579490d87",
+    "entities": 1,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 2,
+    "matches": []
+  },
+  {
+    "id": "jbda-kumamotodentetsu-kumamotodentetsu-bus-sa",
+    "at": "2026-12-31T12:38:37+00:00",
+    "status": "download",
+    "capture": "601cabb99a4d62321c0abb5a4dc0f748f585fb4a4fa21bfa8d052380483565c1",
+    "entities": 1,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 2,
+    "matches": []
+  },
+  {
+    "id": "jbda-mie-kotsu-sancochusei-sa",
+    "at": "2026-12-31T12:38:37+00:00",
+    "status": "download",
+    "capture": "dc79a5f533240cd51b3c978390e1053597310e31a869304cdad627c36d071259",
+    "entities": 2,
+    "alerts": 2,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 2,
+    "matches": []
+  },
+  {
+    "id": "jbda-mie-kotsu-sancoiga-sa",
+    "at": "2026-12-31T12:38:40+00:00",
+    "status": "download",
+    "capture": "cce5e87ffd0ad92640da9637e33f31670abb1577d138c28006e0dfc46bb8bfd3",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "jbda-mie-kotsu-sancoinanki-sa",
+    "at": "2026-12-31T12:38:42+00:00",
+    "status": "download",
+    "capture": "57ff04c7b6ee7c7ad2b3768ea7474841956534cc7623bd82122c228c2a0810e5",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "jbda-mie-kotsu-sancoise-sa",
+    "at": "2026-12-31T12:38:45+00:00",
+    "status": "download",
+    "capture": "0b6e5ff42fc4872bed8857e7935cbc357c2971935b3bc584c102afa27a86bc1f",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "jbda-mie-kotsu-sancokuwana-sa",
+    "at": "2026-12-31T12:38:46+00:00",
+    "status": "download",
+    "capture": "7b1976f2dfb6ae08500e855f9d87b399f877a1302848cc6eaeedce4ef89ea0bd",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "jbda-mie-kotsu-sancomatsusaka-sa",
+    "at": "2026-12-31T12:38:48+00:00",
+    "status": "download",
+    "capture": "cce5e87ffd0ad92640da9637e33f31670abb1577d138c28006e0dfc46bb8bfd3",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "jbda-mie-kotsu-sancoshima-sa",
+    "at": "2026-12-31T12:38:50+00:00",
+    "status": "download",
+    "capture": "7b1976f2dfb6ae08500e855f9d87b399f877a1302848cc6eaeedce4ef89ea0bd",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "jbda-mie-kotsu-sancoyokkaichi-sa",
+    "at": "2026-12-31T12:38:51+00:00",
+    "status": "download",
+    "capture": "7b1976f2dfb6ae08500e855f9d87b399f877a1302848cc6eaeedce4ef89ea0bd",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "jbda-nagai-unyu-Nagaibus-sa",
+    "at": "2026-12-31T12:37:48+00:00",
+    "status": "download",
+    "capture": "3c15f8cc72e72bbacd88db03dd1fee5f70186f1f972e49f8b5b64b7ba90ca560",
+    "entities": 195,
+    "alerts": 195,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 2,
+    "matches": []
+  },
+  {
+    "id": "jbda-naganocity-shiei_noriaibus-sa",
+    "at": "2026-12-31T12:38:32+00:00",
+    "status": "download",
+    "capture": "5f264874952d2711c40dcd5dda69b65b7945e71e77e4d28de83692353647e9cf",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "jbda-owariasahicity-communitybus-sa",
+    "at": "2026-12-31T12:37:49+00:00",
+    "status": "download",
+    "capture": "8aaa601ebcf6aa1c43bb1a4245b32003bbeff3ba2152274c28f24dfa9e5fe02b",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "jbda-sankobus-sankobus-sa",
+    "at": "2026-12-31T12:38:40+00:00",
+    "status": "download",
+    "capture": "2b10d9e4928c0d90f972eaabb0ac4180a2f01f0ebd2b23c865c0668c7b606b21",
+    "entities": 2,
+    "alerts": 2,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 3,
+    "matches": []
+  },
+  {
+    "id": "jbda-takeyakoutu-takeyakotsu-sa",
+    "at": "2026-12-31T12:38:37+00:00",
+    "status": "download",
+    "capture": "bd66501ac0b7eb74d551bdf43d0e560ebb7a8c00d604a9ea217cdb392d8404e9",
+    "entities": 1,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "jbda-tokonamecity-Gruun-sa",
+    "at": "2026-12-31T12:38:40+00:00",
+    "status": "download",
+    "capture": "5ce74ebac625e4602863a681efeff72b23250375ebb89cb57ec750e2075e3f6c",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "jbda-tsuchiuracity-tsuchimarubus-sa",
+    "at": "2026-12-31T12:38:43+00:00",
+    "status": "download",
+    "capture": "e3625c125604ff3b946c04ff187793ccbb073c7d24622c1c56f0c46a238727cb",
+    "entities": 1,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "mdb-1383",
+    "at": "2026-12-31T12:37:49+00:00",
+    "status": "URLError"
+  },
+  {
+    "id": "mdb-1385",
+    "at": "2026-12-31T12:37:49+00:00",
+    "status": "download",
+    "capture": "aad676d74fe21710433a45d673e5e99505d09eabe9663ba071097e39897eb69b",
+    "entities": 1,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "mdb-1415",
+    "at": "2026-12-31T12:37:49+00:00",
+    "status": "download",
+    "capture": "2aaa037e334c4a23eb422216b2288f870562704786a609889665e1c1e6eb3f0c",
+    "entities": 35,
+    "alerts": 35,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 35,
+    "matches": []
+  },
+  {
+    "id": "mdb-1418",
+    "at": "2026-12-31T12:37:50+00:00",
+    "status": "download",
+    "capture": "e5dacbdab191d0b726f15c3a3c9a16cc652227c4ad591d9a48e316baa2ba9d69",
+    "entities": 3,
+    "alerts": 3,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 3,
+    "matches": []
+  },
+  {
+    "id": "mdb-1434",
+    "at": "2026-12-31T12:37:50+00:00",
+    "status": "download",
+    "capture": "33555e1ea14722d31c43ac402102bfa523074a484b69d3153e82f832e3382700",
+    "entities": 8,
+    "alerts": 8,
+    "repeated": 0,
+    "blank": 8,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "mdb-1437",
+    "at": "2026-12-31T12:37:50+00:00",
+    "status": "download",
+    "capture": "74d4e7516fd35669837a0f1f2d977bcf90f352e2175a916ca151f70937b0585e",
+    "entities": 4,
+    "alerts": 4,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 4,
+    "matches": []
+  },
+  {
+    "id": "mdb-1449",
+    "at": "2026-12-31T12:37:51+00:00",
+    "status": "download",
+    "capture": "b6e319ae15cb571b758fa77de92b014d5c6751e526678426bf880d67bb02159a",
+    "entities": 1,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "mdb-1459",
+    "at": "2026-12-31T12:37:51+00:00",
+    "status": "download",
+    "capture": "e9539a4ea886dbb6f66813a8af455c3ff0ac94b45337f36e420ac25f95e9f53c",
+    "entities": 11,
+    "alerts": 11,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 7,
+    "matches": []
+  },
+  {
+    "id": "mdb-1462",
+    "at": "2026-12-31T12:37:51+00:00",
+    "status": "download",
+    "capture": "b12ac8a9364aefa2b94935520db6677636eefd0e89b715b671fe422ad79dea1b",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "mdb-1467",
+    "at": "2026-12-31T12:37:51+00:00",
+    "status": "download",
+    "capture": "b3688d79f9ac7a6d2061a05e5844b0d3fb67f5e2f8b18b86c662907757832100",
+    "entities": 1,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "mdb-1475",
+    "at": "2026-12-31T12:37:51+00:00",
+    "status": "HTML",
+    "capture": "dbdf1982c56bdf703be8250fe5bcd0328c21f1d2122a85e5814356febd29308f"
+  },
+  {
+    "id": "mdb-1490",
+    "at": "2026-12-31T12:37:52+00:00",
+    "status": "HTTP 404"
+  },
+  {
+    "id": "mdb-1494",
+    "at": "2026-12-31T12:37:52+00:00",
+    "status": "download",
+    "capture": "84383ae3b0c7d27cf64200e0cc11da4c68c0947c43552684fdc8f812257322c9",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "mdb-1497",
+    "at": "2026-12-31T12:37:52+00:00",
+    "status": "download",
+    "capture": "88220c56058544424a73401e455cf6535d850a5673c33d56cb2341cb811362d2",
+    "entities": 44,
+    "alerts": 44,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 39,
+    "matches": []
+  },
+  {
+    "id": "mdb-1507",
+    "at": "2026-12-31T12:37:53+00:00",
+    "status": "download",
+    "capture": "cac4d5011b2b88f5440f39695cbf806a90921474645bcca88a941067d889cc7c",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "mdb-1559",
+    "at": "2026-12-31T12:37:53+00:00",
+    "status": "HTTP 404"
+  },
+  {
+    "id": "mdb-1565",
+    "at": "2026-12-31T12:37:54+00:00",
+    "status": "download",
+    "capture": "015f40a74794245879c48c206da127d84fb22c471e3c19b2be4dd8220e05f256",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "mdb-1603",
+    "at": "2026-12-31T12:37:54+00:00",
+    "status": "download",
+    "capture": "b955e744566793b4052479ce107bb0e05fb24c17f95ce298f1d545564d1fb159",
+    "entities": 102,
+    "alerts": 102,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 549,
+    "matches": [
+      [
+        1,
+        [
+          "ebeefa7aac1c2d7d41dca4ad9022ecc50fb84acf8071fcf23cf733c273f2c070",
+          "407827b83ede78fda92fa4c8bffbd5a9d34a76f32578b8fc8a694718afd4ee64",
+          "c6f6454bba36d549d8d19154391b2075476296f62364770253a121a9fd82eaf8",
+          "9de47005371d5406e1def7394aae69f87bc202ccff01ecf6e32366a220b81a5d",
+          "3fbd7c7f57186d5f8522673a4eb6e49e8d6b8529fb821c45c06fdae1cd948f89",
+          "3ab07bf495cf329e43226c77a96db0b9f40f07849d0a905e96ed0ae8f724c74b",
+          "bffbac6d70cc7f2b7f94a5d533f2785e1982c6802fdab9153e98a69e7b0540e8",
+          "36e35e9fbfe7ca072e4fc1317cbcbcfe94b6e9b6ca83e066076d3f43f0443d51"
+        ]
+      ],
+      [
+        5,
+        [
+          "563f82b5269991b7c99fa3f07bc0a99118fa783926573878773b6eb1ae88c71b"
+        ]
+      ],
+      [
+        6,
+        [
+          "1be6de5af3847cba7c6ead0fbaf80fec4f510320271c9fc4d8e2df104bbec692",
+          "eb83f8605a097b4d97e91cd105ffd8531d7e76203bcf0a99179d62757564d6a4",
+          "d709f09aeac24f427135b3de742034f97ff8ea30709289004acfca4e412dddda",
+          "014de556f3e0c0e2a7447042a175b94b863f57309cf896ec089edb41769d7446",
+          "3dff554a10606cbed84935cb3b90ea0df12e1e2968f8924b3b34188e9458b351",
+          "3ad9b0f9e78b1881110ac1003dc08e0d88b81e2871ed005c90aad3bbcdc70f6a",
+          "e4947de8039691c6c76afba1807755fbe6166e34529eedfa5a22fb762c5ed610",
+          "ef3be5a534cc7a43c229b95b41a9d7d08e4c769d80927a5a989765bb9d44b414"
+        ]
+      ],
+      [
+        7,
+        [
+          "3f1e2a084efb3efff6a16a887d548e62a79f192766674982ab0b443c55222120",
+          "be6a58294e4338484d1be144024856ce8492c9bd59340f4f8ad86d3b88cc457f",
+          "18d4d2b5996c1c5b32d8e8d2dc5002bb7e9cca1709278412e6cf2f64379ed12b",
+          "b3d0810d2eadd29e572f2b8f664f22d56d25fae4cc104e5d88e832ea9dd461f9",
+          "2d463f785ba4a1d407d99959b430a74218d99538d7acd6f8ee21afa2b673ab8a",
+          "cc2bd2e8914b9e2f64a968ffd63a5816562d6a0136e4cd706c7f2f965e0140bc",
+          "767d52422f0ff40629a916cd7ac9b97a8a39c5813cfedb08bfaa1510b77e84ea",
+          "4ae2feadbac3abe7d0ad497b48c411551af87cd82ee46cb0ef0a7c85cfa73d28"
+        ]
+      ],
+      [
+        8,
+        [
+          "3f59867a5042376fc548196d98e8ff37fc498ee472c872aeed04bdbb87d0606a",
+          "4e729e690e8c911bbb77425ba001a67d56a1419690811ee8fec92feecae00d92",
+          "d48eae5015125a8a18e107d817e3322100f7b4b05022cfaa6c89dea4268fccf0",
+          "f3386adb5d3efdeda8dfdeab166fbe569eb69127fcb9e6c429d16429f7f2d47d",
+          "9714f5b4829c521e68383b29887132e4d6c2a2a4c8a59dbb90a83ce8c24908cc",
+          "ef960a3393cbdaf5901a290bd5bfbddbc6c0a1464443bb791f89f3547134cf1b",
+          "e26af88a88f422f55df6ad42a48af694625df67345e31c0eaba589a78fa3a602",
+          "72871b65dcbad02915bee70cf371945a33810638bef9dd40bb8f1462f98be119"
+        ]
+      ],
+      [
+        9,
+        [
+          "65eebb04a8d7a49fe646b1de56b7f6d86028988bceb1c5b813fb48c7c36c1948"
+        ]
+      ],
+      [
+        10,
+        [
+          "2298ac44f9d8c453669d1af784a72aa560ba3c40f7619d557776856049b69934"
+        ]
+      ],
+      [
+        11,
+        [
+          "6d2530ad4e6bd095190097eaa756631ec0d4c0d414b89df30723a8c94f4b158f",
+          "b80c2fdc87d4e23c6504d229d2fbd076feef7c1cb8688ecbd2f6db371be0e4d4",
+          "4f99a202c3d01e6c2499299799a76a57ae44659b9bed896d43f4774a314d8bfd",
+          "c1167339263855c5d2facd8d5e8b3cfcdc4592fe6e158ede748458344a739535",
+          "0b4d596e89b074bf8b9d76dbc2b12d17a60ed4df40d3ca124d9077fef82da5c6",
+          "d8267aea5e9c8b56a4a388004284b25224cbde5ffd4d433ba3b05a9d5d379c3e",
+          "51b599b600d2756b80eb28a8d34d129bc6bd3e3fce4294b143a8d68efba322b6",
+          "62b5ba17c80525af6ebcf1afaafa8ba4437aee8bb5c1d380518ccd4f53b95f6a"
+        ]
+      ],
+      [
+        16,
+        [
+          "59a9cfbb95f8b79e82fcf5bc041479058a8c09ab0d8006b69ff6d77b167b0c42",
+          "7795a4e57d3744948e74b647134c5f688f6e5c65fc6bcbad3ad14826275ec264",
+          "fce96348daa1a34913ab730609eb3740afdeebac6ffa7d4b12f108f99825b788",
+          "57a46b74447302bd5b1a606dd7efd0287da2096343a5a19fc43cc4418bc2a511",
+          "09db5e59be35b4757f6cbe8c530a8804a88838a4920315f9ed6388b15f32ef67",
+          "c2f480db798d0bf24e1c10bafc7ad8095770c3c3fb79bacc548695117ffb7222",
+          "2cfaeffc2ce8850114d97ed0269f10b35b989d063347166705cb256f909c2642",
+          "89fe4759b9067e23165ed44197eb5a4e1c6b47b997e0f7e30c3933e85d821932"
+        ]
+      ],
+      [
+        17,
+        [
+          "9c54db27a08d7ca32bed939e1c8fd857deaace25ea386dd0491b7c17cf53dc5c",
+          "bd13a56041e70b09c44e398ed040c5657fa345db738f6b395661443774b0ed7f",
+          "00f9d0f0cf63e8181e4cdf9aac4e5384b16f2828e938296dcb989febae56a892",
+          "a353004a7720d852278034862264b17fa06a53be8590abda49063ee744519c07",
+          "5293c962877f4e3f8c2c1ad87ee1d5a8234536dd82ec18e6cc95da0cacf0a0eb",
+          "c8e1a6fec6ed5a05966bebfdba0857081cc5190cbff2a91d5fedb45abc9aaf7d",
+          "2f60d367b52234468f1fec4f52d37ef9bcadf4e053005e4ef46fa6bcfd901c26",
+          "10da3fd42b65ece850589f40b891ef5c18c36c6085931b8ed0c2546bf174109e"
+        ]
+      ],
+      [
+        18,
+        [
+          "333817474501cf58875c08a29ea54ffc59af08d030b7ae8303f891561b0edf61",
+          "1101d3641bef5e42d20317f4fa2a3db5030ac2e7955f58216f666064ed59d00e",
+          "abe90dd073da66be4a345caaae0c8495c1cf2e5057c064f0e1548793c3c32fb6",
+          "5205d5341a83d347701e7317881ff5b88afdb7435d9cd18d2a05599ebba5cae8",
+          "4b970806bf44be063c4cecc21f2321f1b2ead370e6be009fbd659444d71da197",
+          "81ee45055ca5d6ffd8472b4f53e8dacf55b6e1da113859d807a5da00367be628",
+          "5063c8e369c93d6bf79c9fa38df512e8c7c5829b20a58690eb97384048a2501c",
+          "d2a5116f44fba40ba19b540fa425af8fb25048a90a7a223ffc06ab63df130697"
+        ]
+      ],
+      [
+        19,
+        [
+          "5f3aed36d4c7bcb36e80bb8e9feaebf8ba4d9916f03ec42dd75650dc35310670",
+          "ef5cbf95735d5de70dc31422b007b09f1155ed92d8ee6b9135f6aea1369b5939",
+          "83775af5ed3b17f02b8f1ff82e769477029571a863bb6f19b05f2c9dd1f5a8dd",
+          "6b17c91c66cdebc3ce604b3d217c0e36b35311e6ba3c982e2639016a0be9a448",
+          "ba96742c23addb3f6c963d3461fb28549efd89b0a30d45209c327a34193665a6",
+          "8ef4b19a418ce0e66993500aca85c130087194e1dddd84dfc432bfa8a82e9481",
+          "edb67f18a5eca999a5fb2c87337811a698f482031bca4a596a7e438249b8e6ed",
+          "b0a9d0db0493d307b0e36b91e1c376b13903d5f085de78f55231b587ee95681f"
+        ]
+      ],
+      [
+        22,
+        [
+          "76ef0f8d41bf69784b7ac87dd6c355a4b5b156cf19b51233d6178502e54c33dd",
+          "40e644cfe8f2c5b78332410efeb14d4a16872fa049fae8fd01ee3ad17c81a94a",
+          "10bc7616ffc789e5b694e906213bb394edc91f517be662db3ca9385e996758c8",
+          "765350fedf09737c04df136457f487173d9fb36e28dd6106f29d9efa71afa4f1",
+          "9bf016e0407e0482c3bc0b032700ec607932b4032b18ff9d1f6d1ce1bb8bb196",
+          "fca5aaa62b9314df621b4cb92f8a2b7a96ce55d9be84e03b55e2dd94b3c3f0a7",
+          "ef8f09f47f85a477c3b9c36ea77eadd65b0e9c2bd642a7050bf86b9f95ac46db",
+          "b02f77f406774fb56c08a939d0ca9c6e33c1abde499eef53f4b5c0c1e2d9d43c"
+        ]
+      ],
+      [
+        23,
+        [
+          "8733337d956e441cbc142134327b0041a73ad39c254000d0a461b17bebb73123",
+          "c0e153d787761acb58e9873b96ca34a6f3efb448e15d6a2398c815f3c3a78005",
+          "8672c9814e9bd6f5873f789bb0190ebbf61b241649cf862d35bd679fb1b13ea6",
+          "751d1cd201b36738c84df839ab751dc86af55d466771992489a16f1ea94f2b59",
+          "48277ecfee27791c4a6ce9ec34d4735d0549ab0f99e6b98cec96e393fa22489a",
+          "16806f2c302188cb73528b95302508060411c8e67280ca06c8a1bc1760258217",
+          "da6f3f2497ff9eb1fc5f59c8a83ddd28e8dedbc7627f2a61346922d300c3f958",
+          "fc3c3645a6b9e10d6f71290824a04cd92c1c2d559670a256b1db464c4596e98f"
+        ]
+      ],
+      [
+        24,
+        [
+          "690224b80918f7c264935a9aaa2211b27bbc9fe4e5dfc3b33d76f010eadd852a",
+          "2c566b0115fb289ad6d0b4ae0c06f1a63c07b96feaa99684264ef1af8eecc3f6",
+          "d18d2e5852c356795909450dcb1d194b989723458544fdc6081315c6c396531a",
+          "d39fb2142bc7717d1431778eac44e7c01c84e8fb3fdcfaf576a52fccf1523a5b",
+          "8c4b7827cabd2cb41f48b66915ee0b78590b081a3633dd82a3fc1b7e4a6b4ec5",
+          "508b7e92e1664224eca345c25c58f9f2d671ad126f5ee706b0c45ae3dbdf44a7",
+          "9a293b8a213bc16576904cff44ee428eaf2e8ccf594588e72e951efc07d2cfdd",
+          "997833e38ed2bb6c0134e02c8f68bc25ee8e902d96dac74aa5807b14f4a57ce5"
+        ]
+      ],
+      [
+        26,
+        [
+          "39e72173c0eb4957bc988e3122765ee4796646f19088da1642e65a79fa81c3c8",
+          "9f5107c6304a780815f1a528a7ca3236e31092c7b50c9c96a8699ee6ba2fe5be",
+          "680bc4c8ae2702337b86f2594e359b09513c0847ebd54d61b4146390fbb1b81c",
+          "6696ced5d0e10bd9b180a7d67cceeb12db6388c325e9529d10f69d995c170c04",
+          "678491b1554138a2058b223c4b42df89da9c1d97d7fc2463655b2713c7bb62d3",
+          "537b5ecee24d8a8d3dd7973273679437cb23abf22dc22b7143776eff546b3c59",
+          "381045276dfe66c24403707bcb892353b5bb85ab2bd6889e3e1307c1ebf4cb12",
+          "a686c8bd1a95cb6297b4bf64e6d22729995c4a9e8dd236652185e7ce4db0c885"
+        ]
+      ],
+      [
+        30,
+        [
+          "135f0d01f59c49561607f641fb96cdcc10f47b9dc9842804e49aee7c886f3c85",
+          "ca421ce64ef33cb64c0af4f7683b30a0565c0a2711826ee0195d9f8af9313b45",
+          "7fcf9bf596852b3ae8164a82e8f3f77622148e2cea1806222bfa224c72414833",
+          "886b4cd2a463234017f2e55a94d6a29f83fed41ed7095c1fe3623621793f387f",
+          "c95cff3939fbb9171e2b0b25ef982b65d4ea8b97e31d83368ba1a177a260e2d7",
+          "059593c5bcd78c5638b07b1cb879ba8c2cc758e958263910b523581734f4134c",
+          "1fa177fc1a75e2c7241d44f99e0bc1de291a4de4f19d595d8f3de9e71a7e5558",
+          "be066b6e738f89fa5ed684598dc759cd6ed0d45fde83466719462bfa323c1811"
+        ]
+      ],
+      [
+        32,
+        [
+          "04dd38373720bccf68f4e9312bc20f1401276d2aeb8b0cb7dd498e72223b763e",
+          "0bd5884098834e429fcd3f3ad145ab75f55b64596317e069cd2cd1c3633a3e61",
+          "cd98a44469fcf097acf7e56785102b1ba9d4d31b454b59cf7d963cc556d22521",
+          "b411d2672942601b8963385f8cee199af49909638a632f060ab9af6735c33c92",
+          "12c64aae928be47820a8662e48fdebdbfce9a6a50bb8e8115dd5b35465452419",
+          "2d11f0ca3e4ef6077069bec4032598df3b46ff047591468855bd6997d9989024",
+          "fb46b499c85e661dfabd54dbe45e65695ebc130bf43ebd89a0320103e2bab64c",
+          "d93758b8d36e496fce12be795a2dc2eb9b928d3b2b07b16c9cb11fb72aa5bad2"
+        ]
+      ],
+      [
+        37,
+        [
+          "7a38a2525701da5dd0fa8ebb1add1f06f352d0921249dc24b77dc7b4d1599628",
+          "04b74277b2939dacff5fb8bea25efaa7325e388705cdc247777fc207f55140e5",
+          "c1fe33fc48816583561744bc2ef5a500ac5e920013688e47009d878136267507",
+          "dbe330be5a4cd1b555b19cd31c9fd8a71c6060379a9c58b7fe186c114b2b977e",
+          "abe1ffc2acc357c717e9aa57e625f80fe2bd734791952ba5265f995467a44bb2",
+          "e7ce56aa3ffa741952ec5e41be8458a198e426a1aa7ba5aa3cd32b961ba38268",
+          "c222321924a1ea8f813852160d0777e1f71d2a63e62509d3a7162a611c81eb3c",
+          "6ea4b3f3a7f5ebb7aec7de56d583fc45a365a832ec79f7b8a6aea3a6d440ec80"
+        ]
+      ],
+      [
+        38,
+        [
+          "3c999421091b347ef86fa8e1fd735c00e951ea196eb74f63ce46f86e101a09c8",
+          "b817b777d01a26b3b8eabc74d9b48e5a57e22b3d00783585343a4709febd3f20",
+          "00573a5d45ca477fa09f42b70556174914d5cd818c14c78cf1b6ce08478a7ffd",
+          "0e423a0a37d5422cb4d4fc93882ac0498e15d71901bf3ca35bd4cb4497d8579c",
+          "8285364d92955c7368b5d9c91d4bac21b3d3618fd71dc725bc402884bf73d957",
+          "311b72f83932a113eb3c9c40dd57764405b3b3ff320633847827b24529558722",
+          "5ec0ed95af6694d5289bd88353528ea57959b027e5e602768f30146ac5e44b87",
+          "ef1865a7fca4f785251270da71d5bd471841eeaa15e201f8e927b93a360548ea"
+        ]
+      ],
+      [
+        39,
+        [
+          "95bd64150a5b4bd3c63ef9bff60714779c74ab1bca85140eadc7e38a87497b01",
+          "a180cefe248e0a46da70d0324eebd7625d7267e395509e6dd8918e4b4cd678bf",
+          "26ef4ecad0640f1dff4672e8e3e14db98f035415e768c69895cef725482e1284",
+          "d64895add21d72c11b8fe9bc2af0046e3139fd020a39a2ad9efdf235e2ab4a71",
+          "dc3aae6843334af9448b666aa779cc3d7c4e59e7d92c3901fe654bc2dfcc21d9",
+          "5286630149723970f75872c3b07abb9f9aabb9036f3ea36d50f30f994666912e",
+          "43c9fd9b4448703d5053820415b560617fdbad7b22e4903815e5d5100ae11f2a",
+          "813d51803cbc4817f28da0317e751294771ade1dc2519aeee72f784a006f82ea"
+        ]
+      ],
+      [
+        43,
+        [
+          "131f6a018a8a67008f5cf6228724eb37887734bf525db431e590a5fab9f44ff9",
+          "a0746bf8bc7bbde9f032dc9a9139908327ab0b7f377d2dba43e37dfddf653fcc",
+          "3b4d0bba9cfddaf621f4e6adc5d6a55faadd6cc4ba1ac372d5e4fb01cc5cac96",
+          "d8c7f9830ad42efd6fa8a406bceee4a85403acdff0d2720efe37edb7e6129d0c",
+          "06814329b4453124571e1ae79bb03d0a62d842a8468e3639c4a2cbc9a0ac5ad3",
+          "d963721b093371c4c1034c18d14ceb9d4f01e3df17fa8c4cae2f035caccb52e3",
+          "46184513a456498e7c40c69ab823e86e9053e5d5ea6ecf25c664f4a3851a414b",
+          "b1c6409cc0296f8a148b05866a63f1129245db6a5285e3dc8562782f3f8d8537"
+        ]
+      ],
+      [
+        45,
+        [
+          "d439f885b0f76e9f286c56c23fb891e6fed1b70f1cd2807d1827992ffc38779b",
+          "5657d7b00ba5217937b53f59ca13b598d85b2e5734ebc4317be6fc9b2e70a0ea",
+          "905ec908d8b4f094f72ec980de1250f55807c6dbe928e876f8abbb1c003d094b",
+          "efe4dbf4d81ef9cfb5f9df61c7164ab5e398a976031baff8ac5c8d504cf56361",
+          "c9b0ad3c4b15b181534e69c4454dab3ca307439d4b07bc3313361038915ac691",
+          "c52ad1283af2751581a5933dcfeba80d441a60086c6a75b6ce2a7acd16c467a5",
+          "f790bb7724a5f6c20064c5ccedd14e85e5372eb72b618b15c758adc594f2eda2",
+          "b8dc06cf3a66fca57302e5ae065f2721ced2268cac7495e6465f13e042db52e3"
+        ]
+      ],
+      [
+        49,
+        [
+          "501076a5618a58c8d49c6e7983a6c961bf1f2b3983abafa35670f03b298a7c4c",
+          "c79789cc20510d0ab33147bd1198a09d5f526621f4e259591bec8a48ce7e19f0",
+          "830a06c1d009344f7e8cdf731c30245006877cf18577602fc638ff67e0a8da37",
+          "3a300298415067c4ee58895486aeb1a6d0aa13fa07a249f44f397b4679cdb3d5",
+          "7c9e7bf4d8254dd9a7666a0539878693805c95404906b19d7126c3bf7cd2dca4",
+          "4d6b1ceefb1c9972787444363c37bfddfa907329e508c96d3919f381bdccbe66",
+          "9f2ac1e736db1787cbd7adf68b7809390ec650e017835ac16c3722a8676e4da1",
+          "566c760006c90381e44056db6f1c09b12f6cdf650975eca77b9d950645d25d60"
+        ]
+      ],
+      [
+        51,
+        [
+          "6e97bcf31cd4691c6765859372fba23c44ffcbc95c841112896a9ab44bb85606",
+          "d29bda7151e8032d65cee41ad566b284d0c72bdfaa1f441b013dfb4b4a2aca1a",
+          "a1903b7bbf84e879385e18c81de2f14758fd6e0ed2fc74c47c5cd23edd9f48d1",
+          "c04bcde8910f09f1377b4ca26addfc4e130a4c41b9c81584acae64a6a9125df8",
+          "f7cc382d04d7de41da3239719125d6bd0aede46ce0993b6c16c1b2b8553f70cb",
+          "ba0404e0bb31e515f3f0f720ec1b8c15b0746d539abc980144eb91801249cacd",
+          "d3f463dd7a9c7a0c9c34cd0e613e6fa1c31e82c43248217080aa64141a3a6ddf",
+          "6ba2c4f0f74b33aa8a0de6291b4428435e2999be64f3acd1e1b9b6b39be82e34"
+        ]
+      ],
+      [
+        52,
+        [
+          "a1df876f1f1b343971bb1d440744c8fb970a7ebe1ce30921c19a37a6efe3580e"
+        ]
+      ],
+      [
+        53,
+        [
+          "39b85de008375804f0208975f968a5591c177f66870dad0225acec5267ddd819"
+        ]
+      ],
+      [
+        54,
+        [
+          "47d178a17df7d38794d71bff41db032672b5e07ca9efa68d7e1f51901a1f1e18",
+          "e68a2e461caa72343019caa33b811b9c8a6d346048757a986712e45222d6a2bc",
+          "6fcf9126befc2ad970da0daf5cdbaa7030bdfa71a074fe2c1b906983759bf94f",
+          "cd4681efdfc7029bf7c77ffab17be2f89c15d78a7ebe03e1472bdd97cfde37f8",
+          "1a3fc0b313273aad657e432597fb8f508f7ae8039e1fd367200b08d45e55f502",
+          "9f91d158296014d06bf1f41d0b492ed543ef1029e4cb9e6445465c02ffce74d4",
+          "dd202e59496213a74300b57803c67d8dc200016626dfd0d75ff317b001d9ca81",
+          "d1ecaec15d99c5e45ac27f7bacdb0c9f5ff18634a96c6ca6588cde3c15ff17ad"
+        ]
+      ],
+      [
+        57,
+        [
+          "4aafb526fbd000854de2ffe0d079792a53c8a807a9b8cfa82d1f5b7f8456a99d",
+          "e65b95088129b76b7105b35a67f640ba20637a0b391c89de4b8a2ec574f1e0ec",
+          "bb7a1a32ad6d7f20db19586dc9ff358af5371a2c7afea2b5c8a221a3f0720916",
+          "9970c5d701b2b4610c39fce0da9f8616d978e998f4f53a8993339f19c43c1bca",
+          "facd9bc05022ae5c0fe74c68095d46f959a27f5a0d3c5ef3360f430f66b9697b",
+          "6d06abf4ade006b5b17277c1ea6c2309482a63df0b0db4614f54cf405aafff11",
+          "1a6abb2a97316abd0419c572d0a3f2451cf7af34ff215fe49f7aee15275dff74",
+          "150dc19d85a2993906561604d97ac5fd6278c49cb6fcfb7966135fe4f632edc8"
+        ]
+      ],
+      [
+        58,
+        [
+          "658c99d1d7c64a14dd066cf0e00b068d029f4f15abbb4038f156c3e687357ccf"
+        ]
+      ],
+      [
+        60,
+        [
+          "eb3728d82fee14104d1a13363ab8b4c5245ee29bad60788588e61ea3449fd32b",
+          "ca65255732cc0a89e8573e8e68cb9e81eda55e261594ee8fb8554a171645a175",
+          "9aa0ca12a77174cbd55bfb0f32f86ce4201f36af73eb9f61e39122d240773218",
+          "453f0128557eb102760ae45d282955e0920d941f6a3d3ca249de19571b56fd6b",
+          "d8296dcbfb2a43a78f6b23ee825b5f71df32bfe5df0427594e86a0e491c8267d",
+          "fd5b1ef6f22e849e36a8ed7b0111a05d2b7de56895a10290b77cccd99967fd19",
+          "587fe6b85f238e44765125c5fb5b4d6d35645266a2f7eac3a40f75bea0323f7f",
+          "0fdde472d42d45c9eb9dcafa320b3cd2cdcf7461f13845109f0cb65ee73ea7b8"
+        ]
+      ],
+      [
+        61,
+        [
+          "47d178a17df7d38794d71bff41db032672b5e07ca9efa68d7e1f51901a1f1e18",
+          "e68a2e461caa72343019caa33b811b9c8a6d346048757a986712e45222d6a2bc",
+          "6fcf9126befc2ad970da0daf5cdbaa7030bdfa71a074fe2c1b906983759bf94f",
+          "cd4681efdfc7029bf7c77ffab17be2f89c15d78a7ebe03e1472bdd97cfde37f8",
+          "1a3fc0b313273aad657e432597fb8f508f7ae8039e1fd367200b08d45e55f502",
+          "9f91d158296014d06bf1f41d0b492ed543ef1029e4cb9e6445465c02ffce74d4",
+          "dd202e59496213a74300b57803c67d8dc200016626dfd0d75ff317b001d9ca81",
+          "d1ecaec15d99c5e45ac27f7bacdb0c9f5ff18634a96c6ca6588cde3c15ff17ad"
+        ]
+      ],
+      [
+        64,
+        [
+          "66b10f3302fc233590074c2427c2a5b2f3634fcc5f7612d38c8162060dc957ba"
+        ]
+      ],
+      [
+        66,
+        [
+          "7601c775beaa1795431fc1e22e0bc1bf3b08a644687df0db950e888977ed250f"
+        ]
+      ],
+      [
+        67,
+        [
+          "9721dc6aff4b43c82a995e75f64a1d889d0686f65f7983f084124752b0ff9811",
+          "77a8bd0211ab8c3bccf07b1b37fd12ef199098728375eaba5fd7bc0fa5fa8caf",
+          "61e1ac88ce6da33fbcfc9831de96b7b17a41a6b8b459a0cda513af8b6aa26b4a",
+          "b4db89340b2140dacbdddefc80085fea605588d0000e906ca8b5c32a012e14a6",
+          "5b8fed3dfdb50370d64657e53f392f8993f391958e6819687cdf9ef36040f705",
+          "0cdf6fba06013a0ab6b05d094771838258a18dcae3a00bfb9da7c2a83a382bb2",
+          "3d1f8437a952bf94c559c46431bb41688119c2342f1d1c1039703bbe357c93bb",
+          "3c9d863d20105f916af82c59f20ed72240a166a611c8646bb82ed5822040eb2b"
+        ]
+      ],
+      [
+        68,
+        [
+          "c7586fb766ca67020cf8d3cde2d3e6d3d177cec8dc5f13a111681fe641e1a67a",
+          "efdf2a82b09cd109bec2f9929fad06a89846fd7bc7ed3b4b066d6ffbbf1b19bf",
+          "c56a580087244aaf382c57bc068f312244074d0a25d25c487237c33548caf18a",
+          "6f77ffb20e1750ae3e16f676db52297b2affa9dfec01db4efa8b557a72bb1dca",
+          "6b36f65c698f42bcaaa3d807ee937f893f5fe5c7bf629c8accec6659d2247006",
+          "f944785ac70c86b1b5b530b53ba9ebc581a11ff033a2f8f430e59324f31ade2a",
+          "f80e9c5579003fb883c1902d85f94367981433539eccc6f3b33749610bf48895",
+          "2ddb83361ed46f159e44f6798dca8a429f88ed08ec6bbb67c5e51dcba5bd00d1"
+        ]
+      ],
+      [
+        69,
+        [
+          "cdcbe943a3d85a9a709e80394187d0b4f774e53b68ff9d18ea5a509694ac0d3f"
+        ]
+      ],
+      [
+        70,
+        [
+          "3c3e234e0766072af1e78e500b7bc5826ae706dec8e0fe2e9ed9a802d4fd89b2",
+          "b81f1e5f21845bcc44fe7a9c8148f4309f5d313a769ba862b3fa42061037bd65",
+          "42fab93ea7fbf1921384c0d87979ac465e38bc67250e6592034073ace0a7842d",
+          "a9d36df38d7ab6496aed2ec959b4970310324e146f04a07e0a731b143a99c1e0",
+          "f7978938e6dad23e9347c77f2cfbddad52e670b27c7de3d09502dc5a67a96229",
+          "556b3559e50f7347fdae42c14e5875e6f7ec4fae7a3c811a42b791cdf805f7cd",
+          "aae9d21937b6aa4dce59aadb6d98240d158a758d2377bc3d8662b657509f7787",
+          "c65e43e98879c8316539dcede891556494cddf5aa82074dc03754144089452ed"
+        ]
+      ],
+      [
+        71,
+        [
+          "e68244dcaf8cdb954f96d6dcb38792b6409129d7bcfa4819a61735b4ac97f785",
+          "08b4ce45d6c0a53e4ba786e6c63fae8a56b9dd37ac77f53f372a4b7b37dee0a9",
+          "978a099d4063e2a0984bf36c931f510c36e063a7e583c2f74184f727180d54ea",
+          "e96f008942cb6de423220156e0baeb640758e36566d69d7dc45929017070ab21",
+          "0cb98bda1ce9dd13701416111d3b1f41f48fa0e19177cd754e3df2eedcc12812",
+          "e8fe119c73c081dbc89980b9b01ef870d71948f3600582a222c2e3a4d26cb601",
+          "9aa5b9db5453131c05c338d64a45fa64bfd62ab492e817d46693d0504b16430f",
+          "f72794c15c1025f0e2a9f075aebb1da5ed9761b37eea280b5f48e83bcda5b518"
+        ]
+      ],
+      [
+        72,
+        [
+          "cfee0046bd4c663d6f5e7959c0ffaa729d7d69eaaf32dcefd88a78d13de7a1f8",
+          "4efe2c93e3cce6e3bc9bcffadbcff01f0eea5149f9f19c1eeb30cf8ecebddbb0",
+          "d83185a0c07aa7a229e18ce2321c17b5a1795b42bb62cac063a1b28eb15d1fca",
+          "c9d850ef48520fbe2081cf542253cf19671a351f5a86def12fc8e46c4cacf576",
+          "f895c52e9e5b7f8e342899793d27bc84333d544ef0bbc88689b74c1b9bf9e32a",
+          "6938d5a9c97c702fa991f9ae3ef5ebebe68cf98f5b998df703e273cf18baad3f",
+          "5b10598b30d41ef229f88c6a2616fc59453894408209128959af9a60b6e3291e",
+          "751330f41b24eb181b3dfab2d0a580966a62b3a75d88593c05aa9a73b19ec464"
+        ]
+      ],
+      [
+        81,
+        [
+          "171bbd363a72c5737dc60bcb65e75cc4e786313cd6882324b2ee17d20a13e0d2",
+          "5fa2ea3b5ede00972333b1849afb44abb77b82b4a824fd45378c1fdf2688c9f9",
+          "22bb27729b16c04e419b873dca358e573db4d9b6791fbc79d02090004d8e0660",
+          "2dd65643da87051520943ea7d03126ccd4a2f5309b8e3fcfc26f4ef94e728f4a",
+          "3bb170ebcab6b948d0dcdf95757e6a3936a40e98dc685e94f14d49e7080c4890",
+          "081240339fcb0b1bdf698ca99d96b06e61a65a297ac54677fe0f25cef3d6dc2f",
+          "8d5a5f672849a8c6f9a87668fb474a36eea35bf5a465fa82a45cde6061a567ee",
+          "196434e7d34f5880cad1dad6c8c55bb0b05cbbcf9e188db1b42b22be40087baa"
+        ]
+      ],
+      [
+        83,
+        [
+          "e2171d393ea48173233ce60964087e6e5af8e917de800c91d69925c05f81c8a2",
+          "faee1dc6090180dd1c01cc3625e4403886f7dc012877fbbccb8c453f5ffb6730",
+          "081ae635a1a593687295cdc0a3cb337cd4affc6af0edf551ab65d09fb8f78339",
+          "6e44f6bdd3359e414b22250e594b8e05d3fdfcc3a4b8fdf32027d79cd47fa9a9",
+          "0661449294e34f4b3b6871f3afc4d55626a308a4d61f0b343fabf4c69ce7da5b",
+          "ce6b6135fc50da08a9a031471dabec216a6379b6f036fc84ba2a70c03649a83e",
+          "904b35d78904d8b4377e40c24190389668e0f1b0772e5eaf76265a866b37f2ee",
+          "94eab97986078689f052f462cb1ec0f181119dc4e64ee52a6b268b35279470e8"
+        ]
+      ],
+      [
+        87,
+        [
+          "1f2d2ff75cd4b447e05038d6c7e00b9bdb545c3d5445e62f8961049eee8c7de6",
+          "207a54d068d055c17faf6b6d39a560de538e8811982819ff24b89fd5d3e63af7",
+          "3146994231ab26876bef08ada28f191dfe8d1295cb7a2d077502019a94fe1823",
+          "452cc77680923084b52a27469e9eb62a94b0d864abad123b612fd7df8fc4f2bf",
+          "6480af157b7ca6ad4f7fea8d5da9c34ffe067d45348d2debe10a9591c4dd5fe9",
+          "731c94cde9c5b65119b07fadcedd6dfb2e381613d897c956bbc73b9153a57865",
+          "acfca7a869ff2258e7c6a619169c47687e75fbba4b62bf5fbc487b1e4a8e5f73",
+          "9d3d7b5e8471689bf07ca953b9cdb377857ba6808e3b1f7b563655e6cabf3ed9"
+        ]
+      ],
+      [
+        94,
+        [
+          "93c6207eab5da1cc48429b38b7b120d3548fb18d7fc4d20ee7e27c32eb009e52",
+          "d30e735db37a1e6c568b3445599c99d52cbda6e2d653b39b00c7945528bfa73b",
+          "173c1c4a790b7844f21fe51b17a637a360e14d77cc94942c5be37852288fbc25",
+          "f660591330d2820f14aebc4597bf8035a42d34adb8ff86c6986debbcdde8687d",
+          "5ace502801e2928a8698294e1d957d77ef6f2899bc36158d52e40e8dde56565e",
+          "ee6031a28dccefd72ebece0b02f833b5055dfe4a0b22682cb73e71be506ceb8a",
+          "c48cb403654434ccbbacc94e94847ce18aa6544e140e3f4c6a4d981a97dfbce9",
+          "b4265c41c17f3a3abc51606ed5f1e2530da9206d1a91bd4c95d94e78c29cb867"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "mdb-1623",
+    "at": "2026-12-31T12:37:54+00:00",
+    "status": "HTTP 404"
+  },
+  {
+    "id": "mdb-1625",
+    "at": "2026-12-31T12:37:55+00:00",
+    "status": "download",
+    "capture": "154e2188d9916104d3f1bd9b008dc9c553a265dc87b9e3832580b44db871e24f",
+    "entities": 11,
+    "alerts": 11,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 22,
+    "matches": []
+  },
+  {
+    "id": "mdb-1626",
+    "at": "2026-12-31T12:38:32+00:00",
+    "status": "download",
+    "capture": "a125b910d70e26a75f2ed975f5d0029a30b0d9c420c466be39b6f227dd8fbf2a",
+    "entities": 14,
+    "alerts": 14,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 28,
+    "matches": []
+  },
+  {
+    "id": "mdb-1628",
+    "at": "2026-12-31T12:38:38+00:00",
+    "status": "download",
+    "capture": "99e11c1d85f90ce912b2c33fe85a75a63913f405b9b79bbd692a3cbeb7f12df8",
+    "entities": 146,
+    "alerts": 146,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 292,
+    "matches": [
+      [
+        139,
+        [
+          "4fcd163781a40950820b130254fb9ce05e6e56e6dafa8484330fd2674193b088",
+          "a153bef7223551db730f0d4ea40fcae389e7a649043964c686c24f5c2f8a505c"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "mdb-1629",
+    "at": "2026-12-31T12:38:40+00:00",
+    "status": "download",
+    "capture": "f2799c8b98eb47e698dd4f5387cec965150f081a999a5e449ee83f1f4527ee4b",
+    "entities": 210,
+    "alerts": 210,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 351,
+    "matches": [
+      [
+        2,
+        [
+          "3a9b3b391a372db1c09df57583b3d4124e4ed85e8e02de1fe20b8a8d8376b885",
+          "152fe73129c19dbfeaf6da583bc4d2128733aad40b96f28cf9487f56afbee90b"
+        ]
+      ],
+      [
+        205,
+        [
+          "296a3f1bff14ed3c80b86c9ecfd7492d6d4de5566c74afced89c5cfcf1ebb8a8",
+          "7413cbed81297717b81a3c618a6b1320c3c69598ac5c141063ef67574e08935d"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "mdb-1642",
+    "at": "2026-12-31T12:37:55+00:00",
+    "status": "URLError"
+  },
+  {
+    "id": "mdb-1654",
+    "at": "2026-12-31T12:37:55+00:00",
+    "status": "download",
+    "capture": "8cdaed93bf3e23e0fa5d5c0d0192882ffa8fa28967800effa323b1126c3199fb",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "mdb-1664",
+    "at": "2026-12-31T12:37:55+00:00",
+    "status": "download",
+    "capture": "36ee44f7614700fa0c2cb3f3c1b0a508e49f5a14a43cd831180d9a374bc88423",
+    "entities": 3,
+    "alerts": 3,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 3,
+    "matches": []
+  },
+  {
+    "id": "mdb-1677",
+    "at": "2026-12-31T12:37:55+00:00",
+    "status": "download",
+    "capture": "096044df6f4b956af147e13b6293959443d2d60499c1679418ba4cad032f4a13",
+    "entities": 81,
+    "alerts": 81,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 81,
+    "matches": [
+      [
+        5,
+        [
+          "3f1441972bb411358ad107d34f153b52e4e140e0af8498336aaffc8b40be869f"
+        ]
+      ],
+      [
+        23,
+        [
+          "f0a7d427b285e1753dac3fe7eff74934373c3cbd542770893ea8fc1eb0dfb546"
+        ]
+      ],
+      [
+        78,
+        [
+          "05e07ad129db9965cda4fa77bb6faf6d721e4dd0f94fc4af6c7361d0d8c83eb4"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "mdb-1682",
+    "at": "2026-12-31T12:37:56+00:00",
+    "status": "download",
+    "capture": "474d75433ea998816262aff2921ea7f69a8f45b4a76d607228a0c65f807de36a",
+    "entities": 28,
+    "alerts": 28,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 28,
+    "matches": [
+      [
+        13,
+        [
+          "8642daa1fba0f8a0ab6b3a15cca18391d846a9f97447facdae54e10cdd7ac0d0"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "mdb-1689",
+    "at": "2026-12-31T12:38:33+00:00",
+    "status": "download",
+    "capture": "10dba9cd4a1c3ee77e257470d5a9caa45d1e4185ed5aa966c17ff7a8e1bdf70d",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "mdb-1691",
+    "at": "2026-12-31T12:37:56+00:00",
+    "status": "URLError"
+  },
+  {
+    "id": "mdb-1699",
+    "at": "2026-12-31T12:37:57+00:00",
+    "status": "download",
+    "capture": "46ab7825fded6e76d9ffa128af015197e7deb4e184bd6d6eca15c8b00b1d9f01",
+    "entities": 61,
+    "alerts": 61,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 61,
+    "matches": [
+      [
+        28,
+        [
+          "51623ae4628afd0963fc37bd70806ec656da87c82ced49e4a589f19f4dbb9f2b"
+        ]
+      ],
+      [
+        35,
+        [
+          "db2a33b4d090bff19fdfa7480815d91ebf799c98471e9fcd8542011c0b8275cf"
+        ]
+      ],
+      [
+        43,
+        [
+          "10cab9dd59b8a50a64a2d93b9a9677ae14255a9e41de86f37cd60d9a3fd763e0"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "mdb-1703",
+    "at": "2026-12-31T12:38:33+00:00",
+    "status": "download",
+    "capture": "785be4e0312fba1c6c7ad3473445a89f8f614b0cac0dda64bc98def7d3cc0c2c",
+    "entities": 8,
+    "alerts": 8,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 8,
+    "matches": []
+  },
+  {
+    "id": "mdb-1713",
+    "at": "2026-12-31T12:37:57+00:00",
+    "status": "URLError"
+  },
+  {
+    "id": "mdb-1716",
+    "at": "2026-12-31T12:38:34+00:00",
+    "status": "URLError"
+  },
+  {
+    "id": "mdb-1736",
+    "at": "2026-12-31T12:38:38+00:00",
+    "status": "download",
+    "capture": "f55715a143ac5f160447f3da981de774f25801d29527982ae85be54586025e62",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "mdb-1745",
+    "at": "2026-12-31T12:38:41+00:00",
+    "status": "download",
+    "capture": "faa16d49c02e8d1a049278e4c776b7764b72795bcca3946be7c1d31a1eeb5f1c",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "mdb-1757",
+    "at": "2026-12-31T12:38:43+00:00",
+    "status": "download",
+    "capture": "87746c4076f204283ccaec292850f14f870f1e44b56f571a8a03df7d5a8ea6a4",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "mdb-1762",
+    "at": "2026-12-31T12:38:45+00:00",
+    "status": "download",
+    "capture": "25e3add919c8372a2fe3639f5fd471f18cfbc0cb85413f2c51535dc9bab9a016",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "mdb-1765",
+    "at": "2026-12-31T12:38:46+00:00",
+    "status": "HTTP 500"
+  },
+  {
+    "id": "mdb-1769",
+    "at": "2026-12-31T12:37:57+00:00",
+    "status": "download",
+    "capture": "85f46afd7250e23fd2b47b223448c64e596a296a9f1b856af05bd96d952d3004",
+    "entities": 4,
+    "alerts": 4,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 4,
+    "matches": []
+  },
+  {
+    "id": "mdb-1779",
+    "at": "2026-12-31T12:37:58+00:00",
+    "status": "download",
+    "capture": "89dd593112c388ab6db79d2036d069ec0fc8c910b7ec65cf8e14576790b339b2",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "mdb-1786",
+    "at": "2026-12-31T12:37:58+00:00",
+    "status": "download",
+    "capture": "5d0d43538892b2f34130b4b9ffec6d476421dcd1040caa34cc42402f93c03c1a",
+    "entities": 1,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "mdb-1796",
+    "at": "2026-12-31T12:37:59+00:00",
+    "status": "download",
+    "capture": "bfd49d5e48bf3b8f0dc395ec244d6a68564283517cd0b10fffce0076a2face3f",
+    "entities": 3,
+    "alerts": 3,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 3,
+    "matches": []
+  },
+  {
+    "id": "mdb-1841",
+    "at": "2026-12-31T12:37:59+00:00",
+    "status": "download",
+    "capture": "3a37243b89bac6ba32a2e314a7ebb711e72387ddb93eaa64b624265cd6afa344",
+    "entities": 453,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "mdb-1912",
+    "at": "2026-12-31T12:38:00+00:00",
+    "status": "download",
+    "capture": "6bb6af02823beeeeaa7ec80b5941e622e7f862d495664ac32d5526d4660599cf",
+    "entities": 4,
+    "alerts": 4,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 8,
+    "matches": []
+  },
+  {
+    "id": "mdb-1982",
+    "at": "2026-12-31T12:38:00+00:00",
+    "status": "download",
+    "capture": "ba628040d4712e7ac10efaa3c38bcfc42e6b17dece266752a73e6d029c8645f3",
+    "entities": 2,
+    "alerts": 2,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 2,
+    "matches": []
+  },
+  {
+    "id": "mdb-2095",
+    "at": "2026-12-31T12:38:00+00:00",
+    "status": "download",
+    "capture": "0319e615be6c169be53a55eb2674c2d4612fa62b40085b02fc4502f3c800922a",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "mdb-2123",
+    "at": "2026-12-31T12:38:01+00:00",
+    "status": "download",
+    "capture": "7f7b5df0e1866f9f474372c7cc3f80acb54f213c66a4dd99afd955e2170b7edc",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "mdb-2129",
+    "at": "2026-12-31T12:38:01+00:00",
+    "status": "URLError"
+  },
+  {
+    "id": "mdb-2222",
+    "at": "2026-12-31T12:38:34+00:00",
+    "status": "download",
+    "capture": "10058284f6f1d59552c3b8576cf0b28ce2b19d2f0a5eaf0278054cd32222eadc",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "mdb-2396",
+    "at": "2026-12-31T12:38:38+00:00",
+    "status": "download",
+    "capture": "ed15b38ebe578b156cb6fc9b47c0c5e9869bc3f8eb52f6f1ae898990e7bbdb1d",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "mdb-2409",
+    "at": "2026-12-31T12:38:01+00:00",
+    "status": "download",
+    "capture": "f0ba5bad2118a801c4688eec19bb2f51be4c070ab0d091e97e01c4c8a60c4cdc",
+    "entities": 10,
+    "alerts": 10,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 10,
+    "matches": []
+  },
+  {
+    "id": "mdb-2410",
+    "at": "2026-12-31T12:38:34+00:00",
+    "status": "download",
+    "capture": "a38ba062493b89b5feb96b13467aaa4dfedd5eff0460eda3cc41792c5c843a16",
+    "entities": 277,
+    "alerts": 277,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 269,
+    "matches": [
+      [
+        8,
+        [
+          "0d327e406f0b452b14c8a04d70757716ed8e3d33230d679c836668536798e031"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "mdb-2429",
+    "at": "2026-12-31T12:38:02+00:00",
+    "status": "URLError"
+  },
+  {
+    "id": "mdb-2452",
+    "at": "2026-12-31T12:38:35+00:00",
+    "status": "download",
+    "capture": "4b514e40131f5ac1722b392cf15f1fc866607806aa6ab13af7b79b17c446a000",
+    "entities": 6,
+    "alerts": 6,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 6,
+    "matches": []
+  },
+  {
+    "id": "mdb-2459",
+    "at": "2026-12-31T12:38:35+00:00",
+    "status": "download",
+    "capture": "f7d89ea55789f38de140e0c470e135560c8e91d18d7561e3f503d1e70d52a9c0",
+    "entities": 886,
+    "alerts": 3,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 3,
+    "matches": []
+  },
+  {
+    "id": "mdb-2593",
+    "at": "2026-12-31T12:38:02+00:00",
+    "status": "download",
+    "capture": "822f6621818e54904b38c5d295fea779c10c69683cf6a93fc585071b19fecf85",
+    "entities": 8,
+    "alerts": 8,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 8,
+    "matches": []
+  },
+  {
+    "id": "mdb-2633",
+    "at": "2026-12-31T12:38:41+00:00",
+    "status": "download",
+    "capture": "4e05fcc73fd718e9406760e0fbbe75332b7d42b67816eea99c0752b3f5d9450d",
+    "entities": 1,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "mdb-2643",
+    "at": "2026-12-31T12:38:03+00:00",
+    "status": "download",
+    "capture": "00d9b47f6c11c50ac0b2b7e9955b325638e5291224921e4a2dd6c47e49402bf3",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "mdb-2646",
+    "at": "2026-12-31T12:38:04+00:00",
+    "status": "HTTP 401"
+  },
+  {
+    "id": "mdb-2671",
+    "at": "2026-12-31T12:38:35+00:00",
+    "status": "HTTP 401"
+  },
+  {
+    "id": "mdb-2701",
+    "at": "2026-12-31T12:38:05+00:00",
+    "status": "download",
+    "capture": "483c25dfd8ff9fb780b0bc6ce6aa122e5155c5f944d9d0c39f8f09c078b811c4",
+    "entities": 2,
+    "alerts": 2,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 2,
+    "matches": []
+  },
+  {
+    "id": "mdb-2742",
+    "at": "2026-12-31T12:38:44+00:00",
+    "status": "download",
+    "capture": "6bc8db3fb67914756b0c6d2e28380ca667d990d14b18b057dc17166cf2869b4c",
+    "entities": 1,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "mdb-2745",
+    "at": "2026-12-31T12:38:45+00:00",
+    "status": "download",
+    "capture": "99eb199d3565793be2e71ad76ad27f9c83a4063c7b26d59d6a65d34f4a2e5e49",
+    "entities": 3,
+    "alerts": 3,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 3,
+    "matches": []
+  },
+  {
+    "id": "mdb-2887",
+    "at": "2026-12-31T12:38:06+00:00",
+    "status": "download",
+    "capture": "3dbeb27e717ee77284b64b9d61a8edda7aabe1202da7ef7d11ced941256d284b",
+    "entities": 1,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "mdb-2891",
+    "at": "2026-12-31T12:38:07+00:00",
+    "status": "download",
+    "capture": "0524d691db92a97f6993cd26bc95d75591c4367c67733667b84be2f0a2db3ae3",
+    "entities": 3,
+    "alerts": 3,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 15,
+    "matches": []
+  },
+  {
+    "id": "mdb-2895",
+    "at": "2026-12-31T12:38:47+00:00",
+    "status": "download",
+    "capture": "a75f0677dc1b180f446df32be4ece786b0c19678522980be07a1ae305d550482",
+    "entities": 1,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "mdb-3064",
+    "at": "2026-12-31T12:38:07+00:00",
+    "status": "URLError"
+  },
+  {
+    "id": "mdb-3068",
+    "at": "2026-12-31T12:38:07+00:00",
+    "status": "download",
+    "capture": "0d5f8ce6e764b156316dbc728ee5faa05efb60c9a7583022cd09a76a0f263c84",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "mdb-3072",
+    "at": "2026-12-31T12:38:08+00:00",
+    "status": "download",
+    "capture": "3a6cac40adecb3440dca8b875631de38ceb0ac5c596bfd602d51cbc73035549b",
+    "entities": 1,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "mdb-3075",
+    "at": "2026-12-31T12:38:48+00:00",
+    "status": "download",
+    "capture": "809c7a8909294465b74673326c16b4ed6ad6fc67feccbe6ba1cdddb2c9a812d1",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "mdb-3078",
+    "at": "2026-12-31T12:38:50+00:00",
+    "status": "download",
+    "capture": "157ac8ab9cd75df47439ef00e2a63d32c586f3350d8e826d56deb0f4a42614e0",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "mdb-3102",
+    "at": "2026-12-31T12:38:08+00:00",
+    "status": "download",
+    "capture": "8976d8d6d3c1e319427c940bce9efab3a8a2581cf81650552a9048a1b7d2a3b2",
+    "entities": 235,
+    "alerts": 235,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 10,
+    "matches": []
+  },
+  {
+    "id": "mdb-3413",
+    "at": "2026-12-31T12:38:09+00:00",
+    "status": "HTTP 403"
+  },
+  {
+    "id": "mdb-3414",
+    "at": "2026-12-31T12:38:09+00:00",
+    "status": "download",
+    "capture": "b4e966f0a042981dfe15f16becd05806fa61120020335114dbf353076ad94b2b",
+    "entities": 1,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "mdb-3420",
+    "at": "2026-12-31T12:38:09+00:00",
+    "status": "download",
+    "capture": "4fdac6df4266634b822a215081673190b146f07feeef7e4af608fa460e17621d",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "mdb-3428",
+    "at": "2026-12-31T12:38:10+00:00",
+    "status": "download",
+    "capture": "a8584aa38239cb304bce720c7545b028fa8b3b3d0c4e07d6c062f223f890ce88",
+    "entities": 69,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "mdb-3429",
+    "at": "2026-12-31T12:38:35+00:00",
+    "status": "download",
+    "capture": "59ff353916322db82a785c629c0447340871711437905fe8aa266acb1763c9a8",
+    "entities": 299,
+    "alerts": 3,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 3,
+    "matches": []
+  },
+  {
+    "id": "mdb-3441",
+    "at": "2026-12-31T12:38:10+00:00",
+    "status": "download",
+    "capture": "d4f4b76d2f301d6f27e3ae9753850282dd51a52b0a03e2f7539aa05b77fe9756",
+    "entities": 1,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "mdb-3444",
+    "at": "2026-12-31T12:38:11+00:00",
+    "status": "URLError"
+  },
+  {
+    "id": "mdb-3450",
+    "at": "2026-12-31T12:38:11+00:00",
+    "status": "download",
+    "capture": "99bb194e91ae1eb94723bb8c4c00f51cc158b9d52271acf35c6cae176fedde7a",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "mdb-3453",
+    "at": "2026-12-31T12:38:11+00:00",
+    "status": "zero bytes",
+    "capture": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "id": "mdb-3456",
+    "at": "2026-12-31T12:38:12+00:00",
+    "status": "download",
+    "capture": "7f7b5df0e1866f9f474372c7cc3f80acb54f213c66a4dd99afd955e2170b7edc",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "mdb-3469",
+    "at": "2026-12-31T12:38:12+00:00",
+    "status": "download",
+    "capture": "6f06348fd6ce3772072896c3c8d2dc8480e13f6197d9011d799b95bb9cefdb56",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "mdb-3476",
+    "at": "2026-12-31T12:38:12+00:00",
+    "status": "download",
+    "capture": "498d752046a53ea95ab06d310727bf324d415323cbff07a58dc41863d6e226af",
+    "entities": 4,
+    "alerts": 4,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "mdb-3485",
+    "at": "2026-12-31T12:38:12+00:00",
+    "status": "download",
+    "capture": "7f7b5df0e1866f9f474372c7cc3f80acb54f213c66a4dd99afd955e2170b7edc",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "mdb-3487",
+    "at": "2026-12-31T12:38:13+00:00",
+    "status": "download",
+    "capture": "4fdac6df4266634b822a215081673190b146f07feeef7e4af608fa460e17621d",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "mdb-3509",
+    "at": "2026-12-31T12:38:13+00:00",
+    "status": "download",
+    "capture": "57242473dc68fa2d159e8eac642cf60e8d329e2fc357a2bcd7dfc4d9743f8af5",
+    "entities": 1,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "mdb-3515",
+    "at": "2026-12-31T12:38:14+00:00",
+    "status": "download",
+    "capture": "c7df9a1617fc95e2b1193797f3217c5661bd5001fc62d04992853efe1a129b39",
+    "entities": 5,
+    "alerts": 5,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 5,
+    "matches": []
+  },
+  {
+    "id": "mdb-3526",
+    "at": "2026-12-31T12:38:36+00:00",
+    "status": "download",
+    "capture": "851a40f461e9bae3be1574011fba8ed3468fe6029e1df2c9d81b947cb494bdcf",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "mdb-3623",
+    "at": "2026-12-31T12:38:14+00:00",
+    "status": "download",
+    "capture": "a1e534d5a5a2f80166b59cfb934de650f615043a5f05fa53cc6793f1f54acad5",
+    "entities": 2,
+    "alerts": 2,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 2,
+    "matches": []
+  },
+  {
+    "id": "mdb-3657",
+    "at": "2026-12-31T12:38:14+00:00",
+    "status": "download",
+    "capture": "4bb9ba6ab4f13bc9464da81d062c767ab6bd280d54b18a3d222335ba99fab4ab",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "mdb-3730",
+    "at": "2026-12-31T12:38:38+00:00",
+    "status": "download",
+    "capture": "67312266b1487ed7aaee69e6dcffe64391684589ce3389cb4791b3c3eca7d45b",
+    "entities": 8,
+    "alerts": 8,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 8,
+    "matches": [
+      [
+        6,
+        [
+          "fe930780e0b6a828db35cc9d8cffb5bfb72be3d9392ec3b35636a080aa574f95"
+        ]
+      ],
+      [
+        7,
+        [
+          "16188b68c46ff1983fcab5d712df6fb218cb242c9b141ce2997ac51b5a2b0cc9"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "mdb-3733",
+    "at": "2026-12-31T12:38:14+00:00",
+    "status": "download",
+    "capture": "6f8c5da301c7856b61af84d7745ccebe22a764586243f22be74a20bdae822441",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "odpt-AomoriCity-AllLines-sa",
+    "at": "2026-12-31T12:38:14+00:00",
+    "status": "download",
+    "capture": "251149c05e00761cf58118c386787fd33fd2c6e87bdb748456ef0bc51e522cbe",
+    "entities": 1,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "odpt-GunmaBus-AllLines-sa",
+    "at": "2026-12-31T12:38:36+00:00",
+    "status": "download",
+    "capture": "007f1b441f8bd49bb9f81dce6682c3a71ee3b0d7fbee810da7fcc1f79b76094d",
+    "entities": 69,
+    "alerts": 69,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 3,
+    "matches": []
+  },
+  {
+    "id": "odpt-GunmachuoBus-AllLines-sa",
+    "at": "2026-12-31T12:38:39+00:00",
+    "status": "download",
+    "capture": "e85955e58dd6830419b9cc7a4794a9155e99aa9f6290db4400f33cbe835b4ea1",
+    "entities": 1,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "odpt-JoshinHire-AllLines-sa",
+    "at": "2026-12-31T12:38:41+00:00",
+    "status": "download",
+    "capture": "fa91eb1dc0a04d278996c7ce6343db19a8f9ac6f99d188a62f0151b709c8a56e",
+    "entities": 11,
+    "alerts": 11,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "odpt-JoshinKankoBus-AllLines-sa",
+    "at": "2026-12-31T12:38:44+00:00",
+    "status": "download",
+    "capture": "4d6d8a5142fbda042e1d37e3fad88dd59cb8bd138c9bf5855a0c957b1642227c",
+    "entities": 36,
+    "alerts": 36,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "odpt-Kan_etsuTransportation-AllLines-sa",
+    "at": "2026-12-31T12:38:46+00:00",
+    "status": "download",
+    "capture": "0435634a5aa5e15eff0ee15ac9003fc9858d92b4955618d2c4ace1937e6f699a",
+    "entities": 1247,
+    "alerts": 1247,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 5,
+    "matches": []
+  },
+  {
+    "id": "odpt-KeifukuBus-keifuku_rosen-sa",
+    "at": "2026-12-31T12:38:49+00:00",
+    "status": "download",
+    "capture": "9482c0fa32c3f46f5404cb2b5ac86f37db43b5b155c80cd5159d39169c9de87b",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "odpt-KeiseiTransitBus-AllLines-sa",
+    "at": "2026-12-31T12:38:51+00:00",
+    "status": "download",
+    "capture": "d1c341f373ebf9eeddc716d863224d6789fd42c14208671b2272f15d9af8826a",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "odpt-KochiTabi-myyubus-sa",
+    "at": "2026-12-31T12:38:52+00:00",
+    "status": "download",
+    "capture": "ab39449a0adfe3d8d892ae8a83da3e5c5c97604a1b406864f8315c7d3745cac2",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "odpt-NagaiTransportation-AllLines-sa",
+    "at": "2026-12-31T12:38:53+00:00",
+    "status": "download",
+    "capture": "3c15f8cc72e72bbacd88db03dd1fee5f70186f1f972e49f8b5b64b7ba90ca560",
+    "entities": 195,
+    "alerts": 195,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 2,
+    "matches": []
+  },
+  {
+    "id": "odpt-NagoyaHousingCityPlanningBureau-NagoyaSRT_AllLines-sa",
+    "at": "2026-12-31T12:38:55+00:00",
+    "status": "download",
+    "capture": "ee320a958d3f86a85421e0ca96f147f4e721871aeff3820f2dec016e26834d97",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "odpt-NipponChuoBus-Maebashi_Area-sa",
+    "at": "2026-12-31T12:38:57+00:00",
+    "status": "download",
+    "capture": "87139f523c723ff6bdd4703b6b2527fc57f58b677975e91edb02095b86552b66",
+    "entities": 183,
+    "alerts": 183,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 10,
+    "matches": []
+  },
+  {
+    "id": "odpt-SendaiMunicipal-bus_realtime_information-sa",
+    "at": "2026-12-31T12:39:00+00:00",
+    "status": "download",
+    "capture": "6f06348fd6ce3772072896c3c8d2dc8480e13f6197d9011d799b95bb9cefdb56",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "odpt-TakasakiCity-yosiibus-sa",
+    "at": "2026-12-31T12:39:01+00:00",
+    "status": "download",
+    "capture": "fa91eb1dc0a04d278996c7ce6343db19a8f9ac6f99d188a62f0151b709c8a56e",
+    "entities": 11,
+    "alerts": 11,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "odpt-TosaCity-AllLines-sa",
+    "at": "2026-12-31T12:39:03+00:00",
+    "status": "download",
+    "capture": "5d5d1afaf418fbf6784a6acdcc5055521f5649536c47515858df51bb08894742",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "odpt-TosadenTraffic-Airportbus-sa",
+    "at": "2026-12-31T12:39:04+00:00",
+    "status": "download",
+    "capture": "57e5403a50227e03c5160e60a90ff7e0a672676c3c01faafe35e343b7e05df81",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "odpt-TosadenTraffic-Regularbus-sa",
+    "at": "2026-12-31T12:39:06+00:00",
+    "status": "download",
+    "capture": "d8dc60164eb33b594c4c00aa5e8b3066645088d285afafcf46af596448ab1430",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "tdg-10231",
+    "at": "2026-12-31T12:38:39+00:00",
+    "status": "download",
+    "capture": "3715de361d70c7bc011e201797e23e9586698000e30086d1b246022853c25c8c",
+    "entities": 5,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "tdg-12609",
+    "at": "2026-12-31T12:38:42+00:00",
+    "status": "download",
+    "capture": "6d2bbd32f52e275b34f887458175281f27ff8fdd641e397371ff47bf2baa2f65",
+    "entities": 7,
+    "alerts": 3,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 3,
+    "matches": []
+  },
+  {
+    "id": "tdg-15449",
+    "at": "2026-12-31T12:38:44+00:00",
+    "status": "download",
+    "capture": "9c34cb6d59a942b8d3da546e1d9d03bc9ff56c69165d38660601673131cd4d36",
+    "entities": 37,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "tdg-34266",
+    "at": "2026-12-31T12:38:46+00:00",
+    "status": "download",
+    "capture": "b555b62467ecd33a80664abf7b29709780eab5740921f1fbecb866d91b39fedc",
+    "entities": 7,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "tdg-36515",
+    "at": "2026-12-31T12:38:47+00:00",
+    "status": "download",
+    "capture": "a0035239b800135be582094c28b72792538b71e10843825f5d47af22f873d294",
+    "entities": 886,
+    "alerts": 3,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 3,
+    "matches": []
+  },
+  {
+    "id": "tdg-40392",
+    "at": "2026-12-31T12:38:49+00:00",
+    "status": "download",
+    "capture": "370f0f56ad083fcfb9a036730a80d9243f3510361566ffde9b92a71ce08f970c",
+    "entities": 23,
+    "alerts": 2,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 2,
+    "matches": []
+  },
+  {
+    "id": "tdg-52582",
+    "at": "2026-12-31T12:38:50+00:00",
+    "status": "download",
+    "capture": "2ad7af76d6b150538516e15c2218d58403682748c14e252e44f7c6f3d885029a",
+    "entities": 2,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "tdg-52918",
+    "at": "2026-12-31T12:38:52+00:00",
+    "status": "download",
+    "capture": "208723eb49710bedca56a79ae9b752178584f84f88c36c62a4d470bbd6fbc1f3",
+    "entities": 22,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "tdg-67153",
+    "at": "2026-12-31T12:38:53+00:00",
+    "status": "download",
+    "capture": "2edee5e99050011c59a3b24e102d39dd3053f9ecea377dafff9bf164c633ce32",
+    "entities": 53,
+    "alerts": 3,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 3,
+    "matches": []
+  },
+  {
+    "id": "tdg-79280",
+    "at": "2026-12-31T12:38:54+00:00",
+    "status": "download",
+    "capture": "c1c8f0ab56088d525c11b9f90ab0c14eb28aca5ffdc9062708de1da7bf57f042",
+    "entities": 4,
+    "alerts": 4,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 4,
+    "matches": []
+  },
+  {
+    "id": "tdg-80381",
+    "at": "2026-12-31T12:38:54+00:00",
+    "status": "download",
+    "capture": "30b0710ba49595b76870dff1ab08a198740d559e33f84687dac2932b6d7b75c1",
+    "entities": 69,
+    "alerts": 2,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 2,
+    "matches": []
+  },
+  {
+    "id": "tdg-80382",
+    "at": "2026-12-31T12:38:56+00:00",
+    "status": "download",
+    "capture": "689a446c6cbe62a090f2ad1d14a853c62045deb6a62ef20aaf79284ff9b6f332",
+    "entities": 1,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "tdg-80775",
+    "at": "2026-12-31T12:38:57+00:00",
+    "status": "download",
+    "capture": "1ed6a07b3df331364871499805e790d6308f2bcde09359ce4e4ec5e4a0bb04cd",
+    "entities": 3,
+    "alerts": 3,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 3,
+    "matches": []
+  },
+  {
+    "id": "tdg-81017",
+    "at": "2026-12-31T12:39:00+00:00",
+    "status": "download",
+    "capture": "ec2456e6aa33b475dcb00a499f41dd1bafde566bc7db23b518a894ddb2fd3a93",
+    "entities": 13,
+    "alerts": 2,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 2,
+    "matches": []
+  },
+  {
+    "id": "tdg-81256",
+    "at": "2026-12-31T12:39:01+00:00",
+    "status": "download",
+    "capture": "b2149894d0b016cd0039f9b31ac208f20f332305d9a8749fe2f3af28f49c1659",
+    "entities": 27,
+    "alerts": 3,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 3,
+    "matches": []
+  },
+  {
+    "id": "tdg-81267",
+    "at": "2026-12-31T12:39:03+00:00",
+    "status": "ValueError"
+  },
+  {
+    "id": "tdg-81375",
+    "at": "2026-12-31T12:39:03+00:00",
+    "status": "download",
+    "capture": "8b7232503eb2232efed1c84b07ad4a82883f8c2051da3fbf89ebd7fdad128df3",
+    "entities": 8,
+    "alerts": 8,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 8,
+    "matches": []
+  },
+  {
+    "id": "tdg-81697",
+    "at": "2026-12-31T12:39:04+00:00",
+    "status": "download",
+    "capture": "6e39057ca6d99e35b8db24cbd9571896c51ab1c1f2a204d109ae130a5fdbd7dd",
+    "entities": 3,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "tdg-81698",
+    "at": "2026-12-31T12:39:05+00:00",
+    "status": "download",
+    "capture": "5a888a997007a72251a08f05ff04dfe1f9a448464f303b4e57e1c626f3ec8d0d",
+    "entities": 3,
+    "alerts": 3,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 3,
+    "matches": []
+  },
+  {
+    "id": "tdg-81808",
+    "at": "2026-12-31T12:39:06+00:00",
+    "status": "download",
+    "capture": "3018594b7a2a835347568c50173a2e39def5c8681a94189481268e734cacd8f5",
+    "entities": 40,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "tdg-8202",
+    "at": "2026-12-31T12:38:15+00:00",
+    "status": "download",
+    "capture": "61e732816d4041c531bfe345f5383b32d10b2ab24e4b0453f925ed4a78783fc4",
+    "entities": 16,
+    "alerts": 8,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 8,
+    "matches": [
+      [
+        11,
+        [
+          "f8f23d6a361e8920ed48977c94a0d7c820c2a992c012c31cd89910c439988805"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "tdg-82273",
+    "at": "2026-12-31T12:39:07+00:00",
+    "status": "download",
+    "capture": "7ef6809af56793ad32c0b617a46314d4446f0f6bff32c4ae0afa4484e2271389",
+    "entities": 2,
+    "alerts": 2,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 2,
+    "matches": [
+      [
+        0,
+        [
+          "5d74b903036a300ce54839b9564d8b62c3c87820dfeb15852ff8bf67affc7480"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "tdg-82278",
+    "at": "2026-12-31T12:39:07+00:00",
+    "status": "download",
+    "capture": "b88bfa0d7a7e1dee0c6e8fe452ebfcbeaff0e3999b94651a6b31545d93c759a2",
+    "entities": 79,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": [
+      [
+        78,
+        [
+          "353adb91bd1d5d388c1fbbba8605af572b9e7c97a4250bc5f1139deb23b9022e"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "tdg-82300",
+    "at": "2026-12-31T12:39:08+00:00",
+    "status": "download",
+    "capture": "f229e42d7fc2ef596acc8243705af0fec489005a3abfd8dbabacb0880ffb08e1",
+    "entities": 339,
+    "alerts": 339,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 571,
+    "matches": [
+      [
+        64,
+        [
+          "5dd10a7671739ab1e942bf401962f9b81546df5a28e155e557c0aed6628ddb7d",
+          "487276b88df3d5d6542f092b0d267a1eadfb45a93b448395a5e322a401747b06",
+          "c9e51b1a8fcbcbff4d82304c7194b9c66265a825b5a4eab14351c0dfbc2d0633",
+          "74add293c7a639a435933e2eee4cb2d55932a4a0d994456e226792d710a65150"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "tdg-82620",
+    "at": "2026-12-31T12:39:09+00:00",
+    "status": "download",
+    "capture": "2f6c3eb5c28c00b0d685af6b8b929379eb54c2f53b22d35263dd4852687c1ba1",
+    "entities": 1,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "tdg-83201",
+    "at": "2026-12-31T12:39:10+00:00",
+    "status": "download",
+    "capture": "092413078125f53e18fa844374f91fa8f6d9585d241d4da9282f55b6a97f69ea",
+    "entities": 15,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "tdg-83365",
+    "at": "2026-12-31T12:39:11+00:00",
+    "status": "download",
+    "capture": "0ad84ae821e05f05542965ddd32f7658149fe389ea2693426cd980aceef0ad9a",
+    "entities": 50,
+    "alerts": 5,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 5,
+    "matches": []
+  },
+  {
+    "id": "tdg-83395",
+    "at": "2026-12-31T12:39:11+00:00",
+    "status": "download",
+    "capture": "2f3c906cf6b903d4ff91d0833af5cee66ce196abb6fb7f768971aaa28b4bfe1c",
+    "entities": 138,
+    "alerts": 2,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 2,
+    "matches": []
+  },
+  {
+    "id": "tdg-83470",
+    "at": "2026-12-31T12:39:12+00:00",
+    "status": "download",
+    "capture": "e745a34ee1b6dd96faf85a8a585e46b1bcf57e1396a137660f6afd9cf73d2459",
+    "entities": 2,
+    "alerts": 2,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 2,
+    "matches": []
+  },
+  {
+    "id": "tdg-83630",
+    "at": "2026-12-31T12:39:13+00:00",
+    "status": "download",
+    "capture": "4e43096dd72ebd0041175fb34e8328d506a32ecb63f22c3dd9567fd158007f1f",
+    "entities": 24,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "tdg-83742",
+    "at": "2026-12-31T12:39:14+00:00",
+    "status": "download",
+    "capture": "2c925c783a7ae3e23e756277fc187070f6d2279c1f66935828fc82db25f2da56",
+    "entities": 1,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "tdg-83743",
+    "at": "2026-12-31T12:39:15+00:00",
+    "status": "download",
+    "capture": "ebe5f07cc075c899edda262d7b72d89dccf63db7ccf90ad0ffa420dfab114bfa",
+    "entities": 67,
+    "alerts": 5,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 5,
+    "matches": []
+  },
+  {
+    "id": "tdg-83814",
+    "at": "2026-12-31T12:39:16+00:00",
+    "status": "download",
+    "capture": "363c2abb4d009ef4ea4f02dd037a4a83458a30e52ffdcd4e13bea48669c7a708",
+    "entities": 5,
+    "alerts": 5,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 5,
+    "matches": []
+  },
+  {
+    "id": "tdg-83860",
+    "at": "2026-12-31T12:39:17+00:00",
+    "status": "download",
+    "capture": "b292470ef51f0d8da7119762b8691e2b3d13dad2cc0d51ae4f7d7e832f830553",
+    "entities": 13,
+    "alerts": 3,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 2,
+    "matches": []
+  },
+  {
+    "id": "tdg-83993",
+    "at": "2026-12-31T12:39:17+00:00",
+    "status": "download",
+    "capture": "b88ada97b3d04323a49f928837fc250319fc2d85678fceb1e9857d503696ab34",
+    "entities": 20,
+    "alerts": 20,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 17,
+    "matches": []
+  },
+  {
+    "id": "tdg-84017",
+    "at": "2026-12-31T12:39:18+00:00",
+    "status": "download",
+    "capture": "bcb80fd3efeccb2815353c24ef861b05eeb289db78cea93bbae745b58075da07",
+    "entities": 270,
+    "alerts": 2,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 2,
+    "matches": []
+  },
+  {
+    "id": "tdg-84069",
+    "at": "2026-12-31T12:39:19+00:00",
+    "status": "download",
+    "capture": "4e07667ec1fe4c918b86f61788a359de16b6fb0ecc2132c1d1e9c14af7a00dcf",
+    "entities": 1,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "tdg-84080",
+    "at": "2026-12-31T12:39:20+00:00",
+    "status": "download",
+    "capture": "cecfce257e3a29d41f28250c3e905f55d79987ff7f78b1d0f829e859166eba76",
+    "entities": 338,
+    "alerts": 16,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 16,
+    "matches": []
+  },
+  {
+    "id": "tdg-84088",
+    "at": "2026-12-31T12:39:21+00:00",
+    "status": "download",
+    "capture": "dafc70c226394e87b1d3eb804f2fbacfd0c6a984f63869d7bf3903d4b3309597",
+    "entities": 2,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "tdg-84117",
+    "at": "2026-12-31T12:39:21+00:00",
+    "status": "download",
+    "capture": "2be57894b4bf81cdbc1522cf332a307dfeee3e58a1388d6d157ae114dae22154",
+    "entities": 4,
+    "alerts": 4,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 4,
+    "matches": []
+  },
+  {
+    "id": "tdg-84118",
+    "at": "2026-12-31T12:39:22+00:00",
+    "status": "download",
+    "capture": "dad3d1620910dffbfb7cd818f9055e4f5472201276616b95be44ad547f796d56",
+    "entities": 13,
+    "alerts": 13,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 13,
+    "matches": []
+  },
+  {
+    "id": "tdg-84119",
+    "at": "2026-12-31T12:39:23+00:00",
+    "status": "download",
+    "capture": "b88ada97b3d04323a49f928837fc250319fc2d85678fceb1e9857d503696ab34",
+    "entities": 20,
+    "alerts": 20,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 17,
+    "matches": []
+  },
+  {
+    "id": "tdg-84229",
+    "at": "2026-12-31T12:39:23+00:00",
+    "status": "download",
+    "capture": "dbbb93c08eb0dc5375fcaf4cf870ca668f3e465a64b019ca2ebca8b152fb9d10",
+    "entities": 16,
+    "alerts": 2,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 2,
+    "matches": []
+  },
+  {
+    "id": "tdg-84231",
+    "at": "2026-12-31T12:39:24+00:00",
+    "status": "download",
+    "capture": "fbe96f0dc2402dc85256d34d457c5ba2df1b2eba15a23187a92ea5ee0dcdf38b",
+    "entities": 301,
+    "alerts": 4,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 4,
+    "matches": []
+  },
+  {
+    "id": "tdg-84262",
+    "at": "2026-12-31T12:39:25+00:00",
+    "status": "download",
+    "capture": "da1066fd30e7d634b3d4e1bd469d5bf123bcb5799af7e7d74e45f1823a33d9dc",
+    "entities": 1,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "tdg-84280",
+    "at": "2026-12-31T12:39:26+00:00",
+    "status": "download",
+    "capture": "2941b21d00a4e245a7d344600f81e1dc88e86a36ec7444a2696cbde2867923da",
+    "entities": 2,
+    "alerts": 2,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 2,
+    "matches": []
+  },
+  {
+    "id": "tdg-84328",
+    "at": "2026-12-31T12:39:26+00:00",
+    "status": "download",
+    "capture": "0545584f27d35e391b5a300bb931d9af061b199b216966824f13ac8158c4a770",
+    "entities": 18,
+    "alerts": 18,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 18,
+    "matches": []
+  },
+  {
+    "id": "tdg-8488",
+    "at": "2026-12-31T12:38:36+00:00",
+    "status": "download",
+    "capture": "dca7b3ea8d962f63fb017a4ed4ca034f150afe61d32f67b138398a7fc96f4ddb",
+    "entities": 5,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "tld-1260-sa",
+    "at": "2026-12-31T12:38:15+00:00",
+    "status": "gaierror"
+  },
+  {
+    "id": "tld-4067-sa",
+    "at": "2026-12-31T12:38:52+00:00",
+    "status": "download",
+    "capture": "13b2aa6cca306eeac7a67e1ad4f4eff9bd28f2f72187bd0ebd67f0ddb0d629e3",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "tld-4347-sa",
+    "at": "2026-12-31T12:38:15+00:00",
+    "status": "download",
+    "capture": "d946170c3e810060fae3b9430ac3273c7bf6eccbefe4e600f8c05992a6640175",
+    "entities": 7,
+    "alerts": 7,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 7,
+    "matches": []
+  },
+  {
+    "id": "tld-4358-sa",
+    "at": "2026-12-31T12:38:15+00:00",
+    "status": "download",
+    "capture": "28fc1ef1e5b75235beabc9a9f136dcd066842ebb9bca56f5ad2900142177602d",
+    "entities": 1,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "tld-4360-sa",
+    "at": "2026-12-31T12:38:16+00:00",
+    "status": "download",
+    "capture": "2d53ab46241181529446181b29c41be91bee603b5faead6ab041137d4ee5cb98",
+    "entities": 1,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "tld-4363-sa",
+    "at": "2026-12-31T12:38:16+00:00",
+    "status": "download",
+    "capture": "211c41d4276f92435c5a04bcc6fed2873a5687a8c5b4bce0709108dc1a391604",
+    "entities": 17,
+    "alerts": 17,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 17,
+    "matches": []
+  },
+  {
+    "id": "tld-4375-sa",
+    "at": "2026-12-31T12:38:16+00:00",
+    "status": "download",
+    "capture": "30bef62689ba78fc109558f3605a4b2090fd47a9e4e661610a7df84ea64d94bb",
+    "entities": 2,
+    "alerts": 2,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 2,
+    "matches": []
+  },
+  {
+    "id": "tld-4438-sa",
+    "at": "2026-12-31T12:38:44+00:00",
+    "status": "download",
+    "capture": "41d8d345cdc194248e61e068197f983625faf64d6144fd4f06a4c4afc8781a0b",
+    "entities": 380,
+    "alerts": 380,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 691,
+    "matches": [
+      [
+        2,
+        [
+          "3a9b3b391a372db1c09df57583b3d4124e4ed85e8e02de1fe20b8a8d8376b885",
+          "152fe73129c19dbfeaf6da583bc4d2128733aad40b96f28cf9487f56afbee90b"
+        ]
+      ],
+      [
+        205,
+        [
+          "296a3f1bff14ed3c80b86c9ecfd7492d6d4de5566c74afced89c5cfcf1ebb8a8",
+          "7413cbed81297717b81a3c618a6b1320c3c69598ac5c141063ef67574e08935d"
+        ]
+      ],
+      [
+        348,
+        [
+          "4fcd163781a40950820b130254fb9ce05e6e56e6dafa8484330fd2674193b088",
+          "a153bef7223551db730f0d4ea40fcae389e7a649043964c686c24f5c2f8a505c"
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "tld-4483-sa",
+    "at": "2026-12-31T12:38:16+00:00",
+    "status": "download",
+    "capture": "6852ddc345eb4101684a59046bde4744cc50c0932b2a81d1ac7f8473c515b02d",
+    "entities": 52,
+    "alerts": 52,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 43,
+    "matches": []
+  },
+  {
+    "id": "tld-4488-sa",
+    "at": "2026-12-31T12:38:39+00:00",
+    "status": "download",
+    "capture": "0c2eb7cbc33113f85e8172db352761d0decab62cddcb0172ba3dfb116c2aa50a",
+    "entities": 2,
+    "alerts": 2,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 2,
+    "matches": []
+  },
+  {
+    "id": "tld-4489-sa",
+    "at": "2026-12-31T12:38:42+00:00",
+    "status": "download",
+    "capture": "b0d17115b91d1c96327e803dda5057fa0f4972a529ecab92cc227310d24460b3",
+    "entities": 2,
+    "alerts": 2,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 2,
+    "matches": []
+  },
+  {
+    "id": "tld-4491-sa",
+    "at": "2026-12-31T12:38:44+00:00",
+    "status": "download",
+    "capture": "073f22e5bbe7ead5bb853a1217d6dca47937211bfc7cefca778c1b895764ad29",
+    "entities": 1,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "tld-4493-sa",
+    "at": "2026-12-31T12:38:46+00:00",
+    "status": "download",
+    "capture": "1bdc0b3fbf4ee4389ac0901f7bba8d85cb7786ea7490b6e5955d0ef7c427d2ab",
+    "entities": 2,
+    "alerts": 2,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 2,
+    "matches": []
+  },
+  {
+    "id": "tld-4532-sa",
+    "at": "2026-12-31T12:38:17+00:00",
+    "status": "download",
+    "capture": "c253983014831e85b05e2c8884baa5a63414e04522fda00b5ab321c888cc8dd5",
+    "entities": 8,
+    "alerts": 8,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 7,
+    "matches": []
+  },
+  {
+    "id": "tld-4753-sa",
+    "at": "2026-12-31T12:38:17+00:00",
+    "status": "download",
+    "capture": "0a0dc61f37702224570382a72330c2f32cced2ad3bbf22cd985488135dfaa284",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "tld-4758-sa_tu_vp",
+    "at": "2026-12-31T12:38:17+00:00",
+    "status": "HTTP 503"
+  },
+  {
+    "id": "tld-4788-sa",
+    "at": "2026-12-31T12:38:18+00:00",
+    "status": "URLError"
+  },
+  {
+    "id": "tld-4793-sa",
+    "at": "2026-12-31T12:38:18+00:00",
+    "status": "download",
+    "capture": "3d4d3a2a66b252443c64f3519d6ba471eb89d84c909678a423d750557c4d9b35",
+    "entities": 1,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "tld-4795-sa",
+    "at": "2026-12-31T12:38:18+00:00",
+    "status": "URLError"
+  },
+  {
+    "id": "tld-4832-sa",
+    "at": "2026-12-31T12:38:18+00:00",
+    "status": "download",
+    "capture": "2b04c7c2a58ca3599fc15c3f930415696e665e0a462af59fa3b17738b1434c3a",
+    "entities": 1,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "tld-5545-sa",
+    "at": "2026-12-31T12:38:53+00:00",
+    "status": "download",
+    "capture": "ab5398756e5a00d685083cca27c0f916459b00dbab1f3ddd99424e98a8a2861a",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "tld-5554-sa",
+    "at": "2026-12-31T12:38:19+00:00",
+    "status": "download",
+    "capture": "877cdd3e80131a1c902a471c5f1e6964649dad23679dde34fc77f7a53c237638",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "tld-5555-sa",
+    "at": "2026-12-31T12:38:19+00:00",
+    "status": "download",
+    "capture": "fde002de0a3784919ba98ccd85d416a14408a4a32231785c9e8231f9ef1e8d44",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "tld-5582-sa",
+    "at": "2026-12-31T12:38:20+00:00",
+    "status": "download",
+    "capture": "877cdd3e80131a1c902a471c5f1e6964649dad23679dde34fc77f7a53c237638",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "tld-5865-sa",
+    "at": "2026-12-31T12:38:54+00:00",
+    "status": "download",
+    "capture": "ab5398756e5a00d685083cca27c0f916459b00dbab1f3ddd99424e98a8a2861a",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "tld-5892-sa",
+    "at": "2026-12-31T12:38:20+00:00",
+    "status": "download",
+    "capture": "8ed98b8610d3edce3ebd03775c34c6ec4e3de8b31ff3f1032d5ecf457b8eb955",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "tld-5894-sa",
+    "at": "2026-12-31T12:38:55+00:00",
+    "status": "download",
+    "capture": "f7e09357db34c14e671a949e19f27623fb9f3b19d14dfaf3232c29ea382e6eee",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "tld-5896-sa",
+    "at": "2026-12-31T12:38:21+00:00",
+    "status": "download",
+    "capture": "42d7b91d648f309a4d37db7bef0c3a03b19e6d654889843e1914a32fe921ad11",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "tld-5903-sa",
+    "at": "2026-12-31T12:38:57+00:00",
+    "status": "download",
+    "capture": "c895a89f286f3964a7c0c54edbc59ecde4bdf382ce4c017b315daf3c546a48be",
+    "entities": 4,
+    "alerts": 4,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 4,
+    "matches": []
+  },
+  {
+    "id": "tld-6096-sa",
+    "at": "2026-12-31T12:38:58+00:00",
+    "status": "download",
+    "capture": "79d816e201009d2043ef2d306a3c1b1dccc03740b783fdbafd19003b440e217b",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "tld-6672-sa",
+    "at": "2026-12-31T12:38:21+00:00",
+    "status": "URLError"
+  },
+  {
+    "id": "tld-6714-sa",
+    "at": "2026-12-31T12:39:00+00:00",
+    "status": "download",
+    "capture": "a371293544dd6b0aa09b030c79b62ac5c49320ee91d1befb5afa8926ef44c568",
+    "entities": 4,
+    "alerts": 4,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 4,
+    "matches": []
+  },
+  {
+    "id": "tld-6725-sa",
+    "at": "2026-12-31T12:39:02+00:00",
+    "status": "download",
+    "capture": "48bd7161552c73d25a0a157d9da09605d0d733f7087e70d78d17eddfd1913cd8",
+    "entities": 1,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "tld-6732-sa",
+    "at": "2026-12-31T12:39:03+00:00",
+    "status": "download",
+    "capture": "1cbc56d507a273b5999aeec1964d4590ddc1c384361a6119ddaf91963309e1e6",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "tld-6783-sa",
+    "at": "2026-12-31T12:38:22+00:00",
+    "status": "URLError"
+  },
+  {
+    "id": "tld-6820-sa",
+    "at": "2026-12-31T12:39:04+00:00",
+    "status": "download",
+    "capture": "3f3a97058f55c6a7ba5e7141f7eebdce33aab9aea75953f0e4a0ebea8ae1cf51",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "tld-6821-sa",
+    "at": "2026-12-31T12:38:23+00:00",
+    "status": "download",
+    "capture": "3a2cc18bb0da66728e7cae8a4463be66147506f0463561edcd5a34b804507e94",
+    "entities": 1,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "tld-6882-sa",
+    "at": "2026-12-31T12:38:42+00:00",
+    "status": "download",
+    "capture": "e2703212273747c9f1409db72950d0124ff8ee3235dab06284d44989f6d67f3e",
+    "entities": 1,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  },
+  {
+    "id": "tld-6884-sa",
+    "at": "2026-12-31T12:39:04+00:00",
+    "status": "download",
+    "capture": "3f3a97058f55c6a7ba5e7141f7eebdce33aab9aea75953f0e4a0ebea8ae1cf51",
+    "entities": 0,
+    "alerts": 0,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 0,
+    "matches": []
+  },
+  {
+    "id": "tld-6890-sa",
+    "at": "2026-12-31T12:38:24+00:00",
+    "status": "gaierror"
+  },
+  {
+    "id": "tld-6891-sa",
+    "at": "2026-12-31T12:38:25+00:00",
+    "status": "URLError"
+  },
+  {
+    "id": "tld-6896-sa",
+    "at": "2026-12-31T12:39:05+00:00",
+    "status": "download",
+    "capture": "a80f3fd3e810d81a45ae5387c2be6e9fd2c1f9756234b478d96253d22933c285",
+    "entities": 1,
+    "alerts": 1,
+    "repeated": 0,
+    "blank": 0,
+    "distinct": 1,
+    "matches": []
+  }
+]
