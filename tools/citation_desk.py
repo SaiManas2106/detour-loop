@@ -33,12 +33,37 @@ def explain(question, active, selected, show, comparing=False):
     return check
 
 
-def compare(verifier, question, active, selected, show):
-    """Offer one more current source. A model failure must not bypass a detail warning."""
+def condition_notes(result, active, show):
+    """Return whether the editor needs to reconsider, without adding any source to their selection."""
+    for k in result.contextual:
+        show("Related text only · Keep checking the requested fact.")
+        show(k + "  " + active[k])
+    for k, labels in result.differences.items():
+        show(k + " · Check " + ", ".join(labels) + " against the question.")
+    if result.preferred is not None:
+        show("Inspect " + result.preferred + " for the matching condition. Verify all other facts.")
+    if result.compare is not None:
+        if result.compare == result.original.compare:
+            show("Both models favor another line. Compare it before citing.")
+        show(result.compare + "  " + active[result.compare])
+    if result.prompts:
+        show("Check the proposed evidence for " + ", ".join(result.prompts) + ".")
+    if result.compare is None and not result.prompts and not result.differences and not result.contextual:
+        show("No clear alternative. The comparison cannot confirm an answer.")
+    # Keep one existing confirmation, not a second prompt for a passage that cannot supply a missing fact.
+    return (result.compare is not None or bool(result.prompts)) and result.original.action == "review"
+
+
+def compare(verifier, question, active, selected, show, conditions=False):
+    """Offer an advisory check. A model failure must not bypass a detail warning."""
     if verifier is None or not selected:
         return None
     try:
-        hint = verifier.check(question, active, selected).compare
+        original = verifier.check(question, active, selected)
+        if conditions:
+            from condition_review import review
+            return condition_notes(review(question, active, original), active, show)
+        hint = original.compare
         if hint is not None and (hint in selected or hint not in active):
             raise ValueError("Invalid comparison")
     except Exception:
@@ -49,10 +74,10 @@ def compare(verifier, question, active, selected, show):
     else:
         show("Both models favor another line. Compare it before citing. Any missing facts still need checking.")
         show(hint + "  " + active[hint])
-    return hint
+    return hint is not None
 
 
-def choices(book, key, lookup, read, show, verifier=None):
+def choices(book, key, lookup, read, show, verifier=None, conditions=False):
     question = book.questions[key]
     docs = book.pools[question["station"]][0]
     show(question["query"])
@@ -74,7 +99,7 @@ def choices(book, key, lookup, read, show, verifier=None):
         show(key_id + "  " + docs[key_id]["text"])
     current = {i: doc["text"] for i, doc in docs.items() if i in active}
     explain(question["query"], current, first, show, comparing=verifier is not None)
-    compare(verifier, question["query"], current, first, show)
+    compare(verifier, question["query"], current, first, show, conditions)
     if view["cited"]:
         show("Prior citations · " + ", ".join(view["cited"]) + " · " + view["state"])
     while True:
@@ -91,8 +116,7 @@ def choices(book, key, lookup, read, show, verifier=None):
         # A top result might be absent from the actual selection. Preserve the same
         # version token across the intervention so a concurrent withdrawal wins.
         check = explain(question["query"], current, lines, show, comparing=verifier is not None)
-        hint = compare(verifier, question["query"], current, lines, show)
-        if hint is not None:
+        if compare(verifier, question["query"], current, lines, show, conditions):
             response = read("Type edit to choose again, Enter to keep these IDs, or defer to cancel > ").strip()
             if response == "edit":
                 continue
@@ -109,7 +133,7 @@ def choices(book, key, lookup, read, show, verifier=None):
         return
 
 
-def session(book, lookup, read=input, show=print, verifier=None):
+def session(book, lookup, read=input, show=print, verifier=None, conditions=False):
     show("Fictional practice station drafts · No live travel information")
     while True:
         outstanding = book.pending()
@@ -122,7 +146,7 @@ def session(book, lookup, read=input, show=print, verifier=None):
             if cmd == "quit":
                 return
             if cmd in book.questions:
-                choices(book, cmd, lookup, read, show, verifier=verifier)
+                choices(book, cmd, lookup, read, show, verifier=verifier, conditions=conditions)
                 continue
             parts = cmd.split()
             if len(parts) != 2 or parts[0] not in ("withdraw", "restore"):
@@ -146,7 +170,10 @@ def main():
     comparison = parser.add_mutually_exclusive_group()
     comparison.add_argument("--semantic", action="store_true", help="Replay two local scorers on fictional drafts")
     comparison.add_argument("--models", type=Path, help="Compare the current draft with two installed CPU models")
+    parser.add_argument("--conditions", action="store_true", help="Check trip conditions with saved scores or --models")
     args = parser.parse_args()
+    if args.conditions and not args.models:
+        args.semantic = True
     if args.live and args.semantic:
         parser.error("Use recorded comparisons only with recorded searches")
     if args.live:
@@ -190,6 +217,8 @@ def main():
         from tools.semantic_practice import Recorded
         try:
             verifier = Verifier.open(args.models) if args.models else Recorded()
+            if args.conditions:
+                print("Trip conditions · Check direction, service, time and access before saving.")
             print("Second opinion · " + ("Local CPU" if args.models else "Recorded scores") + " · Advice only")
         except Exception:
             print("Comparison unavailable. Continue with detail checks and manual review.")
@@ -197,7 +226,7 @@ def main():
         if verifier is None:
             session(book, lookup)
         else:
-            session(book, lookup, verifier=verifier)
+            session(book, lookup, verifier=verifier, conditions=args.conditions)
 
 
 if __name__ == "__main__":
