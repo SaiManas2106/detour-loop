@@ -1,0 +1,26 @@
+[
+  {
+    "id": "aichi",
+    "agency": "Aichi Loop Railway",
+    "lang": "ja",
+    "url": "https://www.aikanrailway.co.jp/pdf/station/elevator.pdf",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "operator-outage",
+    "event": "January inspection schedule, retrieved 2026-12-31",
+    "family": "Monthly inspection table",
+    "finding": "Full-page station schedule. The four equipment cells report counts (2, 1, 2, 2). No ID or named passenger alternative. Dates and times describe inspection windows.",
+    "sha256": "b8c550d133c62a5b7e25c9aac496db9a3420b753f5cbfec981ea032931aa45b8",
+    "normalized": "b9bfa63a0b3b4401b8de603811e39f68f1dd17f4e055ad1d5933702810f60505",
+    "pattern": "2bc31e7f0988033f444e4a6c48c62b6c97ec802bb73c525146b0f224a4988390",
+    "landmark": null,
+    "review": [],
+    "document": "1676e1b8a5f5e8d93354cb93fd791973090d5b15e08fdb08d6616d4d8d328db8",
+    "variants": {
+      "aichi-all": "1b591dc05cbdbe5188685caa9d7b33bf72540cd8f34a481491ca78af04fd83d0",
+      "aichi-pypdf": "086aa6d9bdab7f5b58d07de54efb47c59c65ae393a0f297ca5912ff70b7deeec"
+    }
+  }
+]
