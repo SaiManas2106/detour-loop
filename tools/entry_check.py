@@ -12,6 +12,7 @@ from urllib.request import urlopen
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools import aichi_review, board_review, change_audit, change_demo, field_loss, rouen_review, shuttle_review, staged_review
+from tools import platform_review, search_recovery
 
 SITE = "https://saimanas2106.github.io/detour-loop/"
 REPO = "https://github.com/SaiManas2106/detour-loop"
@@ -71,6 +72,7 @@ def evidence(html, trace, panel):
             "The simulated reader missed an available fact")
     boston = data["observations"]["maverick"]
     check_timeline(boston, trace)
+    recovery = search_recovery.verify(trace, data["observations"])
     from tools import showcase
     require(block(html, "headingAudit") == showcase.heading_example(), "Heading comparison changed")
     require([x["status"] for x in boston] == ["limited", "loop", "unknown", "updated"], "Boston order")
@@ -95,6 +97,7 @@ def evidence(html, trace, panel):
     workload = study["workload"]
     require(len(workload["full_ms"]) == len(workload["cached_ms"]) == 6, "Timing pair count")
     expanded = aichi_review.extend(rouen_review.extend(shuttle_review.extend(panel)))
+    expanded = platform_review.extend(expanded)
     eligible = change_audit.nv.checks(expanded)["all eligible"]
     decision = change_audit.nv.field.decision(change_audit.nv.totals(eligible)["passenger"])
     require(decision == "insufficient evidence" and not any(x.roles[0][0] for x in eligible),
@@ -105,7 +108,9 @@ def evidence(html, trace, panel):
     change = change_audit.update.roles(rows)["passenger"]
     require(not any(x["expected"] for x, _ in rows if "body" not in x["flags"]), "Check wording overlap")
     languages = {meta["lang"] for meta in change_audit.nv.panel.catalog().values()}
-    return dict(pairs=costs["pairs"]["lines"], rest=costs["rest"]["lines"],
+    require((recovery["all_lines"], recovery["with_ranks"], recovery["clear_kept"]) ==
+            (measures["all"]["lines"], first["lines"], first["strict"]["tp"]), "Check conflict snapshots")
+    return dict(**recovery, pairs=costs["pairs"]["lines"], rest=costs["rest"]["lines"],
                 pair_clicks=costs["pairs"]["expansions"], rest_clicks=costs["rest"]["expansions"],
                 panel_languages=len(languages), observations=len(trace), searches=counts["connected"], reuses=counts["cached"],
                 skips=counts["idle"], hits=hits, drafts=len(study["impact"]["cases"]),
@@ -151,6 +156,7 @@ Open [Evidence]({SITE}demo/#evidence) and choose **Add Pinecone ranks**. A local
 | Question | Evidence | Interpretation |
 |---|---|---|
 | Did the connector run? | [Trace](../data/sprite-trace.json) · {f['observations']} observations, {f['searches']} searches, {f['reuses']} reuses, {f['skips']} skips. The private rerun matched {f['hits']} ranks and scores. | The public demo replays these results locally. |
+| What if search fails? | [Offline recovery test](search-recovery.md) · {f['holds']} holds and {f['rechecks']} rechecks survived. All {f['retries']} retries restored the results. The desk rejected {f['rejects']} stale review attempts. | At the five conflicts the shortlist fell from {f['with_ranks']} to {f['without_ranks']}. Two ambiguous descriptions still needed manual review. |
 | Why preserve the alert heading? | [Reveal the missing heading](field-loss.md) · In {f['copy_revisions']} historical revisions, body-only copies preserved all {f['retained_links']} passenger links but lost {f['lost_warnings']} of {f['full_warnings']} specific draft warnings. | Controlled copying experiment at one familiar operator. The original source and the draft both matter. |
 | Does the demo cover other languages? | [Language replay]({SITE}demo/#languages) · {f['passages']} passages in {f['languages']} languages over {f['rounds']} rounds. Agreement on three labels went from {f['earlier']} to {f['later']}. | Retrospective comparison with AI-assisted labels. |
 | Did processing get faster? | [Six pairs]({SITE}demo/#performance) · median {f['full_time']} to {f['cached_time']} seconds on one laptop. All {f['hourly']} hourly checks matched. | Engine runtime only. Staff time saved is unmeasured. |
@@ -158,7 +164,7 @@ Open [Evidence]({SITE}demo/#evidence) and choose **Add Pinecone ranks**. A local
 | Which previous directions disappeared? | [Revision check](revision-check.md) · {f['identified']} of {f['removed']} removed recommendations identified across comparable pairs. {f['resets']} identity changes reviewed separately. | [Try the separate exercise]({SITE}changes/). Historical IDs prompt review and never establish current status. |
 | Did the lift change or did its row move? | [Buenos Aires](board-review.md) · {f['board_moved']} of {f['board_size']} lifts moved rows. Comparing by position suggested {f['board_rows']} status changes. Matching printed IDs within stations found {f['board_changed']}. | Two historical reports. The local comparison keeps {f['board_stopped']} continuing stops visible. No reopening is inferred. |
 | Is an empty change list a clear desk? | [Next shift](shift-review.md) · In the next pair, {f['shift_rows']} apparent changes by row became {f['shift_changed']} by ID. Editors still had {f['shift_flagged']} flagged references in {f['shift_notes']} station notes and {f['shift_routes']} further route checks. | A third download from the same operator. These are counts for example drafts. Every reference stays under review. |
-| Can it transfer? | [Transfer check](numbered-validation.md) · Original {f['panel']} passages in {f['panel_languages']} languages plus two Charlotte alerts, four Rouen alerts and one Aichi schedule. Of {f['expanded']} passages, {f['eligible']} qualified at {f['operators']} unfamiliar operators. None named a replacement lift. | 95% precision at unchanged recall on unseen agencies is unproven. The reader also missed all three printed closure codes in Rouen. |
+| Can it transfer? | [Transfer check](numbered-validation.md) · Original {f['panel']} passages in {f['panel_languages']} languages plus two Charlotte alerts, four Rouen alerts, an Aichi schedule and a Naoetsu restriction. Of {f['expanded']} passages, {f['eligible']} qualified at {f['operators']} unfamiliar operators. None named a replacement lift. | 95% precision at unchanged recall on unseen agencies is unproven. Both readers missed three Rouen closure codes and the Naoetsu staff instruction. |
 
 The [Boston revision sample](revision-check-plan.md) contains {f['versions']} versions of {f['alerts']} alerts. Both releases found {f['correct']} of {f['total']} passenger links. All positive descriptions overlapped prior material. Keep this sample separate from the language replay and the operator panel.
 
@@ -182,6 +188,8 @@ def verify_copy(f, readme, operator_doc, volunteer):
                f"{f['board_stopped']} continuing stops", "docs/board-review.md",
                f"{f['shift_flagged']} flagged references in {f['shift_notes']} station notes",
                f"{f['shift_routes']} further route checks", "docs/shift-review.md",
+               f"{f['holds']} holds and {f['rechecks']} rechecks", f"{f['retries']} retries",
+               "docs/search-recovery.md",
                "Unseen operators unverified", "Pinecone Sprites connector", "simulated failures",
                SITE + "demo/", SITE + "demo/#heading", "08:00", "10:15", SITE + "changes/", "docs/entry-evidence.md"]
     for phrase in phrases:
@@ -274,6 +282,8 @@ def main():
     check_review(facts, (ROOT / "docs" / "competition-review.md").read_text(encoding="utf-8"))
     require(GUIDE.read_text(encoding="utf-8") == guide(facts), "Regenerate and inspect the evidence sheet")
     print(f"Recorded Sprite | {facts['observations']} observations | {facts['searches']} searches | {facts['hits']} ranks")
+    print(f"Offline faults | {facts['holds']} holds | {facts['rechecks']} rechecks | "
+          f"{facts['retries']} recoveries | {facts['rejects']} stale reviews rejected")
     print(f"Copy experiment | {facts['copy_revisions']} historical revisions | {facts['full_warnings']} warnings with heading | "
           f"{facts['body_warnings']} without | {facts['retained_links']} passenger links retained")
     print(f"Structured reports | {facts['board_rows']} differences by row | {facts['board_changed']} by identity | {facts['board_stopped']} continuing stops")

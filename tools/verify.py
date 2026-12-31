@@ -125,6 +125,7 @@ def main():
         ("Detroit and Buffalo", [*PYTHON, "tools/street_review.py"]),
         ("frozen passenger precision and recall", [*PYTHON, "tools/numbered_validation.py"]),
         ("Aichi inspection counts and PDF comparisons", [*PYTHON, "tools/aichi_review.py"]),
+        ("Platform numbers, assisted access and HTML controls", [*PYTHON, "tools/platform_review.py"]),
         ("public alert sample", [*PYTHON, "tools/shift_feeds.py"]),
         ("quantities and locations", [*PYTHON, "tools/alert_controls.py"]),
         ("frozen closure diagnosis", [*PYTHON, "tools/closure_trace.py"]),

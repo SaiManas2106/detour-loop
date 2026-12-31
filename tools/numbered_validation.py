@@ -143,7 +143,7 @@ def main():
     parser.add_argument("--require-target", action="store_true", help="exit nonzero unless the eligible sample passes")
     args = parser.parse_args()
     items = verify(args.captures)
-    from tools import aichi_review, rouen_review, shuttle_review
+    from tools import aichi_review, platform_review, rouen_review, shuttle_review
     print("Frozen c55d8b2", "local replay" if args.captures else "archived outputs", len(items), "panel passages")
     if args.captures and shuttle_review.replay(args.captures) != json.loads(shuttle_review.READINGS.read_bytes()):
         raise ValueError("Different Charlotte readings")
@@ -157,6 +157,10 @@ def main():
         raise ValueError("Different Aichi readings")
     items = aichi_review.extend(items)
     print("With Aichi", len(items), "passages, one inspection schedule, two PDF diagnostics excluded")
+    if args.captures and platform_review.replay(args.captures) != platform_review.saved():
+        raise ValueError("Different platform or control readings")
+    items = platform_review.extend(items)
+    print("With Naoetsu", len(items), "passages, one access restriction, two other articles excluded")
     groups = checks(items)
     primary = groups["all eligible"]
     print("Eligible operators", len({r.operator for r in primary}), "with passenger positives",

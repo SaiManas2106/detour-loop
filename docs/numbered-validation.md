@@ -1,6 +1,19 @@
 # Can we claim 95% precision at unfamiliar operators?
 
-**Still unproven.** Of 212 passages, 13 qualified across seven unfamiliar transit operators. None named a replacement lift and neither reader proposed one. Precision has zero predictions to divide by and recall has zero reference links. Omitting each operator in turn, or retaining only the first passage per operator and template (ten passages), gives the same conclusion.
+**Still unproven.** Of 213 passages, 14 qualified across eight unfamiliar transit operators. None named a replacement lift and neither reader proposed one. Precision has zero predictions to divide by and recall has zero reference links. Omitting each operator in turn, or retaining only the first passage per operator and template (11 passages), gives the same conclusion.
+
+## Can a clean ID result conceal an instruction?
+
+Yes. The [Naoetsu event notice](https://www.echigo-tokimeki.co.jp/information/detail?id=2685) closes a study room. Riders using the lifts during the restriction need to contact staff for guidance. Both releases correctly avoided treating the platform pairs 1–2 and 3–4 as lift numbers. **Neither marked either staff phrase.** On a separate retest the local copy tool gave only its general reminder to consult the source. An editor needs to retain the access condition even when there is no replacement ID.
+
+| Japanese input | Part of the transfer score? | Both readers |
+|---|---|---|
+| Naoetsu, two adjacent bullets | Yes, one temporary restriction | No IDs or location prompts, 0 of 2 staff phrases covered |
+| [Repair completed](https://ainokaze.co.jp/23161) with obsolete text removed | No, completed work | No IDs or location or condition prompts |
+| Same update with two deleted sentences retained | No, repeated article | Same output |
+| [Parking changes during lift construction](https://ainokaze.co.jp/21213) | No, parking restriction | No IDs or location or condition prompts |
+
+The [labels and exclusions](https://github.com/SaiManas2106/detour-loop/commit/f0d8e46) preceded inference. See the [selection and overlap checks](platform-plan.md) and [first readings](../data/relations/platform-readings.json). Run `python -B tools/platform_review.py` to check the stored outputs. The optional `--captures artifacts` also requires the private HTML and earlier sources. The three excluded readings contribute no additional operators or observations to the target.
 
 ## Can an equipment count trigger a false instruction?
 

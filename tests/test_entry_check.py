@@ -17,7 +17,8 @@ class ReleaseTests(TestCase):
         counts = gate.evidence(html, trace, panel)
         self.assertEqual((counts["pairs"], counts["rest"], counts["pair_clicks"], counts["rest_clicks"]),
                          (512, 550, 171, 38))
-        self.assertEqual((counts["panel"], counts["expanded"], counts["eligible"], counts["operators"]), (205, 212, 13, 7))
+        self.assertEqual((counts["panel"], counts["expanded"], counts["eligible"], counts["operators"]), (205, 213, 14, 8))
+        self.assertEqual((counts["holds"], counts["rechecks"], counts["retries"], counts["rejects"]), (12, 22, 22, 22))
         boston = gate.block(html, "recording")["observations"]["maverick"]
         for field, bad in (("connector", "cached"), ("at", 0), ("version", "stale"), ("held", [])):
             with self.subTest(field=field), self.assertRaises(ValueError):
@@ -35,7 +36,8 @@ class ReleaseTests(TestCase):
         gate.verify_copy(counts, readme, operators, volunteer)
         for key in ("first", "passages", "panel", "exercises", "busan", "hourly", "hits", "earlier",
                     "copy_revisions", "retained_links", "full_warnings", "body_warnings",
-                    "board_rows", "board_changed", "board_stopped", "shift_flagged", "shift_notes", "shift_routes"):
+                    "board_rows", "board_changed", "board_stopped", "shift_flagged", "shift_notes", "shift_routes",
+                    "holds", "rechecks", "retries"):
             with self.assertRaises(ValueError, msg=key):
                 gate.verify_copy({**counts, key: "9999"}, readme, operators, volunteer)
         with self.assertRaises(ValueError):
@@ -72,6 +74,8 @@ Compare 05:02, 05:05, 08:00 and 10:15. Try 858. Inspect Pinecone.
         self.assertNotIn("<form", page)
         self.assertIn("connect-src 'none'", page)
         self.assertNotIn("@FIELDS@", page)
+        self.assertIn(gate.REPO + "/blob/main/docs/search-recovery.md", page)
+        self.assertIn("What if search fails?", page)
         self.assertEqual(fields["Demo"], gate.SITE + "demo/")
         self.assertEqual(fields["Announcement"], "Detour Loop @flydotio " + fields["Demo"])
         for old, replacement in (("](https://github.com/", "](https://example.org/"),
