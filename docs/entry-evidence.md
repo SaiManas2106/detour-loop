@@ -8,13 +8,14 @@ Detour Loop is a personal agent for transit bulletin editors that spots when one
 2. **Busan** · Select **Both lifts**. These are real contingency plans tested with simulated failures. The source contains 84 reciprocal pairs across 74 station names in 932 records.
 3. **Try an edit** · Rewrite a direction as a warning. The loop disappears, but one direction still needs review.
 4. **Evidence** · Add the recorded Pinecone ranks. A search result can suggest another line to inspect. The notices determine whether the instructions conflict.
-5. **Impact** · Across 5 fictional drafts, the first reading list went from 22 lines to 12. It retained all 12 originally labeled lines. A simple rule tied. Stricter labels leave 3 extra questions.
+5. **Impact** · Across 5 fictional drafts, the first reading list went from 22 lines to 12. It retained all 12 originally labeled lines. A simple rule tied. Stricter labels leave 9 clear lines and 3 extra lines.
 
 ## What was measured?
 
 | Question | Evidence | Interpretation |
 |---|---|---|
 | Did the connector run? | [Trace](../data/sprite-trace.json) · 20 observations, 11 searches, 3 reuses, 6 skips. The private rerun matched 62 ranks and scores. | The public demo replays these results locally. |
+| Why preserve the alert heading? | [Reveal the missing heading](field-loss.md) · In 110 historical revisions, body-only copies preserved all 51 passenger links but lost 96 of 100 specific draft warnings. | Controlled copying experiment at one familiar operator. The original source and the draft both matter. |
 | Does the demo cover other languages? | [Language replay](https://saimanas2106.github.io/detour-loop/demo/#languages) · 268 passages in 13 languages over 16 rounds. Agreement on three labels went from 128 to 226. | Retrospective comparison with AI-assisted labels. |
 | Did processing get faster? | [Six pairs](https://saimanas2106.github.io/detour-loop/demo/#performance) · median 119.86 to 4.76 seconds on one laptop. All 8,664 hourly checks matched. | Engine runtime only. Staff time saved is unmeasured. |
 | Should an editor open more lines in pairs? | [Simulation](staged-review.md) · On 85 fictional questions, opening pairs exposed 512 lines in 171 expansions. Opening the rest at the first gap exposed 550 lines in 38 expansions. | Both assume perfect gap recognition. Fewer lines required more actions. |

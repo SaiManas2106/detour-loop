@@ -11,7 +11,7 @@ from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tools import board_review, change_audit, change_demo, rouen_review, shuttle_review, staged_review
+from tools import board_review, change_audit, change_demo, field_loss, rouen_review, shuttle_review, staged_review
 
 SITE = "https://saimanas2106.github.io/detour-loop/"
 REPO = "https://github.com/SaiManas2106/detour-loop"
@@ -71,6 +71,12 @@ def evidence(html, trace, panel):
     require(first["original"]["tp"] == first["lines"] == study["impact"]["expected"]
             and first["original"]["fn"] == 0 and measures["simple"]["lines"] == first["lines"]
             and measures["simple"]["original"]["tp"] == first["original"]["tp"], "Shortlist or baseline changed")
+    prior = measures["previous"]
+    for method in (prior, first, measures["simple"]):
+        counts_strict = method["strict"]
+        require(counts_strict["tp"] + counts_strict["fp"] == method["lines"]
+                and counts_strict["fn"] == 0 and counts_strict["tp"] == first["strict"]["tp"],
+                "Check strict shortlist labels")
     fields = block(html, "fieldAudit")["rows"]
     workload = study["workload"]
     require(len(workload["full_ms"]) == len(workload["cached_ms"]) == 6, "Timing pair count")
@@ -89,6 +95,8 @@ def evidence(html, trace, panel):
                 panel_languages=len(languages), observations=len(trace), searches=counts["connected"], reuses=counts["cached"],
                 skips=counts["idle"], hits=hits, drafts=len(study["impact"]["cases"]),
                 first=first["lines"], full=measures["all"]["lines"], extra=first["strict"]["fp"],
+                clear=first["strict"]["tp"], previous_extra=prior["strict"]["fp"],
+                **field_loss.facts(),
                 languages=len({f["lang"] for f in fields}), rounds=len({f["key"].split("/")[0] for f in fields}),
                 passages=len(fields), earlier=sum(f["first"] == f["reference"] for f in fields),
                 later=sum(f["now"] == f["reference"] for f in fields), busan=len(study["busan"]["pairs"]),
@@ -112,13 +120,14 @@ def guide(f):
 2. **Busan** · Select **Both lifts**. These are real contingency plans tested with simulated failures. The source contains {f['busan']} reciprocal pairs across {f['stations']} station names in {f['records']} records.
 3. **Try an edit** · Rewrite a direction as a warning. The loop disappears, but one direction still needs review.
 4. **Evidence** · Add the recorded Pinecone ranks. A search result can suggest another line to inspect. The notices determine whether the instructions conflict.
-5. **Impact** · Across {f['drafts']} fictional drafts, the first reading list went from {f['full']} lines to {f['first']}. It retained all {f['first']} originally labeled lines. A simple rule tied. Stricter labels leave {f['extra']} extra questions.
+5. **Impact** · Across {f['drafts']} fictional drafts, the first reading list went from {f['full']} lines to {f['first']}. It retained all {f['first']} originally labeled lines. A simple rule tied. Stricter labels leave {f['clear']} clear lines and {f['extra']} extra lines.
 
 ## What was measured?
 
 | Question | Evidence | Interpretation |
 |---|---|---|
 | Did the connector run? | [Trace](../data/sprite-trace.json) · {f['observations']} observations, {f['searches']} searches, {f['reuses']} reuses, {f['skips']} skips. The private rerun matched {f['hits']} ranks and scores. | The public demo replays these results locally. |
+| Why preserve the alert heading? | [Reveal the missing heading](field-loss.md) · In {f['copy_revisions']} historical revisions, body-only copies preserved all {f['retained_links']} passenger links but lost {f['lost_warnings']} of {f['full_warnings']} specific draft warnings. | Controlled copying experiment at one familiar operator. The original source and the draft both matter. |
 | Does the demo cover other languages? | [Language replay]({SITE}demo/#languages) · {f['passages']} passages in {f['languages']} languages over {f['rounds']} rounds. Agreement on three labels went from {f['earlier']} to {f['later']}. | Retrospective comparison with AI-assisted labels. |
 | Did processing get faster? | [Six pairs]({SITE}demo/#performance) · median {f['full_time']} to {f['cached_time']} seconds on one laptop. All {f['hourly']} hourly checks matched. | Engine runtime only. Staff time saved is unmeasured. |
 | Should an editor open more lines in pairs? | [Simulation](staged-review.md) · On {f['exercises']} fictional questions, opening pairs exposed {f['pairs']} lines in {f['pair_clicks']} expansions. Opening the rest at the first gap exposed {f['rest']} lines in {f['rest_clicks']} expansions. | Both assume perfect gap recognition. Fewer lines required more actions. |
@@ -137,6 +146,8 @@ These historical cases support editorial review. No live routing, equipment guar
 
 def verify_copy(f, readme, operator_doc, volunteer):
     phrases = [f"{f['full']} → {f['first']} sentences", f"All {f['first']} relevant lines retained, matching a simple rule",
+               f"{f['full_warnings']} specific warnings with the heading, {f['body_warnings']} without it",
+               f"{f['copy_revisions']} historical Boston revisions", f"All {f['retained_links']} passenger links survived",
                f"{f['busan']} reciprocal pairs", f"{f['stations']} station names in {f['records']} Busan records",
                f"{f['passages']} passages in {f['languages']} languages", f"across {f['rounds']} rounds",
                f"from {f['earlier']} to {f['later']} on replay", f"{f['full_time']} → {f['cached_time']} seconds",
@@ -155,6 +166,13 @@ def verify_copy(f, readme, operator_doc, volunteer):
             f"{f['panel']} source passages" in volunteer, "Check operator form guidance")
     require(not re.search(r"\b(?:guarantees? live|confirmed staff savings|validated 95% on unseen)\b",
                           readme, re.I), "Unsupported claim")
+
+
+def check_review(f, review):
+    phrase = (f"Under stricter labels both lists found all {f['clear']} clear lines. "
+              f"The earlier list included {f['previous_extra']} extra line and the revised list included "
+              f"{f['extra']}, an increase of {f['extra'] - f['previous_extra']}. A simple local rule tied the revised list.")
+    require(phrase in review, "Reconcile strict totals and their difference in the judge notes")
 
 
 def check_draft(text):
@@ -195,8 +213,11 @@ def main():
                 "Revision exercise differs from verified release")
     require(change_audit.nv.reader_digest() == change_audit.nv.READER, "Reader changed")
     facts = evidence(demo.decode(), json.loads((ROOT / "data/sprite-trace.json").read_bytes()), change_audit.nv.entries())
+    check_review(facts, (ROOT / "docs" / "competition-review.md").read_text(encoding="utf-8"))
     require(GUIDE.read_text(encoding="utf-8") == guide(facts), "Regenerate and inspect the evidence sheet")
     print(f"Recorded Sprite | {facts['observations']} observations | {facts['searches']} searches | {facts['hits']} ranks")
+    print(f"Copy experiment | {facts['copy_revisions']} historical revisions | {facts['full_warnings']} warnings with heading | "
+          f"{facts['body_warnings']} without | {facts['retained_links']} passenger links retained")
     print(f"Structured reports | {facts['board_rows']} differences by row | {facts['board_changed']} by identity | {facts['board_stopped']} continuing stops")
     print(f"Next shift | {facts['shift_changed']} changes | {facts['shift_flagged']} flagged references | {facts['shift_notes']} station notes | {facts['shift_routes']} route checks")
     print(f"Simulation | {facts['exercises']} questions | {facts['pairs']} vs {facts['rest']} lines | "

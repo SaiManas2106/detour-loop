@@ -111,6 +111,25 @@ def report(rows):
             print(name, "frozen desk", dict(result["desk"]))
 
 
+def saved_rows():
+    return validate(original.checked(original.LABELS, original.LOCK),
+                    original.checked(original.RESULTS, original.RESULT_LOCK),
+                    original.checked(RESULT, CHECKSUM))
+
+
+def facts():
+    rows = saved_rows()
+    full, joined, partial = [counts(rows, name, "current") for name in ("original", "same_line", "body")]
+    if (full != joined or any(item["original"][key] != item["same_line"][key]
+                              for _, item in rows for key in ("current", "drafts"))):
+        raise ValueError("Check layout sensitivity before publishing")
+    if partial["passenger"] != full["passenger"] or partial["desk"]["new"]:
+        raise ValueError("Recheck lost and newly issued warnings")
+    return dict(copy_revisions=len(rows), full_warnings=full["desk"]["blocked"],
+                body_warnings=partial["desk"]["blocked"], lost_warnings=partial["desk"]["lost"],
+                retained_links=partial["passenger"]["correct"])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--captures", type=Path)

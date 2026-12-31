@@ -1,5 +1,7 @@
 # Which unit is the alternative?
 
+[Results and the Cedarvale error](copy-results.md) · [Original protocol and labels](https://github.com/SaiManas2106/detour-loop/commit/e9843b6)
+
 The [third transit search](field-loss-plan.md) was fixed at [a35230c](https://github.com/SaiManas2106/detour-loop/commit/a35230c). This page records the screening decisions and two separate follow-up groups before either reader evaluated them. [Source digests](../data/relations/copy-sources.json) · [AI-assisted references](../data/relations/copy-labels.json) · [Reconstruction](../tools/copy_sources.py)
 
 ## Twenty-two service feeds

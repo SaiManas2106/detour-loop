@@ -1,6 +1,6 @@
 # Detour Loop at Hack-mas 2026
 
-Review date · December 30, 2026 · Fly event page and submission form rechecked December 30
+Review date · December 31, 2026 · Fly event page and submission form rechecked December 31
 
 [Verified numbers for the five-step demo](entry-evidence.md) · [Compare actual revisions](https://saimanas2106.github.io/detour-loop/changes/) · [Methods](revision-check.md)
 
@@ -52,7 +52,7 @@ The [Fly.io rules](https://fly.io/hackmas/) call for a personal agent built duri
 
 The [volunteer pilot](https://saimanas2106.github.io/detour-loop/) lets adults review six historical notices without automatically sending their answers. It is separate from the agent demo and competition announcement.
 
-**[Public demo](https://saimanas2106.github.io/detour-loop/demo/) verified on December 30.** The signed-out page matched the offline build byte for byte. The [revision exercise](https://saimanas2106.github.io/detour-loop/changes/) is a separate read-only page. The original pilot stayed unchanged. The tagged announcement and form submission are separate and still pending. The [official form](https://docs.google.com/forms/d/e/1FAIpQLSfyfa0GMCBakU0rt54H54aFKYaVroS7R0yL96fNtbItREuRxg/viewform) requires a public GitHub repository, public demo URL and public post URL. Include a short demo and tag @flydotio on X, Bluesky, LinkedIn or Reddit. Supply entrant details, agent name, connector and a one- or two-sentence description. Verify all three links signed out. Submit by January 1 at 11:59 pm Pacific, equivalent to January 2 at 08:59 CET. We plan to keep the demo available through the January 4–7 announcement period. The form leaves the required hosting duration unspecified.
+**[Public demo](https://saimanas2106.github.io/detour-loop/demo/) verified on December 31.** The signed-out page matched the offline build byte for byte. The [revision exercise](https://saimanas2106.github.io/detour-loop/changes/) is a separate read-only page. The original pilot stayed unchanged. The tagged announcement and form submission are separate and still pending. The [official form](https://docs.google.com/forms/d/e/1FAIpQLSfyfa0GMCBakU0rt54H54aFKYaVroS7R0yL96fNtbItREuRxg/viewform) requires a public GitHub repository, public demo URL and public post URL. Include a short demo and tag @flydotio on X, Bluesky, LinkedIn or Reddit. Supply entrant details, agent name, connector and a one- or two-sentence description. Verify all three links signed out. Submit by January 1 at 11:59 pm Pacific, equivalent to January 2 at 08:59 CET. We plan to keep the demo available through the January 4–7 announcement period. The form leaves the required hosting duration unspecified.
 
 ## What other builders are showing
 
@@ -81,7 +81,9 @@ None of these pages establishes global novelty or what an operator does internal
 
 ## What a judge can verify in the preview
 
-Open **Impact**. Compare reading all 22 sentences with the original top two and the revised shortlist. Use Maverick and Assembly to see why two phrases disappeared from the rankings. Then exclude ambiguous wording. In the strict interpretation the new list adds two unnecessary questions, and a simple local rule ties the revised selection. Keep the two original holds separate from the extra question.
+Open **Impact**. Compare reading all 22 sentences with the earlier shortlist of 10 and the revised shortlist of 12. Under stricter labels both lists found all 9 clear lines. The earlier list included 1 extra line and the revised list included 3, an increase of 2. A simple local rule tied the revised list. The [measured comparison](impact.md) separates suggestions from decisions to hold a draft.
+
+For a quick follow-up, [reveal the missing heading](field-loss.md). The editor receives a paragraph recommending 858. The title marks it unavailable. A body-only copy keeps the number and loses the evidence that makes it worth questioning. This experiment runs locally and postdates the recorded Sprite run.
 
 The [workload comparison](impact.md) also distinguishes faster software from time savings for an editor. The laptop reproduced every hourly output with a median engine time of 4.76 seconds versus 119.86 seconds on six paired runs. The benchmark contains repeated instructions. No external editor has supplied a measured time saving.
 

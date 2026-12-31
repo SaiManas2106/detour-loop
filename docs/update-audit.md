@@ -1,5 +1,7 @@
 # When a notice sends riders back to a broken lift
 
+**Follow-up** · [Reveal the missing heading](field-loss.md) to compare the same 110 revisions in four layouts. The body-only version retained the passenger recommendations and lost 96 specific closure warnings.
+
 A historical Tufts Medical Center alert listed **858** as unavailable, then recommended **858** to passengers. Both readers extracted the instruction correctly. The frozen editor also warned about that specific lift when given a draft suggesting it. An editor has a reason to stop, inspect the two statements and ask the operator for clarification before reusing either one.
 
 That is alert 533160, revised on 31 October 2023 at 19:23:46 UTC. It illustrates the difference between copying a number correctly and deciding whether a bulletin is safe to reuse. The record establishes a conflict in the wording. It cannot establish the equipment’s actual status or the impact on any passenger.

@@ -1,5 +1,7 @@
 # What the project demonstrates
 
+**December 31 · What disappears when an editor receives only the description?** [Try the Tufts Medical Center decision](field-loss.md). Across 110 historical Boston revisions, dropping the heading preserved every numbered recommendation but only four of 100 specific warnings. The [separate study in Sweden and Toronto](copy-results.md) records two new replacement instructions in campus notices and an incorrect passenger ID at a familiar transit operator. Both checks are local and leave the reader frozen.
+
 **December 31 · Checking a missing warning.** The [Rouen investigation](closure-trace.md) separates information lost between feeds from codes the reader misses in the original heading. Six constructed drafts reused those codes. The desk held all six for human review and issued no code-specific warning. In a [separate check of 69 controls](alert-search-plan.md#frozen-results) neither release returned a false ID. These checks leave the transfer sample unchanged.
 
 **December 30 · What the next editor inherits.** In a [third Buenos Aires report](shift-review.md), 66 lifts changed rows. A comparison by row suggested 12 differences. Matching by identity found zero. A handoff based on differences alone would omit all 16 continuing stops. The new station brief retains all 16 in 12 notes, plus 99 further route checks. It runs locally. The recorded Sprite run predates this feature. We have no measured reduction in staff time.

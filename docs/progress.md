@@ -1,5 +1,7 @@
 # Follow the changes
 
+The [copying experiment](field-loss.md) exposed a blind spot in the metric. A body-only copy preserved all 51 passenger links in 110 Boston revisions while losing 96 specific warnings. The [December 31 checks](copy-results.md) also exposed a partial ID in Toronto. A separate diagnostic flagged that fragment. The model and earlier scores remain frozen.
+
 The [structured lift comparison](board-review.md) addresses an earlier gap between a general hold and an equipment-specific warning. The operator’s two reports have the same 115 lift identities in different orders. The private editor can now distinguish the one changed report from continuing stops and unresolved IDs.
 
 The project starts with a plan and a hypothesis. Each version below records a decision that changed because of evidence. The links point to the measured runs. No fine-tuning, selection or prompt adjustments on an already scored example can count as a new first result.

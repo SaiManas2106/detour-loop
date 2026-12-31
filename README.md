@@ -23,6 +23,7 @@ At Boston’s Maverick station, elevator 965’s outage notice sent passengers t
 | An editor’s question | Measured result | Explore |
 |---|---|---|
 | What should I open first? | **22 → 12 sentences** across five fictional drafts. All 12 relevant lines retained, matching a simple rule. | [Inspect each sentence](https://saimanas2106.github.io/detour-loop/demo/#impact) |
+| What if the editor copies only the body? | **100 specific warnings with the heading, 4 without it** in constructed drafts based on 110 historical Boston revisions. All 51 passenger links survived. | [Reveal the missing heading](docs/field-loss.md) |
 | Did the lift change or did its row move? | **13 apparent status changes by row, 1 after matching** the passenger lift ID within its line and station. The queue retains 16 continuing stops. | [Inspect two Buenos Aires reports](docs/board-review.md) · Local tool, historical data |
 | What does the next shift inherit? | **16 flagged references in 12 station notes** despite zero status changes in the next comparison. All 99 further route checks stay visible. | [Inspect the handoff](docs/shift-review.md) · [Read the sample brief](docs/shift-brief.txt) |
 | What if there’s only a landmark? | **2 → 28 of 28** controlled edits explained across nine languages. Zero false changes on 14 controls. | [Try the edits](https://saimanas2106.github.io/detour-loop/demo/#location) · [Separate field check](docs/wayfinding-confirmation.md) |

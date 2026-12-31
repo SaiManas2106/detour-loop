@@ -2,6 +2,10 @@
 
 **Still unproven.** Six unfamiliar operators supplied 12 eligible outage passages. None named a replacement lift and neither reader proposed one. Both precision and recall are undefined on that sample. Omitting each operator in turn, or retaining only the first passage per operator and template (nine passages), gives the same conclusion.
 
+## What did the third search find?
+
+The [22-feed search](copy-labels.md) retained 52 leads from 716 alert occurrences. No new operator qualified. Two [Swedish campus instructions](copy-results.md) named alternatives. Both readers found 86 and missed H6A. Both also incorrectly suggested the fragment 06 in one Toronto notice. The facilities publisher and the previously seen transit operator are outside the transfer sample. The [copying experiment](field-loss.md) checks the risk of losing a closure when directions survive.
+
 ## What did another 16 feeds add?
 
 The [next search](alert-search-plan.md#frozen-results) screened 5,476 alerts from 15 readable feeds. One download failed. The 69 relevant texts included 67 equipment counts and two location directions. Neither version invented an ID. Only one of the two landmarks appeared in a highlight. No text added a new operator with a numbered alternative, and the 69 controls stay outside the table below.

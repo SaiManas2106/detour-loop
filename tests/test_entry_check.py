@@ -19,10 +19,16 @@ class ReleaseTests(TestCase):
                          (512, 550, 171, 38))
         self.assertEqual((counts["panel"], counts["eligible"], counts["operators"]), (205, 12, 6))
         self.assertEqual(gate.guide(counts), gate.GUIDE.read_text(encoding="utf-8"))
+        review = (gate.ROOT / "docs/competition-review.md").read_text(encoding="utf-8")
+        gate.check_review(counts, review)
+        for key in ("clear", "previous_extra", "extra"):
+            with self.assertRaises(ValueError):
+                gate.check_review({**counts, key: 8}, review)
         readme, operators, volunteer = [(gate.ROOT / p).read_text(encoding="utf-8") for p in
                                        ("README.md", "docs/operator-panel.md", "docs/volunteer.md")]
         gate.verify_copy(counts, readme, operators, volunteer)
         for key in ("first", "passages", "panel", "exercises", "busan", "hourly", "hits", "earlier",
+                    "copy_revisions", "retained_links", "full_warnings", "body_warnings",
                     "board_rows", "board_changed", "board_stopped", "shift_flagged", "shift_notes", "shift_routes"):
             with self.assertRaises(ValueError, msg=key):
                 gate.verify_copy({**counts, key: "9999"}, readme, operators, volunteer)
