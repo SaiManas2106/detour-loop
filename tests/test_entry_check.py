@@ -22,6 +22,9 @@ class ReleaseTests(TestCase):
         b = counts["briefing"]
         self.assertEqual((b["pine"], b["word"], b["answerable"], b["flagged"], b["events"]), (47, 43, 52, 8, 14))
         self.assertEqual((counts["marks"]["clocks"], counts["marks"]["rejected"]), (5, 30))
+        c = counts["clock"]
+        self.assertEqual((c["ids"], c["tasks"], c["clock"], c["stale"], c["gap"]),
+                         (12348, 32622, 885, 358, "3 h 11 min 31 s"))
         boston = gate.block(html, "recording")["observations"]["maverick"]
         for field, bad in (("connector", "cached"), ("at", 0), ("version", "stale"), ("held", [])):
             with self.subTest(field=field), self.assertRaises(ValueError):
@@ -31,12 +34,17 @@ class ReleaseTests(TestCase):
         self.assertEqual(gate.guide(counts), gate.GUIDE.read_text(encoding="utf-8"))
         review = (gate.ROOT / "docs/competition-review.md").read_text(encoding="utf-8")
         gate.check_review(counts, review)
+        with self.assertRaises(ValueError):
+            gate.check_review({**counts, "clock": {**c, "quiet60": 9999}}, review)
         for key in ("clear", "previous_extra", "extra"):
             with self.assertRaises(ValueError):
                 gate.check_review({**counts, key: 8}, review)
         readme, operators, volunteer = [(gate.ROOT / p).read_text(encoding="utf-8") for p in
                                        ("README.md", "docs/operator-panel.md", "docs/volunteer.md")]
         gate.verify_copy(counts, readme, operators, volunteer)
+        for key in ("ids", "clock", "stale", "expiry", "edit"):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                gate.verify_copy({**counts, "clock": {**c, key: 9999}}, readme, operators, volunteer)
         for key in ("clocks", "changes", "rejected", "persisted"):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 gate.verify_copy({**counts, "marks": {**counts["marks"], key: 99}}, readme, operators, volunteer)
@@ -84,6 +92,8 @@ Compare 05:02, 05:05, 08:00 and 10:15. Try 858. Inspect Pinecone.
         self.assertIn("connect-src 'none'", page)
         self.assertNotIn("@FIELDS@", page)
         self.assertIn(gate.REPO + "/blob/main/docs/search-recovery.md", page)
+        self.assertIn(gate.REPO + "/blob/main/docs/review-clock.md", page)
+        self.assertIn('href="../docs/review-clock.svg"', page)
         self.assertIn("What if search fails?", page)
         self.assertIn('href="Editor-briefing.html"', page)
         self.assertIn('href="' + gate.SITE + 'briefing/"', page)

@@ -81,6 +81,11 @@ hr{border:none;border-top:1px solid #dae2e4;margin:20px 0}
 <p><a href="@DEMO@#impact">Impact</a> · The first reading list falls from 22 to 12 lines across five fictional drafts. A simple rule tied.</p>
 <p><a href="@DEMO@#heading">Hand over the decision</a> · Would you keep the line about lift 858? Reveal the missing heading.</p>
 <details>
+<summary>Why use more than a calendar reminder?</summary>
+<p>Both estimates expired at 07:02:24. The first edit came at 10:13:55. At 08:00 the wording was unchanged, but the editor needed fresh confirmation. <a href="../docs/review-clock.svg">Open the offline timeline</a>.</p>
+<p>A calendar can match this if it updates or cancels old reminders. In the <a href="https://github.com/SaiManas2106/detour-loop/blob/main/docs/review-clock.md">Boston replay</a>, keeping every deadline would have added 358 obsolete reminders. The local queue kept all 885 time-triggered checks. These are prompts in a simulation. We haven’t measured staff time saved.</p>
+</details>
+<details>
 <summary>Will an old review clear a newer warning?</summary>
 <p>Return to 05:05. The mark is still there, even though 08:00 needed a new check. Reload to clear the practice marks.</p>
 <p>In the <a href="https://github.com/SaiManas2106/detour-loop/blob/main/docs/review-marks.md">local database test</a>, all 20 matching marks survived reopening. The desk rejected 30 attempts to apply older marks to newer versions. The test replays the original search rankings.</p>
@@ -129,7 +134,7 @@ for(const button of document.querySelectorAll('button[data-id]')){
 }
 const cues=[
   [0,'05:05 · Mark reviewed','At Maverick, one outage notice sends riders from lift 965 to 966. The other sends them straight back. I’ve checked these two lines. Both stay on hold.'],
-  [15,'Advance to 08:00 · Select 10:15','Neither notice changed, but both estimates expired. The agent asks me to check again. Now the notices mention a shuttle. I’ll verify it before rewriting either line.'],
+  [15,'Advance to 08:00 · Select 10:15','Both estimates expired at seven oh two. At eight the agent asks me to check again. Over three hours after expiry, the update mentions a shuttle. I’ll verify it.'],
   [30,'Evidence · Add Pinecone ranks','On a Fly Sprite, our agent searches drafts through the Pinecone connector. Watch the courtyard reference appear. The notices themselves triggered both holds.'],
   [43,'Impact · Compare the first read','Across five fictional drafts, editors would see twelve lines first instead of twenty-two. A simple rule tied.'],
   [53,'Hand over · Reveal the heading','Would you keep this line about lift 858? Now reveal the missing heading.'],

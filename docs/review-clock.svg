@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="344" viewBox="0 0 1080 344" role="img" aria-labelledby="title description">
+<title id="title">Maverick station, February 6, 2026</title>
+<desc id="description">After both estimates expired, 3 h 11 min 31 s passed before the first revised notice. At 08:00 the editor still had no confirmation of service.</desc>
+<rect width="1080" height="344" rx="18" fill="#102b40"/>
+<g font-family="Segoe UI,Arial,sans-serif" fill="#ffffff">
+<text x="54" y="46" font-size="17" font-weight="bold" letter-spacing="2" fill="#a5e1d7">MAVERICK   /   BOSTON LOCAL TIME   /   6 FEB 2026</text>
+<text x="54" y="91" font-size="32" font-weight="bold">Both estimates expired. No update for 3 h 11 min 31 s.</text>
+<path d="M 64 183 H 424" stroke="#b7cbd8" stroke-width="7"/>
+<path d="M 424 183 H 1012" stroke="#ffbf88" stroke-width="7"/>
+<path d="M 424 162 V 204 M 1012 162 V 204" stroke="#ffbf88" stroke-width="4"/>
+<circle cx="64" cy="183" r="10" fill="#fff"/>
+<circle cx="601" cy="183" r="11" fill="#102b40" stroke="#fff" stroke-width="5"/>
+<g font-size="22" font-weight="bold">
+<text x="54" y="150">05:05:00</text>
+<text x="424" text-anchor="middle" y="150" fill="#ffbf88">07:02:24</text>
+<text x="601" text-anchor="middle" y="150">08:00:00</text>
+<text x="1022" text-anchor="end" y="150" fill="#ffbf88">10:13:55</text>
+</g>
+<g font-size="21">
+<text x="54" y="238">Two lines held</text>
+<text x="424" y="238" text-anchor="middle">Recheck due</text>
+<text x="601" y="238" text-anchor="middle">Demo check</text>
+<text x="1022" y="238" text-anchor="end">First revised notice</text>
+</g>
+<path d="M54 271 H1022" stroke="#526d80"/>
+<text x="54" y="309" font-size="19" fill="#cae0ed">Historical notice times. The gap says nothing about when the lifts returned to service.</text>
+</g>
+</svg>

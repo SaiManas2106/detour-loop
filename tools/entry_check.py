@@ -12,7 +12,7 @@ from urllib.request import urlopen
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools import aichi_review, board_review, change_audit, change_demo, field_loss, rouen_review, shuttle_review, staged_review
-from tools import editor_briefing, platform_review, review_marks, search_recovery, timed_review
+from tools import clock_audit, editor_briefing, platform_review, review_marks, search_recovery, timed_review
 
 SITE = "https://saimanas2106.github.io/detour-loop/"
 REPO = "https://github.com/SaiManas2106/detour-loop"
@@ -75,6 +75,10 @@ def evidence(html, trace, panel):
     check_timeline(boston, trace)
     recovery = search_recovery.verify(trace, data["observations"])
     reviews = review_marks.verify(trace)
+    clock = clock_audit.verified()
+    incident = clock_audit.maverick()
+    clock.update(expiry=clock_audit.boston(incident["due"]), edit=clock_audit.boston(incident["update"]),
+                 gap=clock_audit.duration(incident["delay"]))
     require(review_marks.report(reviews) == review_marks.REPORT.read_text(encoding="utf-8"),
             "The review mark evidence has changed")
     require(reviews["stats"]["persisted"] == reviews["stats"]["undone"] == len(trace),
@@ -121,7 +125,7 @@ def evidence(html, trace, panel):
     languages = {meta["lang"] for meta in change_audit.nv.panel.catalog().values()}
     require((recovery["all_lines"], recovery["with_ranks"], recovery["clear_kept"]) ==
             (measures["all"]["lines"], first["lines"], first["strict"]["tp"]), "Check conflict snapshots")
-    return dict(**recovery, briefing=editor_briefing.facts(briefing), marks=reviews["stats"],
+    return dict(**recovery, briefing=editor_briefing.facts(briefing), marks=reviews["stats"], clock=clock,
                 pairs=costs["pairs"]["lines"], rest=costs["rest"]["lines"],
                 pair_clicks=costs["pairs"]["expansions"], rest_clicks=costs["rest"]["expansions"],
                 panel_languages=len(languages), observations=len(trace), searches=counts["connected"], reuses=counts["cached"],
@@ -144,6 +148,7 @@ def evidence(html, trace, panel):
 def guide(f):
     b = f["briefing"]
     m = f["marks"]
+    c = f["clock"]
     return f"""# Detour Loop in one minute
 
 {DESCRIPTION}
@@ -167,12 +172,15 @@ Open [Evidence]({SITE}demo/#evidence) and choose **Add Pinecone ranks**. A local
 
 Practice marks are local to the page. Return to 05:05 to check the original mark. Reload to clear it. The [local desk test](review-marks.md) separately checks what the actual database remembers.
 
+**Why check at 08:00?** The [Maverick timeline](review-clock.md) shows a **{c['gap']}** gap from expiry at {c['expiry']} to the first update at {c['edit']}. At 08:00 the old estimate can no longer support the draft. The editor still needs confirmation.
+
 ## What was measured?
 
 | Question | Evidence | Interpretation |
 |---|---|---|
 | Did the connector run? | [Trace](../data/sprite-trace.json) · {f['observations']} observations, {f['searches']} searches, {f['reuses']} reuses, {f['skips']} skips. The private rerun matched {f['hits']} ranks and scores. | The public demo replays these results locally. |
 | Why revisit an unchanged notice? | [Review marks](review-marks.md) · Publication changes accounted for {m['published']} of {m['changes']} transitions. Expiring estimates accounted for the other {m['clocks']}. The desk rejected {m['rejected']} attempts to save older marks against later versions. | Selected historical incidents. The persistence test used an isolated local database with recorded ranks. |
+| Would a reminder work? | [Boston replay](review-clock.md#why-cancel-reminders) · Across {c['ids']:,} alerts the queue kept all {c['clock']} checks triggered by time alone. Keeping every announced deadline would add {c['stale']} obsolete reminders. | A calendar with equivalent cancellation rules could match this. The test measures prompts in a local replay. |
 | What does Pinecone add in two lines? | [Compare the same questions](editor-briefing.md) · All facts were visible for {b['pine']} of {b['answerable']} with Pinecone and {b['word']} with local BM25. Only Pinecone covered {b['only_pine']}, only BM25 covered {b['only_word']}. | Fictional drafts. Neither pair covered {b['neither']}. Another {b['no_answer']} had no answer in the draft. |
 | What if two readings conflict? | [Try lift 901]({SITE}briefing/) · The same alert produced an alternative and a closure for the same ID. The local comparison flagged {b['flagged']} of {b['events']} source events across {b['views']} language views. | Designed after seeing these errors. It misses shared mistakes. The operator’s wording and the model’s readings are separate. |
 | What if search fails? | [Offline recovery test](search-recovery.md) · {f['holds']} holds and {f['rechecks']} rechecks survived. All {f['retries']} retries restored the results. The desk rejected {f['rejects']} stale review attempts. | At the five conflicts the shortlist fell from {f['with_ranks']} to {f['without_ranks']}. Two ambiguous descriptions still needed manual review. |
@@ -196,6 +204,7 @@ These historical cases support editorial review. No live routing, equipment guar
 def verify_copy(f, readme, operator_doc, volunteer):
     b = f["briefing"]
     m = f["marks"]
+    c = f["clock"]
     phrases = [f"{f['full']} → {f['first']} sentences", f"All {f['first']} relevant lines retained, matching a simple rule",
                f"{f['full_warnings']} specific warnings with the heading, {f['body_warnings']} without it",
                f"{f['copy_revisions']} historical Boston revisions", f"All {f['retained_links']} passenger links survived",
@@ -212,6 +221,8 @@ def verify_copy(f, readme, operator_doc, volunteer):
                f"{f['holds']} holds and {f['rechecks']} rechecks", f"{f['retries']} retries",
                "docs/search-recovery.md", "docs/review-marks.md", f"{m['clocks']} of {m['changes']} changes",
                f"{m['rejected']} older marks", f"{m['persisted']} matching marks",
+               "docs/review-clock.md", f"{c['clock']} time-triggered checks", f"{c['stale']} obsolete reminders",
+               f"{c['ids']:,} Boston alerts", f"expired at {c['expiry']}", f"first edit came at {c['edit']}",
                f"{b['pine']} vs {b['word']} of {b['answerable']}", f"{b['views']} language views",
                f"{b['flagged']} of {b['events']} alerts", "docs/editor-briefing.md", SITE + "briefing/",
                "Unseen operators unverified", "Pinecone Sprites connector", "simulated failures",
@@ -225,6 +236,9 @@ def verify_copy(f, readme, operator_doc, volunteer):
 
 
 def check_review(f, review):
+    c = f["clock"]
+    for phrase in (f"{c['clock']} checks", f"{c['stale']} obsolete reminders", f"{c['quiet60']} of those checks"):
+        require(phrase in review, "Reconcile the timing comparison with the judge notes")
     phrase = (f"Under stricter labels both lists found all {f['clear']} clear lines. "
               f"The earlier list included {f['previous_extra']} extra line and the revised list included "
               f"{f['extra']}, an increase of {f['extra'] - f['previous_extra']}. A simple local rule tied the revised list.")
@@ -312,6 +326,8 @@ def main():
     m = facts["marks"]
     print(f"Review marks | {m['persisted']} persisted | {m['rejected']} older saves rejected | "
           f"{m['clocks']} of {m['changes']} transitions from expiry alone")
+    c = facts["clock"]
+    print(f"Local Boston replay | {c['tasks']} tasks | {c['clock']} time checks | {c['stale']} obsolete reminders avoided")
     print(f"Same two slots | Pinecone {b['pine']}/{b['answerable']} | BM25 {b['word']}/{b['answerable']} | "
           f"{b['no_answer']} unsupported | {b['flagged']} of {b['events']} multilingual alerts flagged")
     print(f"Offline faults | {facts['holds']} holds | {facts['rechecks']} rechecks | "

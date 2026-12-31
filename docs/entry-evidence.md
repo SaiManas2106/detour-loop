@@ -21,12 +21,15 @@ Open [Evidence](https://saimanas2106.github.io/detour-loop/demo/#evidence) and c
 
 Practice marks are local to the page. Return to 05:05 to check the original mark. Reload to clear it. The [local desk test](review-marks.md) separately checks what the actual database remembers.
 
+**Why check at 08:00?** The [Maverick timeline](review-clock.md) shows a **3 h 11 min 31 s** gap from expiry at 07:02:24 to the first update at 10:13:55. At 08:00 the old estimate can no longer support the draft. The editor still needs confirmation.
+
 ## What was measured?
 
 | Question | Evidence | Interpretation |
 |---|---|---|
 | Did the connector run? | [Trace](../data/sprite-trace.json) · 20 observations, 11 searches, 3 reuses, 6 skips. The private rerun matched 62 ranks and scores. | The public demo replays these results locally. |
 | Why revisit an unchanged notice? | [Review marks](review-marks.md) · Publication changes accounted for 10 of 15 transitions. Expiring estimates accounted for the other 5. The desk rejected 30 attempts to save older marks against later versions. | Selected historical incidents. The persistence test used an isolated local database with recorded ranks. |
+| Would a reminder work? | [Boston replay](review-clock.md#why-cancel-reminders) · Across 12,348 alerts the queue kept all 885 checks triggered by time alone. Keeping every announced deadline would add 358 obsolete reminders. | A calendar with equivalent cancellation rules could match this. The test measures prompts in a local replay. |
 | What does Pinecone add in two lines? | [Compare the same questions](editor-briefing.md) · All facts were visible for 47 of 52 with Pinecone and 43 with local BM25. Only Pinecone covered 5, only BM25 covered 1. | Fictional drafts. Neither pair covered 4. Another 33 had no answer in the draft. |
 | What if two readings conflict? | [Try lift 901](https://saimanas2106.github.io/detour-loop/briefing/) · The same alert produced an alternative and a closure for the same ID. The local comparison flagged 8 of 14 source events across 77 language views. | Designed after seeing these errors. It misses shared mistakes. The operator’s wording and the model’s readings are separate. |
 | What if search fails? | [Offline recovery test](search-recovery.md) · 12 holds and 22 rechecks survived. All 22 retries restored the results. The desk rejected 22 stale review attempts. | At the five conflicts the shortlist fell from 12 to 10. Two ambiguous descriptions still needed manual review. |
