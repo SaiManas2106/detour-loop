@@ -6,6 +6,8 @@ At Boston’s Maverick station, one outage notice sent passengers from elevator 
 
 [**Try the demo →**](https://saimanas2106.github.io/detour-loop/demo/) · [**Verify the numbers →**](https://saimanas2106.github.io/detour-loop/verify/) · [One-minute guide](docs/entry-evidence.md) · [Sprite run](docs/verification.md)
 
+**Where it fits.** Before the next station update goes out, an editor needs to decide which sentence to pause, which other options deserve a check and when to revisit an earlier decision. The agent works alongside the editor’s existing publishing tools. [Compare it with an alert system, search and a calendar](docs/competition-review.md#questions-a-buyer-should-ask).
+
 ## Try the decision in one minute
 
 Use the historical [Boston replay](https://saimanas2106.github.io/detour-loop/demo/). No sign-in. Your practice marks disappear on reload.
@@ -21,6 +23,8 @@ Both estimates expired at 07:02:24. The first edit came at 10:13:55. [Inspect th
 [![Maverick’s two conflicting directions and the editor’s decision](docs/guided-review.png)](https://saimanas2106.github.io/detour-loop/demo/)
 
 ## What the agent changes
+
+**What if there’s no loop and no deadline?** At Back Bay, a new alert made a four-day-old instruction worth checking. [Decide whether to reuse elevator 853](docs/editor-value.md). In a local replay of 571 alerts without end times, 34 links involved 26 earlier notices. A lift-number index found exactly the same pairs. The example shows why the draft still needs review after a notice is withdrawn.
 
 | An editor’s question | Measured result | Explore |
 |---|---|---|
@@ -58,12 +62,13 @@ Boston · [124/124 links](docs/lamp-wording.md) and [51/51 in updates](docs/upda
 
 A private **Fly Sprite** checks alerts available at each point in time and keeps review decisions in SQLite. The **Pinecone Sprites connector** ranks draft references by words and meaning. The notices determine whether a conflict exists.
 
-In [20 observations](data/sprite-trace.json) the agent searched 11 times, reused three rankings and skipped six searches. A [private rerun](docs/verification.md) reproduced all 62 candidate ranks and scores. The demo replays these results locally. [Compare both methods](docs/second-look.md) across 85 fictional questions.
+In [20 observations](data/sprite-trace.json) the agent searched 11 times, reused three rankings and skipped six searches. A [private rerun on December 30](docs/verification.md#what-ran-on-the-sprite) reproduced all 62 candidate ranks and scores. The demo replays these results locally. [Compare both methods](docs/second-look.md) across 85 fictional questions.
 
 ## Reproduce the work
 
 - With Node 18+, run `node tools/recount.cjs` to check 66 source files and recompute six results offline. Add `--build` for `artifacts/Verify-detour.html`. [Inspect the calculations](web/recount.js). No packages or credentials required.
 - With Python 3.11+, run `python -B tools/entry_check.py` from the repository root to verify the judge guide offline. A clean checkout needs no credentials.
+- Run `python -B tools/editor_value.py --try-line` and enter `Use elevator 853.` to test the [Back Bay example](docs/editor-value.md). Use `--list` to see every linked pair.
 - Build the tour with `python -B tools/showcase.py`. Open `artifacts/Detour-Loop-showcase.html` offline.
 - Compare [two lift reports](docs/board-review.md) using `python -B tools/board_review.py`. Open `artifacts/Lift-report-review.html`, expand the row comparison and choose **By lift ID**. Try your own reports in the same tab.
 - [Check a draft line by line](docs/staged-review.md) with `python -B tools/staged_review.py`. Open `artifacts/Evidence-desk.html`. Try the two lifts at Forge, then the missing fare. Private text stays in the tab unless you download a note.

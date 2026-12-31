@@ -67,6 +67,7 @@ hr{border:none;border-top:1px solid #dae2e4;margin:20px 0}
 <p><b>Deadline</b> · January 1 at 11:59 pm Pacific, January 2 at 08:59 in Sweden. <a href="@RULES@">Fly rules</a></p>
 <hr>
 <h2>One-minute rehearsal</h2>
+<p><b>The editor’s question</b> · Which sentence in yesterday’s bulletin needs a fresh check before I publish today?</p>
 <div class="practice">
 <span id="clock" role="timer" aria-label="Time remaining">1:00</span>
 <a href="@DEMO@#boston" target="_blank" rel="noopener">Open demo in a new tab</a>
@@ -91,6 +92,16 @@ hr{border:none;border-top:1px solid #dae2e4;margin:20px 0}
 <p>At 10:15, select <a href="@DEMO@#timing" target="_blank" rel="noopener">Compare 12,348 Boston alerts</a>. Let the judge choose a year. Show how an alert can change before its old deadline. <a href="Detour-Loop-showcase.html#timing">Rehearse offline</a>.</p>
 <p>Both estimates expired at 07:02:24. The first edit came at 10:13:55. At 08:00 the wording was unchanged, but the editor needed fresh confirmation. <a href="../docs/review-clock.svg">Open the offline timeline</a>.</p>
 <p>A calendar can match this if it updates or cancels old reminders. In the <a href="https://github.com/SaiManas2106/detour-loop/blob/main/docs/review-clock.md">Boston replay</a>, keeping every deadline would have added 358 obsolete reminders. The local queue kept all 885 time-triggered checks. These are prompts in a simulation. We haven’t measured staff time saved.</p>
+</details>
+<details>
+<summary>What if neither notice has an end time?</summary>
+<p>At Back Bay the old notice about 854 directed passengers to 853. Four days later a separate notice reported 853 unavailable. No loop, no deadline. Ask the editor which line to pause. A withdrawal still cannot confirm service.</p>
+<p>Across 571 recent Boston alerts with no end times, 34 links involved 26 earlier notices. A lift-number index found exactly the same pairs. The useful question is what happens to the earlier draft. <a href="https://github.com/SaiManas2106/detour-loop/blob/main/docs/editor-value.md">Check the pair and the workload</a>.</p>
+</details>
+<details>
+<summary>Why would a team with an alert system use this?</summary>
+<p>Think of the editor about to reuse yesterday’s accessibility directions. Check the original before copying, bring the affected clause forward and keep a record of what changed. A team that already does this well may see little benefit.</p>
+<p>In a pilot, compare against updated reminders and search. Count incorrect clearances, unnecessary holds and time to a correct decision. We have historical review counts. Staff savings remain unmeasured. <a href="https://github.com/SaiManas2106/detour-loop/blob/main/docs/competition-review.md">See the comparison and entry checklist</a>.</p>
 </details>
 <details>
 <summary>Will an old review clear a newer warning?</summary>
@@ -142,9 +153,9 @@ for(const button of document.querySelectorAll('button[data-id]')){
   });
 }
 const cues=[
-  [0,'05:05 · Review both lines · Mark reviewed','Elevator 965 sends riders to 966. The other notice sends them back. I’m holding both lines, even the one that says only Lewis Courtyard.'],
+  [0,'05:02 → 05:05 · Review both lines · Mark reviewed','I’m editing a station bulletin. The notice for elevator 965 sends riders to 966. The other notice sends them back. I’ll pause both directions.'],
   [15,'Advance to 08:00 · Select 10:15','At eight the wording hasn’t changed, but both estimates have expired. The agent reopens my review. Over three hours after expiry, the update mentions a shuttle.'],
-  [30,'Evidence · Add Pinecone ranks','Our Fly Sprite searched the draft through the Pinecone connector. Here the third result raises another question. The two holds stay in place.'],
+  [30,'Evidence · Add Pinecone ranks','Back at 05:05, the Sprite used the Pinecone connector to search the draft. The third result raises a question about a courtyard lift. Both holds remain.'],
   [43,'Impact · Compare the first read','Across five fictional drafts, editors would see twelve lines first instead of twenty-two. A simple rule tied.'],
   [53,'Hand over · Reveal the heading','Would you keep this line about lift 858? Now reveal the missing heading.'],
   [60,'Minute complete','Let the judge decide. Keep the two search examples ready for questions.']

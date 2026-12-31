@@ -2,7 +2,9 @@
 
 Detour Loop helps transit bulletin editors catch detours that send riders from one broken elevator to another. This personal agent runs on a Fly Sprite and uses the Pinecone Sprites connector to find draft lines to recheck when an alert changes.
 
-[Open the guided review](https://saimanas2106.github.io/detour-loop/demo/) · [Verify the numbers](https://saimanas2106.github.io/detour-loop/verify/) · [Code](https://github.com/SaiManas2106/detour-loop) · [Private run evidence](verification.md)
+[Open the guided review](https://saimanas2106.github.io/detour-loop/demo/) · [Verify the numbers](https://saimanas2106.github.io/detour-loop/verify/) · [Code](https://github.com/SaiManas2106/detour-loop) · [Private run evidence](verification.md#what-ran-on-the-sprite)
+
+**You’re editing the next station bulletin.** Which line should you pause, and when should you check it again? [Try the one-minute walkthrough](competition-review.md#see-the-decision-change-in-one-minute). The public tour replays a private Sprite run. The editor decides what goes out.
 
 **Check the evidence yourself.** Run `node tools/recount.cjs` in a clean download. This separate calculation checks 66 public files without importing the app. Add `--build` for the offline viewer. [How to check the records](verification.md#recount-the-results-without-running-the-app).
 
@@ -39,6 +41,7 @@ At 10:15, select **Compare 12,348 Boston alerts**. [Change the year](https://sai
 | Question | Evidence | Interpretation |
 |---|---|---|
 | Did the connector run? | [Trace](../data/sprite-trace.json) · 20 observations, 11 searches, 3 reuses, 6 skips. The private rerun matched 62 ranks and scores. | The public demo replays these results locally. |
+| No deadline and no loop? | [Check Back Bay](editor-value.md). In a local replay of 571 alerts without end times, 34 links involved 26 earlier notices. Of these links, 13 went one way. | A lift-number index found exactly the same pairs. A withdrawn alert cannot confirm a working lift. |
 | Why revisit an unchanged notice? | [Review marks](review-marks.md) · Publication changes accounted for 10 of 15 transitions. Expiring estimates accounted for the other 5. The desk rejected 30 attempts to save older marks against later versions. | Selected historical incidents. The persistence test used an isolated local database with recorded ranks. |
 | Would a reminder work? | [Boston replay](review-clock.md#why-cancel-reminders) · Across 12,348 alerts the queue kept all 885 checks triggered by time alone. Keeping every announced deadline would add 358 obsolete reminders. | A calendar with equivalent cancellation rules could match this. The test measures prompts in a local replay. |
 | What does Pinecone add in two lines? | [Compare the same questions](editor-briefing.md) · All facts were visible for 47 of 52 with Pinecone and 43 with local BM25. Only Pinecone covered 5, only BM25 covered 1. | Fictional drafts. Neither pair covered 4. Another 33 had no answer in the draft. |

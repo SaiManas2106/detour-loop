@@ -8,6 +8,21 @@ import revision_check
 
 
 class ReleaseTests(TestCase):
+    def test_sprite_comparison_detects_content_change(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        gate.check_sprite_files()
+        with TemporaryDirectory() as work:
+            root = Path(work)
+            for name in gate.SPRITE_FILES:
+                target = root / name
+                target.parent.mkdir(exist_ok=True)
+                target.write_bytes((gate.ROOT / name).read_bytes().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n"))
+            gate.check_sprite_files(root)
+            (root / "data/bulletins.json").write_bytes(b"[]")
+            with self.assertRaisesRegex(ValueError, "Sprite comparison"):
+                gate.check_sprite_files(root)
+
     def test_published_claims_match_actual_evidence(self):
         # Build in memory, so clean checkouts do not need artifacts or network access.
         from tools import showcase
@@ -34,6 +49,9 @@ class ReleaseTests(TestCase):
         self.assertEqual(gate.guide(counts), gate.GUIDE.read_text(encoding="utf-8"))
         review = (gate.ROOT / "docs/competition-review.md").read_text(encoding="utf-8")
         gate.check_review(counts, review)
+        for phrase in ("34 links", "19,544", "@flydotio", "08:59 in Sweden", gate.FORM):
+            with self.subTest(phrase=phrase), self.assertRaises(ValueError):
+                gate.check_review(counts, review.replace(phrase, "stale"))
         with self.assertRaises(ValueError):
             gate.check_review({**counts, "clock": {**c, "quiet60": 9999}}, review)
         for key in ("clear", "previous_extra", "extra"):
@@ -42,7 +60,8 @@ class ReleaseTests(TestCase):
         readme, operators, volunteer = [(gate.ROOT / p).read_text(encoding="utf-8") for p in
                                        ("README.md", "docs/operator-panel.md", "docs/volunteer.md")]
         gate.verify_copy(counts, readme, operators, volunteer)
-        for value in ("demo/#shortlist", "numbers find 6", "keywords find 8", "place names find all 9"):
+        for value in ("demo/#shortlist", "numbers find 6", "keywords find 8", "place names find all 9",
+                      "34 links", "26 earlier notices", "docs/editor-value.md", "exactly the same pairs"):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 gate.verify_copy(counts, readme.replace(value, "stale"), operators, volunteer)
         for key in ("boston", "reminders", "drafts", "search", "languages", "speed"):

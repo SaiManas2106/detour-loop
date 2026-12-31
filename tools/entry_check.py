@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools import aichi_review, board_review, change_audit, change_demo, field_loss, rouen_review, shuttle_review, staged_review
 from tools import clock_audit, editor_briefing, platform_review, review_marks, search_recovery, timed_review
-from tools import shortlist
+from tools import editor_value, shortlist
 
 SITE = "https://saimanas2106.github.io/detour-loop/"
 REPO = "https://github.com/SaiManas2106/detour-loop"
@@ -32,11 +32,24 @@ DEPLOYED = {
     "review/": "2272ba1954a1035f5d67b33b3c58ff5c8b43f3716efc7aa5efd6b47eb2e768de",
 }
 GUIDE = ROOT / "docs" / "entry-evidence.md"
+SPRITE_REVISION = "29a96432545b4c38a91fccf317911e17039ce06d"
+SPRITE_FILES = ("engine.py", "language.py", "pinecone_gateway.py", "data/sprite-trace.json",
+                "data/advisories.json", "data/bulletins.json")
+SPRITE_DIGEST = "03622c2ec10c72ba8bd50a0ff730c1b96d33229c9885b5620963f3454b32a8f3"
 
 
 def require(ok, message):
     if not ok:
         raise ValueError(message)
+
+
+def check_sprite_files(root=ROOT):
+    """Compare six specific files with the run revision. Never imply a new remote test."""
+    digest = hashlib.sha256()
+    for path in SPRITE_FILES:
+        contents = (root / path).read_bytes().replace(b"\r\n", b"\n")
+        digest.update(path.encode() + b"\0" + contents + b"\0")
+    require(digest.hexdigest() == SPRITE_DIGEST, "Reassess the Sprite comparison with " + SPRITE_REVISION)
 
 
 def block(html, key):
@@ -134,7 +147,11 @@ def evidence(html, trace, panel):
     languages = {meta["lang"] for meta in change_audit.nv.panel.catalog().values()}
     require((recovery["all_lines"], recovery["with_ranks"], recovery["clear_kept"]) ==
             (measures["all"]["lines"], first["lines"], first["strict"]["tp"]), "Check conflict snapshots")
+    value = editor_value.verify_report(editor_value.build(), editor_value.REPORT.read_text(encoding="utf-8"))
+    require((value["total"]["clock"], value["total"]["alerts"]) == (clock["clock"], clock["ids"]),
+            "The two business comparisons use different histories")
     return dict(**recovery, briefing=editor_briefing.facts(briefing), marks=reviews["stats"], clock=clock,
+                value=value,
                 shortlist=comparison["totals"],
                 pairs=costs["pairs"]["lines"], rest=costs["rest"]["lines"],
                 pair_clicks=costs["pairs"]["expansions"], rest_clicks=costs["rest"]["expansions"],
@@ -157,6 +174,7 @@ def evidence(html, trace, panel):
 
 def guide(f):
     b = f["briefing"]
+    v = f["value"]
     lists = f["shortlist"]
     m = f["marks"]
     c = f["clock"]
@@ -164,7 +182,9 @@ def guide(f):
 
 {DESCRIPTION}
 
-[Open the guided review]({SITE}demo/) · [Verify the numbers]({SITE}verify/) · [Code]({REPO}) · [Private run evidence](verification.md)
+[Open the guided review]({SITE}demo/) · [Verify the numbers]({SITE}verify/) · [Code]({REPO}) · [Private run evidence](verification.md#what-ran-on-the-sprite)
+
+**You’re editing the next station bulletin.** Which line should you pause, and when should you check it again? [Try the one-minute walkthrough](competition-review.md#see-the-decision-change-in-one-minute). The public tour replays a private Sprite run. The editor decides what goes out.
 
 **Check the evidence yourself.** Run `node tools/recount.cjs` in a clean download. This separate calculation checks 66 public files without importing the app. Add `--build` for the offline viewer. [How to check the records](verification.md#recount-the-results-without-running-the-app).
 
@@ -201,6 +221,7 @@ At 10:15, select **Compare {c['ids']:,} Boston alerts**. [Change the year]({SITE
 | Question | Evidence | Interpretation |
 |---|---|---|
 | Did the connector run? | [Trace](../data/sprite-trace.json) · {f['observations']} observations, {f['searches']} searches, {f['reuses']} reuses, {f['skips']} skips. The private rerun matched {f['hits']} ranks and scores. | The public demo replays these results locally. |
+| No deadline and no loop? | [Check Back Bay](editor-value.md). In a local replay of {v['recent']['alerts']} alerts without end times, {v['pairs']} links involved {v['older']} earlier notices. Of these links, {v['single']} went one way. | A lift-number index found exactly the same pairs. A withdrawn alert cannot confirm a working lift. |
 | Why revisit an unchanged notice? | [Review marks](review-marks.md) · Publication changes accounted for {m['published']} of {m['changes']} transitions. Expiring estimates accounted for the other {m['clocks']}. The desk rejected {m['rejected']} attempts to save older marks against later versions. | Selected historical incidents. The persistence test used an isolated local database with recorded ranks. |
 | Would a reminder work? | [Boston replay](review-clock.md#why-cancel-reminders) · Across {c['ids']:,} alerts the queue kept all {c['clock']} checks triggered by time alone. Keeping every announced deadline would add {c['stale']} obsolete reminders. | A calendar with equivalent cancellation rules could match this. The test measures prompts in a local replay. |
 | What does Pinecone add in two lines? | [Compare the same questions](editor-briefing.md) · All facts were visible for {b['pine']} of {b['answerable']} with Pinecone and {b['word']} with local BM25. Only Pinecone covered {b['only_pine']}, only BM25 covered {b['only_word']}. | Fictional drafts. Neither pair covered {b['neither']}. Another {b['no_answer']} had no answer in the draft. |
@@ -224,6 +245,7 @@ These historical cases support editorial review. No live routing, equipment guar
 
 
 def verify_copy(f, readme, operator_doc, volunteer):
+    v = f["value"]
     b = f["briefing"]
     m = f["marks"]
     c = f["clock"]
@@ -243,6 +265,8 @@ def verify_copy(f, readme, operator_doc, volunteer):
                f"{f['holds']} holds and {f['rechecks']} rechecks", f"{f['retries']} retries",
                "docs/search-recovery.md", "docs/review-marks.md", f"{m['clocks']} of {m['changes']} changes",
                f"{m['rejected']} older marks", f"{m['persisted']} matching marks",
+               "docs/editor-value.md", "docs/competition-review.md", "A lift-number index found exactly the same pairs.",
+               f"{v['recent']['alerts']} alerts without end times, {v['pairs']} links involved {v['older']} earlier notices",
                "docs/review-clock.md", SITE + "demo/#timing", f"{c['clock']} time-triggered checks", f"{c['stale']} obsolete reminders",
                f"{c['ids']:,} Boston alerts", f"expired at {c['expiry']}", f"first edit came at {c['edit']}",
                f"{b['pine']} vs {b['word']} of {b['answerable']}", f"{b['views']} language views",
@@ -265,6 +289,14 @@ def verify_copy(f, readme, operator_doc, volunteer):
 
 def check_review(f, review):
     c = f["clock"]
+    v = f["value"]
+    for phrase in (f"{v['recent']['alerts']} recent alerts with no end times, {v['pairs']} links involved {v['older']} earlier notices",
+                   f"{v['days']} of {v['span']} UTC days",
+                   f"{v['total']['reads']:,} requests for a full read across {v['total']['versions']:,} versions",
+                   f"unchanged withdrawals would yield {v['total']['baseline']:,}",
+                   "A lift-number index found exactly the same pairs.", FORM, RULES, "@flydotio",
+                   "January 1, 2027 at 11:59 pm Pacific", "January 2 at 08:59 in Sweden"):
+        require(phrase in review, "Check the comparison or entry information for " + phrase)
     for phrase in (f"{c['clock']} checks", f"{c['stale']} obsolete reminders", f"{c['quiet60']} of those checks"):
         require(phrase in review, "Reconcile the timing comparison with the judge notes")
     phrase = (f"Under stricter labels both lists found all {f['clear']} clear lines. "
@@ -344,12 +376,16 @@ def main():
         require(hashlib.sha256(change_demo.page(change_demo.build())).hexdigest() == DEPLOYED["changes/"],
                 "Revision exercise differs from verified release")
     require(change_audit.nv.reader_digest() == change_audit.nv.READER, "Reader changed")
+    check_sprite_files()
+    print("Six files match the private run revision", SPRITE_REVISION[:7], "| no live connector call")
     require(hashlib.sha256(timed_review.page(timed_review.locked()).encode()).hexdigest() == DEPLOYED["review/"],
             "Study introduction differs from the verified release")
     facts = evidence(demo.decode(), json.loads((ROOT / "data/sprite-trace.json").read_bytes()), change_audit.nv.entries())
     check_review(facts, (ROOT / "docs" / "competition-review.md").read_text(encoding="utf-8"))
     require(GUIDE.read_text(encoding="utf-8") == guide(facts), "Regenerate and inspect the evidence sheet")
     print(f"Recorded Sprite | {facts['observations']} observations | {facts['searches']} searches | {facts['hits']} ranks")
+    v = facts["value"]
+    print(f"Back Bay | {v['pairs']} possible links to {v['older']} earlier notices | literal index tied")
     b = facts["briefing"]
     m = facts["marks"]
     print(f"Review marks | {m['persisted']} persisted | {m['rejected']} older saves rejected | "

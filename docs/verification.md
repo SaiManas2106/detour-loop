@@ -1,5 +1,17 @@
 # What the project demonstrates
 
+## What ran on the Sprite
+
+The [December 30 revision](https://github.com/SaiManas2106/detour-loop/commit/29a96432545b4c38a91fccf317911e17039ce06d) ran the watchlist on a private Sprite with Pinecone via Sprites. See the [20 observations](../data/sprite-trace.json). Eleven fresh searches, three reused rankings and six skips account for every observation. The repeat run reproduced 62 candidate ranks and scores. The public tour is a replay. The desk, presentation and local experiments have evolved since that run.
+
+Run `python -B tools/entry_check.py` to check six files against the tested revision. With full Git history, the equivalent comparison below should produce no output.
+
+```sh
+git diff 29a96432545b4c38a91fccf317911e17039ce06d HEAD -- engine.py language.py pinecone_gateway.py data/sprite-trace.json data/advisories.json data/bulletins.json
+```
+
+This verifies continuity of those files only. It cannot authenticate the original private execution or establish that a later release ran on the Sprite. The [Back Bay comparison](editor-value.md) runs locally and is separate from the six browser calculations below.
+
 ## Recount the results without running the app
 
 [Open the read-only verifier](https://saimanas2106.github.io/detour-loop/verify/) or use the commands below. The same six results are available offline.
