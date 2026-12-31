@@ -1,0 +1,7 @@
+# Is the highlighted ID the whole code?
+
+The first [supplementary readings](../data/relations/copy-readings.json) expose a false passenger ID. The Cedarvale heading prints `06-ELV-B` and the model returns `06`. This follow-up is prompted by a known failure. Check the original evidence span for that prediction alongside the full history. Do not repair a label, suppress a prediction, or apply a threshold.
+
+Use the frozen current reader, original inputs and existing passenger labels for the [211-passage comparison](numbered-validation.md), [110 later Boston revisions](update-plan.md), [69 quantity and location controls](alert-search-plan.md) and [eight supplementary passages](copy-labels.md). Preserve these groups separately. Check every model passenger ID and require the complete list to agree with the first reading. No draft probes or altered copies enter this audit.
+
+For each proposed identifier, check the exact evidence span chosen by the reader. A span touching an ASCII letter or digit directly, or through a single hyphen on either side, needs the full surrounding identifier checked. Include ordinary hyphens, nonbreaking hyphens and en dashes. Treat a missing or invalid span separately and never search for an easier occurrence. A dash may also mark a range or connect two valid references. Count flags on correct links alongside flags on false links. Do not claim that flagging a fragment recovers the full ID or establishes the intended role. Keep this diagnostic out of the model, editor and transfer score.

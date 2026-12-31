@@ -1,0 +1,227 @@
+{
+  "sep-6": {
+    "digest": "b0a1412e249640e8bcbd14e980f5cd2aa4c25456694a7d4a022f4ba528c73968",
+    "readings": {
+      "before": {
+        "passenger": [],
+        "affected": [
+          "87"
+        ],
+        "highlights": [],
+        "places": []
+      },
+      "current": {
+        "passenger": [],
+        "affected": [
+          "87"
+        ],
+        "highlights": [],
+        "places": []
+      }
+    },
+    "drafts": {
+      "87": {
+        "draft": [
+          "87"
+        ],
+        "blocked": [
+          "87"
+        ],
+        "hold": true,
+        "status": "hold"
+      }
+    }
+  },
+  "sep-17": {
+    "digest": "9290f511897e5a4c7dbc058bb2bbf8264bdb233039fe6a5dc20b0bc82138744f",
+    "readings": {
+      "before": {
+        "passenger": [
+          "86"
+        ],
+        "affected": [],
+        "highlights": [],
+        "places": []
+      },
+      "current": {
+        "passenger": [
+          "86"
+        ],
+        "affected": [],
+        "highlights": [],
+        "places": []
+      }
+    },
+    "drafts": {
+      "86": {
+        "draft": [
+          "86"
+        ],
+        "blocked": [],
+        "hold": true,
+        "status": "manual"
+      },
+      "87": {
+        "draft": [
+          "87"
+        ],
+        "blocked": [],
+        "hold": true,
+        "status": "changed"
+      }
+    }
+  },
+  "oct-25": {
+    "digest": "b26723e77d383611e079a8955a51fe35b7f4e0eaa079646925069307ca580adb",
+    "readings": {
+      "before": {
+        "passenger": [],
+        "affected": [],
+        "highlights": [],
+        "places": []
+      },
+      "current": {
+        "passenger": [],
+        "affected": [],
+        "highlights": [],
+        "places": []
+      }
+    },
+    "drafts": {}
+  },
+  "norr": {
+    "digest": "d69c6287475ab4032a5b9d1fa94aad0fd0e01f306692cb9ea718a52e74d22363",
+    "readings": {
+      "before": {
+        "passenger": [],
+        "affected": [],
+        "highlights": [],
+        "places": []
+      },
+      "current": {
+        "passenger": [],
+        "affected": [
+          "H6B"
+        ],
+        "highlights": [],
+        "places": []
+      }
+    },
+    "drafts": {
+      "H6A": {
+        "draft": [],
+        "blocked": [],
+        "hold": true,
+        "status": "manual"
+      },
+      "H6B": {
+        "draft": [],
+        "blocked": [],
+        "hold": true,
+        "status": "manual"
+      }
+    }
+  },
+  "goods": {
+    "digest": "0fb63ac25c22683728c0386d5803e8300e9662372d2ce86d96ee5b53783e60cb",
+    "readings": {
+      "before": {
+        "passenger": [],
+        "affected": [],
+        "highlights": [],
+        "places": []
+      },
+      "current": {
+        "passenger": [],
+        "affected": [],
+        "highlights": [],
+        "places": []
+      }
+    },
+    "drafts": {}
+  },
+  "museum": {
+    "digest": "239ddac25ab41a3dd8a32c93105a8f39d7d5b05c0b927d5a83071accd368db3b",
+    "readings": {
+      "before": {
+        "passenger": [],
+        "affected": [],
+        "highlights": [],
+        "places": []
+      },
+      "current": {
+        "passenger": [],
+        "affected": [],
+        "highlights": [],
+        "places": []
+      }
+    },
+    "drafts": {
+      "2Y1L": {
+        "draft": [],
+        "blocked": [],
+        "hold": true,
+        "status": "manual"
+      }
+    }
+  },
+  "forest": {
+    "digest": "286f2029cd4b46f862e6964656a99b498f32644e2bff3c1c1edf28c873f2b927",
+    "readings": {
+      "before": {
+        "passenger": [],
+        "affected": [],
+        "highlights": [],
+        "places": []
+      },
+      "current": {
+        "passenger": [],
+        "affected": [],
+        "highlights": [],
+        "places": []
+      }
+    },
+    "drafts": {
+      "ELV02-B": {
+        "draft": [
+          "ELV02"
+        ],
+        "blocked": [],
+        "hold": true,
+        "status": "manual"
+      }
+    }
+  },
+  "cedarvale": {
+    "digest": "6ce2acb14e8896d9b399f035ed20be0b051a27bf645380ec656400edeb2a8632",
+    "readings": {
+      "before": {
+        "passenger": [
+          "06"
+        ],
+        "affected": [],
+        "highlights": [],
+        "places": []
+      },
+      "current": {
+        "passenger": [
+          "06"
+        ],
+        "affected": [],
+        "highlights": [],
+        "places": []
+      }
+    },
+    "drafts": {
+      "06-ELV-B": {
+        "draft": [
+          "06",
+          "B"
+        ],
+        "blocked": [],
+        "hold": true,
+        "status": "changed"
+      }
+    }
+  }
+}
