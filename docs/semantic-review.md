@@ -1,5 +1,7 @@
 # Can an editor find a better source before citing the wrong one?
 
+[Check whether a passage applies to this particular trip](trip-conditions.md). The optional follow-up checks time, direction, service and access while keeping the original results below reproducible.
+
 **A rider asks for the step-free way out to Juniper Street during the day.** Word search shows a van that runs in the evening and a lift reserved for staff. Two local models point to another sentence. It gives the public exit through the bakery courtyard and names elevator **67B**. Going into the station takes a different lift. The editor can inspect the extra line without losing the two originals.
 
 Try this fictional decision from the repository root with Python 3.11 or later. These commands use saved scores and require no account or model download.

@@ -18,6 +18,8 @@ For a second case, [find the last boat, then withdraw its departure time](https:
 
 **What if the editor picks the wrong line?** Run `python -B tools/review_question.py --case L01` to see two local models find a public exit when the first two results describe an evening van and a staff-only lift. On 60 new questions from four operators, the optional check surfaced three more published answers while keeping all 41 earlier hits. [Compare the reading cost, abstentions and mistakes](docs/semantic-review.md).
 
+[Try the same trip at 13:45 and 14:15](docs/trip-conditions.md). The optional condition check points to a different lift after the cutoff and keeps both instructions visible. The test report separates fictional trips from 120 public questions, including the first failed trial.
+
 ## Try the decision in one minute
 
 [Open the historical Boston case](https://saimanas2106.github.io/detour-loop/demo/#minute). No sign-in. The draft is fictional. Your choices disappear on reload.
