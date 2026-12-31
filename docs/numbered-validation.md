@@ -2,6 +2,10 @@
 
 **Still unproven.** Of 213 passages, 14 qualified across eight unfamiliar transit operators. None named a replacement lift and neither reader proposed one. Precision has zero predictions to divide by and recall has zero reference links. Omitting each operator in turn, or retaining only the first passage per operator and template (11 passages), gives the same conclusion.
 
+## Does a different archive link make a passage new?
+
+Two [Perth route examples](interchange.md) matched the original development passages exactly. All ten links stay out of the target. On the full 24-passage retest, both standalone versions differed from the browser reference rules on those two examples. The browser and standalone results must be reported separately.
+
 ## Can a clean ID result conceal an instruction?
 
 Yes. The [Naoetsu event notice](https://www.echigo-tokimeki.co.jp/information/detail?id=2685) closes a study room. Riders using the lifts during the restriction need to contact staff for guidance. Both releases correctly avoided treating the platform pairs 1–2 and 3–4 as lift numbers. **Neither marked either staff phrase.** On a separate retest the local copy tool gave only its general reminder to consult the source. An editor needs to retain the access condition even when there is no replacement ID.
@@ -100,7 +104,7 @@ The remaining two controls also produced no passenger IDs. In [Kyiv](scope-plan.
 | [Salvador](cabin-trial.md) | 2 | 0 / 2 | 0 | One municipal event with two missed cabins |
 | [Boston](lamp-wording.md) | 151 | 124 / 124 | 0 | Familiar network |
 
-The table shows selected groups. The [original breakdown](reader-coverage.md) covers **205 passages in 14 languages**, including guides, indexes and development retests. Two Charlotte and four Rouen alerts bring the extended comparison to 211. The blind panel stays fixed at 205. No previously correct passenger link was lost anywhere in this replay. Recall on unseen operators remains unknown. Labels were prepared with AI assistance. [Independent reading](operator-panel.md) and [volunteer timing](timed-review.md) have different purposes and neither supplies a transfer score.
+The table shows selected groups. The [original breakdown](reader-coverage.md) covers **205 passages in 14 languages**, including guides, indexes and development retests. Two Charlotte and four Rouen alerts, one Aichi schedule and one Naoetsu restriction bring the extended comparison to 213. The blind panel stays fixed at 205. No previously correct passenger link was lost anywhere in this replay. Recall on unseen operators remains unknown. Labels were prepared with AI assistance. [Independent reading](operator-panel.md) and [volunteer timing](timed-review.md) have different purposes and neither supplies a transfer score.
 
 ## Reproduce the decision
 

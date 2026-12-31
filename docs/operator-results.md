@@ -1,5 +1,7 @@
 # How the reader travels across networks
 
+These are results for the browser reference rules and their Python counterpart. The [separate standalone reader](interchange.md) differs on both Perth paragraphs. All 24 passages are now development evidence.
+
 [Predeclared comparisons](next-transfer.md) · [First operator results](../data/operators-first.json) · [Corrected replay](../data/operators-retest.json) · [Try the example](station-check.png)
 
 The historical material asks three different questions. Do the notices give an actual passenger instruction? Does a station directory list the same lift? Is there evidence that two outages overlap? Only the third question can support a timed conflict.

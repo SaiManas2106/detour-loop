@@ -277,6 +277,7 @@ def main():
         ("guided showcase", [*PYTHON, "tools/showcase.py"]),
         ("review marks and expired estimates", [*PYTHON, "tools/review_marks.py"]),
         ("clock cancellation across six periods", [*PYTHON, "tools/clock_audit.py"]),
+        ("browser and standalone reader comparison", [*PYTHON, "tools/interchange.py"]),
         ("public alert directory", [*PYTHON, "tools/directory_screen.py"]),
         ("same-event language readings", [*PYTHON, "tools/notice_languages.py"]),
         ("flagged language groups", [*PYTHON, "tools/language_queue.py"]),
