@@ -22,6 +22,7 @@ DESCRIPTION = ("Detour Loop helps transit bulletin editors catch detours that se
                "to another. This personal agent runs on a Fly Sprite and uses the Pinecone Sprites connector "
                "to find draft lines to recheck when an alert changes.")
 DEPLOYED = {
+    "verify/": "5c14ce65d5bebe787ea3bfddfbac7e8e904f3ae6218067b63de750cd52237994",
     "briefing/": "3762b39550bab7d0636773b438e1fe8f7e7a6ba76d4162bd3a4727060e47185d",
     "changes/": "3070fa85c683f8b3d24430fc05972eed1245a568192541be937de27ef9312461",
     "": "36dff5e826f8092acc285fd28bfc3e1466dd7f011c19228867b887541c02cc71",
@@ -155,7 +156,15 @@ def guide(f):
 
 {DESCRIPTION}
 
-[Open the guided review]({SITE}demo/) · [Code]({REPO}) · [Private run evidence](verification.md)
+[Open the guided review]({SITE}demo/) · [Verify the numbers]({SITE}verify/) · [Code]({REPO}) · [Private run evidence](verification.md)
+
+**Check the evidence yourself.** Run `node tools/recount.cjs` in a clean download. This separate calculation checks 66 public files without importing the app. Add `--build` for the offline viewer. [How to check the records](verification.md#recount-the-results-without-running-the-app).
+
+| What would change your mind? | Check the result in your browser |
+|---|---|
+| Would waiting for a new alert work? | [Read both exit instructions]({SITE}verify/#boston), then [inspect a cancelled reminder]({SITE}verify/#reminders). |
+| Did search change the decision? | [Exclude ambiguous lines]({SITE}verify/#drafts). Then [compare Glen with Forge]({SITE}verify/#search) at two, three and nine lines. |
+| How far do these results travel? | [Inspect one of {f['passages']} revisited passages]({SITE}verify/#languages). [Recalculate the engine medians]({SITE}verify/#speed) separately from staff time. |
 
 ## One decision in four checks
 
@@ -230,6 +239,8 @@ def verify_copy(f, readme, operator_doc, volunteer):
                f"{b['pine']} vs {b['word']} of {b['answerable']}", f"{b['views']} language views",
                f"{b['flagged']} of {b['events']} alerts", "docs/editor-briefing.md", SITE + "briefing/",
                "Unseen operators unverified", "Pinecone Sprites connector", "simulated failures",
+               "node tools/recount.cjs", "66 source files", "web/recount.js",
+               *(SITE + "verify/#" + key for key in ("boston", "reminders", "drafts", "search", "languages", "speed")),
                SITE + "demo/", SITE + "demo/#heading", "08:00", "10:15", SITE + "changes/", "docs/entry-evidence.md"]
     for phrase in phrases:
         require(phrase in readme, "Reconcile README with evidence for " + phrase)

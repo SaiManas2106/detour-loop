@@ -42,6 +42,12 @@ class ReleaseTests(TestCase):
         readme, operators, volunteer = [(gate.ROOT / p).read_text(encoding="utf-8") for p in
                                        ("README.md", "docs/operator-panel.md", "docs/volunteer.md")]
         gate.verify_copy(counts, readme, operators, volunteer)
+        for key in ("boston", "reminders", "drafts", "search", "languages", "speed"):
+            target = gate.SITE + "verify/#" + key
+            with self.subTest(page=key):
+                self.assertIn(target, gate.guide(counts))
+                with self.assertRaises(ValueError):
+                    gate.verify_copy(counts, readme.replace(target, "broken"), operators, volunteer)
         for key in ("ids", "clock", "stale", "expiry", "edit"):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 gate.verify_copy({**counts, "clock": {**c, key: 9999}}, readme, operators, volunteer)
@@ -104,6 +110,7 @@ Compare 05:02, 05:05, 08:00 and 10:15. Try 858. Inspect Pinecone.
         self.assertIn('href="../docs/review-clock.svg"', page)
         self.assertIn("What if search fails?", page)
         self.assertIn('href="Editor-briefing.html"', page)
+        self.assertIn('href="Verify-detour.html#search"', page)
         self.assertIn('href="' + gate.SITE + 'briefing/"', page)
         self.assertNotIn('@BRIEFING@', page)
         self.assertIn('id="rehearse"', page)

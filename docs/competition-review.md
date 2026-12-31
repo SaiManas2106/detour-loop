@@ -2,11 +2,13 @@
 
 Review date · December 31, 2026 · Fly event page and submission form rechecked December 31
 
-[Verified numbers for the five-step demo](entry-evidence.md) · [Compare actual revisions](https://saimanas2106.github.io/detour-loop/changes/) · [Methods](revision-check.md)
+[One-minute walkthrough](entry-evidence.md) · [Recount six results from the records](https://saimanas2106.github.io/detour-loop/verify/) · [Compare actual revisions](https://saimanas2106.github.io/detour-loop/changes/) · [Methods](revision-check.md)
 
 ## The first minute
 
 Start the [guided review](https://saimanas2106.github.io/detour-loop/demo/). Select **05:02**, then **05:05**. The second notice completes the loop. Choose **Review the 2 flagged lines**, **Mark reviewed**, then **Advance to 08:00**. The two notices are unchanged. Why has the agent reopened the decision? Both estimates expired. Select **10:15**. The notices now mention a shuttle. Check the revised wording before rewriting either line.
+
+**If the judge asks for proof**, use the [separate recount](verification.md#recount-the-results-without-running-the-app). Follow alert 620448 to see why a reminder was cancelled. For search, compare Glen with Forge. With two lines, Pinecone finds every fact in 47 answerable questions and local word search in 43. At three lines that becomes 50 and 49. At nine both cover all 52. This tests where facts appear in a short list. It measures neither paid hours saved nor improved passenger outcomes.
 
 Open **Evidence** to revisit the 05:05 draft. Add the recorded Pinecone ranks and show the extra courtyard reference. Hand the judge [one decision about lift 858](https://saimanas2106.github.io/detour-loop/demo/#heading). Reveal the missing heading. Reload to clear the practice marks. If asked whether a real save can go stale, show [the SQLite check](review-marks.md). The longer examples below are optional.
 

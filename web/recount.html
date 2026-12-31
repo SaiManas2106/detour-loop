@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Verify the numbers · Detour Loop</title>
+<link rel="icon" href="data:image/svg+xml;base64,@@ICON@@">
+<style>@@STYLE@@</style>
+</head>
+<body>
+<a href="#claim" id="skip">Skip to evidence</a>
+<header><div class="wrap bar">
+<span class="brand"><img alt="" width="34" height="34" src="data:image/svg+xml;base64,@@ICON@@">Detour Loop</span>
+<a href="https://saimanas2106.github.io/detour-loop/demo/">Open demo →</a>
+</div></header>
+<main class="wrap">
+<div class="intro">
+<div><h1>Verify the numbers</h1>
+<p>Choose a result, change the comparison or inspect a source record.</p></div>
+<span id="status" role="status">Checking the embedded records…</span>
+</div>
+<noscript>Enable JavaScript for the recount or run <code>node tools/recount.cjs</code> from the repository.</noscript>
+<div id="workspace" hidden>
+<aside>
+<nav aria-label="Results" id="menu"></nav>
+<label id="small">Choose a result<select id="choose"></select></label>
+</aside>
+<article id="claim" tabindex="-1" aria-labelledby="title">
+<div id="head"></div>
+<div id="controls"></div>
+<div id="result" aria-live="polite" aria-atomic="false"></div>
+<div id="sources"></div>
+</article>
+</div>
+<section id="audit" hidden>
+<h2>Check it from a clean download</h2>
+<p>From the <a href="https://github.com/SaiManas2106/detour-loop">repository</a> run <code>node tools/recount.cjs</code> with Node 18 or newer. No packages, accounts or live requests. This checks published records and recorded outputs. It does not rerun the model or the cloud services.</p>
+<div class="links"><a href="https://github.com/SaiManas2106/detour-loop/blob/main/web/recount.js">Calculation code</a>
+<a href="https://github.com/SaiManas2106/detour-loop/blob/main/tools/recount.cjs">Input selection</a>
+<button id="save">Save results and file hashes ↓</button></div>
+</section>
+</main>
+<footer class="wrap">Historical data from <a href="https://performancedata.mbta.com/">MassDOT via MBTA LAMP</a>. Editorial research only. Check current travel information with the operator.</footer>
+<script id="records" type="application/json" data-hash="@@HASH@@">@@DATA@@</script>
+<script>@@MATH@@</script>
+<script>@@VIEW@@</script>
+</body></html>

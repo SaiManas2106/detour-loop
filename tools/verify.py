@@ -290,7 +290,8 @@ def main():
     ]
     node = shutil.which("node")
     omitted = []
-    for path in ("tools/transfer.py", "tools/editor_search.py", "tools/check_lab.cjs", "tools/check_board.cjs"):
+    for path in ("tools/transfer.py", "tools/editor_search.py", "tools/check_lab.cjs", "tools/check_board.cjs",
+                 "tools/check_recount.cjs"):
         if not (ROOT / path).is_file():
             omitted.append(f"{path} is absent")
         elif path.endswith(".cjs") and not node:

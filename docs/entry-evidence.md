@@ -2,7 +2,15 @@
 
 Detour Loop helps transit bulletin editors catch detours that send riders from one broken elevator to another. This personal agent runs on a Fly Sprite and uses the Pinecone Sprites connector to find draft lines to recheck when an alert changes.
 
-[Open the guided review](https://saimanas2106.github.io/detour-loop/demo/) · [Code](https://github.com/SaiManas2106/detour-loop) · [Private run evidence](verification.md)
+[Open the guided review](https://saimanas2106.github.io/detour-loop/demo/) · [Verify the numbers](https://saimanas2106.github.io/detour-loop/verify/) · [Code](https://github.com/SaiManas2106/detour-loop) · [Private run evidence](verification.md)
+
+**Check the evidence yourself.** Run `node tools/recount.cjs` in a clean download. This separate calculation checks 66 public files without importing the app. Add `--build` for the offline viewer. [How to check the records](verification.md#recount-the-results-without-running-the-app).
+
+| What would change your mind? | Check the result in your browser |
+|---|---|
+| Would waiting for a new alert work? | [Read both exit instructions](https://saimanas2106.github.io/detour-loop/verify/#boston), then [inspect a cancelled reminder](https://saimanas2106.github.io/detour-loop/verify/#reminders). |
+| Did search change the decision? | [Exclude ambiguous lines](https://saimanas2106.github.io/detour-loop/verify/#drafts). Then [compare Glen with Forge](https://saimanas2106.github.io/detour-loop/verify/#search) at two, three and nine lines. |
+| How far do these results travel? | [Inspect one of 268 revisited passages](https://saimanas2106.github.io/detour-loop/verify/#languages). [Recalculate the engine medians](https://saimanas2106.github.io/detour-loop/verify/#speed) separately from staff time. |
 
 ## One decision in four checks
 

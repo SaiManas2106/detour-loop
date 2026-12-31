@@ -1,5 +1,28 @@
 # What the project demonstrates
 
+## Recount the results without running the app
+
+[Open the read-only verifier](https://saimanas2106.github.io/detour-loop/verify/) or use the commands below. The same six results are available offline.
+
+From a clean source download, run `node tools/recount.cjs` with Node 18 or newer. No packages, credentials or private captures are needed. Add `--json` for the results alone. Use `--build` to create `artifacts/Verify-detour.html`, then `--check` to compare it byte for byte with a fresh build. The page works offline. Its source links require a connection.
+
+The [input reader](../tools/recount.cjs) checks the combined digest of 66 public files from [the release before this calculation was added](https://github.com/SaiManas2106/detour-loop/tree/b78e9b4edc0240f919e0ca679a05e3de4e5a44ea). It normalizes CRLF to LF before hashing. The [calculation](../web/recount.js) imports no application code. The browser and Node use this same calculation. The separate Python comparison runs with `python -B tools/entry_check.py`.
+
+| What to inspect | How to challenge the result |
+|---|---|
+| [Boston](../data/advisories.json) | Select only versions published by each observation. Compare the two exit sentences with the [recorded references](../data/sprite-trace.json). Subtract the common estimate from the earliest subsequent edit. This direct check of two sentences does not test the general reader. |
+| [Deadlines](review-clock.md) | Count one reminder per alert and second. An update at the same second takes priority. A reminder survives if a version announcing that time was still current. Inspect alert 620448 to see a cancellation. Compare with the queue implementation using `python -B tools/clock_audit.py`. |
+| [Draft lines](impact.md) | Combine the second recorded holds, rechecks and suggestions with the two recorded extra leads. Exclude three ambiguous labels and keep the shortlist fixed. The baseline uses the published ID and location matches plus unnumbered equipment mentions. |
+| [Search](editor-briefing.md) | Inspect Glen and Forge. The two-line rule is the headline comparison. Changing the limit is exploratory. For each recorded hybrid score, sum 1 / (60 + rank) over present components. Recompute the local BM25 baseline from the same 12 lines. The 33 no-answer questions stay outside both scores. |
+| [Languages](../data/reach.json) | Compare both ID sets and the condition flag against the project labels in each round. The same 268 passages appear in both columns. This is a replay on revisited material with AI-assisted labels. See the [separate unseen test](numbered-validation.md). |
+| [Engine time](../data/workload.json) | Check the median of each six-run column on the same laptop. The recorded values measure processing time. No human review time is inferred. |
+
+Use **Save results and file hashes** to keep a local JSON report with all six periods, twelve search limits, language counts and source-file digests. The page checks its embedded data before displaying figures. For an independent check of the records, compare the digests against the linked Git revision. A checksum within the same HTML file can catch accidental changes, but cannot authenticate its own publisher.
+
+`node tools/check_recount.cjs` exercises changed inputs and timing boundaries. With Playwright and Chromium available, run `node tools/browser_recount.cjs` after building the page. These checks cover arithmetic and presentation. They cannot establish that the labels are correct or recreate a live provider response.
+
+## Recorded verification history
+
 **December 31 · Rehearse the question about timing.** In Boston, select 08:00 and then 10:15. The first checkpoint shows only the expired estimates. The second reveals the time of the first revised notice. [Compare all six periods or choose a year](https://saimanas2106.github.io/detour-loop/demo/#timing). The table separates checks triggered by time from obsolete prompts. The comparison runs in the browser with a separate copy of the audited counts. The recorded Sprite observations and Pinecone results remain unchanged.
 
 **December 31 · When should an editor check again?** In a [local replay of 12,348 Boston alerts](review-clock.md), the queue matched a separate SQL reconstruction on all 32,622 tasks. Of these, 31,737 followed source updates and 885 followed time alone. A calendar that kept every announced deadline would have added 358 obsolete reminders. We rebuilt the six annual samples from the pinned archive, covering 2021 through December 27, 2026 with a separate cutoff each year. This test ran offline. It measures prompts, with no claim about staff time. [Comparison plan](clock-plan.md) · [Run the audit](../tools/clock_audit.py)
