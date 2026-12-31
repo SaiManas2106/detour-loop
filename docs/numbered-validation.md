@@ -2,11 +2,17 @@
 
 **Still unproven.** Six unfamiliar operators supplied 12 eligible outage passages. None named a replacement lift and neither reader proposed one. Both precision and recall are undefined on that sample. Omitting each operator in turn, or retaining only the first passage per operator and template (nine passages), gives the same conclusion.
 
+## What did another 16 feeds add?
+
+The [next search](alert-search-plan.md#frozen-results) screened 5,476 alerts from 15 readable feeds. One download failed. The 69 relevant texts included 67 equipment counts and two location directions. Neither version invented an ID. Only one of the two landmarks appeared in a highlight. No text added a new operator with a numbered alternative, and the 69 controls stay outside the table below.
+
 ## What did a second feed change?
 
 The [ten-feed search](rouen-plan.md) screened 647 alerts. Two feeds carried the same four Rouen disruptions. The first changed the wording. For example, the [Joffre-Mutualité passenger page](https://www.myastuce.fr/fr/transport-public-info?context=DisruptionDetail&disruptionId=11279) describes access between the platform and the outside. The processed version describes the mezzanine. An editor should verify that endpoint before copying directions. The event appears once in the test, with the original wording.
 
 The [four references](https://github.com/SaiManas2106/detour-loop/commit/4798ca1) were fixed before scoring. Neither release proposed a false passenger ID. **Both missed all three printed closure codes**, including 1CMR5 at Joffre-Mutualité. These codes describe the outage in the heading. Their physical asset mapping is unverified. Our separate [first readings](../data/relations/rouen-readings.json) preserve that failure. A blank reading never clears a draft.
+
+The [French diagnosis](closure-trace.md) found that all three codes survive in the original network headings but disappear in the processed feed. In the original text, ID shape, placement and abbreviated status each present a problem. The editor held all six constructed drafts using these codes for review, with zero equipment-specific warnings.
 
 ## Can an interstate number look like a lift?
 

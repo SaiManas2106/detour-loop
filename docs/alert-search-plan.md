@@ -29,3 +29,18 @@ On 30 December 2026 UTC, 15 downloads were readable. Canberra returned HTTP 403.
 All 69 are negative for both passenger and affected **IDs**. Test both frozen versions on the exact text. Count extra IDs by role and report the three count templates separately. On the two location instructions also check whether any single description span or access-point place covers the entire original landmark (`Grote Markt` or `eastbound stop`). Report each channel separately. Coverage only tells an editor where to look. It does not establish a correct interpretation.
 
 No case enters the 211-passage comparison. Zero invented numbers on this set would provide no passenger precision or recall estimate. The keyword and effect screen can miss other descriptions, and snapshots cover a single instant.
+
+## Frozen results
+
+Both releases made the same decisions on all 69 controls. There were **zero false passenger IDs and zero false closure IDs**. Of the 67 French summaries, 54 used digits to count lifts and 13 described all lifts as unavailable without using digits. Neither release highlighted any of the 67.
+
+| Alternative named by location | Highlight covers the whole landmark | Access-point place covers it |
+|---|---|---|
+| Evergreen Point · eastbound stop | Yes | No |
+| Spui · Grote Markt | No | No |
+
+At Evergreen Point a broad description contains the intended words. At Spui the reader offers no such prompt. An editor still needs the operator’s directions in both cases. Treating every blank as a correct decision would hide the second miss.
+
+In a separate web search, the [Rotterdam Blaak advisory](https://www.prorail.nl/nieuws/lift-1-op-station-rotterdam-blaak-klaar-nu-werkzaamheden-aan-lift-2) looked promising because it describes lifts 1 and 2. The same advisory was already in the [earlier copy review](copy-decisions.md). Its detour uses a platform reference. Neither the repeated source nor a station equipment list such as [SNCF’s](https://ressources.data.sncf.com/explore/dataset/etat-fonctionnement-elevatique-gare/table/) adds a new numbered passenger instruction.
+
+The [search plan](https://github.com/SaiManas2106/detour-loop/commit/2a6774f) preceded collection. [The 69 labels](https://github.com/SaiManas2106/detour-loop/commit/e0d741a) preceded both readings. Run `python -B tools/alert_controls.py` to verify the freeze and recount [the results](../data/relations/alert-controls.json). With the original local snapshots, catalog and GTFS Realtime bindings, add `--captures artifacts` to verify selection and repeat both predictions. A new download is a different snapshot.
