@@ -16,6 +16,20 @@
       <noscript>Enable JavaScript to try the review. No sign-in or network access is needed.</noscript>
     </div>
     <section id="walkDecision" hidden aria-label="Compare draft evidence"></section>
+    <dialog id="clockStudy" aria-labelledby="clockHeading">
+      <div class="clockTop"><span class="walkTag">Boston · Local replay</span><button type="button" id="clockClose" autofocus>Close <span aria-hidden="true">×</span></button></div>
+      <h2 id="clockHeading">Which reminders still matter?</h2>
+      <p>Every version of an alert can change the next deadline. Compare three ways to decide when to check again.</p>
+      <div class="clockFilters"><label for="clockPeriod">Alerts created in</label><select id="clockPeriod"></select></div>
+      <div id="clockReport"></div>
+      <div id="clockReadout" role="status" aria-atomic="true"></div>
+      <details>
+        <summary>What counts as a check?</summary>
+        <p>A notice starts or its estimate expires without a new message. A revised or withdrawn notice can cancel an earlier reminder. An expired estimate alone cannot confirm service.</p>
+        <p>Each year ends at its UTC boundary. The last period runs through December 27, 2026. A calendar that follows the same cancellation rules can match this result. These are replayed prompts. No staff time was measured.</p>
+        <p><a href="https://github.com/SaiManas2106/detour-loop/blob/main/docs/review-clock.md" target="_blank" rel="noopener">Verify the six periods on GitHub ↗</a></p>
+      </details>
+    </dialog>
     <div id="walkMetrics" role="group" aria-label="Explore the measured results"></div>
     <section id="walkOutcomes" hidden aria-label="Measured results"></section>
     <div class="walkNote">For bulletin editors. Historical and simulated cases only. No live travel guidance.

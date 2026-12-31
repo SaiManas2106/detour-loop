@@ -25,7 +25,7 @@ DEPLOYED = {
     "briefing/": "3762b39550bab7d0636773b438e1fe8f7e7a6ba76d4162bd3a4727060e47185d",
     "changes/": "3070fa85c683f8b3d24430fc05972eed1245a568192541be937de27ef9312461",
     "": "36dff5e826f8092acc285fd28bfc3e1466dd7f011c19228867b887541c02cc71",
-    "demo/": "06574b61d5768ae206c9f1086b7bd17d8969a9bca2d787dbb04cf2ecb490db89",
+    "demo/": "0b704542495394dd0cb2e71b9aa7a63031ab74744a8035eca4952b3de7c94942",
     "window/": "7b4c78ead324f848eb1e5fd08dfe7470020316b775981576a4f64b9c92b0537c",
     "review/": "2272ba1954a1035f5d67b33b3c58ff5c8b43f3716efc7aa5efd6b47eb2e768de",
 }
@@ -75,7 +75,9 @@ def evidence(html, trace, panel):
     check_timeline(boston, trace)
     recovery = search_recovery.verify(trace, data["observations"])
     reviews = review_marks.verify(trace)
-    clock = clock_audit.verified()
+    periods = clock_audit.verified_data()
+    require(block(html, "clockAudit") == clock_audit.demo(periods), "Timing display differs from the offline replay")
+    clock = dict(periods["total"])
     incident = clock_audit.maverick()
     clock.update(expiry=clock_audit.boston(incident["due"]), edit=clock_audit.boston(incident["update"]),
                  gap=clock_audit.duration(incident["delay"]))
@@ -174,6 +176,8 @@ Practice marks are local to the page. Return to 05:05 to check the original mark
 
 **Why check at 08:00?** The [Maverick timeline](review-clock.md) shows a **{c['gap']}** gap from expiry at {c['expiry']} to the first update at {c['edit']}. At 08:00 the old estimate can no longer support the draft. The editor still needs confirmation.
 
+At 10:15, select **Compare {c['ids']:,} Boston alerts**. [Change the year]({SITE}demo/#timing) and compare the same source updates under three reminder policies. The 08:00 checkpoint belongs to the demo. The archive establishes when the estimates expired and the first revision appeared.
+
 ## What was measured?
 
 | Question | Evidence | Interpretation |
@@ -221,7 +225,7 @@ def verify_copy(f, readme, operator_doc, volunteer):
                f"{f['holds']} holds and {f['rechecks']} rechecks", f"{f['retries']} retries",
                "docs/search-recovery.md", "docs/review-marks.md", f"{m['clocks']} of {m['changes']} changes",
                f"{m['rejected']} older marks", f"{m['persisted']} matching marks",
-               "docs/review-clock.md", f"{c['clock']} time-triggered checks", f"{c['stale']} obsolete reminders",
+               "docs/review-clock.md", SITE + "demo/#timing", f"{c['clock']} time-triggered checks", f"{c['stale']} obsolete reminders",
                f"{c['ids']:,} Boston alerts", f"expired at {c['expiry']}", f"first edit came at {c['edit']}",
                f"{b['pine']} vs {b['word']} of {b['answerable']}", f"{b['views']} language views",
                f"{b['flagged']} of {b['events']} alerts", "docs/editor-briefing.md", SITE + "briefing/",

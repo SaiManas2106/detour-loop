@@ -36,6 +36,66 @@
   // Practice marks belong to the displayed snapshot and disappear on reload.
   // Never mutate the recorded decisions or send a mark to the private desk.
   const marks=new Set();
+  // Use only facts visible at the selected checkpoint. The later edit is not
+  // available for the 08:00 decision. The annual counts are a local replay.
+  const timing=JSON.parse($('#clockAudit').textContent);
+  const studyBox=$('#clockStudy'), period=$('#clockPeriod');
+  const numberOf=n=>n.toLocaleString('en-US');
+  const interval=n=>[n>=3600?Math.floor(n/3600)+' h':'',Math.floor(n%3600/60)+' min',n%60+' s'].filter(Boolean).join(' ');
+  function story(){
+    const snap=snapshots[picked[0]], {due,check,update}=timing.incident;
+    const elapsed=snap.at===check, edited=snap.at>=update;
+    const title=$('#walkTitle'), intro=host.querySelector('.walkIntro'), track=$('#clockTrack');
+    title.textContent=edited?'What if we’d waited?':elapsed?'Why check again?':scenarios[0][1];
+    intro.textContent=edited?'The first edit came '+interval(update-due)+' after both estimates expired. Waiting for new wording would have missed the 08:00 check.':
+      elapsed?'Both estimates expired '+interval(snap.at-due)+' ago. A quiet feed doesn’t tell you whether either elevator is working.':scenarios[0][2];
+    track.hidden=!(elapsed||edited);
+    track.replaceChildren();
+    if(track.hidden)return;
+    const row=(t,label,kind)=>'<li class="'+kind+'"><time>'+time(t)+'</time><span>'+label+'</span></li>';
+    track.innerHTML=row(due,'Estimates expire','expired')+row(check,'Review checkpoint','check')+
+      (edited?row(update,'First notice revised','update'):'');
+  }
+  function showPeriod(){
+    const s=timing.periods[period.value];
+    const total=s.clock+s.stale;
+    const row=(name,kept,extra)=>'<tr><th scope="row">'+name+'</th><td>'+numberOf(kept)+'</td><td>'+numberOf(extra)+'</td></tr>';
+    const outcome=numberOf(s.clock)+' time checks kept. '+numberOf(s.stale)+' obsolete reminders avoided.';
+    $('#clockReport').innerHTML='<p id="clockPool"><strong>'+numberOf(s.ids)+' alerts</strong> · All three methods show the same '+
+      numberOf(s.publications)+' source updates.</p>'+
+      '<table><caption>Additional prompts beyond those updates</caption><thead><tr><th scope="col">Method</th>'+
+      '<th scope="col">Time checks</th><th scope="col">Obsolete prompts</th></tr></thead><tbody>'+
+      row('Updates only',0,0)+row('Keep every reminder',s.clock,s.stale)+row('Detour Loop',s.clock,0)+'</tbody></table>'+
+      '<div class="clockSplit"><b>'+numberOf(total)+' reminders beyond updates</b>'+
+      '<div aria-hidden="true"><i style="width:'+(100*s.clock/total)+'%"></i></div>'+
+      '<p><span>'+numberOf(s.clock)+' still due</span><span>'+numberOf(s.stale)+' obsolete</span></p></div>'+
+      '<p id="clockDetail">The queue kept '+numberOf(s.starts)+' starts and '+numberOf(s.ends)+
+      ' end times. After '+numberOf(s.quiet60)+' of these checks, the same alert had no recorded change for over an hour.</p>';
+    $('#clockReadout').textContent=period.selectedOptions[0].textContent+'. '+numberOf(s.ids)+' alerts. '+outcome;
+  }
+  function setFragment(name){
+    try{history.replaceState(null,'','#'+name)}catch{ /* Local previews can restrict URL changes. */ }
+  }
+  function openClock(){
+    period.value='all';
+    showPeriod();
+    studyBox.querySelector('details').open=false;
+    studyBox.showModal();
+    studyBox.scrollTop=0;
+    if(location.hash!=='#timing')setFragment('timing');
+  }
+  period.add(new Option('All six periods','all'));
+  for(const key of Object.keys(timing.periods).filter(y=>y!=='all')){
+    period.add(new Option(key==='2026'?'2026 to Dec 27':key,key));
+  }
+  period.onchange=showPeriod;
+  function closeClock(){
+    studyBox.close();
+    if(location.hash==='#timing')setFragment('boston');
+    if(step===0&&$('#openClock'))$('#openClock').focus();
+  }
+  $('#clockClose').onclick=closeClock;
+  studyBox.oncancel=event=>{event.preventDefault();closeClock()};
   const clockLabel=i=>time(snapshots[i].at).slice(0,5);
   const reviewed=i=>marks.has(snapshots[i].version);
   const affectedLines=s=>s.drafts.filter(d=>d.action===(['updated','unknown'].includes(s.status)?'review':'hold'));
@@ -118,6 +178,7 @@
       return start+result('Boston time · '+time(snap.at),snap.title,revised?
         'Both alerts now mention a shuttle at Wood Island. Check that option with the issuer before rewriting the '+held.length+' lines.':
         'Same notices, later time. Both estimates expired without confirmation of service. Keep both lines under review.')+
+        (revised?'<button id="openClock" class="walkLink" aria-haspopup="dialog">Compare '+numberOf(timing.periods.all.ids)+' Boston alerts <span aria-hidden="true">→</span></button>':'')+
         note+lines+details(revised?'Read the revised notices':'Why keep the holds?',evidence)+'</div>';
     }
     const quotes=uniqueEdges(snap.links.filter(e=>e.use==='exit')).map(e=>{
@@ -202,7 +263,7 @@
     if(step===2&&section==='closure')return showClosures($('#walkCard'));
     if(step===2&&section==='location')return showPlaces($('#walkCard'));
     $('#walkCard').innerHTML=content[step]();
-    if(step===0)refreshPractice();
+    if(step===0){story();refreshPractice()}
     if(step===2)checkEdit();
   }
   function render(focus){
@@ -243,7 +304,8 @@
     const proofLine=closing?'<p class="placeProof">In a controlled test, the desk flagged '+current.caught+' of '+closureAudit.rows.length+
       ' reused lift IDs and '+current.extra+' of '+closureAudit.rows.length+' unrelated IDs.</p>':locating?'<p class="placeProof">The desk pinpointed '+(now.changed+now.omitted)+' of '+2*now.cases+
         ' location edits in a controlled test, up from '+(before.changed+before.omitted)+'.</p>':'';
-    host.innerHTML='<div><div class="walkTag">'+tag+'</div><h1 tabindex="-1" id="walkTitle">'+title+'</h1><p class="walkIntro">'+summary+'</p>'+proofLine+'</div>'+
+    host.innerHTML='<div><div class="walkTag">'+tag+'</div><h1 tabindex="-1" id="walkTitle">'+title+'</h1><p class="walkIntro">'+summary+'</p>'+proofLine+
+      (step===0?'<ol id="clockTrack" aria-label="What the editor knows in Boston" hidden></ol>':'')+'</div>'+
       '<section class="walkPaper" id="walkCard" aria-label="Review example"></section>'+
       '<div class="walkFoot">'+(step===3?'<button id="tryDecision" class="walkPrimary">Try an editor’s decision <span aria-hidden="true">→</span></button>':'')+
       (locating?'<button id="tryClosure" class="walkLink">Check a closed lift →</button>':'')+
@@ -278,7 +340,16 @@
   }
   function route(){
     const key=location.hash.slice(1);
-    if(key==='decision')navigate(3,key,false);
+    if(studyBox.open)studyBox.close();
+    if(key==='timing'){
+      // Enter this view directly so an immediate reload cannot capture a
+      // transient Boston fragment before the comparison opens.
+      picked[0]=3;
+      step=0;
+      section='impact';
+      render(false);
+      openClock();
+    }else if(key==='decision')navigate(3,key,false);
     else if(key==='location'||key==='closure')navigate(2,key,false);
     else if(sections.includes(key))navigate(4,key,false);
     else navigate(Math.max(0,steps.indexOf(key)),'impact',false);
@@ -304,7 +375,9 @@
   host.onclick=event=>{
     const btn=event.target.closest('button');
     if(!btn)return;
-    if(btn.id==='walkReview'){
+    if(btn.id==='openClock'){
+      openClock();
+    }else if(btn.id==='walkReview'){
       toggleLines();
     }else if(btn.id==='practiceMark'){
       const snap=snapshots[picked[0]];
@@ -332,7 +405,8 @@
       const direction=$('#walkCard .walkScene')?.getAttribute('aria-label');
       const decision=($('#walkCard .walkResult')||$('#walkCard .walkText')).innerText;
       const activity=step===0?$('#walkCard .walkBoardTop span').textContent+'. ':'';
-      $('#walkAnnouncement').textContent=activity+(direction?direction+' '+decision:decision)+(step===0?' '+reviewNote(picked[0]):'');
+      const gap=step===0&&picked[0]>=2?' '+host.querySelector('.walkIntro').textContent:'';
+      $('#walkAnnouncement').textContent=activity+(direction?direction+' '+decision:decision)+gap+(step===0?' '+reviewNote(picked[0]):'');
     }else if(btn.id==='flipWording'){
       wording=wording===warning?baseline:warning;
       $('#walkInput').value=wording;checkEdit();

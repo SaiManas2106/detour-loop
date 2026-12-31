@@ -9,7 +9,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tools import closure_edits, field_loss, number_edits, reach, replay, second_look, workload, where_lift
+from tools import clock_audit, closure_edits, field_loss, number_edits, reach, replay, second_look, workload, where_lift
 
 
 def alternative():
@@ -192,6 +192,8 @@ def build(movie=None):
     panel += '<script type="application/json" id="closureAudit">' + edits + '</script>'
     heading = json.dumps(heading_example(), separators=(",", ":"))
     panel += '<script type="application/json" id="headingAudit">' + heading + '</script>'
+    clock = json.dumps(clock_audit.demo(clock_audit.verified_data()), separators=(",", ":"))
+    panel += '<script type="application/json" id="clockAudit">' + clock + '</script>'
     html = html.replace("</head>", "<style>" + css + "</style></head>", 1)
     html = html.replace("<body>", "<body>" + brief + '<div id="fullDesk" hidden>', 1)
     html = html.replace('<script type="application/json" id="recording">',

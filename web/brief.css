@@ -76,6 +76,58 @@
 #brief .walkLines li:last-child {border-bottom:0}
 #brief .walkLines .walkLead {color:var(--blue)}
 #brief .walkNote {margin-top:clamp(36px,7vh,84px);padding-top:18px;border-top:1px solid #d5dddd;color:#536877;font-size:13px;flex-wrap:wrap}
+#clockTrack {padding:0;margin:20px 0 0;list-style:none;font-size:15px}
+#clockTrack li {position:relative;display:flex;align-items:baseline;gap:12px;padding:0 0 15px 25px}
+#clockTrack li:last-child {padding-bottom:0}
+#clockTrack li::before {content:"";position:absolute;left:1px;top:6px;border:3px solid #126c65;background:white;border-radius:50%;width:13px;height:13px;box-sizing:border-box}
+#clockTrack .expired::before {border-color:#b45213}
+#clockTrack .update::before {border-color:#075a9c}
+#clockTrack li:not(:last-child)::after {content:"";position:absolute;left:6.5px;top:18px;bottom:-6px;width:2px;background:#bfcecf}
+#clockTrack time {font:600 15px var(--mono);letter-spacing:-.03em}
+#clockTrack span {color:#364e60}
+#brief #openClock {display:inline-flex;align-items:center;text-align:left;gap:10px}
+#brief #openClock span {font-size:19px}
+#clockStudy {width:570px;max-width:94vw;max-height:92dvh;overscroll-behavior:contain}
+#clockStudy .clockTop,#clockStudy .clockFilters,#clockStudy .clockSplit p {display:flex;align-items:center;justify-content:space-between;gap:5px 10px;flex-wrap:wrap}
+#clockStudy .clockTop {margin-top:-9px}
+#clockStudy #clockClose {display:flex;align-items:center;gap:7px;color:var(--blue);font-size:14px}
+#clockClose span {font-size:22px;font-weight:400}
+#clockStudy h2 {font-size:clamp(23px,4vw,30px);letter-spacing:-.04em;line-height:1.16}
+#clockStudy p {color:#3c5365;line-height:1.45}
+#clockStudy .clockFilters {margin:16px 0 10px;font-weight:600}
+#clockStudy select {min-height:44px;background:white;border:1px solid #8296a3;border-radius:7px;padding:5px 8px;max-width:100%;font-size:16px}
+#clockStudy table {border-collapse:collapse;table-layout:fixed;width:100%;font-size:15px}
+#clockStudy th,#clockStudy td {border-bottom:1px solid #d5dddd;padding:8px 10px;text-align:right;font-size:inherit;font-weight:600;line-height:1.25;color:inherit;background:transparent;letter-spacing:normal;text-transform:none;font-variant-numeric:tabular-nums}
+#clockStudy th:first-child {text-align:left;width:43%}
+#clockStudy thead {background:#102b40;color:white}
+#clockStudy thead th {font-size:14px}
+#clockStudy tbody tr:last-child {color:#07584d;background:#e5f6ef}
+#clockStudy .clockSplit {margin-top:16px}
+#clockStudy .clockSplit div {margin:7px 0;background:#b45213;height:10px;border-radius:4px;overflow:hidden}
+#clockStudy .clockSplit i {display:block;height:100%;background:#116963;border-right:2px solid white}
+#clockStudy .clockSplit p {font-size:14px;font-weight:650;color:#07584d;margin:0}
+#clockStudy .clockSplit span+span {color:#90401e}
+#clockStudy summary {display:flex;align-items:center;color:var(--blue);font-weight:650;min-height:44px}
+#clockStudy summary::after {content:'+';font-size:19px;margin-left:auto}
+#clockStudy details[open] summary::after {content:'−'}
+#clockStudy details {margin-top:10px;padding:0;border:0;border-top:1px solid var(--line);border-radius:0}
+#clockStudy #clockReadout,#clockStudy caption {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(max-width:540px) {
+  #clockTrack {font-size:14px;margin-top:12px}
+  #clockTrack li {padding:0 0 9px 23px;gap:8px}
+  #clockTrack time {font-size:14px}
+  #clockStudy {padding:16px}
+  #clockStudy .clockFilters {margin:10px 0;font-size:14px}
+  #clockStudy th,#clockStudy td {padding:9px 4px}
+  #clockStudy th:first-child {width:39%}
+  #clockStudy table {font-size:14px}
+  #clockStudy thead th {font-size:13px}
+}
+@media(forced-colors:active) {
+  #clockStudy .clockSplit div {display:none}
+  #clockStudy thead th {border:1px solid CanvasText}
+  #clockStudy .clockSplit p {margin-top:6px}
+}
 #deskReturn {text-align:center;background:var(--nav);color:white;font-size:15px}
 @media(max-width:850px) {
   #brief .walkWidth {width:min(92%,590px)}

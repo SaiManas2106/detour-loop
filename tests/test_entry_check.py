@@ -59,6 +59,11 @@ class ReleaseTests(TestCase):
                 gate.verify_copy({**counts, key: "9999"}, readme, operators, volunteer)
         with self.assertRaises(ValueError):
             gate.evidence(html, trace[:-1], panel)
+        timing = gate.block(html, "clockAudit")
+        raw = json.dumps(timing, separators=(",", ":"))
+        timing["periods"]["2025"]["clock"] += 1
+        with self.assertRaisesRegex(ValueError, "Timing display"):
+            gate.evidence(html.replace(raw, json.dumps(timing)), trace, panel)
         with self.assertRaises(ValueError):
             gate.check_draft("Demo pending")
 
@@ -93,6 +98,9 @@ Compare 05:02, 05:05, 08:00 and 10:15. Try 858. Inspect Pinecone.
         self.assertNotIn("@FIELDS@", page)
         self.assertIn(gate.REPO + "/blob/main/docs/search-recovery.md", page)
         self.assertIn(gate.REPO + "/blob/main/docs/review-clock.md", page)
+        self.assertIn(gate.REPO + "/blob/main/docs/interchange.md", page)
+        self.assertIn('href="' + gate.SITE + 'demo/#timing"', page)
+        self.assertIn('href="Detour-Loop-showcase.html#timing"', page)
         self.assertIn('href="../docs/review-clock.svg"', page)
         self.assertIn("What if search fails?", page)
         self.assertIn('href="Editor-briefing.html"', page)

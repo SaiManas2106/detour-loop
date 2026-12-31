@@ -23,6 +23,8 @@ Practice marks are local to the page. Return to 05:05 to check the original mark
 
 **Why check at 08:00?** The [Maverick timeline](review-clock.md) shows a **3 h 11 min 31 s** gap from expiry at 07:02:24 to the first update at 10:13:55. At 08:00 the old estimate can no longer support the draft. The editor still needs confirmation.
 
+At 10:15, select **Compare 12,348 Boston alerts**. [Change the year](https://saimanas2106.github.io/detour-loop/demo/#timing) and compare the same source updates under three reminder policies. The 08:00 checkpoint belongs to the demo. The archive establishes when the estimates expired and the first revision appeared.
+
 ## What was measured?
 
 | Question | Evidence | Interpretation |

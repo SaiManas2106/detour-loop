@@ -20,12 +20,28 @@ class ShowcaseTest(unittest.TestCase):
         self.assertIn("connect-src 'none'", page)
         self.assertNotIn("data:video", page)
         for k in ("brief", "fullDesk", "walkStage", "backBrief", "tryBusan", "shiftNorway",
-                  "walkMetrics", "walkOutcomes", "fieldAudit", "walkDecision", "decisionAudit", "headingAudit"):
+                  "walkMetrics", "walkOutcomes", "fieldAudit", "walkDecision", "decisionAudit", "headingAudit",
+                  "clockAudit", "clockPeriod", "clockStudy", "clockClose"):
             self.assertEqual(page.count('id="' + k + '"'), 1)
         self.assertNotRegex(page, r'(?:src|href)="/|pcsk_|DL1-|private-reviews/')
         audit = json.loads(page.split('id="fieldAudit">', 1)[1].split('</script>', 1)[0])
         self.assertEqual(len(audit["rows"]), 268)
         self.assertNotIn("field-2026", page)
+        timing = json.loads(page.split('id="clockAudit">', 1)[1].split('</script>', 1)[0])
+        self.assertEqual(timing["incident"]["delay"], 11491)
+        totals = timing["periods"].pop("all")
+        self.assertEqual(list(timing["periods"]), list(map(str, range(2021, 2027))))
+        for key, n in totals.items():
+            self.assertEqual(n, sum(year[key] for year in timing["periods"].values()))
+        self.assertEqual((totals["ids"], totals["clock"], totals["stale"]), (12348, 885, 358))
+        self.assertNotIn("clockAudit", payload(page))
+
+    def test_calendar_comparison_rejects_mismatched_year_or_count(self):
+        study = showcase.clock_audit.verified_data()
+        for key in ("ids", "stale", "ends", "tied", "quiet60"):
+            with self.subTest(field=key), self.assertRaises(ValueError):
+                copy = {**study, "total": {**study["total"], key: 99999}}
+                showcase.clock_audit.demo(copy)
 
     def test_missing_heading_uses_the_same_notice_and_the_same_draft(self):
         trial = showcase.heading_example()

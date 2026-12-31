@@ -365,6 +365,47 @@ async function places(p,width,fit){
   assert.equal(new URL(p.url()).hash,'#edit');
 }
 
+async function reminders(p,fit){
+  const at=s=>p.locator(s);
+  assert.match(await at('#clockTrack').innerText(),/07:02:24.+08:00:00.+10:13:55/s);
+  assert.match(await at('.walkIntro').innerText(),/3 h 11 min 31 s/);
+  const study=at('#clockStudy');
+  await at('#openClock').focus();
+  await p.keyboard.press('Enter');
+  await study.waitFor();
+  assert.ok(p.url().endsWith('#timing'));
+  assert.ok(await at('#clockClose').evaluate(el=>el===document.activeElement));
+  await p.keyboard.press('Tab');
+  assert.ok(await at('#clockPeriod').evaluate(el=>el===document.activeElement));
+  const {periods}=JSON.parse(await at('#clockAudit').textContent());
+  assert.deepEqual(await at('#clockPeriod option').evaluateAll(opts=>opts.map(o=>o.value)),['all','2021','2022','2023','2024','2025','2026']);
+  const num=n=>n.toLocaleString('en-US');
+  for(const key of ['all','2021','2022','2023','2024','2025','2026']){
+    await at('#clockPeriod').selectOption(key);
+    const s=periods[key];
+    const cells=await at('#clockReport tbody td').allTextContents();
+    assert.deepEqual(cells,[0,0,s.clock,s.stale,s.clock,0].map(num));
+    for(const n of [s.ids,s.publications])assert.ok((await at('#clockPool').innerText()).includes(num(n)));
+    for(const n of [s.starts,s.ends,s.quiet60])assert.ok((await at('#clockDetail').innerText()).includes(num(n)));
+    assert.ok((await at('.clockSplit b').innerText()).includes(num(s.fixed-s.tied)));
+    assert.ok((await at('#clockReadout').textContent()).includes(num(s.stale)+' obsolete'));
+    assert.equal(await study.evaluate(d=>d.scrollWidth<=d.clientWidth+1),true);
+  }
+  await at('#clockStudy summary').click();
+  assert.match(await study.innerText(),/December 27, 2026.+No staff time was measured/s);
+  await fit();
+  await p.keyboard.press('Escape');
+  await study.waitFor({state:'hidden'});
+  assert.ok(p.url().endsWith('#boston'));
+  assert.ok(await at('#openClock').evaluate(el=>el===document.activeElement));
+  await at('#openClock').click();
+  assert.equal(await at('#clockPeriod').inputValue(),'all');
+  assert.equal(await at('#clockStudy details').evaluate(d=>d.open),false);
+  await at('#clockClose').click();
+  assert.equal(await study.isVisible(),false);
+  assert.equal(await at('#walkCard [aria-pressed=true]').textContent(),'10:15');
+}
+
 async function practice(p,fit){
   const at=s=>p.locator(s);
   const press=async (selector,key='Enter')=>{
@@ -401,6 +442,10 @@ async function practice(p,fit){
   assert.match(await note.innerText(),/Review again.+expired.+05:05/);
   assert.equal(await at('#practiceMark').innerText(),'Mark reviewed');
   assert.match(await at('#walkAnnouncement').textContent(),/Skipped search.+Review again/s);
+  assert.match(await at('#walkAnnouncement').textContent(),/57 min 36 s/);
+  assert.match(await at('#clockTrack').innerText(),/07:02:24.+08:00:00/s);
+  assert.doesNotMatch(await at('#walkStage').textContent(),/10:13:55|3 h 11|First notice revised/);
+  assert.equal(await at('#openClock').count(),0);
   assert.doesNotMatch(await at('#walkCard').textContent(),/shuttle|Wood Island/);
   assert.deepEqual(await lines(),initial.map(s=>s.replace('Hold','Recheck')));
   await fit();
@@ -409,6 +454,9 @@ async function practice(p,fit){
   assert.equal(await selection(),'10:15');
   assert.match(await note.innerText(),/notices changed.+08:00/);
   assert.match(await at('#walkCard').innerText(),/Reused ranking.+Wood Island/s);
+  await reminders(p,fit);
+  assert.equal(await at('#walkReview').getAttribute('aria-expanded'),'true');
+  assert.match(await note.innerText(),/notices changed.+08:00/);
   await press('#practiceMark');
   await fit();
   await press('#practiceAdvance');
@@ -477,6 +525,8 @@ async function tour(p,width){
   }
   await click('[data-pick="1"]');
   assert.doesNotMatch(await at('#walkCard').textContent(),/shuttle|Wood Island/);
+  assert.equal(await at('#clockTrack').textContent(),'');
+  assert.doesNotMatch(await at('#walkStage').textContent(),/10:13:55|3 h 11|07:02:24/);
   await practice(p,fit);
   await fit();
   await click('#walkNext');
@@ -608,6 +658,13 @@ async function tour(p,width){
         }
       }
       if(!published&&width===1366){
+        await p.goto(url+'#timing');
+        await p.locator('#clockClose').waitFor();
+        await p.reload();
+        await p.locator('#clockClose').waitFor();
+        await p.keyboard.press('Escape');
+        assert.ok(p.url().endsWith('#boston'));
+        assert.equal(await p.locator('#walkCard [aria-pressed=true]').textContent(),'10:15');
         for(const [hash,ready] of [['languages','#outLanguage'],['performance','#outSpeed'],['impact','#outQueue'],['copy','#copyExample'],['heading','#headingKeep'],['decision','#decisionTitle'],['location','#placeExample'],['closure','[data-closure="0"]']]){
           await p.goto(url+'#'+hash);
           await p.reload();

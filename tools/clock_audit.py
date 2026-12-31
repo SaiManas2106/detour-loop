@@ -316,11 +316,28 @@ def inspect_alert(key):
     raise ValueError("No matching eligible alert")
 
 
-def verified(archive=None):
+def verified_data(archive=None):
     data = build(archive)
     require(report(data) == REPORT.read_text(encoding="utf-8"), "Clock report changed")
     require(graphic() == FIGURE.read_text(encoding="utf-8"), "Timing illustration changed")
-    return data["total"]
+    return data
+
+
+def verified(archive=None):
+    return verified_data(archive)["total"]
+
+
+def demo(data):
+    """Keep local timing measures out of the recorded Sprite observations."""
+    fields = ("ids", "publications", "starts", "ends", "clock", "stale", "tied", "fixed", "quiet60")
+    periods = {"all": data["total"], **{str(y): trial["counts"] for y, trial in data["years"].items()}}
+    for stats in periods.values():
+        require(stats["starts"] + stats["ends"] == stats["clock"] and
+                stats["fixed"] - stats["tied"] == stats["clock"] + stats["stale"], "Check reminder totals")
+    for key in fields:
+        require(sum(p[key] for name, p in periods.items() if name != "all") == periods["all"][key],
+                "Check period totals")
+    return dict(incident=maverick(), periods={name: {k: row[k] for k in fields} for name, row in periods.items()})
 
 
 def main():
