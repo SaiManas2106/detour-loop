@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools import aichi_review, board_review, change_audit, change_demo, field_loss, rouen_review, shuttle_review, staged_review
 from tools import clock_audit, editor_briefing, platform_review, review_marks, search_recovery, timed_review
-from tools import editor_value, shortlist, watch_rehearsal
+from tools import editor_value, minute_review, shortlist, watch_rehearsal
 
 SITE = "https://saimanas2106.github.io/detour-loop/"
 REPO = "https://github.com/SaiManas2106/detour-loop"
@@ -27,7 +27,7 @@ DEPLOYED = {
     "briefing/": "3762b39550bab7d0636773b438e1fe8f7e7a6ba76d4162bd3a4727060e47185d",
     "changes/": "3070fa85c683f8b3d24430fc05972eed1245a568192541be937de27ef9312461",
     "": "36dff5e826f8092acc285fd28bfc3e1466dd7f011c19228867b887541c02cc71",
-    "demo/": "8d1687e92f72aee003598dc8b7c79f20e652b36c1780fc0fe0c2e4543c6e1908",
+    "demo/": "7e15907981a8836680768587195af39416b661003326f8b712fe8ab182382a88",
     "window/": "7b4c78ead324f848eb1e5fd08dfe7470020316b775981576a4f64b9c92b0537c",
     "review/": "2272ba1954a1035f5d67b33b3c58ff5c8b43f3716efc7aa5efd6b47eb2e768de",
 }
@@ -98,6 +98,8 @@ def evidence(html, trace, panel):
     watch = watch_rehearsal.verify(watch_rehearsal.run(), watch_rehearsal.REPORT.read_text(encoding="utf-8"))
     periods = clock_audit.verified_data()
     require(block(html, "clockAudit") == clock_audit.demo(periods), "Timing display differs from the offline replay")
+    require(block(html, "minuteAudit") == minute_review.build(data, block(html, "clockAudit")),
+            "Recheck the one-minute review against the Sprite and the local watch")
     clock = dict(periods["total"])
     incident = clock_audit.maverick()
     clock.update(expiry=clock_audit.boston(incident["due"]), edit=clock_audit.boston(incident["update"]),
@@ -184,9 +186,13 @@ def guide(f):
 
 {DESCRIPTION}
 
-[Open the guided review]({SITE}demo/) · [Verify the numbers]({SITE}verify/) · [Code]({REPO}) · [Private run evidence](verification.md#what-ran-on-the-sprite)
+[Try the one-minute review]({SITE}demo/#minute) · [Verify the numbers]({SITE}verify/) · [Code]({REPO}) · [Private run evidence](verification.md#what-ran-on-the-sprite)
 
-**You’re editing the next station bulletin.** Which line should you pause, and when should you check it again? [Try the one-minute walkthrough](competition-review.md#see-the-decision-change-in-one-minute). The public tour replays a private Sprite run. The editor decides what goes out.
+**You’re editing the next station bulletin.** A passenger needs a step-free exit. Two historical outage notices send them in a circle. Which lines of the example draft do you pause?
+
+1. Compare your selection with Detour Loop. A number search misses Lewis Courtyard. Alert 695484 connects the entrance to lift 966. A third line from Pinecone needs a human check.
+2. Mark the draft reviewed and advance one second. The local watch asks you to check both directions again at {c['expiry']}. The wording is unchanged.
+3. Check the shuttle update and compare the workload. Across {c['ids']:,} Boston alerts, the replay kept {c['clock']} checks and avoided {c['stale']} obsolete reminders compared with keeping every deadline. [Inspect the method and alternatives](competition-review.md#see-the-decision-change-in-one-minute).
 
 **Check the evidence yourself.** Run `node tools/recount.cjs` in a clean download. This separate calculation checks 66 public files without importing the app. Add `--build` for the offline viewer. [How to check the records](verification.md#recount-the-results-without-running-the-app).
 
@@ -197,7 +203,9 @@ def guide(f):
 | Did search change the decision? | [Exclude ambiguous lines]({SITE}verify/#drafts). Then [compare Glen with Forge]({SITE}verify/#search) at two, three and nine lines. |
 | How far do these results travel? | [Inspect one of {f['passages']} revisited passages]({SITE}verify/#languages). [Recalculate the engine medians]({SITE}verify/#speed) separately from staff time. |
 
-## One decision in four checks
+## Inspect the four recorded Sprite checkpoints
+
+[Open Boston]({SITE}demo/#boston). The one-second transition above is a [separate local check](between-checks.md) between the second and third observations. The editor decides what goes out.
 
 | Select in Boston | What the editor sees | What the Sprite did |
 |---|---|---|
@@ -279,7 +287,7 @@ def verify_copy(f, readme, operator_doc, volunteer):
                f"{b['flagged']} of {b['events']} alerts", "docs/editor-briefing.md", SITE + "briefing/",
                "Unseen operators unverified", "Pinecone Sprites connector", "simulated failures",
                "node tools/recount.cjs", "66 source files", "web/recount.js",
-               SITE + "demo/#shortlist", "docs/shortlist.md",
+               SITE + "demo/#minute", SITE + "demo/#shortlist", "docs/shortlist.md",
                f"numbers find {f['shortlist']['number']['found']} of {f['clear']} clear references",
                f"keywords find {f['shortlist']['keyword']['found']}",
                f"local place names find all {f['clear']}",
@@ -295,6 +303,9 @@ def verify_copy(f, readme, operator_doc, volunteer):
 
 def check_review(f, review):
     c = f["clock"]
+    for phrase in (SITE + "demo/#minute", f"{c['ids']:,} Boston alerts", f"{c['clock']} deadline checks",
+                   c["expiry"], "Advance one second", "Staff time saved is unmeasured"):
+        require(phrase in review, "Reconcile the walkthrough and presentation for " + phrase)
     w = f["watch"]
     require(f"{w['quiet']:,} unchanged checks and rejected {w['rejected']} stale saves" in review and
             f"The second alert follows {w['delay']} seconds later" in review and "between-checks.md" in review,

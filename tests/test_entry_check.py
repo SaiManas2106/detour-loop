@@ -62,7 +62,7 @@ class ReleaseTests(TestCase):
         readme, operators, volunteer = [(gate.ROOT / p).read_text(encoding="utf-8") for p in
                                        ("README.md", "docs/operator-panel.md", "docs/volunteer.md")]
         gate.verify_copy(counts, readme, operators, volunteer)
-        for value in ("demo/#shortlist", "numbers find 6", "keywords find 8", "place names find all 9",
+        for value in ("demo/#minute", "demo/#shortlist", "numbers find 6", "keywords find 8", "place names find all 9",
                       "34 links", "26 earlier notices", "docs/editor-value.md", "exactly the same pairs",
                       "docs/between-checks.md", "14 seconds later", "watch_rehearsal.py --practice"):
             with self.subTest(value=value), self.assertRaises(ValueError):
@@ -95,6 +95,11 @@ class ReleaseTests(TestCase):
         lists["totals"]["keyword"]["found"] += 1
         with self.assertRaisesRegex(ValueError, "number and keyword comparison"):
             gate.evidence(html.replace(raw, json.dumps(lists)), trace, panel)
+        story = gate.block(html, "minuteAudit")
+        raw = json.dumps(story, separators=(",", ":"))
+        story["boundary"][1]["checked"] = True
+        with self.assertRaisesRegex(ValueError, "one-minute review"):
+            gate.evidence(html.replace(raw, json.dumps(story)), trace, panel)
         timing = gate.block(html, "clockAudit")
         raw = json.dumps(timing, separators=(",", ":"))
         timing["periods"]["2025"]["clock"] += 1
@@ -136,6 +141,8 @@ Compare 05:02, 05:05, 08:00 and 10:15. Try 858. Inspect Pinecone.
         self.assertIn(gate.REPO + "/blob/main/docs/review-clock.md", page)
         self.assertIn(gate.REPO + "/blob/main/docs/interchange.md", page)
         self.assertIn('href="' + gate.SITE + 'demo/#timing"', page)
+        self.assertIn('href="' + gate.SITE + 'demo/#minute"', page)
+        self.assertIn('href="Detour-Loop-showcase.html#minute"', page)
         self.assertIn('href="Detour-Loop-showcase.html#timing"', page)
         self.assertIn('href="../docs/review-clock.svg"', page)
         self.assertIn("What if search fails?", page)

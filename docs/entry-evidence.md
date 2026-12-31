@@ -2,9 +2,13 @@
 
 Detour Loop helps transit bulletin editors catch detours that send riders from one broken elevator to another. This personal agent runs on a Fly Sprite and uses the Pinecone Sprites connector to find draft lines to recheck when an alert changes.
 
-[Open the guided review](https://saimanas2106.github.io/detour-loop/demo/) · [Verify the numbers](https://saimanas2106.github.io/detour-loop/verify/) · [Code](https://github.com/SaiManas2106/detour-loop) · [Private run evidence](verification.md#what-ran-on-the-sprite)
+[Try the one-minute review](https://saimanas2106.github.io/detour-loop/demo/#minute) · [Verify the numbers](https://saimanas2106.github.io/detour-loop/verify/) · [Code](https://github.com/SaiManas2106/detour-loop) · [Private run evidence](verification.md#what-ran-on-the-sprite)
 
-**You’re editing the next station bulletin.** Which line should you pause, and when should you check it again? [Try the one-minute walkthrough](competition-review.md#see-the-decision-change-in-one-minute). The public tour replays a private Sprite run. The editor decides what goes out.
+**You’re editing the next station bulletin.** A passenger needs a step-free exit. Two historical outage notices send them in a circle. Which lines of the example draft do you pause?
+
+1. Compare your selection with Detour Loop. A number search misses Lewis Courtyard. Alert 695484 connects the entrance to lift 966. A third line from Pinecone needs a human check.
+2. Mark the draft reviewed and advance one second. The local watch asks you to check both directions again at 07:02:24. The wording is unchanged.
+3. Check the shuttle update and compare the workload. Across 12,348 Boston alerts, the replay kept 885 checks and avoided 358 obsolete reminders compared with keeping every deadline. [Inspect the method and alternatives](competition-review.md#see-the-decision-change-in-one-minute).
 
 **Check the evidence yourself.** Run `node tools/recount.cjs` in a clean download. This separate calculation checks 66 public files without importing the app. Add `--build` for the offline viewer. [How to check the records](verification.md#recount-the-results-without-running-the-app).
 
@@ -15,7 +19,9 @@ Detour Loop helps transit bulletin editors catch detours that send riders from o
 | Did search change the decision? | [Exclude ambiguous lines](https://saimanas2106.github.io/detour-loop/verify/#drafts). Then [compare Glen with Forge](https://saimanas2106.github.io/detour-loop/verify/#search) at two, three and nine lines. |
 | How far do these results travel? | [Inspect one of 268 revisited passages](https://saimanas2106.github.io/detour-loop/verify/#languages). [Recalculate the engine medians](https://saimanas2106.github.io/detour-loop/verify/#speed) separately from staff time. |
 
-## One decision in four checks
+## Inspect the four recorded Sprite checkpoints
+
+[Open Boston](https://saimanas2106.github.io/detour-loop/demo/#boston). The one-second transition above is a [separate local check](between-checks.md) between the second and third observations. The editor decides what goes out.
 
 | Select in Boston | What the editor sees | What the Sprite did |
 |---|---|---|

@@ -1,0 +1,162 @@
+/* One continuous editorial decision, with the original dashboard a click away. */
+#brief #openMinute {margin:20px 0 2px}
+#brief #walkReview.mrShortcut {margin:0;display:inline-flex;align-items:center;gap:8px;font-size:15px}
+body:has(#minuteReview[open]) {overflow:hidden}
+#minuteReview {width:min(948px,94vw);max-width:100vw;padding:0;max-height:94dvh;border-radius:20px;background:#fff;overflow:hidden;font-size:16px;line-height:1.45}
+#minuteReview[open] {display:grid;grid-template-rows:auto 4px minmax(0,1fr) auto}
+#minuteReview::backdrop {background:#0b2132c7}
+#minuteReview .mrHead,#minuteReview .mrBottom {background:white;padding:10px 32px}
+#minuteReview .mrHead,#minuteReview .mrButtons {display:flex;align-items:center;justify-content:space-between;gap:18px}
+#minuteReview .mrHead strong {display:flex;align-items:center;gap:6px;letter-spacing:-.02em}
+#minuteReview .mrHead strong:before {content:"";height:12px;width:12px;border-radius:50%;background:#0873c6;margin-right:3px}
+#minuteProgress {color:#465f72;font-size:14px;font-weight:600}
+#minuteTrack {background:#e6eeef}
+#minuteTrack:after {content:"";display:block;width:var(--progress);height:100%;background:#088171}
+#minuteReview #minuteClose,#minuteReview #minuteRestart,#minuteReview #minuteBack {display:inline-flex;align-items:center;gap:7px;justify-content:center;color:var(--blue)}
+#minuteClose span {font:normal 23px/1 system-ui}
+#minuteResponse,#minuteReview caption {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+#minuteBody {display:grid;grid-template-columns:1fr 1.08fr;align-content:stretch;min-height:0;overflow:auto;overscroll-behavior:contain}
+#minuteBody>* {min-width:0;padding:clamp(22px,3vw,36px);overflow-wrap:anywhere}
+#minuteReview .mrLeft {background:#102b40;color:#fff}
+#minuteReview .mrTag,#minuteReview .mrRight h3,#minuteReview .mrCompare span {color:#93e5d7;font-weight:700;letter-spacing:.085em;text-transform:uppercase;font-size:12px}
+#minuteReview .mrRight h3 {color:#0a665f;margin:0 0 12px}
+#minuteTitle {font-size:clamp(31px,3.2vw,41px);letter-spacing:-.045em;line-height:1.06;font-weight:720;margin:12px 0 16px;text-wrap:balance;color:inherit}
+#minuteTitle:focus {outline:0}
+#minuteReview p {margin:0;color:inherit}
+#minuteReview .mrIntro {color:#e0e9f2;font-size:17px}
+#minuteReview .mrRight {background:#fff;display:flex;flex-direction:column;justify-content:center}
+#minuteReview .mrRight>p {color:#354e61}
+#minuteReview .mrRight .mrHint {font-size:14px;color:#516675;margin-top:12px}
+#minuteReview .mrDiagram {display:flex;align-items:center;justify-content:space-around;gap:14px;margin:26px 0 12px;text-align:center}
+.mrLift {display:grid;justify-items:center;gap:4px;color:#ffcbab;font-size:13px;font-weight:550}
+.mrLift b {font:700 26px/1.1 var(--mono)}
+.mrLift span {width:52px;height:54px;display:flex;gap:3px;padding:5px 5px 0;border:2px solid currentColor;border-bottom:0;border-radius:5px 5px 0 0}
+.mrLift i {background:#ffcbab;flex:1}
+.mrArrows {width:46%;max-width:152px;position:relative;font-size:13px;color:#d1e6f4}
+.mrArrows svg {display:block;width:100%}
+.mrArrows b {position:absolute;inset:0;display:grid;place-items:center}
+#minuteReview details {border:0;border-top:1px solid #ffffff45;padding:0;margin:20px 0 0;border-radius:0;background:transparent}
+#minuteReview summary {color:#fff;font-size:14px;font-weight:600;line-height:1.4;padding:12px 0}
+#minuteReview details p {color:#d8e6f0;font-size:14px;margin:4px 0 8px}
+#minuteReview details mark {background:#ffdfb6;color:#172c41}
+#minuteReview .mrChoices {display:grid;gap:10px;margin-top:19px}
+#minuteReview .mrChoices button {display:flex;align-items:center;gap:13px;text-align:left;border:1px solid #becdd3;border-radius:10px;font-size:16px;font-weight:550;padding:15px;line-height:1.4;background:white}
+#minuteReview .mrChoices button[aria-pressed=true] {border-color:#ad491e;background:#fff3e9;color:#803413}
+#minuteReview .mrChoices button span:first-child {width:23px;height:23px;border:1.5px solid #697f8e;border-radius:6px;flex-shrink:0;display:grid;place-items:center;line-height:1}
+#minuteReview .mrChoices button[aria-pressed=true] span:first-child {color:white;background:#9c4116;border-color:transparent;font-weight:700}
+#minuteReview .mrCompare {display:grid;gap:5px;margin-top:22px}
+#minuteReview .mrCompare span {font-size:11px}
+#minuteReview .mrCompare p {line-height:1.5}
+#minuteReview .mrCompare p+span {margin-top:11px;padding-top:14px;border-top:1px solid #ffffff40}
+#minuteReview .mrCompare mark {background:#ffdcb3;color:#4f2607;border-radius:3px;padding:0 2px;font-weight:650}
+#minuteReview .mrDecision,#minuteReview .mrLead {padding:15px 17px;border-radius:10px;margin-top:16px;line-height:1.45}
+#minuteReview .mrDecision {color:#77380f;background:#fff2e6}
+#minuteReview[data-frame="2"] .mrDecision {color:#07574c;background:#e6f6ef}
+#minuteReview .mrDecision p,#minuteReview .mrLead p {font-size:15px;margin-top:4px}
+#minuteReview .mrLead {color:#164d72;background:#eef6ff}
+#minuteReview .mrLead q {display:block;margin:7px 0;font-weight:550}
+#minuteReview .mrLead p {color:#3f596b;font-size:14px}
+#minuteReview .mrClock {border-top:1px solid #ffffff40;padding-top:21px;margin-top:24px;display:grid;gap:8px}
+#minuteReview .mrClock time {display:block;letter-spacing:-.055em;font:600 clamp(38px,5.6vw,68px)/1.1 var(--mono);color:#abf0dc}
+#minuteReview[data-frame="3"] .mrClock time {color:#ffcbab}
+#minuteReview .mrClock small {color:#c8dae5;font-size:14px}
+#minuteReview .mrExpiry {display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 10px;padding:15px 0;border-top:1px solid var(--line)}
+#minuteReview .mrExpiry span {grid-row:2;grid-column:1/-1;color:var(--sub);font-size:15px}
+#minuteReview .mrExpiry b {font-size:19px}
+#minuteReview .mrExpiry strong {justify-self:end;font-size:14px;color:#0a665f}
+#minuteReview[data-frame="3"] .mrExpiry strong {color:#9e4016}
+#minuteReview .mrTimeline {display:grid;gap:12px;list-style:none;padding:0;margin:20px 0 14px}
+#minuteReview .mrTimeline li {display:flex;gap:12px;align-items:baseline;color:#e0e9f2;font-size:15px}
+#minuteReview .mrTimeline time {font:600 15px var(--mono);color:#fff}
+#minuteReview .mrGap {padding-top:13px;border-top:1px solid #ffffff40;font-size:15px}
+#minuteReview .mrGap b {color:#ffcfad}
+#minuteReview table {font-size:15px;width:100%;border-collapse:collapse;line-height:1.35;margin-top:14px}
+#minuteReview th,#minuteReview td {padding:10px 5px;font-weight:550;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+#minuteReview th:first-child {text-align:left}
+#minuteReview thead th {font-size:13px;letter-spacing:0;text-transform:none;color:#516675}
+#minuteReview tbody tr:last-child :is(td,th) {color:#07574c;background:#e6f6ef;font-weight:700;border-bottom:0}
+#minuteReview .mrLinks {display:flex;flex-wrap:wrap;gap:0 16px}
+#minuteReview .mrLinks a {display:inline-flex;align-items:center;font-size:14px;font-weight:600;min-height:44px}
+#minuteReview .mrBottom {border-top:1px solid var(--line);padding-block:15px}
+#minuteReview .mrBottom small {display:block;text-align:right;color:#536878;font-size:13px;margin-top:7px}
+#minuteReview #minuteNext {width:auto;justify-content:center;gap:17px;margin-left:auto}
+#minuteReview #minuteNext span {font:inherit;line-height:1.3}
+#minuteReview #minuteNext b {font-size:20px;line-height:1}
+#minuteReview #minuteBack[disabled] {visibility:hidden}
+#minuteReview[data-frame="0"] #minuteBack {display:none}
+@media(max-width:740px) {
+  #minuteReview {width:100%;height:100dvh;max-height:100dvh;border-radius:0;margin:0}
+  #minuteReview .mrHead,#minuteReview .mrBottom {padding:7px 18px;gap:10px}
+  #minuteReview .mrHead strong span,#minuteClose span {display:none}
+  #minuteReview .mrHead strong {font-size:15px}
+  #minuteProgress {font-size:13px}
+  #minuteBody {grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  #minuteBody>* {padding:19px 21px}
+  #minuteReview .mrRight {justify-content:start}
+  #minuteTitle {font-size:29px;margin:6px 0 10px}
+  #minuteReview .mrIntro,#minuteReview .mrRight>p {font-size:15px}
+  #minuteReview .mrRight h3 {margin-bottom:7px}
+  #minuteReview .mrDiagram {margin:14px 0 7px;gap:8px}
+  #minuteReview .mrLift {gap:2px;font-size:12px}
+  #minuteReview .mrLift span {display:none}
+  #minuteReview .mrLift b {font-size:25px}
+  #minuteReview .mrArrows {max-width:107px;font-size:12px}
+  #minuteReview .mrCompare mark {white-space:nowrap}
+  #minuteReview details {margin:10px 0 -7px}
+  #minuteReview .mrChoices {gap:8px;margin-top:11px}
+  #minuteReview .mrChoices button {padding:11px 12px;font-size:15px}
+  #minuteReview .mrRight .mrHint {margin-top:8px;font-size:13px}
+  #minuteReview .mrButtons {gap:10px}
+  #minuteReview #minuteNext {font-size:15px;padding:10px 13px;gap:9px}
+  #minuteReview .mrBottom small {font-size:12px;text-align:center;margin:5px 0}
+  #minuteReview .mrLead,#minuteReview .mrDecision {margin-top:10px;padding:10px 14px}
+  #minuteReview[data-frame="1"] #minuteBody>* {padding-block:14px}
+  #minuteReview .mrCompare {margin-top:12px;gap:4px;font-size:15px}
+  #minuteReview .mrCompare p+span {margin-top:5px;padding-top:9px}
+  #minuteReview .mrClock {margin-top:15px;padding-top:13px;gap:6px}
+  #minuteReview .mrClock time {font-size:43px}
+  #minuteReview .mrExpiry {padding:10px 0}
+  #minuteReview .mrTimeline {gap:8px;margin:12px 0}
+  #minuteReview .mrGap {padding-top:10px}
+  #minuteReview table {font-size:14px;margin-top:10px}
+  #minuteReview th,#minuteReview td {padding-block:8px}
+}
+@media(max-width:370px){
+  #minuteReview .mrHead,#minuteReview .mrBottom {padding:5px 11px;gap:5px}
+  #minuteBody>* {padding:15px}
+  #minuteReview .mrHead strong {font-size:13px}
+  #minuteReview .mrHead strong:before {display:none}
+  #minuteReview #minuteNext {font-size:14px;gap:6px;padding:9px 10px}
+  #minuteReview #minuteBack span {display:none}
+  #minuteReview .mrBottom small {font-size:11px}
+  #minuteReview .mrTimeline li {font-size:14px;gap:9px}
+  #minuteReview .mrCompare mark {white-space:normal}
+  #minuteReview .mrHead strong,#minuteProgress,#minuteReview #minuteClose {font-size:12px}
+  #minuteTitle {font-size:25px}
+  #minuteReview .mrIntro {font-size:14px}
+  #minuteReview .mrRight h3 {margin-bottom:5px}
+  #minuteReview .mrChoices button {font-size:14px;padding:8px 10px}
+  #minuteReview .mrBottom {box-shadow:0 -4px 8px #0823370a}
+  #minuteReview .mrExpiry strong {font-size:13px}
+}
+@media(max-width:740px) and (max-height:740px) {
+  #minuteReview .mrTimeline {gap:3px;margin:9px 0}
+  #minuteReview .mrGap {margin-top:9px;padding-top:7px}
+  #minuteReview .mrRight,#minuteReview .mrLeft {padding-top:13px;padding-bottom:13px}
+  #minuteReview .mrLead,#minuteReview .mrDecision {margin-top:9px;padding:9px 10px}
+  #minuteReview table {font-size:13px}
+  #minuteReview th,#minuteReview td {padding:6px 3px}
+}
+@media(max-height:460px){
+  #minuteReview {max-height:100dvh}
+  #minuteReview .mrHead,#minuteReview .mrBottom {padding-block:1px}
+  #minuteReview .mrBottom small {display:none}
+}
+@media(forced-colors:active){
+  #minuteReview .mrChoices button,#minuteReview #minuteNext {border:1px solid ButtonText}
+  #minuteReview .mrChoices button[aria-pressed=true] {border:3px solid Highlight}
+  #minuteReview .mrChoices button span:first-child {border:1px solid ButtonText}
+  #minuteReview {border:2px solid CanvasText}
+  #minuteReview .mrHead strong:before,#minuteTrack:after {background:Highlight}
+  #minuteReview .mrLift i {background:CanvasText}
+}

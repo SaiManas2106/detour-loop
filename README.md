@@ -4,17 +4,19 @@
 
 At Boston’s Maverick station, one outage notice sent passengers from elevator 965 to 966. The other sent them back. Detour Loop is a personal agent for transit bulletin editors. It spots conflicts, finds affected draft lines and reopens decisions when the evidence changes. Editors choose what to publish.
 
-[**Try the demo →**](https://saimanas2106.github.io/detour-loop/demo/) · [**Verify the numbers →**](https://saimanas2106.github.io/detour-loop/verify/) · [One-minute guide](docs/entry-evidence.md) · [Sprite run](docs/verification.md)
+[**Try the one-minute review →**](https://saimanas2106.github.io/detour-loop/demo/#minute) · [Verify the numbers](https://saimanas2106.github.io/detour-loop/verify/) · [Judge’s guide](docs/entry-evidence.md) · [Sprite run](docs/verification.md)
 
-**Where it fits.** Before the next station update goes out, an editor needs to decide which sentence to pause, which options deserve a check and when to revisit an earlier decision. The editor keeps using their existing publishing tools. [Compare the workflows](docs/competition-review.md#questions-a-buyer-should-ask).
+**What an editor gets.** A list of sentences to pause, the notice behind each one and a reason to check again even when nobody has posted an update. The editor keeps using their existing publishing tools. [Compare the workflows](docs/competition-review.md#questions-a-buyer-should-ask).
 
 ## Try the decision in one minute
 
-Use the historical [Boston replay](https://saimanas2106.github.io/detour-loop/demo/). No sign-in. Your practice marks disappear on reload.
+[Open the historical Boston case](https://saimanas2106.github.io/detour-loop/demo/#minute). No sign-in. The draft is fictional. Your choices disappear on reload.
 
-1. **Catch the loop.** Select **05:02**, then **05:05**. Choose **Review the 2 flagged lines** and **Mark reviewed**. Both holds remain.
-2. **Advance to 08:00.** Neither notice changed. Why did the agent reopen the decision? At **10:15**, both notices finally mention a shuttle.
-3. **Check the role of search.** In [Evidence](https://saimanas2106.github.io/detour-loop/demo/#evidence), choose **Add Pinecone ranks**. A third line deserves a look. The two holds stay put.
+1. **Which lines would you pause?** Leave the number search selected or make your own choice. Compare it with Detour Loop. The alert heading connects Lewis Courtyard to elevator 966. A separate Pinecone result raises a question for the editor.
+2. **Mark reviewed at 05:05.** Advance one second from 07:02:23. Neither notice changed. Both estimates expired, so the two directions need another check.
+3. **See the 10:15 update.** Both notices now mention a shuttle. Verify that option before rewriting. Check how often the agent would ask for a fresh look across six periods of Boston alerts.
+
+The one-second transition runs on the [local watch](docs/between-checks.md). [Open the full demo](https://saimanas2106.github.io/detour-loop/demo/) for the four recorded Sprite checkpoints at 05:02, 05:05, 08:00 and 10:15.
 
 **Would a text search be enough?** [Compare the draft with the alert](https://saimanas2106.github.io/detour-loop/demo/#shortlist). “For step-free entry, use the Lewis Courtyard entrance.” That sentence never says *elevator* or *966*. Across five fictional drafts, numbers find 6 of 9 clear references, keywords find 8 and numbers plus local place names find all 9. [Inspect every method and exception](docs/shortlist.md).
 

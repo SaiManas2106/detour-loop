@@ -19,6 +19,24 @@
       <noscript>Enable JavaScript to try the review. No sign-in or network access is needed.</noscript>
     </div>
     <section id="walkDecision" hidden aria-label="Compare draft evidence"></section>
+    <dialog id="minuteReview" aria-labelledby="minuteTitle" aria-describedby="minuteProgress">
+      <div class="mrHead">
+        <strong>Maverick <span>· Blue Line</span></strong>
+        <span id="minuteProgress"></span>
+        <button id="minuteClose" aria-label="Close one-minute review">Close <span aria-hidden="true">×</span></button>
+      </div>
+      <div id="minuteTrack" aria-hidden="true"></div>
+      <div id="minuteBody" tabindex="0" role="region" aria-labelledby="minuteTitle"></div>
+      <div id="minuteResponse" role="status" aria-atomic="true"></div>
+      <div class="mrBottom">
+        <div class="mrButtons">
+          <button id="minuteBack"><span aria-hidden="true">←</span> Back</button>
+          <button id="minuteRestart" hidden>Restart</button>
+          <button id="minuteNext" class="walkPrimary"><span></span><b aria-hidden="true">→</b></button>
+        </div>
+        <small>Historical notices · Fictional draft · Practice only</small>
+      </div>
+    </dialog>
     <dialog id="shortStudy" aria-labelledby="shortTitle">
       <div class="shortTop"><span class="walkTag">Historical alerts · Example drafts</span>
         <button id="shortClose" autofocus>Close <span aria-hidden="true">×</span></button>

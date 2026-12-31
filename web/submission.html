@@ -67,16 +67,19 @@ hr{border:none;border-top:1px solid #dae2e4;margin:20px 0}
 <p><b>Deadline</b> · January 1 at 11:59 pm Pacific, January 2 at 08:59 in Sweden. <a href="@RULES@">Fly rules</a></p>
 <hr>
 <h2>One-minute rehearsal</h2>
-<p><b>The editor’s question</b> · Which sentence in yesterday’s bulletin needs a fresh check before I publish today?</p>
+<p><b>The editor’s question</b> · Which lines should I pause, and when do I need to check again?</p>
 <div class="practice">
 <span id="clock" role="timer" aria-label="Time remaining">1:00</span>
-<a href="@DEMO@#boston" target="_blank" rel="noopener">Open demo in a new tab</a>
+<a href="@DEMO@#minute" target="_blank" rel="noopener">Start the walkthrough</a>
+<a href="Detour-Loop-showcase.html#minute" target="_blank" rel="noopener">Practice offline</a>
 <progress max="60" value="0" aria-label="Rehearsal seconds elapsed"></progress>
 <div id="cue" aria-live="polite" aria-atomic="true"></div>
 <button type="button" id="rehearse">Start</button>
 <button type="button" id="reset">Reset</button>
-<p>Practice only. Nothing is recorded.</p>
+<p>Share just the demo tab. Leave the first line selected and start the timer. Nothing is recorded.</p>
 </div>
+<p>The one-second change comes from the local watch. The Sprite checked at 05:05 and 08:00. The reminder comparison uses every deadline as the baseline. Staff time saved is unmeasured.</p>
+<h2>After the minute</h2>
 <p><a href="@DEMO@#boston">Boston</a> · At 05:05 choose <b>Review the 2 flagged lines</b>, <b>Mark reviewed</b> and <b>Advance to 08:00</b>. Select 10:15 to check the revision.</p>
 <p><a href="@DEMO@#evidence">Evidence</a> · Add the Pinecone ranks. Two holds remain and a third line needs a look.</p>
 <p><a href="@DEMO@#impact">Impact</a> · The first reading list falls from 22 to 12 lines across five fictional drafts. A simple rule tied.</p>
@@ -155,12 +158,12 @@ for(const button of document.querySelectorAll('button[data-id]')){
   });
 }
 const cues=[
-  [0,'05:02 → 05:05 · Review both lines · Mark reviewed','I’m editing a station bulletin. The notice for elevator 965 sends riders to 966. The other notice sends them back. I’ll pause both directions.'],
-  [15,'Advance to 08:00 · Select 10:15','At eight the wording hasn’t changed, but both estimates have expired. The agent reopens my review. Over three hours after expiry, the update mentions a shuttle.'],
-  [30,'Evidence · Add Pinecone ranks','Back at 05:05, the Sprite used the Pinecone connector to search the draft. The third result raises a question about a courtyard lift. Both holds remain.'],
-  [43,'Impact · Compare the first read','Across five fictional drafts, editors would see twelve lines first instead of twenty-two. A simple rule tied.'],
-  [53,'Hand over · Reveal the heading','Would you keep this line about lift 858? Now reveal the missing heading.'],
-  [60,'Minute complete','Let the judge decide. Keep the two search examples ready for questions.']
+  [0,'Keep the number search selection · Compare','A rider needs a step-free exit. One notice sends them from lift 965 to 966. The other sends them straight back.'],
+  [12,'Lewis Courtyard · Mark reviewed at 05:05','Number search misses Lewis Courtyard. The alert connects that entrance to 966. Our Fly Sprite used Pinecone to surface another possible reference. Two holds, one question.'],
+  [26,'Watch the clock · Advance one second','I’ve reviewed the draft. With one second left on both estimates, that decision still stands.'],
+  [35,'Fresh review needed · See the 10:15 update','Now both estimates expire. Neither lift is confirmed working. Detour Loop asks me to check again before I publish.'],
+  [45,'Shuttle update · Compare reminder policies','The first edit came over three hours later. Across 12,348 historical alerts, Detour Loop kept 885 deadline checks and avoided 358 obsolete reminders. The editor decides what goes out.'],
+  [60,'Minute complete','Let the judge try another selection. Offer to verify the counts or compare search methods.']
 ];
 const start=document.getElementById('rehearse'),clock=document.getElementById('clock');
 const cue=document.getElementById('cue'),bar=document.querySelector('progress');

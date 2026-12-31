@@ -560,6 +560,71 @@ async function shortLists(p,fit){
   assert.equal(await at('#walkCard [aria-pressed=true]').textContent(),'05:05');
 }
 
+async function minuteStory(p,width){
+  const at=s=>p.locator(s), dialog=at('#minuteReview'), body=at('#minuteBody');
+  const forward=()=>at('#minuteNext').click();
+  const checkFrame=async n=>{
+    assert.equal(await dialog.getAttribute('data-frame'),String(n));
+    assert.ok(p.url().endsWith('#minute'));
+    assert.ok(await at('#minuteTitle:focus').count());
+    assert.deepEqual(await dialog.evaluate(el=>[el,...el.querySelectorAll('button,table,.mrLeft,.mrRight,#minuteBody')]
+      .filter(e=>e.clientWidth&&e.scrollWidth>e.clientWidth+1).map(e=>e.id||e.tagName)),[]);
+    assert.ok(await at('#minuteNext').evaluate(b=>b.getBoundingClientRect().bottom<=innerHeight+1));
+    if(n<4)assert.doesNotMatch(await body.textContent(),/10:13:55|10:14:09|shuttle|Wood Island/);
+  };
+  await at('#openMinute').focus();
+  await p.keyboard.press('Enter');
+  await checkFrame(0);
+  assert.ok(await at('#minuteBack').isDisabled());
+  const read=()=>at('[data-minute-line][aria-pressed=true]').evaluateAll(lines=>lines.map(l=>l.dataset.minuteLine));
+  assert.deepEqual(await read(),['m03']);
+  await body.locator('summary').click();
+  assert.match(await body.locator('details').innerText(),/695483[\s\S]*695484|695484[\s\S]*695483/);
+  await body.locator('summary').click();
+  for(const mask of (width===1366||width===390?[0,2,3,7,5,4,6,1]:[1])){
+    const ids=['m03','m01','m02'], wanted=ids.filter((id,i)=>mask&(1<<i));
+    for(const id of ids){
+      const b=at('[data-minute-line="'+id+'"]');
+      if((await b.getAttribute('aria-pressed')==='true')!==wanted.includes(id)){
+        await b.focus();
+        await p.keyboard.press('Space');
+      }
+    }
+    assert.deepEqual(await read(),wanted);
+    assert.equal(await at('#minuteCount').textContent(),wanted.length+' of 3 selected to pause');
+    await forward();
+    await checkFrame(1);
+    const reply=await at('#minuteChoiceSummary').textContent();
+    assert.match(reply,[/^Both directions/,/^One more line/,/^The busway direction/,/^You caught both/][mask&3]);
+    assert.equal(reply.includes('Blue Line sentence can stay'),!!(mask&4));
+    assert.deepEqual(await body.locator('mark').allTextContents(),['Lewis Courtyard','Lewis Courtyard']);
+    assert.match(await body.textContent(),/695484.*966.*Hold both.*courtyard lift.*Sprite.*Pinecone.*local rule.*result 3/);
+    if(mask!==1){
+      await at('#minuteBack').click();
+      await checkFrame(0);
+      assert.deepEqual(await read(),wanted);
+    }
+  }
+  for(const [frame,pattern] of [[2,/07:02:23.*Reviewed at 05:05.*1 second left/],
+    [3,/07:02:24.*Fresh review needed.*Recheck both lines/],
+    [4,/Wood Island.*10:13:55.*695483.*10:14:09.*695484.*3 h 11 min 31 s.*12,348.*Staff time saved is unmeasured/]]){
+    await forward();
+    await checkFrame(frame);
+    assert.match(await body.textContent(),pattern);
+  }
+  assert.deepEqual(await body.locator('tbody tr').allTextContents(),['Updates only00','Every deadline885358','Detour Loop8850']);
+  assert.deepEqual(await body.locator('a').evaluateAll(as=>as.map(a=>a.href)),
+    ['reminders','search'].map(id=>address.replace('demo/','verify/#')+id));
+  await at('#minuteRestart').click();
+  await checkFrame(0);
+  assert.deepEqual(await read(),['m03']);
+  await p.keyboard.press('Escape');
+  assert.ok(p.url().endsWith('#boston'));
+  assert.ok(await at('#openMinute:focus').count());
+  assert.equal(await body.textContent(),'');
+  assert.equal(await at('#practiceNote').isVisible(),false);
+}
+
 async function tour(p,width){
   const at=s=>p.locator(s);
   const click=s=>at(s).click();
@@ -573,6 +638,7 @@ async function tour(p,width){
   assert.equal(await at('#fullDesk').isVisible(),false);
   assert.equal(await at('#film').count(),Number(film));
   assert.match(await at('#walkCard').innerText(),/Hold conflicting directions/);
+  await minuteStory(p,width);
   await shortLists(p,fit);
   await fit();
   await at('[data-pick="0"]').focus();
@@ -736,6 +802,15 @@ async function tour(p,width){
         }
       }
       if(!published&&width===1366){
+        await p.goto(url+'#minute');
+        await p.locator('#minuteReview[open]').waitFor();
+        await p.locator('[data-minute-line=m01]').click();
+        await p.reload();
+        await p.locator('#minuteReview[open]').waitFor();
+        assert.ok(p.url().endsWith('#minute'));
+        assert.equal(await p.locator('[data-minute-line][aria-pressed=true]').count(),1);
+        await p.locator('#minuteClose').click();
+        assert.ok(p.url().endsWith('#boston'));
         await p.goto(url+'#shortlist');
         await p.locator('#shortClose').waitFor();
         await p.reload();

@@ -22,7 +22,8 @@ class ShowcaseTest(unittest.TestCase):
         for k in ("brief", "fullDesk", "walkStage", "backBrief", "tryBusan", "shiftNorway",
                   "walkMetrics", "walkOutcomes", "fieldAudit", "walkDecision", "decisionAudit", "headingAudit",
                   "clockAudit", "clockPeriod", "clockStudy", "clockClose", "shortlistAudit", "shortStudy",
-                  "shortClose", "shortStation", "shortRules", "verifyReview"):
+                  "shortClose", "shortStation", "shortRules", "verifyReview", "minuteAudit", "minuteReview",
+                  "minuteBody", "minuteNext", "minuteBack", "minuteClose", "minuteRestart"):
             self.assertEqual(page.count('id="' + k + '"'), 1)
         self.assertNotRegex(page, r'(?:src|href)="/|pcsk_|DL1-|private-reviews/')
         audit = json.loads(page.split('id="fieldAudit">', 1)[1].split('</script>', 1)[0])
@@ -36,6 +37,37 @@ class ShowcaseTest(unittest.TestCase):
             self.assertEqual(n, sum(year[key] for year in timing["periods"].values()))
         self.assertEqual((totals["ids"], totals["clock"], totals["stale"]), (12348, 885, 358))
         self.assertNotIn("clockAudit", payload(page))
+        story = json.loads(page.split('id="minuteAudit">', 1)[1].split('</script>', 1)[0])
+        self.assertEqual(story["baseline"], ["m03"])
+        self.assertEqual(story["holds"], ["m03", "m01"])
+        self.assertEqual(story["lead"], "m05")
+        due = timing["incident"]["due"]
+        self.assertEqual(story["boundary"], [dict(at=due-1, checked=True, action="hold"),
+                                             dict(at=due, checked=False, action="review")])
+        first = timing["incident"]["update"]
+        self.assertEqual(story["edits"], [[first, "695483"], [first+14, "695484"]])
+        self.assertNotIn("minuteAudit", payload(page))
+
+    def test_story_rejects_an_invented_rank_mislabeled_line_or_early_edit(self):
+        timing = showcase.clock_audit.demo(showcase.clock_audit.verified_data())
+        raw = self.replay.split('id="recording">', 1)[1].split('</script>', 1)[0]
+        for field in ("rank", "hold", "heading", "revision", "exit", "estimate"):
+            recording = json.loads(raw)
+            _, both, _, update = recording["observations"]["maverick"]
+            if field == "rank":
+                both["additional_review"][0]["rank"] = 1
+            elif field == "hold":
+                next(d for d in both["drafts"] if d["id"] == "m02")["action"] = "hold"
+            elif field == "heading":
+                next(n for n in both["notices"] if n["lift"] == "966")["header"] = ""
+            elif field == "revision":
+                update["notices"][0]["modified"] -= 1
+            elif field == "exit":
+                both["links"] = [r for r in both["links"] if r["use"] != "exit"]
+            else:
+                both["notices"][0]["end"] += 1
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "one-minute"):
+                showcase.minute_review.build(recording, timing)
 
     def test_calendar_comparison_rejects_mismatched_year_or_count(self):
         study = showcase.clock_audit.verified_data()

@@ -10,7 +10,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools import clock_audit, closure_edits, field_loss, number_edits, reach, replay, second_look, workload, where_lift
-from tools import shortlist
+from tools import minute_review, shortlist
 
 
 def alternative():
@@ -154,21 +154,21 @@ def validate(html):
     ]
     if not all(checks):
         raise ValueError("The guided review is inconsistent with the current replay")
-    return second_look.build(study)
+    return second_look.build(study), data
 
 
 def build(movie=None):
     """Make a self-contained, read-only guided review from the current source."""
     html = replay.page()
-    comparison = validate(html)
+    comparison, data = validate(html)
     folder = ROOT / "web"
     brief = (folder / "brief.html").read_text(encoding="utf-8")
     mark = html.split('<link rel="icon" href="', 1)[1].split('"', 1)[0]
     brief = brief.replace('src="/mark.svg"', f'src="{mark}"')
     css = "\n".join((folder / f).read_text(encoding="utf-8") for f in
-                    ("brief.css", "outcomes.css", "decision.css", "locations.css", "shortlist.css"))
+                    ("brief.css", "outcomes.css", "decision.css", "locations.css", "shortlist.css", "minute.css"))
     script = "\n".join((folder / f).read_text(encoding="utf-8") for f in
-                       ("outcomes.js", "decision.js", "locations.js", "shortlist.js", "brief.js"))
+                       ("outcomes.js", "decision.js", "locations.js", "shortlist.js", "minute.js", "brief.js"))
     # Keep the new field comparison separate from the verified Sprite replay.
     field = json.dumps(reach.public(), ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     panel = '<script type="application/json" id="fieldAudit">' + field + '</script>'
@@ -198,6 +198,8 @@ def build(movie=None):
     panel += '<script type="application/json" id="headingAudit">' + heading + '</script>'
     clock = json.dumps(clock_audit.demo(clock_audit.verified_data()), separators=(",", ":"))
     panel += '<script type="application/json" id="clockAudit">' + clock + '</script>'
+    minute = json.dumps(minute_review.build(data, json.loads(clock)), separators=(",", ":"))
+    panel += '<script type="application/json" id="minuteAudit">' + minute + '</script>'
     search = json.dumps(shortlist.calculate(), separators=(",", ":")).replace("<", r"\u003c")
     panel += '<script type="application/json" id="shortlistAudit">' + search + '</script>'
     html = html.replace("</head>", "<style>" + css + "</style></head>", 1)

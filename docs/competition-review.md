@@ -10,12 +10,19 @@ Detour Loop is a personal second reader for that editor. It checks the underlyin
 
 ## See the decision change in one minute
 
-| Time | What to do in the [Maverick replay](https://saimanas2106.github.io/detour-loop/demo/#boston) | What to check |
+Open [the one-minute review](https://saimanas2106.github.io/detour-loop/demo/#minute). Try it once with the number search selection and invite a second pass with any combination of lines. The draft is fictional. The notices are historical.
+
+| Time | What to do | What the editor learns |
 |---|---|---|
-| 0–15 s | Move from **05:02** to **05:05**. Read the arrows in both directions. | Alert 695483 sends someone from 965 to 966. Alert 695484 sends them back. Hold the two affected directions. |
-| 15–30 s | Choose **Review the 2 flagged lines**, **Mark reviewed**, then **Advance to 08:00**. | The words are identical. Both estimates have expired. The earlier acknowledgement belongs to an older observation. |
-| 30–45 s | Choose **10:15**, then [Evidence](https://saimanas2106.github.io/detour-loop/demo/#evidence) and **Add Pinecone ranks**. | At 10:15 both notices mention a shuttle. Evidence revisits 05:05. Ranking adds a question about a courtyard lift. The two holds come from the notices. |
-| 45–60 s | [Search the draft](https://saimanas2106.github.io/detour-loop/demo/#shortlist). Switch from numbers to **Numbers + places**. | “For step-free entry, use the Lewis Courtyard entrance.” The location connects this sentence to the alert. There’s no lift number to search for. |
+| 0–12 s | Read the two arrows. Keep the preselected line and choose **Compare with Detour Loop**. | Alert 695483 sends riders from lift 965 to 966. Alert 695484 sends them back. A number search only flagged the busway sentence. |
+| 12–26 s | Point to **Lewis Courtyard** in the draft and the original heading. Choose **Mark reviewed at 05:05**. | The place name connects a second direction to 966. Elsewhere in the draft, a local rule flags Pinecone’s third result as a question. Only the two supported directions go on hold. |
+| 26–35 s | Check the two estimates at 07:02:23. Choose **Advance one second**. | The local watch remembers the decision until the estimates expire. |
+| 35–45 s | Look for a fresh review at 07:02:24. Select **See the 10:15 update**. | Neither notice changed at expiry. The editor still needs confirmation. Waiting for new wording would have left a gap of over three hours. |
+| 45–60 s | Confirm what changed and choose **Verify counts**. | Ask operations about the shuttle before rewriting. Across 12,348 Boston alerts, the replay kept all 885 deadline checks and avoided 358 obsolete reminders compared with keeping every announced deadline. |
+
+**Why use this alongside an alert console?** An editor covering the next shift can see which sentences depend on which lift, why a previous review expired and what to confirm before publishing. A calendar can match the reminder count. A place index can find the sentence. The demonstration links both to the same decision. For a pilot, compare missed holds, unnecessary holds and review time against the team’s existing workflow. Staff time saved is unmeasured.
+
+**What actually ran?** The [recorded Sprite checks](https://saimanas2106.github.io/detour-loop/demo/#boston) were at 05:02, 05:05, 08:00 and 10:15. The adjacent seconds are a separate [local watch test](between-checks.md). To inspect the search result, open [Evidence](https://saimanas2106.github.io/detour-loop/demo/#evidence) and choose **Add Pinecone ranks**. Then [compare number, keyword and place search](https://saimanas2106.github.io/detour-loop/demo/#shortlist).
 
 **Give the next decision to the judge.** Would you reuse [the line about lift 858](https://saimanas2106.github.io/detour-loop/demo/#heading)? Reveal the heading before deciding. For a second example, [compare two real revisions](https://saimanas2106.github.io/detour-loop/changes/).
 

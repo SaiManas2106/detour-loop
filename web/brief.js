@@ -39,18 +39,21 @@
   // Use only facts visible at the selected checkpoint. The later edit is not
   // available for the 08:00 decision. The annual counts are a local replay.
   const timing=JSON.parse($('#clockAudit').textContent);
+  const minute=createMinuteReview(recording,JSON.parse($('#minuteAudit').textContent),timing,setFragment);
   const shortlist=createShortlistGuide(recording,JSON.parse($('#shortlistAudit').textContent),setFragment);
   const studyBox=$('#clockStudy'), period=$('#clockPeriod');
   const numberOf=n=>n.toLocaleString('en-US');
   const interval=n=>[n>=3600?Math.floor(n/3600)+' h':'',Math.floor(n%3600/60)+' min',n%60+' s'].filter(Boolean).join(' ');
   function story(){
     const snap=snapshots[picked[0]], {due,check,update}=timing.incident;
+    $('#openMinute').hidden=picked[0]!==1;
+    $('#walkReview').className=picked[0]===1?'walkLink mrShortcut':'walkPrimary';
     const elapsed=snap.at===check, edited=snap.at>=update;
     const title=$('#walkTitle'), intro=host.querySelector('.walkIntro'), track=$('#clockTrack');
     title.textContent=edited?'What if we’d waited?':elapsed?'Why check again?':scenarios[0][1];
     intro.textContent=edited?'The first edit came '+interval(update-due)+' after both estimates expired. Waiting for new wording would have missed the 08:00 check.':
       elapsed?'Both estimates expired '+interval(snap.at-due)+' ago. A quiet feed doesn’t tell you whether either elevator is working.':
-      snap.status==='loop'?'Two alerts send riders back and forth between broken elevators. Detour Loop checks your station bulletin and flags the directions to hold.':scenarios[0][2];
+      snap.status==='loop'?'A rider needs a step-free exit. Two outage notices send them in a circle. See which lines Detour Loop asks the editor to pause and when to check again.':scenarios[0][2];
     track.hidden=!(elapsed||edited);
     track.replaceChildren();
     if(track.hidden)return;
@@ -312,6 +315,7 @@
         ' location edits in a controlled test, up from '+(before.changed+before.omitted)+'.</p>':'';
     host.innerHTML='<div><div class="walkTag">'+tag+'</div><h1 tabindex="-1" id="walkTitle">'+title+'</h1><p class="walkIntro">'+summary+'</p>'+proofLine+
       (step===0?'<ol id="clockTrack" aria-label="What the editor knows in Boston" hidden></ol>'+
+        '<button id="openMinute" class="walkPrimary" aria-haspopup="dialog">Try the one-minute review <span aria-hidden="true">→</span></button>'+
         '<button id="walkReview" class="walkPrimary" aria-controls="practiceLines"><b id="walkReviewLabel"></b><span aria-hidden="true">→</span></button>':'')+'</div>'+
       '<section class="walkPaper" id="walkCard" aria-label="Review example"></section>'+
       '<div class="walkFoot">'+(step===3?'<button id="tryDecision" class="walkPrimary">Try an editor’s decision <span aria-hidden="true">→</span></button>':'')+
@@ -349,7 +353,14 @@
     const key=location.hash.slice(1);
     if(studyBox.open)studyBox.close();
     shortlist.dismiss();
-    if(key==='shortlist'){
+    minute.dismiss();
+    if(key==='minute'){
+      picked[0]=1;
+      step=0;
+      section='impact';
+      render(false);
+      minute.open();
+    }else if(key==='shortlist'){
       picked[0]=1;
       step=0;
       section='impact';
@@ -389,6 +400,7 @@
   host.onclick=event=>{
     const btn=event.target.closest('button');
     if(!btn)return;
+    if(btn.id==='openMinute')return minute.open();
     if(btn.id==='openShortlist')return shortlist.open();
     if(btn.id==='openClock'){
       openClock();
