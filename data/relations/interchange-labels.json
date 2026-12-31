@@ -1,0 +1,72 @@
+[
+  {
+    "id": "midland",
+    "agency": "Transperth",
+    "lang": "en",
+    "group": "familiar-conditional",
+    "src": "indexed",
+    "url": "https://www.parliament.wa.gov.au/Hansard/hansard.nsf/7b5c8f11c849f36648257f4c001a6c0d/4ebe23227e4729bf48257e11001a556a/%24FILE/C39%20S1%2020150319%20All.pdf#page=77",
+    "sha256": "91f61cb61acc151ec2d6f0a20b5839d98814723f41345b5d83c82f2cb5ef9ad5",
+    "normalized": "4fbf76c5c0732169f0e11b3500fe397ddd857f1fe13d23ad77549603719a508f",
+    "pattern": "66b46babab10ac38d1973c0eb9d408599b981b54b3d6923adfae65d86114017c",
+    "length": 671,
+    "subject": "3-13",
+    "routes": [
+      [
+        "1-13",
+        "2",
+        "4-13"
+      ],
+      [
+        "2-13",
+        "6",
+        "4-13"
+      ]
+    ],
+    "expected": [
+      "1-13",
+      "2",
+      "2-13",
+      "4-13",
+      "6"
+    ],
+    "affected": null,
+    "family": "Perth parliamentary guidance",
+    "original_id": "2607d"
+  },
+  {
+    "id": "platform-seven",
+    "agency": "Transperth",
+    "lang": "en",
+    "group": "familiar-conditional",
+    "src": "indexed",
+    "url": "https://www.parliament.wa.gov.au/Hansard/hansard.nsf/7b5c8f11c849f36648257f4c001a6c0d/4ebe23227e4729bf48257e11001a556a/%24FILE/C39%20S1%2020150319%20All.pdf#page=78",
+    "sha256": "00831f6659dbd9ed2f510d9c8635718660d6d8bb69ed54ac720fb478e4d0f1b2",
+    "normalized": "7e2ad3215e0e1855f11c5feff101ee19071df739bcc53031065ad68c1a5f87d2",
+    "pattern": "48bd5cbea2a1728eb1bdf8d9adc00b5664d13a4a9087de1488df6870fe410040",
+    "length": 426,
+    "subject": "2-13",
+    "routes": [
+      [
+        "1-13",
+        "2",
+        "6"
+      ],
+      [
+        "3-13",
+        "4-13",
+        "6"
+      ]
+    ],
+    "expected": [
+      "1-13",
+      "2",
+      "3-13",
+      "4-13",
+      "6"
+    ],
+    "affected": null,
+    "family": "Perth parliamentary guidance",
+    "original_id": "2609b"
+  }
+]
