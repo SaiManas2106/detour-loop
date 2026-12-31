@@ -1,0 +1,15 @@
+{
+  "codes": {"D": "direct", "I": "incomplete", "U": "unclear"},
+  "pairs": {
+    "cata":   ["II", "II", "II", "DI", "DD", "DI", "DI", "DI", "DI", "DI", "DI", "DI", "DI", "DI", "UI"],
+    "manche": ["DI", "DI", "DI", "II", "DI", "DI", "DU", "DI", "DI", "DI", "UI", "DI", "DI", "DI", "DI"],
+    "cat":    ["UI", "DI", "DI", "DI", "II", "DI", "DI", "DI", "DI", "DI", "DI", "DI", "DI", "DI", "DI"],
+    "coach":  ["DD", "DI", "DI", "DI", "DI", "UI", "DI", "DD", "DU", "DI", "DD", "DU", "DU", "DD", "DI"]
+  },
+  "notes": {
+    "cata": "Schedule and trip-planning pointers do not supply a specific departure or route. Two tools explain tracking. The collection location cannot establish an individual item was found.",
+    "manche": "A variable-price referral lacks an amount. Documents for minors overlap with travel eligibility. Delivery information does not clearly resolve missing tickets.",
+    "cat": "Encouragement does not settle whether booking is required. Conditions for making a change do not give instructions for making it.",
+    "coach": "Several booking, student fare, free pass and tracking answers overlap. A continuous operating day does not clearly identify a first departure."
+  }
+}

@@ -57,10 +57,16 @@ def private(stream):
     return obj["question"], lines, chosen
 
 
-def decision(query, lines, chosen, scores):
+def decision(query, lines, chosen, scores, conditions=False):
     result = evaluate(query, lines, chosen, scores)
-    return dict(selected=result.selected, missing=result.missing, extra_for_detail=result.expanded,
-                compare=result.compare, visible=result.visible, manual_review_required=True)
+    outcome = dict(selected=result.selected, missing=result.missing, extra_for_detail=result.expanded,
+                   compare=result.compare, visible=result.visible, manual_review_required=True)
+    if conditions:
+        from condition_review import review
+        scoped = review(query, lines, result)
+        outcome.update(visible=scoped.visible, compare=scoped.compare, context_only=scoped.contextual,
+                       check_conditions=scoped.prompts, differences=scoped.differences, inspect_first=scoped.preferred)
+    return outcome
 
 
 def main():
@@ -69,6 +75,7 @@ def main():
     source.add_argument("--case", choices=tuple(examples()), help="Read one fictional case with recorded scores")
     source.add_argument("--stdin", action="store_true", help="Read one local JSON draft, output IDs only")
     parser.add_argument("--models", type=Path, help="Local model directory, required for new text")
+    parser.add_argument("--conditions", action="store_true", help="Explain conflicting trip conditions")
     parser.add_argument("--select", nargs="+", help="Compare these line IDs in the fictional case")
     args = parser.parse_args()
     if args.stdin and (not args.models or args.select):
@@ -81,7 +88,7 @@ def main():
             chosen = args.select or lexical(query, lines)[:2]
         scores = (Verifier.open(args.models).scores(query, lines) if args.models
                   else locked("scenario-scores", SCORES)[args.case])
-        outcome = decision(query, lines, chosen, scores)
+        outcome = decision(query, lines, chosen, scores, conditions=args.conditions)
     except Exception:
         parser.exit(2, "Comparison unavailable. Check the input and model files. Review the draft manually.\n")
     if args.stdin:
@@ -91,10 +98,16 @@ def main():
     print(query)
     for k in outcome["visible"]:
         reason = "Selected" if k in chosen else ("Compare" if k == outcome["compare"] else "Detail check")
+        if k in outcome.get("context_only", ()):
+            reason = "Context only"
         print(f"{reason} · {k}  {lines[k]}")
+        if k in outcome.get("differences", {}):
+            print("  Check", ", ".join(outcome["differences"][k]), "against the question.")
+    if outcome.get("inspect_first") is not None:
+        print("Inspect", outcome["inspect_first"], "first for the matching condition.")
     if outcome["missing"]:
         print("Ask the operator about", ", ".join(outcome["missing"]))
-    if outcome["compare"] is None:
+    if outcome["compare"] is None and outcome.get("inspect_first") is None:
         print("No clear preference for another line.")
     print("Check the wording and conditions yourself. Nothing was approved or saved.")
 
