@@ -16,3 +16,13 @@ Freeze the guard on GitHub before choosing or inspecting external questions for 
 Compare each question with its own published answer, then with only the next answer on that page, wrapping around at the end. Count requests to ask the operator in each condition. Report paired changes, all questions and the subset where the guard recognized a detail. Keep ambiguous matches visible. Nearby answers can share facts and official answers can refer elsewhere. This is a sensitivity test for removing source text, with no automatic judgment that an answer is correct. It does not estimate precision on unseen agencies, rider safety or end-to-end search performance.
 
 Publish the URLs, selection, text hashes and outputs. Keep the page captures out of Git. A changed web page must fail the fixed comparison rather than silently replacing the source. No private accounts, write requests, passenger submissions or live transit decisions.
+
+## Selected before scoring
+
+The [source parser](../tools/faq_probe.py) pins each complete ordered list before scoring. The question must contain a question mark and have nonempty answer text. Normalize whitespace, keep the full answer as one evidence item and ignore navigation, decorative icons and feedback controls.
+
+- [Space Coast Area Transit](https://321transit.com/faq) has 279 button and answer pairs in the general FAQ.
+- [East Bay Paratransit](https://eastbayparatransit.org/frequently-asked-questions/) has 11 question headings followed by text blocks.
+- [Capitol Corridor](https://www.capitolcorridor.org/faq/) has 25 question headings in its accordion. Topic labels without a question mark stay out.
+
+The first ten per source remain the primary comparison. A separate exploratory check retains the remaining pairs on each page. Wrap only within the remaining portion of that same page. One extra East Bay row has no partner and stays out of the comparison. The additional results will be dominated by Space Coast. Report these separately. Never score a changed source as the same evaluation.
