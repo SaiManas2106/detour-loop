@@ -1,5 +1,7 @@
 # Pinecone on Sprites 2
 
+**December 31 · [Find the ferry, then withdraw the cited line](https://saimanas2106.github.io/detour-loop/citations/).** Five fresh hybrid searches used the existing search-only endpoint. A second process reused all five results, reopened two answers and rejected their old reviews. [How to reproduce the example](citations.md) · [Run record](../data/citation-run.json)
+
 The connector ranks an editor's own draft sentences for review. A sentence may say “Lewis Courtyard” without naming elevator 966. Lexical and semantic rankings can disagree. Review the separate ranks and test whether the combined ranking improves recall over IDs, known aliases and text search. Only the time-filtered advisory records establish conflicts. A missing search result can never clear a route.
 
 **Verified on December 28, 2026.** On a private Sprite the connector accepted 22 example lines. Searches returned the expected known ID at all five stations. After setup the policy allowed just the document search path and a list request returned HTTP 403. A suspended Sprite woke for the comparison. The [full run](../data/sprite-trace.json) includes 11 new hybrid searches, three cache hits and six idle observations. See the [verification record](verification.md) for boundaries. Offline gateway tests use mocks. The local demo needs no account.

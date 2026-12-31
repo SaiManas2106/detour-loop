@@ -10,6 +10,8 @@ Detour Loop shows transit editors which directions to pause when two elevator ou
 2. **Mark reviewed at 05:05** and **Advance one second** from 07:02:23. The local watch asks you to check both directions again at 07:02:24. Neither notice changed.
 3. **See the 10:15 update** and choose **Verify counts**. Across 12,348 Boston alerts, the replay kept 885 checks and avoided 358 obsolete reminders compared with keeping every deadline. [Compare the methods](competition-review.md#see-the-decision-change-in-one-minute). Staff time saved is unmeasured.
 
+**What did Pinecone and the Sprite each contribute?** [Try a separate, fictional shift](https://saimanas2106.github.io/detour-loop/citations/). Ask for the last boat. Pinecone’s full-text pair misses the ferry. Meaning and hybrid both find it. Withdraw the departure after a program restart. The two answers that cited it reopen without a new search. [Inspect the five-query run](citations.md).
+
 **Check the evidence yourself.** Run `node tools/recount.cjs` in a clean download. This separate calculation checks 66 public files without importing the app. Add `--build` for the offline viewer. [How to check the records](verification.md#recount-the-results-without-running-the-app).
 
 | What would change your mind? | Check the result in your browser |

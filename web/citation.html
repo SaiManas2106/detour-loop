@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="@POLICY@">
+<meta name="referrer" content="no-referrer">
+<title>Which answers change? · Detour Loop</title>
+<style>@CSS@</style>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="https://saimanas2106.github.io/detour-loop/demo/#minute">
+<svg aria-hidden="true" viewBox="0 0 38 38" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 6h-8a11 11 0 0 0 0 22h7m-6-6 7 6-7 6"/><path d="M16 10h8a11 11 0 0 1 0 22h-1M23 4l-7 6 7 6"/></svg>
+Detour Loop</a><span>Recorded run · Fictional drafts</span>
+<a class="plain" href="#compare">Check all 85 questions ↓</a></nav></header>
+<main class="wrap">
+<div class="steps"><ol id="stage"><li>Find the source</li><li>Resume the shift</li><li>Recheck the answers</li></ol><button id="restart">Start over</button></div>
+<section class="story" aria-label="Review a station bulletin">
+<div class="intro">
+<div id="label" class="tag"></div>
+<h1 id="title" tabindex="-1"></h1>
+<p id="lead"></p>
+<div id="diagram"></div>
+</div>
+<div class="sheet">
+<div id="desk"></div>
+<div class="actions"><button id="next"></button><button id="back">Back</button></div>
+</div>
+</section>
+<noscript>Enable JavaScript for the exercise, or use the written comparison below.</noscript>
+<p id="update" role="status" class="visuallyHidden"></p>
+<div class="footnote"><p><b>What actually ran?</b> A private Fly Sprite made five Pinecone searches on December 31. The test scripted the editor’s choices for four answers. A second process read the saved results with search disabled. This page replays those records on your device.</p><a class="plain" href="https://github.com/SaiManas2106/detour-loop/blob/main/data/citation-run.json" target="_blank" rel="noopener noreferrer">Inspect the run ↗</a></div>
+
+<section id="compare" aria-labelledby="auditTitle">
+<div class="tag">Pinecone · Recorded comparison</div>
+<h2 id="auditTitle">Does meaning find what words miss?</h2>
+<p>Choose a method to see its results. A question counts as complete only when the list includes every required line. The first three methods use different ranks from the same Pinecone response.</p>
+<div id="totals" role="group" aria-label="Choose a search method"></div>
+<p class="hint" id="score"></p>
+<div class="audit">
+<div>
+<label for="question">Inspect a question</label>
+<select id="question"></select>
+<div id="shortcuts" role="group" aria-label="Example questions">
+<button data-show="forgeR01">Tied lifts</button>
+<button data-show="pierQ07">Last boat</button>
+<button data-show="glenQ06">Shared miss</button>
+<button data-show="pierQ05">No answer</button>
+</div>
+<h3 id="query"></h3>
+<p id="outcome"></p>
+<details id="all"><summary>Check all 12 draft lines</summary><div id="source"></div></details>
+</div>
+<div><div class="tag" id="method"></div><div id="returned"></div><p id="reason"></p></div>
+</div>
+<p class="notes">The 85 questions cover nine fictional stations. All methods returned suggestions on the 33 questions with no answer. The 52 answerable cases measure coverage of a reading list. They cannot establish accuracy on new agencies or time saved by staff. Only five questions were rerun in the December 31 test.</p>
+<a class="plain" href="https://github.com/SaiManas2106/detour-loop/blob/main/docs/citations.md" target="_blank" rel="noopener noreferrer">Read the methods and reproduce the results ↗</a>
+</section>
+</main>
+<footer class="wrap">Editor practice only · No live travel information · Reload to reset</footer>
+<script id="data" type="application/json">@DATA@</script>
+<script>@JS@</script>
+</body></html>

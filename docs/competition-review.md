@@ -28,6 +28,8 @@ Open [the one-minute review](https://saimanas2106.github.io/detour-loop/demo/#mi
 
 ## Questions a buyer should ask
 
+**Which answers depended on this one sentence?** [Try the ferry withdrawal](https://saimanas2106.github.io/detour-loop/citations/). Pinecone finds the ferry when the editor asks for a boat. The Sprite remembers which answers used that line, even after the program exits. Removing it reopens both affected answers and leaves two unrelated citations intact. Across 52 answerable fictional questions, the first two meaning results contain every required line for 51. Hybrid covers 47 and full text covers 43. All three methods also retrieve suggestions on all 33 unsupported questions. [Inspect the source, counterexamples and separate five-query run](citations.md).
+
 [Practice 14 questions and follow-ups](judge-questions.md) · [Check the local reader against three rules](number-search.md)
 
 **Why use AI if a simple rule works?** Use the simplest tool that covers the job. The frozen standalone reader led the strongest field-based rule on **270 vs 267 of 276 versions** for both lift roles. Requiring every revision to match reverses the order to **124 vs 125 of 130 alerts**. Both missed 904 at Haymarket. Neither score establishes generalization. Show the editor how to question a specific sentence, inspect the original and retain the history when a second alert changes.
@@ -89,7 +91,7 @@ Checked December 31, 2026 against [Fly’s rules](https://fly.io/hackmas/), the 
 |---|---|
 | Build during December 26 to January 1 | [First commit](https://github.com/SaiManas2106/detour-loop/commit/6c4ae38482a7c060bd566f212f56974056af8102) on December 28 and [development history](progress.md). AI assistance is allowed. |
 | Fly.io account and applicable terms | An existing account was used for the private run. The entrant remains responsible for personal eligibility and ongoing compliance. |
-| Personal agent running on a Fly Sprite with a Sprites connector | [December 30 private run](verification.md) on a pinned revision. Across 20 observations, 11 searches used Pinecone via Sprites, three reused rankings and six were skipped. The rerun matched 62 ranks and scores. The public tour is a replay. New local analyses have a separate scope. |
+| Personal agent running on a Fly Sprite with a Sprites connector | [December 30 watchlist](verification.md) on a pinned revision. Across 20 observations, 11 searches used Pinecone via Sprites, three reused rankings and six were skipped. A [December 31 exercise](citations.md) used five fresh searches and a process restart on the private Sprite. Both public pages replay recorded results. |
 | Public source, demo and short description | [Repository](https://github.com/SaiManas2106/detour-loop) · [one-minute review](https://saimanas2106.github.io/detour-loop/demo/#minute) · [two-sentence description](entry-evidence.md). No sign-in. If the link opens the Boston overview, select **Try the one-minute review**. |
 | Public post with a short demo tagging @flydotio | **Pending.** Use X, Bluesky, LinkedIn or Reddit. Check the post and the two public links signed out. A volunteer invitation does not satisfy this step. |
 | Submit the form | **Pending.** Include name, contact email, Fly email if different, agent name, description, connector, repository, demo and tagged post URL. Additional judge notes are optional. Keep the receipt private. |

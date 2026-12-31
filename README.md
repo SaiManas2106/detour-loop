@@ -8,6 +8,8 @@ At Boston’s Maverick station, one outage notice sent passengers from elevator 
 
 **What an editor gets.** A list of sentences to pause, the notice behind each one and a reason to check again even when nobody has posted an update. The editor keeps using their existing publishing tools. [Compare the workflows](docs/competition-review.md#questions-a-buyer-should-ask).
 
+**What does Pinecone change?** [Find the last boat, then withdraw its departure time](https://saimanas2106.github.io/detour-loop/citations/). A word search shows a bus detour. Pinecone’s meaning search finds the ferry. After a restart on a Fly Sprite, two answers reopen with no new search. [Inspect the five-query run and all 85 fictional questions](docs/citations.md).
+
 ## Try the decision in one minute
 
 [Open the historical Boston case](https://saimanas2106.github.io/detour-loop/demo/#minute). No sign-in. The draft is fictional. Your choices disappear on reload.

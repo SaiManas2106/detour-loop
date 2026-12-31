@@ -25,6 +25,7 @@ DESCRIPTION = ("Detour Loop shows transit editors which directions to pause when
                "send riders in a circle. It runs on a Fly Sprite, uses the Pinecone connector to find related "
                "draft lines and reopens the review when an estimate expires.")
 DEPLOYED = {
+    "citations/": "e75eacaac9ae6acd76af186b8687f2af9b451404d22f184c5c1d62a99fd297db",
     "verify/": "5c14ce65d5bebe787ea3bfddfbac7e8e904f3ae6218067b63de750cd52237994",
     "briefing/": "3762b39550bab7d0636773b438e1fe8f7e7a6ba76d4162bd3a4727060e47185d",
     "changes/": "3070fa85c683f8b3d24430fc05972eed1245a568192541be937de27ef9312461",
@@ -196,6 +197,8 @@ def guide(f):
 1. **Compare with Detour Loop.** Keep the preselected busway line or make your own choice. Alert 695484 connects Lewis Courtyard to lift 966. A separate Pinecone result raises a question for the editor.
 2. **Mark reviewed at 05:05** and **Advance one second** from 07:02:23. The local watch asks you to check both directions again at {c['expiry']}. Neither notice changed.
 3. **See the 10:15 update** and choose **Verify counts**. Across {c['ids']:,} Boston alerts, the replay kept {c['clock']} checks and avoided {c['stale']} obsolete reminders compared with keeping every deadline. [Compare the methods](competition-review.md#see-the-decision-change-in-one-minute). Staff time saved is unmeasured.
+
+**What did Pinecone and the Sprite each contribute?** [Try a separate, fictional shift]({SITE}citations/). Ask for the last boat. Pinecone’s full-text pair misses the ferry. Meaning and hybrid both find it. Withdraw the departure after a program restart. The two answers that cited it reopen without a new search. [Inspect the five-query run](citations.md).
 
 **Check the evidence yourself.** Run `node tools/recount.cjs` in a clean download. This separate calculation checks 66 public files without importing the app. Add `--build` for the offline viewer. [How to check the records](verification.md#recount-the-results-without-running-the-app).
 
@@ -451,6 +454,10 @@ def main():
         from tools import submission_packet
         submission_packet.check_exports((assets / "Submission-judge.md").read_text(encoding="utf-8"))
         print("Private fields, preview and rehearsal verified. Public post URL pending. No post or form sent.")
+    from tools import citation_page
+    require(hashlib.sha256(citation_page.page(citation_page.build())).hexdigest() == DEPLOYED["citations/"],
+            "Check the separate five-query Pinecone replay and Sprite run")
+    print("Citations | five recorded searches, two processes, two dependent answers reopened")
     if args.site:
         online()
         print("Signed-out public repository and", len(DEPLOYED), "pages verified.")

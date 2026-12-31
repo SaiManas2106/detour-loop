@@ -1,0 +1,134 @@
+{
+  "date": "2026-12-31",
+  "files": [
+    "citation_search.py",
+    "citation_watch.py",
+    "pinecone_gateway.py",
+    "tools/citation_run.py"
+  ],
+  "files_digest": "7ae6f91f56921a0d9b5e79012d9ecd2d265c81112323b21029e76d6596ee8207",
+  "report": {
+    "duplicate_reminders": 0,
+    "evidence": {
+      "forgeR01": {
+        "count": 12,
+        "digest": "74f6c12df38e6c8c078aba9402c050dc2f2ff76f88c3ae43d8294aa569d02db4",
+        "hybrid": [
+          "forge01",
+          "forge02"
+        ],
+        "meaning": [
+          "forge01",
+          "forge03"
+        ],
+        "shown": [
+          "forge01",
+          "forge02",
+          "forge03"
+        ],
+        "text": [
+          "forge01",
+          "forge02"
+        ]
+      },
+      "pierQ01": {
+        "count": 12,
+        "digest": "bf3738d6581656cd850c8a6b1c67f403a8843c7b3f588ecc800a196f8ef8b49d",
+        "hybrid": [
+          "pier04",
+          "pier03"
+        ],
+        "meaning": [
+          "pier04",
+          "pier03"
+        ],
+        "shown": [
+          "pier04",
+          "pier03"
+        ],
+        "text": [
+          "pier04",
+          "pier03"
+        ]
+      },
+      "pierQ05": {
+        "count": 12,
+        "digest": "ec007644d4d1a2e4b389d63ecee592834784926f43c9df21f6e457a35fc92a35",
+        "hybrid": [
+          "pier04",
+          "pier03"
+        ],
+        "meaning": [
+          "pier04",
+          "pier05"
+        ],
+        "shown": [
+          "pier04",
+          "pier03"
+        ],
+        "text": [
+          "pier04",
+          "pier03"
+        ]
+      },
+      "pierQ07": {
+        "count": 12,
+        "digest": "beca41910b9f6f38e159b6009ce96f4a934fe527a17c48702918980e0fe2d1a2",
+        "hybrid": [
+          "pier08",
+          "pier07"
+        ],
+        "meaning": [
+          "pier07",
+          "pier08"
+        ],
+        "shown": [
+          "pier08",
+          "pier07"
+        ],
+        "text": [
+          "pier08",
+          "pier10"
+        ]
+      },
+      "pierR02": {
+        "count": 12,
+        "digest": "15ad45addced68ac164bc1f62402d63a0639d41d98a53b0ddc3d69345a4bcdc5",
+        "hybrid": [
+          "pier07",
+          "pier08"
+        ],
+        "meaning": [
+          "pier07",
+          "pier08"
+        ],
+        "shown": [
+          "pier07",
+          "pier08"
+        ],
+        "text": [
+          "pier08",
+          "pier07"
+        ]
+      }
+    },
+    "input_digest": "f31715f66c9133b9c4ab16cd06f3dc2362ac5e4882b3a983fccfbe40584bccaa",
+    "mode": "sprite",
+    "reopened": [
+      "pierQ07",
+      "pierR02"
+    ],
+    "reused": 5,
+    "scripted_citations": 4,
+    "stale_refused": 2,
+    "still_open_after_restore": [
+      "pierQ07",
+      "pierR02"
+    ],
+    "unanswered": [
+      "pierQ05"
+    ],
+    "unrelated_citations_retained": 2
+  },
+  "revision": "a687d6883fd13ea107986a9d316dde6f5bed03cb"
+}
