@@ -14,7 +14,7 @@ from tools import evidence_trial as study
 
 DEST = ROOT / "artifacts" / "Timed-review.html"
 ORDER = ("lines", "absent", "unsure")
-FORMAT = re.compile(r"TR1-([AB])((?:-[0-9A-Z]{9}){6})-([0-9]{3})")
+FORMAT = re.compile(r"(TR[12])-([AB])((?:-[0-9A-Z]{9}){6})-([0-9]{3})")
 LOCK = "7c33d572745eb2fd70726fe4aa298f35ff304288cfa3a7e9e21d68f8a8f62e88"
 
 
@@ -41,9 +41,9 @@ def checksum(text):
 
 def decode(code, tasks):
     match = FORMAT.fullmatch(code)
-    if not match or checksum(code[:-4]) != int(match[3]):
+    if not match or checksum(code[:-4]) != int(match[4]):
         raise ValueError("Invalid response")
-    form, body, _ = match.groups()
+    intro, form, body, _ = match.groups()
     rows = []
     for i, block in enumerate(body[1:].split("-")):
         ms, bits = divmod(int(block, 36), 32768)
@@ -55,7 +55,14 @@ def decode(code, tasks):
                          opened=bool(bits & 4096), choice=ORDER[choice], ms=ms))
     record = dict(release=study.RELEASE, form=form, answers=rows)
     study.score(record, tasks)
-    return record
+    return dict(record, introduction=intro)
+
+
+def version(records):
+    versions = {r.get("introduction") for r in records}
+    if versions not in ({"TR1"}, {"TR2"}):
+        raise ValueError("Analyze each introduction separately. No partial scores.")
+    return next(iter(versions))
 
 
 def read_codes(lines, tasks):
@@ -70,6 +77,8 @@ def read_codes(lines, tasks):
         except ValueError:
             raise ValueError(f"Invalid response on line {i}. No partial scores.") from None
         seen.add(code)
+    if records:
+        version(records)
     return records
 
 
@@ -77,8 +86,12 @@ def report(records, tasks, *, verified=False):
     """One unit per reader. Include time spent on mistaken and unsure judgments."""
     if not records:
         return dict(status="no responses", received=0)
+    intro = version(records)
     if not verified:
-        return dict(status="check eligibility and distinct senders", received=len(records))
+        return dict(status="check eligibility and distinct senders", received=len(records), introduction=intro)
+    # Preserve the question scorer's strict schema. Never discard the cohort
+    # until all codes in the batch have passed the same-version check.
+    records = [{k: v for k, v in r.items() if k != "introduction"} for r in records]
     base = study.report(records, tasks)
     per_reader = [study.score(record, tasks) for record in records]
     totals = base["totals"]
@@ -88,7 +101,7 @@ def report(records, tasks, *, verified=False):
         counts["ms_per_verified"] = (round(counts["ms"] / counts["verified_exact"])
                                      if counts["verified_exact"] else None)
     if set(base["forms"]) != {"A", "B"}:
-        return dict(status="one assignment only", forms=base["forms"], totals=totals, paired=None)
+        return dict(status="one assignment only", introduction=intro, forms=base["forms"], totals=totals, paired=None)
     # The questions swap sides between A and B. Weight the two assignments equally.
     by_form = {form: [] for form in "AB"}
     quality = Counter()
@@ -103,7 +116,7 @@ def report(records, tasks, *, verified=False):
     medians = {k: median(v) for k, v in by_form.items()}
     paired = dict(ms_per_question_full_minus_assisted=round(sum(medians.values()) / 2),
                   by_assignment_ms={k: round(v) for k, v in medians.items()}, readers=quality)
-    return dict(status="private descriptive comparison", forms=base["forms"], totals=totals,
+    return dict(status="private descriptive comparison", introduction=intro, forms=base["forms"], totals=totals,
                 balanced=base["balanced"], paired=paired)
 
 
@@ -111,7 +124,7 @@ def page(tasks):
     """Use exactly the existing question renderer and study conditions."""
     web = ROOT / "web"
     raw = (web / "evidence-trial.html").read_text(encoding="utf-8")
-    top, original = raw.split('<p class="hint">Voluntary for adults', 1)
+    top, original = raw.split('<h1>Which lines support the bulletin?</h1>', 1)
     _, body = original.split("</article>", 1)
     body, _ = body.split("function finish(){", 1)
     if body.count("__EXERCISE__") != 1 or "function render()" not in body:

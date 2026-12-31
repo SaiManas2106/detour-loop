@@ -8,7 +8,7 @@ function responseCode(){
   return (a.ms*32768+bits).toString(36).toUpperCase().padStart(9,'0');
  });
  if(fields.includes(null))return null;
- const body=['TR1',form,...fields].join('-');
+ const body=['TR2',form,...fields].join('-');
  let check=0;
  for(const c of body)check=(check*37+c.charCodeAt(0))%997;
  return body+'-'+String(check).padStart(3,'0');

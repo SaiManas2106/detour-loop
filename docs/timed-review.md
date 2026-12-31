@@ -14,6 +14,12 @@ Chance assigns one of two forms. In each, three questions start with all 12 draf
 
 **Privacy and eligibility.** The page asks for consent and has no automatic upload. The optional code encodes assignment, choices, openings and visible time. It can be read by anyone who sees it. A private Reddit reply reveals a username to the recipient. Exclude withdrawals, repeats, prior exposure, builder tests, automation and unverifiable submissions. Check distinct senders and keep only the first eligible complete response per reader. The check digits catch mistakes only. Do not copy usernames, conversations, codes or participant records into Git or logs. No hidden analytics. The hosting platform handles normal page requests.
 
+## Two introductions, separate results
+
+The revised introduction defines a station bulletin, explains why readers compare two displays and says that the draft contains all the information they should use. It gives no worked answer. The six questions, consent, assignment, suggestions, time measurement and scoring remain fixed. A [regression test](../tests/test_timed_review.py) checks the unchanged sections against the earlier page.
+
+The original introduction produces TR1 codes. The revised one produces TR2. Analyze each version separately, even if a reader still has an old tab open. Check prior participation across both versions. Never combine one assignment from each introduction to estimate a timing difference. The scorer rejects a mixed batch. A public comment, page view or automated run is not a completed study.
+
 ## Reproduce
 
 Run `python -B tools/timed_review.py` to build the self-contained page, then repeat with `--check`. With Playwright and Chromium available, run `node tools/check_timed_review.cjs` or add `--published` to check the public copy. Automated clicks with a controlled clock test the mechanics only.

@@ -34,6 +34,10 @@ const correct=call('print(json.dumps([key for _,key in locked()]))');
    for(const t of payload.tasks)assert.deepEqual(Object.keys(t).sort(),['lines','pair','question','station']);
 
    assert.ok(await page.locator('#begin').isDisabled());
+   assert.match(await page.locator('h1').innerText(),/Do suggestions help/);
+   assert.match(await page.locator('.intro').innerText(),/short message for passengers/);
+   assert.match(await page.locator('#card').innerText(),/no transit knowledge/);
+   assert.equal(await page.locator('input[name=line]').count(),0);
    await page.locator('#consent').press('Space');
    await page.locator('#begin').press('Enter');
    for(let i=0;i<6;i++){
@@ -78,6 +82,7 @@ const correct=call('print(json.dumps([key for _,key in locked()]))');
    await fit();
    const record=call('print(json.dumps(decode(sys.stdin.read(),locked())))',await page.locator('#response').inputValue());
    assert.equal(record.form,form);
+   assert.equal(record.introduction,'TR2');
    assert.equal(record.answers.length,6);
    assert.ok(record.answers.every(a=>a.ms===2000));
    if(width!==320)records.push(record);
@@ -88,6 +93,7 @@ const correct=call('print(json.dumps([key for _,key in locked()]))');
   }
   const scores=call('print(json.dumps(report(json.load(sys.stdin),locked(),verified=True)))',JSON.stringify(records));
   assert.equal(scores.balanced,true);
+  assert.equal(scores.introduction,'TR2');
   for(const arm of ['full','pair'])assert.equal(scores.totals[arm].verified_exact,6);
   assert.deepEqual(errors,[]);
   assert.equal(scores.paired.ms_per_question_full_minus_assisted,0);

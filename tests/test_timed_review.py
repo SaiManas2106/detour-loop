@@ -1,4 +1,5 @@
 """These are simulated inputs only. Never include a volunteer code here."""
+import hashlib
 import unittest
 
 from tools import timed_review as trial
@@ -36,6 +37,38 @@ class ReviewTimingTest(unittest.TestCase):
         self.assertEqual(trial.report([], self.tasks)["received"], 0)
         self.assertNotIn("totals", trial.report(items, self.tasks))
         self.assertIsNone(trial.report(items, self.tasks, verified=True)["paired"])
+
+    def test_revision_only_changes_intro_and_version(self):
+        html = trial.page(self.tasks).encode()
+        start = html.index(b"<h1>Do suggestions help")
+        end = html.index(b'<p class="hint">Choose a time')
+        # Compare with the deployed TR1 page at 70c3f7b7. Keep task content,
+        # conditions, privacy, consent, clock, randomization and renderer intact.
+        self.assertEqual(hashlib.sha256(html[:start]).hexdigest(),
+                         "e73c278777d9977fa1e7299319053ca5177c9f65edd792aa0d4bfb83cf13bcc3")
+        self.assertEqual(html.count(b"TR2"), 1)
+        self.assertEqual(hashlib.sha256(html[end:].replace(b"TR2", b"TR1")).hexdigest(),
+                         "35b83fc6151f443bbeb2eb9ced65117aef10e63f1d2107bb1d8d48b8822f6879")
+
+    def test_old_forms_work_but_introductions_cannot_be_pooled(self):
+        old = [self.perfect(form) for form in "AB"]
+        bodies = ["TR2" + code[3:-4] for code in old]
+        new = [f"{b}-{trial.checksum(b):03d}" for b in bodies]
+        results = []
+        for label, inputs in (("TR1", old), ("TR2", new)):
+            records = trial.read_codes(inputs, self.tasks)
+            report = trial.report(records, self.tasks, verified=True)
+            self.assertEqual(report.pop("introduction"), label)
+            results.append(report)
+        self.assertEqual(*results)
+        with self.assertRaises(ValueError):
+            trial.read_codes([old[0], new[1]], self.tasks)
+        with self.assertRaises(ValueError):
+            trial.decode("TR2" + old[0][3:], self.tasks)
+        for verified in (False, True):
+            mixed = [trial.decode(old[0], self.tasks), trial.decode(new[1], self.tasks)]
+            with self.assertRaises(ValueError):
+                trial.report(mixed, self.tasks, verified=verified)
 
     def test_timings_weight_assignment_medians_equally(self):
         records = trial.read_codes([self.perfect("A"), self.perfect("A", 3000),

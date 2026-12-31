@@ -26,7 +26,7 @@ DEPLOYED = {
     "": "36dff5e826f8092acc285fd28bfc3e1466dd7f011c19228867b887541c02cc71",
     "demo/": "d4647498621d34644e106e6ef36b64bc31bae1b9f2308ea955f30ba778622ea7",
     "window/": "7b4c78ead324f848eb1e5fd08dfe7470020316b775981576a4f64b9c92b0537c",
-    "review/": "92e5362feec9f41eda8453ed20b092df2320cd8b128f96bd1a4050438ea2e12d",
+    "review/": "2272ba1954a1035f5d67b33b3c58ff5c8b43f3716efc7aa5efd6b47eb2e768de",
 }
 GUIDE = ROOT / "docs" / "entry-evidence.md"
 
