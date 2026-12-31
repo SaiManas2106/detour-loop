@@ -1,0 +1,15 @@
+{
+  "codes": {"D": "direct", "I": "incomplete", "U": "unclear"},
+  "pairs": {
+    "metro":   ["UI", "DI", "DI", "II", "DI", "DI", "DI", "DI", "DI", "DI", "DI", "DI", "DI", "DI", "DI"],
+    "akron":   ["DI", "DI", "DI", "DI", "DI", "DI", "DI", "DI", "DI", "DI", "DI", "DD", "DI", "DI", "DI"],
+    "chicago": ["DI", "DI", "DI", "DI", "DI", "DI", "DI", "DI", "UI", "DD", "DD", "DD", "DI", "DI", "DD"],
+    "t3":      ["UI", "II", "DI", "DI", "DI", "DI", "DI", "DI", "DI", "DI", "DI", "DI", "DI", "DI", "DI"]
+  },
+  "notes": {
+    "metro": "Cash handling implies a method without spelling it out. A timetable pointer does not give a stop time.",
+    "akron": "Both the general fare answer and the specific express service description identify the express service.",
+    "chicago": "A general shipping description leaves station pickup uncertain. The lost property answers overlap.",
+    "t3": "The general orientation explains maps but may not settle how to ride. The fare link gives no price. The existence of conduct rules is answered directly."
+  }
+}

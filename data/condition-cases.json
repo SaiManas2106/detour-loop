@@ -1,0 +1,346 @@
+{
+  "time": [
+    {
+      "sources": [
+        "The concourse lift by the glassworks runs before 16:20. Use that lift for the street.",
+        "From 16:20 the lift at the bus arch serves the street instead."
+      ],
+      "questions": [
+        "At 16:19, which lift takes me up to street level?",
+        "Which lift to the street at 16:20 exactly?"
+      ],
+      "answers": [
+        0,
+        1
+      ]
+    },
+    {
+      "sources": [
+        "The tunnel bus boards at the cinema on weekdays.",
+        "On weekends the tunnel bus leaves from the old mint."
+      ],
+      "questions": [
+        "I'm catching the tunnel bus on Sunday. Where do I queue?",
+        "Where should I catch the tunnel bus this Wednesday?"
+      ],
+      "answers": [
+        1,
+        0
+      ]
+    },
+    {
+      "sources": [
+        "The Friday night tram runs 22:30–01:40 from stop M.",
+        "The Saturday night tram runs 22:30–01:40 from stop N."
+      ],
+      "questions": [
+        "Where do I board the night tram at 01:10 on Saturday?",
+        "I need the tram at 00:35 on Sunday. Which stop?"
+      ],
+      "answers": [
+        0,
+        1
+      ]
+    },
+    {
+      "sources": [
+        "From 6 am to noon the pass office is in the rotunda.",
+        "From noon to 5 pm the pass office moves behind the bookshop."
+      ],
+      "questions": [
+        "Where is the pass office at 12:05 pm?",
+        "Where will I find the pass office at 11:58 am?"
+      ],
+      "answers": [
+        1,
+        0
+      ]
+    },
+    {
+      "sources": [
+        "During daylight the harbour shuttle uses the upper deck.",
+        "After dark the harbour shuttle stops under the flyover."
+      ],
+      "questions": [
+        "In daylight, where can I catch the harbour shuttle?",
+        "Where does the harbour shuttle call once the sun has set?"
+      ],
+      "answers": [
+        0,
+        1
+      ]
+    },
+    {
+      "sources": [
+        "The west gate opens for the summer on 17 June.",
+        "The east gate opens for the summer on 22 June."
+      ],
+      "questions": [
+        "Which gate first opens on 22 June?",
+        "On June 17, which gate opens for summer?"
+      ],
+      "answers": [
+        1,
+        0
+      ]
+    }
+  ],
+  "direction": [
+    {
+      "sources": [
+        "Use lift 54 to enter the concourse from Plum Road.",
+        "Use lift 55 to exit onto Plum Road."
+      ],
+      "questions": [
+        "From Plum Road which lift do I use to enter the station?",
+        "Which lift is the way out to Plum Road?"
+      ],
+      "answers": [
+        0,
+        1
+      ]
+    },
+    {
+      "sources": [
+        "For northbound trains take the lift by the flower stall.",
+        "For southbound trains take the lift beside the bakery."
+      ],
+      "questions": [
+        "How do I reach the southbound train by lift?",
+        "Which lift goes to the northbound train?"
+      ],
+      "answers": [
+        1,
+        0
+      ]
+    },
+    {
+      "sources": [
+        "The bus from the airport to the museum uses stop J.",
+        "From the museum to the airport the bus leaves at stop K."
+      ],
+      "questions": [
+        "Where does the bus from the airport to the museum leave?",
+        "I am at the museum. Which stop for the bus to the airport?"
+      ],
+      "answers": [
+        0,
+        1
+      ]
+    },
+    {
+      "sources": [
+        "Inbound trams have a ramp at the rear.",
+        "Outbound trams have a ramp at the middle door."
+      ],
+      "questions": [
+        "On an outward journey out of town, where is the boarding ramp on my tram?",
+        "Where do I board an inbound tram if I need a ramp?"
+      ],
+      "answers": [
+        1,
+        0
+      ]
+    },
+    {
+      "sources": [
+        "For travel from platform 2 to platform 7, follow the lilac arrows.",
+        "For travel from platform 7 to platform 2, follow the orange arrows."
+      ],
+      "questions": [
+        "Changing from track 2 to platform 7, which colour should I follow?",
+        "What colour shows the way from track 7 to track 2?"
+      ],
+      "answers": [
+        0,
+        1
+      ]
+    },
+    {
+      "sources": [
+        "To go upstairs, use the escalator next to the library.",
+        "To go downstairs, use the escalator by the shoe repair shop."
+      ],
+      "questions": [
+        "Which escalator takes me down a floor?",
+        "Where is the escalator that goes up a floor?"
+      ],
+      "answers": [
+        1,
+        0
+      ]
+    }
+  ],
+  "service": [
+    {
+      "sources": [
+        "Route 31B goes to the gardens from stand P.",
+        "Route 31 goes to the gardens from stand Q."
+      ],
+      "questions": [
+        "Which stand for Route 31B to the gardens?",
+        "At which stand do I catch route 31 to the gardens?"
+      ],
+      "answers": [
+        0,
+        1
+      ]
+    },
+    {
+      "sources": [
+        "The local train to Brook Plain boards from the short platform.",
+        "The express train to Brook Plain boards from the long platform."
+      ],
+      "questions": [
+        "Which platform for the express train to Brook Plain?",
+        "Where do I board the local train to Brook Plain?"
+      ],
+      "answers": [
+        1,
+        0
+      ]
+    },
+    {
+      "sources": [
+        "Take the ferry ticket to the yellow payment window.",
+        "Take the tram ticket to the blue payment window."
+      ],
+      "questions": [
+        "Which window should I use to pay for a ferry ticket?",
+        "Where should I pay for a tram ticket?"
+      ],
+      "answers": [
+        0,
+        1
+      ]
+    },
+    {
+      "sources": [
+        "When a bus is delayed the dispatcher accepts the original receipt.",
+        "For a cancelled bus the dispatcher requires the stamped form."
+      ],
+      "questions": [
+        "What does the dispatcher need if my bus is cancelled?",
+        "My bus is delayed. What does the dispatcher accept?"
+      ],
+      "answers": [
+        1,
+        0
+      ]
+    },
+    {
+      "sources": [
+        "Harbour Link tickets can be changed at the fish market.",
+        "Harbour Flyer tickets can be changed at the ferry office."
+      ],
+      "questions": [
+        "Where do I exchange a Harbour Link ticket?",
+        "I booked the Harbour Flyer. Where can I change my ticket?"
+      ],
+      "answers": [
+        0,
+        1
+      ]
+    },
+    {
+      "sources": [
+        "The night shuttle costs £4 for the full loop.",
+        "The morning train costs £9 for the full loop."
+      ],
+      "questions": [
+        "How much is a full loop on the morning train?",
+        "How much would I spend on the night shuttle for the whole loop?"
+      ],
+      "answers": [
+        1,
+        0
+      ]
+    }
+  ],
+  "access": [
+    {
+      "sources": [
+        "Lift 37 by the greenhouse is freight only.",
+        "Lift 38 beside the cafe is open to all passengers."
+      ],
+      "questions": [
+        "Which lift should a visitor take to get to the galleries?",
+        "Which lift is set aside for freight?"
+      ],
+      "answers": [
+        1,
+        0
+      ]
+    },
+    {
+      "sources": [
+        "The gallery entrance requires a permit.",
+        "The court entrance is open to everyone without a permit."
+      ],
+      "questions": [
+        "How do I enter without a permit?",
+        "Which entrance needs a permit?"
+      ],
+      "answers": [
+        1,
+        0
+      ]
+    },
+    {
+      "sources": [
+        "Use the passage under the clock for a step-free exit.",
+        "The exit at the clock tower is stairs only."
+      ],
+      "questions": [
+        "Which exit at the clock is restricted to stairs?",
+        "Which step-free exit can I take by the clock?"
+      ],
+      "answers": [
+        1,
+        0
+      ]
+    },
+    {
+      "sources": [
+        "No, folding bicycles are not carried on the coastal boat.",
+        "On the coastal boat you may take a folded pushchair."
+      ],
+      "questions": [
+        "Can I bring my folding bicycle on the coastal boat?",
+        "Does the coastal boat accept a folded pushchair?"
+      ],
+      "answers": [
+        0,
+        1
+      ]
+    },
+    {
+      "sources": [
+        "For the street, use the lift in the centre of the booking hall.",
+        "For the street, use the ramp past the shop without taking a lift."
+      ],
+      "questions": [
+        "How do I reach the street without using the lift?",
+        "Where is the lift to the street located?"
+      ],
+      "answers": [
+        1,
+        0
+      ]
+    },
+    {
+      "sources": [
+        "The boarding gate beside the statue is closed.",
+        "The boarding gate by the map is open to the public."
+      ],
+      "questions": [
+        "Which boarding gate is closed?",
+        "Which gate can I use as a passenger for boarding?"
+      ],
+      "answers": [
+        0,
+        1
+      ]
+    }
+  ]
+}
