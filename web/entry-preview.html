@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Detour Loop · Entry preview</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f5;color:#142d40;font:17px/1.53 system-ui,sans-serif}
+main{width:min(800px,93%);margin:clamp(16px,5vh,56px) auto}
+header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin-bottom:15px;color:#405b67;font-size:14px}
+article{border:1px solid #c7d7da;border-radius:20px;overflow:hidden;background:white;box-shadow:0 12px 35px #0e32440c}
+section{padding:clamp(18px,4vw,36px)}
+.hero{background:#102b40;color:#fff}
+h1{font-size:clamp(36px,6vw,56px);line-height:1.04;letter-spacing:-.043em;margin:12px 0 16px}
+h2,.label{font-size:14px;font-weight:720;letter-spacing:.065em;text-transform:uppercase;margin:0;color:#00665d}
+.label{color:#92ebd7}
+p{margin:9px 0 0;text-wrap:pretty}
+#description{font-size:clamp(18px,2.4vw,22px);line-height:1.44}
+nav{margin-top:24px;justify-content:flex-start;gap:12px}
+a{font-weight:650;color:#0b5388;text-underline-offset:4px}
+nav a{font-size:16px;border:1px solid #7899ae;text-decoration:none;color:white;min-height:46px;padding:11px 18px;border-radius:9px}
+nav a:first-child{background:#a0f1df;border-color:#a0f1df;color:#0e3144}
+nav a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid #f4803e;outline-offset:3px}
+footer{padding:14px 0;color:#49616d;font-size:14px}
+@media(max-width:500px){body{font-size:16px}header{gap:4px}nav a{flex-grow:1;text-align:center;padding:11px}nav{gap:9px}}
+</style>
+<main>
+<header><strong>Hack-mas 2026</strong><span>Local preview · Submission draft</span></header>
+<article>
+<section class="hero">
+<div class="label" id="connector">@CONNECTOR@</div>
+<h1>@AGENT@</h1>
+<p id="description">@DESCRIPTION@</p>
+<nav aria-label="Entry links">
+<a id="demo" href="@DEMO@" target="_blank" rel="noopener noreferrer">Try the one-minute review ↗</a>
+<a id="repo" href="@CODE@" target="_blank" rel="noopener noreferrer">Inspect code ↗</a>
+</nav>
+</section>
+<section>
+<h2>Note for the judges</h2>
+<p id="judgeNote">@NOTE@</p>
+</section>
+</article>
+<footer><span>If you see the Boston overview, select <b>Try the one-minute review</b>.</span><a id="local" href="Detour-Loop-showcase.html#minute" target="_blank" rel="noopener noreferrer">Practice offline</a></footer>
+</main>
+</html>

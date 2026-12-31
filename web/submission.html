@@ -21,7 +21,12 @@ aside,article{background:white;border:1px solid #d3dddf;min-width:0}
 article{overflow:hidden}
 section{padding:18px 22px;display:grid;grid-template-columns:1fr auto;column-gap:18px;align-items:center}
 section+section{border-top:1px solid #dae2e4}
-section:last-child{background:#fffaef}
+section:last-child{background:#f2f7fc;border-top:4px solid #aebfcf}
+#postSlot{padding:17px 22px;background:#fff6e9;border-block:1px solid #e8c499}
+#postSlot h2{color:#893a10}
+#postSlot p{font-size:15px}
+#preview{display:inline-block;margin-top:16px;padding:10px 15px;background:#a0f1df;color:#0c3544;text-decoration:none;border-radius:8px;font-size:15px}
+#preview:focus-visible{outline-color:#ffc777}
 section p{grid-column:1;overflow-wrap:anywhere;white-space:pre-wrap}
 button{color:#074a83;background:#f0f7ff;border:1px solid #aac5dc;border-radius:8px;font:650 15px system-ui;cursor:pointer;min-height:44px;min-width:78px;grid-area:1/2/3/3}
 button:hover{background:#deedff}
@@ -53,14 +58,15 @@ hr{border:none;border-top:1px solid #dae2e4;margin:20px 0}
 <header>
 <strong>Private draft · Hack-mas 2026</strong>
 <h1>Detour Loop</h1>
-<p>Review the public demo. The tagged post and entry still need approval.</p>
+<p>Review the project fields before sharing. The tagged post and the entry each need approval.</p>
+<a href="Entry-preview.html" id="preview" target="_blank" rel="noopener noreferrer">Preview the judge’s first click ↗</a>
 </header>
 <div class="wrap">
 <article aria-label="Copyable draft fields">@FIELDS@</article>
 <aside aria-label="Final review">
 <h2>Submission order</h2>
 <ol>
-<li>Review the <a href="@DEMO@">public demo</a> and draft post. Confirm the platform and actual @flydotio tag before sharing.</li>
+<li>Start with the project preview above. Check the <a href="@DEMO@">Boston overview</a> if a platform drops the link fragment. Confirm the platform and actual @flydotio tag before sharing.</li>
 <li>After approval, publish once. Verify the post while signed out. Save that public URL for the required post field.</li>
 <li>With separate approval, complete the <a href="@FORM@">official form</a>. Add your name and email there. Include the Fly email only if different. Check the three URLs before submitting.</li>
 </ol>

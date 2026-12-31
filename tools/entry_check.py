@@ -20,9 +20,10 @@ SITE = "https://saimanas2106.github.io/detour-loop/"
 REPO = "https://github.com/SaiManas2106/detour-loop"
 RULES = "https://fly.io/hackmas/"
 FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfyfa0GMCBakU0rt54H54aFKYaVroS7R0yL96fNtbItREuRxg/viewform"
-DESCRIPTION = ("Detour Loop helps transit bulletin editors catch detours that send riders from one broken elevator "
-               "to another. This personal agent runs on a Fly Sprite and uses the Pinecone Sprites connector "
-               "to find draft lines to recheck when an alert changes.")
+ENTRY_DEMO = SITE + "demo/#minute"
+DESCRIPTION = ("Detour Loop shows transit editors which directions to pause when two elevator outage notices "
+               "send riders in a circle. It runs on a Fly Sprite, uses the Pinecone connector to find related "
+               "draft lines and reopens the review when an estimate expires.")
 DEPLOYED = {
     "verify/": "5c14ce65d5bebe787ea3bfddfbac7e8e904f3ae6218067b63de750cd52237994",
     "briefing/": "3762b39550bab7d0636773b438e1fe8f7e7a6ba76d4162bd3a4727060e47185d",
@@ -188,13 +189,13 @@ def guide(f):
 
 {DESCRIPTION}
 
-[Try the one-minute review]({SITE}demo/#minute) · [Verify the numbers]({SITE}verify/) · [Code]({REPO}) · [Private run evidence](verification.md#what-ran-on-the-sprite)
+[Try the one-minute review]({ENTRY_DEMO}) · [Verify the numbers]({SITE}verify/) · [Code]({REPO}) · [Recorded Sprite run](verification.md#what-ran-on-the-sprite)
 
-**You’re editing the next station bulletin.** A passenger needs a step-free exit. Two historical outage notices send them in a circle. Which lines of the example draft do you pause?
+**You’re editing the next station bulletin.** A passenger needs a step-free exit at Maverick. The two Boston notices are historical. The draft is fictional. If you land on the Boston overview, choose **Try the one-minute review**.
 
-1. Compare your selection with Detour Loop. A number search misses Lewis Courtyard. Alert 695484 connects the entrance to lift 966. A third line from Pinecone needs a human check.
-2. Mark the draft reviewed and advance one second. The local watch asks you to check both directions again at {c['expiry']}. The wording is unchanged.
-3. Check the shuttle update and compare the workload. Across {c['ids']:,} Boston alerts, the replay kept {c['clock']} checks and avoided {c['stale']} obsolete reminders compared with keeping every deadline. [Inspect the method and alternatives](competition-review.md#see-the-decision-change-in-one-minute).
+1. **Compare with Detour Loop.** Keep the preselected busway line or make your own choice. Alert 695484 connects Lewis Courtyard to lift 966. A separate Pinecone result raises a question for the editor.
+2. **Mark reviewed at 05:05** and **Advance one second** from 07:02:23. The local watch asks you to check both directions again at {c['expiry']}. Neither notice changed.
+3. **See the 10:15 update** and choose **Verify counts**. Across {c['ids']:,} Boston alerts, the replay kept {c['clock']} checks and avoided {c['stale']} obsolete reminders compared with keeping every deadline. [Compare the methods](competition-review.md#see-the-decision-change-in-one-minute). Staff time saved is unmeasured.
 
 **Check the evidence yourself.** Run `node tools/recount.cjs` in a clean download. This separate calculation checks 66 public files without importing the app. Add `--build` for the offline viewer. [How to check the records](verification.md#recount-the-results-without-running-the-app).
 
@@ -367,14 +368,18 @@ def check_draft(text):
     require(description == DESCRIPTION and len(re.findall(r"[.!?](?=\s|$)", description)) in (1, 2),
             "Reconcile the one or two sentence description")
     posts = re.findall(r"^> (.+)$", parts.get("Proposed announcement", ""), re.M)
-    demo = url("Demo", SITE + "demo/")
+    demo = url("Demo", ENTRY_DEMO)
     require(len(posts) == 1 and len(posts[0]) <= 280 and
             re.findall(r"https?://\S+", posts[0]) == [demo] and
             re.findall(r"(?<!\S)@\w+", posts[0]) == ["@flydotio"] and "Detour Loop" in posts[0],
             "Check tag and demo URL in the short post itself")
     note = parts.get("Optional judge note", "")
-    require(all(word in note for word in ("05:02", "05:05", "08:00", "10:15", "Pinecone", "858")) and
-            not re.search(r"95%|minutes saved|time saved|https?://", note, re.I), "Check the judge note")
+    actions = ("compare", "mark reviewed", "advance one second", "10:15 update", "verify counts")
+    words = note.casefold()
+    require(all(word in words for word in ("replay", "historical", "fictional draft", "12,348", *actions))
+            and [words.index(k) for k in actions] == sorted(words.index(k) for k in actions)
+            and not re.search(r"95%|(?:minutes|hours|time) saved|https?://|@|[\r\n]", note, re.I),
+            "Check the judge note against the one-minute walkthrough")
     return {"Agent": field("Agent"), "Description": description, "Connector": field("Connector"),
             "Code": url("Code", REPO), "Demo": demo, "Judge note": note, "Announcement": posts[0]}
 
@@ -443,8 +448,9 @@ def main():
     for file in ("docs/competition-review.md", "docs/verification.md", "docs/revision-check.md", "RESEARCH.md"):
         require(SITE + "changes/" in (ROOT / file).read_text(encoding="utf-8"), "Missing revision link in " + file)
     if args.draft:
-        check_draft((assets / "Submission-judge.md").read_text(encoding="utf-8"))
-        print("Draft fields verified. Public post URL pending. No post or form has been sent by this check.")
+        from tools import submission_packet
+        submission_packet.check_exports((assets / "Submission-judge.md").read_text(encoding="utf-8"))
+        print("Private fields, preview and rehearsal verified. Public post URL pending. No post or form sent.")
     if args.site:
         online()
         print("Signed-out public repository and", len(DEPLOYED), "pages verified.")

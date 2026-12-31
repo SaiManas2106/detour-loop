@@ -16,6 +16,20 @@ This verifies continuity of those files only. It cannot authenticate the origina
 
 The [historical watch](between-checks.md) uses the current desk’s local assessment with a separate SQLite history. It omits the observation second when deciding whether identical evidence needs another mark. The four recorded checkpoints per station retain their original version scheme. Run `python -B tools/watch_rehearsal.py --practice` for the local exercise or omit `--practice` to check all five histories. This path makes no connector calls. The comparison with the pinned LAMP file matched all 31 versions of the ten source alerts through the last observation at each station.
 
+## Follow the judge’s path
+
+[Open the one-minute Boston review](https://saimanas2106.github.io/detour-loop/demo/#minute) and follow the [three steps in the guide](entry-evidence.md). At 07:02:24, check whether the notices changed or the estimate expired. Open the 10:15 update to verify the reminder counts, then compare the two searches. Return to Boston to inspect the four recorded Sprite checkpoints.
+
+To repeat this in Chrome with Playwright installed, run these commands from a clean download.
+
+```sh
+python -B tools/showcase.py
+node tools/recount.cjs --build
+node tools/check_entry.cjs
+```
+
+The [browser test](../tools/check_entry.cjs) uses local files at five screen sizes, including keyboard navigation, high contrast, a link missing its fragment and a return visit. Add `--published` to the last command to check the signed-out demo and verifier against the same files on desktop and phone. Set `CHROME_PATH` to use an existing Chrome installation. Neither mode needs an account or a running Sprite.
+
 ## Recount the results without running the app
 
 **Question the comparison.** [The strongest simple rule](number-search.md) and the frozen reader change places when scored per revision and per complete alert history. Run `python -B tools/number_search.py --alert 522207` to see why the same number can be a passenger direction and an outage. The [practice questions](judge-questions.md) use the same release checks. Run `python -B tools/judge_rehearsal.py` to build the optional offline rehearsal and `node tools/check_rehearsal.cjs` to test with Playwright and Chrome.
@@ -79,7 +93,7 @@ A transit bulletin editor needs to decide whether to reuse two conflicting instr
 
 **[Open the guided review](https://saimanas2106.github.io/detour-loop/demo/).** From the repository root, run `python -B tools/showcase.py` and open `artifacts/Detour-Loop-showcase.html`. Run `python -B tools/showcase.py --check` to compare the exported bytes with a fresh build. The [browser checks](../tools/check_showcase.cjs) cover Boston, Busan, an editable warning, four search exceptions, the draft shortlist, all 13 languages, six timing pairs and access to the full desk. Chrome passed at 1,366, 1,000, 820, 390 and 320 pixels without HTTP requests. The keyboard-only test follows the actual tab order in forced colors. Each diagram has a text description of the affected lifts. After publication the demo passed again in signed-out Chrome at desktop and mobile widths, with no network after the initial page load. Screen reader usability with people remains unverified. The page uses recorded Sprite results and runs the edit locally.
 
-**December 30 · Release consistency.** [The evidence sheet](entry-evidence.md) is derived from the recorded demo, Sprite trace, frozen panel and revision checks. [The release check](../tools/entry_check.py) detects mismatched counts or altered demo content. Run `python -B tools/verify.py` for offline checks. To verify the public repository and five signed-out Pages files, run `python -B tools/entry_check.py --site`. This check never submits a form or posts to social media. The tagged competition post and official entry need separate verification.
+**Release consistency.** [The evidence sheet](entry-evidence.md) is derived from the recorded demo, Sprite trace, frozen panel and revision checks. [The release check](../tools/entry_check.py) detects mismatched counts or altered demo content. Run `python -B tools/verify.py` for offline checks. To verify the public repository and seven signed-out Pages files, run `python -B tools/entry_check.py --site`. This check never submits a form or posts to social media. The tagged competition post and official entry need separate verification.
 
 **December 30 · What changed in 88 seconds?** [Try the revision exercise](https://saimanas2106.github.io/detour-loop/changes/) · [Deployment](https://github.com/SaiManas2106/detour-loop/commit/6fc51d1). In one [historical JFK/UMass edit](revision-check.md) lift 831 became both closed and recommended. A new local comparison keeps historical evidence separate when the reader loses a lift number. Across 146 real edits, 4 equipment changes started a fresh review. On the other edits, the tool flagged 36 of 39 removed passenger recommendations. All three omissions shared one format. Every positive passage reused familiar body text. The 57 versions with no overlap detected had no numbered alternatives. This changes neither the [205-passage transfer check](numbered-validation.md) nor the published Sprite recording.
 

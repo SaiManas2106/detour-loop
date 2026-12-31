@@ -1,14 +1,14 @@
 # Detour Loop in one minute
 
-Detour Loop helps transit bulletin editors catch detours that send riders from one broken elevator to another. This personal agent runs on a Fly Sprite and uses the Pinecone Sprites connector to find draft lines to recheck when an alert changes.
+Detour Loop shows transit editors which directions to pause when two elevator outage notices send riders in a circle. It runs on a Fly Sprite, uses the Pinecone connector to find related draft lines and reopens the review when an estimate expires.
 
-[Try the one-minute review](https://saimanas2106.github.io/detour-loop/demo/#minute) · [Verify the numbers](https://saimanas2106.github.io/detour-loop/verify/) · [Code](https://github.com/SaiManas2106/detour-loop) · [Private run evidence](verification.md#what-ran-on-the-sprite)
+[Try the one-minute review](https://saimanas2106.github.io/detour-loop/demo/#minute) · [Verify the numbers](https://saimanas2106.github.io/detour-loop/verify/) · [Code](https://github.com/SaiManas2106/detour-loop) · [Recorded Sprite run](verification.md#what-ran-on-the-sprite)
 
-**You’re editing the next station bulletin.** A passenger needs a step-free exit. Two historical outage notices send them in a circle. Which lines of the example draft do you pause?
+**You’re editing the next station bulletin.** A passenger needs a step-free exit at Maverick. The two Boston notices are historical. The draft is fictional. If you land on the Boston overview, choose **Try the one-minute review**.
 
-1. Compare your selection with Detour Loop. A number search misses Lewis Courtyard. Alert 695484 connects the entrance to lift 966. A third line from Pinecone needs a human check.
-2. Mark the draft reviewed and advance one second. The local watch asks you to check both directions again at 07:02:24. The wording is unchanged.
-3. Check the shuttle update and compare the workload. Across 12,348 Boston alerts, the replay kept 885 checks and avoided 358 obsolete reminders compared with keeping every deadline. [Inspect the method and alternatives](competition-review.md#see-the-decision-change-in-one-minute).
+1. **Compare with Detour Loop.** Keep the preselected busway line or make your own choice. Alert 695484 connects Lewis Courtyard to lift 966. A separate Pinecone result raises a question for the editor.
+2. **Mark reviewed at 05:05** and **Advance one second** from 07:02:23. The local watch asks you to check both directions again at 07:02:24. Neither notice changed.
+3. **See the 10:15 update** and choose **Verify counts**. Across 12,348 Boston alerts, the replay kept 885 checks and avoided 358 obsolete reminders compared with keeping every deadline. [Compare the methods](competition-review.md#see-the-decision-change-in-one-minute). Staff time saved is unmeasured.
 
 **Check the evidence yourself.** Run `node tools/recount.cjs` in a clean download. This separate calculation checks 66 public files without importing the app. Add `--build` for the offline viewer. [How to check the records](verification.md#recount-the-results-without-running-the-app).
 

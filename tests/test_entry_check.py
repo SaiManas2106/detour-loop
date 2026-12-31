@@ -142,17 +142,17 @@ class ReleaseTests(TestCase):
 - **Agent** · Detour Loop
 - **Connector** · Pinecone via Sprites
 - **Code** · [Source]({gate.REPO})
-- **Demo** · [Tour]({gate.SITE}demo/)
+- **Demo** · [Tour]({gate.ENTRY_DEMO})
 - **Public announcement URL** · Pending separate approval
 
 ## Description for the form
 {gate.DESCRIPTION}
 
 ## Optional judge note
-Compare 05:02, 05:05, 08:00 and 10:15. Try 858. Inspect Pinecone.
+Replay historical notices with a fictional draft. Compare, mark reviewed and advance one second. See the 10:15 update. Verify counts for 12,348 records.
 
 ## Proposed announcement
-> Detour Loop @flydotio {gate.SITE}demo/
+> Detour Loop @flydotio {gate.ENTRY_DEMO}
 
 ## Notes
 {gate.REPO} {gate.SITE}demo/ @flydotio {gate.DESCRIPTION} {gate.FORM} {gate.RULES}
@@ -160,9 +160,21 @@ Compare 05:02, 05:05, 08:00 and 10:15. Try 858. Inspect Pinecone.
 """
         fields = gate.check_draft(sample)
         from tools import submission_packet
-        page = submission_packet.build(sample.replace("Try 858.", "Try 858. <b>check</b>"))
+        self.assertEqual(list(fields), ["Agent", "Description", "Connector", "Code", "Demo", "Judge note", "Announcement"])
+        preview = submission_packet.preview(fields)
+        self.assertIn('href="' + gate.ENTRY_DEMO + '"', preview)
+        self.assertIn('href="' + gate.REPO + '"', preview)
+        self.assertIn(gate.DESCRIPTION, preview)
+        self.assertIn(fields["Judge note"], preview)
+        self.assertNotRegex(preview, r"<form|<script|<input|@flydotio|docs.google.com|Submission-judge|data-id=")
+        self.assertNotIn(fields["Announcement"], preview)
+        page = submission_packet.build(sample.replace("fictional draft.", "fictional draft. <b>check</b>"))
         self.assertIn("&lt;b&gt;check&lt;/b&gt;", page)
         self.assertEqual(page.count('data-id="field'), 7)
+        self.assertIn('href="Entry-preview.html"', page)
+        self.assertIn('id="postSlot"', page)
+        self.assertLess(page.index('id="postSlot"'), page.index('data-field="Judge note"'))
+        self.assertLess(page.index('data-field="Judge note"'), page.index('data-field="Announcement"'))
         self.assertNotIn("<form", page)
         self.assertIn("connect-src 'none'", page)
         self.assertNotIn("@FIELDS@", page)
@@ -185,13 +197,18 @@ Compare 05:02, 05:05, 08:00 and 10:15. Try 858. Inspect Pinecone.
         self.assertIn('id="rehearse"', page)
         self.assertIn('id="reset"', page)
         self.assertIn('id="cue" aria-live="polite"', page)
-        self.assertEqual(fields["Demo"], gate.SITE + "demo/")
+        self.assertEqual(fields["Demo"], gate.SITE + "demo/#minute")
         self.assertEqual(fields["Announcement"], "Detour Loop @flydotio " + fields["Demo"])
         for old, replacement in (("](https://github.com/", "](https://example.org/"),
                                  ("[Tour](" + fields["Demo"], "[Tour](" + gate.SITE + "review/"),
                                  ("@flydotio", "@elsewhere"), ("@flydotio", "@flydotio" + " " * 280),
                                  ("@flydotio " + fields["Demo"], "@flydotio " + gate.SITE),
-                                 ("Pinecone via Sprites", "Other"), ("10:15", "10:51"),
+                                 ("Pinecone via Sprites", "Other"), ("12,348", "123,480"),
+                                 ("fictional draft", "live draft"), ("advance one second", "wait for updates"),
+                                 ("Compare, mark reviewed", "Mark reviewed, compare"),
+                                 ("See the 10:15 update.", "Check the last screen."),
+                                 ("fictional draft.", "fictional draft. 95% precision."),
+                                 ("#minute", "#timing"), ("#minute", ""),
                                  ("Pending separate approval", "Posted elsewhere"),
                                  ("## Proposed announcement", "## Entry details"),
                                  (gate.DESCRIPTION, gate.DESCRIPTION + " Claim.")):
