@@ -3,7 +3,7 @@ from unittest import TestCase
 import answer_roles
 import fare_policy
 from fare_guard import review
-from tools.review_question import FARE_DEMO, locked
+from tools.review_question import FARE_DEMO, decision, locked
 
 
 class FareGuardTest(TestCase):
@@ -65,3 +65,37 @@ class FareGuardTest(TestCase):
                 self.assertIn("rate", advice.visible)
             else:
                 self.assertFalse(advice.paired, k)
+
+    def test_comparison_opt_in_never_replaces_the_editor(self):
+        example = locked("fare-demo", FARE_DEMO)
+        for k, (question, _) in example["questions"].items():
+            for selected in example["lines"]:
+                args = question, example["lines"], [selected], example["scores"][k]
+                current = decision(*args, intent=True)
+                self.assertNotIn("fare_trial", current)
+                comparison = decision(*args, fares=True)
+                trial = comparison.pop("fare_trial")
+                self.assertEqual(comparison, current)
+                self.assertEqual(answer_roles.review(*args).paired, trial["prior_prompt"])
+                self.assertEqual(review(*args).paired, trial["proposed_prompt"])
+                self.assertTrue(trial["manual_review_required"])
+                self.assertEqual(trial["selected"], current["selected"])
+                self.assertTrue(set(current["visible"]) <= set(trial["visible"]))
+                self.assertNotIn(question, str(trial))
+                for line in example["lines"].values():
+                    self.assertNotIn(line, str(trial))
+
+    def test_reduced_noise_does_not_count_as_no_loss(self):
+        import json
+        from tools import fare_eval, fare_recheck
+        from tools.condition_eval import target
+        groups, sides, _ = fare_eval.grade(json.loads(fare_recheck.RECORD.read_bytes()), fare_recheck.locked(),
+                                           json.loads(fare_recheck.KEY.read_bytes()))
+        panel = groups["focus"]
+        self.assertEqual((panel["old_false"], panel["false"]), (22, 17))
+        self.assertEqual((panel["old_hits"], panel["hits"]), (31, 31))
+        self.assertEqual((panel["lost"], panel["gained"]), (1, 1))
+        self.assertFalse(target(panel))
+        self.assertFalse(target(dict(panel, false=0)))
+        self.assertEqual(sides["I"] + sides["D"] + sides["U"], 164)
+        self.assertEqual(groups["all"]["n"] + groups["all"]["excluded"], 82)

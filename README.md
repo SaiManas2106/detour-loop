@@ -20,7 +20,9 @@ For a second case, [find the last boat, then withdraw its departure time](https:
 
 [Try the same trip at 13:45 and 14:15](docs/trip-conditions.md). The optional condition check points to a different lift after the cutoff and keeps both instructions visible. The test report separates fictional trips from 120 public questions, including the first failed trial.
 
-[Try three questions about one bike surcharge](docs/request-review.md). An explanation can answer “why?” while leaving “how much?” unresolved. The optional local check caught one extra insufficient answer without dropping any previous warning on the latest 80 clear pairs. False prompts stayed at ten.
+[Compare a discount with its amount](docs/fare-review.md). In a six-operator test, the experimental check cut false prompts from 22 to 17 on 53 clear, topic-screened pairs. It caught one more missing inclusion and lost one useful discount warning. The current editor keeps its warnings. Run the comparison offline to see both decisions.
+
+[Try three questions about one bike surcharge](docs/request-review.md). An explanation can answer “why?” while leaving “how much?” unresolved. On the earlier 80 clear pairs the requested-fact check caught one extra insufficient answer without dropping any previous warning. False prompts stayed at ten.
 
 ## Try the decision in one minute
 

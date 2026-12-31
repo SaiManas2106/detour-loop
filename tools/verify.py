@@ -288,6 +288,7 @@ def main():
         ("Source and warning retention on practice drafts", [*PYTHON, "tools/semantic_practice.py"]),
         ("Conditions, new public questions and retained evidence", [*PYTHON, "tools/condition_audit.py"]),
         ("Explanations, requirements and costs across two trials", [*PYTHON, "tools/request_audit.py"]),
+        ("Fare trials and preserved editor warnings", [*PYTHON, "tools/fare_audit.py"]),
         ("Sprite restart and saved citations", [*PYTHON, "tools/citation_page.py"]),
         ("Pinecone review freshness", [*PYTHON, "tools/citation_page.py", "--check"]),
         ("review marks and expired estimates", [*PYTHON, "tools/review_marks.py"]),
