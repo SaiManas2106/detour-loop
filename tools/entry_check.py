@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools import aichi_review, board_review, change_audit, change_demo, field_loss, rouen_review, shuttle_review, staged_review
 from tools import clock_audit, editor_briefing, platform_review, review_marks, search_recovery, timed_review
-from tools import editor_value, minute_review, shortlist, watch_rehearsal
+from tools import editor_value, minute_review, shift_demo, shortlist, watch_rehearsal
 from tools import judge_rehearsal, number_search
 
 SITE = "https://saimanas2106.github.io/detour-loop/"
@@ -30,7 +30,7 @@ DEPLOYED = {
     "briefing/": "3762b39550bab7d0636773b438e1fe8f7e7a6ba76d4162bd3a4727060e47185d",
     "changes/": "3070fa85c683f8b3d24430fc05972eed1245a568192541be937de27ef9312461",
     "": "36dff5e826f8092acc285fd28bfc3e1466dd7f011c19228867b887541c02cc71",
-    "demo/": "7e15907981a8836680768587195af39416b661003326f8b712fe8ab182382a88",
+    "demo/": "acc8a49b2b9501e0e011b3037d7dd5e478a129600efb4416de6b49edb07eed09",
     "window/": "7b4c78ead324f848eb1e5fd08dfe7470020316b775981576a4f64b9c92b0537c",
     "review/": "2272ba1954a1035f5d67b33b3c58ff5c8b43f3716efc7aa5efd6b47eb2e768de",
 }
@@ -103,6 +103,8 @@ def evidence(html, trace, panel):
     require(block(html, "clockAudit") == clock_audit.demo(periods), "Timing display differs from the offline replay")
     require(block(html, "minuteAudit") == minute_review.build(data, block(html, "clockAudit")),
             "Recheck the one-minute review against the Sprite and the local watch")
+    require(block(html, "shiftAudit") == shift_demo.build(data),
+            "Recheck the new questions, ranked sentences and Boston withdrawal trials")
     clock = dict(periods["total"])
     incident = clock_audit.maverick()
     clock.update(expiry=clock_audit.boston(incident["due"]), edit=clock_audit.boston(incident["update"]),
@@ -197,6 +199,8 @@ def guide(f):
 1. **Compare with Detour Loop.** Keep the preselected busway line or make your own choice. Alert 695484 connects Lewis Courtyard to lift 966. A separate Pinecone result raises a question for the editor.
 2. **Mark reviewed at 05:05** and **Advance one second** from 07:02:23. The local watch asks you to check both directions again at {c['expiry']}. Neither notice changed.
 3. **See the 10:15 update** and choose **Verify counts**. Across {c['ids']:,} Boston alerts, the replay kept {c['clock']} checks and avoided {c['stale']} obsolete reminders compared with keeping every deadline. [Compare the methods](competition-review.md#see-the-decision-change-in-one-minute). Staff time saved is unmeasured.
+
+**Can we reuse a sentence after the source changes?** [Follow the entrance line]({SITE}demo/#shift). Compare full text with meaning, withdraw the line and restore it. The poster and helpline still need review. The Sprite remembered the four copies across a program restart. [Inspect all 60 new questions](boston-shift.md) or run `node tools/recount_shift.cjs` to check the comparison.
 
 **What did Pinecone and the Sprite each contribute?** [Try a separate, fictional shift]({SITE}citations/). Ask for the last boat. Pinecone’s full-text pair misses the ferry. Meaning and hybrid both find it. Withdraw the departure after a program restart. The two answers that cited it reopen without a new search. [Inspect the five-query run](citations.md).
 
@@ -296,6 +300,7 @@ def verify_copy(f, readme, operator_doc, volunteer):
                "Unseen operators unverified", "Pinecone Sprites connector", "simulated failures",
                "node tools/recount.cjs", "66 source files", "web/recount.js",
                SITE + "demo/#minute", SITE + "demo/#shortlist", "docs/shortlist.md",
+               SITE + "demo/#shift", "docs/boston-shift.md", "38 of 40", "23 of 40",
                "docs/number-search.md", "docs/judge-questions.md",
                f"numbers find {f['shortlist']['number']['found']} of {f['clear']} clear references",
                f"keywords find {f['shortlist']['keyword']['found']}",
@@ -458,6 +463,7 @@ def main():
     require(hashlib.sha256(citation_page.page(citation_page.build())).hexdigest() == DEPLOYED["citations/"],
             "Check the separate five-query Pinecone replay and Sprite run")
     print("Citations | five recorded searches, two processes, two dependent answers reopened")
+    print("New questions | 60 saved rankings | 38 of 40 complete on meaning vs 23 local | six withdrawals")
     if args.site:
         online()
         print("Signed-out public repository and", len(DEPLOYED), "pages verified.")

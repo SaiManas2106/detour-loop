@@ -5,6 +5,8 @@ function createMinuteReview(recording, audit, timing, fragment){
   const label=$('#minuteProgress'), bar=$('#minuteTrack'), announce=$('#minuteResponse');
   const [,conflict,,update]=recording.observations.maverick;
   const drafts=Object.fromEntries(conflict.drafts.map(d=>[d.id,d]));
+  const shift=createBostonShift(JSON.parse($('#shiftAudit').textContent),conflict);
+  const trace='<button class="bsTrace" data-trace>Follow the entrance line <span aria-hidden="true">→</span></button>';
   const source=lift=>conflict.notices.find(n=>n.lift===lift);
   const links=uniqueEdges(conflict.links.filter(e=>e.use==='exit'));
   const fmt=n=>n.toLocaleString('en-US');
@@ -59,7 +61,7 @@ function createMinuteReview(recording, audit, timing, fragment){
       'You caught both directions.';
     return intro('Boston · 05:05','A number search misses this line. The alert heading connects the entrance to the lift.',
       '<div class="mrCompare"><span>Draft</span><p>'+marked(drafts.m01.text,'Lewis Courtyard')+'</p>'+
-      '<span>Alert '+esc(n.id)+' · Original heading</span><p>'+marked(n.header,'Lewis Courtyard')+'</p></div>')+
+      '<span>Alert '+esc(n.id)+' · Original heading</span><p>'+marked(n.header,'Lewis Courtyard')+'</p></div>'+trace)+
       panel('Editor’s review','<p id="minuteChoiceSummary">'+reply+(other.length?' The Blue Line sentence can stay.':'')+'</p>'+
       '<div class="mrDecision"><b>Hold both directions</b><p>Lift 965 is named directly. The Lewis Courtyard entrance points to 966.</p></div>'+
       '<div class="mrLead"><b>Elsewhere in the draft, which lift is this?</b><q>'+esc(lead.text)+'</q>'+
@@ -88,7 +90,7 @@ function createMinuteReview(recording, audit, timing, fragment){
     const link=(hash,title)=>'<a target="_blank" rel="noopener noreferrer" href="https://saimanas2106.github.io/detour-loop/verify/#'+hash+'">'+title+' ↗</a>';
     return intro('Boston · '+time(update.at).slice(0,5),'Both notices now mention Wood Island. Keep the two lines paused until operations confirms the alternative.',
       '<ol class="mrTimeline"><li><time>'+time(timing.incident.due)+'</time><span>Estimates expired</span></li>'+edits+'</ol>'+
-      '<div class="mrGap"><b>'+gap+'</b> until the first edit</div>')+
+      '<div class="mrGap"><b>'+gap+'</b> until the first edit</div>'+trace)+
       panel('Across '+fmt(all.ids)+' Boston alerts','<p>Detour Loop kept <b>'+fmt(all.clock)+' deadline checks</b> and avoided <b>'+fmt(all.stale)+' obsolete reminders</b>.</p>'+
         '<table><caption>Additional checks beyond source updates</caption><thead><tr><th scope="col">Method</th><th scope="col">Due checks</th><th scope="col">Obsolete</th></tr></thead><tbody>'+
         row('Updates only',0,0)+row('Every deadline',all.clock,all.stale)+row('Detour Loop',all.clock,0)+'</tbody></table>'+
@@ -96,6 +98,9 @@ function createMinuteReview(recording, audit, timing, fragment){
         '<div class="mrLinks">'+link('reminders','Verify counts')+link('search','Compare search')+'</div>');
   }
   function render(){
+    if(shift.active)return shift.render();
+    dialog.querySelector('.mrHead strong').hidden=false;
+    dialog.querySelector('.mrBottom small').textContent='Historical notices · Fictional draft · Practice only';
     const chapter=[0,1,2,2,3][frame];
     label.textContent=(chapter+1)+' / 4 · '+chapters[chapter];
     bar.style.setProperty('--progress',((chapter+1)*25)+'%');
@@ -110,27 +115,33 @@ function createMinuteReview(recording, audit, timing, fragment){
     if(dialog.open)$('#minuteTitle').focus({preventScroll:true});
   }
   function reset(){
+    shift.reset();
     frame=0;
     selected=new Set(audit.baseline);
     render();
   }
   function dismiss(){
+    shift.reset();
     if(dialog.open)dialog.close();
     body.replaceChildren();
     selected.clear();
   }
   function close(){
+    const direct=location.hash==='#shift';
     dismiss();
-    if(location.hash==='#minute')fragment('boston');
-    $('#openMinute')?.focus();
+    if(direct||location.hash==='#minute')fragment('boston');
+    $(direct?'#openShift':'#openMinute')?.focus();
   }
-  function open(){
+  function open(direct=false){
     reset();
-    fragment('minute');
+    fragment(direct?'shift':'minute');
+    if(direct)shift.start();
     dialog.showModal();
     $('#minuteTitle').focus({preventScroll:true});
   }
   body.addEventListener('click',e=>{
+    if(shift.active)return shift.click(e);
+    if(e.target.closest('[data-trace]'))return shift.start();
     const button=e.target.closest('button[data-minute-line]');
     if(!button||frame!==0)return;
     const key=button.dataset.minuteLine;
@@ -140,8 +151,22 @@ function createMinuteReview(recording, audit, timing, fragment){
     count();
     announce.textContent=$('#minuteCount').textContent;
   });
-  next.onclick=()=>{if(frame===4)return close();frame++;render()};
-  back.onclick=()=>{if(frame>0){frame--;render()}};
+  function leaveShift(){
+    shift.reset();
+    fragment('minute');
+    render();
+    body.querySelector('[data-trace]')?.focus();
+  }
+  body.addEventListener('change',e=>{if(shift.active)shift.change(e)});
+  next.onclick=()=>{
+    if(shift.active)return shift.advance(1,leaveShift);
+    if(frame===4)return close();
+    frame++;render();
+  };
+  back.onclick=()=>{
+    if(shift.active)return shift.advance(-1,leaveShift);
+    if(frame>0){frame--;render()}
+  };
   $('#minuteClose').onclick=close;
   $('#minuteRestart').onclick=reset;
   dialog.oncancel=e=>{e.preventDefault();close()};

@@ -197,7 +197,8 @@
       result('Boston time · '+time(snap.at),snap.title,both?
         'Hold '+held.length+' lines, including the entrance named only by place. Ask for a separate accessible route.':
         'Lift '+a+' points to '+b+'. There is no second alert yet. Verify the alternative before relying on it.')+
-      (both?'<button id="openShortlist" class="walkLink" aria-haspopup="dialog">What would a number search miss? <span aria-hidden="true">→</span></button>':'')+
+      (both?'<button id="openShortlist" class="walkLink" aria-haspopup="dialog">What would a number search miss? <span aria-hidden="true">→</span></button>'+
+        '<button id="openShift" class="walkLink" aria-haspopup="dialog">Trace a line through Pinecone and the Sprite <span aria-hidden="true">→</span></button>':'')+
       note+details('Read the original exit directions',quotes)+lines+'</div>';
   }
   function busan(){
@@ -354,12 +355,12 @@
     if(studyBox.open)studyBox.close();
     shortlist.dismiss();
     minute.dismiss();
-    if(key==='minute'){
+    if(key==='minute'||key==='shift'){
       picked[0]=1;
       step=0;
       section='impact';
       render(false);
-      minute.open();
+      minute.open(key==='shift');
     }else if(key==='shortlist'){
       picked[0]=1;
       step=0;
@@ -401,6 +402,7 @@
     const btn=event.target.closest('button');
     if(!btn)return;
     if(btn.id==='openMinute')return minute.open();
+    if(btn.id==='openShift')return minute.open(true);
     if(btn.id==='openShortlist')return shortlist.open();
     if(btn.id==='openClock'){
       openClock();

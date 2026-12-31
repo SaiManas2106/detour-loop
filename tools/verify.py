@@ -282,6 +282,7 @@ def main():
         ("judge rehearsal", [*PYTHON, "tools/judge_rehearsal.py"]),
         ("judge rehearsal freshness", [*PYTHON, "tools/judge_rehearsal.py", "--check"]),
         ("Pinecone ranks and source withdrawals", [*PYTHON, "tools/citation_audit.py"]),
+        ("New questions and Boston copy review", [*PYTHON, "tools/shift_audit.py"]),
         ("Sprite restart and saved citations", [*PYTHON, "tools/citation_page.py"]),
         ("Pinecone review freshness", [*PYTHON, "tools/citation_page.py", "--check"]),
         ("review marks and expired estimates", [*PYTHON, "tools/review_marks.py"]),
@@ -300,7 +301,7 @@ def main():
     node = shutil.which("node")
     omitted = []
     for path in ("tools/transfer.py", "tools/editor_search.py", "tools/check_lab.cjs", "tools/check_board.cjs",
-                 "tools/check_recount.cjs"):
+                 "tools/check_recount.cjs", "tools/recount_shift.cjs"):
         if not (ROOT / path).is_file():
             omitted.append(f"{path} is absent")
         elif path.endswith(".cjs") and not node:

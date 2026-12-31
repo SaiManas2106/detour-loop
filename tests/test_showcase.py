@@ -47,6 +47,53 @@ class ShowcaseTest(unittest.TestCase):
         first = timing["incident"]["update"]
         self.assertEqual(story["edits"], [[first, "695483"], [first+14, "695484"]])
         self.assertNotIn("minuteAudit", payload(page))
+        shift = json.loads(page.split('id="shiftAudit">', 1)[1].split('</script>', 1)[0])
+        self.assertNotIn("shiftAudit", payload(page))
+        self.assertEqual(shift, showcase.shift_demo.build(json.loads(payload(self.replay))))
+
+    def test_new_questions_count_the_misses_the_ties_and_the_unsupported_suggestions(self):
+        raw = self.replay.split('id="recording">', 1)[1].split('</script>', 1)[0]
+        shift = showcase.shift_demo.build(json.loads(raw))
+        q = shift["questions"]
+        self.assertEqual(len(q), 60)
+        self.assertEqual(len({r["station"] for r in q.values()}), 10)
+        self.assertEqual(len(shift["texts"]), 114)
+        self.assertEqual(sum(not r["expected"] for r in q.values()), 20)
+        for method, expected in {
+            "local": (15, 8, 42, 120, 40), "text": (15, 12, 47, 119, 40),
+            "meaning": (20, 18, 58, 120, 40), "hybrid": (18, 15, 53, 120, 40),
+            "ties": (18, 15, 53, 124, 43),
+        }.items():
+            score = shift["totals"][method]
+            self.assertEqual(tuple(score[k] for k in ("one", "pair", "found", "shown", "absent_lines")), expected)
+        self.assertEqual(q["N49"]["order"]["text"], ["m06"])
+        self.assertEqual(q["N49"]["order"]["local"], q["N49"]["order"]["meaning"])
+        self.assertEqual(shift["reused"], 60)
+        self.assertEqual(shift["trials"]["m06"]["after_restore"], [])
+        self.assertEqual(sum(t["stale"] for t in shift["trials"].values()), 7)
+
+    def test_different_source_text_or_hold_cannot_be_joined_to_saved_searches(self):
+        raw = self.replay.split('id="recording">', 1)[1].split('</script>', 1)[0]
+        for field in ("text", "action", "basis"):
+            recording = json.loads(raw)
+            drafts = recording["observations"]["maverick"][1]["drafts"]
+            next(r for r in drafts if r["id"] == "m01")[field] = "changed"
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, "Boston handoff"):
+                showcase.shift_demo.build(recording)
+
+    def test_modified_rankings_or_restart_receipt_fail_closed(self):
+        module = showcase.shift_demo
+        record = json.loads(module.audit.RESULT.read_bytes())
+        record["resume"]["reused"] = 59
+        with patch.object(module.audit, "RESULT") as source:
+            source.read_bytes.return_value = json.dumps(record).encode()
+            with self.assertRaisesRegex(ValueError, "original rankings"):
+                module.build({})
+        with self.assertRaisesRegex(ValueError, "restart state"):
+            module.audit.replay(record)
+        record["collect"].pop("N01")
+        with self.assertRaisesRegex(ValueError, "Missing or extra response"):
+            module.audit.replay(record)
 
     def test_story_rejects_an_invented_rank_mislabeled_line_or_early_edit(self):
         timing = showcase.clock_audit.demo(showcase.clock_audit.verified_data())

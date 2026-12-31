@@ -1,0 +1,77 @@
+/* The optional Boston evidence steps share the one-minute review's focus order and controls. */
+#brief #openShift {display:block;text-align:left}
+#minuteReview .bsTrace {display:inline-flex;align-items:center;gap:12px;padding:7px 15px;border:1px solid #85e2ce;
+  color:#b5fbe9;border-radius:9px;min-height:44px;font-size:15px;margin-top:18px;text-align:left;line-height:1.3}
+#minuteReview .bsTrace:hover {background:#153f55}
+#minuteReview .bsTrace span {font-size:20px;line-height:1}
+#minuteReview .mrLeft :is(button,a,select):focus-visible {outline:3px solid #ffcf96;outline-offset:3px}
+#minuteReview[data-frame=shift] .mrLeft {display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+#minuteReview[data-frame=shift] .mrLeft>* {max-width:100%}
+#minuteReview .mrHead strong[hidden] {display:none}
+#minuteReview blockquote {margin:9px 0 0;padding:2px 0 2px 17px;border-left:3px solid #83e3d1;font-size:19px;line-height:1.45;color:white;background:transparent}
+#minuteReview .bsNote {color:#d8e6f0;font-size:14px;margin-top:17px}
+#minuteReview .bsLines,#minuteReview .bsItems {list-style:none;padding:0;margin:0;display:grid;gap:9px}
+#minuteReview .bsLine,#minuteReview .bsMissing,#minuteReview .bsMissed {padding:12px 15px;border-radius:9px;line-height:1.42}
+#minuteReview .bsLines b,#minuteReview .bsMissed b {display:block;font-size:13px;margin-bottom:3px}
+#minuteReview .bsId {font:600 .85em var(--mono);margin-right:3px}
+#minuteReview .bsWarn,#minuteReview .bsMissed {background:#fff0df;color:#793911}
+#minuteReview .bsHit {background:#def6ee;color:#07584d}
+#minuteReview .bsOther {background:#eef3f6;color:#41596b}
+#minuteReview .bsMissing {color:#4b6172;border:1.5px dashed #9aaeb9}
+#minuteReview .bsExplanation {margin-top:19px}
+#minuteReview .bsLabel {font-size:14px;font-weight:600;margin:21px 0 6px;color:#93e5d7}
+#minuteReview select {box-sizing:border-box;line-height:1.35;font-family:inherit;font-weight:600;font-size:15px;
+  color:#14354b;background-color:white;border:1px solid #91a5af;border-radius:8px;min-height:44px;padding:6px 7px;width:100%;min-width:0}
+#minuteReview #bsSource {font-size:16px;margin-top:10px;min-height:2.9em}
+#minuteReview .bsItems {gap:6px}
+#minuteReview .bsItems li {display:flex;align-items:center;justify-content:space-between;gap:9px;padding:12px 14px;
+  background:#f0f4f7;color:#3e586c;border-radius:9px;border-left:4px solid transparent}
+#minuteReview .bsItems .bsAffected {background:#fff0df;color:#77380f;border-left-color:#bf591b}
+#minuteReview .bsItems small {display:block;font:500 13px var(--mono);margin-top:4px}
+#minuteReview .bsItems small strong {text-decoration:underline;text-underline-offset:2px}
+#minuteReview .bsItems li span {font-size:14px;font-weight:650;text-align:right}
+#minuteReview .bsBars {display:grid;gap:15px;margin-top:21px;width:100%}
+#minuteReview .bsBars div {display:grid;grid-template-columns:1fr auto;gap:6px;font-size:16px}
+#minuteReview .bsBars div:after,#minuteReview .bsBars i {content:"";grid-area:2/1/3/3;border-radius:3px;height:9px;background:#32526b}
+#minuteReview .bsBars i {z-index:1;background:#abc7df}
+#minuteReview .bsBars div+div :is(b,span) {color:#93e5d7}
+#minuteReview .bsBars div+div i {background:#83e3d1}
+#minuteReview .bsBars b {font-variant-numeric:tabular-nums}
+#minuteReview .bsProof {color:#a7f4e3;font-size:14px;display:inline-flex;align-items:center;min-height:44px;margin-top:5px;text-decoration:underline}
+#minuteReview .bsPick {display:grid;gap:10px;grid-template-columns:1fr 1.15fr}
+#minuteReview .bsPick label {font-size:13px;font-weight:600;color:#455c71;min-width:0}
+#minuteReview .bsPick select {margin-top:5px;font-size:14px}
+#minuteReview .bsShortcuts {display:flex;flex-wrap:wrap;gap:0 12px}
+#minuteReview .bsShortcuts button {color:var(--blue);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+#minuteReview #bsQuestion {font-weight:550;margin-top:3px}
+#minuteReview #bsMatch {font-size:14px;color:#3e586c;margin:12px 0 7px;font-weight:700}
+#minuteReview #bsResult :is(.bsLine,.bsMissed) {font-size:14px;padding:7px 10px}
+#minuteReview .bsMissed {margin-top:9px}
+@media(min-width:741px) {
+  #minuteReview[data-frame=shift] #minuteBody>* {padding-block:24px}
+}
+@media(min-width:741px) and (max-width:950px),(max-width:456px) {
+  #minuteReview .bsPick {grid-template-columns:1fr}
+  #minuteReview .bsPick label {display:grid;grid-template-columns:70px minmax(0,1fr);align-items:center}
+  #minuteReview .bsPick select {margin-top:0}
+}
+@media(max-width:740px) {
+  #minuteReview .bsTrace,#minuteReview .bsNote,#minuteReview .bsBars {margin-top:11px}
+  #minuteReview .bsBars {gap:9px}
+  #minuteReview #bsSource {min-height:0}
+  #minuteReview blockquote {font-size:16px;margin-top:4px;padding-left:12px}
+  #minuteReview .bsLine,#minuteReview .bsMissing,#minuteReview .bsItems li {padding:7px 11px;font-size:15px}
+  #minuteReview .bsShortcuts {gap:0 9px}
+  #minuteReview .bsShortcuts button {font-size:13px}
+  #minuteReview .bsLabel {margin-top:13px}
+  #minuteReview .bsProof {margin:2px 0 -7px}
+  #minuteReview[data-frame=shift] .mrTag {letter-spacing:.045em;font-size:11px}
+  #minuteReview[data-frame=shift] #minuteBody>* {padding-block:14px}
+  #minuteReview .bsItems {gap:4px}
+  #minuteReview .bsItems small {margin-top:1px}
+}
+@media(forced-colors:active){
+  #minuteReview .bsItems li,#minuteReview .bsLine,#minuteReview .bsMissed {border:1px solid CanvasText}
+  #minuteReview .bsItems .bsAffected {border-left:4px solid Highlight}
+  #minuteReview .bsBars i {background:Highlight}
+}

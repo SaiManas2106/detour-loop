@@ -8,6 +8,14 @@ An editor preparing a station bulletin has minutes to answer a small question wi
 
 Detour Loop is a personal second reader for that editor. It checks the underlying instructions together, brings relevant draft lines forward and keeps a record of what was reviewed. A passenger information manager could evaluate it alongside the team’s current publishing console. The editor retains the full draft and decides what goes out. No operator deployment or integration is claimed.
 
+## What survives a shift change?
+
+Ask the judge to [withdraw the step-free entrance line](https://saimanas2106.github.io/detour-loop/demo/#shift). The poster and helpline both cite it. Recovering a sentence through search says nothing about whether staff should reuse it. Detour Loop checks the outage and preserves the editor’s citation links across a program restart. Restoring identical text still requires fresh review.
+
+**Could a simpler tool do this?** Yes. Local BM25 found both facts on this Boston question too. A maintained source-to-copy register could identify the same two copies. The advantage to test is combining that accountability with better recall when phrasing changes. At Summit, choose **Gain** and compare the methods. Only the meaning ranking in the two-slot comparison returned both the stroller instruction and the pass condition. [Recount the comparison](boston-shift.md) across all ten drafts.
+
+**What would a manager measure?** Run a shadow shift against the team’s current process. Count affected copies missed, unrelated copies reopened and active review time per correct decision. The six fictional withdrawals reopened 7 of 24 possible copy reviews. That illustrates the difference from checking all four each time. Real savings depend on complete citations and the work of maintaining them.
+
 ## See the decision change in one minute
 
 Open [the one-minute review](https://saimanas2106.github.io/detour-loop/demo/#minute). Try it once with the number search selection and invite a second pass with any combination of lines. The draft is fictional. The notices are historical.
