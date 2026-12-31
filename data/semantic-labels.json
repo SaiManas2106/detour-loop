@@ -1,0 +1,87 @@
+{
+  "codes": {
+    "D": "direct",
+    "I": "incomplete",
+    "U": "unclear"
+  },
+  "pairs": {
+    "leduc": [
+      "DI",
+      "DI",
+      "DD",
+      "DI",
+      "DI",
+      "DI",
+      "DU",
+      "DI",
+      "DI",
+      "DI",
+      "DI",
+      "DI",
+      "DI",
+      "DI",
+      "DI"
+    ],
+    "ctr": [
+      "DI",
+      "DI",
+      "DI",
+      "DI",
+      "DI",
+      "DI",
+      "DI",
+      "DI",
+      "DI",
+      "DI",
+      "DI",
+      "DI",
+      "DI",
+      "DI",
+      "DI"
+    ],
+    "steamship": [
+      "II",
+      "DI",
+      "DI",
+      "DI",
+      "DI",
+      "DI",
+      "II",
+      "DI",
+      "DI",
+      "DI",
+      "DI",
+      "DI",
+      "DI",
+      "DI",
+      "DI"
+    ],
+    "coho": [
+      "DI",
+      "DD",
+      "DI",
+      "DU",
+      "DI",
+      "DI",
+      "DI",
+      "II",
+      "DI",
+      "DI",
+      "DI",
+      "DI",
+      "DI",
+      "II",
+      "DI"
+    ]
+  },
+  "exceptions": {
+    "leduc03": "A specific transfer pass also establishes a way to make that connection.",
+    "leduc07": "The competitor mentions statutory holiday operations without resolving how Civic holidays are classified.",
+    "steamship01": "A referral does not give the requested precautions.",
+    "steamship07": "Handling and fee information leaves the allowance quantity open.",
+    "coho02": "A paragraph about vehicle reservations also establishes that vehicles can travel.",
+    "coho04": "The competing arrival guidance implies an alternative but does not state the general booking policy.",
+    "coho08": "Referral without the list of documents.",
+    "coho14": "Referral without the relevant allowances."
+  }
+}
