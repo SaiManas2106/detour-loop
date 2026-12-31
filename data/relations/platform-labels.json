@@ -1,0 +1,79 @@
+[
+  {
+    "id": "naoetsu",
+    "agency": "Echigo Tokimeki Railway",
+    "lang": "ja",
+    "url": "https://www.echigo-tokimeki.co.jp/information/detail?id=2685",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "operator-outage",
+    "event": "2026-11-15",
+    "family": "Staff-guided station event",
+    "finding": "The study room closes. Staff guide passengers using the lifts and riders should contact staff. The platform pairs are not lift IDs. No named alternate.",
+    "sha256": "16c1daecbee69f027933d3e941e8e877d56def360155a629dc351530a868a57c",
+    "normalized": "9db639077c5c45b723fc7c3b12c07f1ef59f48663c47991dd00cf133a56a5bae",
+    "pattern": "30318db248cc409f668c54cd18c9d887913ead46ab1435df99ca1012153d6ced",
+    "landmark": null,
+    "review": [],
+    "document": "1b5c60d0d9397b21a506cfe1b22bae8eddb85b6b8864cb197f14a045762ae729",
+    "staff": [
+      [
+        108,
+        113
+      ],
+      [
+        132,
+        143
+      ]
+    ]
+  },
+  {
+    "id": "toyama",
+    "agency": "Ainokaze Toyama Railway",
+    "lang": "ja",
+    "url": "https://ainokaze.co.jp/23161",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "repair-update",
+    "event": "2026-04-17",
+    "family": "Completed repair",
+    "finding": "The station reports a completed repair. Two obsolete sentences about waiting are struck out. No alternate or printed lift ID.",
+    "sha256": "0e8e995ce537bd73a77a049ccd440887a129ec9cbfadea039eb0a6f4016fc475",
+    "normalized": "4ba827d50d9fd33e186ef3d3149515fb1d87c376d98962275adf96fe728ef01f",
+    "pattern": "4f2bae79a517d7ccf7fb58d73154d01b638a7811e442b2e08da1f4435f5ef4a0",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ],
+    "document": "32baf72959fd13c799fc288ad41438ccc12f4c6dcb94ec1885dfc0b3f5c1d512",
+    "variants": {
+      "toyama-flat": "5f894c651b2fc5665c53680f40114157a0608b8598e3814b9fd730e85c772f02"
+    }
+  },
+  {
+    "id": "parking",
+    "agency": "Ainokaze Toyama Railway",
+    "lang": "ja",
+    "url": "https://ainokaze.co.jp/21213",
+    "expected": [],
+    "affected": [],
+    "unnumbered": false,
+    "src": "direct",
+    "group": "parking",
+    "event": "2025-07-18",
+    "family": "Parking restrictions during installation",
+    "finding": "A parking entrance closes and six spaces are unavailable. The numbered sections and dates are not lift IDs. No passenger lift alternative.",
+    "sha256": "6c4c98cb8dcacd09d0174481c5725a5441e0504e76e8434d094c26a29646c777",
+    "normalized": "a2faa97a6f3d92840408269ca370e5bc3ce1137d1164664d85274ff84da3970b",
+    "pattern": "662dd209deedd8656f73fc1c7dc934662feefac0f5bff1605dbb2921469846b8",
+    "landmark": null,
+    "review": [
+      "outside direct operator outages"
+    ],
+    "document": "4ec29fb1b70f97da6265e924333e84e45ca352127904be243aa75f86c3dd8f99"
+  }
+]
