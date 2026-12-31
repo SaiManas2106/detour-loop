@@ -1,0 +1,100 @@
+{
+  "lines": {
+    "directory": "Open the Rewards tab to find your discount code under Travel benefits.",
+    "checkout": "To redeem your discount code, enter it in the checkout field and select Apply.",
+    "terms": "Each code is valid for one day.",
+    "student": "Students must show a student card when boarding the bus."
+  },
+  "questions": {
+    "locate": [
+      "Where can I find my discount code?",
+      "directory"
+    ],
+    "redeem": [
+      "How do I redeem the discount code?",
+      "checkout"
+    ],
+    "price": [
+      "How much will I save with my discount code?",
+      "checkout"
+    ],
+    "payment": [
+      "Can I pay the driver by credit card?",
+      "student"
+    ]
+  },
+  "scores": {
+    "locate": {
+      "directory": [
+        4.114853858947754,
+        5.841371536254883
+      ],
+      "checkout": [
+        -3.1976253986358643,
+        4.223987102508545
+      ],
+      "terms": [
+        -2.621371269226074,
+        -9.316057205200195
+      ],
+      "student": [
+        -1.876510500907898,
+        -11.413683891296387
+      ]
+    },
+    "redeem": {
+      "directory": [
+        -0.6011525988578796,
+        -1.0074691772460938
+      ],
+      "checkout": [
+        3.9489586353302,
+        9.211697578430176
+      ],
+      "terms": [
+        -1.8854753971099854,
+        -8.289924621582031
+      ],
+      "student": [
+        0.5198419094085693,
+        -11.306880950927734
+      ]
+    },
+    "price": {
+      "directory": [
+        -1.9508919715881348,
+        -3.917969226837158
+      ],
+      "checkout": [
+        -1.795719027519226,
+        -1.957465410232544
+      ],
+      "terms": [
+        -4.499436378479004,
+        -9.225353240966797
+      ],
+      "student": [
+        -0.03474234789609909,
+        -11.41200065612793
+      ]
+    },
+    "payment": {
+      "directory": [
+        0.39124953746795654,
+        -11.28775691986084
+      ],
+      "checkout": [
+        0.07648852467536926,
+        -11.12263011932373
+      ],
+      "terms": [
+        -1.0326412916183472,
+        -11.117348670959473
+      ],
+      "student": [
+        0.49722811579704285,
+        -11.021632194519043
+      ]
+    }
+  }
+}

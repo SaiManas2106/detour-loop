@@ -83,7 +83,7 @@ def present(verifier, question, active, selected, show, conditions=False, intent
         check = explain(question, active, selected, show, comparing=verifier is not None)
         return check, compare(verifier, question, active, selected, show, conditions)
 
-    from tools.review_question import intent_notes, intent_view
+    from tools.review_question import intent_notes, intent_view, missing_note
     try:
         advice, scoped, expanded = intent_view(question, active, selected, verifier.scores(question, active))
     except Exception:
@@ -93,7 +93,7 @@ def present(verifier, question, active, selected, show, conditions=False, intent
     check = advice.checks
     intent_notes(advice.request.kinds, {k: advice.matches.get(k, ()) for k in advice.visible}, advice.explained, show)
     if check.missing:
-        show("No matching detail for " + ", ".join(check.missing) + ". Ask the operator if unresolved.")
+        show(missing_note(advice.request.kinds, check.missing))
     if check.outside:
         show("Check the additional lines for " + ", ".join(check.outside) + ".")
     for line in expanded:

@@ -14,7 +14,7 @@ python -B tools/review_question.py --example inclusion
 python -B tools/review_question.py --example booking
 ```
 
-Read the **current editor** first. Then inspect the **experimental fare check**. Both show the source lines. Nothing is approved, published or saved. With [the two local models](request-review.md), use `--stdin --models <directory> --fares` with the same JSON input as `--intent`. All existing response fields stay intact. The optional `fare_trial` field adds the proposed view and two flags, `prior_prompt` and `proposed_prompt`. The private desk, standard `--intent` behavior, retrieval, model weights and public demo stay unchanged.
+Read the **current editor** first. Then inspect the **experimental fare check**. Both show the source lines. Nothing is approved, published or saved. With [the two local models](request-review.md), use `--stdin --models <directory> --fares` with the same JSON input as `--intent`. The [newer intent check](detail-review.md) now supplies the current editor view. The optional `fare_trial` field adds the proposed view and two flags, `prior_prompt` and `proposed_prompt`. The display compares `editor_prompt` with `proposed_prompt`. The original `prior_prompt` is fixed to this study’s reference. The old trial remains separate from the active editor.
 
 ## Release decision
 

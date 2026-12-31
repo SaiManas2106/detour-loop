@@ -14,6 +14,8 @@ from tools.wide_eval import bm25
 
 DRAFTS = "d945585a9c570b40dda5245aee6cf81294ff4da12a639aa736dff1c1456773d6"
 FARE_DEMO = "cab2f16f791ac48810bb2fb1688588e1fd7c854580ad63437826869235bb52cb"
+DETAIL_DEMO = "06bfbb1294894d4f3c26bff5837ae4404ffab06ba12a1c7e9f416d2d38261488"
+DETAIL_EXAMPLES = ("locate", "redeem", "price", "payment")
 FARE_EXAMPLES = ("discount", "amount", "proof", "inclusion", "booking")
 DEMO = "3ecf4f19c15789420cf5ee3baba15e8de5f57a0fe6fd42d47239219e42d57dcb"
 SCORES = "64c7791377eabe5805cfa2ccf63ee5226a690140a3433b64fab961388703ee93"
@@ -61,13 +63,34 @@ def private(stream):
     return obj["question"], lines, chosen
 
 
+def describe_unresolved_code(query, lines, advice):
+    """Explain a generic fare cue without changing the decision, detail IDs or visible sources."""
+    if advice.request.kinds or advice.checks.missing != ("price or fee",):
+        return advice
+    from detail_review import CODE, FIND, REDEEM, SPLIT, WINDOW, WHY, normal, supported, words
+    q = normal(query)
+    if (not words(CODE, q) or not words(r"where|how", q) or words(WINDOW, q) or WHY.search(q)
+            or len([v for v in SPLIT.split(q) if v.strip()]) > 1):
+        return advice
+    locate, redeem = words(FIND, q), words(REDEEM, q)
+    if locate == redeem:
+        return advice
+    kind = "code location" if locate else "code redemption"
+    request = replace(advice.request, form=kind, kinds=(kind,))
+    matches = {k: (kind,) if supported(query, lines[k], set(advice.checks.missing)) == kind else ()
+               for k in advice.visible}
+    return replace(advice, request=request, matches=matches)
+
+
 def intent_view(query, lines, chosen, scores, *, fares=False):
     """Keep earlier context visible even if the answer form changes the prompt."""
     if fares:
         from fare_guard import review
     else:
-        from answer_roles import review
+        from detail_review import review
     advice = review(query, lines, chosen, scores)
+    if not fares:
+        advice = describe_unresolved_code(query, lines, advice)
     prior = advice.scoped.original
     check = advice.checks
     expanded = tuple(dict.fromkeys(k for label in check.outside for k in check.cues[label]))
@@ -87,6 +110,15 @@ def intent_notes(kinds, matches, explained, show):
         show("No separate prompt for " + ", ".join(explained) + ". Check the selection against the request.")
 
 
+def missing_note(kinds, missing):
+    if tuple(missing) == ("price or fee",):
+        if tuple(kinds) == ("code location",):
+            return "Check where the code appears. Instructions for entering it alone are insufficient."
+        if tuple(kinds) == ("code redemption",):
+            return "Check how to apply the code. Its location alone is insufficient."
+    return "No matching detail for " + ", ".join(missing) + ". Ask the operator if unresolved."
+
+
 def intent_result(advice, scoped, extra):
     return dict(selected=scoped.original.selected, missing=advice.checks.missing, extra_for_detail=extra,
                 compare=scoped.compare, visible=scoped.visible, context_only=scoped.contextual,
@@ -102,9 +134,12 @@ def decision(query, lines, chosen, scores, conditions=False, intent=False, *, fa
         outcome = intent_result(*base)
         if fares:
             # Leave every editor-facing field intact, including prompts that the trial would drop.
+            from answer_roles import review as reference
             trial = intent_view(query, lines, chosen, scores, fares=True)
-            outcome["fare_trial"] = dict(intent_result(*trial), prior_prompt=base[0].paired,
-                                         proposed_prompt=trial[0].paired)
+            # The frozen fare study still uses its own historical reference. Show the live comparison separately.
+            prior = reference(query, lines, chosen, scores)
+            outcome["fare_trial"] = dict(intent_result(*trial), prior_prompt=prior.paired,
+                                         editor_prompt=base[0].paired, proposed_prompt=trial[0].paired)
         return outcome
     result = evaluate(query, lines, chosen, scores)
     outcome = dict(selected=result.selected, missing=result.missing, extra_for_detail=result.expanded,
@@ -121,7 +156,7 @@ def present(outcome, chosen, lines):
     for k in outcome["visible"]:
         reason = "Selected" if k in chosen else ("Compare" if k == outcome["compare"] else "Detail check")
         if k in outcome.get("context_only", ()):
-            reason = "Context only"
+            reason = "Related line" if outcome.get("evidence_types", {}).get(k) else "Context only"
         print(f"{reason} · {k}  {lines[k]}")
         if k in outcome.get("differences", {}):
             print("  Check", ", ".join(outcome["differences"][k]), "against the question.")
@@ -133,10 +168,11 @@ def present(outcome, chosen, lines):
         print("Check the additional lines for", ", ".join(outcome["outside"]))
     if outcome["missing"]:
         if "requested" in outcome:
-            print("No matching detail for", ", ".join(outcome["missing"]) + ". Ask the operator if unresolved.")
+            print(missing_note(outcome["requested"], outcome["missing"]))
         else:
             print("Ask the operator about", ", ".join(outcome["missing"]))
-    if outcome["compare"] is None and outcome.get("inspect_first") is None and not outcome.get("outside"):
+    if (outcome["compare"] is None and outcome.get("inspect_first") is None
+            and not outcome.get("outside") and not (outcome.get("missing") and "requested" in outcome)):
         print("No clear preference for another line.")
 
 
@@ -144,7 +180,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--case", choices=tuple(examples()), help="Read one fictional case with recorded scores")
-    source.add_argument("--example", choices=("reason", "requirements", "cost", *FARE_EXAMPLES),
+    source.add_argument("--example", choices=("reason", "requirements", "cost", *FARE_EXAMPLES, *DETAIL_EXAMPLES),
                         help="Compare questions about the fictional bike and ticket drafts")
     source.add_argument("--stdin", action="store_true", help="Read one local JSON draft, output IDs only")
     parser.add_argument("--models", type=Path, help="Local model directory, required for new text")
@@ -157,7 +193,12 @@ def main():
         parser.error("Use --models with --stdin. Supply any selection inside the JSON.")
     try:
         if args.example:
-            demo = locked("fare-demo", FARE_DEMO) if args.example in FARE_EXAMPLES else locked("role-demo", DEMO)
+            if args.example in DETAIL_EXAMPLES:
+                demo = locked("detail-demo", DETAIL_DEMO)
+            elif args.example in FARE_EXAMPLES:
+                demo = locked("fare-demo", FARE_DEMO)
+            else:
+                demo = locked("role-demo", DEMO)
             query, default = demo["questions"][args.example]
             chosen = args.select or [default]
             lines = demo["lines"]
@@ -178,15 +219,24 @@ def main():
         return
     print("Fictional practice draft ·", "Local CPU" if args.models else "Recorded scores")
     print(query)
+    if args.example in DETAIL_EXAMPLES:
+        from answer_roles import review as reference
+        old = reference(query, lines, chosen, scores)
+        retired = [k for k in old.checks.missing + old.checks.outside if k in outcome["explained"]]
+        if retired:
+            print("Earlier check · Asked about " + ", ".join(retired) + ".")
+            print("Both models favor the selection and the requested detail appears there.")
+        elif outcome["missing"] or outcome["outside"]:
+            print("The detail is still unresolved. Keep the warning.")
     if "fare_trial" in outcome:
         print("Current editor")
     present(outcome, chosen, lines)
     if "fare_trial" in outcome:
         trial = outcome["fare_trial"]
         print("\nExperimental fare check · Review both suggestions")
-        if trial["prior_prompt"] and not trial["proposed_prompt"]:
+        if trial["editor_prompt"] and not trial["proposed_prompt"]:
             print("This would remove a warning. Keep the original in view until you have checked it.")
-        elif trial["proposed_prompt"] and not trial["prior_prompt"]:
+        elif trial["proposed_prompt"] and not trial["editor_prompt"]:
             print("This would add a warning. Check the original selection before changing it.")
         present(trial, chosen, lines)
     print("Check the wording and conditions yourself. Nothing was approved or saved.")
