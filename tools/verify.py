@@ -275,6 +275,7 @@ def main():
         ("draft workload", [*PYTHON, "tools/impact.py"]),
         ("replay", [*PYTHON, "tools/replay.py"]),
         ("guided showcase", [*PYTHON, "tools/showcase.py"]),
+        ("review marks and expired estimates", [*PYTHON, "tools/review_marks.py"]),
         ("public alert directory", [*PYTHON, "tools/directory_screen.py"]),
         ("same-event language readings", [*PYTHON, "tools/notice_languages.py"]),
         ("flagged language groups", [*PYTHON, "tools/language_queue.py"]),

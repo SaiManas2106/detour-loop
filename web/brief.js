@@ -16,7 +16,7 @@
   const baseline='To exit, use elevator 401.', warning='Do not use elevator 401.';
   const scenarios=[
     ['Boston · 6 February 2026','Would you publish this detour?',
-      'Detour Loop watches for changes in elevator alerts. Step through one morning at Maverick and decide which directions to hold before publication.',
+      'You edit the passenger bulletin at Maverick. Detour Loop checks elevator alerts against your draft and flags the directions to revisit when the evidence changes.',
       'Test the Busan plans','Inspect the Boston timeline','reviewTab'],
     ['Busan · Maintenance planning','Can you catch the loop before a closure?',
       'Try closing both lifts in a real maintenance plan. The failures are simulated. Which instructions would you hold?',
@@ -33,6 +33,53 @@
   const sections=['impact','languages','performance','copy','heading'];
   let section='impact';
   const picked=[1,0,0,0];
+  // Practice marks belong to the displayed snapshot and disappear on reload.
+  // Never mutate the recorded decisions or send a mark to the private desk.
+  const marks=new Set();
+  const clockLabel=i=>time(snapshots[i].at).slice(0,5);
+  const reviewed=i=>marks.has(snapshots[i].version);
+  const affectedLines=s=>s.drafts.filter(d=>d.action===(['updated','unknown'].includes(s.status)?'review':'hold'));
+  function reviewNote(i){
+    if(reviewed(i))return clockLabel(i)+' reviewed. '+['The hold stays in place.','Both holds stay in place.',
+      'Service is still unconfirmed.','Verify the shuttle before editing.'][i];
+    const last=snapshots.slice(0,i).findLastIndex((_,j)=>reviewed(j));
+    if(last<0)return '';
+    const reason=['','A second alert arrived.', 'The estimates expired.', 'The notices changed.'][i];
+    return 'Review again. '+reason+' Your '+clockLabel(last)+' mark stays with that version.';
+  }
+  function reviewControls(i){
+    const done=reviewed(i);
+    return '<div class="practiceActions"><button id="practiceMark" class="'+(done?'walkLink':'walkPrimary')+
+      '">'+(done?'Undo review':'Mark reviewed')+'</button>'+
+      (done?'<button id="practiceAdvance" class="walkPrimary">'+(i===3?'See search evidence':'Advance to '+clockLabel(i+1))+
+        ' <span aria-hidden="true">→</span></button>':'')+'</div>'+
+      '<p class="practiceHint">Practice only. Reload to clear your marks. Nothing is published.</p>';
+  }
+  function updateReviewLink(){
+    const i=picked[0], lines=affectedLines(snapshots[i]), open=$('#practiceLines').open;
+    $('#walkReview').setAttribute('aria-expanded',String(open));
+    $('#walkReview span').textContent=open?'↑':'→';
+    $('#walkReviewLabel').textContent=open?'Close draft lines':reviewed(i)?'View reviewed lines':
+      lines.length===1?'Review the flagged line':'Review the '+lines.length+' flagged lines';
+  }
+  function refreshPractice(){
+    const i=picked[0], note=reviewNote(i);
+    const flag=$('#practiceNote');
+    flag.hidden=!note;
+    flag.classList.toggle('recordedMark',reviewed(i));
+    flag.textContent=note;
+    $('#practicePanel').innerHTML=reviewControls(i);
+    $('#practiceLines').ontoggle=()=>{if(step===0)updateReviewLink()};
+    updateReviewLink();
+  }
+  function toggleLines(){
+    const box=$('#practiceLines');
+    box.open=!box.open;
+    updateReviewLink();
+    if(!box.open)return;
+    box.querySelector('summary').focus({preventScroll:true});
+    box.scrollIntoView({block:'nearest'});
+  }
   let wording=baseline;
   const arrow=(reverse=false)=>'<svg '+(reverse?'class="walkBack"':'')+' viewBox="0 0 96 16" aria-hidden="true"><path d="M2 8H92M84 1L92 8L84 15" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   const lift=(id,down)=>'<div class="walkLift '+(down?'':'walkUnknown')+'"><b>'+esc(id)+'</b><small>'+(down?'Outage':'Unconfirmed')+'</small></div>';
@@ -51,7 +98,7 @@
     const snap=snapshots[picked[0]], both=snap.status==='loop';
     const later=snap.status==='updated'||snap.status==='unknown', revised=snap.status==='updated';
     const a=snap.notices[0].lift,b=later?snap.notices[1].lift:snap.links.find(r=>r.from===a).to;
-    const held=snap.drafts.filter(d=>d.action===(later?'review':'hold'));
+    const held=affectedLines(snap);
     const searchStep={connected:'Searched Pinecone',idle:'Skipped search',cached:'Reused ranking'}[snap.connector];
     const bar=board('Maverick  /  Blue Line','Sprite replay · '+searchStep,
       later?'<div class="walkScene" role="img" aria-label="'+
@@ -59,17 +106,19 @@
         '">'+lift(a,revised)+'<div class="walkArrow"><b>'+(revised?'Shuttle listed':'Estimates expired')+
         '</b></div>'+lift(b,revised)+'</div>':diagram(a,b,both));
     const clocks=controls('Boston time',snapshots.slice(0,4).map(s=>time(s.at).slice(0,5)));
-    const lines=details(later?'Which lines still need review?':'Which draft lines are on hold?',held.map(d=>
-      '<p><b>'+(later?'Recheck':'Hold')+' · '+esc(d.basis)+'</b><br>'+esc(d.text)+'</p>').join('')+
-      '<p>Illustrative bulletin text. Unrelated sentences stay in the draft.</p>');
+    const lines='<details id="practiceLines"><summary>'+(later?'Which lines still need review?':'Which draft lines are on hold?')+
+      '</summary>'+held.map(d=>'<p class="practiceLine"><b>'+(later?'Recheck':'Hold')+' · '+esc(d.basis)+
+      '</b><br>'+esc(d.text)+'</p>').join('')+
+      '<p>Example bulletin. Other lines stay in the draft.</p><div id="practicePanel"></div></details>';
+    const note='<p id="practiceNote" hidden></p>';
     const start=bar+'<div class="walkBody">'+clocks;
     if(later){
       const evidence=snap.notices.map(n=>'<p><b>Alert '+esc(n.id)+' · Lift '+esc(n.lift)+'</b><br>'+
         (revised?esc(n.text):'Estimated end at '+time(n.end).slice(0,5)+'. No confirmation of service.')+'</p>').join('');
       return start+result('Boston time · '+time(snap.at),snap.title,revised?
         'Both alerts now mention a shuttle at Wood Island. Check that option with the issuer before rewriting the '+held.length+' lines.':
-        'The estimates expired. Keep both lines under review until a new source confirms what changed.')+
-        lines+details(revised?'Read the revised notices':'Why keep the holds?',evidence)+'</div>';
+        'Same notices, later time. Both estimates expired without confirmation of service. Keep both lines under review.')+
+        note+lines+details(revised?'Read the revised notices':'Why keep the holds?',evidence)+'</div>';
     }
     const quotes=uniqueEdges(snap.links.filter(e=>e.use==='exit')).map(e=>{
       const n=snap.notices.find(item=>item.id===e.source);
@@ -79,7 +128,7 @@
       result('Boston time · '+time(snap.at),snap.title,both?
         'Hold '+held.length+' lines, including the entrance named only by place. Ask for a separate accessible route.':
         'Lift '+a+' points to '+b+'. There is no second alert yet. Verify the alternative before relying on it.')+
-      details('Read the original exit directions',quotes)+lines+'</div>';
+      note+details('Read the original exit directions',quotes)+lines+'</div>';
   }
   function busan(){
     const state=pair.outcomes[picked[1]], [a,b]=pair.units, ids=pair.directions[0].rows;
@@ -139,7 +188,7 @@
         .sort((a,b)=>a.retrieval.position-b.retrieval.position);
     const lines=queue.map(d=>'<li><b'+(d.id===lead.id?' class="walkLead"':'')+'>'+
       (d.id===lead.id?'Check meaning · rank '+lead.rank:'Hold · '+esc(d.basis))+'</b>'+esc(d.text)+'</li>').join('');
-    return board('Maverick · Example draft','Recorded ranks')+'<div class="walkBody">'+
+    return board('Maverick · 05:05 draft','Recorded ranks')+'<div class="walkBody">'+
       controls('Initial review list',['Number + place','Add Pinecone ranks'])+
       '<ul class="walkLines">'+lines+'</ul><p class="walkText">'+(picked[3]?
         'The local review rule adds one question about the courtyard lift. The two holds are unchanged.':
@@ -153,6 +202,7 @@
     if(step===2&&section==='closure')return showClosures($('#walkCard'));
     if(step===2&&section==='location')return showPlaces($('#walkCard'));
     $('#walkCard').innerHTML=content[step]();
+    if(step===0)refreshPractice();
     if(step===2)checkEdit();
   }
   function render(focus){
@@ -198,7 +248,8 @@
       '<div class="walkFoot">'+(step===3?'<button id="tryDecision" class="walkPrimary">Try an editor’s decision <span aria-hidden="true">→</span></button>':'')+
       (locating?'<button id="tryClosure" class="walkLink">Check a closed lift →</button>':'')+
       (step===2&&!locating&&!closing?'<button id="tryPlaces" class="walkLink">Try a lift without a number →</button>':'')+
-      '<button id="walkNext" class="'+(step===3?'walkLink':'walkPrimary')+'">'+next+'<span aria-hidden="true">→</span></button><button id="walkExplore" class="walkLink">'+more+(locating||closing?'':' ↗')+'</button></div>';
+      (step===0?'<button id="walkReview" class="walkPrimary" aria-controls="practiceLines"><b id="walkReviewLabel"></b><span aria-hidden="true">→</span></button><div class="practiceLinks">':'')+
+      '<button id="walkNext" class="'+(step===3||step===0?'walkLink':'walkPrimary')+'">'+next+'<span aria-hidden="true">→</span></button><button id="walkExplore" class="walkLink">'+more+(locating||closing?'':' ↗')+'</button>'+(step===0?'</div>':'')+'</div>';
     updateCard();
     if(focus){window.scrollTo(0,0);$('#walkTitle').focus({preventScroll:true})}
   }
@@ -253,14 +304,35 @@
   host.onclick=event=>{
     const btn=event.target.closest('button');
     if(!btn)return;
-    if(btn.dataset.pick!==undefined){
-      picked[step]=Number(btn.dataset.pick);
+    if(btn.id==='walkReview'){
+      toggleLines();
+    }else if(btn.id==='practiceMark'){
+      const snap=snapshots[picked[0]];
+      if(reviewed(picked[0]))marks.delete(snap.version);else marks.add(snap.version);
+      refreshPractice();
+      $('#practiceMark').focus({preventScroll:true});
+      $('#practicePanel').scrollIntoView({block:'nearest'});
+      $('#walkAnnouncement').textContent=reviewed(picked[0])?reviewNote(picked[0]):'Review mark removed for '+clockLabel(picked[0])+'.';
+    }else if(btn.id==='practiceAdvance'&&picked[0]===3){
+      navigate(3);
+    }else if(btn.dataset.pick!==undefined||btn.id==='practiceAdvance'){
+      const advancing=btn.id==='practiceAdvance';
+      picked[step]=advancing?picked[0]+1:Number(btn.dataset.pick);
       updateCard();
-      host.querySelector('[data-pick="'+picked[step]+'"]').focus({preventScroll:true});
+      const selection=host.querySelector('[data-pick="'+picked[step]+'"]');
+      selection.focus({preventScroll:true});
+      if(advancing){
+        $('#practiceLines').open=true;
+        updateReviewLink();
+        // Keep the search status visible when there is enough room for both controls.
+        const card=$('#walkCard');
+        const fits=$('#practicePanel').getBoundingClientRect().bottom-card.getBoundingClientRect().top<=innerHeight-12;
+        (fits?card:selection).scrollIntoView({block:'start'});
+      }
       const direction=$('#walkCard .walkScene')?.getAttribute('aria-label');
       const decision=($('#walkCard .walkResult')||$('#walkCard .walkText')).innerText;
       const activity=step===0?$('#walkCard .walkBoardTop span').textContent+'. ':'';
-      $('#walkAnnouncement').textContent=activity+(direction?direction+' '+decision:decision);
+      $('#walkAnnouncement').textContent=activity+(direction?direction+' '+decision:decision)+(step===0?' '+reviewNote(picked[0]):'');
     }else if(btn.id==='flipWording'){
       wording=wording===warning?baseline:warning;
       $('#walkInput').value=wording;checkEdit();

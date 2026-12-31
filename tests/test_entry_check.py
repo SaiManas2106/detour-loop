@@ -21,6 +21,7 @@ class ReleaseTests(TestCase):
         self.assertEqual((counts["holds"], counts["rechecks"], counts["retries"], counts["rejects"]), (12, 22, 22, 22))
         b = counts["briefing"]
         self.assertEqual((b["pine"], b["word"], b["answerable"], b["flagged"], b["events"]), (47, 43, 52, 8, 14))
+        self.assertEqual((counts["marks"]["clocks"], counts["marks"]["rejected"]), (5, 30))
         boston = gate.block(html, "recording")["observations"]["maverick"]
         for field, bad in (("connector", "cached"), ("at", 0), ("version", "stale"), ("held", [])):
             with self.subTest(field=field), self.assertRaises(ValueError):
@@ -36,6 +37,9 @@ class ReleaseTests(TestCase):
         readme, operators, volunteer = [(gate.ROOT / p).read_text(encoding="utf-8") for p in
                                        ("README.md", "docs/operator-panel.md", "docs/volunteer.md")]
         gate.verify_copy(counts, readme, operators, volunteer)
+        for key in ("clocks", "changes", "rejected", "persisted"):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                gate.verify_copy({**counts, "marks": {**counts["marks"], key: 99}}, readme, operators, volunteer)
         for key in ("pine", "word", "answerable", "flagged", "events", "views"):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 gate.verify_copy({**counts, "briefing": {**b, key: 9999}}, readme, operators, volunteer)

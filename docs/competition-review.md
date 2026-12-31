@@ -6,7 +6,9 @@ Review date · December 31, 2026 · Fly event page and submission form rechecked
 
 ## The first minute
 
-Start the [guided review](https://saimanas2106.github.io/detour-loop/demo/). At **05:02**, the suggested fallback is unconfirmed. At **05:05** the second notice completes the loop. At **08:00**, the earlier estimates have expired. At **10:15**, both notices mention a shuttle. The editor still needs to verify the two draft lines. Open **Evidence**, add the recorded Pinecone ranks and show the extra courtyard reference. Hand the judge [one decision about lift 858](https://saimanas2106.github.io/detour-loop/demo/#heading). What would they do with just the directions? Reveal the missing heading. The longer examples below are optional.
+Start the [guided review](https://saimanas2106.github.io/detour-loop/demo/). Select **05:02**, then **05:05**. The second notice completes the loop. Choose **Review the 2 flagged lines**, **Mark reviewed**, then **Advance to 08:00**. The two notices are unchanged. Why has the agent reopened the decision? Both estimates expired. Select **10:15**. The notices now mention a shuttle. Check the revised wording before rewriting either line.
+
+Open **Evidence** to revisit the 05:05 draft. Add the recorded Pinecone ranks and show the extra courtyard reference. Hand the judge [one decision about lift 858](https://saimanas2106.github.io/detour-loop/demo/#heading). Reveal the missing heading. Reload to clear the practice marks. If asked whether a real save can go stale, show [the SQLite check](review-marks.md). The longer examples below are optional.
 
 **Lead with the editor’s decision.** At Maverick, one outage notice directs readers to lift 966. The notice for 966 points back to 965. An editor needs to know which lines to hold, what else remains usable in the draft and when to revisit the decision. Let judges see the original instructions before introducing the technology.
 

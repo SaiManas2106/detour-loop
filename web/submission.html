@@ -76,10 +76,15 @@ hr{border:none;border-top:1px solid #dae2e4;margin:20px 0}
 <button type="button" id="reset">Reset</button>
 <p>Practice only. Nothing is recorded.</p>
 </div>
-<p><a href="@DEMO@#boston">Boston</a> · See the loop, the expired estimate and the revised advice.</p>
+<p><a href="@DEMO@#boston">Boston</a> · At 05:05 choose <b>Review the 2 flagged lines</b>, <b>Mark reviewed</b> and <b>Advance to 08:00</b>. Select 10:15 to check the revision.</p>
 <p><a href="@DEMO@#evidence">Evidence</a> · Add the Pinecone ranks. Two holds remain and a third line needs a look.</p>
 <p><a href="@DEMO@#impact">Impact</a> · The first reading list falls from 22 to 12 lines across five fictional drafts. A simple rule tied.</p>
 <p><a href="@DEMO@#heading">Hand over the decision</a> · Would you keep the line about lift 858? Reveal the missing heading.</p>
+<details>
+<summary>Will an old review clear a newer warning?</summary>
+<p>Return to 05:05. The mark is still there, even though 08:00 needed a new check. Reload to clear the practice marks.</p>
+<p>In the <a href="https://github.com/SaiManas2106/detour-loop/blob/main/docs/review-marks.md">local database test</a>, all 20 matching marks survived reopening. The desk rejected 30 attempts to apply older marks to newer versions. The test replays the original search rankings.</p>
+</details>
 <details>
 <summary>Why use Pinecone?</summary>
 <p>Give each method the same two lines. At Glen, only Pinecone shows proof of payment as well as directions. At Forge, only word search shows both lifts. Try both in the <a href="Editor-briefing.html">offline briefing</a>.</p>
@@ -123,8 +128,8 @@ for(const button of document.querySelectorAll('button[data-id]')){
   });
 }
 const cues=[
-  [0,'Boston · 05:02 → 05:05','At Maverick, a notice sends riders from lift 965 to 966. Three minutes later, a second notice sends them straight back. Which draft lines need to stop?'],
-  [15,'Boston · 08:00 → 10:15','Detour Loop holds two lines for an editor. The estimate expires. The hold stays. Revised notices mention a shuttle, so the editor checks that option before rewriting.'],
+  [0,'05:05 · Mark reviewed','At Maverick, one outage notice sends riders from lift 965 to 966. The other sends them straight back. I’ve checked these two lines. Both stay on hold.'],
+  [15,'Advance to 08:00 · Select 10:15','Neither notice changed, but both estimates expired. The agent asks me to check again. Now the notices mention a shuttle. I’ll verify it before rewriting either line.'],
   [30,'Evidence · Add Pinecone ranks','On a Fly Sprite, our agent searches drafts through the Pinecone connector. Watch the courtyard reference appear. The notices themselves triggered both holds.'],
   [43,'Impact · Compare the first read','Across five fictional drafts, editors would see twelve lines first instead of twenty-two. A simple rule tied.'],
   [53,'Hand over · Reveal the heading','Would you keep this line about lift 858? Now reveal the missing heading.'],

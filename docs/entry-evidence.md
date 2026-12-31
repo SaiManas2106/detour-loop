@@ -9,8 +9,8 @@ Detour Loop helps transit bulletin editors catch detours that send riders from o
 | Select in Boston | What the editor sees | What the Sprite did |
 |---|---|---|
 | **05:02** | One notice sends riders from elevator 965 to 966. Verify that fallback. | Searched Pinecone. |
-| **05:05** | The second sends them back. Expand **Which draft lines are on hold?** One names a lift, the other an entrance. | Searched again and held two lines. |
-| **08:00** | Both estimated end times have passed. There is no confirmation of service. | Skipped the search and kept both lines under review. |
+| **05:05** | The second sends them back. Choose **Review the 2 flagged lines** and **Mark reviewed**. Both holds remain. | Searched again and held two lines. |
+| **08:00** | Select **Advance to 08:00**. No alert has changed, yet both estimates have expired. The earlier mark stays with 05:05. | Skipped the search and kept both lines under review. |
 | **10:15** | Both revised notices mention a shuttle at Wood Island. Verify that option before rewriting either line. | Reused the ranking and kept the two decisions with the editor. |
 
 Open [Evidence](https://saimanas2106.github.io/detour-loop/demo/#evidence) and choose **Add Pinecone ranks**. A local rule using the recorded ranking surfaces the courtyard reference. The two holds still come from the notices. In [Impact](https://saimanas2106.github.io/detour-loop/demo/#impact), the first reading list fell from 22 to 12 lines across 5 fictional drafts. It retained every originally labeled line. A simple rule tied. Stricter labels leave 9 clear lines and 3 extra lines.
@@ -19,11 +19,14 @@ Open [Evidence](https://saimanas2106.github.io/detour-loop/demo/#evidence) and c
 
 **Optional stress tests.** In [Busan](https://saimanas2106.github.io/detour-loop/demo/#busan), select **Both lifts**. The failures are simulated against real plans with 84 reciprocal pairs across 74 station names in 932 records. In [Try an edit](https://saimanas2106.github.io/detour-loop/demo/#edit), rewrite a direction as a warning. One direction still needs review.
 
+Practice marks are local to the page. Return to 05:05 to check the original mark. Reload to clear it. The [local desk test](review-marks.md) separately checks what the actual database remembers.
+
 ## What was measured?
 
 | Question | Evidence | Interpretation |
 |---|---|---|
 | Did the connector run? | [Trace](../data/sprite-trace.json) · 20 observations, 11 searches, 3 reuses, 6 skips. The private rerun matched 62 ranks and scores. | The public demo replays these results locally. |
+| Why revisit an unchanged notice? | [Review marks](review-marks.md) · Publication changes accounted for 10 of 15 transitions. Expiring estimates accounted for the other 5. The desk rejected 30 attempts to save older marks against later versions. | Selected historical incidents. The persistence test used an isolated local database with recorded ranks. |
 | What does Pinecone add in two lines? | [Compare the same questions](editor-briefing.md) · All facts were visible for 47 of 52 with Pinecone and 43 with local BM25. Only Pinecone covered 5, only BM25 covered 1. | Fictional drafts. Neither pair covered 4. Another 33 had no answer in the draft. |
 | What if two readings conflict? | [Try lift 901](https://saimanas2106.github.io/detour-loop/briefing/) · The same alert produced an alternative and a closure for the same ID. The local comparison flagged 8 of 14 source events across 77 language views. | Designed after seeing these errors. It misses shared mistakes. The operator’s wording and the model’s readings are separate. |
 | What if search fails? | [Offline recovery test](search-recovery.md) · 12 holds and 22 rechecks survived. All 22 retries restored the results. The desk rejected 22 stale review attempts. | At the five conflicts the shortlist fell from 12 to 10. Two ambiguous descriptions still needed manual review. |

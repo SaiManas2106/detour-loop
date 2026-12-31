@@ -365,6 +365,77 @@ async function places(p,width,fit){
   assert.equal(new URL(p.url()).hash,'#edit');
 }
 
+async function practice(p,fit){
+  const at=s=>p.locator(s);
+  const press=async (selector,key='Enter')=>{
+    await at(selector).focus();
+    await p.keyboard.press(key);
+  };
+  const note=at('#practiceNote');
+  const label=at('#walkReviewLabel');
+  const selection=()=>at('#walkCard [data-pick][aria-pressed=true]').textContent();
+  const lines=()=>at('#practiceLines .practiceLine').allTextContents();
+  assert.equal(await selection(),'05:05');
+  assert.equal(await note.isVisible(),false);
+  assert.match(await label.innerText(),/2 flagged lines/);
+  await press('#walkReview');
+  assert.ok(await at('#practiceLines summary').evaluate(e=>e===document.activeElement));
+  assert.equal(await at('#walkReview').getAttribute('aria-expanded'),'true');
+  await press('#walkReview');
+  assert.equal(await at('#walkReview').getAttribute('aria-expanded'),'false');
+  assert.equal(await at('#practiceMark').isVisible(),false);
+  await press('#walkReview');
+  const initial=await lines();
+  assert.equal(initial.length,2);
+  assert.match(initial.join(' '),/Lewis Courtyard/);
+  assert.match(initial.join(' '),/Take elevator 965/);
+  await press('#practiceMark','Space');
+  assert.ok(await at('#practiceMark').evaluate(e=>e===document.activeElement));
+  assert.match(await note.innerText(),/05:05 reviewed.+Both holds/);
+  assert.deepEqual(await lines(),initial);
+  await fit();
+  await press('#practiceAdvance');
+  assert.equal(await selection(),'08:00');
+  assert.equal(await at('#walkReview').getAttribute('aria-expanded'),'true');
+  assert.equal(await label.innerText(),'Close draft lines');
+  assert.match(await note.innerText(),/Review again.+expired.+05:05/);
+  assert.equal(await at('#practiceMark').innerText(),'Mark reviewed');
+  assert.match(await at('#walkAnnouncement').textContent(),/Skipped search.+Review again/s);
+  assert.doesNotMatch(await at('#walkCard').textContent(),/shuttle|Wood Island/);
+  assert.deepEqual(await lines(),initial.map(s=>s.replace('Hold','Recheck')));
+  await fit();
+  await press('#practiceMark');
+  await press('#practiceAdvance');
+  assert.equal(await selection(),'10:15');
+  assert.match(await note.innerText(),/notices changed.+08:00/);
+  assert.match(await at('#walkCard').innerText(),/Reused ranking.+Wood Island/s);
+  await press('#practiceMark');
+  await fit();
+  await press('#practiceAdvance');
+  assert.match(await at('#walkTitle').innerText(),/second look/);
+  assert.match(await at('#walkCard .walkBoardTop').innerText(),/05:05 draft/);
+  await press('[data-stage="0"]');
+  assert.match(await note.innerText(),/10:15 reviewed/);
+  await press('[data-pick="0"]');
+  assert.equal(await note.isVisible(),false);
+  assert.match(await label.innerText(),/the flagged line/);
+  await press('#walkReview');
+  assert.equal((await lines()).length,1);
+  assert.match(await label.innerText(),/Close draft lines/);
+  await press('#practiceMark');
+  await press('#practiceAdvance');
+  assert.match(await note.innerText(),/05:05 reviewed/);
+  await press('#practiceMark');
+  assert.match(await at('#walkAnnouncement').textContent(),/removed for 05:05/);
+  assert.match(await note.innerText(),/second alert.+05:02/);
+  await press('[data-pick="2"]');
+  assert.match(await note.innerText(),/08:00 reviewed/);
+  await press('[data-pick="1"]');
+  assert.doesNotMatch(await note.innerText(),/08:00|10:15/);
+  assert.equal(await at('#practiceAdvance').count(),0);
+  await fit();
+}
+
 async function tour(p,width){
   const at=s=>p.locator(s);
   const click=s=>at(s).click();
@@ -406,6 +477,7 @@ async function tour(p,width){
   }
   await click('[data-pick="1"]');
   assert.doesNotMatch(await at('#walkCard').textContent(),/shuttle|Wood Island/);
+  await practice(p,fit);
   await fit();
   await click('#walkNext');
   assert.equal(await p.evaluate(()=>document.activeElement.id),'walkTitle');
@@ -526,6 +598,15 @@ async function tour(p,width){
         console.log('Keyboard-only review, accessible directions and live feedback in forced colors.');
       }
       await tour(p,width);
+      if(!published){
+        await p.reload();
+        await p.locator('#walkReview').waitFor();
+        for(const i of [0,1,2,3]){
+          await p.locator('[data-pick="'+i+'"]').click();
+          assert.equal(await p.locator('#practiceNote').isVisible(),false);
+          assert.equal(await p.locator('#practiceAdvance').count(),0);
+        }
+      }
       if(!published&&width===1366){
         for(const [hash,ready] of [['languages','#outLanguage'],['performance','#outSpeed'],['impact','#outQueue'],['copy','#copyExample'],['heading','#headingKeep'],['decision','#decisionTitle'],['location','#placeExample'],['closure','[data-closure="0"]']]){
           await p.goto(url+'#'+hash);

@@ -12,7 +12,7 @@ from urllib.request import urlopen
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools import aichi_review, board_review, change_audit, change_demo, field_loss, rouen_review, shuttle_review, staged_review
-from tools import editor_briefing, platform_review, search_recovery, timed_review
+from tools import editor_briefing, platform_review, review_marks, search_recovery, timed_review
 
 SITE = "https://saimanas2106.github.io/detour-loop/"
 REPO = "https://github.com/SaiManas2106/detour-loop"
@@ -25,7 +25,7 @@ DEPLOYED = {
     "briefing/": "3762b39550bab7d0636773b438e1fe8f7e7a6ba76d4162bd3a4727060e47185d",
     "changes/": "3070fa85c683f8b3d24430fc05972eed1245a568192541be937de27ef9312461",
     "": "36dff5e826f8092acc285fd28bfc3e1466dd7f011c19228867b887541c02cc71",
-    "demo/": "d4647498621d34644e106e6ef36b64bc31bae1b9f2308ea955f30ba778622ea7",
+    "demo/": "06574b61d5768ae206c9f1086b7bd17d8969a9bca2d787dbb04cf2ecb490db89",
     "window/": "7b4c78ead324f848eb1e5fd08dfe7470020316b775981576a4f64b9c92b0537c",
     "review/": "2272ba1954a1035f5d67b33b3c58ff5c8b43f3716efc7aa5efd6b47eb2e768de",
 }
@@ -74,6 +74,11 @@ def evidence(html, trace, panel):
     boston = data["observations"]["maverick"]
     check_timeline(boston, trace)
     recovery = search_recovery.verify(trace, data["observations"])
+    reviews = review_marks.verify(trace)
+    require(review_marks.report(reviews) == review_marks.REPORT.read_text(encoding="utf-8"),
+            "The review mark evidence has changed")
+    require(reviews["stats"]["persisted"] == reviews["stats"]["undone"] == len(trace),
+            "Incomplete persistence or undo exercise")
     briefing = editor_briefing.build(study["wide"])
     require(editor_briefing.report(briefing) == editor_briefing.REPORT.read_text(encoding="utf-8"),
             "The question pairs or language review changed")
@@ -116,7 +121,7 @@ def evidence(html, trace, panel):
     languages = {meta["lang"] for meta in change_audit.nv.panel.catalog().values()}
     require((recovery["all_lines"], recovery["with_ranks"], recovery["clear_kept"]) ==
             (measures["all"]["lines"], first["lines"], first["strict"]["tp"]), "Check conflict snapshots")
-    return dict(**recovery, briefing=editor_briefing.facts(briefing),
+    return dict(**recovery, briefing=editor_briefing.facts(briefing), marks=reviews["stats"],
                 pairs=costs["pairs"]["lines"], rest=costs["rest"]["lines"],
                 pair_clicks=costs["pairs"]["expansions"], rest_clicks=costs["rest"]["expansions"],
                 panel_languages=len(languages), observations=len(trace), searches=counts["connected"], reuses=counts["cached"],
@@ -138,6 +143,7 @@ def evidence(html, trace, panel):
 
 def guide(f):
     b = f["briefing"]
+    m = f["marks"]
     return f"""# Detour Loop in one minute
 
 {DESCRIPTION}
@@ -149,8 +155,8 @@ def guide(f):
 | Select in Boston | What the editor sees | What the Sprite did |
 |---|---|---|
 | **05:02** | One notice sends riders from elevator 965 to 966. Verify that fallback. | Searched Pinecone. |
-| **05:05** | The second sends them back. Expand **Which draft lines are on hold?** One names a lift, the other an entrance. | Searched again and held two lines. |
-| **08:00** | Both estimated end times have passed. There is no confirmation of service. | Skipped the search and kept both lines under review. |
+| **05:05** | The second sends them back. Choose **Review the 2 flagged lines** and **Mark reviewed**. Both holds remain. | Searched again and held two lines. |
+| **08:00** | Select **Advance to 08:00**. No alert has changed, yet both estimates have expired. The earlier mark stays with 05:05. | Skipped the search and kept both lines under review. |
 | **10:15** | Both revised notices mention a shuttle at Wood Island. Verify that option before rewriting either line. | Reused the ranking and kept the two decisions with the editor. |
 
 Open [Evidence]({SITE}demo/#evidence) and choose **Add Pinecone ranks**. A local rule using the recorded ranking surfaces the courtyard reference. The two holds still come from the notices. In [Impact]({SITE}demo/#impact), the first reading list fell from {f['full']} to {f['first']} lines across {f['drafts']} fictional drafts. It retained every originally labeled line. A simple rule tied. Stricter labels leave {f['clear']} clear lines and {f['extra']} extra lines.
@@ -159,11 +165,14 @@ Open [Evidence]({SITE}demo/#evidence) and choose **Add Pinecone ranks**. A local
 
 **Optional stress tests.** In [Busan]({SITE}demo/#busan), select **Both lifts**. The failures are simulated against real plans with {f['busan']} reciprocal pairs across {f['stations']} station names in {f['records']} records. In [Try an edit]({SITE}demo/#edit), rewrite a direction as a warning. One direction still needs review.
 
+Practice marks are local to the page. Return to 05:05 to check the original mark. Reload to clear it. The [local desk test](review-marks.md) separately checks what the actual database remembers.
+
 ## What was measured?
 
 | Question | Evidence | Interpretation |
 |---|---|---|
 | Did the connector run? | [Trace](../data/sprite-trace.json) · {f['observations']} observations, {f['searches']} searches, {f['reuses']} reuses, {f['skips']} skips. The private rerun matched {f['hits']} ranks and scores. | The public demo replays these results locally. |
+| Why revisit an unchanged notice? | [Review marks](review-marks.md) · Publication changes accounted for {m['published']} of {m['changes']} transitions. Expiring estimates accounted for the other {m['clocks']}. The desk rejected {m['rejected']} attempts to save older marks against later versions. | Selected historical incidents. The persistence test used an isolated local database with recorded ranks. |
 | What does Pinecone add in two lines? | [Compare the same questions](editor-briefing.md) · All facts were visible for {b['pine']} of {b['answerable']} with Pinecone and {b['word']} with local BM25. Only Pinecone covered {b['only_pine']}, only BM25 covered {b['only_word']}. | Fictional drafts. Neither pair covered {b['neither']}. Another {b['no_answer']} had no answer in the draft. |
 | What if two readings conflict? | [Try lift 901]({SITE}briefing/) · The same alert produced an alternative and a closure for the same ID. The local comparison flagged {b['flagged']} of {b['events']} source events across {b['views']} language views. | Designed after seeing these errors. It misses shared mistakes. The operator’s wording and the model’s readings are separate. |
 | What if search fails? | [Offline recovery test](search-recovery.md) · {f['holds']} holds and {f['rechecks']} rechecks survived. All {f['retries']} retries restored the results. The desk rejected {f['rejects']} stale review attempts. | At the five conflicts the shortlist fell from {f['with_ranks']} to {f['without_ranks']}. Two ambiguous descriptions still needed manual review. |
@@ -186,6 +195,7 @@ These historical cases support editorial review. No live routing, equipment guar
 
 def verify_copy(f, readme, operator_doc, volunteer):
     b = f["briefing"]
+    m = f["marks"]
     phrases = [f"{f['full']} → {f['first']} sentences", f"All {f['first']} relevant lines retained, matching a simple rule",
                f"{f['full_warnings']} specific warnings with the heading, {f['body_warnings']} without it",
                f"{f['copy_revisions']} historical Boston revisions", f"All {f['retained_links']} passenger links survived",
@@ -200,7 +210,8 @@ def verify_copy(f, readme, operator_doc, volunteer):
                f"{f['shift_flagged']} flagged references in {f['shift_notes']} station notes",
                f"{f['shift_routes']} further route checks", "docs/shift-review.md",
                f"{f['holds']} holds and {f['rechecks']} rechecks", f"{f['retries']} retries",
-               "docs/search-recovery.md",
+               "docs/search-recovery.md", "docs/review-marks.md", f"{m['clocks']} of {m['changes']} changes",
+               f"{m['rejected']} older marks", f"{m['persisted']} matching marks",
                f"{b['pine']} vs {b['word']} of {b['answerable']}", f"{b['views']} language views",
                f"{b['flagged']} of {b['events']} alerts", "docs/editor-briefing.md", SITE + "briefing/",
                "Unseen operators unverified", "Pinecone Sprites connector", "simulated failures",
@@ -298,6 +309,9 @@ def main():
     require(GUIDE.read_text(encoding="utf-8") == guide(facts), "Regenerate and inspect the evidence sheet")
     print(f"Recorded Sprite | {facts['observations']} observations | {facts['searches']} searches | {facts['hits']} ranks")
     b = facts["briefing"]
+    m = facts["marks"]
+    print(f"Review marks | {m['persisted']} persisted | {m['rejected']} older saves rejected | "
+          f"{m['clocks']} of {m['changes']} transitions from expiry alone")
     print(f"Same two slots | Pinecone {b['pine']}/{b['answerable']} | BM25 {b['word']}/{b['answerable']} | "
           f"{b['no_answer']} unsupported | {b['flagged']} of {b['events']} multilingual alerts flagged")
     print(f"Offline faults | {facts['holds']} holds | {facts['rechecks']} rechecks | "

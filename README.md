@@ -10,8 +10,8 @@ At Boston’s Maverick station, elevator 965’s outage notice sent passengers t
 
 [Open the guided review](https://saimanas2106.github.io/detour-loop/demo/) without signing in. Edits stay local.
 
-1. **Catch the loop.** In Boston, select **05:02**, then **05:05**. Expand **Which draft lines are on hold?** One names a lift. The other only names an entrance.
-2. **Recheck the decision.** At **08:00** both estimates have expired. At **10:15** the revised notices mention a shuttle. The two lines still need an editor.
+1. **Catch the loop.** Select **05:02**, then **05:05**. Choose **Review the 2 flagged lines**. One names a lift. The other names an entrance. Select **Mark reviewed**. Both holds remain.
+2. **Recheck the decision.** Select **Advance to 08:00**. Neither notice changed, but the estimates expired. Your earlier mark stays with 05:05. At **10:15** both notices mention a shuttle. Reload to clear the practice marks.
 3. **See what the connector adds.** In [Evidence](https://saimanas2106.github.io/detour-loop/demo/#evidence), choose **Add Pinecone ranks**. A third line deserves a look. The two holds stay put.
 4. **Make the call.** [Would you reuse lift 858?](https://saimanas2106.github.io/detour-loop/demo/#heading) Choose what to do with one draft line. Reveal the missing heading and check how many warnings depend on it.
 
@@ -24,6 +24,7 @@ Explore [Busan’s simulated failures](https://saimanas2106.github.io/detour-loo
 | An editor’s question | Measured result | Explore |
 |---|---|---|
 | What should I open first? | **22 → 12 sentences** across five fictional drafts. All 12 relevant lines retained, matching a simple rule. | [Inspect each sentence](https://saimanas2106.github.io/detour-loop/demo/#impact) |
+| Why check again without a new alert? | **5 of 15 changes** followed expiring estimates alone. In a local desk test, 20 matching marks survived reopening. The desk rejected 30 older marks applied to newer versions. | [Inspect the five cases](docs/review-marks.md) · Selected historical incidents |
 | What does Pinecone add? | **47 vs 43 of 52** answerable questions had every fact in the first two lines compared with local word search. Another 33 had no answer in the fictional draft. | [Try Glen and Forge](https://saimanas2106.github.io/detour-loop/demo/#decision) · [See both wins and losses](docs/editor-briefing.md) |
 | Can two readings of one alert disagree? | **8 of 14 alerts** flagged across 77 language views. At South Station the reader treated 901 as both an alternative and a closure. | [Try lift 901](https://saimanas2106.github.io/detour-loop/briefing/) · [Methods and missed cases](docs/editor-briefing.md#when-should-the-editor-stop-and-verify) |
 | What happens when search fails? | **12 holds and 22 rechecks** survived both offline failure tests. Two ambiguous descriptions left the conflict shortlist. All 22 retries restored the recorded results. | [Check what an editor would miss](docs/search-recovery.md) |

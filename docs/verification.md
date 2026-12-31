@@ -1,5 +1,7 @@
 # What the project demonstrates
 
+**December 31 · Can a review go stale without a new message?** The [review mark test](review-marks.md) compared all published notice fields at 15 consecutive transitions across five selected Boston examples. At five transitions, estimates expired with no publication change. Nine held lines moved to recheck. One line was already under review. The local desk retained 20 matching marks across restarts, rejected 30 saves using older versions and allowed 20 independent undo operations. The test uses a temporary SQLite database and recorded rankings. It does not write to the Sprite.
+
 **December 31 · Same alert, two incompatible readings.** The [South Station exercise](editor-briefing.md) follows 901 from a wrong replacement suggestion to a closure in another reading. The frozen readers gave the same passenger results on all 77 language views. The new comparison flags eight events for a person and cannot repair the model’s errors. The [directory receipts](notice-language-plan.md) explain why no new operator qualified.
 
 The [timing study](timed-review.md) now distinguishes its two introductions. The revised public page was verified at 1,366, 390 and 320 pixels. The consent, six questions, assignment and timing logic matched the earlier version. Automated responses are discarded.

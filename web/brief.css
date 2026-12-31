@@ -57,6 +57,16 @@
 #brief .walkBody details[open]>summary::after {content:'−'}
 #brief .walkBody summary {font-weight:650;color:var(--blue);display:flex;align-items:center;gap:8px;padding:9px 0;min-height:44px}
 #brief .walkBody details p {margin:9px 0;overflow-wrap:anywhere}
+#brief #walkReviewLabel {font-weight:650}
+#brief .practiceLinks,#brief .practiceActions {display:flex;align-items:center;gap:4px 20px;flex-wrap:wrap}
+#brief .practiceLinks span {margin-left:6px}
+#brief .practiceLine {padding:8px 13px;background:#f6f8fa;border-left:3px solid #8099ab}
+#brief .practiceLine b {color:#753514;font-size:13px}
+#brief .practiceActions .walkPrimary {min-height:44px;font-size:15px;gap:12px;padding:10px 15px}
+#brief .practiceHint {font-size:13px}
+#brief #practiceNote {border-left:3px solid #b45213;background:#fff2df;color:#753514;padding:10px 13px;font-size:15px;line-height:1.45;margin:12px 0}
+#brief #practiceNote.recordedMark {background:#e5f6ef;color:#07584d;border-color:#1a776d}
+#brief #practiceLines summary,#brief [aria-label="Boston time"] button {scroll-margin-top:16px}
 #brief .walkBody textarea {display:block;font:inherit;width:100%;padding:10px 12px;border:1px solid #8494a2;border-radius:7px;resize:vertical;margin:5px 0 10px}
 #brief .walkBody label {display:block;font-weight:650;font-size:15px;margin-top:12px}
 #brief .walkMini {font:600 13px var(--mono);color:#516675}
@@ -74,6 +84,8 @@
   #brief .walkPaper,#brief .walkFoot {grid-column:1;grid-row:auto;margin:0}
   #brief .walkPrimary {width:100%}
   #brief .walkFoot {align-items:center}
+  #brief .practiceLinks {justify-content:center;gap:0 15px}
+  #brief .practiceActions .walkPrimary {width:auto}
   #brief .walkNote {margin-top:20px}
 }
 @media(max-width:540px) {
