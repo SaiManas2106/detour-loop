@@ -1,0 +1,19 @@
+# Prospective fare policy test
+
+Freeze [the candidate](../fare_policy.py) and [sampling code](../tools/policy_panel.py) before selecting any new pages. Compare to `answer_roles.review` from [3cbf863](https://github.com/SaiManas2106/detour-loop/commit/3cbf863). Keep the local model files, score inputs, BM25 implementation, earlier evidence, operator reader and all earlier tests unchanged. No tuning on this test.
+
+## Why this change?
+
+On the previous 80 eligible public pairs, detail checks were the only signal for 13 useful warnings and all ten false ones. Deleting these checks would miss real gaps. Ask what the rider actually wants to learn. A discounted fare can establish availability while leaving the exact reduction unresolved. A pass covering parking is different from a parking pass covering something else. An existing booking may only be background.
+
+The new check requires evidence for the requested policy on the same relevant statement. A unique matching alternative can be opened for comparison. An independent model disagreement prevents quieting a detail prompt. Existing evidence stays visible and a changed selection still needs checking. The editor remains responsible.
+
+Development includes every earlier study. On the preceding 319 clear public pairs the previous approach had 205 useful and 18 false prompts. The new one has 212 useful and 11 false, with zero individual losses. The 48 constructed condition pairs and 145 practice questions remain separate. Those data cannot establish transfer.
+
+## Sample, grade and report once
+
+1. Select eight previously unused public transport operator or fare program domains with English FAQ pages. Seek coverage of concession and eligibility programs, ticket inclusions and reservations. Require at least eight extractable pairs and four screen matches per source. Prefer pages with broad topic coverage. Use one page per domain. Fix pages before inference.
+2. Follow page order. Use up to 60 unique complete questions and answers per page for the rival pool. Exclude normalized questions in the previous 1,088 or earlier chosen pools, repeated local answers and long items. Use the first 12 matching the frozen broad topic screen and the first four others as controls, if present. Pair with the highest BM25 other answer on that page. Record skips, positions, content fingerprints and the alternative. Keep publisher text local.
+3. Before scoring, commit the source manifest, key and scoring code. Assign the main topic independently as discount, inclusion, eligibility, booking or other. A discount amount needs a number, a fraction, or a clear zero. Inclusion needs a decision about the item. Eligibility needs the applicable condition. A booking procedure must address the requested step. Explicit positive and negative policies count. Mark each passage D if it directly answers the question, I if insufficient, U if uncertain. A mere redirect or partial answer is insufficient. Report exclusions. No independent human labels are assumed.
+4. Both policies see exactly the same raw question and two passages with the same model scores. Never supply the source, topic, key or original position to a decision. Score both orders. The primary panel consists of all screen matches with exactly one D and one I. Also show the full sample, controls, human-readable topic groups and operator results. Count any lost useful prompt individually. Separately check all determinate sides, including excluded pairs.
+5. The positive event is a warning on a proposed insufficient answer. Compute precision as hits divided by hits plus false prompts and recall as hits divided by eligible pairs. Require positive hits, `100 × hits ≥ 95 × (hits + false)` and zero useful warnings lost on the primary panel. Disclose regressions anywhere, even with a passing primary number. These deliberately paired operator questions are neither independent rider outcomes nor proof of production precision.
