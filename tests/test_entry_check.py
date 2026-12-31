@@ -19,6 +19,8 @@ class ReleaseTests(TestCase):
                          (512, 550, 171, 38))
         self.assertEqual((counts["panel"], counts["expanded"], counts["eligible"], counts["operators"]), (205, 213, 14, 8))
         self.assertEqual((counts["holds"], counts["rechecks"], counts["retries"], counts["rejects"]), (12, 22, 22, 22))
+        b = counts["briefing"]
+        self.assertEqual((b["pine"], b["word"], b["answerable"], b["flagged"], b["events"]), (47, 43, 52, 8, 14))
         boston = gate.block(html, "recording")["observations"]["maverick"]
         for field, bad in (("connector", "cached"), ("at", 0), ("version", "stale"), ("held", [])):
             with self.subTest(field=field), self.assertRaises(ValueError):
@@ -34,6 +36,9 @@ class ReleaseTests(TestCase):
         readme, operators, volunteer = [(gate.ROOT / p).read_text(encoding="utf-8") for p in
                                        ("README.md", "docs/operator-panel.md", "docs/volunteer.md")]
         gate.verify_copy(counts, readme, operators, volunteer)
+        for key in ("pine", "word", "answerable", "flagged", "events", "views"):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                gate.verify_copy({**counts, "briefing": {**b, key: 9999}}, readme, operators, volunteer)
         for key in ("first", "passages", "panel", "exercises", "busan", "hourly", "hits", "earlier",
                     "copy_revisions", "retained_links", "full_warnings", "body_warnings",
                     "board_rows", "board_changed", "board_stopped", "shift_flagged", "shift_notes", "shift_routes",
@@ -76,6 +81,12 @@ Compare 05:02, 05:05, 08:00 and 10:15. Try 858. Inspect Pinecone.
         self.assertNotIn("@FIELDS@", page)
         self.assertIn(gate.REPO + "/blob/main/docs/search-recovery.md", page)
         self.assertIn("What if search fails?", page)
+        self.assertIn('href="Editor-briefing.html"', page)
+        self.assertIn('href="' + gate.SITE + 'briefing/"', page)
+        self.assertNotIn('@BRIEFING@', page)
+        self.assertIn('id="rehearse"', page)
+        self.assertIn('id="reset"', page)
+        self.assertIn('id="cue" aria-live="polite"', page)
         self.assertEqual(fields["Demo"], gate.SITE + "demo/")
         self.assertEqual(fields["Announcement"], "Detour Loop @flydotio " + fields["Demo"])
         for old, replacement in (("](https://github.com/", "](https://example.org/"),

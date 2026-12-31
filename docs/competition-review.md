@@ -10,6 +10,8 @@ Start the [guided review](https://saimanas2106.github.io/detour-loop/demo/). At 
 
 **Lead with the editor’s decision.** At Maverick, one outage notice directs readers to lift 966. The notice for 966 points back to 965. An editor needs to know which lines to hold, what else remains usable in the draft and when to revisit the decision. Let judges see the original instructions before introducing the technology.
 
+**Why use a connector at all?** Give both methods two slots. At [Glen](https://saimanas2106.github.io/detour-loop/demo/#decision), look for the rail ticket as well as the walking directions. At Forge, check that the directions actually reach platform 4. In the [paired comparison](editor-briefing.md), five questions were complete only with Pinecone, one only with BM25. Leaving out each station in turn left Pinecone ahead by two to five questions. These are counts of facts visible on screen, with no measured human speedup.
+
 **What if Pinecone is unavailable?** Return to [Evidence](https://saimanas2106.github.io/detour-loop/demo/#evidence). Both Maverick holds are still there without ranking. The east-end description needs a manual check. The [offline interruption test](search-recovery.md) shows exactly which two prompts disappear across five conflict snapshots. After recovery the desk will reject the old review mark. Neither ambiguous line proves a new hazard or a time saving.
 
 **Optional planning example.** Open **Busan** and select **Both lifts**. Ask which instruction could still go into the bulletin. Show [rows 1 and 3](busan.md) and switch back to one failure. These are real contingency plans tested against simulated failures. The same cycle check works before maintenance. Distinguish the local simulation from the recorded Sprite run.

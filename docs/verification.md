@@ -1,5 +1,9 @@
 # What the project demonstrates
 
+**December 31 · Same alert, two incompatible readings.** The [South Station exercise](editor-briefing.md) follows 901 from a wrong replacement suggestion to a closure in another reading. The frozen readers gave the same passenger results on all 77 language views. The new comparison flags eight events for a person and cannot repair the model’s errors. The [directory receipts](notice-language-plan.md) explain why no new operator qualified.
+
+The [timing study](timed-review.md) now distinguishes its two introductions. The revised public page was verified at 1,366, 390 and 320 pixels. The consent, six questions, assignment and timing logic matched the earlier version. Automated responses are discarded.
+
 **December 31 · What survives a failed lookup?** The [offline experiment](search-recovery.md) replayed all 20 recorded checkpoints and interrupted each of 11 searches in two ways. Both sustained failures preserved the identities of all 12 holds and 22 rechecks. Two ambiguous descriptions disappeared from the conflict shortlist. All 22 interrupted searches recovered on retry and the desk rejected 22 stale review attempts. No new cloud calls. The release checker also compares every public checkpoint with the reconstruction, including ranks, scores, draft actions and source changes.
 
 The [Naoetsu restriction](platform-plan.md) brings the [transfer sample](numbered-validation.md) to 14 eligible notices at eight unfamiliar operators. Both readers avoided false IDs and missed the staff instruction. Unfamiliar-operator precision and recall still lack denominators.

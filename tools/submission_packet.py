@@ -21,7 +21,7 @@ def build(draft):
                     f'<button type="button" aria-label="Copy {title.lower()}" data-id="field{i}">Copy</button></section>')
     template = (ROOT / "web/submission.html").read_text(encoding="utf-8")
     page = template.replace("@DEMO@", DEMO).replace("@FORM@", gate.FORM).replace("@RULES@", gate.RULES)
-    return page.replace("@FIELDS@", "".join(rows))
+    return page.replace("@BRIEFING@", gate.SITE + "briefing/").replace("@FIELDS@", "".join(rows))
 
 
 def main():

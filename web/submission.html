@@ -27,6 +27,14 @@ button{color:#074a83;background:#f0f7ff;border:1px solid #aac5dc;border-radius:8
 button:hover{background:#deedff}
 aside{padding:22px 24px}
 aside p,li{font-size:15px}
+.practice{margin:12px 0 16px;padding:14px;background:#102b40;border-radius:12px;color:#fff}
+.practice a{color:#98e6d8}
+.practice button{padding:7px 12px}
+.practice progress{display:block;width:100%;height:8px;margin:9px 0 12px;accent-color:#64d5bf}
+.practice :focus-visible{outline-color:#ffc777}
+#clock{float:right;font-variant-numeric:tabular-nums;font-weight:650}
+#cue{margin-bottom:14px}
+#cue b{display:block;margin-bottom:5px}
 details{margin-top:14px;border:1px solid #ccdfe0;background:#f5fbfb;border-radius:10px;padding:0 12px 3px}
 details[open]{padding-bottom:14px}
 summary{padding:12px 0;color:#125f5c;font-weight:650;cursor:pointer}
@@ -59,10 +67,29 @@ hr{border:none;border-top:1px solid #dae2e4;margin:20px 0}
 <p><b>Deadline</b> · January 1 at 11:59 pm Pacific, January 2 at 08:59 in Sweden. <a href="@RULES@">Fly rules</a></p>
 <hr>
 <h2>One-minute rehearsal</h2>
+<div class="practice">
+<span id="clock" role="timer" aria-label="Time remaining">1:00</span>
+<a href="@DEMO@#boston" target="_blank" rel="noopener">Open demo in a new tab</a>
+<progress max="60" value="0" aria-label="Rehearsal seconds elapsed"></progress>
+<div id="cue" aria-live="polite" aria-atomic="true"></div>
+<button type="button" id="rehearse">Start</button>
+<button type="button" id="reset">Reset</button>
+<p>Practice only. Nothing is recorded.</p>
+</div>
 <p><a href="@DEMO@#boston">Boston</a> · See the loop, the expired estimate and the revised advice.</p>
 <p><a href="@DEMO@#evidence">Evidence</a> · Add the Pinecone ranks. Two holds remain and a third line needs a look.</p>
 <p><a href="@DEMO@#impact">Impact</a> · The first reading list falls from 22 to 12 lines across five fictional drafts. A simple rule tied.</p>
 <p><a href="@DEMO@#heading">Hand over the decision</a> · Would you keep the line about lift 858? Reveal the missing heading.</p>
+<details>
+<summary>Why use Pinecone?</summary>
+<p>Give each method the same two lines. At Glen, only Pinecone shows proof of payment as well as directions. At Forge, only word search shows both lifts. Try both in the <a href="Editor-briefing.html">offline briefing</a>.</p>
+<p>Across 52 answerable fictional questions, Pinecone showed all required facts for 47 and word search for 43. Another 33 had no answer in the draft. No staff time savings have been measured.</p>
+</details>
+<details>
+<summary>What if the reader gets a lift wrong?</summary>
+<p>Open <a href="@BRIEFING@" target="_blank" rel="noopener">lift 901</a>. Our reader recommended a closed lift in one language view. Compare the readings, then check the original. This local warning can miss errors shared across languages.</p>
+<p>The Boston sample cannot establish accuracy at new operators. None of the eligible passages from those operators named a numbered alternative.</p>
+</details>
 <details>
 <summary>What if search fails?</summary>
 <p>Show Evidence without ranks. Both holds remain. The east-end lift description still needs a manual check. Add the ranks to bring it back.</p>
@@ -78,7 +105,7 @@ hr{border:none;border-top:1px solid #dae2e4;margin:20px 0}
 <script>
 const statusLine=document.getElementById('status');
 let timer;
-for(const button of document.querySelectorAll('button')){
+for(const button of document.querySelectorAll('button[data-id]')){
   button.addEventListener('click',async()=>{
     const field=document.getElementById(button.dataset.id);
     try{
@@ -95,5 +122,52 @@ for(const button of document.querySelectorAll('button')){
     timer=setTimeout(()=>{statusLine.textContent=''},4000);
   });
 }
+const cues=[
+  [0,'Boston · 05:02 → 05:05','At Maverick, a notice sends riders from lift 965 to 966. Three minutes later, a second notice sends them straight back. Which draft lines need to stop?'],
+  [15,'Boston · 08:00 → 10:15','Detour Loop holds two lines for an editor. The estimate expires. The hold stays. Revised notices mention a shuttle, so the editor checks that option before rewriting.'],
+  [30,'Evidence · Add Pinecone ranks','On a Fly Sprite, our agent searches drafts through the Pinecone connector. Watch the courtyard reference appear. The notices themselves triggered both holds.'],
+  [43,'Impact · Compare the first read','Across five fictional drafts, editors would see twelve lines first instead of twenty-two. A simple rule tied.'],
+  [53,'Hand over · Reveal the heading','Would you keep this line about lift 858? Now reveal the missing heading.'],
+  [60,'Minute complete','Let the judge decide. Keep the two search examples ready for questions.']
+];
+const start=document.getElementById('rehearse'),clock=document.getElementById('clock');
+const cue=document.getElementById('cue'),bar=document.querySelector('progress');
+let elapsed=0,origin=0,interval=null,current=-1;
+function stopPractice(){
+  clearInterval(interval);
+  interval=null;
+}
+function displayCue(){
+  if(interval!==null)elapsed=Math.min(60000,performance.now()-origin);
+  const second=Math.floor(elapsed/1000);
+  bar.value=second;
+  clock.textContent=second===0?'1:00':'0:'+String(60-second).padStart(2,'0');
+  const index=cues.findLastIndex(([from])=>from<=second);
+  if(index!==current){
+    current=index;
+    const heading=document.createElement('b');
+    heading.textContent=cues[index][1];
+    cue.replaceChildren(heading,cues[index][2]);
+  }
+  if(elapsed>=60000)stopPractice();
+  start.textContent=interval!==null?'Pause':elapsed===60000?'Restart':elapsed?'Resume':'Start';
+}
+start.addEventListener('click',()=>{
+  if(interval===null){
+    if(elapsed===60000)elapsed=0;
+    origin=performance.now()-elapsed;
+    interval=setInterval(displayCue,200);
+  }else{
+    displayCue();
+    stopPractice();
+  }
+  displayCue();
+});
+document.getElementById('reset').addEventListener('click',()=>{
+  stopPractice();
+  elapsed=0;
+  displayCue();
+});
+displayCue();
 </script>
 </html>

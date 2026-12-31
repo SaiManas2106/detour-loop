@@ -12,7 +12,7 @@ from urllib.request import urlopen
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools import aichi_review, board_review, change_audit, change_demo, field_loss, rouen_review, shuttle_review, staged_review
-from tools import platform_review, search_recovery
+from tools import editor_briefing, platform_review, search_recovery, timed_review
 
 SITE = "https://saimanas2106.github.io/detour-loop/"
 REPO = "https://github.com/SaiManas2106/detour-loop"
@@ -22,6 +22,7 @@ DESCRIPTION = ("Detour Loop helps transit bulletin editors catch detours that se
                "to another. This personal agent runs on a Fly Sprite and uses the Pinecone Sprites connector "
                "to find draft lines to recheck when an alert changes.")
 DEPLOYED = {
+    "briefing/": "3762b39550bab7d0636773b438e1fe8f7e7a6ba76d4162bd3a4727060e47185d",
     "changes/": "3070fa85c683f8b3d24430fc05972eed1245a568192541be937de27ef9312461",
     "": "36dff5e826f8092acc285fd28bfc3e1466dd7f011c19228867b887541c02cc71",
     "demo/": "d4647498621d34644e106e6ef36b64bc31bae1b9f2308ea955f30ba778622ea7",
@@ -73,6 +74,11 @@ def evidence(html, trace, panel):
     boston = data["observations"]["maverick"]
     check_timeline(boston, trace)
     recovery = search_recovery.verify(trace, data["observations"])
+    briefing = editor_briefing.build(study["wide"])
+    require(editor_briefing.report(briefing) == editor_briefing.REPORT.read_text(encoding="utf-8"),
+            "The question pairs or language review changed")
+    require(hashlib.sha256(editor_briefing.page(briefing).encode()).hexdigest() == DEPLOYED["briefing/"],
+            "The briefing differs from its verified release")
     from tools import showcase
     require(block(html, "headingAudit") == showcase.heading_example(), "Heading comparison changed")
     require([x["status"] for x in boston] == ["limited", "loop", "unknown", "updated"], "Boston order")
@@ -110,7 +116,8 @@ def evidence(html, trace, panel):
     languages = {meta["lang"] for meta in change_audit.nv.panel.catalog().values()}
     require((recovery["all_lines"], recovery["with_ranks"], recovery["clear_kept"]) ==
             (measures["all"]["lines"], first["lines"], first["strict"]["tp"]), "Check conflict snapshots")
-    return dict(**recovery, pairs=costs["pairs"]["lines"], rest=costs["rest"]["lines"],
+    return dict(**recovery, briefing=editor_briefing.facts(briefing),
+                pairs=costs["pairs"]["lines"], rest=costs["rest"]["lines"],
                 pair_clicks=costs["pairs"]["expansions"], rest_clicks=costs["rest"]["expansions"],
                 panel_languages=len(languages), observations=len(trace), searches=counts["connected"], reuses=counts["cached"],
                 skips=counts["idle"], hits=hits, drafts=len(study["impact"]["cases"]),
@@ -130,6 +137,7 @@ def evidence(html, trace, panel):
 
 
 def guide(f):
+    b = f["briefing"]
     return f"""# Detour Loop in one minute
 
 {DESCRIPTION}
@@ -156,6 +164,8 @@ Open [Evidence]({SITE}demo/#evidence) and choose **Add Pinecone ranks**. A local
 | Question | Evidence | Interpretation |
 |---|---|---|
 | Did the connector run? | [Trace](../data/sprite-trace.json) · {f['observations']} observations, {f['searches']} searches, {f['reuses']} reuses, {f['skips']} skips. The private rerun matched {f['hits']} ranks and scores. | The public demo replays these results locally. |
+| What does Pinecone add in two lines? | [Compare the same questions](editor-briefing.md) · All facts were visible for {b['pine']} of {b['answerable']} with Pinecone and {b['word']} with local BM25. Only Pinecone covered {b['only_pine']}, only BM25 covered {b['only_word']}. | Fictional drafts. Neither pair covered {b['neither']}. Another {b['no_answer']} had no answer in the draft. |
+| What if two readings conflict? | [Try lift 901]({SITE}briefing/) · The same alert produced an alternative and a closure for the same ID. The local comparison flagged {b['flagged']} of {b['events']} source events across {b['views']} language views. | Designed after seeing these errors. It misses shared mistakes. The operator’s wording and the model’s readings are separate. |
 | What if search fails? | [Offline recovery test](search-recovery.md) · {f['holds']} holds and {f['rechecks']} rechecks survived. All {f['retries']} retries restored the results. The desk rejected {f['rejects']} stale review attempts. | At the five conflicts the shortlist fell from {f['with_ranks']} to {f['without_ranks']}. Two ambiguous descriptions still needed manual review. |
 | Why preserve the alert heading? | [Reveal the missing heading](field-loss.md) · In {f['copy_revisions']} historical revisions, body-only copies preserved all {f['retained_links']} passenger links but lost {f['lost_warnings']} of {f['full_warnings']} specific draft warnings. | Controlled copying experiment at one familiar operator. The original source and the draft both matter. |
 | Does the demo cover other languages? | [Language replay]({SITE}demo/#languages) · {f['passages']} passages in {f['languages']} languages over {f['rounds']} rounds. Agreement on three labels went from {f['earlier']} to {f['later']}. | Retrospective comparison with AI-assisted labels. |
@@ -175,6 +185,7 @@ These historical cases support editorial review. No live routing, equipment guar
 
 
 def verify_copy(f, readme, operator_doc, volunteer):
+    b = f["briefing"]
     phrases = [f"{f['full']} → {f['first']} sentences", f"All {f['first']} relevant lines retained, matching a simple rule",
                f"{f['full_warnings']} specific warnings with the heading, {f['body_warnings']} without it",
                f"{f['copy_revisions']} historical Boston revisions", f"All {f['retained_links']} passenger links survived",
@@ -190,6 +201,8 @@ def verify_copy(f, readme, operator_doc, volunteer):
                f"{f['shift_routes']} further route checks", "docs/shift-review.md",
                f"{f['holds']} holds and {f['rechecks']} rechecks", f"{f['retries']} retries",
                "docs/search-recovery.md",
+               f"{b['pine']} vs {b['word']} of {b['answerable']}", f"{b['views']} language views",
+               f"{b['flagged']} of {b['events']} alerts", "docs/editor-briefing.md", SITE + "briefing/",
                "Unseen operators unverified", "Pinecone Sprites connector", "simulated failures",
                SITE + "demo/", SITE + "demo/#heading", "08:00", "10:15", SITE + "changes/", "docs/entry-evidence.md"]
     for phrase in phrases:
@@ -278,10 +291,15 @@ def main():
         require(hashlib.sha256(change_demo.page(change_demo.build())).hexdigest() == DEPLOYED["changes/"],
                 "Revision exercise differs from verified release")
     require(change_audit.nv.reader_digest() == change_audit.nv.READER, "Reader changed")
+    require(hashlib.sha256(timed_review.page(timed_review.locked()).encode()).hexdigest() == DEPLOYED["review/"],
+            "Study introduction differs from the verified release")
     facts = evidence(demo.decode(), json.loads((ROOT / "data/sprite-trace.json").read_bytes()), change_audit.nv.entries())
     check_review(facts, (ROOT / "docs" / "competition-review.md").read_text(encoding="utf-8"))
     require(GUIDE.read_text(encoding="utf-8") == guide(facts), "Regenerate and inspect the evidence sheet")
     print(f"Recorded Sprite | {facts['observations']} observations | {facts['searches']} searches | {facts['hits']} ranks")
+    b = facts["briefing"]
+    print(f"Same two slots | Pinecone {b['pine']}/{b['answerable']} | BM25 {b['word']}/{b['answerable']} | "
+          f"{b['no_answer']} unsupported | {b['flagged']} of {b['events']} multilingual alerts flagged")
     print(f"Offline faults | {facts['holds']} holds | {facts['rechecks']} rechecks | "
           f"{facts['retries']} recoveries | {facts['rejects']} stale reviews rejected")
     print(f"Copy experiment | {facts['copy_revisions']} historical revisions | {facts['full_warnings']} warnings with heading | "

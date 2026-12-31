@@ -15,6 +15,12 @@ Yes. The [Naoetsu event notice](https://www.echigo-tokimeki.co.jp/information/de
 
 The [labels and exclusions](https://github.com/SaiManas2106/detour-loop/commit/f0d8e46) preceded inference. See the [selection and overlap checks](platform-plan.md) and [first readings](../data/relations/platform-readings.json). Run `python -B tools/platform_review.py` to check the stored outputs. The optional `--captures artifacts` also requires the private HTML and earlier sources. The three excluded readings contribute no additional operators or observations to the target.
 
+## Did the remaining directory entries yield a positive?
+
+The [remaining 223 distinct feed addresses](notice-language-plan.md) yielded 196 readable snapshots. The 64 selected alert occurrences added no qualifying new operator. We have accounted for all 272 entries in the fixed pool including one duplicate address. A failed download or a keyword miss cannot count as a correct negative.
+
+The [Boston language diagnostic](editor-briefing.md) includes five events with numbered alternatives in a familiar system. On 77 language views both readers found 20 passenger links, added one and missed 25. This gives 95.24% precision and 44.44% recall. The English subset alone retained 10 of 10 passenger links. The other versions share nine events. The repeated views, low recall and familiar source make this unsuitable as evidence for the unseen-operator target.
+
 ## Can an equipment count trigger a false instruction?
 
 The [Aichi Loop Railway schedule](https://www.aikanrailway.co.jp/pdf/station/elevator.pdf) captured on December 31 names four stations and gives approximate January inspection times. The numbers 2, 1, 2 and 2 describe how many lifts each row covers. Neither reader treated them as asset IDs. We [fixed the labels and extraction rules before scoring](https://github.com/SaiManas2106/detour-loop/commit/95c832c).
