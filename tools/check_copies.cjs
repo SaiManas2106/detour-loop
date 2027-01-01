@@ -39,16 +39,22 @@ async function run(b,width,height){
     assert.equal(await at("#minuteTitle:focus").count(),1);
     assert.deepEqual(await at(".mrChannels li.mrLinked").evaluateAll(els=>els.map(e=>e.dataset.channel)),["poster","phone"]);
     assert.deepEqual(await at(".mrBench .bsBars b").allTextContents(),["23 / 40","38 / 40"]);
-    assert.equal(await at(".mrQuote p").textContent(),audit.texts.m01);
+    assert.deepEqual(await at(".mrQuote p").allTextContents(),audit.questions.N49.expected.map(id=>audit.texts[id]));
+    assert.deepEqual([...audit.questions.N49.order.meaning].sort(),["m01","m06"]);
+    assert.equal(await at(".mrRemoved").count(),0);
+    if(mask===0&&shots)await at("#minuteReview").screenshot({path:"artifacts/cards96-"+width+".png"});
     for(const state of ["withdraw","restore"]){
       await press("#mrWithdraw");
       await fit();
       assert.equal(await at("#mrWithdraw:focus").count(),1);
+      assert.equal(await at("#mrFare").count(),0);
+      assert.equal(await at(".mrRemoved[data-card=m01]").count(),Number(state==="withdraw"));
+      assert.equal(await at(".mrRemoved[data-card=m06]").count(),0);
       const pending=await at(".mrReopen").evaluateAll(els=>els.map(e=>e.dataset.channel).sort());
       assert.deepEqual(pending,audit.trials.m01[state==="withdraw"?"reopened":"after_restore"]);
       assert.equal(await at(".mrChannels li").count(),4);
       if(shots&&mask===0&&state==="withdraw"){
-        await at("#minuteReview").screenshot({path:"artifacts/trace95-"+width+".png"});
+        await at("#minuteReview").screenshot({path:"artifacts/trace96-"+width+".png"});
       }
     }
     if(mask===0){
@@ -58,7 +64,32 @@ async function run(b,width,height){
       assert.equal(await at(".mrReopen").count(),2);
       await press("#mrWithdraw");
       assert.equal(await at(".mrReopen").count(),0);
+    }else{
+      await press("#mrWithdraw");
     }
+    for(const state of ["withdraw","restore"]){
+      await press("#mrFare");
+      await fit();
+      assert.equal(await at("#mrFare:focus").count(),1);
+      assert.equal(await at("#mrWithdraw").count(),0);
+      assert.equal(await at(".mrRemoved[data-card=m06]").count(),Number(state==="withdraw"));
+      assert.equal(await at(".mrRemoved[data-card=m01]").count(),0);
+      assert.equal(await at(".mrReopen").count(),0);
+      assert.equal(await at(".mrLinked").count(),0);
+      assert.match(await at("#minuteTitle").textContent(),/No copies reopen/);
+      assert.deepEqual(audit.trials.m06[state==="withdraw"?"reopened":"after_restore"],[]);
+      if(mask===0&&state==="withdraw"){
+        await press("#minuteNext");
+        await press("#minuteBack");
+        assert.equal(await at(".mrRemoved[data-card=m06]").count(),1);
+        if(shots)await at("#minuteReview").screenshot({path:"artifacts/fare96-"+width+".png"});
+      }
+    }
+    await press("#mrFare");
+    assert.equal(await at(".mrRemoved").count(),0);
+    assert.equal(await at("#mrWithdraw").count(),1);
+    assert.equal(await at("#mrFare:focus").count(),1);
+    assert.deepEqual(await at(".mrLinked").evaluateAll(els=>els.map(e=>e.dataset.channel)),["poster","phone"]);
     await press("#minuteBack");
     assert.equal(await at("#mrCopies:focus").count(),1);
     await press("#minuteRestart");
@@ -68,7 +99,7 @@ async function run(b,width,height){
   assert.equal(await at("#minuteReview[open]").count(),0);
   assert.deepEqual(errors,[]);
   await p.close();
-  console.log(width,"all eight decisions, withdrawal, restoration, search and return passed");
+  console.log(width,"all eight decisions, both withdrawals, restorations, search and return passed");
 }
 (async()=>{
   const b=await chromium.launch({executablePath:process.env.CHROME_PATH,headless:true});

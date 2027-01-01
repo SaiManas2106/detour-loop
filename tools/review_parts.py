@@ -1,0 +1,117 @@
+"""Private multi-part review. All scoring is offline. No source or saved review is modified."""
+import argparse
+import json
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from question_parts import combine, scope
+from tools import review_question as editor
+
+
+EXAMPLES = ["N01", "N04", "N09", "N16", "N28", "N30", "N31", "N35", "N37", "N39", "N49", "N51", "N53", "N54", "N56", "N60"]
+DIGEST = "754a5562d66c75ef52af82562bdc97d640ea3bde5ed39a04e277a31c1454dd82"
+
+
+def example(name):
+    from hashlib import sha256
+    from tools import single_search as replay
+    raw = (ROOT / "data" / "coverage-examples.json").read_bytes().replace(b"\r\n", b"\n")
+    if sha256(raw).hexdigest() != DIGEST:
+        raise ValueError("Unexpected example results")
+    scores = json.loads(raw)
+    q, lines = replay.searches()[0][name]
+    sets = replay.stored("single-search.json"), replay.stored("single-parts.json")
+    if replay.parts(q) != scope(q).parts:
+        raise ValueError("Question changed")
+    by_text = {}
+    for i, t in enumerate([q, *scope(q).parts]):
+        code = f"{name}.{i}"
+        raw = sets[1][code] if i else sets[0][name]
+        by_text[t] = [{k: row[j] for k, row in raw.items()} for j in range(3)]+[scores[code]]
+
+    def read(text, passages):
+        if lines != passages:
+            raise ValueError("Unrecorded passages")
+        return by_text[text]
+    return q, lines, list(lines), read
+
+
+def review(q, lines, selected, score, withdraw=None):
+    if withdraw is not None and (withdraw not in lines or len(lines) < 2):
+        raise ValueError("Check withdrawal ID")
+    # Keep one immutable set of question/passage scores for the two views.
+    cache = {}
+
+    def read(text, current):
+        if text not in cache:
+            cache[text] = score(text, lines)
+        return tuple({k: group[k] for k in current} for group in cache[text])
+
+    baseline = editor.decision(q, lines, selected, read(q, lines)[0], coverage=True)
+    report = dict(review=baseline, experimental=True, manual_review_required=True, status="unavailable")
+    try:
+        current = combine(q, lines, read)
+        changes = {}
+        if withdraw is not None:
+            remaining = {k: v for k, v in lines.items() if k != withdraw}
+            after = combine(q, remaining, read)
+            lost = [i for i, d in enumerate(current["parts"], 1) if d["suggestion"] == withdraw]
+            # Show surviving references even when a fresh comparison now abstains.
+            # They are historical context only, separate from the newly scored result.
+            history = [{"part": i, "id": d["suggestion"]} for i, d in enumerate(current["parts"], 1)
+                       if d["suggestion"] in remaining]
+            changes = dict(removed=withdraw, recheck=lost, prior_references=history, after=after)
+    except (ValueError, KeyError, TypeError, ArithmeticError, RuntimeError):
+        return report
+    return dict(report, status="compared", current=current, **changes)
+
+
+def run():
+    parser = argparse.ArgumentParser(description=__doc__)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--stdin", action="store_true", help="Private JSON, output contains IDs only")
+    source.add_argument("--example", choices=EXAMPLES)
+    parser.add_argument("--withdraw", help="Preview removal of one ID from current evidence")
+    parser.add_argument("--models", type=Path)
+    args = parser.parse_args()
+    try:
+        if args.example:
+            q, lines, selected, read = example(args.example)
+        else:
+            q, lines, selected = editor.private(sys.stdin.buffer)
+            if args.models is None:
+                raise ValueError("Missing models")
+        if args.models is not None:
+            from tools.coverage_eval import Cpu
+            read = Cpu(args.models)
+        result = review(q, lines, selected, read, args.withdraw)
+    except Exception:
+        parser.exit(2, "Check input, withdrawal ID and installed models. Review manually.\n")
+    if args.stdin:
+        print(json.dumps(result))
+    elif result["status"] == "compared":
+        print("Fictional practice ·", q)
+        for k, value in lines.items():
+            print(k, value)
+        for key in ["current", "after"]:
+            if key not in result:
+                continue
+            if key == "after":
+                print("After removing", args.withdraw, "· Recheck parts", result["recheck"])
+                for ref in result["prior_references"]:
+                    print("Earlier reference still visible for part", ref["part"], "·", ref["id"], "· Verify again")
+            view = result[key]
+            print("Whole question ·", view["whole"]["suggestion"] or "no suggestion")
+            for i, (part, d) in enumerate(zip(scope(q).parts, view["parts"], strict=True), 1):
+                print(i, part, "·", d["suggestion"] or "no suggestion")
+            if view["guidance"] == "check_shared_context":
+                print("Check shared conditions and references against the full question.")
+        print("Review every part before using any line. Nothing was saved.")
+    if result["status"] != "compared":
+        parser.exit(2, "Comparison unavailable. Review manually.\n")
+
+
+if __name__ == "__main__":
+    run()

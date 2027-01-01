@@ -21,7 +21,7 @@ REPO = "https://github.com/SaiManas2106/detour-loop"
 RULES = "https://fly.io/hackmas/"
 FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfyfa0GMCBakU0rt54H54aFKYaVroS7R0yL96fNtbItREuRxg/viewform"
 ENTRY_DEMO = SITE + "demo/#minute"
-DEMO_BUILD = "248c2add4c1d0f9a6e476584460908fcced57b0fbf362cb6be6f85b061bf72e4"
+DEMO_BUILD = "450379d0ae167363cc2f9da1b9e9ba2c633a63ad28a2c2f5f158b7b46064aae8"
 DESCRIPTION = ("Detour Loop shows transit editors which directions to pause when two elevator outage notices "
                "send riders in a circle. It runs on a Fly Sprite, uses the Pinecone connector to find related "
                "draft lines and reopens the review when an estimate expires.")
@@ -201,7 +201,7 @@ def guide(f):
 2. **Mark reviewed at 05:05** and **Advance one second** from 07:02:23. The local watch asks you to check both directions again at {c['expiry']}. Neither notice changed.
 3. **See the 10:15 update** and choose **Verify counts**. Across {c['ids']:,} Boston alerts, the replay kept {c['clock']} checks and avoided {c['stale']} obsolete reminders compared with keeping every deadline. [Compare the methods](competition-review.md#see-the-decision-change-in-one-minute). Staff time saved is unmeasured.
 
-**Who else copied the direction?** At the 10:15 handoff choose **Pinecone + Sprite · Trace copies**, then **Withdraw entrance line**. The poster and helpline reopen. The transfer card and platform reminder stay unchanged. Choose **Restore the wording** to see why an editor still needs to check both copies.
+**Who else copied the direction?** At the 10:15 handoff choose **Pinecone + Sprite · Trace copies**, then **Withdraw entrance line**. The poster and helpline reopen. The transfer card and platform reminder stay unchanged. Choose **Restore the wording** to see why an editor still needs to check both copies. Reset both lines and choose **Withdraw fare line**. None of the four copies cited that sentence, so no review reopens. Both outcomes replay recorded citations.
 
 **Can we answer a rider’s question?** [Try a missing fact]({SITE}demo/#facts). N59 retrieves a busway elevator but gives no cabin dimensions. Choose **Ask the operator for a missing fact**, then use **Next example** to find a voucher expiry elsewhere in the draft. [Check the local rules and published FAQ comparison](evidence-check.md).
 

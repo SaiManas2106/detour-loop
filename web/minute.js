@@ -84,19 +84,34 @@ function createMinuteReview(recording, audit, timing, fragment){
         (before?'A quiet check shouldn’t interrupt the editor.':'An expired estimate cannot tell us whether either lift works.')+'</p></div>'+
         '<p class="mrHint">Recorded local check · No new search</p>');
   }
+  let activeLine='m01';
   function copies(){
     const {uses,trials,totals,texts,questions}=record;
-    const trial=trials.m01, changed=copyState===1, restored=copyState===2;
+    const trial=trials[activeLine], changed=copyState===1, restored=copyState===2;
+    const entrance=activeLine==='m01';
     const reopened=changed?trial.reopened:restored?trial.after_restore:[];
-    const label=changed?'Restore the wording':restored?'Replay this example':'Withdraw entrance line';
-    const title=changed?'Two copies need review.':restored?'The hold stays in place.':'Who copied this line?';
-    const why=changed?'Only the poster and helpline cited this line. The Sprite blocked two outdated saves.':
-      restored?'The sentence is back. An editor must check the two copies again.':
-      'Pinecone matched “without climbing steps” to the entrance below. The alert put the line on hold.';
+    const title=!copyState?'One rider, two questions.':!entrance?'No copies reopen.':
+      changed?'Two copies need review.':'The hold stays in place.';
+    const why=!copyState?'Pinecone found the entrance and the fare desk. Withdraw either line to see which drafts depend on it.':
+      entrance?(changed?'The Sprite blocked two outdated saves. The fare desk line is unchanged.':
+        'Restoring the text doesn’t renew either review. The editor must check both copies again.'):
+        (changed?'None of these four copies cited the fare desk. The entrance is still on hold.':
+          'The fare desk line is back. All four copies kept their review state.');
     const rows=Object.entries(uses).map(([id,use])=>{
-      const cites=use.lines.includes('m01'), flag=reopened.includes(id);
+      const cites=use.lines.includes(activeLine), flag=reopened.includes(id);
       return '<li data-channel="'+id+'" class="'+(flag?'mrReopen':cites?'mrLinked':'')+'">'+
         '<span>'+esc(use.name)+'</span><b>'+(flag?'Review again':cites?'Cites this line':'No link')+'</b></li>';
+    }).join('');
+    const cards=questions.N49.expected.map(id=>{
+      const entry=id==='m01', target=activeLine===id, focus=target&&copyState;
+      const name=entry?'entrance':'fare';
+      const status=focus?(changed?'Withdrawn':entry?'Restored · On hold':'Restored'):
+        (entry?'On hold · Alert 695484':copyState?'Unchanged':'Draft evidence');
+      const action=restored?'Reset both lines':changed?'Restore the wording':'Withdraw '+name+' line';
+      const button=(!copyState||target)?'<button id="'+(entry?'mrWithdraw':'mrFare')+'" data-source="'+id+'">'+
+        action+' <span aria-hidden="true">→</span></button>':'';
+      return '<div class="mrQuote'+(focus&&changed?' mrRemoved':'')+'" data-card="'+id+'">'+
+        '<b>'+esc(id.toUpperCase())+' · '+status+'</b><p>'+esc(texts[id])+'</p>'+button+'</div>';
     }).join('');
     const bars=['local','meaning'].map(method=>{
       const n=totals[method].complete;
@@ -105,17 +120,18 @@ function createMinuteReview(recording, audit, timing, fragment){
     }).join('');
     return '<div class="mrLeft"><div class="mrTag">Recorded exercise · Fictional draft</div>'+
       '<h2 tabindex="-1" id="minuteTitle">'+title+'</h2>'+
-      '<p class="mrIntro">'+why+'</p><div class="mrQuote"><b>'+
-      (changed?'Withdrawn':restored?'Restored · Still on hold':'On hold · Alert 695484')+'</b>'+
-      '<p>'+esc(texts.m01)+'</p></div><button id="mrWithdraw" class="bsTrace">'+label+' <span aria-hidden="true">→</span></button>'+
+      '<p class="mrIntro">'+why+'</p><div class="mrCards">'+cards+'</div>'+
       '<details><summary>Read the original question</summary><p>'+esc(questions.N49.question)+'</p>'+
       '<p>Both Pinecone meaning and local word search found both lines here. Pinecone full text found only the fare desk.</p></details></div>'+
-      panel('Four copies · Fly.io Sprite','<p>After a program restart the Sprite still knew which copies cited the line. No new search needed.</p>'+
-      '<ul class="mrChannels">'+rows+'</ul><div class="mrBench"><b>First two results · 40 answerable questions</b>'+
-      '<p>How often did the results include every required line?</p><div class="bsBars">'+bars+'</div></div>'+
-      '<p class="mrHint">Separate test on 10 familiar drafts. Both methods also returned results on 20 questions with no answer.</p>');
+      panel('Four copies · Fly.io Sprite','<p>After a program restart the Sprite still knew which copies cited the '+
+        (entrance?'entrance':'fare desk')+' line. No new search needed.</p>'+
+        '<ul class="mrChannels">'+rows+'</ul><div class="mrBench"><b>First two results · 40 answerable questions</b>'+
+        '<p>How often did the results include every required line?</p><div class="bsBars">'+bars+'</div></div>'+
+        '<p class="mrHint">Separate test on 10 familiar drafts. Both methods also returned results on 20 questions with no answer.</p>');
   }
   function showCopies(state,focusAction=false){
+    const focusLine=activeLine;
+    if(!state)activeLine='m01';
     copyState=state;
     dialog.dataset.frame='copies';
     dialog.querySelector('.mrHead strong').hidden=false;
@@ -125,9 +141,8 @@ function createMinuteReview(recording, audit, timing, fragment){
     if(!focusAction)body.scrollTop=0;
     next.querySelector('span').textContent='Compare searches';
     $('#minuteRestart').hidden=true;
-    (focusAction?$('#mrWithdraw'):$('#minuteTitle')).focus({preventScroll:!focusAction});
-    announce.textContent=state===1?'Entrance poster and access helpline reopened. Two stale saves blocked.':
-      state===2?'Wording restored. Two copies still need review.':'Four recorded copies. Two cite this line.';
+    (focusAction?body.querySelector('[data-source="'+focusLine+'"]'):$('#minuteTitle')).focus({preventScroll:!focusAction});
+    announce.textContent=$('#minuteTitle').textContent+' '+body.querySelector('.mrIntro').textContent;
   }
   function handoff(){
     const all=timing.periods.all, delay=timing.incident.delay;
@@ -190,8 +205,15 @@ function createMinuteReview(recording, audit, timing, fragment){
   }
   body.addEventListener('click',e=>{
     if(shift.active)return shift.click(e);
-    if(e.target.closest('#mrCopies'))return showCopies(0);
-    if(e.target.closest('#mrWithdraw'))return showCopies((copyState+1)%3,true);
+    if(e.target.closest('#mrCopies')){
+      activeLine='m01';
+      return showCopies(0);
+    }
+    const sourceButton=e.target.closest('.mrCards [data-source]');
+    if(sourceButton){
+      activeLine=sourceButton.dataset.source;
+      return showCopies((copyState+1)%3,true);
+    }
     if(e.target.closest('[data-trace]'))return shift.start();
     const button=e.target.closest('button[data-minute-line]');
     if(!button||frame!==0)return;

@@ -161,9 +161,21 @@ body:has(#minuteReview[open]) {overflow:hidden}
   #minuteReview .mrLift i {background:CanvasText}
 }
 /* The handoff can be inspected without leaving the recorded story. */
-#minuteReview .mrQuote {margin-top:20px;padding:13px 15px;border-left:3px solid #ffc28f;background:#1a3b54;border-radius:0 10px 10px 0}
+#minuteReview[data-frame="copies"] .mrLeft {padding-block:22px}
+#minuteReview[data-frame="copies"] #minuteTitle {font-size:clamp(28px,3vw,34px);margin:7px 0 9px}
+#minuteReview[data-frame="copies"] .mrIntro {font-size:16px}
+#minuteReview[data-frame="copies"] details {margin-top:12px}
+#minuteReview[data-frame="copies"] summary {padding-bottom:0}
+#minuteReview .mrCards {display:grid;gap:8px;margin-top:14px}
+#minuteReview .mrQuote {padding:9px 13px;border-left:3px solid #ffc28f;background:#1a3b54;border-radius:0 10px 10px 0}
 #minuteReview .mrQuote b {font-size:13px;color:#ffcbab}
-#minuteReview .mrQuote p {font-size:17px;font-weight:600;line-height:1.35;margin-top:3px}
+#minuteReview .mrQuote[data-card="m06"] {border-color:#7be4d3}
+#minuteReview .mrQuote[data-card="m06"] b {color:#99f2df}
+#minuteReview .mrQuote p {font-size:16px;font-weight:600;line-height:1.32;margin:3px 0}
+#minuteReview .mrQuote button {display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:36px;margin:4px 0 2px;padding:6px 12px;border:1px solid #8ce2d5;border-radius:8px;background:#102b40;color:#affff2;font-size:14px;font-weight:700}
+#minuteReview .mrQuote button:hover {background:#23556b}
+#minuteReview .mrQuote button:focus-visible {outline:3px solid #ffd196;outline-offset:2px}
+#minuteReview .mrRemoved p {text-decoration:line-through;color:#cedbe3}
 #minuteReview .mrChannels {list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:14px 0 17px}
 #minuteReview .mrChannels li {display:flex;flex-direction:column;justify-content:space-between;padding:10px 12px;border:1px solid #d6e0e9;border-radius:9px;color:#455e70;font-size:14px}
 #minuteReview .mrChannels b {font-size:13px;margin-top:2px}
@@ -180,7 +192,8 @@ body:has(#minuteReview[open]) {overflow:hidden}
 @media(max-width:740px) {
   #minuteReview .mrChannels li {font-size:13px;padding:7px}
   #minuteReview .mrChannels {margin:10px 0;gap:6px}
-  #minuteReview .mrQuote {margin-top:12px;padding:8px 11px}
+  #minuteReview .mrQuote {padding:8px 11px}
+  #minuteReview .mrQuote button {min-height:42px}
   #minuteReview .mrQuote p {font-size:15px}
   #minuteReview[data-frame="copies"] details {margin-top:10px}
   #minuteReview #mrCopies {font-size:14px;gap:5px;padding-inline:9px}
@@ -188,4 +201,6 @@ body:has(#minuteReview[open]) {overflow:hidden}
 @media(forced-colors:active) {
   #minuteReview .mrBench .bsBars i {background:Highlight}
   #minuteReview .mrChannels b {color:CanvasText}
+  #minuteReview .mrQuote button {border:1px solid ButtonText}
+  #minuteReview .mrQuote button:focus-visible {outline-color:Highlight}
 }
