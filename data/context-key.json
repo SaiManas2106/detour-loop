@@ -1,0 +1,165 @@
+{
+  "triples": {
+    "french": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "south": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "UII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "wanaka": [
+      "DII",
+      "DII",
+      "DUI",
+      "DII",
+      "UII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "red": [
+      "DDI",
+      "DII",
+      "DII",
+      "DDD",
+      "DIU",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "watch": [
+      "DII",
+      "DII",
+      "DUI",
+      "III",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "golden": [
+      "DUU",
+      "DDI",
+      "DII",
+      "DDD",
+      "DDI",
+      "DII",
+      "DII",
+      "UII",
+      "DII",
+      "DII"
+    ]
+  },
+  "indirect": {
+    "french": [
+      [
+        5,
+        1
+      ],
+      [
+        9,
+        1
+      ]
+    ],
+    "south": [],
+    "wanaka": [],
+    "red": [
+      [
+        1,
+        2
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        9,
+        1
+      ]
+    ],
+    "watch": [
+      [
+        5,
+        1
+      ]
+    ],
+    "golden": [
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        5,
+        2
+      ]
+    ]
+  },
+  "conditions": {
+    "french": [
+      2,
+      4,
+      5,
+      8
+    ],
+    "south": [
+      1,
+      6
+    ],
+    "wanaka": [
+      1,
+      2,
+      3,
+      6,
+      10
+    ],
+    "red": [
+      1,
+      4,
+      6,
+      7,
+      8,
+      9
+    ],
+    "watch": [
+      2,
+      4,
+      7,
+      8
+    ],
+    "golden": [
+      2,
+      3,
+      4,
+      6,
+      7,
+      10
+    ]
+  }
+}
