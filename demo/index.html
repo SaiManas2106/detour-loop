@@ -1027,7 +1027,7 @@ table.arrivalTable :is(th,td):last-child{text-align:right}
 }
 </style>
   
-<style>#brief {min-height:100vh;background:#f6f7f4;color:var(--ink);font-size:16px}
+<style>#brief {min-height:100vh;background:#f2f6f8;color:var(--ink);font-size:16px}
 #brief .walkWidth {max-width:1120px;width:90%;margin:auto}
 #brief .walkTop .walkWidth,#brief .walkNote {display:flex;align-items:center;justify-content:space-between;gap:14px}
 #brief .walkTop .walkWidth {min-height:74px}
@@ -1037,7 +1037,7 @@ table.arrivalTable :is(th,td):last-child{text-align:right}
 #brief #openDesk,#brief .walkLink {color:var(--blue);font-size:15px}
 #brief #openDesk span {margin-left:5px}
 #brief #walkMain {padding:0 0 24px}
-#walkRoute {display:flex;align-items:center;gap:clamp(20px,4vw,70px);border-bottom:1px solid #d5dddd;margin-bottom:clamp(26px,6vh,70px)}
+#walkRoute {display:flex;align-items:center;gap:clamp(20px,4vw,70px);border-bottom:1px solid #cfdce3;margin-bottom:clamp(26px,6vh,70px)}
 #walkRoute button {display:flex;gap:9px;align-items:center;padding:19px 0 17px;border-bottom:3px solid transparent;color:#4f626f;font-size:15px}
 #walkRoute button span {display:grid;place-items:center;width:25px;height:25px;border:1px solid #adbcc5;border-radius:50%;font:600 13px var(--mono)}
 #walkRoute button[aria-current] {color:var(--blue);border-color:currentColor}
@@ -1050,16 +1050,34 @@ table.arrivalTable :is(th,td):last-child{text-align:right}
 #brief h1:focus {outline:0}
 #brief .walkIntro {color:#364e60;font-size:clamp(17px,1.45vw,19px);line-height:1.5;margin:0}
 #brief .walkFoot {display:flex;align-items:start;gap:7px;flex-direction:column;grid-column:1;grid-row:2;align-self:start}
-#brief .walkPrimary {display:flex;align-items:center;justify-content:space-between;text-align:left;gap:28px;background:#075a9c;color:white;border-radius:9px;padding:12px 19px;font-size:16px;font-weight:650;min-height:50px}
-#brief .walkPrimary:hover {background:#064d87}
+#brief .walkPrimary {display:flex;align-items:center;justify-content:space-between;text-align:left;gap:28px;background:#0c62af;color:white;border-radius:11px;padding:12px 19px;font-size:16px;font-weight:650;min-height:50px}
+#brief .walkPrimary:hover {background:#084e8a;text-decoration:none}
 #brief .walkPrimary span {font-size:21px;line-height:1}
-#brief .walkPaper {grid-column:2;grid-row:1/3;align-self:start;border-radius:18px;border:1px solid #d3dddf;background:white;overflow:hidden;box-shadow:0 10px 24px #172b3b0a}
-#brief .walkBoard {background:#102b40;padding:21px 26px;color:#fff}
+#brief .walkPaper {grid-column:2;grid-row:1/3;align-self:start;border-radius:18px;border:1px solid #d3dddf;background:white;overflow:hidden;box-shadow:0 12px 36px #172b3b0d}
+#brief .walkBoard {background:linear-gradient(125deg,#0a2338 10%,#103650);padding:21px 26px;color:#fff}
 #brief .walkBoardTop {display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px}
 #brief .walkBoardTop strong {font-weight:690}
 #brief .walkBoardTop span {color:#c3d6e0;font-size:13px}
 #brief .walkScene {display:grid;grid-template-columns:1fr minmax(84px,1fr) 1fr;align-items:center;gap:9px;padding:23px 0 6px}
-#brief .walkLift {display:grid;justify-items:center;gap:4px}
+#brief .walkLift {display:grid;justify-items:center;gap:2px;justify-self:center;min-width:76%;border-radius:11px;padding:6px;border:1px solid #487084;background:#143b54}
+#brief .walkBody .walkPick {font-size:13px;font-weight:650;color:#466074;margin:0 0 7px}
+#brief #walkCard .walkArrow {color:#9bf0dd}
+#brief #walkCard .walkArrow span {font-weight:600}
+#brief #walkCard .walkBoardTop strong {color:#fff}
+#brief #walkCard .walkBoardTop span {color:#c1e1ec}
+#brief .walkBody .walkLink {min-height:44px}
+#brief .walkEvidenceLinks {display:flex;align-items:center;gap:0 20px;flex-wrap:wrap}
+#brief .walkEvidenceLinks .walkLink {text-align:left}
+@media(min-width:851px) and (max-height:820px) {
+  #brief #walkCard .walkScene {padding:10px 0 0}
+  #brief #walkCard .walkLift {padding:3px}
+  #brief #walkCard .walkBoard {padding-block:14px}
+  #brief #walkCard .walkBody {padding-block:13px}
+  #brief #walkCard .walkFlag {margin-top:11px}
+}
+#brief #walkRoute button:focus-visible {outline-offset:-2px}
+#brief #walkCard summary:focus-visible {outline-offset:0}
+#brief .walkBody summary:hover {text-decoration:underline;text-underline-offset:4px}
 #brief .walkLift b {color:#ffcbab;font:650 clamp(32px,3vw,40px) var(--mono);letter-spacing:-.05em}
 #brief .walkLift small {color:#ffcbab;font-size:13px;font-weight:600}
 #brief .walkUnknown b,#brief .walkUnknown small {color:#cae3ef}
@@ -1191,6 +1209,7 @@ table.arrivalTable :is(th,td):last-child{text-align:right}
   #brief .brand img {display:none}
   #brief .walkWidth {width:93%}
   #brief .walkLift b {font-size:26px}
+  #brief .walkLift {padding:5px 3px;min-width:min(100%,84px)}
   #brief .walkControls button {font-size:13px}
 }
 @media(forced-colors:active) {
@@ -1519,45 +1538,96 @@ table.arrivalTable :is(th,td):last-child{text-align:right}
 #brief #openMinute {margin:20px 0 2px}
 #brief #walkReview.mrShortcut {margin:0;display:inline-flex;align-items:center;gap:8px;font-size:15px}
 body:has(#minuteReview[open]) {overflow:hidden}
-#minuteReview {width:min(948px,94vw);max-width:100vw;padding:0;max-height:94dvh;border-radius:20px;background:#fff;overflow:hidden;font-size:16px;line-height:1.45}
-#minuteReview[open] {display:grid;grid-template-rows:auto 4px minmax(0,1fr) auto}
-#minuteReview::backdrop {background:#0b2132c7}
-#minuteReview .mrHead,#minuteReview .mrBottom {background:white;padding:10px 32px}
-#minuteReview .mrHead,#minuteReview .mrButtons {display:flex;align-items:center;justify-content:space-between;gap:18px}
-#minuteReview .mrHead strong {display:flex;align-items:center;gap:6px;letter-spacing:-.02em}
-#minuteReview .mrHead strong:before {content:"";height:12px;width:12px;border-radius:50%;background:#0873c6;margin-right:3px}
+/* The review is the entry point. Keep the underlying desk out of the reading path. */
+#minuteReview {
+  width:min(1096px,95vw);max-width:100vw;padding:0;max-height:94dvh;border:0;
+  border-radius:22px;background:#fff;overflow:hidden;font-size:16px;line-height:1.45;
+  box-shadow:0 28px 80px #17395825,0 5px 18px #1739580d,0 0 0 1px #b4c7d277;
+  --deep:#0b283e;--sea:#9bf0dd;--focus:#0c62af;--cool:#e9f1f7;
+}
+#minuteReview[open] {display:grid;grid-template-rows:auto 3px minmax(0,1fr) auto}
+#minuteReview::backdrop {
+  background-color:#eaf1f5;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 920' fill='none'%3E%3Cg stroke='%23d2e2eb' stroke-width='5'%3E%3Cpath d='M-10 268H55Q83 268 83 240V169Q83 150 98 135L190 43Q205 28 222 28H446Q460 28 474 14L505 -17M1277 950V880Q1277 855 1294 838L1392 740Q1408 724 1408 704V347'/%3E%3Cpath stroke='%23d0e5e3' d='M-10 584L71 665V795Q71 826 101 826H390L490 926M898 -12L959 49H1324Q1358 49 1358 83V290Q1358 317 1377 336L1450 409'/%3E%3C/g%3E%3Cg stroke='%23c9dce6' stroke-width='3' fill='%23f8fbfd'%3E%3Ccircle cx='83' cy='195' r='8'/%3E%3Ccircle cx='287' cy='28' r='7'/%3E%3Ccircle cx='71' cy='732' r='7'/%3E%3Ccircle cx='1408' cy='367' r='8'/%3E%3Ccircle cx='1358' cy='145' r='7'/%3E%3Ccircle cx='1356' cy='776' r='8'/%3E%3C/g%3E%3C/svg%3E");
+  background-position:center;background-size:cover;
+}
+#minuteReview .mrHead,#minuteReview .mrBottom {background:white;padding:13px 32px}
+#minuteReview .mrHead,#minuteReview .mrButtons {display:flex;align-items:center;justify-content:space-between;gap:14px}
+#minuteReview .mrHead strong {display:flex;align-items:center;gap:10px;font-size:20px;letter-spacing:-.04em;color:var(--deep)}
 #minuteProgress {color:#465f72;font-size:14px;font-weight:600}
-#minuteTrack {background:#e6eeef}
-#minuteTrack:after {content:"";display:block;width:var(--progress);height:100%;background:#088171}
+#minuteTrack {background:#e5edf1}
+#minuteTrack:after {content:"";display:block;width:var(--progress);height:100%;background:#128b7c}
+#minuteSteps {display:none}
+@media(min-width:861px){
+  #minuteReview:not([data-frame="shift"],[data-frame="split"],[data-frame="copies"]) .mrHead {display:grid;grid-template-columns:1fr auto 1fr}
+  #minuteReview:not([data-frame="shift"],[data-frame="split"],[data-frame="copies"]) #minuteSteps {display:flex;align-items:center}
+  #minuteReview:not([data-frame="shift"],[data-frame="split"],[data-frame="copies"]) #minuteProgress {
+    position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;
+  }
+  #minuteSteps button {display:flex;align-items:center;color:#5a6e7c;gap:8px;font-size:14px;font-weight:600;opacity:1}
+  #minuteSteps button+button:before {content:"";background:#d7e3e9;width:clamp(12px,2.4vw,36px);height:2px;margin:0 3px 0 11px}
+  #minuteSteps button span {display:grid;place-items:center;width:25px;height:25px;border:1px solid #c5d4dc;border-radius:50%;font:600 13px var(--mono)}
+  #minuteSteps button[aria-current] {color:var(--deep);font-weight:700}
+  #minuteSteps [aria-current] span {color:white;background:#0d628e;border-color:transparent}
+  #minuteSteps [data-complete] span {background:#deF7f0;color:#056451;border-color:transparent;font:700 15px system-ui}
+  #minuteSteps [data-complete] {color:#096656}
+  #minuteReview #minuteSteps button:disabled:hover {text-decoration:none}
+}
 #minuteReview #minuteClose,#minuteReview #minuteRestart,#minuteReview #minuteBack {display:inline-flex;align-items:center;gap:7px;justify-content:center;color:var(--blue)}
-#minuteClose span {font:normal 23px/1 system-ui}
+#minuteReview #minuteClose {justify-self:end;font-size:14px;gap:9px;color:#425b6d}
+#minuteClose span {font:normal 21px/1 system-ui}
 #minuteResponse,#minuteReview caption {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
 #minuteBody {display:grid;grid-template-columns:1fr 1.08fr;align-content:stretch;min-height:0;overflow:auto;overscroll-behavior:contain}
-#minuteBody>* {min-width:0;padding:clamp(22px,3vw,36px);overflow-wrap:anywhere}
-#minuteReview .mrLeft {background:#102b40;color:#fff}
-#minuteReview .mrTag,#minuteReview .mrRight h3,#minuteReview .mrCompare span {color:#93e5d7;font-weight:700;letter-spacing:.085em;text-transform:uppercase;font-size:12px}
+#minuteBody>* {min-width:0;padding:clamp(24px,3.35vw,46px);overflow-wrap:anywhere}
+#minuteReview .mrLeft {background:linear-gradient(125deg,#0a2338 10%,#103650);color:#fff}
+#minuteReview .mrTag,#minuteReview .mrRight h3,#minuteReview .mrCompare span {color:var(--sea);font-weight:700;letter-spacing:.09em;text-transform:uppercase;font-size:12px}
 #minuteReview .mrRight h3 {color:#0a665f;margin:0 0 12px}
-#minuteTitle {font-size:clamp(31px,3.2vw,41px);letter-spacing:-.045em;line-height:1.06;font-weight:720;margin:12px 0 16px;text-wrap:balance;color:inherit}
+#minuteReview .mrRight h4 {color:var(--deep);font-size:clamp(22px,2vw,29px);line-height:1.15;letter-spacing:-.035em;margin:0 0 10px}
+#minuteTitle {font-size:clamp(32px,3.45vw,46px);letter-spacing:-.045em;line-height:1.075;font-weight:730;margin:15px 0;text-wrap:balance;color:inherit}
 #minuteTitle:focus {outline:0}
 #minuteReview p {margin:0;color:inherit}
-#minuteReview .mrIntro {color:#e0e9f2;font-size:17px}
+#minuteReview .mrIntro {color:#e0ebf4;font-size:18px;line-height:1.5}
 #minuteReview .mrRight {background:#fff;display:flex;flex-direction:column;justify-content:center}
-#minuteReview .mrRight>p {color:#354e61}
-#minuteReview .mrRight .mrHint {font-size:14px;color:#516675;margin-top:12px}
-#minuteReview .mrDiagram {display:flex;align-items:center;justify-content:space-around;gap:14px;margin:26px 0 12px;text-align:center}
-.mrLift {display:grid;justify-items:center;gap:4px;color:#ffcbab;font-size:13px;font-weight:550}
-.mrLift b {font:700 26px/1.1 var(--mono)}
-.mrLift span {width:52px;height:54px;display:flex;gap:3px;padding:5px 5px 0;border:2px solid currentColor;border-bottom:0;border-radius:5px 5px 0 0}
-.mrLift i {background:#ffcbab;flex:1}
-.mrArrows {width:46%;max-width:152px;position:relative;font-size:13px;color:#d1e6f4}
-.mrArrows svg {display:block;width:100%}
-.mrArrows b {position:absolute;inset:0;display:grid;place-items:center}
+#minuteReview .mrRight>p {color:#385267}
+#minuteReview .mrRight .mrHint {font-size:14px;color:#526677;margin-top:12px}
+#minuteReview .mrDiagram {display:block;width:min(100%,395px);margin:26px auto 0}
+#minuteReview[data-frame="0"] #minuteTitle {font-size:clamp(38px,4vw,54px);max-width:10em;letter-spacing:-.052em}
+#minuteReview[data-frame="0"] .mrTag:before {content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#50c4ff;margin-right:10px}
+#minuteReview[data-frame="0"] summary {display:flex;justify-content:space-between;align-items:center;min-height:44px}
+#minuteReview[data-frame="0"] summary:after {content:"+";font:500 22px/1 var(--mono);color:var(--sea)}
+#minuteReview[data-frame="0"] details[open] summary:after {content:"−"}
+#minuteReview .mrChoices button:hover {text-decoration:none;border-color:#2073a0;background:#f2f8fc}
+#minuteReview .mrChoices button[aria-pressed=true]:hover {background:#ffead9;border-color:#8f3911}
+#minuteReview .mrChoices button:focus-visible {outline-color:#0179b8}
+#minuteReview .mrRight .mrVerdicts {margin-top:11px}
+#minuteReview .mrVerdicts tbody tr :is(td,th) {font-size:15px;padding:8px 4px;background:none;color:var(--deep);font-weight:550;border-bottom:1px solid #e1eaef}
+#minuteReview .mrVerdicts td span {display:inline-block;min-width:60px;border-radius:6px;padding:3px 9px;text-align:center;font-size:13px;font-weight:700}
+#minuteReview .mrPause {background:#ffebdb;color:#90370f}
+#minuteReview .mrKeep {background:#ddf6ee;color:#06614e}
+#minuteReview .mrTotals {display:grid;grid-template-columns:1fr 1.4fr;gap:18px;margin:2px 0 5px}
+#minuteReview .mrTotals div {font-size:15px;font-weight:600;color:#305069}
+#minuteReview .mrTotals div+div {border-left:1px solid #cfdee5;padding-left:22px}
+#minuteReview .mrTotals b {font-size:clamp(38px,4vw,53px);letter-spacing:-.055em;line-height:1.05;display:block;margin-bottom:4px;color:#0b344d;font-variant-numeric:tabular-nums}
+#minuteReview .mrTotals div+div b {color:#087364}
+#minuteReview .mrTimeline li {position:relative;padding-left:22px}
+#minuteReview .mrTimeline li:before {content:"";display:block;position:absolute;top:7px;left:1px;width:7px;height:7px;border-radius:50%;background:var(--sea)}
+#minuteReview .mrTimeline li:first-child:before {background:#ffbf90}
+#minuteReview .mrTimeline li:not(:last-child):after {content:"";position:absolute;top:14px;bottom:-19px;width:1px;left:4px;background:#558190}
+#minuteReview .mrButtons {min-width:0}
+#minuteReview #minuteNext {background:var(--focus);border-radius:11px;min-height:50px}
+#minuteReview #minuteNext:hover {background:#084e8a;text-decoration:none}
+#minuteReview #minuteNext:focus-visible {outline-color:#19496f}
+#minuteReview #minuteNext b {transition:transform .15s ease-out}
+@media(prefers-reduced-motion:no-preference){
+  #minuteReview #minuteNext:hover b {transform:translateX(3px)}
+  #minuteTrack:after {transition:width .2s ease-out}
+}
 #minuteReview details {border:0;border-top:1px solid #ffffff45;padding:0;margin:20px 0 0;border-radius:0;background:transparent}
 #minuteReview summary {color:#fff;font-size:14px;font-weight:600;line-height:1.4;padding:12px 0}
 #minuteReview details p {color:#d8e6f0;font-size:14px;margin:4px 0 8px}
 #minuteReview details mark {background:#ffdfb6;color:#172c41}
 #minuteReview .mrChoices {display:grid;gap:10px;margin-top:19px}
-#minuteReview .mrChoices button {display:flex;align-items:center;gap:13px;text-align:left;border:1px solid #becdd3;border-radius:10px;font-size:16px;font-weight:550;padding:15px;line-height:1.4;background:white}
+#minuteReview .mrChoices button {display:flex;align-items:center;gap:13px;text-align:left;border:1px solid #becdd3;border-radius:10px;font-size:16px;font-weight:550;padding:16px;line-height:1.4;background:white}
 #minuteReview .mrChoices button[aria-pressed=true] {border-color:#ad491e;background:#fff3e9;color:#803413}
 #minuteReview .mrChoices button span:first-child {width:23px;height:23px;border:1.5px solid #697f8e;border-radius:6px;flex-shrink:0;display:grid;place-items:center;line-height:1}
 #minuteReview .mrChoices button[aria-pressed=true] span:first-child {color:white;background:#9c4116;border-color:transparent;font-weight:700}
@@ -1565,7 +1635,7 @@ body:has(#minuteReview[open]) {overflow:hidden}
 #minuteReview .mrCompare span {font-size:11px}
 #minuteReview .mrCompare p {line-height:1.5}
 #minuteReview .mrCompare p+span {margin-top:11px;padding-top:14px;border-top:1px solid #ffffff40}
-#minuteReview .mrCompare mark {background:#ffdcb3;color:#4f2607;border-radius:3px;padding:0 2px;font-weight:650}
+#minuteReview .mrCompare mark {white-space:nowrap;background:#ffdcb3;color:#4f2607;border-radius:3px;padding:0 2px;font-weight:650}
 #minuteReview .mrDecision,#minuteReview .mrLead {padding:15px 17px;border-radius:10px;margin-top:16px;line-height:1.45}
 #minuteReview .mrDecision {color:#77380f;background:#fff2e6}
 #minuteReview[data-frame="2"] .mrDecision {color:#07574c;background:#e6f6ef}
@@ -1591,20 +1661,51 @@ body:has(#minuteReview[open]) {overflow:hidden}
 #minuteReview th,#minuteReview td {padding:10px 5px;font-weight:550;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
 #minuteReview th:first-child {text-align:left}
 #minuteReview thead th {font-size:13px;letter-spacing:0;text-transform:none;color:#516675}
-#minuteReview tbody tr:last-child :is(td,th) {color:#07574c;background:#e6f6ef;font-weight:700;border-bottom:0}
-#minuteReview .mrLinks {display:flex;flex-wrap:wrap;gap:0 16px}
+#minuteReview table:not(.mrVerdicts) tbody tr:last-child :is(td,th) {color:#07574c;background:#e6f6ef;font-weight:700;border-bottom:0}
+#minuteReview .mrLinks {display:flex;flex-wrap:wrap;gap:0 20px;margin:0 0 8px}
+#minuteReview .mrLinks a {text-underline-offset:4px;text-decoration-thickness:1px}
+#minuteReview .mrLinks a:hover {color:#093e66}
 #minuteReview .mrLinks a {display:inline-flex;align-items:center;font-size:14px;font-weight:600;min-height:44px}
-#minuteReview .mrBottom {border-top:1px solid var(--line);padding-block:15px}
-#minuteReview .mrBottom small {display:block;text-align:right;color:#536878;font-size:13px;margin-top:7px}
+#minuteReview .mrBottom {border-top:1px solid var(--line);padding-block:14px}
+@media(min-width:741px){
+  /* Keep the primary action fixed while the story advances. */
+  #minuteReview:not([data-frame="shift"],[data-frame="split"]) {height:min(746px,94dvh)}
+  #minuteReview:not([data-frame="shift"],[data-frame="split"]) .mrLeft {
+    display:flex;flex-direction:column;justify-content:center;align-items:flex-start
+  }
+  #minuteReview .mrLeft>* {max-width:100%}
+  #minuteReview .mrLeft :is(details,.mrClock,.mrGap,.mrCards) {width:100%}
+  #minuteReview .mrLeft .mrDiagram {flex-shrink:0}
+}
+@media(min-width:861px){
+  #minuteReview .mrBottom {position:relative}
+  #minuteReview .mrBottom small {position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);margin:0;white-space:nowrap}
+  #minuteReview[data-frame="0"] .mrBottom small {left:32px;transform:translateY(-50%)}
+}
+@media(min-width:741px) and (max-height:795px){
+  #minuteReview .mrHead,#minuteReview .mrBottom {padding-block:9px}
+  #minuteReview #minuteBody>* {padding-block:23px}
+  #minuteReview .mrDiagram {margin-top:16px;max-width:330px}
+  #minuteReview #minuteTitle {margin-block:10px;font-size:clamp(30px,3vw,40px)}
+  #minuteReview[data-frame="0"] #minuteTitle {font-size:clamp(32px,3.8vw,47px)}
+  #minuteReview .mrTotals {margin-block:0 4px}
+  #minuteReview .mrIntro {font-size:17px}
+  #minuteReview .mrLead {margin-top:12px;padding-block:12px}
+}
+#minuteReview .mrBottom small {display:block;text-align:right;color:#536878;font-size:13px}
 #minuteReview #minuteNext {width:auto;justify-content:center;gap:17px;margin-left:auto}
 #minuteReview #minuteNext span {font:inherit;line-height:1.3}
 #minuteReview #minuteNext b {font-size:20px;line-height:1}
 #minuteReview #minuteBack[disabled] {visibility:hidden}
 #minuteReview[data-frame="0"] #minuteBack {display:none}
+@media(min-width:741px) and (max-width:860px){
+  #minuteReview .mrBottom {padding-block:8px}
+  #minuteReview .mrBottom small {margin-top:5px}
+}
 @media(max-width:740px) {
   #minuteReview {width:100%;height:100dvh;max-height:100dvh;border-radius:0;margin:0}
   #minuteReview .mrHead,#minuteReview .mrBottom {padding:7px 18px;gap:10px}
-  #minuteReview .mrHead strong span,#minuteClose span {display:none}
+  #minuteClose span {display:none}
   #minuteReview .mrHead strong {font-size:15px}
   #minuteProgress {font-size:13px}
   #minuteBody {grid-template-columns:1fr;grid-template-rows:auto 1fr}
@@ -1613,12 +1714,30 @@ body:has(#minuteReview[open]) {overflow:hidden}
   #minuteTitle {font-size:29px;margin:6px 0 10px}
   #minuteReview .mrIntro,#minuteReview .mrRight>p {font-size:15px}
   #minuteReview .mrRight h3 {margin-bottom:7px}
-  #minuteReview .mrDiagram {margin:14px 0 7px;gap:8px}
-  #minuteReview .mrLift {gap:2px;font-size:12px}
-  #minuteReview .mrLift span {display:none}
-  #minuteReview .mrLift b {font-size:25px}
-  #minuteReview .mrArrows {max-width:107px;font-size:12px}
-  #minuteReview .mrCompare mark {white-space:nowrap}
+  #minuteReview .mrDiagram {width:min(78%,265px);margin:10px auto 0}
+  #minuteReview .mrHead strong {gap:6px}
+  #minuteReview .mrHead strong img {width:24px;height:24px}
+  #minuteReview[data-frame="0"] #minuteTitle {font-size:clamp(26px,7.5vw,36px);max-width:100%;margin-bottom:7px}
+  #minuteReview .mrRight h4 {font-size:22px;margin-bottom:6px}
+  #minuteReview .mrTotals {margin:0;gap:12px}
+  #minuteReview .mrLinks {margin:0 0 3px}
+  #minuteReview[data-frame="4"] .mrLeft {padding-block:15px 9px}
+  #minuteReview[data-frame="4"] .mrRight {padding-top:14px}
+  #minuteReview .mrMore {display:flex;flex-wrap:wrap;align-items:center;gap:0 16px}
+  #minuteReview[data-frame="4"] #mrCopies {margin-top:11px}
+  #minuteReview[data-frame="4"] #mrSplit {margin-top:0;font-size:14px}
+  #minuteReview .mrTag,#minuteReview .mrRight h3 {font-size:11px}
+  #minuteReview .mrRight .mrLead p {line-height:1.35}
+  #minuteReview .mrCompare span {font-size:10px}
+  #minuteReview .mrVerdicts {margin-top:6px}
+  #minuteReview .mrDecision p,#minuteReview .mrLead q {font-size:14px}
+  #minuteReview .mrTotals div {font-size:13px}
+  #minuteReview .mrTotals div+div {padding-left:12px}
+  #minuteReview .mrTotals b {font-size:34px}
+  #minuteReview .mrTimeline li {padding-left:16px}
+  #minuteReview .mrTimeline li:not(:last-child):after {bottom:-15px}
+  #minuteReview .mrVerdicts tbody tr :is(td,th) {font-size:14px;padding-block:5px}
+  #minuteReview .mrLead q {margin:3px 0}
   #minuteReview details {margin:10px 0 -7px}
   #minuteReview .mrChoices {gap:8px;margin-top:11px}
   #minuteReview .mrChoices button {padding:11px 12px;font-size:15px}
@@ -1642,7 +1761,11 @@ body:has(#minuteReview[open]) {overflow:hidden}
   #minuteReview .mrHead,#minuteReview .mrBottom {padding:5px 11px;gap:5px}
   #minuteBody>* {padding:15px}
   #minuteReview .mrHead strong {font-size:13px}
-  #minuteReview .mrHead strong:before {display:none}
+  #minuteReview .mrHead strong img {width:20px;height:20px}
+  #minuteReview .mrHead strong {gap:4px}
+  #minuteReview .mrVerdicts tbody tr :is(td,th) {font-size:13px}
+  #minuteReview .mrVerdicts thead th {font-size:12px}
+  #minuteReview .mrRight .mrVerdicts tr :is(td,th):last-child {padding-right:0}
   #minuteReview #minuteNext {font-size:14px;gap:6px;padding:9px 10px}
   #minuteReview #minuteBack span {display:none}
   #minuteReview .mrBottom small {font-size:11px}
@@ -1664,6 +1787,36 @@ body:has(#minuteReview[open]) {overflow:hidden}
   #minuteReview table {font-size:13px}
   #minuteReview th,#minuteReview td {padding:6px 3px}
 }
+@media(max-width:740px) and (max-height:740px){
+  #minuteReview .mrHead,#minuteReview .mrBottom {padding-block:3px}
+  #minuteReview #minuteNext {min-height:44px}
+  #minuteReview .mrBottom small {margin-block:3px}
+  #minuteReview #minuteBody>* {padding-block:12px}
+  #minuteReview .mrDiagram {width:min(70%,220px);margin-top:5px}
+  #minuteReview[data-frame="0"] #minuteTitle {font-size:25px;margin-block:4px}
+  #minuteReview .mrRight h4 {font-size:20px;margin-bottom:4px}
+  #minuteReview .mrRight h3 {margin-bottom:4px}
+  #minuteReview .mrIntro,#minuteReview .mrRight>p {font-size:14px;line-height:1.4}
+  #minuteReview details {margin-top:5px}
+  #minuteReview .mrChoices {margin-top:7px;gap:5px}
+  #minuteReview .mrChoices button {font-size:14px;padding:8px 10px;gap:10px;line-height:1.35}
+  #minuteReview .mrTimeline {gap:4px;margin:8px 0}
+  #minuteReview[data-frame="4"] #minuteTitle {font-size:23px;margin-block:5px}
+  #minuteReview[data-frame="4"] summary {display:flex;align-items:center;gap:6px;min-height:44px;padding-block:4px}
+  #minuteReview[data-frame="4"] summary:before {content:"+";font:700 19px var(--mono);color:var(--sea)}
+  #minuteReview[data-frame="4"] details[open] summary:before {content:"−"}
+  #minuteReview[data-frame="4"] details {margin-bottom:0}
+  #minuteReview[data-frame="4"] .mrTotals div {font-size:12px}
+  #minuteReview[data-frame="4"] #minuteBody .mrLeft {padding-bottom:4px}
+  #minuteReview[data-frame="4"] #mrSplit {padding-block:3px}
+  #minuteReview[data-frame="4"] .mrTotals b {font-size:30px}
+  #minuteReview[data-frame="4"] .mrTotals div+div {padding-left:9px}
+  #minuteReview[data-frame="4"] .mrRight {padding-top:8px}
+  #minuteReview .mrTimeline li,#minuteReview .mrTimeline time {font-size:13px}
+  #minuteReview .mrTimeline li:not(:last-child):after {bottom:-11px}
+  #minuteReview .mrGap {padding-top:6px;font-size:14px}
+  #minuteReview[data-frame="4"] #mrCopies {margin-top:7px}
+}
 @media(max-height:460px){
   #minuteReview {max-height:100dvh}
   #minuteReview .mrHead,#minuteReview .mrBottom {padding-block:1px}
@@ -1674,8 +1827,8 @@ body:has(#minuteReview[open]) {overflow:hidden}
   #minuteReview .mrChoices button[aria-pressed=true] {border:3px solid Highlight}
   #minuteReview .mrChoices button span:first-child {border:1px solid ButtonText}
   #minuteReview {border:2px solid CanvasText}
-  #minuteReview .mrHead strong:before,#minuteTrack:after {background:Highlight}
-  #minuteReview .mrLift i {background:CanvasText}
+  #minuteTrack:after {background:Highlight}
+  #minuteReview .mrDiagram {forced-color-adjust:none;background:#0b283e}
 }
 /* The handoff can be inspected without leaving the recorded story. */
 #minuteReview[data-frame="copies"] .mrLeft {padding-block:22px}
@@ -1904,7 +2057,8 @@ body:has(#minuteReview[open]) {overflow:hidden}
     <section id="walkDecision" hidden aria-label="Compare draft evidence"></section>
     <dialog id="minuteReview" aria-labelledby="minuteTitle" aria-describedby="minuteProgress">
       <div class="mrHead">
-        <strong>Detour Loop <span>· Maverick</span></strong>
+        <strong><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzOCAzOCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmY2ZDQzIiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+PHBhdGggZD0iTTIyIDZoLThhMTEgMTEgMCAwIDAgMCAyMmg3bS02LTYgNyA2LTcgNiIvPjxwYXRoIGQ9Ik0xNiAxMGg4YTExIDExIDAgMCAxIDAgMjJoLTFNMjMgNGwtNyA2IDcgNiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMCAwKSIvPjwvc3ZnPgo=" width="31" height="31" alt="">Detour Loop</strong>
+        <div id="minuteSteps" role="group" aria-label="One-minute review"></div>
         <span id="minuteProgress"></span>
         <button id="minuteClose" aria-label="Close one-minute review">Close <span aria-hidden="true">×</span></button>
       </div>
@@ -4889,9 +5043,9 @@ function createOutcomeGuide(study, field) {
   const details=(title,body)=>'<details><summary>'+esc(title)+'</summary>'+body+'</details>';
   const origin='https://github.com/SaiManas2106/detour-loop/blob/49792ae6e6e86afaf41ef3746a50963166af613e/docs/';
   const buttons=[
-    ['impact',draft.methods.all.lines+' → '+draft.methods.revised.lines+' lines','First review · 5 drafts'],
+    ['impact',draft.methods.all.lines+' → '+draft.methods.revised.lines+' lines','First review · 5 fictional drafts'],
     ['languages',Object.keys(field.languages).length+' languages',field.rows.length+' passages tested'],
-    ['performance',Math.round(full/cached)+'× faster','Archive replay · engine time']
+    ['performance',Math.round(full/cached)+'× faster','Cached vs full run · engine time']
   ];
   metrics.innerHTML=buttons.map(([key,title,desc])=>
     '<button data-outcome="'+key+'" aria-controls="walkOutcomes"><span>'+esc(title)+'</span>'+
@@ -5780,22 +5934,30 @@ function createMinuteReview(recording, audit, timing, fragment){
   const source=lift=>conflict.notices.find(n=>n.lift===lift);
   const links=uniqueEdges(conflict.links.filter(e=>e.use==='exit'));
   const fmt=n=>n.toLocaleString('en-US');
-  const chapters=['Your draft','The evidence','The deadline','The handoff'];
-  const actions=['Compare with Detour Loop','Mark reviewed at 05:05','Advance one second','See the 10:15 update','Explore the demo'];
-  const headings=['Which lines would you pause?','Lift 966 serves that entrance.','Does the review still count?',
-    'Both estimates just expired.','Check the shuttle before rewriting.'];
+  const chapters=['Draft','Evidence','Deadline','Impact'];
+  const actions=['Compare with Detour Loop','Mark reviewed at 05:05','Advance one second','See the 10:15 update','Explore all cases'];
+  const headings=['Two outages. One loop.','Lewis Courtyard leads to lift 966.','One second to go.',
+    'Time to check again.','A three-hour head start.'];
   let frame=0, selected=new Set();
   function marked(s,word){
     const i=s.indexOf(word);
     return i<0?esc(s):esc(s.slice(0,i))+'<mark>'+esc(word)+'</mark>'+esc(s.slice(i+word.length));
   }
-  function lift(id){
-    return '<div class="mrLift"><span aria-hidden="true"><i></i><i></i></span><b>'+id+'</b>Outage</div>';
-  }
   function diagram(){
-    return '<div class="mrDiagram" role="img" aria-label="The outage at lift 965 directs passengers to 966. The outage at 966 directs them back to 965.">'+
-      lift('965')+'<div class="mrArrows" aria-hidden="true"><svg viewBox="0 0 124 64" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">'+
-      '<path d="M4 13H119L109 4M119 13L109 22M120 51H5L15 60M5 51L15 42"/></svg><b>Use instead</b></div>'+lift('966')+'</div>';
+    const car=(x,id)=>'<g transform="translate('+x+' 28)">'+
+      '<rect x="-45" y="-19" width="90" height="96" rx="14" fill="#133b55" stroke="#477188"/>'+
+      '<g fill="none" stroke="#a3c6d9" stroke-width="2.2" stroke-linejoin="round"><path d="M-23 45V3H23V45 M0 3V45 M-29 45H29"/>'+
+      '<path d="M-11 -5L-7 -10L-3 -5M3 -10L7 -5L11 -10" stroke-linecap="round"/></g>'+
+      '<rect x="-29" y="12" width="58" height="25" rx="4" fill="#ffbf90"/>'+
+      '<text y="31" font-size="18" font-weight="800" fill="#45210c">'+id+'</text>'+
+      '<text y="66" font-size="13" font-weight="650" fill="#ffe1c9">Outage</text></g>';
+    return '<svg class="mrDiagram" viewBox="0 0 360 114" role="img" aria-label="The outage at lift 965 directs passengers to 966. The outage at 966 directs them back to 965." text-anchor="middle">'+
+      '<g stroke="#82e6d3" stroke-width="3" stroke-linecap="round" fill="none" stroke-linejoin="round">'+
+      '<path d="M100 48Q114 48 125 35T150 22H249 M241 14L249 22L241 30"/>'+
+      '<path d="M260 66Q246 66 235 79T210 92H111 M119 84L111 92L119 100"/>'+
+      '<circle cx="100" cy="48" r="4" fill="#102b40"/><circle cx="260" cy="66" r="4" fill="#102b40"/></g>'+
+      '<text x="180" y="62" fill="#e1fff9" font-size="14" font-weight="650">Use instead</text>'+
+      car(54,'965')+car(306,'966')+'</svg>';
   }
   function intro(tag,description,content){
     return '<div class="mrLeft"><div class="mrTag">'+tag+'</div><h2 tabindex="-1" id="minuteTitle">'+headings[frame]+
@@ -5811,9 +5973,10 @@ function createMinuteReview(recording, audit, timing, fragment){
     }).join('')+'</details>';
   }
   function choices(){
-    return intro('Boston · Maverick station · 05:05','A rider needs a step-free exit. Each notice sends them to the other broken lift. You edit the next station bulletin.',
+    return intro('Boston · Maverick station · 05:05','A rider needs a step-free exit. Each outage notice sends them to the other broken lift.',
       diagram()+originals())+
-      panel('Example draft · 3 lines','<p>A number search flagged one line. Select any others you’d pause.</p>'+
+      panel('Your role · Transit editor','<h4>Which lines would you pause?</h4>'+
+      '<p>Searching by lift number caught one line. Select any others you’d hold before publishing.</p>'+
       '<div class="mrChoices" role="group" aria-label="Choose lines to pause">'+audit.excerpt.map(id=>{
         const chosen=selected.has(id);
         return '<button data-minute-line="'+id+'" aria-pressed="'+chosen+'"><span aria-hidden="true">'+
@@ -5826,30 +5989,37 @@ function createMinuteReview(recording, audit, timing, fragment){
   function evidence(){
     const n=source('966'), lead=drafts[audit.lead];
     const missed=audit.holds.filter(id=>!selected.has(id)), other=[...selected].filter(id=>!audit.holds.includes(id));
-    const reply=missed.length===2?'Both directions still need a hold.':missed.length?
-      (missed[0]==='m01'?'One more line needs a hold.':'The busway direction also needs a hold.'):
+    const reply=missed.length===2?'Both directions need a pause.':missed.length?
+      (missed[0]==='m01'?'One more line needs a pause.':'The busway direction also needs a pause.'):
       'You caught both directions.';
-    return intro('Boston · 05:05','A number search misses this line. The alert heading connects the entrance to the lift.',
-      '<div class="mrCompare"><span>Draft</span><p>'+marked(drafts.m01.text,'Lewis Courtyard')+'</p>'+
+    const responses=audit.excerpt.map(id=>{
+      const hold=audit.holds.includes(id), destination={m03:'Busway · 965',m01:'Lewis Courtyard',m02:'Blue Line'}[id];
+      return '<tr data-answer="'+id+'"><th scope="row">'+destination+'</th><td>'+(selected.has(id)?'Pause':'Keep')+
+        '</td><td><span class="'+(hold?'mrPause':'mrKeep')+'">'+(hold?'Pause':'Keep')+'</span></td></tr>';
+    }).join('');
+    return intro('Boston · 05:05 · Alert evidence','A number search misses the entrance. The alert heading links it to the lift.',
+      '<div class="mrCompare"><span>Draft line</span><p>'+marked(drafts.m01.text,'Lewis Courtyard')+'</p>'+
       '<span>Alert '+esc(n.id)+' · Original heading</span><p>'+marked(n.header,'Lewis Courtyard')+'</p></div>'+trace)+
-      panel('Editor’s review','<p id="minuteChoiceSummary">'+reply+(other.length?' The Blue Line sentence can stay.':'')+'</p>'+
-      '<div class="mrDecision"><b>Hold both directions</b><p>Lift 965 is named directly. The Lewis Courtyard entrance points to 966.</p></div>'+
-      '<div class="mrLead"><b>Elsewhere in the draft, which lift is this?</b><q>'+esc(lead.text)+'</q>'+
-      '<p>The Sprite searched via Pinecone. A local rule flags result '+lead.retrieval.position+' for a human check. Both holds remain.</p></div>');
+      panel('Editor review · 3 lines','<h4>Hold both directions.</h4><p id="minuteChoiceSummary">'+reply+
+      (other.length?' The Blue Line sentence can stay.':'')+'</p>'+
+      '<table class="mrVerdicts"><caption>Compare the three draft sentences</caption><thead><tr><th scope="col">Draft line</th>'+
+      '<th scope="col">You</th><th scope="col">Detour Loop</th></tr></thead><tbody>'+responses+'</tbody></table>'+
+      '<div class="mrLead"><b>One more clue for the editor</b><q>'+esc(lead.text)+'</q>'+
+      '<p>The Fly Sprite searched via Pinecone. A local rule flags result '+lead.retrieval.position+'. A person must confirm the lift.</p></div>');
   }
   function deadline(){
     const row=audit.boundary[frame-2], before=row.checked;
-    const desc=before?'You marked the draft reviewed at 05:05. Both holds remain. Neither alert has changed.':
-      'Neither notice has changed. Ask the operator for confirmation before reusing either direction.';
+    const desc=before?'You reviewed the flagged lines at 05:05. Both are still on hold. What should happen when the estimates expire?':
+      'Neither notice changed. The estimated end time passed, so the agent reopened both lines for review.';
     const current=before?'Reviewed at 05:05':'Fresh review needed';
-    return intro('Boston · Local watch',desc,
+    return intro('Maverick station · Local replay',desc,
       '<div class="mrClock"><small>Boston time · 6 February 2026</small><time>'+time(row.at)+'</time>'+
       '<b>'+current+'</b></div>')+
       panel('The same two notices',conflict.notices.map(n=>
         '<div class="mrExpiry"><b>Lift '+esc(n.lift)+'</b><span>Estimated end '+time(n.end)+'</span><strong>'+
         (before?'1 second left':'Estimate expired')+'</strong></div>').join('')+
         '<div class="mrDecision"><b>'+(before?'Keep the existing review':'Recheck both lines')+'</b><p>'+
-        (before?'A quiet check shouldn’t interrupt the editor.':'An expired estimate cannot tell us whether either lift works.')+'</p></div>'+
+        (before?'The agent stays quiet while the review still applies.':'An estimate can expire while a lift is still out. Ask the operator before reusing either direction.')+'</p></div>'+
         '<p class="mrHint">Recorded local check · No new search</p>');
   }
   let activeLine='m01';
@@ -5858,10 +6028,10 @@ function createMinuteReview(recording, audit, timing, fragment){
     const trial=trials[activeLine], changed=copyState===1, restored=copyState===2;
     const entrance=activeLine==='m01';
     const reopened=changed?trial.reopened:restored?trial.after_restore:[];
-    const title=!copyState?'One rider, two questions.':!entrance?'No copies reopen.':
+    const title=!copyState?'Who copied the line?':!entrance?'No copies reopen.':
       changed?'Two copies need review.':'The hold stays in place.';
-    const why=!copyState?'Pinecone found the entrance and the fare desk. Withdraw either line to see which drafts depend on it.':
-      entrance?(changed?'The Sprite blocked two outdated saves. The fare desk line is unchanged.':
+    const why=!copyState?'Pinecone found two lines about entry and fares. Withdraw one to see who needs to check again.':
+      entrance?(changed?'The poster and helpline cited this line. The Sprite blocked both outdated saves.':
         'Restoring the text doesn’t renew either review. The editor must check both copies again.'):
         (changed?'None of these four copies cited the fare desk. The entrance is still on hold.':
           'The fare desk line is back. All four copies kept their review state.');
@@ -5904,7 +6074,8 @@ function createMinuteReview(recording, audit, timing, fragment){
     dialog.dataset.frame='copies';
     dialog.querySelector('.mrHead strong').hidden=false;
     dialog.querySelector('.mrBottom small').textContent='Recorded search · Fictional draft · Practice only';
-    label.textContent='After the handoff';
+    label.textContent='Trace copies';
+    bar.style.setProperty('--progress','100%');
     body.innerHTML=copies();
     if(!focusAction)body.scrollTop=0;
     next.querySelector('span').textContent='Compare searches';
@@ -5942,26 +6113,42 @@ function createMinuteReview(recording, audit, timing, fragment){
     const edits=audit.edits.map(([at,id])=>'<li><time>'+time(at)+'</time><span>Alert '+esc(id)+' revised</span></li>').join('');
     const row=(name,kept,extra)=>'<tr><th scope="row">'+name+'</th><td>'+fmt(kept)+'</td><td>'+fmt(extra)+'</td></tr>';
     const link=(hash,title)=>'<a target="_blank" rel="noopener noreferrer" href="https://saimanas2106.github.io/detour-loop/verify/#'+hash+'">'+title+' ↗</a>';
-    return intro('Boston · '+time(update.at).slice(0,5),'Both notices now mention Wood Island. Keep the two lines paused until operations confirms the alternative.',
-      '<ol class="mrTimeline"><li><time>'+time(timing.incident.due)+'</time><span>Estimates expired</span></li>'+edits+'</ol>'+
+    const times='<ol class="mrTimeline"><li><time>'+time(timing.incident.due)+'</time><span>Estimates expired</span></li>'+edits+'</ol>';
+    const compact=matchMedia('(max-width:740px) and (max-height:740px)').matches;
+    return intro('Boston · '+time(update.at).slice(0,5)+' · Revised notices','Both alerts now name a Wood Island shuttle. Verify it before editing.',
+      (compact?'<details><summary>See the alert timeline</summary>'+times+'</details>':times)+
       '<div class="mrGap"><b>'+gap+'</b> until the first edit</div>'+
-      '<button class="bsTrace" id="mrCopies">Pinecone + Sprite · Trace copies <span aria-hidden="true">→</span></button>'+
-      '<button id="mrSplit">Try two searches on one question <span aria-hidden="true">→</span></button>')+
-      panel('Across '+fmt(all.ids)+' Boston alerts','<p>Detour Loop kept <b>'+fmt(all.clock)+' deadline checks</b> and avoided <b>'+fmt(all.stale)+' obsolete reminders</b>.</p>'+
+      '<div class="mrMore"><button class="bsTrace" id="mrCopies">Pinecone + Sprite · Trace copies <span aria-hidden="true">→</span></button>'+
+      '<button id="mrSplit">Try two searches on one question <span aria-hidden="true">→</span></button></div>')+
+      panel('Replay · '+fmt(all.ids)+' Boston alerts','<div class="mrTotals">'+
+        '<div><b>'+fmt(all.clock)+'</b>due checks kept</div><div><b>'+fmt(all.stale)+'</b>obsolete reminders avoided</div></div>'+
+        '<div class="mrLinks">'+link('reminders','Verify counts')+link('search','Compare search')+'</div>'+
+        '<p>Replacing outdated timers avoids repeat work. A calendar with the same rule could match it.</p>'+
         '<table><caption>Additional checks beyond source updates</caption><thead><tr><th scope="col">Method</th><th scope="col">Due checks</th><th scope="col">Obsolete</th></tr></thead><tbody>'+
         row('Updates only',0,0)+row('Every deadline',all.clock,all.stale)+row('Detour Loop',all.clock,0)+'</tbody></table>'+
-        '<p class="mrHint">Historical replay. A calendar that cancels superseded reminders can match this. Staff time saved is unmeasured.</p>'+
-        '<div class="mrLinks">'+link('reminders','Verify counts')+link('search','Compare search')+'</div>');
+        '<p class="mrHint">Historical replay. Staff time saved is unmeasured.</p>');
   }
+  function showSteps(chapter){
+    label.textContent=(chapter+1)+' / 4 · '+chapters[chapter];
+    $('#minuteSteps').innerHTML=chapters.map((name,i)=>{
+      const state=i<chapter?'data-complete':i===chapter?'aria-current="step" disabled':'disabled';
+      return '<button data-chapter="'+i+'" '+state+'><span aria-hidden="true">'+(i<chapter?'✓':i+1)+'</span>'+name+'</button>';
+    }).join('');
+    bar.style.setProperty('--progress',[25,50,62.5,75,100][frame]+'%');
+  }
+  $('#minuteSteps').onclick=e=>{
+    const button=e.target.closest('button[data-complete]');
+    if(!button)return;
+    frame=[0,1,2][Number(button.dataset.chapter)];
+    render();
+  };
   function render(){
     splitStep=-1;
     copyState=-1;
     if(shift.active)return shift.render();
     dialog.querySelector('.mrHead strong').hidden=false;
-    dialog.querySelector('.mrBottom small').textContent='Historical notices · Fictional draft · Practice only';
-    const chapter=[0,1,2,2,3][frame];
-    label.textContent=(chapter+1)+' / 4 · '+chapters[chapter];
-    bar.style.setProperty('--progress',((chapter+1)*25)+'%');
+    dialog.querySelector('.mrBottom small').textContent='Historical notices · Fictional draft · 1 min replay';
+    showSteps([0,1,2,2,3][frame]);
     body.innerHTML=[choices,evidence,deadline,deadline,handoff][frame]();
     if(frame===0)count();
     announce.textContent='';
@@ -6066,7 +6253,7 @@ function createMinuteReview(recording, audit, timing, fragment){
   const scenarios=[
     ['Boston · 6 February 2026','Would you publish this detour?',
       'You edit the passenger bulletin at Maverick. Detour Loop checks elevator alerts against your draft and flags the directions to revisit when the evidence changes.',
-      'Test the Busan plans','Inspect the Boston timeline','reviewTab'],
+      'Test the Busan plans','Open the Boston timeline','reviewTab'],
     ['Busan · Maintenance planning','Can you catch the loop before a closure?',
       'Try closing both lifts in a real maintenance plan. The failures are simulated. Which instructions would you hold?',
       'Change a sentence','Explore all '+study.pairs.length+' pairs','tryBusan'],
@@ -6102,7 +6289,7 @@ function createMinuteReview(recording, audit, timing, fragment){
     title.textContent=edited?'What if we’d waited?':elapsed?'Why check again?':scenarios[0][1];
     intro.textContent=edited?'The first edit came '+interval(update-due)+' after both estimates expired. Waiting for new wording would have missed the 08:00 check.':
       elapsed?'Both estimates expired '+interval(snap.at-due)+' ago. A quiet feed doesn’t tell you whether either elevator is working.':
-      snap.status==='loop'?'A rider needs a step-free exit. Two outage notices send them in a circle. See which lines Detour Loop asks the editor to pause and when to check again.':scenarios[0][2];
+      snap.status==='loop'?'Two notices send riders in a circle. Detour Loop helps transit editors catch the affected directions and check them again when the evidence expires.':scenarios[0][2];
     track.hidden=!(elapsed||edited);
     track.replaceChildren();
     if(track.hidden)return;
@@ -6214,12 +6401,12 @@ function createMinuteReview(recording, audit, timing, fragment){
     const a=snap.notices[0].lift,b=later?snap.notices[1].lift:snap.links.find(r=>r.from===a).to;
     const held=affectedLines(snap);
     const searchStep={connected:'Searched Pinecone',idle:'Skipped search',cached:'Reused ranking'}[snap.connector];
-    const bar=board('Maverick  /  Blue Line','Fly Sprite replay · '+searchStep,
+    const bar=board('Maverick · Blue Line','Fly Sprite replay · '+searchStep,
       later?'<div class="walkScene" role="img" aria-label="'+
         (revised?'Both alerts now mention a shuttle. Verify the change.':'Neither lift has a confirmed status at this time.')+
         '">'+lift(a,revised)+'<div class="walkArrow"><b>'+(revised?'Shuttle listed':'Estimates expired')+
         '</b></div>'+lift(b,revised)+'</div>':diagram(a,b,both));
-    const clocks=controls('Boston time',snapshots.slice(0,4).map(s=>time(s.at).slice(0,5)));
+    const clocks='<p class="walkPick">Choose a checkpoint · Boston time</p>'+controls('Boston time',snapshots.slice(0,4).map(s=>time(s.at).slice(0,5)));
     const lines='<details id="practiceLines"><summary>'+(later?'Which lines still need review?':'Which draft lines are on hold?')+
       '</summary>'+held.map(d=>{
         const n=snap.notices.find(item=>d.matched.includes(item.lift));
@@ -6244,10 +6431,10 @@ function createMinuteReview(recording, audit, timing, fragment){
     }).join('');
     return start+
       result('Boston time · '+time(snap.at),snap.title,both?
-        'Hold '+held.length+' lines, including the entrance named only by place. Ask for a separate accessible route.':
+        'Pause '+held.length+' lines. One names a lift, the other only an entrance. Ask the operator for a step-free route.':
         'Lift '+a+' points to '+b+'. There is no second alert yet. Verify the alternative before relying on it.')+
-      (both?'<button id="openShortlist" class="walkLink" aria-haspopup="dialog">What would a number search miss? <span aria-hidden="true">→</span></button>'+
-        '<button id="openShift" class="walkLink" aria-haspopup="dialog">Trace a line through Pinecone and the Sprite <span aria-hidden="true">→</span></button>':'')+
+      (both?'<div class="walkEvidenceLinks"><button id="openShortlist" class="walkLink" aria-haspopup="dialog">Find missed lines <span aria-hidden="true">→</span></button>'+
+        '<button id="openShift" class="walkLink" aria-haspopup="dialog">Trace a Pinecone result <span aria-hidden="true">→</span></button></div>':'')+
       note+details('Read the original exit directions',quotes)+lines+'</div>';
   }
   function busan(){
