@@ -22,7 +22,9 @@ For a second case, [find the last boat, then withdraw its departure time](https:
 
 **What if only half the answer survives?** [Try a two-part request](docs/chain-review.md). In 22 constructed exercises using real FAQ questions, the experimental reader recovered 29 of 41 answerable parts after a withdrawal. The previous interface showed 23 useful references including its history. Two of the new reader’s 31 suggestions lacked clear support. The separate test on 70 new questions kept the default editor unchanged. [See the earlier comparison](docs/coverage-review.md).
 
-**Can an indirect answer survive a stricter check?** On [73 new passenger questions from eight websites](docs/complete-review.md), the optional reader recovered four valid suggestions and identified six more gaps across paired tests. It kept the nine earlier indirect successes out of 27 opportunities. It still suggested a line on 13 of 61 clear gaps, so an editor checks the evidence.
+**Can an indirect answer survive a stricter check?** [Compare independent passage scores on 53 questions from six new websites](docs/alignment-review.md). Both readers made 42 correct suggestions out of 52 and found 42 of 61 answerable cases. The new verifier remains experimental.
+
+**How did the earlier reader perform?** On [73 new passenger questions from eight websites](docs/complete-review.md), the optional reader recovered four valid suggestions and identified six more gaps across paired tests. It kept the nine earlier indirect successes out of 27 opportunities. It still suggested a line on 13 of 61 clear gaps, so an editor checks the evidence.
 
 <details>
 <summary>Explore earlier experiments on wording, fares, timing and missing answers</summary>
