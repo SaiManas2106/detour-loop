@@ -1,0 +1,307 @@
+{
+ "triples": {
+  "roar": [
+   "III",
+   "DII",
+   "UII",
+   "DII",
+   "UII",
+   "DII",
+   "UII",
+   "DII",
+   "DIU",
+   "DII"
+  ],
+  "ryde": [
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "III",
+   "DII"
+  ],
+  "gulf": [
+   "DID",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII"
+  ],
+  "conx": [
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DDI",
+   "DII",
+   "DII",
+   "DII"
+  ],
+  "marine": [
+   "DII",
+   "DDI",
+   "DII",
+   "DII",
+   "DII",
+   "DDI",
+   "DII",
+   "DII",
+   "DII",
+   "DII"
+  ],
+  "redy": [
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "III",
+   "DII",
+   "DII",
+   "DII"
+  ],
+  "lake": [
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII"
+  ],
+  "mn": [
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII"
+  ],
+  "granite": [
+   "DII",
+   "DUI",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII"
+  ],
+  "arnold": [
+   "DII",
+   "DIU",
+   "DII",
+   "DII",
+   "DII",
+   "DID",
+   "DII",
+   "DII"
+  ]
+ },
+ "indirect": {
+  "roar": [
+   [9, 1]
+  ],
+  "ryde": [
+   [6, 1]
+  ],
+  "gulf": [],
+  "conx": [],
+  "marine": [
+   [6, 2],
+   [9, 1]
+  ],
+  "redy": [
+   [5, 1]
+  ],
+  "lake": [
+   [4, 1],
+   [5, 1]
+  ],
+  "mn": [
+   [1, 1],
+   [5, 1]
+  ],
+  "granite": [
+   [7, 1]
+  ],
+  "arnold": [
+   [6, 3]
+  ]
+ },
+ "conditions": {
+  "roar": [
+   3,
+   4,
+   5,
+   8,
+   9,
+   10
+  ],
+  "ryde": [
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "gulf": [
+   2,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "conx": [
+   1,
+   2,
+   4,
+   5,
+   7,
+   8,
+   9
+  ],
+  "marine": [
+   1,
+   2,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "redy": [
+   1,
+   2,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "lake": [
+   1,
+   2,
+   3,
+   5,
+   6,
+   7,
+   9,
+   10
+  ],
+  "mn": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   7,
+   8
+  ],
+  "granite": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "arnold": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ]
+ },
+ "cross": {
+  "roar": [
+   "II",
+   "II",
+   "II"
+  ],
+  "ryde": [
+   "II",
+   "II",
+   "II"
+  ],
+  "gulf": [
+   "DI",
+   "II",
+   "II"
+  ],
+  "conx": [
+   "II",
+   "II",
+   "II"
+  ],
+  "marine": [
+   "II",
+   "II",
+   "II"
+  ],
+  "redy": [
+   "II",
+   "II",
+   "II"
+  ],
+  "lake": [
+   "II",
+   "II",
+   "II"
+  ],
+  "mn": [
+   "II",
+   "II",
+   "II"
+  ],
+  "granite": [
+   "II",
+   "II",
+   "II"
+  ],
+  "arnold": [
+   "II",
+   "II",
+   "II"
+  ]
+ },
+ "notes": {
+  "order": "One-based selected question and passage IDs. Published answer, nearest other, next other. D sufficient, I insufficient, U uncertain. Indirect IDs refer to D judgments. Cross strings give the two off-diagonal judgments per adjacent pair in question order. Project labels before inference.",
+  "roar": "1 gives no price. 3 distinguishes grounds from park ambiguously. 5 does not address both mobility devices. A bare affirmative with no subject in 7 and generic park assistance in 9 are uncertain. A nearby bus stop supports an indirect answer.",
+  "ryde": "5 gives a confirmation stage but no pickup time. 6 describes private use and who may ride.",
+  "gulf": "1 group rates and the published fare in the paired test also state the coupon policy. 8 and 9 ordinary smoking and vapor restrictions are distinct.",
+  "conx": "3 payment methods do not identify card networks. 5 the hoist requires a specific reserved bus. 6 allocating a service is a reason for requiring flight time.",
+  "marine": "2 early booking advice explicitly covers cabins. 6 the EV answer covers the loading sequence for all vehicles. 9 the load plan governs order irrespective of fuel. 10 measuring attachments alone gives no classification.",
+  "redy": "4 mandatory prebooking alone does not explain the service. 5 a rebooking instruction resolves the change. 7 the price is elsewhere. 9 fleet capacity alone lacks selection guidance.",
+  "lake": "4 redemption and purchase establish availability. 5 the accompaniment rule implies the restriction. 7 the same reply must cover trailers. 10 the reverse shore is insufficient.",
+  "mn": "1 collection on arrival explains delivery, but the museum is a different service. 2 number of facilities alone does not establish access. 5 shop inventory implies a sale.",
+  "granite": "1 both places and hours must be covered. 2 the alternative gives a time for just one location. 7 lifts, location limits and size limits describe access.",
+  "arnold": "2 accessible spaces alone do not clarify parking during an island stay. 5 ordinary bikes do not decide e-bike access. 6 a list of parking options includes overnight stays."
+ }
+}
