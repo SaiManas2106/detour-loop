@@ -39,7 +39,29 @@ aside p,li{font-size:15px}
 .practice :focus-visible{outline-color:#ffc777}
 #clock{float:right;font-variant-numeric:tabular-nums;font-weight:650}
 #cue{margin-bottom:14px}
-#cue b{display:block;margin-bottom:5px}
+#cue b{display:block;margin-bottom:7px;color:#98e6d8;font-size:14px}
+#cue span{display:block;margin-top:12px;padding-top:10px;border-top:1px solid #547083;font-size:15px;color:#ffdd9c}
+.practice a{display:block;width:fit-content}
+.practice .controls{display:flex;flex-wrap:wrap;gap:8px}
+.practice button:disabled{opacity:.55;cursor:default}
+#followUp{border-top:1px solid #547083;margin-top:14px;padding-top:6px}
+#followUp p+p{margin-top:10px}
+#followUp b{color:#98e6d8}
+#rehearse{background:#a0f1df;color:#0c3544;border-color:#a0f1df}
+#speaker{display:inline-block;margin:12px 0}
+#practice:target{position:fixed;inset:0;z-index:2;overflow:auto;background:#102b40;padding:clamp(12px,4vw,48px);color:white}
+#practice:target h2,#practice:target>p{max-width:680px;margin:6px auto;color:#dcedf3}
+#practice:target a{color:#98e6d8}
+#practice:target .practice{max-width:680px;margin:0 auto 15px;padding:15px 0}
+#practice:target #cue{font-size:clamp(20px,4vw,32px);line-height:1.35}
+#practice:target #cue span{font-size:20px}
+#practice:target #clock{font-size:26px}
+#practice:target #speaker{display:none}
+#practice:not(:target) #exitPractice{display:none}
+body:has(#practice:target){overflow:hidden}
+body:has(#practice:target) :is(header,article,aside>*:not(#practice),#status){display:none}
+#exitPractice{display:block;max-width:680px;margin:auto}
+#exitPractice:focus-visible{outline-color:#ffc777}
 details{margin-top:14px;border:1px solid #ccdfe0;background:#f5fbfb;border-radius:10px;padding:0 12px 3px}
 details[open]{padding-bottom:14px}
 summary{padding:12px 0;color:#125f5c;font-weight:650;cursor:pointer}
@@ -72,7 +94,10 @@ hr{border:none;border-top:1px solid #dae2e4;margin:20px 0}
 </ol>
 <p><b>Deadline</b> · January 1 at 11:59 pm Pacific, January 2 at 08:59 in Sweden. <a href="@RULES@">Fly rules</a></p>
 <hr>
+<div id="practice" tabindex="-1">
+<a id="exitPractice" href="#speaker">← Back to submission sheet</a>
 <h2>One-minute rehearsal</h2>
+<a id="speaker" href="#practice">Open speaker view</a>
 <p><b>The editor’s question</b> · Which lines should I pause, and when do I need to check again?</p>
 <div class="practice">
 <span id="clock" role="timer" aria-label="Time remaining">1:00</span>
@@ -80,11 +105,20 @@ hr{border:none;border-top:1px solid #dae2e4;margin:20px 0}
 <a href="Detour-Loop-showcase.html#minute" target="_blank" rel="noopener">Practice offline</a>
 <progress max="60" value="0" aria-label="Rehearsal seconds elapsed"></progress>
 <div id="cue" aria-live="polite" aria-atomic="true"></div>
+<div class="controls">
 <button type="button" id="rehearse">Start</button>
 <button type="button" id="reset">Reset</button>
-<p>Share just the demo tab. Leave the first line selected and start the timer. Nothing is recorded.</p>
+<button type="button" id="previous">Previous cue</button>
+<button type="button" id="next">Next cue</button>
+</div>
+<div id="followUp" hidden>
+<p><b>What did the Sprite remember?</b> Return to 10:15. Choose <b>Pinecone + Sprite · Trace copies</b>. Pinecone found both lines. After a program restart the Sprite still knew which copies cited the entrance. Withdraw that line to reopen the poster and helpline. Choose <b>Restore the wording</b>. Both still need a check. Choose <b>Reset both lines</b>, then <b>Withdraw fare line</b>. No copies reopen.</p>
+<p><b>Why two scores?</b> In the first two results, Pinecone covered 38 of 40 answerable questions in Trace copies. Word search covered 23. Compare search uses a different set, with 47 of 52 versus 43. Both tests used fictional drafts. Retrieval alone cannot establish that an answer is safe.</p>
+</div>
+<p id="directions">Share only the demo tab. Leave the first line selected. Speak each cue, then select the named action in the demo. Stepping between cues pauses the timer. Nothing is recorded.</p>
 </div>
 <p>The one-second change comes from the local watch. The Sprite checked at 05:05 and 08:00. The reminder comparison uses every deadline as the baseline. Staff time saved is unmeasured.</p>
+</div>
 <h2>After the minute</h2>
 <p><a href="Judge-rehearsal.html" target="_blank" rel="noopener">Practice 14 judge questions</a> · Try the follow-up before you open the evidence. Keep this submission sheet off screen.</p>
 <p><b>If they ask why a rule won’t do</b> · It sometimes will. The Boston reader leads by three revisions, but the equipment-word rule gets one more complete alert history right. <a href="https://github.com/SaiManas2106/detour-loop/blob/main/docs/number-search.md">Open the paired results</a>.</p>
@@ -165,16 +199,10 @@ for(const button of document.querySelectorAll('button[data-id]')){
     timer=setTimeout(()=>{statusLine.textContent=''},4000);
   });
 }
-const cues=[
-  [0,'Keep the number search selection · Compare','A rider needs a step-free exit. One notice sends them from lift 965 to 966. The other sends them straight back.'],
-  [12,'Lewis Courtyard · Mark reviewed at 05:05','Number search misses Lewis Courtyard. The alert connects that entrance to 966. Our Fly Sprite used Pinecone to surface another possible reference. Two holds, one question.'],
-  [26,'Watch the clock · Advance one second','I’ve reviewed the draft. With one second left on both estimates, that decision still stands.'],
-  [35,'Fresh review needed · See the 10:15 update','Now both estimates expire. Neither lift is confirmed working. Detour Loop asks me to check again before I publish.'],
-  [45,'Shuttle update · Compare reminder policies','The first edit came over three hours later. Across 12,348 historical alerts, Detour Loop kept 885 deadline checks and avoided 358 obsolete reminders. The editor decides what goes out.'],
-  [60,'Minute complete','Let the judge try another selection. Offer to verify the counts or compare search methods.']
-];
+const cues=@CUES@;
 const start=document.getElementById('rehearse'),clock=document.getElementById('clock');
 const cue=document.getElementById('cue'),bar=document.querySelector('progress');
+const previous=document.getElementById('previous'),next=document.getElementById('next');
 let elapsed=0,origin=0,interval=null,current=-1;
 function stopPractice(){
   clearInterval(interval);
@@ -189,8 +217,19 @@ function displayCue(){
   if(index!==current){
     current=index;
     const heading=document.createElement('b');
-    heading.textContent=cues[index][1];
-    cue.replaceChildren(heading,cues[index][2]);
+    const [from,action,line]=cues[index];
+    const complete=index===cues.length-1;
+    heading.textContent=complete?action:'Cue '+(index+1)+' of '+(cues.length-1)+' · '+from+'–'+cues[index+1][0]+' s';
+    cue.replaceChildren(heading,line);
+    if(!complete){
+      const instruction=document.createElement('span');
+      instruction.textContent='Then select “'+action+'”';
+      cue.append(instruction);
+    }
+    document.getElementById('followUp').hidden=!complete;
+    document.getElementById('directions').hidden=complete;
+    previous.disabled=index===0;
+    next.disabled=complete;
   }
   if(elapsed>=60000)stopPractice();
   start.textContent=interval!==null?'Pause':elapsed===60000?'Restart':elapsed?'Resume':'Start';
@@ -206,6 +245,13 @@ start.addEventListener('click',()=>{
   }
   displayCue();
 });
+function step(offset){
+  stopPractice();
+  elapsed=cues[current+offset][0]*1000;
+  displayCue();
+}
+previous.addEventListener('click',()=>step(-1));
+next.addEventListener('click',()=>step(1));
 document.getElementById('reset').addEventListener('click',()=>{
   stopPractice();
   elapsed=0;

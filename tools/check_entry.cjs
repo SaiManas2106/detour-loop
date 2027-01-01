@@ -1,5 +1,6 @@
 // Rehearse the public judge path. The default uses local copies and needs no private sheet.
-// --draft additionally checks the local entry preview. --published allows the two fixed Pages URLs.
+// --draft checks the local entry preview and speaker controls. --published allows two fixed Pages URLs.
+// --draft --timed also plays one full minute alongside the desktop walkthrough.
 const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const path=require("node:path");
@@ -7,6 +8,8 @@ const {pathToFileURL}=require("node:url");
 const {chromium}=require("playwright");
 
 const draft=process.argv.includes("--draft"), published=process.argv.includes("--published");
+const timed=process.argv.includes("--timed");
+assert.ok(!timed||draft,"Use --draft with --timed to select the local speaker view");
 const site="https://saimanas2106.github.io/detour-loop/";
 const repo="https://github.com/SaiManas2106/detour-loop";
 const start=site+"demo/#minute";
@@ -44,12 +47,61 @@ async function keyboardLink(p,selector,url){
   return tab;
 }
 
-async function fromPacket(context){
+async function practice(packet){
+  const at=id=>packet.locator("#"+id);
+  await at("speaker").press("Enter");
+  await packet.locator("#practice:target").waitFor();
+  assert.equal(await packet.locator("[data-field]:visible").count(),0);
+  assert.ok(await at("previous").isDisabled());
+  await at("rehearse").press("Enter");
+  assert.equal(await at("rehearse").textContent(),"Pause");
+  await at("next").press("Enter");
+  assert.equal(await at("rehearse").textContent(),"Resume");
+  await at("previous").press("Enter");
+  for(const [i,label] of steps.entries()){
+    assert.equal(await at("cue").locator("span").textContent(),'Then select “'+label+'”');
+    assert.ok(await packet.evaluate(()=>document.documentElement.scrollWidth<=innerWidth &&
+      document.querySelector("#practice").scrollWidth<=innerWidth));
+    await at("next").press("Enter");
+  }
+  assert.ok(await at("next").isDisabled());
+  assert.match(await at("followUp").innerText(),/Restore the wording.*Reset both lines.*Withdraw fare line.*38 of 40.*47 of 52/s);
+  assert.equal(await at("clock").textContent(),"0:00");
+  await at("rehearse").press("Enter");
+  assert.equal(await at("rehearse").textContent(),"Pause");
+  await at("rehearse").press("Enter");
+  await at("reset").press("Enter");
+  assert.equal(await at("clock").textContent(),"1:00");
+  assert.ok(await at("followUp").isHidden());
+  await at("exitPractice").press("Enter");
+  await packet.locator("[data-field]:visible").first().waitFor();
+}
+
+// Run alongside the actual demo. Wait on each displayed transition, never on a guessed sleep.
+async function startMinute(packet){
+  await packet.locator("#speaker").press("Enter");
+  await packet.locator("#rehearse").press("Enter");
+  const started=Date.now();
+  return async i=>{
+    const cue=packet.locator("#cue");
+    assert.equal(await cue.locator("span").textContent(),'Then select “'+steps[i]+'”');
+    const heading=await cue.locator("b").innerText();
+    await packet.waitForFunction(old=>document.querySelector("#cue b").innerText!==old,heading,{timeout:21000});
+    if(i===steps.length-1){
+      assert.equal(await cue.locator("b").innerText(),"Minute complete");
+      assert.equal(await packet.locator("#clock").textContent(),"0:00");
+      console.log("Timed browser rehearsal in seconds",Math.round((Date.now()-started)/1000));
+    }
+  };
+}
+
+async function fromPacket(context,play){
   const packet=await context.newPage();
   await packet.goto(local("Submission-ready"));
   assert.equal(await packet.locator("form,input,textarea").count(),0);
   assert.equal(await packet.locator("#postSlot button").count(),0);
   assert.equal(await packet.locator("section[data-field]").count(),7);
+  await practice(packet);
   const preview=await keyboardLink(packet,"#preview",local("Entry-preview"));
   const at=name=>packet.locator('section[data-field="'+name+'"] p').textContent();
   for(const [name,selector] of [["Agent","h1"],["Connector","#connector"],["Description","#description"],
@@ -61,7 +113,9 @@ async function fromPacket(context){
   assert.ok((await at("Announcement")).includes(start));
   assert.ok(!(await preview.locator("body").innerText()).includes(await at("Announcement")));
   assert.ok((await at("Description"))===description);
-  checkSteps(await at("Judge note"));
+  const note=await at("Judge note");
+  assert.match(note,/historical.*fictional draft.*Advance one second.*three hours before the first edit.*Verify counts/s);
+  assert.match(note,/12,348 alerts.*keeping every deadline.*kept all 885 due checks.*avoided 358 obsolete reminders/s);
   assert.ok((await at("Demo"))===start&&(await at("Code"))===repo);
   assert.equal(await preview.locator("script,form,input,textarea,button").count(),0);
   assert.ok(await preview.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
@@ -71,20 +125,22 @@ async function fromPacket(context){
   await backup.locator("#minuteReview[open]").waitFor();
   await backup.close();
   await preview.close();
-  await packet.close();
-  return cold;
+  if(!play)await packet.close();
+  return {p:cold,clock:play?packet:null};
 }
 
-async function exercise(p){
+async function exercise(p,clock){
   const at=id=>p.locator("#"+id);
   await p.locator("#minuteReview[open]").waitFor();
   assert.equal(await p.locator("[data-minute-line][aria-pressed=true]").count(),1);
   assert.ok(await p.locator("[data-minute-line=m03][aria-pressed=true]").isVisible());
+  const finishCue=clock?await startMinute(clock):null;
   const checks=[/Lewis Courtyard.*695484.*966.*Pinecone/s,/07:02:23.*Reviewed at 05:05/s,
                 /07:02:24.*Fresh review needed/s,/Wood Island.*3 h 11 min 31 s.*12,348.*885.*358/s];
   for(const [i,name] of actions.entries()){
     assert.doesNotMatch(await at("minuteBody").textContent(),/Wood Island|10:13:55/);
     const action=p.getByRole("button",{name,exact:true});
+    if(finishCue)await finishCue(i);
     await action.focus();
     await p.keyboard.press("Enter");
     assert.match(await at("minuteBody").innerText(),checks[i]);
@@ -94,6 +150,7 @@ async function exercise(p){
     const selector='#minuteBody a[href$="#'+id+'"]';
     const label=id==="reminders"?"Verify counts":"Compare search";
     assert.ok((await p.locator(selector).textContent()).includes(label));
+    if(finishCue&&id==="reminders")await finishCue(actions.length);
     const tab=await keyboardLink(p,selector,site+"verify/#"+id);
     await tab.locator("#workspace").waitFor();
     assert.match(await tab.locator("#status").innerText(),/Recounted/);
@@ -157,9 +214,9 @@ async function exercise(p){
         }
         return route.fulfill({response});
       });
-      const p=draft?await fromPacket(context):await context.newPage();
+      const {p,clock}=draft?await fromPacket(context,timed&&width===1366):{p:await context.newPage()};
       if(!draft)await p.goto(entry);
-      await exercise(p);
+      await exercise(p,clock);
       assert.deepEqual(seen,new Set(files.keys()));
       assert.equal(blocked+failed,0);
       await context.close();

@@ -1,6 +1,6 @@
 # Detour Loop in one minute
 
-Detour Loop shows transit editors which directions to pause when two elevator outage notices send riders in a circle. It runs on a Fly Sprite, uses the Pinecone connector to find related draft lines and reopens the review when an estimate expires.
+Detour Loop helps transit editors catch directions that send riders from one broken elevator to another. It runs on a Fly.io Sprite, finds related draft lines through the Pinecone connector and reopens the review when a repair estimate expires.
 
 [Try the one-minute review](https://saimanas2106.github.io/detour-loop/demo/#minute) · [Verify the numbers](https://saimanas2106.github.io/detour-loop/verify/) · [Code](https://github.com/SaiManas2106/detour-loop) · [Recorded Sprite run](verification.md#what-ran-on-the-sprite)
 
@@ -21,6 +21,15 @@ Choose **Pinecone + Sprite · Trace copies** on the Impact screen. Pinecone retr
 
 - **Withdraw entrance line**. The poster and helpline reopen. The transfer card and platform reminder stay unchanged. Choose **Restore the wording**. The editor still needs to check both copies.
 - **Reset both lines**, then **Withdraw fare line**. None of the four copies cited the fare desk, so no review reopens. Both outcomes replay recorded citations.
+
+**Why do the two screens show different Pinecone scores?** Each exercise uses a different set of questions about fictional drafts. We count an answerable question as covered when the first two results include every required line.
+
+| Exercise | Pinecone | Local word search | Questions with no answer in the draft |
+|---|---:|---:|---:|
+| [Trace copies · 60 questions](boston-shift.md) | 38 of 40 | 23 of 40 | 20 |
+| [Compare search · 85 questions](https://saimanas2106.github.io/detour-loop/verify/#search) | 47 of 52 | 43 of 52 | 33 |
+
+Search returned suggestions even when the answer was missing. The editor still needs to check the source. Keep these coverage results separate from lift detection precision.
 
 ## Explore the evidence at your own pace
 

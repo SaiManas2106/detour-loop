@@ -149,7 +149,7 @@ class ReleaseTests(TestCase):
 {gate.DESCRIPTION}
 
 ## Optional judge note
-Replay historical notices with a fictional draft. Compare, mark reviewed and advance one second. See the 10:15 update. Verify counts for 12,348 records.
+The Boston replay pairs historical alerts with a fictional draft. When you reach “Advance one second”, see why the review reopens over three hours before the first edit. Choose “Verify counts” to check the result across 12,348 alerts. Compared with keeping every deadline, Detour Loop kept all 885 due checks and avoided 358 obsolete reminders.
 
 ## Proposed announcement
 > Detour Loop @flydotio {gate.ENTRY_DEMO}
@@ -194,6 +194,8 @@ Replay historical notices with a fictional draft. Compare, mark reviewed and adv
         self.assertIn('href="' + gate.SITE + 'demo/#shortlist"', page)
         self.assertIn('href="' + gate.SITE + 'briefing/"', page)
         self.assertNotIn('@BRIEFING@', page)
+        self.assertNotIn("@CUES@", page)
+        self.assertIn('href="#practice"', page)
         self.assertIn('id="rehearse"', page)
         self.assertIn('id="reset"', page)
         self.assertIn('id="cue" aria-live="polite"', page)
@@ -204,9 +206,12 @@ Replay historical notices with a fictional draft. Compare, mark reviewed and adv
                                  ("@flydotio", "@elsewhere"), ("@flydotio", "@flydotio" + " " * 280),
                                  ("@flydotio " + fields["Demo"], "@flydotio " + gate.SITE),
                                  ("Pinecone via Sprites", "Other"), ("12,348", "123,480"),
-                                 ("fictional draft", "live draft"), ("advance one second", "wait for updates"),
-                                 ("Compare, mark reviewed", "Mark reviewed, compare"),
-                                 ("See the 10:15 update.", "Check the last screen."),
+                                 ("fictional draft", "live draft"), ("Advance one second", "Wait for updates"),
+                                 ("Verify counts", "Check the last screen"),
+                                 ("first edit", "repair"), ("three hours", "three days"),
+                                 ("885", "8850"), ("358", "1,358"), ("kept all", "lost"),
+                                 ("keeping every deadline", "waiting for updates"),
+                                 ("obsolete reminders", "hours saved"),
                                  ("fictional draft.", "fictional draft. 95% precision."),
                                  ("#minute", "#timing"), ("#minute", ""),
                                  ("Pending separate approval", "Posted elsewhere"),
@@ -214,6 +219,21 @@ Replay historical notices with a fictional draft. Compare, mark reviewed and adv
                                  (gate.DESCRIPTION, gate.DESCRIPTION + " Claim.")):
             with self.subTest(field=old[:40]), self.assertRaises(ValueError):
                 gate.check_draft(sample.replace(old, replacement, 1))
+
+    def test_speaking_cues_follow_the_demo_with_room_to_click(self):
+        from tools import submission_packet as packet
+        story = packet.STORY
+        self.assertEqual(story[0][0], 0)
+        self.assertEqual(story[-1][:2], (60, "Minute complete"))
+        self.assertEqual([action for _, action, _ in story[:-1]],
+                         ["Compare with Detour Loop", "Mark reviewed at 05:05",
+                          "Advance one second", "See the 10:15 update", "Verify counts"])
+        table = packet.spoken_table()
+        for (start, action, line), (end, *_) in zip(story, story[1:]):
+            # Budget two words per second plus a second to click. Read the number out loud.
+            spoken = line.replace("358", "three hundred and fifty eight")
+            self.assertLessEqual(len(spoken.split()), (end - start - 1) * 2)
+            self.assertIn(f"{start}–{end} s | {action} | “{line}”", table)
 
     def test_known_reading_gap_with_different_digit_lengths(self):
         # Post-hoc diagnostic for the frozen release. Never count as field accuracy.

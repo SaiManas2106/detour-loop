@@ -22,9 +22,9 @@ RULES = "https://fly.io/hackmas/"
 FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfyfa0GMCBakU0rt54H54aFKYaVroS7R0yL96fNtbItREuRxg/viewform"
 ENTRY_DEMO = SITE + "demo/#minute"
 DEMO_BUILD = "9071337c7c30e6aa759d16b50e469d07df146c0f58e0265d429cb251e7a3f9be"
-DESCRIPTION = ("Detour Loop shows transit editors which directions to pause when two elevator outage notices "
-               "send riders in a circle. It runs on a Fly Sprite, uses the Pinecone connector to find related "
-               "draft lines and reopens the review when an estimate expires.")
+DESCRIPTION = ("Detour Loop helps transit editors catch directions that send riders from one broken elevator "
+               "to another. It runs on a Fly.io Sprite, finds related draft lines through the Pinecone connector "
+               "and reopens the review when a repair estimate expires.")
 DEPLOYED = {
     "citations/": "e75eacaac9ae6acd76af186b8687f2af9b451404d22f184c5c1d62a99fd297db",
     "verify/": "5c14ce65d5bebe787ea3bfddfbac7e8e904f3ae6218067b63de750cd52237994",
@@ -104,7 +104,8 @@ def evidence(html, trace, panel):
     require(block(html, "clockAudit") == clock_audit.demo(periods), "Timing display differs from the offline replay")
     require(block(html, "minuteAudit") == minute_review.build(data, block(html, "clockAudit")),
             "Recheck the one-minute review against the Sprite and the local watch")
-    require(block(html, "shiftAudit") == shift_demo.build(data),
+    shift = shift_demo.build(data)
+    require(block(html, "shiftAudit") == shift,
             "Recheck the new questions, ranked sentences and Boston withdrawal trials")
     clock = dict(periods["total"])
     incident = clock_audit.maverick()
@@ -159,7 +160,11 @@ def evidence(html, trace, panel):
     value = editor_value.verify_report(editor_value.build(), editor_value.REPORT.read_text(encoding="utf-8"))
     require((value["total"]["clock"], value["total"]["alerts"]) == (clock["clock"], clock["ids"]),
             "The two business comparisons use different histories")
+    answerable = sum(bool(q["expected"]) for q in shift["questions"].values())
+    shift_scores = dict(total=len(shift["questions"]), answerable=answerable,
+                        pine=shift["totals"]["meaning"]["complete"], word=shift["totals"]["local"]["complete"])
     return dict(**recovery, briefing=editor_briefing.facts(briefing), marks=reviews["stats"], clock=clock,
+                shift_scores=shift_scores,
                 value=value, watch=watch, numbers=number_search.verified(),
                 shortlist=comparison["totals"],
                 pairs=costs["pairs"]["lines"], rest=costs["rest"]["lines"],
@@ -182,6 +187,7 @@ def evidence(html, trace, panel):
 
 
 def guide(f):
+    shift = f["shift_scores"]
     n = f["numbers"]
     b = f["briefing"]
     w = f["watch"]
@@ -212,6 +218,15 @@ Choose **Pinecone + Sprite · Trace copies** on the Impact screen. Pinecone retr
 
 - **Withdraw entrance line**. The poster and helpline reopen. The transfer card and platform reminder stay unchanged. Choose **Restore the wording**. The editor still needs to check both copies.
 - **Reset both lines**, then **Withdraw fare line**. None of the four copies cited the fare desk, so no review reopens. Both outcomes replay recorded citations.
+
+**Why do the two screens show different Pinecone scores?** Each exercise uses a different set of questions about fictional drafts. We count an answerable question as covered when the first two results include every required line.
+
+| Exercise | Pinecone | Local word search | Questions with no answer in the draft |
+|---|---:|---:|---:|
+| [Trace copies · {shift['total']} questions](boston-shift.md) | {shift['pine']} of {shift['answerable']} | {shift['word']} of {shift['answerable']} | {shift['total'] - shift['answerable']} |
+| [Compare search · {b['answerable'] + b['no_answer']} questions]({SITE}verify/#search) | {b['pine']} of {b['answerable']} | {b['word']} of {b['answerable']} | {b['no_answer']} |
+
+Search returned suggestions even when the answer was missing. The editor still needs to check the source. Keep these coverage results separate from lift detection precision.
 
 ## Explore the evidence at your own pace
 
@@ -402,11 +417,16 @@ def check_draft(text):
             re.findall(r"(?<!\S)@\w+", posts[0]) == ["@flydotio"] and "Detour Loop" in posts[0],
             "Check tag and demo URL in the short post itself")
     note = parts.get("Optional judge note", "")
-    actions = ("compare", "mark reviewed", "advance one second", "10:15 update", "verify counts")
+    # The guide has all five actions. The form points to the decision and the independent recount.
+    milestones = ("advance one second", "over three hours before the first edit", "verify counts",
+                  "12,348 alerts", "compared with keeping every deadline",
+                  "kept all 885 due checks", "avoided 358 obsolete reminders")
     words = note.casefold()
-    require(all(word in words for word in ("replay", "historical", "fictional draft", "12,348", *actions))
-            and [words.index(k) for k in actions] == sorted(words.index(k) for k in actions)
-            and not re.search(r"95%|(?:minutes|hours|time) saved|https?://|@|[\r\n]", note, re.I),
+    require("historical" in words and "fictional draft" in words and "replay" in words
+            and all(words.count(k) == 1 for k in milestones)
+            and [words.index(k) for k in milestones] == sorted(words.index(k) for k in milestones)
+            and re.findall(r"[\d,]*\d+", note) == ["12,348", "885", "358"]
+            and not re.search(r"%|(?:minutes|hours|time) saved|saved (?:time|hours)|https?://|@|[\r\n]", note, re.I),
             "Check the judge note against the one-minute walkthrough")
     return {"Agent": field("Agent"), "Description": description, "Connector": field("Connector"),
             "Code": url("Code", REPO), "Demo": demo, "Judge note": note, "Announcement": posts[0]}

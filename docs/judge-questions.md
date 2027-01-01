@@ -10,7 +10,7 @@ These are practice questions. Try answering each in 20 seconds before reading th
 
 **Who has this problem, and why would they open another tool?**
 
-Picture the editor writing the next station update. The two Boston alerts point to each other. Detour Loop brings back the two draft lines to pause and shows the reason for each, right before that editor publishes.
+A transit editor is about to reuse “For step-free entry, use the Lewis Courtyard entrance.” Searching for elevator 966 misses it. Detour Loop shows the alert that ties that entrance to the broken elevator, so the editor can pause the sentence.
 
 **Would a passenger use it to pick a route?**
 
@@ -22,11 +22,11 @@ No. The editor asks operations to confirm another option. The rider never receiv
 
 **If we already use an alert console, what are you adding?**
 
-Arcadis already automates elevator alerts. My test starts after the alert exists. When a different lift fails, can the editor find the exact sentence in an older draft that now needs checking?
+Arcadis already automates elevator alerts. Detour Loop checks what an editor might reuse after an alert changes. If a direction becomes unreliable, which sentence needs checking, and which versions of the poster and helpline script used it?
 
 **Why couldn’t the existing vendor build that?**
 
-They could. If their console passes this test, I’d use it. Start where editors still cross-check those links manually.
+They could. I’d test both systems on the same draft. Can the editor trace a direction to its source and reopen only the copies that relied on it?
 
 [Compare the workflows](competition-review.md#where-this-fits-in-the-market) · Try Back Bay with a new outage for 853 and an older direction that relies on it.
 
@@ -58,7 +58,7 @@ No. The reader test uses locked local predictions. The Sprite evidence covers th
 
 **Is this just a static website with a scripted example?**
 
-The website replays a private Fly Sprite run. At each observation the agent evaluates the notices known then, chooses whether to search, checks the draft and keeps versioned review decisions in SQLite. An editor controls publication.
+You’re seeing a replay. On a private Fly Sprite, the agent checked what was known at each point, decided when to search and saved the results. In a separate exercise it remembered which copies cited a line across a program restart.
 
 **Can you prove that the connector did real work?**
 
@@ -70,7 +70,7 @@ Of 20 recorded observations, 11 searched Pinecone, three reused rankings and six
 
 **If the agent already holds both lines, why use Pinecone?**
 
-At Maverick the third result suggests another courtyard reference to check. Separately, with two lines visible, Pinecone showed all required facts for 47 of 52 answerable fictional questions. Local word search did so for 43.
+The alert identifies the entrance. Pinecone surfaces another clue about the platform’s east end. Separately, its first two results covered all required facts for 47 of 52 answerable fictional questions. Word search did so for 43.
 
 **Did you choose the one cutoff that flatters you?**
 
@@ -94,11 +94,11 @@ The offline tests interrupted 11 searches in two ways. The desk rejected 22 stal
 
 **Are those 358 reminders actually hours saved?**
 
-No. In a replay of 12,348 Boston alerts, updating the schedule kept 885 deadline checks and avoided 358 obsolete reminders versus keeping every deadline. We measured the queue. We haven’t measured staff time saved.
+No. In a replay of 12,348 Boston alerts, replacing outdated timers kept all 885 deadline checks and avoided 358 obsolete reminders compared with keeping every deadline. We haven’t measured staff time saved.
 
 **Wouldn’t a calendar do the same?**
 
-Yes, if it cancels superseded deadlines. The useful part here is seeing which lines need another check and what changed their status.
+Yes, if it cancels old reminders. The difference for an editor is opening the reminder and seeing the exact sentence and the alert behind it.
 
 [Recount the reminders](https://saimanas2106.github.io/detour-loop/verify/#reminders) · Inspect the withdrawal of 620448. Compare the three policies with the same source updates.
 
@@ -106,7 +106,7 @@ Yes, if it cancels superseded deadlines. The useful part here is seeing which li
 
 **What if I simply wait for the next update?**
 
-At Maverick both estimates expired at 07:02:24. The first edit appeared over three hours later. In that gap the old directions still lacked confirmation. The local watch reopened the review at expiry.
+At Maverick the two estimates expired at 07:02:24. The local watch asked for a fresh check immediately. The first alert edit appeared over three hours later. That’s the window an editor would miss.
 
 **Does that mean an elevator was still broken for three hours?**
 
