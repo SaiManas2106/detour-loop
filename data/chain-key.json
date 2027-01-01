@@ -1,0 +1,245 @@
+{
+ "triples": {
+  "camp": [
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII"
+  ],
+  "abc": [
+   "DII",
+   "DII",
+   "DII",
+   "DDI",
+   "DII",
+   "DII",
+   "DDI",
+   "DII",
+   "DII",
+   "DUI"
+  ],
+  "scbt": [
+   "DII",
+   "DII",
+   "DUI",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII"
+  ],
+  "rrx": [
+   "DID",
+   "DII",
+   "DII",
+   "DII",
+   "DDI",
+   "III",
+   "DII",
+   "DII"
+  ],
+  "thames": [
+   "III",
+   "DII",
+   "DII",
+   "DUI",
+   "DII",
+   "DII",
+   "DDI",
+   "DII",
+   "DII"
+  ],
+  "big": [
+   "DII",
+   "UII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII"
+  ],
+  "stu": [
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII"
+  ],
+  "vww": [
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII"
+  ]
+ },
+ "indirect": {
+  "camp": [
+   [
+    4,
+    1
+   ]
+  ],
+  "abc": [
+   [
+    1,
+    1
+   ]
+  ],
+  "scbt": [
+   [
+    1,
+    1
+   ],
+   [
+    4,
+    1
+   ]
+  ],
+  "rrx": [
+   [
+    3,
+    1
+   ]
+  ],
+  "thames": [],
+  "big": [],
+  "stu": [],
+  "vww": [
+   [
+    6,
+    1
+   ]
+  ]
+ },
+ "conditions": {
+  "camp": [
+   1,
+   2,
+   3,
+   8,
+   10
+  ],
+  "abc": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   10
+  ],
+  "scbt": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "rrx": [
+   1,
+   3,
+   4,
+   6
+  ],
+  "thames": [
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "big": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   7,
+   9
+  ],
+  "stu": [
+   1,
+   2,
+   3,
+   5,
+   6
+  ],
+  "vww": [
+   1,
+   2,
+   4,
+   5,
+   6
+  ]
+ },
+ "cross": {
+  "camp": [
+   "II",
+   "II",
+   "II"
+  ],
+  "abc": [
+   "II",
+   "II",
+   "II"
+  ],
+  "scbt": [
+   "II",
+   "II",
+   "II"
+  ],
+  "rrx": [
+   "II",
+   "II",
+   "II"
+  ],
+  "thames": [
+   "II",
+   "II",
+   "II"
+  ],
+  "big": [
+   "II",
+   "II",
+   "II"
+  ],
+  "stu": [
+   "II",
+   "II"
+  ],
+  "vww": [
+   "II",
+   "II"
+  ]
+ },
+ "notes": {
+  "camp": "4 cites past experience and the ride quality. 9 includes both species and a limit on guarantees. A packing list does not specify footwear and clothing advice alone does not cover supplies.",
+  "abc": "1 gives a way to check after landing. 4 and 7 each have two sufficient policies. 6 a flight change covers only a subset. 10 entering the group size may or may not show capacity.",
+  "scbt": "1 gives the mooring address. 3 the rival identifies a coach stop of uncertain scope. 4 the lift and cabin layout imply access. A child minimum alone cannot supply an age range.",
+  "rrx": "1 both collection descriptions say how to get a wristband. 3 gives transfer deadlines. 5 times alone omit activities. 6 a request procedure does not confirm availability. 8 asks what to do next, so a contact channel suffices.",
+  "thames": "1 a timetable link and a journey duration both lack departures by pier. 4 the generic stopover policy is unclear on return travel. 7 the broad dog policy answers permission but omits conditions.",
+  "big": "2 stability and preparation advice may fall short of a recommendation. 7 a description of the fleet does not map boats to departures.",
+  "stu": "3 the first sentence of the reply gives the redemption method. 6 rules for bringing food do not address onboard sales or the bar.",
+  "vww": "4 advice for rain alone omits what to pack. 6 welcome and trip length together address family suitability."
+ }
+}
