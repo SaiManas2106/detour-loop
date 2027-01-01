@@ -300,6 +300,7 @@ def main():
         ("Standalone passage fit", [*PYTHON, "tools/fit_single.py"]),
         ("Standalone judgments and withdrawals", [*PYTHON, "tools/single_audit.py"]),
         ("Both recorded Pinecone slots", [*PYTHON, "tools/single_search.py"]),
+        ("Per-part evidence and both frozen trials", [*PYTHON, "tools/coverage_audit.py"]),
         ("Sprite restart and saved citations", [*PYTHON, "tools/citation_page.py"]),
         ("Pinecone review freshness", [*PYTHON, "tools/citation_page.py", "--check"]),
         ("review marks and expired estimates", [*PYTHON, "tools/review_marks.py"]),

@@ -16,10 +16,12 @@ For a second case, [find the last boat, then withdraw its departure time](https:
 
 **What if the draft lacks the answer?** [Try a rider’s question](https://saimanas2106.github.io/detour-loop/demo/#facts). An elevator number cannot tell you whether a power chair and companion will fit. The local check flagged 18 of 20 missing facts in development. [See how it fared on published transit FAQs](docs/evidence-check.md).
 
-**Can each passage stand on its own?** [Inspect 108 new passenger questions](docs/single-review.md). In 103 simulated withdrawals with no answer left, the experimental check cut unsupported suggestions from 23 to 17 compared with the [compact reader](docs/answer-gap-review.md). It kept all useful suggestions but raised two extra false requests when the published reply was available. The editor keeps its existing behavior.
+**Can one line answer both questions?** [Try a two-part request](docs/coverage-review.md). In 30 constructed exercises from real FAQs, checking each part separately found 40 of 56 answerable parts, up from 15 with one suggestion. After a withdrawal it found just 8 of 57. Two separate trials on 91 and 60 new questions kept the earlier whole-question reader in place. Both new variants missed our release criteria.
 
 <details>
 <summary>Explore earlier experiments on wording, fares, timing and missing answers</summary>
+
+**Can each passage stand on its own?** [Inspect 108 new passenger questions](docs/single-review.md). In 103 simulated withdrawals with no answer left, the experimental check cut unsupported suggestions from 23 to 17 compared with the [compact reader](docs/answer-gap-review.md). It kept all useful suggestions but raised two extra false requests when the published reply was available. The editor keeps its existing behavior.
 
 **What if the editor picks the wrong line?** Run `python -B tools/review_question.py --case L01` to see two local models find a public exit when the first two results describe an evening van and a staff-only lift. On 60 new questions from four operators, the optional check surfaced three more published answers while keeping all 41 earlier hits. [Compare the reading cost, abstentions and mistakes](docs/semantic-review.md).
 
@@ -46,7 +48,7 @@ For a second case, [find the last boat, then withdraw its departure time](https:
 1. **Which lines would you pause?** Leave the number search selected or make your own choice. Compare it with Detour Loop. The alert heading connects Lewis Courtyard to elevator 966. A separate Pinecone result raises a question for the editor.
 2. **Mark reviewed at 05:05.** Advance one second from 07:02:23. Neither notice changed. Both estimates expired, so the two directions need another check.
 3. **See the 10:15 update.** Both notices now mention a shuttle. Verify that option before rewriting. Check how often the agent would ask for a fresh look across six periods of Boston alerts.
-4. **Withdraw one line.** Trace the copies, then restore the wording. The Fly.io Sprite remembered which two drafts relied on the entrance advice across a program restart. Neither is automatically approved.
+4. **Withdraw one line.** The Fly.io Sprite remembered which copies cited the entrance advice across a program restart. Two reopen and still need review after you restore the text. Reset and withdraw the fare desk line instead. None of the four copies cited it, so none reopen.
 
 The one-second transition runs on the [local watch](docs/between-checks.md). [Open the full demo](https://saimanas2106.github.io/detour-loop/demo/) for the four recorded Sprite checkpoints at 05:02, 05:05, 08:00 and 10:15.
 

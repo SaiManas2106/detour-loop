@@ -7,6 +7,8 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from question_parts import combine, scope
+from single_passage import inspect
+from policy_evidence import supplement
 from tools import review_question as editor
 
 
@@ -38,7 +40,7 @@ def example(name):
     return q, lines, list(lines), read
 
 
-def review(q, lines, selected, score, withdraw=None):
+def review(q, lines, selected, score, withdraw=None, *, compare_policy=False):
     if withdraw is not None and (withdraw not in lines or len(lines) < 2):
         raise ValueError("Check withdrawal ID")
     # Keep one immutable set of question/passage scores for the two views.
@@ -49,14 +51,34 @@ def review(q, lines, selected, score, withdraw=None):
             cache[text] = score(text, lines)
         return tuple({k: group[k] for k in current} for group in cache[text])
 
+    def compare(current):
+        view = combine(q, current, read)
+        signals = read(q, current)
+        earlier = inspect(q, current, *signals[:3])[0]
+        # Neither whole-question experiment met its release criteria.
+        # Keep the original result visible and show disagreements only on request.
+        view["standalone"] = dict(suggestion=earlier.line, status=earlier.status, basis=earlier.basis)
+        if compare_policy:
+            extra = supplement(q, current, *signals)
+        else:
+            view["whole"] = view["standalone"]
+            if not view["parts"] and not scope(q).linked:
+                view["guidance"] = earlier.status
+            extra = earlier
+        view["additional"] = extra.line if earlier.status == "abstain" else None
+        view["cited_ids"] = list(dict.fromkeys(
+            k for k in (earlier.line, extra.line, view["whole"]["suggestion"],
+                        *(d["suggestion"] for d in view["parts"])) if k is not None))
+        return view
+
     baseline = editor.decision(q, lines, selected, read(q, lines)[0], coverage=True)
     report = dict(review=baseline, experimental=True, manual_review_required=True, status="unavailable")
     try:
-        current = combine(q, lines, read)
+        current = compare(lines)
         changes = {}
         if withdraw is not None:
             remaining = {k: v for k, v in lines.items() if k != withdraw}
-            after = combine(q, remaining, read)
+            after = compare(remaining)
             lost = [i for i, d in enumerate(current["parts"], 1) if d["suggestion"] == withdraw]
             # Show surviving references even when a fresh comparison now abstains.
             # They are historical context only, separate from the newly scored result.
@@ -75,6 +97,7 @@ def run():
     source.add_argument("--example", choices=EXAMPLES)
     parser.add_argument("--withdraw", help="Preview removal of one ID from current evidence")
     parser.add_argument("--models", type=Path)
+    parser.add_argument("--compare-policy", action="store_true", help="Include two rejected whole-question experiments")
     args = parser.parse_args()
     try:
         if args.example:
@@ -86,7 +109,7 @@ def run():
         if args.models is not None:
             from tools.coverage_eval import Cpu
             read = Cpu(args.models)
-        result = review(q, lines, selected, read, args.withdraw)
+        result = review(q, lines, selected, read, args.withdraw, compare_policy=args.compare_policy)
     except Exception:
         parser.exit(2, "Check input, withdrawal ID and installed models. Review manually.\n")
     if args.stdin:
@@ -99,11 +122,19 @@ def run():
             if key not in result:
                 continue
             if key == "after":
-                print("After removing", args.withdraw, "· Recheck parts", result["recheck"])
+                print("After removing", args.withdraw)
+                if result["recheck"]:
+                    print("Recheck parts", ", ".join(map(str, result["recheck"])))
+                else:
+                    print("No part cited that ID. Check unresolved parts manually.")
                 for ref in result["prior_references"]:
                     print("Earlier reference still visible for part", ref["part"], "·", ref["id"], "· Verify again")
             view = result[key]
-            print("Whole question ·", view["whole"]["suggestion"] or "no suggestion")
+            print("Whole question ·", view["standalone"]["suggestion"] or "no suggestion")
+            if view["additional"] is not None:
+                print("Additional evidence to inspect ·", view["additional"])
+            if args.compare_policy:
+                print("First experiment ·", view["whole"]["suggestion"] or "no suggestion")
             for i, (part, d) in enumerate(zip(scope(q).parts, view["parts"], strict=True), 1):
                 print(i, part, "·", d["suggestion"] or "no suggestion")
             if view["guidance"] == "check_shared_context":
