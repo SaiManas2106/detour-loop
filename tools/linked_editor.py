@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from linked_review import LocalScores, compare, digest, requests, score_one
 from tools.review_question import private
+from reading_list import ordered
 
 VARIANTS = ROOT / "data" / "linked-stations.json"
 EXAMPLES = tuple(f"W{j:02}" for j in range(1, 21))
@@ -78,7 +79,7 @@ def decide(part, withdraw=None):
     return compare(req, current, values(req.original, raw), values(req.variant, extra))
 
 
-def present(question, parts, withdraw=None, emit=print):
+def present(question, parts, withdraw=None, emit=print, *, show_all=False):
     if withdraw is not None and not any(withdraw in p[1] for p in parts):
         raise ValueError("Unknown passage ID")
     emit("Editor review only. Each passage needs its own check.")
@@ -86,7 +87,7 @@ def present(question, parts, withdraw=None, emit=print):
     if withdraw:
         emit("Withheld from every part in this replay / " + withdraw)
     for i, part in enumerate(parts, 1):
-        req, lines, _, _ = part
+        req, lines, _, extra = part
         res = decide(part, withdraw)
         emit(f"\n{i}. {req.original}")
         if req.unresolved:
@@ -100,6 +101,10 @@ def present(question, parts, withdraw=None, emit=print):
         else:
             emit("Leave open. Check the source or ask the operator.")
         emit("Reason / " + res.reason.replace("_", " "))
+        if show_all:
+            emit("All remaining passages in reading order. Even the first can be unrelated.")
+            for k in ordered(req.variant, lines, extra, withdraw):
+                emit("  " + k + " / " + lines[k])
     emit("\nNo evidence approved. No review state changed.")
 
 
@@ -110,6 +115,7 @@ def main():
     source.add_argument("--stdin", action="store_true", help="JSON with question and lines")
     parser.add_argument("--models", type=Path)
     parser.add_argument("--withdraw", help="Ignore this line ID across both parts, without searching again")
+    parser.add_argument("--show-all", action="store_true", help="Also list all current texts for manual review")
     args = parser.parse_args()
     if args.example:
         if args.models:
@@ -122,7 +128,7 @@ def main():
         q, lines, _ = private(sys.stdin)
         parts = local(q, lines, LocalScores(args.models))
     try:
-        present(q, parts, args.withdraw)
+        present(q, parts, args.withdraw, show_all=args.show_all)
     except ValueError as exc:
         parser.error(str(exc))
 

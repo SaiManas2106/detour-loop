@@ -41,6 +41,13 @@ class ReplayTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             editor.present(*self.batch["W16"], withdraw="other", emit=lines.append)
 
+    def test_manual_view_shows_every_remaining_line_without_changing_decision(self):
+        lines = []
+        editor.present(*self.batch["W15"], "pier11", lines.append, show_all=True)
+        self.assertNotIn("pier11", "\n".join(lines[3:]))
+        self.assertEqual(len([s for s in lines if s.startswith("  ")]), 5)
+        self.assertTrue(any("Leave open" in line for line in lines))
+
     def test_local_reuses_only_identical_queries(self):
         calls = []
         def read(q, texts):
@@ -65,6 +72,21 @@ class MetricsTests(unittest.TestCase):
     def test_detect_lost_indirect_even_with_equal_recall(self):
         _, _, last = trial.count({"picks": [1, 1, 0]}, ("DDI", {1}), {0, 1})
         self.assertEqual((last["lost_valid"], last["lost_recognized"]), (0, 1))
+
+    def test_unresolved_does_not_inherit_the_last_recorded_query(self):
+        from tools.linked_transfer import audit_order
+        from unittest.mock import patch
+        req = trial.expand("Can I use it free of charge?", "Is a pass or a ticket required?")
+        self.assertTrue(req.unresolved)
+        self.assertEqual(req.original, req.variant)
+        lines = ["A", "B", "C"]
+        forms = [dict(raw={"chosen": [1, 0, 0]}), dict(raw={"chosen": [0, 1, 0]})]
+        def mocked_order(q, texts, raw):
+            return sorted(texts, key=lambda k: (-raw["chosen"][list(texts).index(k)], k))
+        with patch("tools.linked_transfer.ordered", side_effect=mocked_order), \
+                patch("tools.linked_transfer.trial.evaluate", return_value={"three": {"picks": [None]*3}}):
+            result = audit_order(req, lines, {"forms": forms})
+        self.assertEqual([o[0] for o in result["order"]], [0, 1, 0])
 
     def test_mismatched_form_stops_before_scoring(self):
         req = trial.expand("How frequently does the train run?")
