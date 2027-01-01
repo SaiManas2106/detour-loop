@@ -1,0 +1,16 @@
+# Does the evidence survive when one answer disappears?
+
+Freeze [the experimental reader](../evidence_chain.py) and this protocol before searching. No changes to the live desk, recorded Sprite, earlier readers or index.
+
+## What changes
+
+- Compare with [the existing parts reader](../question_parts.py) on identical scores. For an abstention on a single question, consider a non-formulaic reply only if it passes the existing applicability checks and leads strictly on relevance, answer span, direct verification and topic similarity. Require positive scores on the first three and at least 0.65 on the last. This is a review suggestion, never a factual answer.
+- For two or three questions, keep the wording, rescore each part separately and make missing citations explicit. On removing a line, re-evaluate using the unchanged evidence. In an abstention, keep a previously suggested, applicable, non-weak line only if that exact ID and text survived. Mark both retained and affected parts. Shared context still needs an editor. Also count any carried errors.
+- Development included 370 earlier questions across four batches. A regression using extra scores and a local Llama 3.2 comparison were unreliable in development. Neither is used. Earlier cases informed the agreement rule and cannot demonstrate generalization.
+
+## Locked evaluation
+
+- Take the first eight qualifying new English passenger FAQ sites. Use the existing [sampling and rival selection](../tools/independent_panel.py) and [history](../tools/chain_history.py) covering 173 domains, normalized questions, phrase matches and near repeats. Log exclusions. Commit links, question and passage hashes, [project judgments](booking-plan.md), indirect tags and scoring code before inference. No question rewrites. These are new to this evaluation, with no assurance about model pretraining.
+- Use the [same settings and metrics](coverage-plan.md). Primary results pool the two two-passage presentations. Also report each separately and the three-passage check. Include uncertain suggestions in the denominator, give no credit for silence and check every previously useful suggestion and correct request. Report indirect suggestions and the effect of removing each site. A pass needs at least 95% precision before rounding on suggestions and requests, no losses and fewer unsupported suggestions after withdrawal. Undefined precision fails.
+- Separately compare the earlier split reader with the new one on the first three eligible disjoint pairs per site under the same pairing rule. Check both reply orders with both answers and with each removed. Judge all four question and passage combinations before inference. Report per-part precision, recall, incorrect suggestions, remaining unresolved gaps, earlier successes lost and cases where both parts have sufficient citations. Check for 95% suggestion precision and no losses on each setting independently. Count naturally split questions separately. Constructed pairs are stress tests, never additional unseen passengers or independent trials.
+- Do not tune from this sample. Freeze results including failures. No claims of independent human validation, deployment safety, trip availability or time savings.
