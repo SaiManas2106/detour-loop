@@ -21,6 +21,8 @@ For a second case, [find the last boat, then withdraw its departure time](https:
 <details>
 <summary>Explore earlier experiments on wording, fares, timing and missing answers</summary>
 
+**What if the replacement answers a different question?** Run `python -B tools/replacement_audit.py --example` for three [recorded Glasgow comparisons](docs/replacement-review.md). In a test on 70 new questions, withdrawing the published reply left 58 clear gaps. The optional check reduced unsupported suggestions from 13 to 8, asking for evidence in all five cases. It kept the one correct replacement the earlier reader found out of eight answerable cases. Editors still need to check the sources.
+
 **Does the line answer the exact question?** [Inspect the evidence and replay both trials](docs/fact-review.md). Run `python -B tools/review_parts.py --example N54 --withdraw summit04 --facts` to see which line gives a time and what remains after it disappears. Across two trials with 155 new questions, both experimental filters reduced unsupported suggestions and each also hid useful answers. The comparison is optional. Editors keep their original choices.
 
 **When does a related passage leave the question open?** [Inspect 82 passenger questions from ten new sites](docs/form-review.md). With the posted reply removed, an optional check reduced unsupported suggestions from 18 to 16 on 75 clear gaps. Across both paired settings it kept all 66 correct suggestions. Indirect answers and equivalent wording were unchanged on published questions.

@@ -304,6 +304,8 @@ def main():
         ("Missing evidence in multi-part requests", [*PYTHON, "tools/chain_audit.py"]),
         ("Equivalent wording and unsupported suggestions", [*PYTHON, "tools/form_audit.py"]),
         ("Requested facts, evidence and lost answers", [*PYTHON, "tools/fact_audit.py"]),
+        ("Sufficiency fit and held-out batches", [*PYTHON, "tools/fit_sufficiency.py"]),
+        ("Insufficient evidence and replacement citations", [*PYTHON, "tools/replacement_audit.py"]),
         ("Sprite restart and saved citations", [*PYTHON, "tools/citation_page.py"]),
         ("Pinecone review freshness", [*PYTHON, "tools/citation_page.py", "--check"]),
         ("review marks and expired estimates", [*PYTHON, "tools/review_marks.py"]),
