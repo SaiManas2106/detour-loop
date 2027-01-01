@@ -1,0 +1,486 @@
+{
+  "sites": {
+    "crown": "https://www.crowncoaches.com.au/faqs/",
+    "ferry": "https://chappyferry.com/faq/",
+    "oasis": "https://oasiscruising.com.au/faq/"
+  },
+  "panel": {
+    "crown": {
+      "pool": 13,
+      "skips": [],
+      "counts": {
+        "focus": 3,
+        "control": 3
+      },
+      "short": 0,
+      "overlap": 7,
+      "eligible": 6,
+      "rows": [
+        {
+          "position": 2,
+          "group": "focus",
+          "normalized": "1c6e93fdca24a8ce8e0a5d94c33bb4dbfdd72dd458ed0c63f7edacc9e3b1ea88",
+          "q": "c8b1d6574b37167ac425844eddf2bbf48cfac0ae01a1a66969a591a3d0cccca3",
+          "a": "d222fda7a2fde0b7324db767f7ca32d4c27c8c6898c53268fc6b81a26d625701",
+          "rival_position": 3,
+          "rival": "f7d75b86ae06714f5c8028ad858550caa854c37ea02bf33276f10f2cc53e417e",
+          "another_position": 1,
+          "another": "715bd25e78505d39ad04f373bbb9c22d05240fc78eb408d9851d15f6b4e6f340"
+        },
+        {
+          "position": 3,
+          "group": "control",
+          "normalized": "466ac18005c6ae15dea9e5cd8d15e661cef2f8a1805f9c62fe0f32882d477d4b",
+          "q": "798f5868466ed48bb4be14ef25bd13e407e41989f1964597aa8e089b7cc147d0",
+          "a": "f7d75b86ae06714f5c8028ad858550caa854c37ea02bf33276f10f2cc53e417e",
+          "rival_position": 12,
+          "rival": "1f80ad41b530a9852071b3b0bd930465a4823b510126b7a391dde5bd7fffa9d3",
+          "another_position": 7,
+          "another": "82e54022d148376f5109f5ae822c5e0ce859cdbd5478b4d99dbaf48b77babb45"
+        },
+        {
+          "position": 4,
+          "group": "focus",
+          "normalized": "5d8f67692adaa2ad17fe50f6d1dfe793c5bf52a9ac01a110a834fbcac3d737ae",
+          "q": "9d6bb6410fa12ba301fd51d5c70d3b033653e6bcbbb92dc1470743cc4ae1bc22",
+          "a": "8342331e1f44a0bdc3e69a5beebcbc06a4045760ad081ddd7190764e9c5a5458",
+          "rival_position": 8,
+          "rival": "8b3569b92edca63eb4a163d4bbee7ba9786f11c80b31b91aca13255b171c9ef7",
+          "another_position": 9,
+          "another": "9360d361e4fd59c08a1b470a8b0a5ca7dad0e9b9cabe846432ea6d5d78753cd4"
+        },
+        {
+          "position": 5,
+          "group": "control",
+          "normalized": "56d6e9f9dad7117c9afd6eb1e85c0d23d4386bfb1a5532c02a6548b173d2d5ee",
+          "q": "c3afc3f528385751dbbd5e4df1e10f2f0af90894c67d6f4c8f5d88ea33918d00",
+          "a": "94367ff72f1abc266a3c9f94d9dd3a21dd81d9c918584bec872b83c474d8034c",
+          "rival_position": 7,
+          "rival": "82e54022d148376f5109f5ae822c5e0ce859cdbd5478b4d99dbaf48b77babb45",
+          "another_position": 11,
+          "another": "69dd9b1686c0afca07cd21fe0cac414dedecd63fc74a513ac6068f8fa4245722"
+        },
+        {
+          "position": 8,
+          "group": "control",
+          "normalized": "85fdec2c443e91c664c3afda61824ae3c676ab97c7bcc2752fada5a8972aa916",
+          "q": "e749460602f8548ae32e8a6c78d708277d0e7f2e056fa915bed34d91fd80dddb",
+          "a": "8b3569b92edca63eb4a163d4bbee7ba9786f11c80b31b91aca13255b171c9ef7",
+          "rival_position": 9,
+          "rival": "9360d361e4fd59c08a1b470a8b0a5ca7dad0e9b9cabe846432ea6d5d78753cd4",
+          "another_position": 6,
+          "another": "754bbf67b5eebfdf9a1eb3a1a6d405bea848149701de640915eb12536036011e"
+        },
+        {
+          "position": 12,
+          "group": "focus",
+          "normalized": "339d6bf3c2f443424991166ef7d112f4e4f3366f73115966e3d24e1dd211b36a",
+          "q": "a44ddb102cb2fab11801ba9ffff3f1198934edd9ab5cbe373367141098c510ca",
+          "a": "1f80ad41b530a9852071b3b0bd930465a4823b510126b7a391dde5bd7fffa9d3",
+          "rival_position": 11,
+          "rival": "69dd9b1686c0afca07cd21fe0cac414dedecd63fc74a513ac6068f8fa4245722",
+          "another_position": 13,
+          "another": "4696c1729e959261716264c5277324b2580c39092dad7e87857de51014a00967"
+        }
+      ],
+      "similar": [],
+      "repeated": []
+    },
+    "ferry": {
+      "pool": 12,
+      "skips": [],
+      "counts": {
+        "focus": 2,
+        "control": 4
+      },
+      "short": 0,
+      "overlap": 6,
+      "eligible": 6,
+      "rows": [
+        {
+          "position": 1,
+          "group": "control",
+          "normalized": "b92376cd2f80a3f09640cc5b515d869930fe9ff3996ffdb9ccb17577bc43e6ac",
+          "q": "7217acca9a2a411dfce864de7295ed72e8670f122ba2acbdbb6faf4c9f4b7322",
+          "a": "3ca479e8d60a5c03cdb4421c7bf74170261b251e0566e5f1029af6baac3f6085",
+          "rival_position": 4,
+          "rival": "3c58b5c554ed375985298c2f11ff88aa74b8a69361769b489da3e16df0ac95ce",
+          "another_position": 12,
+          "another": "b63cdb7af4d1724261ba4264cc6237827e1e3283a85b0dfe15baad938a96fe75"
+        },
+        {
+          "position": 2,
+          "group": "control",
+          "normalized": "f2586c9e3889d8e9ef2ca43f8fe1fabc29d5f13456dc95d4a5e66710f573e2f9",
+          "q": "a5c1d6ab4026cb77524696ba5deac7145747103967f6b8eaf5f02efaa75c35a1",
+          "a": "f8e1e515c9ab83bd0700d9d3fa327d7cb9f141f5ef6b3b35ccce17f2dd1559e7",
+          "rival_position": 8,
+          "rival": "34c809c90d421b98d1fffc0237b64ec48e53098c64dfd5be34c4ed41ff266a3e",
+          "another_position": 11,
+          "another": "ecd21e86f34f4c3900b8871aefbac9a2f705b9579a4e0d2b257bfc992af01612"
+        },
+        {
+          "position": 4,
+          "group": "focus",
+          "normalized": "a8658d908225bbce3d6f606be399957ff105c7342384d19ba0862a23e9d814f7",
+          "q": "dea20a2e512c53164815622c8849a1467c7374bbadca36201dad2b7d2cba9898",
+          "a": "3c58b5c554ed375985298c2f11ff88aa74b8a69361769b489da3e16df0ac95ce",
+          "rival_position": 7,
+          "rival": "a11f32b335a144f251e6ed866ce3084cf7418777036a1ee792235fbc71c322c0",
+          "another_position": 5,
+          "another": "0b356e959ee8c3a6bbc80fb99dc4dcadaf79d3b97f0d9d455963881399508ad2"
+        },
+        {
+          "position": 8,
+          "group": "control",
+          "normalized": "b2c3d42d2791f27d8f4c93a14dcff5678846c9e44446ae640c124e1ae91cfd86",
+          "q": "2d134306d0a4c3e1cb06f9206b94cff0f754ed5f00e700f066e2ce6b7a40880b",
+          "a": "34c809c90d421b98d1fffc0237b64ec48e53098c64dfd5be34c4ed41ff266a3e",
+          "rival_position": 7,
+          "rival": "a11f32b335a144f251e6ed866ce3084cf7418777036a1ee792235fbc71c322c0",
+          "another_position": 10,
+          "another": "e1d0f2ee2aadeeeb9cfd581c7e82eb105dc9ed339dfe8e5ee83c661fa71557bc"
+        },
+        {
+          "position": 10,
+          "group": "control",
+          "normalized": "39a34b15ced1255e23c27ab85e85fb02513d76f6b0c27e017c119b3d0bbdc679",
+          "q": "059c16dfbaa3b6d949af8f8b05c3129a3d704240d30597e7c457be14f202b56d",
+          "a": "e1d0f2ee2aadeeeb9cfd581c7e82eb105dc9ed339dfe8e5ee83c661fa71557bc",
+          "rival_position": 2,
+          "rival": "f8e1e515c9ab83bd0700d9d3fa327d7cb9f141f5ef6b3b35ccce17f2dd1559e7",
+          "another_position": 9,
+          "another": "6381532f56a70c0de569202798c363e59f9dcf7a6e6fdbb08190fa97eb6e4c32"
+        },
+        {
+          "position": 11,
+          "group": "focus",
+          "normalized": "8fb0b146df2d61403eb9ed3cfedaf985b3b8ed6e4b625b8d918db6adeafc922e",
+          "q": "0fa8150ab462c58ed79c2b1886dc3b7fce0aef7554d19904f8fd9bee6a9e4e6f",
+          "a": "ecd21e86f34f4c3900b8871aefbac9a2f705b9579a4e0d2b257bfc992af01612",
+          "rival_position": 7,
+          "rival": "a11f32b335a144f251e6ed866ce3084cf7418777036a1ee792235fbc71c322c0",
+          "another_position": 1,
+          "another": "3ca479e8d60a5c03cdb4421c7bf74170261b251e0566e5f1029af6baac3f6085"
+        }
+      ],
+      "similar": [],
+      "repeated": []
+    },
+    "oasis": {
+      "pool": 25,
+      "skips": [
+        [
+          20,
+          "repeat"
+        ],
+        [
+          22,
+          "repeat"
+        ]
+      ],
+      "counts": {
+        "focus": 3,
+        "control": 7
+      },
+      "short": 3,
+      "overlap": 9,
+      "eligible": 13,
+      "rows": [
+        {
+          "position": 1,
+          "group": "control",
+          "normalized": "5265e215be274e1993a959394d51b791b3523b3e9132e05acea85297f27cbfc8",
+          "q": "554719380732138c6f092a78ced769fef43cd28e90e4bb9c44f15d25d238c8ef",
+          "a": "7d8592b5ff79af38e7ac64fc6609d1917db214870cc7fab85519ca88276e195f",
+          "rival_position": 12,
+          "rival": "fc329020b97dae4e2f6fba3f61d587ed75e0f1a8977c9bb4cbb6e1b0d2a2a740",
+          "another_position": 13,
+          "another": "770d23d5925baf0d1212f1549d246682379f9721844aeb524feef6b125587329"
+        },
+        {
+          "position": 2,
+          "group": "focus",
+          "normalized": "ed75e192455e43cc21893b3a5d70e535c429530eb66a799afa59a2e3cad25901",
+          "q": "e0244af0ac9fe4cc05304df811ef0c031812fa4b45379e9514d61f873d243933",
+          "a": "f50a47930d443757f05093b0635791d974317d0525456d529918accfac2807d8",
+          "rival_position": 17,
+          "rival": "2b200c3599269a61cb434ab3cb361e86460102ea788572d8095aa3706b32edd3",
+          "another_position": 26,
+          "another": "6570bfb3851b926c4932e7170d16073289398a50f5f4ec703a2e0e38f5ec5627"
+        },
+        {
+          "position": 4,
+          "group": "focus",
+          "normalized": "ddafad3697712b88dcd09b5278bce5d3b4565ab6f9a9d0da7355a63db7eaf1cf",
+          "q": "558e438845c6fcfabc061518811b4fdf0edc84e541186ae33e95a33f4d956cc5",
+          "a": "b39f508e6bcef963c324eed1d2c1eaad8f3abf9fd21108d844d38af83e0b9b6a",
+          "rival_position": 15,
+          "rival": "c302625b4e6c0044694d964d57ea1531c24fa476f3b9da578d4b32030d1eb9c3",
+          "another_position": 26,
+          "another": "6570bfb3851b926c4932e7170d16073289398a50f5f4ec703a2e0e38f5ec5627"
+        },
+        {
+          "position": 5,
+          "group": "control",
+          "normalized": "53e1be723d83f8a07cad883e20cef04265a4fd8dc2f24e9a12baff5751b8fc61",
+          "q": "36ea5a6487997ad312eaa61ca4a8535ec056440d43aa95e866cb20d224ade9f3",
+          "a": "c5ead1c88a4fa59baee35f0a50bac07c2368b1427401651349856d02accb503a",
+          "rival_position": 14,
+          "rival": "5c741817927c1db8611953209aedb4cb1386fea0dee9646d8a60e24a736638b1",
+          "another_position": 23,
+          "another": "edcf1edd8d03d1036d4f6c7cb4fef3549f9a31654923d444c5271cca75376392"
+        },
+        {
+          "position": 6,
+          "group": "control",
+          "normalized": "826d5321a9e71d50ce20a3ba222c6379c7adcafb7cebb0fa4602479ce708aa03",
+          "q": "74e0f239f12ab94fbc6a3d2ad56aeccf6d8418354f8385014748ebebd5c0b0a4",
+          "a": "d5795805df8a92b54a6587ed858bee57ae214a496547bce147e56a8511a12366",
+          "rival_position": 1,
+          "rival": "7d8592b5ff79af38e7ac64fc6609d1917db214870cc7fab85519ca88276e195f",
+          "another_position": 8,
+          "another": "1cf5b1d039439296cf2ff86c940ae00d3a33d9d180cdbf994ec08d4d173ca284"
+        },
+        {
+          "position": 7,
+          "group": "control",
+          "normalized": "79fa3f7c87eac6c0869337fbeaa317a5320ba05d7225bf2b8fff4ffa73528f3b",
+          "q": "22ccfa3036df06a380207fea0ddbf3aeb4b2304a92da559c7141a769606e5e67",
+          "a": "72e9212522973fe1cb13720b63b08f9210fee7dd0772f8ac0e64fbe253ecb114",
+          "rival_position": 4,
+          "rival": "b39f508e6bcef963c324eed1d2c1eaad8f3abf9fd21108d844d38af83e0b9b6a",
+          "another_position": 21,
+          "another": "172b46516c919fa213da912d3407d386b527c24b3d218fec5e330610476d492d"
+        },
+        {
+          "position": 9,
+          "group": "control",
+          "normalized": "72ce6de6da4c56980acda163c2fa941644f85a43f73933890842716258d134de",
+          "q": "49fd2d54b5ecdd584df4beff367a78dc5b3b4d3672b07a46487f2565f814c2ac",
+          "a": "9c893476a51d0b5fc28817a4ce9dc259693ff3421a320d808ab961de17a60436",
+          "rival_position": 28,
+          "rival": "379ac1317b3fc35f594201c9ef5e788d20461680738fb6dc8cb6104dec289b9f",
+          "another_position": 19,
+          "another": "a28cdfb7a14485726f3c165016fd27eb84a6288c98f5d2d89f5b405a4cc9d2be"
+        },
+        {
+          "position": 10,
+          "group": "control",
+          "normalized": "2db452e75438122f5d777cc80a469967789da48d83cfdaa912ece9b44e04995f",
+          "q": "d549bc736231d762cc610f06f0883394eea1026e084104450f19e348ad266721",
+          "a": "f4df42f2032101c63499acf205a59b69bebf159b8d116ff5bdbd9b727775084b",
+          "rival_position": 8,
+          "rival": "1cf5b1d039439296cf2ff86c940ae00d3a33d9d180cdbf994ec08d4d173ca284",
+          "another_position": 28,
+          "another": "379ac1317b3fc35f594201c9ef5e788d20461680738fb6dc8cb6104dec289b9f"
+        },
+        {
+          "position": 12,
+          "group": "control",
+          "normalized": "1be895c0f8447f7445e03dee116fd612e1f4d1260bb816786309cfcbd3fc1162",
+          "q": "0edfecb1abdcfbdcdca28347f3a37de6caad75821c78cf5ac1bfbc0255a34017",
+          "a": "fc329020b97dae4e2f6fba3f61d587ed75e0f1a8977c9bb4cbb6e1b0d2a2a740",
+          "rival_position": 13,
+          "rival": "770d23d5925baf0d1212f1549d246682379f9721844aeb524feef6b125587329",
+          "another_position": 14,
+          "another": "5c741817927c1db8611953209aedb4cb1386fea0dee9646d8a60e24a736638b1"
+        },
+        {
+          "position": 17,
+          "group": "focus",
+          "normalized": "5ea8d22ccfb384cc9c8709f9a2a95bdb3edcd56385ce987ac8ec8555f371d27e",
+          "q": "3f4bba0fea85e9406d0f11e04ef43cdddad41eec51c876ad83637f7d741d65cb",
+          "a": "2b200c3599269a61cb434ab3cb361e86460102ea788572d8095aa3706b32edd3",
+          "rival_position": 12,
+          "rival": "fc329020b97dae4e2f6fba3f61d587ed75e0f1a8977c9bb4cbb6e1b0d2a2a740",
+          "another_position": 15,
+          "another": "c302625b4e6c0044694d964d57ea1531c24fa476f3b9da578d4b32030d1eb9c3"
+        }
+      ],
+      "similar": [],
+      "repeated": []
+    }
+  },
+  "questions": {
+    "crown": [
+      [
+        "How many passengers can your biggest coach take? Does it have a restroom?",
+        [
+          4,
+          5,
+          2
+        ],
+        [
+          "DII",
+          "IDI"
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        "Can you collect us in Melbourne on a charter coach? Is there anywhere else in Australia that coach could pick us up?",
+        [
+          6,
+          2,
+          4
+        ],
+        [
+          "IDI",
+          "IDI"
+        ],
+        [
+          2
+        ]
+      ],
+      [
+        "Can we ask for a different stop on the school run? Who would need to sign off on it?",
+        [
+          1,
+          2,
+          6
+        ],
+        [
+          "IID",
+          "IID"
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        "Can I pay with a credit card by phone? Is there a surcharge for using it?",
+        [
+          3,
+          1,
+          6
+        ],
+        [
+          "DII",
+          "III"
+        ],
+        []
+      ]
+    ],
+    "ferry": [
+      [
+        "What time is the last ferry in summer? Does it finish earlier off season?",
+        [
+          2,
+          3,
+          6
+        ],
+        [
+          "IDI",
+          "IDI"
+        ],
+        [
+          2
+        ]
+      ],
+      [
+        "Do regular passengers get a cheaper deal on the ferry? Where should they pay during the quiet season?",
+        [
+          4,
+          6,
+          2
+        ],
+        [
+          "DII",
+          "IID"
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        "Does the school bus get priority in the queue? What about ambulances?",
+        [
+          6,
+          5,
+          2
+        ],
+        [
+          "IDI",
+          "IDI"
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      [
+        "Are the Chappy and Falmouth ferries connected as companies? Can I bring a pet on either one?",
+        [
+          3,
+          2,
+          6
+        ],
+        [
+          "IID",
+          "III"
+        ],
+        [
+          1
+        ]
+      ]
+    ],
+    "oasis": [
+      [
+        "Can I take an evening cruise on a Friday? How much time should I allow for the cruise itself?",
+        [
+          6,
+          5,
+          3
+        ],
+        [
+          "IID",
+          "DII"
+        ],
+        []
+      ],
+      [
+        "If my ticket is general admission will I definitely get a seat? How early can I start boarding?",
+        [
+          9,
+          5,
+          6
+        ],
+        [
+          "DII",
+          "IDI"
+        ],
+        [
+          1
+        ]
+      ],
+      [
+        "Do cruises still sail in the rain? If one is called off because of a storm how will I hear about it?",
+        [
+          3,
+          7,
+          10
+        ],
+        [
+          "IID",
+          "IID"
+        ],
+        []
+      ],
+      [
+        "Is there wheelchair access at ground level? Can I take it up to the top deck too?",
+        [
+          9,
+          2,
+          7
+        ],
+        [
+          "IDI",
+          "III"
+        ],
+        []
+      ]
+    ]
+  }
+}

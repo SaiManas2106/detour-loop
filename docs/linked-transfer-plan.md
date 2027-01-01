@@ -1,0 +1,9 @@
+# Does the first passage improve when the editor asks to inspect all sources?
+
+The five-site comparison showed unchanged suggestion counts. An exploratory look at its linked examples suggested that rewriting might improve the ordering of passages below the threshold. This observation motivated a separate test. Keep the [frozen reader](../linked_review.py) and the original evaluation untouched.
+
+Use the subsequent three qualifying sites already fetched in the same search. Crown and Chappy qualified. Misty Fjords missed the sampling criteria and the Lake George page did not parse. OASIS qualified. Their selected source texts were outside the initial five-site comparison. The [12 new questions](../data/linked-transfer.json) are written for this test. Each part uses the same three passages, indexed by one-based row in its own site's sample. Three second parts have no support. Lock questions, judgments, original and revised ranking policy before scoring. The author could inspect the wording and reformulations before scoring. These are development-team probes, not an external benchmark.
+
+For the 21 answerable parts report how often the first text is correct for the original, wording-only and linked query, with original and reversed passage order. Sort descending by existing independent passage score with a text digest tie-break. Count individual losses and gains, both parts found, and results when dropping each site. This separate analysis is conditional on an answer being present. It **cannot** measure precision or establish whether an answer exists. Always show the full three passages if an editor requests this view. Do not promote the first one.
+
+Also evaluate the unchanged one-passage suggestion policy on **all** 24 parts including the gaps. Report precision, recall and any loss of correct decisions. Do not optimize the cutoff, rewrite a question, or change the reader or key on the basis of results.
