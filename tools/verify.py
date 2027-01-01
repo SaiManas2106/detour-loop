@@ -312,6 +312,7 @@ def main():
         ("Fresh fact retrieval and clause checks", [*PYTHON, "tools/witness_audit.py"]),
         ("Replacement evidence and offline handoffs", [*PYTHON, "tools/context_guard_audit.py"]),
         ("Independent passage alignment", [*PYTHON, "tools/alignment_audit.py"]),
+        ("Manual review order on new sources", [*PYTHON, "tools/reading_audit.py"]),
         ("Sprite restart and saved citations", [*PYTHON, "tools/citation_page.py"]),
         ("Pinecone review freshness", [*PYTHON, "tools/citation_page.py", "--check"]),
         ("review marks and expired estimates", [*PYTHON, "tools/review_marks.py"]),
