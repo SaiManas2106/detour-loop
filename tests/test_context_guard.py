@@ -21,6 +21,10 @@ class ContextGuardTests(TestCase):
         self.assertNotIn("lost_referent", issues("Where is that coach?", "Airport coach at B",
                                                  "Beach coach at A"))
 
+    def test_answer_need_not_repeat_question_word(self):
+        lost = issues("Where do I reserve?", "See where to book here.", "Book online.")
+        self.assertNotIn("missing_place", lost)
+
     def test_still_present_is_not_rejudged(self):
         lines = {"a": "Breakfast only.", "b": "The doors shut.", "c": "Other notices."}
         signals = tuple(dict.fromkeys(lines, 0) for _ in range(4))

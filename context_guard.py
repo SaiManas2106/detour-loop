@@ -12,7 +12,6 @@ from sentence_witness import anchors, pattern, locate
 
 # These concern what the passenger is asking about, not a particular station or operator.
 FACETS = {
-    "place": r"where|location|which (?:gate|stop|platform|bay|terminal|entrance)",
     "amount": r"how much (?:is|are|does|do|will)|cost|price|rate|fee",
     "frequency": r"frequency|how often|how frequently",
     "meal": r"meal\w*|lunch\w*|food|eat\w*|catering|breakfast|dining|snacks?|refreshments?",
