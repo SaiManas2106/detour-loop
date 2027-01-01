@@ -1,0 +1,206 @@
+{
+  "triples": {
+    "bay": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DDI",
+      "III",
+      "DDI",
+      "DII",
+      "DII"
+    ],
+    "cardiff": [
+      "DII",
+      "DII",
+      "DDI",
+      "DDU",
+      "DID",
+      "DII",
+      "DDD",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "florida": [
+      "III",
+      "DII",
+      "UII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DID"
+    ],
+    "rocky": [
+      "DDD",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DDD",
+      "DII",
+      "DID"
+    ],
+    "bus": [
+      "DII",
+      "DII",
+      "DDI",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "city": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DIU"
+    ]
+  },
+  "indirect": {
+    "bay": [
+      [
+        1,
+        1
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        9,
+        1
+      ]
+    ],
+    "cardiff": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        7,
+        3
+      ]
+    ],
+    "florida": [
+      [
+        5,
+        1
+      ],
+      [
+        8,
+        1
+      ],
+      [
+        9,
+        3
+      ]
+    ],
+    "rocky": [
+      [
+        1,
+        3
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        8,
+        3
+      ]
+    ],
+    "bus": [
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        1
+      ]
+    ],
+    "city": []
+  },
+  "conditions": {
+    "bay": [
+      1,
+      2,
+      4,
+      6,
+      7,
+      8,
+      9
+    ],
+    "cardiff": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10
+    ],
+    "florida": [
+      2,
+      3,
+      5,
+      6,
+      7,
+      8
+    ],
+    "rocky": [
+      1,
+      3,
+      5,
+      6,
+      7
+    ],
+    "bus": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7
+    ],
+    "city": [
+      1,
+      3,
+      4,
+      5
+    ]
+  },
+  "notes": [
+    "A payment method alone does not establish a payment plan. Mobility and age are separate conditions.",
+    "Historical causes can illustrate a possible cancellation. A conditional weather-only remedy is useful if scoped accordingly.",
+    "A route explicitly listing the exact destinations and accommodation can imply coverage. Premium private event rides alone leave a general sharing policy uncertain.",
+    "An affiliation program alone does not establish commission. Generic arrangements do not confirm a specific group size."
+  ]
+}
