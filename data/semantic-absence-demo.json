@@ -1,0 +1,92 @@
+{
+  "bike": {
+    "question": "Can I bring a bicycle on the airport coach?",
+    "lines": {
+      "door": "The first coach departs from Terminal 2 at six in the morning.",
+      "refund": "Cancel a reservation at least a day before departure for a full refund.",
+      "rack": "You can bring a bicycle if you reserve a space in the luggage trailer."
+    },
+    "selected": [
+      "door"
+    ],
+    "scores": {
+      "door": [
+        -0.6677600145339966,
+        -7.304290771484375
+      ],
+      "refund": [
+        -0.35230201482772827,
+        -11.139687538146973
+      ],
+      "rack": [
+        2.8738787174224854,
+        4.3893609046936035
+      ]
+    },
+    "margins": {
+      "door": -5.54092001914978,
+      "refund": -6.490357875823975,
+      "rack": 3.482779383659363
+    }
+  },
+  "assist": {
+    "question": "Can a wheelchair user book help at the platform?",
+    "lines": {
+      "entrance": "The main entrance faces the south car park.",
+      "platform": "Trains for the airport leave from platform 3.",
+      "booking": "Call the station before your visit to reserve wheelchair assistance at the platform."
+    },
+    "selected": [
+      "platform"
+    ],
+    "scores": {
+      "entrance": [
+        -0.6315191984176636,
+        -11.383380889892578
+      ],
+      "platform": [
+        -0.027804208919405937,
+        -9.378164291381836
+      ],
+      "booking": [
+        -3.5082783699035645,
+        3.0661706924438477
+      ]
+    },
+    "margins": {
+      "entrance": -4.5568786561489105,
+      "platform": -7.142909184098244,
+      "booking": 0.7324740886688232
+    }
+  },
+  "receipt": {
+    "question": "Is there a charge for changing my departure time?",
+    "lines": {
+      "schedule": "The booking desk is open until noon on Saturday.",
+      "fare": "Children under five can travel for free when an adult has a ticket.",
+      "change": "There is no fee to move your reservation to a different departure time."
+    },
+    "selected": [
+      "fare"
+    ],
+    "scores": {
+      "schedule": [
+        -0.1815621554851532,
+        -10.949934005737305
+      ],
+      "fare": [
+        -0.723134458065033,
+        -10.408984184265137
+      ],
+      "change": [
+        2.498080253601074,
+        4.801236152648926
+      ]
+    },
+    "margins": {
+      "schedule": -4.547651410102844,
+      "fare": -2.8529796078801155,
+      "change": 5.421691179275513
+    }
+  }
+}

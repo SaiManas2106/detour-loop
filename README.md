@@ -24,7 +24,7 @@ For a second case, [find the last boat, then withdraw its departure time](https:
 
 **Does the answer cover this passenger?** [Compare a child travel question with an unrelated baggage policy](docs/wording-review.md). On 100 clear pairs from 12 more sites, with no shared four-word sequence against 1,184 earlier questions, `--coverage` caught one more gap and retained every earlier warning. Precision was 82.6% and recall was 57%. The single primary gain came from one site.
 
-**What if the answer is missing?** [Try the separate reading aid](docs/pointer-review.md). On 50 more questions, it pointed to 40 sufficient passages and abstained on ten. When we removed the published answers, it still suggested a passage for 11 of 46 questions with no sufficient alternative. Suggestions never clear an editor’s warning.
+**What if the answer is missing?** [Remove a wheelchair booking instruction and inspect the result](docs/passage-support-review.md). In a test on 12 new sites, the experimental reader caught 19 of 95 missing answers. It reduced unsupported suggestions from 32 to 31 and lost one useful answer in a separate comparison. The [earlier reader](docs/pointer-review.md) and all editorial warnings remain available.
 
 **Do I need a reservation? How early can I reserve?** [Try the same driver instruction against both questions](docs/booking-review.md). In a 12-site test the optional `--booking` check reduced false prompts from 22 to 18 across 105 clear pairs and kept all 63 useful warnings. Precision reached 77.8% with 60.0% recall. All four improvements involved familiar phrasing. A separate indirect-answer experiment on eight more sites showed no gain and remains outside the editor.
 

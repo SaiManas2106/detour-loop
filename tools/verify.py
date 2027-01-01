@@ -294,6 +294,8 @@ def main():
         ("Booking facts and indirect answers", [*PYTHON, "tools/booking_audit.py"]),
         ("Conditions and unfamiliar questions", [*PYTHON, "tools/wording_audit.py"]),
         ("Read-only evidence pointers", [*PYTHON, "tools/pointer_audit.py"]),
+        ("Local passage fit", [*PYTHON, "tools/fit_passages.py"]),
+        ("Missing evidence and withdrawn passages", [*PYTHON, "tools/absence_audit.py"]),
         ("Sprite restart and saved citations", [*PYTHON, "tools/citation_page.py"]),
         ("Pinecone review freshness", [*PYTHON, "tools/citation_page.py", "--check"]),
         ("review marks and expired estimates", [*PYTHON, "tools/review_marks.py"]),
