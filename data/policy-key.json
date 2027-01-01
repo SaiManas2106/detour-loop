@@ -1,0 +1,166 @@
+{
+ "triples": {
+  "guelph": [
+   "UII",
+   "III",
+   "DID",
+   "DII",
+   "DII",
+   "III",
+   "DII",
+   "DII",
+   "III",
+   "DII"
+  ],
+  "irish": [
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "UUI"
+  ],
+  "sind": [
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DDI",
+   "DII",
+   "DII"
+  ],
+  "reg": [
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DUI",
+   "DII",
+   "DII",
+   "DII"
+  ],
+  "family": [
+   "DII",
+   "DDD",
+   "DII",
+   "DDD",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII"
+  ],
+  "dieppe": [
+   "DID",
+   "DII",
+   "DII",
+   "III",
+   "DII",
+   "DII",
+   "DID",
+   "DDI",
+   "DII",
+   "DII"
+  ]
+ },
+ "indirect": {
+  "guelph": [
+   [3, 3],
+   [8, 1]
+  ],
+  "irish": [
+   [4, 1]
+  ],
+  "sind": [],
+  "reg": [],
+  "family": [
+   [2, 3]
+  ],
+  "dieppe": [
+   [1, 3],
+   [7, 3]
+  ]
+ },
+ "conditions": {
+  "guelph": [
+   1,
+   3,
+   4,
+   5,
+   7,
+   8
+  ],
+  "irish": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "sind": [
+   1,
+   2,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "reg": [
+   1,
+   2,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "family": [
+   1,
+   3,
+   4,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "dieppe": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ]
+ },
+ "notes": {
+  "order": "One-based sample and passage. Published first, two closest alternatives in order. D sufficient, I insufficient, U uncertain. Project judgments before scoring.",
+  "guelph": "1 a pass exists but a fare difference is unclear. 3 a valid transfer is an accepted fare. 6 and 9 an unspecified link alone is insufficient in extracted text. 8 the invitation to place an ad establishes an offer.",
+  "irish": "Travel vouchers and supermarket codes are distinct. 4 carrying a balance forward implies partial redemption. 6 a refund rule on the used portion alone is insufficient. 10 promotion terms and a blanket exclusion conflict. Both marked uncertain.",
+  "sind": "6 an EU citizen rule lacks the wider scope. 8 the amenities list explicitly includes Internet. 9 the response gives the cheapest day of departure.",
+  "reg": "3 and 4 tap requirements omit the mechanism. 7 delayed authorization may involve insufficient funds but is not necessarily a card rejection.",
+  "family": "2 each specific family-friendly accommodation is an acceptable example. 4 both related seating policies explicitly cover sitting together. 8 sitting together does not tell when seats are allocated.",
+  "dieppe": "1 serving areas without regular service gives the purpose. 4 referring to an unavailable map omits geographic boundaries. 7 route optimization can select a different stop. 9 the booking window alone does not establish that several reservations can be held."
+ }
+}
