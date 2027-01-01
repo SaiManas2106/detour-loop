@@ -1,0 +1,184 @@
+{
+  "topics": {
+    "mull": "BBOBDBOEOOB",
+    "anc": "OOBBOEBB",
+    "city": "BBODOOBBBBBBB",
+    "nrc": "OBBBBBBO",
+    "rein": "OBOOBBBBBB",
+    "whistler": "BBBOOBOOBO",
+    "rider": "BBOOOBBO",
+    "speed": "BBBBBBBOOOB"
+  },
+  "triples": {
+    "mull": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "anc": [
+      "DII",
+      "III",
+      "DII",
+      "DDI",
+      "DII",
+      "III",
+      "DDI",
+      "DII"
+    ],
+    "city": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DID",
+      "DII",
+      "DII",
+      "DII",
+      "UII",
+      "DDD",
+      "DUI",
+      "DDI",
+      "DID"
+    ],
+    "nrc": [
+      "DII",
+      "DII",
+      "III",
+      "III",
+      "III",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "rein": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DDI",
+      "DII"
+    ],
+    "whistler": [
+      "DII",
+      "DDI",
+      "DII",
+      "UII",
+      "DID",
+      "DDI",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "rider": [
+      "DII",
+      "DII",
+      "DII",
+      "III",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "speed": [
+      "DDD",
+      "DII",
+      "DDD",
+      "DDI",
+      "DDI",
+      "DDI",
+      "UII",
+      "DDD",
+      "DDD",
+      "DII",
+      "DII"
+    ]
+  },
+  "indirect": {
+    "mull": [],
+    "anc": [],
+    "city": [
+      [
+        1,
+        1
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        10,
+        3
+      ]
+    ],
+    "nrc": [],
+    "rein": [
+      [
+        4,
+        1
+      ]
+    ],
+    "whistler": [
+      [
+        2,
+        2
+      ],
+      [
+        5,
+        1
+      ],
+      [
+        5,
+        3
+      ],
+      [
+        6,
+        2
+      ]
+    ],
+    "rider": [
+      [
+        2,
+        1
+      ]
+    ],
+    "speed": [
+      [
+        4,
+        2
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        6,
+        2
+      ]
+    ]
+  },
+  "notes": {
+    "order": "A triple follows the position of each question in the manifest. The corresponding answer comes first, then the two nearest different passages on that page. Indirect answers are a subset of D, indexed by one-based question and passage.",
+    "rubric": "D answers the request, I is insufficient including partial or redirect-only, U is uncertain. Topics are B booking, E eligibility, I inclusion, D discount and O other. Read a passage on its own with the question. An opening yes to a different question does not supply an explicit policy.",
+    "mull": "Advance advice plus conditional sale aboard answers both parts. A free age band alone gives no upper limit for a child ticket.",
+    "anc": "A schedule link or headway supplies no time for the next departure. Both rescheduling statements qualify. Permission for service animals leaves ordinary pets unresolved.",
+    "city": "Managing an account reservation gives a route for amendments. Redemption alone does not imply issuing gift cards. Moving funds to one does. A private event quote procedure establishes availability. The voucher wording and the distinction between private charters and group bookings are uncertain.",
+    "nrc": "Priority boarding does not establish a right to a specific seat. A recommendation alone leaves the special event requirement unanswered. A contract referral supplies no cancellation term.",
+    "rein": "The clock difference explains and implies elapsed return time. A specific email instruction gives a method to request a reservation. The cost of a late walk-up is not a last minute reservation procedure.",
+    "whistler": "Adding legs separately implies one-way sales. Walk-on instructions with airport assistance support airport booking. An online credit card restriction alone is uncertain for cash generally. Processing time and manual review each explain possible confirmation delays.",
+    "rider": "Occasional airport availability implies a possible alternative to advance booking. A quote referral with cost drivers supplies no actual price.",
+    "speed": "Boarding or terminal instructions can imply the purchase timing. A check-in request for the excursion implies same-day availability and vice versa. Contact in advance may differ from mandatory reservation. Specific route timing or payment options qualify with their stated scope."
+  }
+}
