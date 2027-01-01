@@ -4,6 +4,8 @@ A passenger has a voucher because their train was cancelled. Who issues it, and 
 
 ## Try the review
 
+[Open the voucher exercise in the browser](https://saimanas2106.github.io/detour-loop/demo/#split). Select **Split the question**, then **Withdraw express rule**. The first two search lists come from the private run. The withdrawal uses scripted choices on a local replay.
+
 From a clean checkout with Python 3.11 or newer, run these offline. No credentials, model installation or network required.
 
 ```sh

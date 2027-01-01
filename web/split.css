@@ -1,0 +1,35 @@
+#minuteReview[data-frame="split"] #minuteBody>* {padding:clamp(20px,3vw,31px)}
+#minuteReview[data-frame="split"] #minuteTitle {font-size:clamp(28px,3.2vw,37px)}
+#minuteReview .spList {padding:0;list-style:none;display:grid;gap:10px;margin:18px 0 8px}
+#minuteReview .spQuote {padding:12px 15px;border-radius:10px;border:1px solid #477085;background:#1a3b50}
+#minuteReview .spQuote div {display:flex;justify-content:space-between;align-items:baseline;color:#b5eee7;font-size:14px;gap:6px;flex-wrap:wrap}
+#minuteReview .spQuote small {font:12px var(--mono);color:#e0e9f2}
+#minuteReview .spQuote p {font-size:16px;margin-top:5px}
+#minuteReview .spCheck,#minuteReview .spGone {border-color:#f5b87c}
+#minuteReview :is(.spCheck,.spGone) b {color:#ffd2a3}
+#minuteReview .spGone p {text-decoration:line-through;color:#e3eaf1}
+#minuteReview .spQuote mark {color:inherit;background:transparent;font-weight:700}
+#minuteReview .spFound {border-color:#68d6c1;background:#12484c}
+#minuteReview[data-frame="split"] h4 {font-size:25px;letter-spacing:-.03em;line-height:1.15;margin:0 0 10px}
+#minuteReview .spChart {display:grid;gap:16px;margin:22px 0}
+#minuteReview .spRow {display:grid;grid-template-columns:1fr auto;align-items:baseline;font-size:15px;gap:5px 10px}
+#minuteReview .spRow b {font-size:19px;font-variant-numeric:tabular-nums}
+#minuteReview .spRow div {grid-column:1/-1;display:grid;grid-template-columns:repeat(15,1fr);gap:4px}
+#minuteReview .spRow i {background:#e5ecef;height:19px;border-radius:3px}
+#minuteReview .spRow i.spOn {background:#56768f}
+#minuteReview .spRow+.spRow i.spOn {background:#067668}
+#minuteReview p.spNote {border-left:3px solid #088171;background:#edf8f5;padding:11px 15px;color:#114d47}
+#minuteReview[data-frame="split"] details {margin-top:10px}
+#minuteReview[data-frame="split"] summary {display:list-item;cursor:pointer;font-size:14px;font-weight:650;padding:9px 0}
+#minuteReview[data-frame="split"] details p {font-size:15px}
+#minuteReview[data-frame="split"] .mrRight details {border-color:#d0dce3}
+#minuteReview[data-frame="split"] .mrRight summary {color:#07574c}
+#minuteReview[data-frame="split"] .mrRight details p {color:#354e61}
+#minuteReview #mrSplit {color:#abede6;background:none;display:block;margin:4px 0 0;padding:9px 0;text-align:left;border:0;text-decoration:underline;text-underline-offset:4px;font-size:15px}
+@media(max-width:740px) {
+  #minuteReview[data-frame="split"] #minuteBody>* {padding:18px}
+  #minuteReview .spQuote {padding:9px 12px}
+  #minuteReview .spQuote p {font-size:15px}
+  #minuteReview[data-frame="split"] #minuteNext {font-size:14px;gap:4px;padding-inline:12px}
+  #minuteReview[data-frame="split"] #minuteNext span {white-space:normal}
+}

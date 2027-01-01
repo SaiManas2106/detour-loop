@@ -10,7 +10,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools import clock_audit, closure_edits, field_loss, number_edits, reach, replay, second_look, workload, where_lift
-from tools import minute_review, shift_demo, shortlist
+from tools import minute_review, shift_demo, shortlist, split_demo
 
 
 def alternative():
@@ -167,10 +167,10 @@ def build(movie=None):
     brief = brief.replace('src="/mark.svg"', f'src="{mark}"')
     css = "\n".join((folder / f).read_text(encoding="utf-8") for f in
                     ("brief.css", "outcomes.css", "decision.css", "locations.css", "shortlist.css", "minute.css",
-                     "boston_shift.css"))
+                     "boston_shift.css", "split.css"))
     script = "\n".join((folder / f).read_text(encoding="utf-8") for f in
                        ("outcomes.js", "decision.js", "locations.js", "shortlist.js", "boston_shift.js",
-                        "minute.js", "brief.js"))
+                        "split.js", "minute.js", "brief.js"))
     # Keep the new field comparison separate from the verified Sprite replay.
     field = json.dumps(reach.public(), ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     panel = '<script type="application/json" id="fieldAudit">' + field + '</script>'
@@ -202,6 +202,8 @@ def build(movie=None):
     panel += '<script type="application/json" id="clockAudit">' + clock + '</script>'
     minute = json.dumps(minute_review.build(data, json.loads(clock)), separators=(",", ":"))
     panel += '<script type="application/json" id="minuteAudit">' + minute + '</script>'
+    split = json.dumps(split_demo.build(), separators=(",", ":")).replace("<", r"\u003c")
+    panel += '<script type="application/json" id="splitAudit">' + split + '</script>'
     shift = json.dumps(shift_demo.build(data), separators=(",", ":")).replace("<", r"\u003c")
     panel += '<script type="application/json" id="shiftAudit">' + shift + '</script>'
     search = json.dumps(shortlist.calculate(), separators=(",", ":")).replace("<", r"\u003c")

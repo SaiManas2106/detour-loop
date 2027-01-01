@@ -21,7 +21,7 @@ REPO = "https://github.com/SaiManas2106/detour-loop"
 RULES = "https://fly.io/hackmas/"
 FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfyfa0GMCBakU0rt54H54aFKYaVroS7R0yL96fNtbItREuRxg/viewform"
 ENTRY_DEMO = SITE + "demo/#minute"
-DEMO_BUILD = "450379d0ae167363cc2f9da1b9e9ba2c633a63ad28a2c2f5f158b7b46064aae8"
+DEMO_BUILD = "ff26e9b53a6a7090ec505ed5dc38e725979f68cde3db3b8b9233a95cc4241339"
 DESCRIPTION = ("Detour Loop shows transit editors which directions to pause when two elevator outage notices "
                "send riders in a circle. It runs on a Fly Sprite, uses the Pinecone connector to find related "
                "draft lines and reopens the review when an estimate expires.")
@@ -207,7 +207,7 @@ def guide(f):
 
 **Can we reuse a sentence after the source changes?** [Follow the entrance line]({SITE}demo/#shift). Compare full text with meaning, withdraw the line and restore it. The poster and helpline still need review. The Sprite remembered the four copies across a program restart. [Inspect all 60 new questions](boston-shift.md) or run `node tools/recount_shift.cjs` to check the comparison.
 
-**Does searching one fact at a time work on new questions?** On [20 new questions about familiar fictional drafts](witness-review.md), Pinecone’s semantic search found both lines for 14 of 15 fully answerable questions, up from 8 using the whole question. It used two searches instead of one and kept two reading slots. It also offered a line for every missing fact. Run `python -B tools/witness_review.py W07 --withdraw marsh07` to try the handoff.
+**Can a local bus rule answer an express fare question?** [Split the voucher question](https://saimanas2106.github.io/detour-loop/demo/#split), withdraw the express rule and restore it. Only the fare needs another look. On [20 new questions about familiar fictional drafts](witness-review.md), Pinecone’s semantic search found both lines for 14 of 15 fully answerable questions, up from 8 using the whole question. It used two searches instead of one and kept two reading slots. It also offered a line for every missing fact. Run `python -B tools/witness_review.py W07 --withdraw marsh07` to try the handoff.
 
 **What did Pinecone and the Sprite each contribute?** [Try a separate, fictional shift]({SITE}citations/). Ask for the last boat. Pinecone’s full-text pair misses the ferry. Meaning and hybrid both find it. Withdraw the departure after a program restart. The two answers that cited it reopen without a new search. [Inspect the five-query run](citations.md).
 

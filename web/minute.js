@@ -7,7 +7,7 @@ function createMinuteReview(recording, audit, timing, fragment){
   const drafts=Object.fromEntries(conflict.drafts.map(d=>[d.id,d]));
   const record=JSON.parse($('#shiftAudit').textContent);
   const shift=createBostonShift(record,conflict);
-  let copyState=-1;
+  let copyState=-1, splitStep=-1;
   const trace='<button class="bsTrace" data-trace>Follow the entrance line <span aria-hidden="true">→</span></button>';
   const source=lift=>conflict.notices.find(n=>n.lift===lift);
   const links=uniqueEdges(conflict.links.filter(e=>e.use==='exit'));
@@ -144,6 +144,29 @@ function createMinuteReview(recording, audit, timing, fragment){
     (focusAction?body.querySelector('[data-source="'+focusLine+'"]'):$('#minuteTitle')).focus({preventScroll:!focusAction});
     announce.textContent=$('#minuteTitle').textContent+' '+body.querySelector('.mrIntro').textContent;
   }
+  function showSplit(step){
+    splitStep=step;
+    const view=splitExercise(step);
+    fragment('split');
+    dialog.dataset.frame='split';
+    dialog.querySelector('.mrHead strong').hidden=true;
+    dialog.querySelector('.mrBottom small').textContent='Recorded search · Fictional draft · Local exercise';
+    label.textContent='Pinecone + Sprite · '+(step+1)+' / 4';
+    bar.style.setProperty('--progress',((step+1)*25)+'%');
+    back.disabled=false;
+    $('#minuteRestart').hidden=true;
+    next.querySelector('span').textContent=view.action;
+    body.innerHTML=view.html;
+    body.scrollTop=0;
+    announce.textContent='';
+    if(dialog.open)$('#minuteTitle').focus({preventScroll:true});
+  }
+  function returnHandoff(){
+    frame=4;
+    fragment('minute');
+    render();
+    $('#mrSplit').focus();
+  }
   function handoff(){
     const all=timing.periods.all, delay=timing.incident.delay;
     const gap=Math.floor(delay/3600)+' h '+Math.floor(delay%3600/60)+' min '+delay%60+' s';
@@ -153,7 +176,8 @@ function createMinuteReview(recording, audit, timing, fragment){
     return intro('Boston · '+time(update.at).slice(0,5),'Both notices now mention Wood Island. Keep the two lines paused until operations confirms the alternative.',
       '<ol class="mrTimeline"><li><time>'+time(timing.incident.due)+'</time><span>Estimates expired</span></li>'+edits+'</ol>'+
       '<div class="mrGap"><b>'+gap+'</b> until the first edit</div>'+
-      '<button class="bsTrace" id="mrCopies">Pinecone + Sprite · Trace copies <span aria-hidden="true">→</span></button>')+
+      '<button class="bsTrace" id="mrCopies">Pinecone + Sprite · Trace copies <span aria-hidden="true">→</span></button>'+
+      '<button id="mrSplit">Try two searches on one question <span aria-hidden="true">→</span></button>')+
       panel('Across '+fmt(all.ids)+' Boston alerts','<p>Detour Loop kept <b>'+fmt(all.clock)+' deadline checks</b> and avoided <b>'+fmt(all.stale)+' obsolete reminders</b>.</p>'+
         '<table><caption>Additional checks beyond source updates</caption><thead><tr><th scope="col">Method</th><th scope="col">Due checks</th><th scope="col">Obsolete</th></tr></thead><tbody>'+
         row('Updates only',0,0)+row('Every deadline',all.clock,all.stale)+row('Detour Loop',all.clock,0)+'</tbody></table>'+
@@ -161,6 +185,7 @@ function createMinuteReview(recording, audit, timing, fragment){
         '<div class="mrLinks">'+link('reminders','Verify counts')+link('search','Compare search')+'</div>');
   }
   function render(){
+    splitStep=-1;
     copyState=-1;
     if(shift.active)return shift.render();
     dialog.querySelector('.mrHead strong').hidden=false;
@@ -191,20 +216,22 @@ function createMinuteReview(recording, audit, timing, fragment){
     selected.clear();
   }
   function close(){
-    const direct=location.hash==='#shift'||location.hash==='#facts';
+    const direct=location.hash==='#shift'||location.hash==='#facts'||location.hash==='#split';
     dismiss();
     if(direct||location.hash==='#minute')fragment('boston');
     $(direct?'#openShift':'#openMinute')?.focus();
   }
-  function open(direct=false,facts=false){
+  function open(direct=false,facts=false,split=false){
     reset();
     fragment(facts?'facts':direct?'shift':'minute');
-    if(direct)shift.start(facts);
+    if(split)showSplit(0);
+    else if(direct)shift.start(facts);
     dialog.showModal();
     $('#minuteTitle').focus({preventScroll:true});
   }
   body.addEventListener('click',e=>{
     if(shift.active)return shift.click(e);
+    if(e.target.closest('#mrSplit'))return showSplit(0);
     if(e.target.closest('#mrCopies')){
       activeLine='m01';
       return showCopies(0);
@@ -233,12 +260,14 @@ function createMinuteReview(recording, audit, timing, fragment){
   }
   body.addEventListener('change',e=>{if(shift.active)shift.change(e)});
   next.onclick=()=>{
+    if(splitStep>=0)return splitStep===3?returnHandoff():showSplit(splitStep+1);
     if(shift.active)return shift.advance(1,leaveShift);
     if(copyState>=0)return shift.start();
     if(frame===4)return close();
     frame++;render();
   };
   back.onclick=()=>{
+    if(splitStep>=0)return splitStep===0?returnHandoff():showSplit(splitStep-1);
     if(shift.active)return shift.advance(-1,leaveShift);
     if(copyState>=0){render();return $('#mrCopies').focus()}
     if(frame>0){frame--;render()}
