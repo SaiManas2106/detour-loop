@@ -1,0 +1,134 @@
+{
+  "triples": {
+    "adelaide": [
+      "DDI",
+      "DDD",
+      "DII",
+      "DII",
+      "DDD",
+      "III",
+      "DDI"
+    ],
+    "alpine": [
+      "DII",
+      "DII",
+      "DII",
+      "UII",
+      "DII",
+      "DII",
+      "DII",
+      "DDI",
+      "DII",
+      "DII"
+    ],
+    "bigbus": [
+      "DII",
+      "DDI",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DDI"
+    ],
+    "brecon": [
+      "DII",
+      "DII",
+      "DII",
+      "DDI",
+      "DII",
+      "DII",
+      "III",
+      "DII",
+      "DII"
+    ]
+  },
+  "indirect": {
+    "adelaide": [
+      [
+        3,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        7,
+        2
+      ]
+    ],
+    "alpine": [
+      [
+        1,
+        1
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ]
+    ],
+    "bigbus": [
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        7,
+        2
+      ]
+    ],
+    "brecon": [
+      [
+        4,
+        2
+      ],
+      [
+        6,
+        1
+      ]
+    ]
+  },
+  "conditions": {
+    "adelaide": [
+      1,
+      2,
+      5,
+      6,
+      7
+    ],
+    "alpine": [
+      5,
+      7,
+      8,
+      9,
+      10
+    ],
+    "bigbus": [
+      2,
+      4,
+      5
+    ],
+    "brecon": [
+      3,
+      4,
+      5,
+      9
+    ]
+  }
+}
