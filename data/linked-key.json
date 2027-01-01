@@ -1,0 +1,169 @@
+{
+  "triples": {
+    "airport": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DDI",
+      "DII",
+      "DII",
+      "DDI",
+      "DII"
+    ],
+    "bus": [
+      "III",
+      "DII",
+      "DII",
+      "DII",
+      "DID",
+      "DII",
+      "DII",
+      "III",
+      "DII",
+      "DII"
+    ],
+    "captain": [
+      "DDI",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DUI"
+    ],
+    "car": [
+      "III",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "UII",
+      "DII"
+    ],
+    "coach": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "III",
+      "DII"
+    ]
+  },
+  "indirect": {
+    "airport": [
+      [
+        3,
+        1
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        9,
+        2
+      ]
+    ],
+    "bus": [
+      [
+        5,
+        3
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ]
+    ],
+    "captain": [
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        6,
+        1
+      ]
+    ],
+    "car": [
+      [
+        6,
+        1
+      ]
+    ],
+    "coach": [
+      [
+        3,
+        1
+      ],
+      [
+        5,
+        1
+      ]
+    ]
+  },
+  "conditions": {
+    "airport": [
+      1,
+      3,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "bus": [
+      2,
+      3,
+      4,
+      5,
+      7,
+      10
+    ],
+    "captain": [
+      1,
+      2,
+      3,
+      4,
+      7,
+      10
+    ],
+    "car": [
+      3,
+      5,
+      6,
+      7,
+      8
+    ],
+    "coach": [
+      2,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "notes": [
+    "Grade the extracted passage in isolation. A list introduction with no sizes, a pricing link without prices, a range claim without models and a request to call without an alcohol rule are insufficient.",
+    "The transfer question accepts a direct route with no other passengers. Changes allowing extra stops support more than one stop. A cardholder benefit establishes acceptance.",
+    "Wheelchair access on named vessels establishes availability, but a general majority does not establish access to a particular cruise. Vehicle insurance does not clearly specify personal driver coverage."
+  ]
+}

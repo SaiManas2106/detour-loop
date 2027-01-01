@@ -1,0 +1,217 @@
+{
+  "airport": [
+    [
+      "Could I arrange a return transfer in one booking? Is the same driver guaranteed on that trip?",
+      [
+        100,
+        60,
+        10
+      ],
+      [
+        "DII",
+        "DII"
+      ],
+      []
+    ],
+    [
+      "Can I request a transfer while abroad? What payment options do you accept for it?",
+      [
+        40,
+        50,
+        41
+      ],
+      [
+        "IID",
+        "DII"
+      ],
+      []
+    ],
+    [
+      "Are private day tours available? How far ahead should we book one of those?",
+      [
+        10,
+        50,
+        20
+      ],
+      [
+        "IDI",
+        "III"
+      ],
+      []
+    ]
+  ],
+  "bus": [
+    [
+      "Do the coaches have seat belts fitted? Can I drink wine on them?",
+      [
+        20,
+        30,
+        11
+      ],
+      [
+        "DII",
+        "IDI"
+      ],
+      [
+        2
+      ]
+    ],
+    [
+      "Can my booking include several drop-offs? Do I need to put down a deposit to hold it?",
+      [
+        40,
+        100,
+        50
+      ],
+      [
+        "IID",
+        "IDI"
+      ],
+      []
+    ],
+    [
+      "Do some coaches have bathrooms? Can we charge phones on those coaches?",
+      [
+        60,
+        11,
+        20
+      ],
+      [
+        "IDI",
+        "III"
+      ],
+      []
+    ]
+  ],
+  "captain": [
+    [
+      "Can wheelchair users go on a whale watching cruise? Is smoking allowed on that cruise?",
+      [
+        70,
+        11,
+        10
+      ],
+      [
+        "IDI",
+        "DII"
+      ],
+      []
+    ],
+    [
+      "Are children welcome aboard? Can they travel without a grown-up?",
+      [
+        30,
+        60,
+        40
+      ],
+      [
+        "IID",
+        "IID"
+      ],
+      [
+        2
+      ]
+    ],
+    [
+      "Are most scheduled cruises wheelchair friendly? Do they have step-free bathrooms?",
+      [
+        10,
+        20,
+        70
+      ],
+      [
+        "DII",
+        "III"
+      ],
+      []
+    ]
+  ],
+  "car": [
+    [
+      "Can you arrange a baby seat? Does it come at no extra charge?",
+      [
+        30,
+        71,
+        20
+      ],
+      [
+        "DII",
+        "DII"
+      ],
+      [
+        2
+      ]
+    ],
+    [
+      "If my flight gets moved do I have to reschedule my booking right away? Will changing it cost extra?",
+      [
+        70,
+        62,
+        60
+      ],
+      [
+        "IDI",
+        "IDI"
+      ],
+      [
+        2
+      ]
+    ],
+    [
+      "Can I get help with my baggage? How heavy can it be?",
+      [
+        90,
+        10,
+        20
+      ],
+      [
+        "IID",
+        "III"
+      ],
+      []
+    ]
+  ],
+  "coach": [
+    [
+      "How many people fit on the largest coach? Is there a fine for smoking on it?",
+      [
+        20,
+        90,
+        70
+      ],
+      [
+        "IID",
+        "DII"
+      ],
+      []
+    ],
+    [
+      "Is luggage space tight on the mini buses? What do you recommend adding if we take baggage on them?",
+      [
+        90,
+        70,
+        30
+      ],
+      [
+        "DII",
+        "DII"
+      ],
+      []
+    ],
+    [
+      "Could I be charged for cancelling a booking two days out? Can I transfer it to another person instead?",
+      [
+        50,
+        60,
+        40
+      ],
+      [
+        "IDI",
+        "III"
+      ],
+      [
+        1
+      ]
+    ]
+  ]
+}
