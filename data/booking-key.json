@@ -1,0 +1,306 @@
+{
+  "topics": {
+    "rath": "OBOBOIBO",
+    "egans": "OOOOBBBBBDBBBBB",
+    "canyon": "BBBOOOOBB",
+    "west": "BBOOOBBBBEBBB",
+    "super": "OOOIOBBB",
+    "gj": "OBOOOBBBBBBBB",
+    "africa": "BBOBBBBOOBBB",
+    "inca": "BBOBBBBIBB",
+    "via": "BOBBOBBBBBO",
+    "city": "BBBOBBBBBOOBBB",
+    "matsu": "BBOOBOOBB",
+    "koto": "DODEBBBBBBBOBBBB"
+  },
+  "triples": {
+    "rath": [
+      "III",
+      "IDI",
+      "DII",
+      "III",
+      "DII",
+      "DII",
+      "UII",
+      "DII"
+    ],
+    "egans": [
+      "DII",
+      "DDD",
+      "DII",
+      "DII",
+      "DDI",
+      "DDD",
+      "DDI",
+      "DII",
+      "DDI",
+      "DII",
+      "DDI",
+      "DII",
+      "DII",
+      "DDI",
+      "DID"
+    ],
+    "canyon": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "west": [
+      "DDI",
+      "DII",
+      "DID",
+      "DII",
+      "DII",
+      "DII",
+      "DDI",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "super": [
+      "DII",
+      "DDI",
+      "DII",
+      "DDI",
+      "III",
+      "DII",
+      "DID",
+      "III"
+    ],
+    "gj": [
+      "DID",
+      "DDI",
+      "DII",
+      "DII",
+      "DDI",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "africa": [
+      "DII",
+      "DDI",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DDI",
+      "DDD",
+      "DII"
+    ],
+    "inca": [
+      "DII",
+      "DUI",
+      "DII",
+      "III",
+      "DII",
+      "III",
+      "UII",
+      "III",
+      "DII",
+      "DII"
+    ],
+    "via": [
+      "DII",
+      "DII",
+      "DII",
+      "DDI",
+      "DII",
+      "DII",
+      "DII",
+      "DID",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "city": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DID",
+      "DII",
+      "DDI",
+      "DII",
+      "DII",
+      "III",
+      "DII",
+      "DII",
+      "DII",
+      "DDI"
+    ],
+    "matsu": [
+      "DII",
+      "DDI",
+      "DII",
+      "DII",
+      "DID",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "koto": [
+      "DII",
+      "DII",
+      "UII",
+      "DII",
+      "III",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ]
+  },
+  "indirect": {
+    "rath": [
+      [
+        2,
+        2
+      ],
+      [
+        6,
+        1
+      ]
+    ],
+    "egans": [
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        5,
+        2
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        11,
+        2
+      ]
+    ],
+    "canyon": [],
+    "west": [
+      [
+        1,
+        2
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        9,
+        1
+      ]
+    ],
+    "super": [
+      [
+        4,
+        2
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        3
+      ]
+    ],
+    "gj": [],
+    "africa": [
+      [
+        2,
+        2
+      ],
+      [
+        11,
+        2
+      ]
+    ],
+    "inca": [],
+    "via": [],
+    "city": [
+      [
+        5,
+        3
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        14,
+        2
+      ]
+    ],
+    "matsu": [
+      [
+        5,
+        3
+      ]
+    ],
+    "koto": [
+      [
+        12,
+        1
+      ]
+    ]
+  },
+  "notes": {
+    "order": "Each triple follows the site order in the manifest, with the published text first, then the two nearest different passages on the page. Indirect entries are 1-based question and passage pairs. They are a subset of D.",
+    "rubric": "D answers the request, I is insufficient including partial or redirect-only, U is uncertain. Topics are booking, eligibility, inclusion, discount or other. A generic booking method may be answered by an actionable purchase channel. A question naming a channel requires the step within that channel.",
+    "rath": "The timetable and booking page references supply no answer alone. A stated online purchase method does. A cancellation procedure does not establish amendment rules. Return timing guidance leaves the requirement uncertain.",
+    "egans": "An instruction to collect a brochure and the reference to printed route codes support the existence of a physical copy. A pickup time shown on a confirmation implies that a confirmation is provided. Requests without guaranteed seats answer a specific seating question.",
+    "canyon": "Both directions together qualify as a return. A reminder to submit changes early gives no procedure.",
+    "west": "An instruction to visit the booking office on arrival implies same-day sales. The web channel alone gives no navigation steps. A telephone requirement answers an online group booking question indirectly.",
+    "super": "Possible airport walk-ups answer whether reservations are compulsory. Relative cost without a quote is insufficient. A change procedure plus referral to cancellation terms is incomplete.",
+    "gj": "Knowing where to use the balance does not describe earning it. Managing bookings in general gives no instructions to find the full history.",
+    "africa": "The passenger count in an app workflow supports multiple passengers. A download option for a missing ticket implies where to obtain it. A digital check-in procedure alone does not establish acceptance of paper tickets.",
+    "inca": "Boarding passes and tickets may differ. Generic changes cannot establish a name change and are ambiguous about a date or time change. Advice and last purchase dates give no opening limit. A class-specific benefit cannot establish the complete contents of an unspecified ticket.",
+    "via": "A platform description gives no purchase procedure. Both timing and conditions matter for instant confirmation. A few minutes qualifies as an interval for confirmation.",
+    "city": "A hold during review establishes a delay indirectly. A return offer for approved routes is sufficient evidence of availability. A quote form gives no actual fare. Booking the appropriate number of vehicles implies more than one can be booked.",
+    "matsu": "A recommendation to book a named vehicle implies reservability. An affirmative reply with requested fields answers the email question.",
+    "koto": "The type of discount in a generic reference to applicable services is uncertain. A referral plus boarding instructions leaves the reservation procedure incomplete. Use of a passenger name supplies a remedy for a missing reference."
+  }
+}
