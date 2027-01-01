@@ -1,0 +1,148 @@
+{
+  "topics": {
+    "queens": "EEEEEEE",
+    "toronto": "OEEOODBOO",
+    "vintage": "EOOOEOOOOE",
+    "cape": "EOBOEOO",
+    "water": "OOIIOEBEEE",
+    "hudson": "EOEEEEE"
+  },
+  "triples": {
+    "queens": [
+      "DDI",
+      "DIU",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "toronto": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DID",
+      "DID",
+      "DII"
+    ],
+    "vintage": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "cape": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "water": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "hudson": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ]
+  },
+  "indirect": {
+    "queens": [],
+    "toronto": [
+      [
+        4,
+        1
+      ]
+    ],
+    "vintage": [],
+    "cape": [],
+    "water": [],
+    "hudson": [
+      [
+        7,
+        1
+      ]
+    ]
+  },
+  "conditions": {
+    "queens": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "toronto": [
+      1,
+      2,
+      3,
+      6,
+      7
+    ],
+    "vintage": [
+      1,
+      2,
+      5,
+      6,
+      7,
+      9,
+      10
+    ],
+    "cape": [
+      1,
+      3,
+      5
+    ],
+    "water": [
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "hudson": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "notes": {
+    "order": "One-based sample number and passage number. Each triple is the published answer and two BM25 rivals in order. D sufficient, I insufficient, U uncertain.",
+    "queens": "Sample 1 also has train-specific storage and seating options in its first rival. In sample 2 access for certified hearing dogs alone is uncertain for the broad request.",
+    "toronto": "Sample 4 uses a continuous cruise and suggests another service. Sample 7 has a second explicit group offer. Both seasons in sample 8 are responsive in isolation even though they disagree. Do not infer correctness.",
+    "vintage": "Sharps and sanitary bins have distinct uses.",
+    "hudson": "Sample 7 implies the exclusion of other boarding points by instructing everyone to board at one different station."
+  }
+}
