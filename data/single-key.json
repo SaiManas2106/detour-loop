@@ -1,0 +1,286 @@
+{
+  "triples": {
+    "syd": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "vip": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "groome": [
+      "DII",
+      "III",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "ohio": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "grass": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DDI",
+      "DII"
+    ],
+    "smoky": [
+      "DDI",
+      "DII",
+      "III",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "III",
+      "III"
+    ],
+    "scenic": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "III",
+      "DII",
+      "DUI",
+      "DII"
+    ],
+    "maine": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "wis": [
+      "III",
+      "DII",
+      "DDI",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "block": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "flix": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "epic": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "UID",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ]
+  },
+  "indirect": {
+    "syd": [],
+    "vip": [
+      [
+        4,
+        1
+      ],
+      [
+        6,
+        1
+      ]
+    ],
+    "groome": [
+      [
+        6,
+        1
+      ]
+    ],
+    "ohio": [
+      [
+        2,
+        1
+      ]
+    ],
+    "grass": [
+      [
+        9,
+        2
+      ]
+    ],
+    "smoky": [
+      [
+        5,
+        1
+      ]
+    ],
+    "scenic": [
+      [
+        3,
+        1
+      ]
+    ],
+    "maine": [],
+    "wis": [],
+    "block": [],
+    "flix": [
+      [
+        10,
+        1
+      ]
+    ],
+    "epic": [
+      [
+        5,
+        3
+      ]
+    ]
+  },
+  "conditions": {
+    "syd": [
+      6,
+      7
+    ],
+    "vip": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "groome": [
+      2,
+      4,
+      6
+    ],
+    "ohio": [
+      4,
+      7
+    ],
+    "grass": [
+      3,
+      7,
+      9
+    ],
+    "smoky": [
+      2,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "scenic": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      9
+    ],
+    "maine": [
+      2,
+      4,
+      7,
+      8,
+      9,
+      10
+    ],
+    "wis": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "block": [
+      4,
+      5,
+      6,
+      9,
+      10
+    ],
+    "flix": [
+      7,
+      9
+    ],
+    "epic": [
+      1,
+      2,
+      5,
+      8,
+      9,
+      10
+    ]
+  },
+  "notes": {
+    "order": "One-based sample and passage indices. Published, closest, second closest. D sufficient, I insufficient, U uncertain. Project judgments before inference. Conditions depend on a trip, service, time, rider or eligibility.",
+    "syd": "7 direct vessel transfer conditions answer the missed cruise question. General reach does not.",
+    "vip": "4 and 6 conditional arrangements establish feasibility.",
+    "groome": "2 covers home pickup but does not confirm hotel pickup. 6 organization billing implies account support.",
+    "ohio": "2 ticketing role explains the other name. Sales contact alone does not establish that role.",
+    "grass": "9 accepting all skill levels implies no prior experience necessary.",
+    "smoky": "1 also answered by excursion description. 3 limitations on containers do not establish whether personal lunch is allowed. 5 same-day purchase implies advance booking is optional. 9 and 10 lack operational changes or maintenance activities.",
+    "scenic": "3 boarding requirements describe mobility constraints. 6 no price given. 8 rival covers a single service.",
+    "maine": "7 gives both ticket and queue. 10 vehicle timing alone is incomplete.",
+    "wis": "1 timetable referral is insufficient. 3 driving instructions also locate the pier.",
+    "block": "3 parking page referral alone is insufficient. 4 requires both vehicle and passenger answers.",
+    "flix": "3 website cancellation does not cover the app. 10 live tracking gives an actionable way to locate a bus.",
+    "epic": "5 list of passes leaves lift ticket treatment unclear. Exclusive eligibility and companion rule in the second rival explain why the ticket alone is insufficient."
+  }
+}
