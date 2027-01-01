@@ -10,6 +10,7 @@ from question_parts import combine, scope
 from single_passage import inspect
 from policy_evidence import supplement
 from evidence_chain import trace, separate, recognize
+from answer_form import evaluate as check_form
 from tools import review_question as editor
 
 
@@ -41,7 +42,8 @@ def example(name):
     return q, lines, list(lines), read
 
 
-def review(q, lines, selected, score, withdraw=None, *, compare_policy=False, trace_parts=False):
+def review(q, lines, selected, score, withdraw=None, *, compare_policy=False, trace_parts=False,
+           compare_form=False):
     if withdraw is not None and (withdraw not in lines or len(lines) < 2):
         raise ValueError("Check withdrawal ID")
     # Keep one immutable set of question/passage scores for the two views.
@@ -59,6 +61,17 @@ def review(q, lines, selected, score, withdraw=None, *, compare_policy=False, tr
         # Neither whole-question experiment met its release criteria.
         # Keep the original result visible and show disagreements only on request.
         view["standalone"] = dict(suggestion=earlier.line, status=earlier.status, basis=earlier.basis)
+        if compare_form:
+            # Keep each experimental result out of editor choices and the historical citation list.
+            def compare_text(text):
+                values = read(text, current)
+                return {name: dict(suggestion=d.line, status=d.status, basis=d.basis)
+                        for name, d in (("previous", recognize(text, current, *values)),
+                                        ("candidate", check_form(text, current, *values)))}
+
+            split = separate(q)
+            view["form"] = dict(whole=compare_text(q), parts=[compare_text(t) for t in split.parts],
+                                shared_context=split.linked, manual_review_required=True)
         if trace_parts and not separate(q).parts:
             trial = recognize(q, current, *signals)
             view["experimental_whole"] = dict(suggestion=trial.line, status=trial.status, basis=trial.basis)
@@ -132,6 +145,7 @@ def run():
     parser.add_argument("--withdraw", help="Preview removal of one ID from current evidence")
     parser.add_argument("--models", type=Path)
     parser.add_argument("--trace", action="store_true", help="Compare experimental citations and unresolved parts")
+    parser.add_argument("--compare-form", action="store_true", help="Check equivalent terms and requested facts")
     parser.add_argument("--compare-policy", action="store_true", help="Include two rejected whole-question experiments")
     args = parser.parse_args()
     try:
@@ -145,7 +159,8 @@ def run():
             from tools.coverage_eval import Cpu
             read = Cpu(args.models)
         result = review(q, lines, selected, read, args.withdraw,
-                        compare_policy=args.compare_policy, trace_parts=args.trace)
+                        compare_policy=args.compare_policy, trace_parts=args.trace,
+                        compare_form=args.compare_form)
     except Exception:
         parser.exit(2, "Check input, withdrawal ID and installed models. Review manually.\n")
     if args.stdin:
@@ -156,6 +171,18 @@ def run():
             print(k, value)
         if args.trace:
             show_trace(q, result["trace"])
+        if args.compare_form:
+            for name in ("current", "after"):
+                if name not in result:
+                    continue
+                form = result[name]["form"]
+                print("Experimental comparison ·", "all lines" if name == "current" else "after withdrawal")
+                for i, row in enumerate([form["whole"], *form["parts"]]):
+                    old, new = row["previous"], row["candidate"]
+                    print("Whole" if not i else f"Part {i}", "· earlier", old["suggestion"] or old["status"],
+                          "· candidate", new["suggestion"] or new["status"], "·", new["basis"].replace("_", " "))
+                if form["shared_context"]:
+                    print("Review shared conditions across the original question.")
         for key in ([] if args.trace and not args.compare_policy else ["current", "after"]):
             if key not in result:
                 continue

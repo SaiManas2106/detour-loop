@@ -21,6 +21,8 @@ For a second case, [find the last boat, then withdraw its departure time](https:
 <details>
 <summary>Explore earlier experiments on wording, fares, timing and missing answers</summary>
 
+**When does a related passage leave the question open?** [Inspect 82 passenger questions from ten new sites](docs/form-review.md). With the posted reply removed, an optional check reduced unsupported suggestions from 18 to 16 on 75 clear gaps. Across both paired settings it kept all 66 correct suggestions. Indirect answers and equivalent wording were unchanged on published questions.
+
 **Can each passage stand on its own?** [Inspect 108 new passenger questions](docs/single-review.md). In 103 simulated withdrawals with no answer left, the experimental check cut unsupported suggestions from 23 to 17 compared with the [compact reader](docs/answer-gap-review.md). It kept all useful suggestions but raised two extra false requests when the published reply was available. The editor keeps its existing behavior.
 
 **What if the editor picks the wrong line?** Run `python -B tools/review_question.py --case L01` to see two local models find a public exit when the first two results describe an evening van and a staff-only lift. On 60 new questions from four operators, the optional check surfaced three more published answers while keeping all 41 earlier hits. [Compare the reading cost, abstentions and mistakes](docs/semantic-review.md).
