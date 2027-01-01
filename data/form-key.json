@@ -1,0 +1,380 @@
+{
+ "triples": {
+  "badger": [
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII"
+  ],
+  "nom": [
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "III",
+   "DII"
+  ],
+  "cross": [
+   "DID",
+   "DII",
+   "DID",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII"
+  ],
+  "grand": [
+   "DII",
+   "DDI",
+   "DII",
+   "III",
+   "DII",
+   "DII",
+   "DII"
+  ],
+  "starr": [
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "III",
+   "DII",
+   "DII",
+   "DID",
+   "DII",
+   "III"
+  ],
+  "cruise": [
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DUI",
+   "DII"
+  ],
+  "tan": [
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII"
+  ],
+  "von": [
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII"
+  ],
+  "vt": [
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII",
+   "DII"
+  ],
+  "miller": [
+   "DII",
+   "DII",
+   "DUI",
+   "DII",
+   "DII",
+   "DUI",
+   "DII",
+   "DII",
+   "DII",
+   "DII"
+  ]
+ },
+ "indirect": {
+  "badger": [
+   [
+    7,
+    1
+   ]
+  ],
+  "nom": [
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    1
+   ]
+  ],
+  "cross": [
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    6,
+    1
+   ]
+  ],
+  "grand": [
+   [
+    2,
+    2
+   ],
+   [
+    6,
+    1
+   ]
+  ],
+  "starr": [
+   [
+    7,
+    1
+   ]
+  ],
+  "cruise": [
+   [
+    5,
+    1
+   ],
+   [
+    6,
+    1
+   ]
+  ],
+  "tan": [],
+  "von": [
+   [
+    5,
+    1
+   ],
+   [
+    8,
+    1
+   ]
+  ],
+  "vt": [],
+  "miller": []
+ },
+ "equivalent": {
+  "badger": [
+   [
+    4,
+    1
+   ],
+   [
+    6,
+    1
+   ]
+  ],
+  "nom": [
+   [
+    3,
+    1
+   ],
+   [
+    6,
+    1
+   ]
+  ],
+  "cross": [
+   [
+    2,
+    1
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    7,
+    1
+   ]
+  ],
+  "grand": [
+   [
+    1,
+    1
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    6,
+    1
+   ]
+  ],
+  "starr": [
+   [
+    1,
+    1
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    8,
+    1
+   ],
+   [
+    8,
+    3
+   ]
+  ],
+  "cruise": [
+   [
+    1,
+    1
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    5,
+    1
+   ]
+  ],
+  "tan": [],
+  "von": [
+   [
+    5,
+    1
+   ],
+   [
+    6,
+    1
+   ]
+  ],
+  "vt": [
+   [
+    4,
+    1
+   ],
+   [
+    6,
+    1
+   ],
+   [
+    7,
+    1
+   ]
+  ],
+  "miller": [
+   [
+    6,
+    1
+   ]
+  ]
+ },
+ "conditions": {
+  "badger": [
+   3,
+   4,
+   6,
+   7
+  ],
+  "nom": [
+   3,
+   5,
+   6
+  ],
+  "cross": [
+   2,
+   3,
+   4,
+   6,
+   7,
+   8,
+   10
+  ],
+  "grand": [
+   1,
+   2,
+   4,
+   5,
+   6,
+   7
+  ],
+  "starr": [
+   1,
+   4,
+   7,
+   8,
+   9,
+   10
+  ],
+  "cruise": [
+   1,
+   2,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "tan": [
+   1,
+   2,
+   4
+  ],
+  "von": [
+   2,
+   4,
+   5,
+   6,
+   8,
+   9
+  ],
+  "vt": [
+   1,
+   2,
+   4,
+   5,
+   7
+  ],
+  "miller": [
+   2,
+   3,
+   4,
+   5,
+   7,
+   9,
+   10
+  ]
+ },
+ "notes": {
+  "badger": "4 unaccompanied means alone. 6 beverages covers drinks. 7 the refusal and reporting rules establish a policy. Accessibility assistance alone does not establish help purchasing a ticket.",
+  "nom": "2 gives specific steps for a company invoice. 3 a change of passenger name is conditional on the provider. 5 contact details give no special baggage conditions. 6 covers pets through small animals and examples.",
+  "cross": "1 and 3 have two sufficient passages each. 3 selling round trips implies availability. 6 the navigation restriction supplies the answer. 4 booth corresponds to dock sales. 7 stowed means stored. 10 conditional availability is stated.",
+  "grand": "1 pickup options give a meeting arrangement. 2 the earlier hotel pickup also establishes collection. 4 arranging tickets does not settle inclusion. 6 age limit answers through eligibility.",
+  "starr": "1 lavatory means restroom. 5 fleet link lacks sizes. 7 hotel obligation implies accommodation. 8 distinct passages supply 14 and 7 day deadlines. Both address timing alone but conflict and require manual review. 10 referral and quantities alone give no charges.",
+  "cruise": "1 refreshments and dining service address purchases. 3 exploring the train implies movement. 5 prohibition on visitors covers friends. 6 delay factors explain uncertainty. 9 station changes may not establish routine daytime stops.",
+  "tan": "2 names actual accessible facilities. 5 the reply confirms events. The rival operating calendar alone does not.",
+  "von": "5 gives a dog policy. 6 gratuities corresponds to a tip. 8 seat comparisons describe tradeoffs. 9 asks how to make an enquiry, so direct contact information suffices.",
+  "vt": "1 supplies a route-specific answer. 4 electronic smoking devices includes e-cigarettes. 6 the airport stop addresses pickup. 7 changeable addresses exchangeability.",
+  "miller": "1 covers equipment and alternate vehicle types. 3 instructions for selecting the option may not define it. 6 browser printing covers delivery but gift orders may have different scope. 10 concerns required identification for a particular destination."
+ }
+}
