@@ -21,6 +21,8 @@ For a second case, [find the last boat, then withdraw its departure time](https:
 <details>
 <summary>Explore earlier experiments on wording, fares, timing and missing answers</summary>
 
+**Does the line answer the exact question?** [Inspect the evidence and replay both trials](docs/fact-review.md). Run `python -B tools/review_parts.py --example N54 --withdraw summit04 --facts` to see which line gives a time and what remains after it disappears. Across two trials with 155 new questions, both experimental filters reduced unsupported suggestions and each also hid useful answers. The comparison is optional. Editors keep their original choices.
+
 **When does a related passage leave the question open?** [Inspect 82 passenger questions from ten new sites](docs/form-review.md). With the posted reply removed, an optional check reduced unsupported suggestions from 18 to 16 on 75 clear gaps. Across both paired settings it kept all 66 correct suggestions. Indirect answers and equivalent wording were unchanged on published questions.
 
 **Can each passage stand on its own?** [Inspect 108 new passenger questions](docs/single-review.md). In 103 simulated withdrawals with no answer left, the experimental check cut unsupported suggestions from 23 to 17 compared with the [compact reader](docs/answer-gap-review.md). It kept all useful suggestions but raised two extra false requests when the published reply was available. The editor keeps its existing behavior.

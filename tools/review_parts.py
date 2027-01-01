@@ -74,6 +74,7 @@ EXPLANATIONS = {
 
 def show_facts(q, lines, report):
     """Called only for public fixtures. The private command does not print draft text."""
+    print("Advisory only. Check the full passage. No automatic changes.")
     for name in ("current", "after"):
         if name not in report:
             continue
@@ -81,7 +82,8 @@ def show_facts(q, lines, report):
         print("All lines" if name == "current" else "After removing " + report["removed"])
         parts = separate(q).parts
         for text, part in zip(parts or [q], view["parts"] or [view["whole"]], strict=True):
-            print(text, "· earlier", part["previous"] or "none", "· now", part["candidate"] or part["status"])
+            print(text, "· previous comparison", part["previous"] or "none",
+                  "· experimental filter", part["candidate"] or part["status"])
             for k, item in part["sources"].items():
                 print(" ", k, "·", item["kind"], "·", EXPLANATIONS[item["state"]])
                 if item["span"]:

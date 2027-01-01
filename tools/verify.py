@@ -303,6 +303,7 @@ def main():
         ("Per-part evidence and both frozen trials", [*PYTHON, "tools/coverage_audit.py"]),
         ("Missing evidence in multi-part requests", [*PYTHON, "tools/chain_audit.py"]),
         ("Equivalent wording and unsupported suggestions", [*PYTHON, "tools/form_audit.py"]),
+        ("Requested facts, evidence and lost answers", [*PYTHON, "tools/fact_audit.py"]),
         ("Sprite restart and saved citations", [*PYTHON, "tools/citation_page.py"]),
         ("Pinecone review freshness", [*PYTHON, "tools/citation_page.py", "--check"]),
         ("review marks and expired estimates", [*PYTHON, "tools/review_marks.py"]),
