@@ -1,0 +1,10 @@
+# Does the next line still answer the question?
+
+The previous optional clause override failed. Keep the earlier [independent reader](../complete_answer.py) and [compare a withdrawal check](../context_guard.py) that can only defer or ask for confirmation. A line still selected before and after the withdrawal is left alone. All preceding questions, including the 20 station questions, the four bad replacements and the last two public panels, are development data. Prior votes, coefficients and defaults stay fixed.
+
+## Prospective test
+
+- Take the first six qualifying English passenger FAQ sites after the [previous panel](witness-review.md). Exclude old sites and screen similar wording with the existing selector. Remove repetitions of questions or source passages across the recent panels before scoring. No extra sampling to replace poor results. Record attempts and commit the project judgments before inference.
+- Use three passages per question. With the identical CPU signals and independent Llama votes, compare both readers after every single removal and in both orders. Only the current text can support a suggestion. The lost line can flag a missing condition. No grading key, rank or source URL reaches the reader.
+- Primary comparison uses the posted answer with one alternative and the two alternatives after withdrawing the posted answer, as before. Also report all three removals, the cases where the removed line was the previous suggestion, and the original three-way control. Repeated decisions share a question. Report effects of omitting one site.
+- Count uncertain suggestions against precision. A request requires a clear gap. Deferring never counts as finding a gap. Report raw counts and all changes. Require at least 95% precision on suggestions and requests on the primary comparison, fewer unsupported suggestions on clear gaps, and no lost valid suggestion, indirect success or correct request across settings. Undefined rates fail. Keep the feature advisory unless independently validated.
