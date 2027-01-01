@@ -160,3 +160,32 @@ body:has(#minuteReview[open]) {overflow:hidden}
   #minuteReview .mrHead strong:before,#minuteTrack:after {background:Highlight}
   #minuteReview .mrLift i {background:CanvasText}
 }
+/* The handoff can be inspected without leaving the recorded story. */
+#minuteReview .mrQuote {margin-top:20px;padding:13px 15px;border-left:3px solid #ffc28f;background:#1a3b54;border-radius:0 10px 10px 0}
+#minuteReview .mrQuote b {font-size:13px;color:#ffcbab}
+#minuteReview .mrQuote p {font-size:17px;font-weight:600;line-height:1.35;margin-top:3px}
+#minuteReview .mrChannels {list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:14px 0 17px}
+#minuteReview .mrChannels li {display:flex;flex-direction:column;justify-content:space-between;padding:10px 12px;border:1px solid #d6e0e9;border-radius:9px;color:#455e70;font-size:14px}
+#minuteReview .mrChannels b {font-size:13px;margin-top:2px}
+#minuteReview li.mrLinked {background:#eef6ff;color:#07497e;border-color:#a8c9ec}
+#minuteReview li.mrReopen {background:#fff2e4;color:#893715;border-color:#f4b779}
+#minuteReview .mrBench {color:#15364e;border-top:1px solid #d5e0e5;padding-top:13px}
+#minuteReview .mrBench p {font-size:14px}
+#minuteReview .mrBench .bsBars {margin-top:10px;gap:8px}
+#minuteReview .mrBench .bsBars div {font-size:14px;gap:3px}
+#minuteReview .mrBench .bsBars div:after {background:#e5edf1}
+#minuteReview .mrBench .bsBars i {background:#64859e}
+#minuteReview .mrBench .bsBars div+div :is(b,span) {color:#07574c}
+#minuteReview .mrBench .bsBars div+div i {background:#088171}
+@media(max-width:740px) {
+  #minuteReview .mrChannels li {font-size:13px;padding:7px}
+  #minuteReview .mrChannels {margin:10px 0;gap:6px}
+  #minuteReview .mrQuote {margin-top:12px;padding:8px 11px}
+  #minuteReview .mrQuote p {font-size:15px}
+  #minuteReview[data-frame="copies"] details {margin-top:10px}
+  #minuteReview #mrCopies {font-size:14px;gap:5px;padding-inline:9px}
+}
+@media(forced-colors:active) {
+  #minuteReview .mrBench .bsBars i {background:Highlight}
+  #minuteReview .mrChannels b {color:CanvasText}
+}

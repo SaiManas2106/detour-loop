@@ -10,6 +10,8 @@ Detour Loop shows transit editors which directions to pause when two elevator ou
 2. **Mark reviewed at 05:05** and **Advance one second** from 07:02:23. The local watch asks you to check both directions again at 07:02:24. Neither notice changed.
 3. **See the 10:15 update** and choose **Verify counts**. Across 12,348 Boston alerts, the replay kept 885 checks and avoided 358 obsolete reminders compared with keeping every deadline. [Compare the methods](competition-review.md#see-the-decision-change-in-one-minute). Staff time saved is unmeasured.
 
+**Who else copied the direction?** At the 10:15 handoff choose **Pinecone + Sprite · Trace copies**, then **Withdraw entrance line**. The poster and helpline reopen. The transfer card and platform reminder stay unchanged. Choose **Restore the wording** to see why an editor still needs to check both copies.
+
 **Can we answer a rider’s question?** [Try a missing fact](https://saimanas2106.github.io/detour-loop/demo/#facts). N59 retrieves a busway elevator but gives no cabin dimensions. Choose **Ask the operator for a missing fact**, then use **Next example** to find a voucher expiry elsewhere in the draft. [Check the local rules and published FAQ comparison](evidence-check.md).
 
 **Can we reuse a sentence after the source changes?** [Follow the entrance line](https://saimanas2106.github.io/detour-loop/demo/#shift). Compare full text with meaning, withdraw the line and restore it. The poster and helpline still need review. The Sprite remembered the four copies across a program restart. [Inspect all 60 new questions](boston-shift.md) or run `node tools/recount_shift.cjs` to check the comparison.

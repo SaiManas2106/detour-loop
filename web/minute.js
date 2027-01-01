@@ -5,7 +5,9 @@ function createMinuteReview(recording, audit, timing, fragment){
   const label=$('#minuteProgress'), bar=$('#minuteTrack'), announce=$('#minuteResponse');
   const [,conflict,,update]=recording.observations.maverick;
   const drafts=Object.fromEntries(conflict.drafts.map(d=>[d.id,d]));
-  const shift=createBostonShift(JSON.parse($('#shiftAudit').textContent),conflict);
+  const record=JSON.parse($('#shiftAudit').textContent);
+  const shift=createBostonShift(record,conflict);
+  let copyState=-1;
   const trace='<button class="bsTrace" data-trace>Follow the entrance line <span aria-hidden="true">→</span></button>';
   const source=lift=>conflict.notices.find(n=>n.lift===lift);
   const links=uniqueEdges(conflict.links.filter(e=>e.use==='exit'));
@@ -41,7 +43,7 @@ function createMinuteReview(recording, audit, timing, fragment){
     }).join('')+'</details>';
   }
   function choices(){
-    return intro('Boston · 05:05','You edit travel updates. A rider needs a step-free exit. Each outage notice points to the other broken lift.',
+    return intro('Boston · Maverick station · 05:05','A rider needs a step-free exit. Each notice sends them to the other broken lift. You edit the next station bulletin.',
       diagram()+originals())+
       panel('Example draft · 3 lines','<p>A number search flagged one line. Select any others you’d pause.</p>'+
       '<div class="mrChoices" role="group" aria-label="Choose lines to pause">'+audit.excerpt.map(id=>{
@@ -82,6 +84,51 @@ function createMinuteReview(recording, audit, timing, fragment){
         (before?'A quiet check shouldn’t interrupt the editor.':'An expired estimate cannot tell us whether either lift works.')+'</p></div>'+
         '<p class="mrHint">Recorded local check · No new search</p>');
   }
+  function copies(){
+    const {uses,trials,totals,texts,questions}=record;
+    const trial=trials.m01, changed=copyState===1, restored=copyState===2;
+    const reopened=changed?trial.reopened:restored?trial.after_restore:[];
+    const label=changed?'Restore the wording':restored?'Replay this example':'Withdraw entrance line';
+    const title=changed?'Two copies need review.':restored?'The hold stays in place.':'Who copied this line?';
+    const why=changed?'Only the poster and helpline cited this line. The Sprite blocked two outdated saves.':
+      restored?'The sentence is back. An editor must check the two copies again.':
+      'Pinecone matched “without climbing steps” to the entrance below. The alert put the line on hold.';
+    const rows=Object.entries(uses).map(([id,use])=>{
+      const cites=use.lines.includes('m01'), flag=reopened.includes(id);
+      return '<li data-channel="'+id+'" class="'+(flag?'mrReopen':cites?'mrLinked':'')+'">'+
+        '<span>'+esc(use.name)+'</span><b>'+(flag?'Review again':cites?'Cites this line':'No link')+'</b></li>';
+    }).join('');
+    const bars=['local','meaning'].map(method=>{
+      const n=totals[method].complete;
+      return '<div><span>'+(method==='local'?'Local word search':'Pinecone meaning')+'</span><b>'+n+' / 40</b>'+
+        '<i style="width:'+n*2.5+'%"></i></div>';
+    }).join('');
+    return '<div class="mrLeft"><div class="mrTag">Recorded exercise · Fictional draft</div>'+
+      '<h2 tabindex="-1" id="minuteTitle">'+title+'</h2>'+
+      '<p class="mrIntro">'+why+'</p><div class="mrQuote"><b>'+
+      (changed?'Withdrawn':restored?'Restored · Still on hold':'On hold · Alert 695484')+'</b>'+
+      '<p>'+esc(texts.m01)+'</p></div><button id="mrWithdraw" class="bsTrace">'+label+' <span aria-hidden="true">→</span></button>'+
+      '<details><summary>Read the original question</summary><p>'+esc(questions.N49.question)+'</p>'+
+      '<p>Both Pinecone meaning and local word search found both lines here. Pinecone full text found only the fare desk.</p></details></div>'+
+      panel('Four copies · Fly.io Sprite','<p>After a program restart the Sprite still knew which copies cited the line. No new search needed.</p>'+
+      '<ul class="mrChannels">'+rows+'</ul><div class="mrBench"><b>First two results · 40 answerable questions</b>'+
+      '<p>How often did the results include every required line?</p><div class="bsBars">'+bars+'</div></div>'+
+      '<p class="mrHint">Separate test on 10 familiar drafts. Both methods also returned results on 20 questions with no answer.</p>');
+  }
+  function showCopies(state,focusAction=false){
+    copyState=state;
+    dialog.dataset.frame='copies';
+    dialog.querySelector('.mrHead strong').hidden=false;
+    dialog.querySelector('.mrBottom small').textContent='Recorded search · Fictional draft · Practice only';
+    label.textContent='After the handoff';
+    body.innerHTML=copies();
+    if(!focusAction)body.scrollTop=0;
+    next.querySelector('span').textContent='Compare searches';
+    $('#minuteRestart').hidden=true;
+    (focusAction?$('#mrWithdraw'):$('#minuteTitle')).focus({preventScroll:!focusAction});
+    announce.textContent=state===1?'Entrance poster and access helpline reopened. Two stale saves blocked.':
+      state===2?'Wording restored. Two copies still need review.':'Four recorded copies. Two cite this line.';
+  }
   function handoff(){
     const all=timing.periods.all, delay=timing.incident.delay;
     const gap=Math.floor(delay/3600)+' h '+Math.floor(delay%3600/60)+' min '+delay%60+' s';
@@ -90,7 +137,8 @@ function createMinuteReview(recording, audit, timing, fragment){
     const link=(hash,title)=>'<a target="_blank" rel="noopener noreferrer" href="https://saimanas2106.github.io/detour-loop/verify/#'+hash+'">'+title+' ↗</a>';
     return intro('Boston · '+time(update.at).slice(0,5),'Both notices now mention Wood Island. Keep the two lines paused until operations confirms the alternative.',
       '<ol class="mrTimeline"><li><time>'+time(timing.incident.due)+'</time><span>Estimates expired</span></li>'+edits+'</ol>'+
-      '<div class="mrGap"><b>'+gap+'</b> until the first edit</div>'+trace)+
+      '<div class="mrGap"><b>'+gap+'</b> until the first edit</div>'+
+      '<button class="bsTrace" id="mrCopies">Pinecone + Sprite · Trace copies <span aria-hidden="true">→</span></button>')+
       panel('Across '+fmt(all.ids)+' Boston alerts','<p>Detour Loop kept <b>'+fmt(all.clock)+' deadline checks</b> and avoided <b>'+fmt(all.stale)+' obsolete reminders</b>.</p>'+
         '<table><caption>Additional checks beyond source updates</caption><thead><tr><th scope="col">Method</th><th scope="col">Due checks</th><th scope="col">Obsolete</th></tr></thead><tbody>'+
         row('Updates only',0,0)+row('Every deadline',all.clock,all.stale)+row('Detour Loop',all.clock,0)+'</tbody></table>'+
@@ -98,6 +146,7 @@ function createMinuteReview(recording, audit, timing, fragment){
         '<div class="mrLinks">'+link('reminders','Verify counts')+link('search','Compare search')+'</div>');
   }
   function render(){
+    copyState=-1;
     if(shift.active)return shift.render();
     dialog.querySelector('.mrHead strong').hidden=false;
     dialog.querySelector('.mrBottom small').textContent='Historical notices · Fictional draft · Practice only';
@@ -141,6 +190,8 @@ function createMinuteReview(recording, audit, timing, fragment){
   }
   body.addEventListener('click',e=>{
     if(shift.active)return shift.click(e);
+    if(e.target.closest('#mrCopies'))return showCopies(0);
+    if(e.target.closest('#mrWithdraw'))return showCopies((copyState+1)%3,true);
     if(e.target.closest('[data-trace]'))return shift.start();
     const button=e.target.closest('button[data-minute-line]');
     if(!button||frame!==0)return;
@@ -154,17 +205,20 @@ function createMinuteReview(recording, audit, timing, fragment){
   function leaveShift(){
     shift.reset();
     fragment('minute');
+    if(copyState>=0){showCopies(copyState);return}
     render();
     body.querySelector('[data-trace]')?.focus();
   }
   body.addEventListener('change',e=>{if(shift.active)shift.change(e)});
   next.onclick=()=>{
     if(shift.active)return shift.advance(1,leaveShift);
+    if(copyState>=0)return shift.start();
     if(frame===4)return close();
     frame++;render();
   };
   back.onclick=()=>{
     if(shift.active)return shift.advance(-1,leaveShift);
+    if(copyState>=0){render();return $('#mrCopies').focus()}
     if(frame>0){frame--;render()}
   };
   $('#minuteClose').onclick=close;
