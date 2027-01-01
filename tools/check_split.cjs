@@ -24,13 +24,33 @@ const base=live?'https://saimanas2106.github.io/detour-loop/demo/':
         assert.equal(await at('#minuteProgress').innerText(),'Pinecone + Sprite · '+n+' / 4');
         assert.equal(await at('#minuteTitle:focus').count(),1);
         assert.equal(await at('.spQuote').count(),2);
-        assert.equal(await at('.spRow:first-child i.spOn').count(),8);
-        assert.equal(await at('.spRow:last-child i.spOn').count(),14);
-        assert.ok((await at('#minuteBody .mrHint').innerText()).includes('All five'));
+        if(n<3){
+          assert.equal(await at('.spRow:first-child i.spOn').count(),8);
+          assert.equal(await at('.spRow:last-child i.spOn').count(),14);
+          assert.ok((await at('#minuteBody .mrHint').innerText()).includes('All five'));
+        }else{
+          const scope=at('#spScope');
+          const outcomes=[[105,228,120],[38,78,40],[32,72,40],[35,78,40]];
+          await scope.focus();
+          for(const j of [0,1,2,3,0]){
+            await p.keyboard.press(j?'ArrowDown':'Home');
+            const [events,whole,affected]=outcomes[j];
+            assert.equal(await scope.evaluate(s=>s.selectedIndex),j);
+            const summary=await at('#queueCounts').innerText();
+            assert.ok(summary.includes(events+' scripted withdrawals'));
+            assert.ok(summary.includes((whole-affected)+' fewer facts'));
+            assert.ok(summary.includes(n===4?affected+' stale saves':Math.round(100*(whole-affected)/whole)+'% fewer checks'));
+            assert.deepEqual(await at('#queueCounts .spBar b').allTextContents(),[String(whole),String(affected)]);
+            assert.ok(summary.includes('Staff time was not measured'));
+          }
+          await key('#minuteBody .mrRight summary');
+          assert.ok(await at('#minuteBody .mrRight details p').isVisible());
+          await key('#minuteBody .mrRight summary');
+        }
         assert.ok((await at('.spQuote:last-child').innerText()).includes(n===1?'orchard08':'orchard09'));
         assert.equal(await at('.spGone').count(),n===3?1:0);
         assert.ok(await at('#minuteReview').evaluate(el=>[el,el.querySelector('#minuteBody'),
-          el.querySelector('.mrBottom'),...el.querySelectorAll('.spQuote,.spRow')].every(e=>e.scrollWidth<=e.clientWidth+1)));
+          el.querySelector('.mrBottom'),...el.querySelectorAll('.spQuote,.spRow,.spBar,.spChoose,#spScope')].every(e=>e.scrollWidth<=e.clientWidth+1)));
         assert.ok(await at('#minuteNext').evaluate(b=>b.getBoundingClientRect().bottom<=innerHeight+1));
       }
       await p.goto(base+'#split',{waitUntil:'domcontentloaded'});
@@ -57,7 +77,7 @@ const base=live?'https://saimanas2106.github.io/detour-loop/demo/':
       await p.keyboard.press('Escape');
       assert.ok(p.url().endsWith('#boston'));
       assert.deepEqual(errors,[]);
-      console.log(width,'split, recheck, restore, handoff, copies, keyboard and reload passed');
+      console.log(width,'split, workload policies at four settings, restore, handoff, copies, keyboard and reload passed');
       await p.close();
     }
   }finally{await browser.close()}

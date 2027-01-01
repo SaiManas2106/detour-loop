@@ -157,6 +157,7 @@ function createMinuteReview(recording, audit, timing, fragment){
     $('#minuteRestart').hidden=true;
     next.querySelector('span').textContent=view.action;
     body.innerHTML=view.html;
+    view.bind(body);
     body.scrollTop=0;
     announce.textContent='';
     if(dialog.open)$('#minuteTitle').focus({preventScroll:true});

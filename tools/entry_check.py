@@ -21,7 +21,7 @@ REPO = "https://github.com/SaiManas2106/detour-loop"
 RULES = "https://fly.io/hackmas/"
 FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfyfa0GMCBakU0rt54H54aFKYaVroS7R0yL96fNtbItREuRxg/viewform"
 ENTRY_DEMO = SITE + "demo/#minute"
-DEMO_BUILD = "ff26e9b53a6a7090ec505ed5dc38e725979f68cde3db3b8b9233a95cc4241339"
+DEMO_BUILD = "8cc5e8b590c9b9a3a911e14f200fd78cec6b11d96ad4610a019138446c38a438"
 DESCRIPTION = ("Detour Loop shows transit editors which directions to pause when two elevator outage notices "
                "send riders in a circle. It runs on a Fly Sprite, uses the Pinecone connector to find related "
                "draft lines and reopens the review when an estimate expires.")

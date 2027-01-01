@@ -17,6 +17,17 @@ Run `python -B tools/handoff_drill.py` for all 20 recorded two-part questions. T
 
 These are repeated software checks using archived rankings. The script deliberately selects lower-ranked lines too. It tests recovery regardless of whether a chosen passage is correct. It measures neither human time savings nor live Sprite uptime. [The earlier private run](witness-review.md) tested retrieval and saved rankings across a program restart. This new drill ran locally.
 
+[Compare the review policies](https://saimanas2106.github.io/detour-loop/demo/#split) after selecting **Split the question** and **Withdraw express rule**. The baseline counts both facts in each affected question once per event, even when both depend on the missing source. The targeted queue counts only the affected citations.
+
+| Scripted citation choice | Withdrawals | Reopen both parts | Only affected facts | Kept |
+| --- | ---: | ---: | ---: | ---: |
+| First result | 38 | 78 | 40 | 38 |
+| Second result | 32 | 72 | 40 | 32 |
+| Third result | 35 | 78 | 40 | 38 |
+| All three runs | 105 | 228 | 120 | 108 |
+
+The [demo builder](../tools/split_demo.py) counts affected questions directly from the scripts and compares the totals with the actual review queue after each withdrawal. Rechecking just the affected citations reduced the number of facts returned to the queue by 108/228, or 47% rounded. A fact is not a unit of staff time. Each job still shows the whole passenger question for context.
+
 ## Inspect a replacement offline
 
 Use Python 3.11 or newer from a clean checkout. No credentials, models or network are needed for these recorded examples.
