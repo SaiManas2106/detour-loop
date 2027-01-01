@@ -1,0 +1,152 @@
+/* The film, the hands-on task and the records share one front door. */
+#arrival {--navy:#0a263b;--green:#066963;--slate:#415b6c;--rule:#d3dfe2;min-height:100vh;background:#f9fbfa;color:var(--navy);font:16px/1.5 "Segoe UI",system-ui,sans-serif}
+#arrival a,#arrival button {color:inherit;text-decoration:none;transition:background .16s,color .16s}
+#arrival a:hover,#arrival button:hover {text-decoration:underline;text-underline-offset:4px}
+#arrival :focus-visible,#brief .dlBack:focus-visible {outline:3px solid #0064b0;outline-offset:5px}
+#arrival .dlWrap {width:min(1200px,89%);margin:0 auto}
+#arrival .dlHead,#arrival .dlHead nav,#arrival .dlBrand,#arrival .dlCode,#arrival .dlActions,#arrival .dlBelow,#arrival .dlFoot,#arrival .dlPlayerHead,#arrival .dlAfter {display:flex;align-items:center}
+#arrival .dlHead,#arrival .dlFoot,#arrival .dlPlayerHead,#arrival .dlBelow,#arrival .dlAfter {justify-content:space-between}
+#arrival main.dlWrap {padding:0;min-height:0}
+#arrival .dlHead {min-height:84px;background:transparent;border-bottom:1px solid var(--rule)}
+#arrival .dlBrand {white-space:nowrap;font-weight:750;font-size:25px;letter-spacing:-.043em;gap:11px}
+#arrival .dlHead nav {flex:0 0 auto;justify-content:flex-end;gap:32px;font-size:15px;font-weight:625}
+#arrival .dlHead nav a {display:inline-flex;min-height:44px;align-items:center;gap:7px}
+#arrival .dlHead nav a:first-child span {font-size:18px}
+#arrival .dlCode {padding:0 16px;border:1px solid #bfced3;border-radius:10px;background:white}
+#arrival .dlCode:hover {background:#e8f1f0;text-decoration:none}
+#arrival .dlHero {display:grid;grid-template-columns: .87fr 1.13fr;grid-template-rows:auto auto;gap:28px clamp(36px,5vw,82px);padding:clamp(39px,6.5vh,80px) 0 clamp(36px,6vh,70px);align-items:end}
+#arrival .dlIntro,#arrival .dlVisual,#arrival .dlActions {min-width:0}
+#arrival .dlIntro {grid-column:1;grid-row:1}
+#arrival .dlLabel {display:flex;align-items:center;gap:12px;margin:0;color:var(--green);font-size:13px;font-weight:740;line-height:1.35;letter-spacing:.13em;text-transform:uppercase}
+#arrival .dlLabel span {width:32px;height:4px;background:#f46740;position:relative;border-radius:8px}
+#arrival .dlLabel span::after {position:absolute;content:"";right:-1px;top:-3px;width:10px;height:10px;border:3px solid #f46740;background:#f9fbfa;border-radius:50%;box-sizing:border-box}
+#arrival h1 {font-size:clamp(48px,5.15vw,78px);font-weight:760;letter-spacing:-.057em;line-height:1.015;margin:19px 0 21px;text-wrap:balance}
+#arrival h1:focus {outline:0}
+#arrival h1 em {color:var(--green);font-style:normal}
+#arrival .dlStory {max-width:45ch;margin:0;color:var(--slate);font-size:clamp(17px,1.355vw,20px);line-height:1.55;letter-spacing:-.008em;text-wrap:pretty}
+#arrival .dlVisual {grid-column:2;grid-row:1/3;align-self:center}
+#arrival .dlPoster {display:block;position:relative;overflow:hidden;border-radius:21px;box-shadow:0 16px 35px -16px #0e344343,0 1px 3px #102e421c;background:#0e273b;isolation:isolate}
+#arrival .dlPoster img {display:block;width:100%;height:auto;transition:transform .32s ease-out}
+#arrival .dlPoster:is(:hover,:focus-visible) img {transform:scale(1.018)}
+#arrival .dlBelow {margin:8px 3px -6px;font-size:14px;gap:6px;color:#496373;flex-wrap:wrap}
+#arrival .dlBelow button {min-height:44px;color:var(--green);font-weight:650}
+#arrival .dlActions {align-self:start;grid-column:1;grid-row:2;gap:clamp(16px,2.1vw,30px);flex-wrap:wrap}
+#arrival .dlPrimary {display:inline-flex;justify-content:center;align-items:center;gap:19px;padding:13px 22px;min-height:54px;color:#fff;background:var(--green);border-radius:11px;line-height:1.32;font-size:17px;font-weight:650;text-align:center}
+#arrival .dlPrimary span {font-size:24px;line-height:1}
+#arrival .dlPrimary:hover {background:#004d4b;text-decoration:none}
+#arrival .dlMore {display:inline-flex;align-items:center;min-height:44px;font-weight:640}
+#arrival .dlEvidence {border-top:1px solid var(--rule);padding:32px 0 38px}
+#arrival .dlEvidenceHead {display:flex;align-items:baseline;justify-content:space-between;gap:8px 26px;flex-wrap:wrap}
+#arrival .dlEvidenceHead p {font-size:15px;line-height:1.55;color:var(--slate);margin:0;text-wrap:pretty}
+#arrival .dlEvidence h2 {font-size:15px;font-weight:680;letter-spacing:.08em;text-transform:uppercase;color:#46606e}
+#arrival .dlResults {display:grid;grid-template-columns:1fr 1.1fr 1fr;margin-top:24px}
+#arrival .dlResults article {display:flex;flex-direction:column;align-items:flex-start;padding:0 clamp(20px,2.4vw,36px);border-left:1px solid var(--rule)}
+#arrival .dlResults article:first-child {padding-left:0;border-left:none}
+#arrival .dlResults article:last-child {padding-right:0}
+#arrival .dlResults h3 {font-size:clamp(17px,1.37vw,20px);line-height:1.35;letter-spacing:-.032em;font-weight:655;margin:0}
+#arrival .dlResults h3 span {display:block;font-size:clamp(33px,3vw,42px);line-height:1.14;font-weight:720;letter-spacing:-.052em;font-variant-numeric:tabular-nums;margin:0 0 4px}
+#arrival .dlResults p {margin:10px 0 11px;line-height:1.55;color:var(--slate);text-wrap:pretty}
+#arrival .dlResults a,#arrival .dlFoot a {display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:auto;font-size:15px;font-weight:650;color:var(--green)}
+#arrival .dlResults a span {font-size:20px;transition:transform .18s}
+#arrival .dlResults a:hover span {transform:translateX(4px)}
+#arrival .dlFoot {padding:15px 0 20px;gap:10px;flex-wrap:wrap;color:var(--slate);font-size:14px;background:none;border-top:1px solid var(--rule)}
+#arrival .dlFoot a {font-size:14px}
+#brief a.dlBack {font-weight:700;color:var(--ink);text-decoration:none;align-items:center}
+#brief a.dlBack:hover {color:var(--blue)}
+html:has(#dlTheater[open]) {overflow:hidden}
+#dlTheater {max-width:none;max-height:none;width:min(1050px,94vw,calc((100dvh - 211px)*1.778));min-width:min(660px,94vw);max-height:94vh;max-height:94dvh;padding:0;border:0;border-radius:18px;background:white;color:#0b283d;box-shadow:0 28px 100px #00121e6e}
+#dlTheater[open] {display:flex;flex-direction:column}
+#dlTheater::backdrop {background:#021625d9}
+#dlTheater .dlPlayerHead {gap:10px;padding:8px 23px;border-bottom:1px solid #dfe5e6}
+#dlTheater h2 {font-size:19px;line-height:1.3}
+#dlTheater h2 span {font-weight:500;font-size:16px;color:var(--slate);letter-spacing:0}
+#dlTheater #dlClose {display:flex;gap:10px;align-items:center;min-height:44px;font-size:16px}
+#dlTheater #dlClose span {font-size:25px;line-height:1}
+#dlTheater .dlPlayerScroll {overflow:auto;overscroll-behavior:contain}
+#dlTheater video {display:block;width:100%;height:auto;aspect-ratio:16/9;background:#071e32}
+#dlTheater .dlAfter {padding:14px 22px;gap:12px;flex-wrap:wrap}
+#dlTheater .dlAfter a {padding:10px 18px;font-size:16px;min-height:45px}
+#dlEnd {color:var(--green);font-weight:620;font-size:15px}
+#dlEnd:empty {display:none}
+#dlTheater #dlFail {margin:18px 22px;color:#913507}
+#dlTheater details {border-radius:0;padding:0 22px 4px;border:0;border-top:1px solid var(--rule);margin:0}
+#dlTheater summary {padding:13px 0;color:var(--green);font-size:16px;font-weight:660}
+#dlTheater .dlLines p {max-width:72ch;line-height:1.55;font-size:16px;margin:0 0 14px}
+#dlTheater .dlLines .dlVisualNote {padding-left:12px;border-left:3px solid #78bdb5;color:#3b5a68;font-size:15px}
+#dlTheater .dlLines button {min-height:44px;color:var(--green);text-align:left;font-weight:680}
+#dlTheater .dlLines time {font:600 .94em var(--mono);margin-right:12px}
+@media(min-width:901px) and (max-width:1139px) {
+  #arrival .dlWrap {width:92%}
+  #arrival .dlHero {grid-template-columns:.94fr 1.06fr;column-gap:3.3vw}
+  #arrival .dlActions {gap:14px}
+  #arrival .dlPrimary {font-size:15px;gap:9px;padding-inline:15px;min-height:49px}
+  #arrival .dlMore {font-size:15px}
+}
+@media(max-width:900px) {
+  #arrival .dlWrap {width:min(90%,670px)}
+  #arrival .dlHero {grid-template-columns:1fr;grid-template-rows:auto;gap:24px;padding:35px 0}
+  #arrival .dlIntro,#arrival .dlActions,#arrival .dlVisual {grid-column:1;grid-row:auto}
+  #arrival h1 {font-size:clamp(43px,8.5vw,64px);margin:12px 0 15px}
+  #arrival .dlStory {max-width:100%;font-size:17px}
+  #arrival .dlActions {margin-top:-10px}
+  #arrival .dlResults {grid-template-columns:1fr;margin-top:16px}
+  #arrival .dlEvidenceHead p {font-size:15px}
+  #arrival .dlResults article {border-left:0;border-top:1px solid var(--rule);padding:21px 0 11px}
+  #arrival .dlResults article:first-child {border-top:0;padding-top:5px}
+  #arrival .dlResults h3 span {display:inline-block;margin:0 6px 0 0}
+  #arrival .dlResults p {margin-bottom:3px}
+  #arrival .dlEvidence {padding:24px 0 15px}
+  #arrival .dlHead {min-height:71px}
+  #arrival .dlHead nav {gap:16px}
+  #arrival .dlFoot {display:block;padding:18px 0}
+  #arrival .dlFoot a {display:flex;width:fit-content}
+}
+@media(max-width:550px) {
+  #arrival .dlBrand {font-size:20px;gap:6px}
+  #arrival .dlBrand img {width:28px;height:28px}
+  #arrival .dlHead nav {font-size:14px;gap:14px}
+  #arrival .dlHead nav a:first-child span,#arrival .dlCode svg {display:none}
+  #arrival .dlCode {border:0;background:transparent;padding:0}
+  #arrival .dlLabel {font-size:11px}
+  #arrival .dlHero {padding:27px 0 20px;gap:19px}
+  #arrival .dlStory {font-size:16px;line-height:1.46}
+  #arrival .dlPoster {border-radius:14px}
+  #arrival .dlBelow {font-size:13px;margin:2px 0 -7px}
+  #arrival .dlActions {display:grid;gap:2px;margin:0}
+  #arrival .dlMore {justify-content:center;font-size:15px}
+  #arrival .dlPrimary {font-size:16px;padding:12px 15px}
+  #dlTheater {width:96vw;min-width:0;border-radius:14px}
+  #dlTheater .dlAfter,#dlTheater .dlPlayerHead {padding:8px 14px}
+  #dlTheater .dlAfter a {width:100%;font-size:15px}
+  #dlTheater details {padding-inline:14px}
+  #dlTheater h2 {font-size:16px}
+  #dlTheater h2 span {font-size:13px}
+}
+@media(max-width:375px) {
+  #arrival .dlWrap {width:92%}
+  #arrival .dlBrand {font-size:18px}
+  #arrival .dlHead nav {font-size:13px;gap:11px}
+  #arrival .dlStory {font-size:15px}
+  #arrival .dlHero {gap:14px;padding-top:20px}
+  #arrival .dlBrand img {width:25px;height:25px}
+  #arrival .dlBelow {font-size:12px;gap:3px}
+  #arrival .dlResults h3 span {font-size:29px}
+  #arrival .dlResults h3 {font-size:16px}
+}
+@media(max-height:500px) and (orientation:landscape) {
+  #dlTheater {width:94vw;min-width:0}
+  #dlTheater video {height:calc(94dvh - 68px)}
+}
+@media(max-width:550px) and (max-height:680px) {
+  #arrival .dlHead {min-height:54px}
+  #arrival h1 {font-size:37px;margin:9px 0}
+  #arrival .dlHero {gap:12px;padding-top:14px}
+  #arrival .dlStory {font-size:15px}
+  #arrival .dlBelow {margin-block:-2px -10px}
+}
+@media(prefers-reduced-motion:reduce) {
+  #arrival * {transition:none!important;transform:none!important}
+}
+@media(forced-colors:active) {
+  #arrival .dlPrimary,#arrival .dlPoster,#dlTheater {border:2px solid ButtonText}
+}

@@ -6,7 +6,7 @@ const assert=require('node:assert/strict');
 const film=process.argv.includes('--with-film');
 const published=process.argv.includes('--published');
 const address='https://saimanas2106.github.io/detour-loop/demo/';
-if(published&&film)throw Error('The public release is the read-only, video-free review.');
+if(published&&film)throw Error('The older embedded tour is local only.');
 
 // Exercise the actual tab order, including replacing a card while its control has focus.
 async function keys(p){
@@ -783,11 +783,12 @@ async function tour(p,width){
         assert.ok((await res.body()).equals(require('node:fs').readFileSync(path.resolve('artifacts',filename))));
         await p.context().setOffline(true);
       }else await p.goto(url);
+      if(!film)await p.locator('#dlExplore').click();
       if(width===390&&!published){
         await p.emulateMedia({forcedColors:'active'});
         await keys(p);
         await p.emulateMedia({forcedColors:'none'});
-        await p.goto(url);
+        await p.goto(url+(film?'':'#boston'));
         await p.reload();
         console.log('Keyboard-only review, accessible directions and live feedback in forced colors.');
       }

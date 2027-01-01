@@ -157,20 +157,68 @@ def validate(html):
     return second_look.build(study), data
 
 
+def arrival(folder):
+    """Keep the text alternative and jump controls in sync with the captioned movie."""
+    timed = (folder / "demo.en.srt").read_text(encoding="utf-8").strip().split("\n\n")
+    cues = []
+    end = 0
+
+    def seconds(stamp):
+        m, s, ms = re.fullmatch(r"00:([0-5]\d):([0-5]\d),(\d{3})", stamp).groups()
+        return int(m) * 60 + int(s) + int(ms) / 1000
+
+    for n, block in enumerate(timed, 1):
+        number, span, text = block.split("\n", 2)
+        start, stop = map(seconds, span.split(" --> "))
+        if number != str(n) or not text.strip() or not end <= start < stop <= 90:
+            raise ValueError("Check film caption sequence")
+        cues.append((start, escape(" ".join(text.split()))))
+        end = stop
+    if len(cues) != 37 or end < 89:
+        raise ValueError("Incomplete 90-second transcript")
+    chapters = [(0, "The detour at Maverick"), (9, "Which direction would you pause?"),
+                (24, "When the repair estimate expires"), (39, "The Boston replay"),
+                (51, "Pinecone at Brook Lane"), (66, "A restart on the Fly.io Sprite"),
+                (82, "Before riders do")]
+    descriptions = [
+        "At Maverick station in Boston, the directions lead from elevator 965 to 966 and back.",
+        "The original heading for alert 695484 connects Lewis Courtyard to elevator 966. The agent flags the entrance and busway directions.",
+        "At 07:02:24 both estimates expire. The first alert edit follows at 10:13:55, a gap of 3 hours, 11 minutes and 31 seconds.",
+        "In 12,348 Boston alerts, updating the schedule reduces additional reminders from 1,243 to 885. The 28.8% reduction measures reminders. Staff time was unmeasured.",
+        "The question asks for the elevators serving Brook Lane at fictional Elm station. Word search finds exit E14 and an unrelated outage at E16. Pinecone finds exit E14 and entrance E12. The comparison uses the first two results on familiar drafts and excludes 20 questions with no answer.",
+        "The entrance poster and access helpline cite the Boston entrance line. The bus card and platform reminder have no link to it. The recorded test restarts the program on the same Sprite.",
+        "The editor holds the entrance line for review. The QR code opens the one-minute Boston exercise.",
+    ]
+    lines = []
+    for i, (start, name) in enumerate(chapters):
+        stop = chapters[i+1][0] if i+1 < len(chapters) else 90
+        words = " ".join(text for sec, text in cues if start <= sec < stop)
+        lines.append(f'<button type="button" data-second="{start}"><time>{start//60}:{start%60:02}</time>'
+                     f'{name}</button><p>{words}</p><p class="dlVisualNote"><strong>On screen</strong> · {escape(descriptions[i])}</p>')
+    art = (ROOT / "docs" / "demo-poster.svg").read_text(encoding="utf-8").encode()
+    return ((folder / "landing.html").read_text(encoding="utf-8")
+            .replace("__POSTER__", "data:image/svg+xml;base64," + base64.b64encode(art).decode())
+            .replace("__CHAPTERS__", "".join(lines)))
+
+
 def build(movie=None):
     """Make a self-contained, read-only guided review from the current source."""
     html = replay.page()
     comparison, data = validate(html)
     folder = ROOT / "web"
     brief = (folder / "brief.html").read_text(encoding="utf-8")
+    if movie is None:
+        brief = arrival(folder) + brief
+        html = html.replace("img-src data:;", "img-src data:; media-src 'self';")
+        html = html.replace("</title>", '</title><meta name="description" content="Watch Detour Loop and try a Boston transit editor’s decision. Find a broken detour, check the alert and trace copied directions.">', 1)
     mark = html.split('<link rel="icon" href="', 1)[1].split('"', 1)[0]
     brief = brief.replace('src="/mark.svg"', f'src="{mark}"')
     css = "\n".join((folder / f).read_text(encoding="utf-8") for f in
                     ("brief.css", "outcomes.css", "decision.css", "locations.css", "shortlist.css", "minute.css",
-                     "boston_shift.css", "split.css"))
+                     "boston_shift.css", "split.css", "landing.css"))
     script = "\n".join((folder / f).read_text(encoding="utf-8") for f in
                        ("outcomes.js", "decision.js", "locations.js", "shortlist.js", "boston_shift.js",
-                        "split.js", "minute.js", "brief.js"))
+                        "split.js", "minute.js", "landing.js", "brief.js"))
     # Keep the new field comparison separate from the verified Sprite replay.
     field = json.dumps(reach.public(), ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     panel = '<script type="application/json" id="fieldAudit">' + field + '</script>'

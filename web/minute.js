@@ -250,16 +250,20 @@ function createMinuteReview(recording, audit, timing, fragment){
     selected.clear();
   }
   function close(){
-    const direct=location.hash==='#shift'||location.hash==='#facts'||location.hash==='#split';
+    const direct=['#shift','#facts','#split','#brook','#copies'].includes(location.hash);
     dismiss();
     if(direct||location.hash==='#minute')fragment('boston');
     $(direct?'#openShift':'#openMinute')?.focus();
   }
-  function open(direct=false,facts=false,split=false){
+  function open(key='minute'){
     reset();
-    fragment(facts?'facts':direct?'shift':'minute');
-    if(split)showSplit(0);
-    else if(direct)shift.start(facts);
+    fragment(key);
+    if(key==='split')showSplit(0);
+    else if(key==='copies'){
+      frame=4;
+      render();
+      showCopies(0);
+    }else if(key!=='minute')shift.start(key==='facts',key==='brook');
     dialog.showModal();
     $('#minuteTitle').focus({preventScroll:true});
   }

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1280" height="720" viewBox="0 0 1280 720" fill="none" font-family="Segoe UI,Arial,sans-serif">
+  <title>Play Detour Loop. Two unavailable elevators at Maverick station.</title>
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#133447"/><stop offset="1" stop-color="#0d2234"/></linearGradient>
+    <linearGradient id="frame"><stop stop-color="#517084"/><stop offset=".07" stop-color="#b4ccd2"/><stop offset=".17" stop-color="#60899a"/><stop offset=".72" stop-color="#2f5870"/><stop offset="1" stop-color="#7f9fab"/></linearGradient>
+    <linearGradient id="metal" x1="0" x2=".28" y1="0" y2="1"><stop stop-color="#8caeBA"/><stop offset=".28" stop-color="#4f788c"/><stop offset=".47" stop-color="#41667a"/><stop offset=".48" stop-color="#375c72"/><stop offset=".89" stop-color="#1b374a"/><stop offset="1" stop-color="#345064"/></linearGradient>
+    <linearGradient id="floor" x2="0" y2="1"><stop stop-color="#375466"/><stop offset="1" stop-color="#0d2335"/></linearGradient>
+    <linearGradient id="shade" x2="0" y2="1"><stop stop-color="#041422" stop-opacity="0"/><stop offset="1" stop-color="#031421" stop-opacity=".96"/></linearGradient>
+    <radialGradient id="light"><stop stop-color="#9cffff" stop-opacity=".35"/><stop offset="1" stop-color="#89eaff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="halo"><stop stop-color="#030e1c" stop-opacity=".85"/><stop offset="1" stop-color="#041426" stop-opacity="0"/></radialGradient>
+    <pattern id="tiles" width="90" height="50" patternUnits="userSpaceOnUse"><path d="M0 0H90V50H0Z" stroke="#051e32" stroke-width="3"/><path d="M2 48V2H88" stroke="#82a8b7" opacity=".34" stroke-width="2"/></pattern>
+    <pattern id="rib" width="32" height="12" patternUnits="userSpaceOnUse"><path d="M0 0H32" stroke="#182e40" stroke-width="6"/></pattern>
+    <g id="doors">
+      <path d="M-180 559V121H180V559" fill="#051d2b"/>
+      <path d="M-170 558V130H170V558" fill="#254357" stroke="#57798c" stroke-width="3"/>
+      <rect x="-151" y="146" width="302" height="40" rx="3" fill="#102c42"/>
+      <path d="m-20 174 10-13 10 13m9-13 10 13 10-13" stroke="#ff966f" stroke-linecap="round" stroke-width="5"/>
+      <path d="M-155 555V205H155V555" fill="#102638" stroke="url(#frame)" stroke-width="17"/>
+      <path d="M-139 554V222H-4V554H-139ZM4 554V222H139V554H4Z" fill="url(#metal)"/>
+      <path d="M-138 552V223H-3V552M5 552V223H138V552" stroke="#a9d8e6" stroke-width="2" opacity=".55"/>
+      <path d="M-136 333 136 259V293L-136 366Z" fill="#d2ebff" opacity=".065"/>
+      <path d="M-183 556H183" stroke="#adc4ca" stroke-width="6"/>
+      <rect x="-88" y="278" width="176" height="83" rx="6" fill="#071d2c" stroke="#9bb6bf" stroke-width="2"/>
+      <rect x="-118" y="399" width="236" height="52" rx="6" fill="#ffb57d" stroke="#382a27" stroke-width="3"/>
+      <text x="0" y="433" font-size="21" letter-spacing="1.3" font-weight="800" text-anchor="middle" fill="#372119">OUT OF SERVICE</text>
+      <rect x="187" y="347" width="34" height="80" rx="5" fill="#0b1c2a" stroke="#85a6b0" stroke-width="2"/>
+      <circle cx="204" cy="370" r="7" fill="#ff7850"/><circle cx="204" cy="401" r="7" fill="#90aab7"/>
+      <ellipse cx="0" cy="104" rx="290" ry="152" fill="url(#light)"/>
+      <rect x="-148" y="85" width="296" height="9" rx="4" fill="#c6f7fa"/>
+    </g>
+  </defs>
+  <rect width="1280" height="720" fill="url(#wall)"/>
+  <rect width="1280" height="557" fill="url(#tiles)" opacity=".55"/>
+  <rect width="1280" height="66" fill="#071b2c"/>
+  <rect width="1280" height="60" fill="url(#rib)"/>
+  <path d="M0 301H1280" stroke="#245f84" stroke-width="31"/>
+  <path d="M0 282H1280" stroke="#86b5c6" stroke-width="3"/>
+  <path d="M0 537H1280" stroke="#061827" stroke-width="30"/>
+  <rect y="555" width="1280" height="165" fill="url(#floor)"/>
+  <path d="M0 587H1280M0 651H1280M183 555 0 690M414 555 296 720M640 555V720M866 555 984 720M1097 555 1280 690" stroke="#142f3e" stroke-width="5"/>
+  <use xlink:href="#doors" x="257"/><use xlink:href="#doors" transform="translate(1023 0) scale(-1 1)"/>
+  <rect x="902" y="396" width="242" height="58" rx="7" fill="#ffb57d" stroke="#382a27" stroke-width="3"/>
+  <text x="1023" y="433" font-size="21" letter-spacing="1.3" font-weight="800" text-anchor="middle" fill="#372119">OUT OF SERVICE</text>
+  <g font-size="62" font-weight="700" fill="#fff" text-anchor="middle" letter-spacing="2"><text x="257" y="341">965</text><text x="1023" y="341">966</text></g>
+  <path d="M543 0V61M737 0V61" stroke="#7ea3af" stroke-width="6"/>
+  <rect x="489" y="60" width="302" height="82" rx="7" fill="#040f1b" stroke="#588193" stroke-width="3"/>
+  <rect x="491" y="132" width="298" height="9" fill="#429fd5"/>
+  <circle cx="535" cy="98" r="23" fill="white"/><text x="535" y="109" font-weight="900" font-size="32" text-anchor="middle" fill="#091b29">T</text>
+  <text x="576" y="111" fill="#fff" font-size="40" font-weight="650">Maverick</text>
+  <ellipse cx="640" cy="350" rx="219" ry="235" fill="url(#halo)"/>
+  <g stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M466 253Q466 198 522 198H772Q813 198 813 246M785 221 813 249 841 221" stroke="#78f6d5"/>
+    <path d="M813 432Q813 490 758 490H508Q466 490 466 442M438 467 466 439 494 467" stroke="#ffa37a"/>
+  </g>
+  <circle cx="640" cy="347" r="102" fill="white" opacity=".14"/>
+  <circle cx="640" cy="347" r="84" fill="#fff"/>
+  <path d="M621 306 683 342Q690 347 683 352L621 389Q613 393 613 383V311Q613 302 621 306" fill="#0c3045"/>
+  <rect y="520" width="1280" height="200" fill="url(#shade)"/>
+  <path d="M50 608H1230" stroke="#bbd9e3" opacity=".43" stroke-width="4"/>
+  <path d="M50 608H129" stroke="#7ef4da" stroke-width="5"/>
+  <circle cx="129" cy="608" r="8" fill="#7ef4da"/>
+  <text x="50" y="678" fill="#fff" font-size="40" font-weight="650">Watch the demo</text>
+  <rect x="1013" y="642" width="62" height="40" rx="6" stroke="#deecf6" stroke-width="3"/>
+  <text x="1044" y="671" fill="#deecf6" font-size="26" text-anchor="middle" font-weight="700">CC</text>
+  <text x="1229" y="676" fill="#fff" font-size="39" font-weight="650" text-anchor="end">01:30</text>
+</svg>

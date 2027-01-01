@@ -208,9 +208,9 @@ function createBostonShift(data, conflict){
     step+=delta;
     render();
   }
-  function start(facts=false){
-    key='N36';method='meaning';line='m01';restored=false;
-    fact=examples[0];step=facts?4:0;render();
+  function start(facts=false,brook=false){
+    key=brook?'N48':'N36';method='meaning';line='m01';restored=false;
+    fact=examples[0];step=facts?4:brook?3:0;render();
   }
   return {start,render,advance,click,change,reset(){step=-1},get active(){return step>=0}};
 }

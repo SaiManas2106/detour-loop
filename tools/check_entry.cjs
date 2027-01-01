@@ -180,7 +180,7 @@ async function exercise(p,clock){
   // Also exercise a stripped fragment. No prior choices should carry across a new visit.
   await p.goto(site+"demo/");
   await p.reload();
-  await at("openMinute").click();
+  await at("dlTry").click();
   await p.locator("[data-minute-line=m01]").click();
   await at("minuteNext").click();
   assert.match(await at("minuteChoiceSummary").innerText(),/caught both/);

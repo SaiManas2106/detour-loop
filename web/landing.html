@@ -1,0 +1,78 @@
+<div id="arrival">
+  <header class="dlWrap dlHead">
+    <strong class="dlBrand"><img src="/mark.svg" width="36" height="36" alt="">Detour Loop</strong>
+    <nav aria-label="Project links">
+      <a href="https://saimanas2106.github.io/detour-loop/verify/" target="_blank" rel="noopener noreferrer">Verify results <span aria-hidden="true">↗</span></a>
+      <a class="dlCode" href="https://github.com/SaiManas2106/detour-loop" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>GitHub</a>
+    </nav>
+  </header>
+  <main class="dlWrap">
+    <section class="dlHero" aria-labelledby="dlTitle">
+      <div class="dlIntro">
+        <p class="dlLabel"><span aria-hidden="true"></span> Maverick station · Boston</p>
+        <h1 id="dlTitle" tabindex="-1">Two outages.<br><em>One loop.</em></h1>
+        <p class="dlStory">Both elevators were out. Each notice sent riders to the other one. Detour Loop shows transit editors which directions to pause and when to check again.</p>
+      </div>
+      <div class="dlVisual">
+        <a class="dlPoster" href="Detour-Loop-Refined.mp4" id="dlWatch" aria-haspopup="dialog" aria-label="Watch the 90-second demo with English captions">
+          <img width="1280" height="720" alt="Maverick station. Elevators 965 and 966 are out of service. Watch the demo, 1 minute 30 seconds." src="__POSTER__">
+        </a>
+        <div class="dlBelow">
+          <span>Historical alerts · Fictional draft</span>
+          <button type="button" aria-haspopup="dialog" id="dlText">Read transcript</button>
+        </div>
+      </div>
+      <div class="dlActions">
+        <a class="dlPrimary" id="dlTry" href="#minute">Try the one-minute review <span aria-hidden="true">→</span></a>
+        <a class="dlMore" id="dlExplore" href="#boston">Explore cases</a>
+      </div>
+    </section>
+    <section class="dlEvidence" aria-labelledby="dlEvidenceTitle">
+      <div class="dlEvidenceHead"><h2 id="dlEvidenceTitle">Inside the replay</h2>
+        <p>The agent runs on a Fly.io Sprite and searches drafts through the Pinecone connector.</p>
+      </div>
+      <div class="dlResults">
+        <article>
+          <h3><span>28.8%</span> fewer reminders</h3>
+          <p>Across 12,348 Boston alerts, updating deadlines removed 358 outdated reminders and kept all 885 due checks.</p>
+          <a href="#timing">Compare schedules <span aria-hidden="true">→</span></a>
+        </article>
+        <article>
+          <h3><span>38 of 40</span> complete results</h3>
+          <p>Pinecone found all the evidence in two results for 38 answerable questions across 10 fictional drafts. Word search covered 23.</p>
+          <a href="#brook">Check the Brook Lane example <span aria-hidden="true">→</span></a>
+        </article>
+        <article>
+          <h3><span>2 of 4</span> copies reopened</h3>
+          <p>The Sprite recovered saved links after an app restart with search off. Withdrawing one line reopened only the poster and helpline.</p>
+          <a href="#copies">Withdraw the line <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="dlWrap dlFoot">
+    <span>Recorded exercises for editors. No live travel guidance.</span>
+    <a href="https://github.com/SaiManas2106/detour-loop/blob/main/docs/entry-evidence.md" target="_blank" rel="noopener noreferrer">Read the evidence guide <span aria-hidden="true">↗</span></a>
+  </footer>
+  <dialog id="dlTheater" aria-labelledby="dlFilmTitle">
+    <div class="dlPlayerHead">
+      <h2 id="dlFilmTitle">Detour Loop <span>· 90 seconds</span></h2>
+      <button id="dlClose" type="button" autofocus aria-label="Close demo">Close <span aria-hidden="true">×</span></button>
+    </div>
+    <div class="dlPlayerScroll">
+      <div class="dlReel">
+        <video id="dlFilm" playsinline controls preload="none" width="1280" height="720" aria-label="Detour Loop demo with English captions in the picture"></video>
+        <p id="dlFail" role="status" hidden>The video is unavailable here. Read the transcript below or try the interactive review.</p>
+      </div>
+      <div class="dlAfter">
+        <a href="#minute" class="dlPrimary">Try the one-minute review <span aria-hidden="true">→</span></a>
+        <span id="dlEnd" role="status"></span>
+      </div>
+      <details id="dlChapters">
+        <summary>Transcript and chapters</summary>
+        <div class="dlLines">__CHAPTERS__</div>
+      </details>
+    </div>
+  </dialog>
+  <noscript><p class="dlWrap">Play the linked video above. Enable JavaScript for the interactive review.</p></noscript>
+</div>

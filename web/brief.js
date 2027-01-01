@@ -350,17 +350,19 @@
     }
     render(focus);
   }
+  const showArrival=$('#arrival')?setupArrival():()=>false;
   function route(){
     const key=location.hash.slice(1);
     if(studyBox.open)studyBox.close();
     shortlist.dismiss();
     minute.dismiss();
-    if(key==='minute'||key==='shift'||key==='facts'||key==='split'){
+    if(showArrival(key))return;
+    if(['minute','shift','facts','split','brook','copies'].includes(key)){
       picked[0]=1;
       step=0;
       section='impact';
       render(false);
-      minute.open(key!=='minute',key==='facts',key==='split');
+      minute.open(key);
     }else if(key==='shortlist'){
       picked[0]=1;
       step=0;
@@ -378,7 +380,7 @@
     }else if(key==='decision')navigate(3,key,false);
     else if(key==='location'||key==='closure')navigate(2,key,false);
     else if(sections.includes(key))navigate(4,key,false);
-    else navigate(Math.max(0,steps.indexOf(key)),'impact',false);
+    else navigate(Math.max(0,steps.indexOf(key)),'impact',key==='boston');
   }
   path.onclick=event=>{
     const btn=event.target.closest('button');
@@ -402,7 +404,7 @@
     const btn=event.target.closest('button');
     if(!btn)return;
     if(btn.id==='openMinute')return minute.open();
-    if(btn.id==='openShift')return minute.open(true);
+    if(btn.id==='openShift')return minute.open('shift');
     if(btn.id==='openShortlist')return shortlist.open();
     if(btn.id==='openClock'){
       openClock();

@@ -4,9 +4,17 @@
 
 At Boston’s Maverick station, passengers following the posted directions would go from elevator 965 to 966 and back. Detour Loop helps transit editors pause the affected instructions and catch the moment they need another review. The editor decides what to publish.
 
-[**Try the one-minute review →**](https://saimanas2106.github.io/detour-loop/demo/#minute) · [Verify the numbers](https://saimanas2106.github.io/detour-loop/verify/) · [Judge’s guide](docs/entry-evidence.md) · [Sprite run](docs/verification.md)
+[**Watch the 90-second demo**](https://saimanas2106.github.io/detour-loop/demo/#watch) · [**Try the one-minute review →**](https://saimanas2106.github.io/detour-loop/demo/#minute) · [Verify the numbers](https://saimanas2106.github.io/detour-loop/verify/) · [Judge’s guide](docs/entry-evidence.md) · [Sprite run](docs/verification.md)
 
-[![Detour Loop’s Boston exercise. Two elevator outages point at each other while an editor chooses which lines to pause.](docs/guided-review.png)](https://saimanas2106.github.io/detour-loop/demo/#minute)
+[![Watch the captioned 90-second demo of the elevator detour at Maverick station](docs/demo-poster.svg)](https://saimanas2106.github.io/detour-loop/demo/#watch)
+
+### Check the film’s results
+
+| In the demo | What we measured | Try it |
+|---|---|---|
+| 00:39 · Boston | **28.8% fewer reminders**. Rescheduling kept all 885 due checks and removed 358 obsolete reminders in a historical replay. | [Compare schedules](https://saimanas2106.github.io/detour-loop/demo/#timing) |
+| 00:51 · Pinecone | Both methods found exit E14. Pinecone also found entrance E12. Across the 40 answerable questions on familiar fictional drafts, Pinecone returned every required line in two results for **38 of 40**, versus **23 of 40** for local word search. Both returned suggestions on the other 20 questions, which lacked answers. | [Inspect Brook Lane](https://saimanas2106.github.io/detour-loop/demo/#brook) |
+| 01:07 · Fly.io Sprite | After the program restarted on the same Sprite with search disabled, withdrawing one line reopened **2 of 4 copies**. Restoring the wording left both reviews open. | [Withdraw the entrance line](https://saimanas2106.github.io/detour-loop/demo/#copies) |
 
 ## Try the decision in one minute
 
@@ -36,7 +44,7 @@ The one-second transition runs on the [local watch](docs/between-checks.md). [Op
 | An editor’s question | Measured result | Explore |
 |---|---|---|
 | What should I open first? | **22 → 12 sentences** across five fictional drafts. All 12 relevant lines retained, matching a simple rule. | [Exclude ambiguous lines](https://saimanas2106.github.io/detour-loop/verify/#drafts) |
-| What does Pinecone add? | **47 vs 43 of 52** answerable questions had every fact in the first two lines compared with local word search. Another 33 had no answer in the fictional draft. | [Change the reading limit](https://saimanas2106.github.io/detour-loop/verify/#search) |
+| What happened in the separate 85-question study? | **47 vs 43 of 52** answerable questions had every fact in the first two lines compared with local word search. Another 33 had no answer in the fictional draft. | [Change the reading limit](https://saimanas2106.github.io/detour-loop/verify/#search) |
 | Which languages did you test? | **268 passages in 13 languages** across 16 rounds. Three-field agreement rose from 128 to 226 on replay. | [Inspect a passage](https://saimanas2106.github.io/detour-loop/verify/#languages) |
 | How fast are rechecks? | **119.86 → 4.76 seconds** median engine time on one laptop. Reusing readings gave identical results at all 8,664 hourly checks. | [Recalculate the medians](https://saimanas2106.github.io/detour-loop/verify/#speed) |
 
@@ -151,7 +159,7 @@ In [20 observations](data/sprite-trace.json) the agent searched 11 times, reused
 - With Python 3.11+, run `python -B tools/entry_check.py` from the repository root to verify the judge guide offline. A clean checkout needs no credentials.
 - Run `python -B tools/watch_rehearsal.py --practice`. Mark the 05:05 draft reviewed. The practice session reopens a temporary database between checks, including one second before expiry and the instant it expires.
 - Run `python -B tools/editor_value.py --try-line` and enter `Use elevator 853.` to test the [Back Bay example](docs/editor-value.md). Use `--list` to see every linked pair.
-- Build the tour with `python -B tools/showcase.py`. Open `artifacts/Detour-Loop-showcase.html` offline.
+- Build the tour with `python -B tools/showcase.py`. Open `artifacts/Detour-Loop-showcase.html` offline. The transcript and exercises are included. For local playback, save the [captioned video](https://saimanas2106.github.io/detour-loop/demo/Detour-Loop-Refined.mp4) beside the HTML as `Detour-Loop-Refined.mp4`.
 - Compare [two lift reports](docs/board-review.md) using `python -B tools/board_review.py`. Open `artifacts/Lift-report-review.html`, expand the row comparison and choose **By lift ID**. Try your own reports in the same tab.
 - [Check a draft line by line](docs/staged-review.md) with `python -B tools/staged_review.py`. Open `artifacts/Evidence-desk.html`. Try the two lifts at Forge, then the missing fare. Private text stays in the tab unless you download a note.
 - Run `python app.py` for the [private desk](http://127.0.0.1:8765/). Keep write access private.

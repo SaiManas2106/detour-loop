@@ -21,7 +21,7 @@ REPO = "https://github.com/SaiManas2106/detour-loop"
 RULES = "https://fly.io/hackmas/"
 FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfyfa0GMCBakU0rt54H54aFKYaVroS7R0yL96fNtbItREuRxg/viewform"
 ENTRY_DEMO = SITE + "demo/#minute"
-DEMO_BUILD = "9071337c7c30e6aa759d16b50e469d07df146c0f58e0265d429cb251e7a3f9be"
+DEMO_BUILD = "b81f11cc14c8495a91ecefcffe1b3e2fb6a7548fb7184109aaebb1b70b3400d8"
 DESCRIPTION = ("Detour Loop helps transit editors catch directions that send riders from one broken elevator "
                "to another. It runs on a Fly.io Sprite, finds related draft lines through the Pinecone connector "
                "and reopens the review when a repair estimate expires.")
@@ -199,7 +199,7 @@ def guide(f):
 
 {DESCRIPTION}
 
-[Try the one-minute review]({ENTRY_DEMO}) · [Verify the numbers]({SITE}verify/) · [Code]({REPO}) · [Recorded Sprite run](verification.md#what-ran-on-the-sprite)
+[Try the one-minute review]({ENTRY_DEMO}) · [Watch the 90-second demo]({SITE}demo/#watch) · [Verify the numbers]({SITE}verify/) · [Code]({REPO}) · [Recorded Sprite run](verification.md#what-ran-on-the-sprite)
 
 **You’re editing the next station update.** A rider at Maverick needs a step-free exit. The notice for elevator 965 sends them to 966. The notice for 966 sends them back. The two Boston notices are historical. The draft is fictional. If the link opens the overview, choose **Try the one-minute review**.
 
@@ -333,6 +333,7 @@ def verify_copy(f, readme, operator_doc, volunteer):
                f"{b['flagged']} of {b['events']} alerts", "docs/editor-briefing.md", SITE + "briefing/",
                "Unseen operators unverified", "Pinecone Sprites connector", "simulated failures",
                "node tools/recount.cjs", "66 source files", "web/recount.js",
+               SITE + "demo/#watch", SITE + "demo/#brook", SITE + "demo/#copies", "28.8% fewer reminders",
                SITE + "demo/#minute", SITE + "demo/#shortlist", "docs/shortlist.md",
                SITE + "demo/#shift", "docs/boston-shift.md", "38 of 40", "23 of 40",
                SITE + "demo/#facts", "docs/evidence-check.md",

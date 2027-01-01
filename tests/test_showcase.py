@@ -51,6 +51,45 @@ class ShowcaseTest(unittest.TestCase):
         self.assertNotIn("shiftAudit", payload(page))
         self.assertEqual(shift, showcase.shift_demo.build(json.loads(payload(self.replay))))
 
+    def test_landing_matches_film_evidence_and_defers_video_loading(self):
+        with patch.object(replay, "page", return_value=self.replay):
+            page = showcase.build()
+
+        def recording(key):
+            return json.loads(page.split(f'id="{key}">', 1)[1].split('</script>', 1)[0])
+
+        intro = page.split('id="arrival">', 1)[1].split('<div id="brief">', 1)[0]
+        self.assertIn("media-src 'self';", page)
+        self.assertIn('href="Detour-Loop-Refined.mp4"', intro)
+        self.assertNotIn('src="Detour-Loop-Refined.mp4"', intro)
+        self.assertIn('preload="none"', intro)
+        self.assertEqual(intro.count('data-second="'), 7)
+        self.assertIn('before riders do.', intro)
+        for key in ('minute', 'timing', 'brook', 'copies'):
+            self.assertIn(f'href="#{key}"', intro)
+        totals = recording('clockAudit')['periods']['all']
+        queued = totals['fixed'] - totals['tied']
+        self.assertEqual(queued, totals['clock'] + totals['stale'])
+        self.assertIn(f"{totals['stale'] / queued:.1%}", intro)
+        for n in (queued, totals['ids'], totals['clock'], totals['stale']):
+            self.assertIn(f"{n:,}", intro)
+        search = recording('shiftAudit')
+        supported = sum(bool(q['expected']) for q in search['questions'].values())
+        self.assertIn(f"{search['totals']['meaning']['complete']} of {supported}", intro)
+        self.assertIn(f"Word search covered {search['totals']['local']['complete']}", intro)
+        elm = search['questions']['N48']
+        self.assertIn('Brook Lane', elm['question'])
+        self.assertEqual(elm['order']['local'], ['elm02', 'elm04'])
+        self.assertEqual(elm['order']['meaning'], ['elm02', 'elm01'])
+        self.assertEqual(set(elm['expected']), set(elm['order']['meaning']))
+        for key, lift in [('elm01', 'E12'), ('elm02', 'E14'), ('elm04', 'E16')]:
+            self.assertIn(lift, search['texts'][key])
+            self.assertIn(lift, intro)
+        trial = search['trials']['m01']
+        self.assertEqual(trial['reopened'], trial['after_restore'])
+        self.assertEqual(set(trial['reopened']), {'phone', 'poster'})
+        self.assertIn(f"{len(trial['reopened'])} of {len(search['uses'])}", intro)
+
     def test_new_questions_count_the_misses_the_ties_and_the_unsupported_suggestions(self):
         raw = self.replay.split('id="recording">', 1)[1].split('</script>', 1)[0]
         shift = showcase.shift_demo.build(json.loads(raw))

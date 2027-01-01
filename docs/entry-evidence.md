@@ -2,7 +2,7 @@
 
 Detour Loop helps transit editors catch directions that send riders from one broken elevator to another. It runs on a Fly.io Sprite, finds related draft lines through the Pinecone connector and reopens the review when a repair estimate expires.
 
-[Try the one-minute review](https://saimanas2106.github.io/detour-loop/demo/#minute) · [Verify the numbers](https://saimanas2106.github.io/detour-loop/verify/) · [Code](https://github.com/SaiManas2106/detour-loop) · [Recorded Sprite run](verification.md#what-ran-on-the-sprite)
+[Try the one-minute review](https://saimanas2106.github.io/detour-loop/demo/#minute) · [Watch the 90-second demo](https://saimanas2106.github.io/detour-loop/demo/#watch) · [Verify the numbers](https://saimanas2106.github.io/detour-loop/verify/) · [Code](https://github.com/SaiManas2106/detour-loop) · [Recorded Sprite run](verification.md#what-ran-on-the-sprite)
 
 **You’re editing the next station update.** A rider at Maverick needs a step-free exit. The notice for elevator 965 sends them to 966. The notice for 966 sends them back. The two Boston notices are historical. The draft is fictional. If the link opens the overview, choose **Try the one-minute review**.
 
