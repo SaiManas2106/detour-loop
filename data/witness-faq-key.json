@@ -1,0 +1,110 @@
+{
+  "triples": {
+    "staffa": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DIU"
+    ],
+    "rail": [
+      "DII",
+      "DII",
+      "DII",
+      "UII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "alps": [
+      "DII",
+      "DII",
+      "DII",
+      "DDI",
+      "DDU",
+      "DII",
+      "III",
+      "DII",
+      "DII"
+    ],
+    "malta": [
+      "UII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DDI",
+      "DII",
+      "DII",
+      "DII",
+      "DUI"
+    ]
+  },
+  "conditions": {
+    "staffa": [
+      3,
+      4
+    ],
+    "rail": [
+      2,
+      4,
+      7
+    ],
+    "alps": [
+      1,
+      3,
+      4,
+      5,
+      7,
+      8
+    ],
+    "malta": [
+      1,
+      3,
+      5,
+      9,
+      10
+    ]
+  },
+  "indirect": {
+    "staffa": [
+      [
+        4,
+        1
+      ]
+    ],
+    "rail": [
+      [
+        5,
+        1
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ]
+    ],
+    "alps": [
+      [
+        1,
+        1
+      ],
+      [
+        4,
+        2
+      ]
+    ],
+    "malta": [
+      [
+        6,
+        2
+      ]
+    ]
+  }
+}
