@@ -1,0 +1,316 @@
+{
+  "topics": {
+    "bline": "OBEDOEE",
+    "tri": "EEOOOEEEEE",
+    "gwin": "OOOOEOOOOO",
+    "okin": "OEEEOEBOOB",
+    "seatac": "OOOBBOBOOO",
+    "flib": "OBOOEEBOEI",
+    "fare": "OBBOBOOIOO",
+    "sdjr": "OOOOOEEOO",
+    "philly": "OOBOOOEBBO",
+    "tank": "OOOEEDOOOO",
+    "go": "OOOEEOOOOO",
+    "nn": "OEEEEEEOEO"
+  },
+  "triples": {
+    "bline": [
+      "III",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "tri": [
+      "DDI",
+      "DII",
+      "DID",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "gwin": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DDU"
+    ],
+    "okin": [
+      "DII",
+      "DII",
+      "DII",
+      "III",
+      "UII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "seatac": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "flib": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "III",
+      "DUI",
+      "DIU",
+      "DII"
+    ],
+    "fare": [
+      "DID",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "sdjr": [
+      "III",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "philly": [
+      "DII",
+      "DII",
+      "DII",
+      "DDI",
+      "DII",
+      "DII",
+      "DII",
+      "DIU",
+      "DII",
+      "DII"
+    ],
+    "tank": [
+      "III",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "III",
+      "DII"
+    ],
+    "go": [
+      "DII",
+      "DII",
+      "DDI",
+      "DII",
+      "DUI",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "III"
+    ],
+    "nn": [
+      "DII",
+      "DII",
+      "DII",
+      "DUU",
+      "DDI",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ]
+  },
+  "indirect": {
+    "bline": [],
+    "tri": [
+      [
+        8,
+        1
+      ]
+    ],
+    "gwin": [
+      [
+        2,
+        1
+      ]
+    ],
+    "okin": [
+      [
+        1,
+        1
+      ]
+    ],
+    "seatac": [],
+    "flib": [],
+    "fare": [],
+    "sdjr": [],
+    "philly": [],
+    "tank": [
+      [
+        3,
+        1
+      ]
+    ],
+    "go": [],
+    "nn": [
+      [
+        1,
+        1
+      ],
+      [
+        4,
+        1
+      ]
+    ]
+  },
+  "conditions": {
+    "bline": [
+      3,
+      4,
+      6,
+      7
+    ],
+    "tri": [
+      1,
+      2,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "gwin": [
+      5,
+      8,
+      9,
+      10
+    ],
+    "okin": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10
+    ],
+    "seatac": [
+      2,
+      3,
+      7,
+      10
+    ],
+    "flib": [
+      2,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10
+    ],
+    "fare": [
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9
+    ],
+    "sdjr": [
+      5,
+      6,
+      7
+    ],
+    "philly": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "tank": [
+      3,
+      4,
+      5,
+      6,
+      8
+    ],
+    "go": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "nn": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "notes": {
+    "order": "D sufficient, I insufficient, U uncertain. The published reply comes first, then the two nearest different passages on that page. Indirect marks use one-based question and passage numbers. Condition marks are one-based question numbers and independent of the sampling screen. Topics follow the earlier booking studies.",
+    "scope": "Condition marks include a stated rider, access, service, payment, timing, eligibility or event qualification that materially affects the reply. A generic time, number or method request alone need not be conditional. An indirect mark requires a concrete consequence, instruction, remedy or alternative that implies the requested decision.",
+    "bline": "Ordinary processing times and early filing leave expedition unresolved. A carrying limit expressed as a physical ability answers a bag count request.",
+    "tri": "The operator publishes package and lost-property information in one block. The two bus pet policies both address the general request. The named microtransit-only policy is narrower. A phone request provides an alternative to the app. Locations for two different services both address an unqualified service-area question.",
+    "gwin": "The founding date lets a reader infer duration. A transfer for a specific reduced-fare group is uncertain as general upgrade guidance. Either app replacement or card acquisition addresses the alternative requested.",
+    "okin": "Scheduled departure despite flight timing implies no routine wait. A pet-policy link alone does not supply permission. Broad electronic payment language is uncertain for a particular card. Same-day sale and same-day reservation are separate.",
+    "seatac": "Driver tracking of a passenger flight does not resolve a late vehicle. Rating and reporting a problem are separate operations.",
+    "flib": "A route-dependent referral provides no latest time. Ticket access is uncertain as a specific journey notification. General child fares do not establish free Door2Gate service.",
+    "fare": "The lack of a markup is a differentiating feature. Delay monitoring alone does not explain changing a reservation.",
+    "sdjr": "A reopening aspiration supplies no date. A curriculum-linked visit is a specific school service. Ramps plus an affirmative accessibility answer are direct.",
+    "philly": "A single premium segment is insufficient as the range of services. A general change policy leaves application to last-minute private flights uncertain. Listing possible destinations does not establish a multi-stop booking.",
+    "tank": "A directory link or a separate paratransit schedule leaves system hours unanswered. Instructions to drivers about bypassing empty stops imply that stopping is unnecessary. A parking directory link gives no location by itself.",
+    "go": "A request to supply group and luggage requirements in order to choose a vehicle qualifies as a selection method. Travelling together without specifying one vehicle is uncertain. A reference to terms without a liability limit is insufficient.",
+    "nn": "Bus stops outside station entrances imply public transport access. Reservable wheelchair compartments on trains imply wheelchair access. The two less specific answers leave the train question uncertain."
+  }
+}
