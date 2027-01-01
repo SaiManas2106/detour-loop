@@ -12,7 +12,7 @@ At Boston’s Maverick station, one outage notice sent passengers from elevator 
 
 On 60 new questions about familiar drafts, Pinecone’s meaning ranking showed every required line for **38 of 40** answerable questions in two slots. Local BM25 covered **23 of 40**. Both suggested lines on all 20 unsupported questions. [Check both misses and all 60 cases](docs/boston-shift.md) or run `node tools/recount_shift.cjs`.
 
-**What happens to the two misses?** [Follow the voucher and the boarding ramp](docs/fact-desk.md). In a targeted follow-up, Pinecone found both missing lines by searching one fact at a time. Withdraw the shared entrance and the Sprite keeps the fare and platform citations. [Try the editor’s decision offline](docs/fact-desk.md#take-the-editors-seat).
+**Can we find both facts in a new question?** On 20 [fresh two-part questions](docs/witness-review.md) about familiar fictional drafts, Pinecone’s semantic search found both lines in **14 of 15** answerable cases, up from **8 of 15** with a single search. The trade-off is two searches for the same two reading slots. The five missing facts still drew candidates. [Try the handoff](docs/witness-review.md#try-the-review) or [inspect the earlier four examples](docs/fact-desk.md).
 
 For a second case, [find the last boat, then withdraw its departure time](https://saimanas2106.github.io/detour-loop/citations/). [Inspect the separate five-query run and 85 fictional questions](docs/citations.md).
 

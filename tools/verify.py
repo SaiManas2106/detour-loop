@@ -309,6 +309,7 @@ def main():
         ("Independent passage judgments", [*PYTHON, "tools/complete_audit.py"]),
         ("Pinecone searches and fact-level Sprite review", [*PYTHON, "tools/fact_desk_audit.py"]),
         ("Local reader on recorded station searches", [*PYTHON, "tools/fact_desk_reader.py"]),
+        ("Fresh fact retrieval and clause checks", [*PYTHON, "tools/witness_audit.py"]),
         ("Sprite restart and saved citations", [*PYTHON, "tools/citation_page.py"]),
         ("Pinecone review freshness", [*PYTHON, "tools/citation_page.py", "--check"]),
         ("review marks and expired estimates", [*PYTHON, "tools/review_marks.py"]),
