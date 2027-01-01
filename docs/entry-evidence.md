@@ -16,6 +16,8 @@ Detour Loop shows transit editors which directions to pause when two elevator ou
 
 **Can we reuse a sentence after the source changes?** [Follow the entrance line](https://saimanas2106.github.io/detour-loop/demo/#shift). Compare full text with meaning, withdraw the line and restore it. The poster and helpline still need review. The Sprite remembered the four copies across a program restart. [Inspect all 60 new questions](boston-shift.md) or run `node tools/recount_shift.cjs` to check the comparison.
 
+**How much of a reply needs another look?** [Reopen just the entrance instruction](fact-desk.md). On two fictional replies that used the same entrance, the Sprite preserved both unrelated citations after a restart. In the same exercise, searching one fact at a time in Pinecone recovered the two known misses. Try the handoff offline with `python -B tools/practice_desk.py N49`.
+
 **What did Pinecone and the Sprite each contribute?** [Try a separate, fictional shift](https://saimanas2106.github.io/detour-loop/citations/). Ask for the last boat. Pinecone’s full-text pair misses the ferry. Meaning and hybrid both find it. Withdraw the departure after a program restart. The two answers that cited it reopen without a new search. [Inspect the five-query run](citations.md).
 
 **Check the evidence yourself.** Run `node tools/recount.cjs` in a clean download. This separate calculation checks 66 public files without importing the app. Add `--build` for the offline viewer. [How to check the records](verification.md#recount-the-results-without-running-the-app).

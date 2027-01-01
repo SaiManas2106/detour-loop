@@ -12,11 +12,15 @@ At Boston’s Maverick station, one outage notice sent passengers from elevator 
 
 On 60 new questions about familiar drafts, Pinecone’s meaning ranking showed every required line for **38 of 40** answerable questions in two slots. Local BM25 covered **23 of 40**. Both suggested lines on all 20 unsupported questions. [Check both misses and all 60 cases](docs/boston-shift.md) or run `node tools/recount_shift.cjs`.
 
+**What happens to the two misses?** [Follow the voucher and the boarding ramp](docs/fact-desk.md). In a targeted follow-up, Pinecone found both missing lines by searching one fact at a time. Withdraw the shared entrance and the Sprite keeps the fare and platform citations. [Try the editor’s decision offline](docs/fact-desk.md#take-the-editors-seat).
+
 For a second case, [find the last boat, then withdraw its departure time](https://saimanas2106.github.io/detour-loop/citations/). [Inspect the separate five-query run and 85 fictional questions](docs/citations.md).
 
 **What if the draft lacks the answer?** [Try a rider’s question](https://saimanas2106.github.io/detour-loop/demo/#facts). An elevator number cannot tell you whether a power chair and companion will fit. The local check flagged 18 of 20 missing facts in development. [See how it fared on published transit FAQs](docs/evidence-check.md).
 
 **What if only half the answer survives?** [Try a two-part request](docs/chain-review.md). In 22 constructed exercises using real FAQ questions, the experimental reader recovered 29 of 41 answerable parts after a withdrawal. The previous interface showed 23 useful references including its history. Two of the new reader’s 31 suggestions lacked clear support. The separate test on 70 new questions kept the default editor unchanged. [See the earlier comparison](docs/coverage-review.md).
+
+**Can an indirect answer survive a stricter check?** On [73 new passenger questions from eight websites](docs/complete-review.md), the optional reader recovered four valid suggestions and identified six more gaps across paired tests. It kept the nine earlier indirect successes out of 27 opportunities. It still suggested a line on 13 of 61 clear gaps, so an editor checks the evidence.
 
 <details>
 <summary>Explore earlier experiments on wording, fares, timing and missing answers</summary>
