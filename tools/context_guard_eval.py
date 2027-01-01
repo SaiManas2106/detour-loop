@@ -17,7 +17,7 @@ RESULT = DATA / "context-decisions.json"
 SETTINGS = dict(rivals=0, other=1, pair=2)
 
 
-def evaluate(question, texts, signals):
+def evaluate(question, texts, signals, selected_only=False):
     require(digest([question, texts]) == signals["input"], "Changed source")
     attempts = []
     for order in (range(3), reversed(range(3))):
@@ -33,17 +33,24 @@ def evaluate(question, texts, signals):
         for name, removed in SETTINGS.items():
             lost = next(k for k, j in keys.items() if j == removed)
             result = verify(question, lines, scores, labels, lost)
+            checked = result.checked
+            if selected_only:
+                from selected_context import after_selection
+                checked = after_selection(result, lost)
+                require(checked == result.current or
+                        (result.prior.line == lost and checked.status == "abstain" and checked.line is None),
+                        "Only defer a replacement after a selected loss")
             prior = action(result.prior)
             require(row.setdefault("original", prior) == prior, "Inconsistent predecessor")
-            row[name] = dict(actions=[action(result.current), action(result.checked)], reasons=result.reasons)
+            row[name] = dict(actions=[action(result.current), action(checked)], reasons=result.reasons if not selected_only or result.prior.line == lost else ())
         attempts.append(row)
     require(attempts[0] == attempts[1], "Different choice in reverse order")
     return json.loads(json.dumps(attempts[0]))
 
 
-def calculate(batch, signals):
+def calculate(batch, signals, selected_only=False):
     require(batch.keys() == signals.keys(), "Incomplete comparison")
-    return {k: evaluate(q, ts, signals[k]) for k, (q, ts) in batch.items()}
+    return {k: evaluate(q, ts, signals[k], selected_only) for k, (q, ts) in batch.items()}
 
 
 def totals(data, key, omit=None):
@@ -98,22 +105,26 @@ def report(results, changes):
 
 
 def run(folder=None, online=False, models=None, record=False):
-    pages, key = panel.locked()
+    return run_study(panel, SCORES, RESULT, calculate, folder, online, models, record)
+
+
+def run_study(study, scores_file, result_file, replay, folder, online, models, record):
+    pages, key = study.locked()
     if record:
-        require(folder and not RESULT.exists() and not models, "Use original scores for the single capture")
+        require(folder and not result_file.exists() and not models, "Use original scores for the single capture")
     else:
-        data = json.loads(RESULT.read_bytes())
+        data = json.loads(result_file.read_bytes())
     if folder or online:
-        batch = panel.public(folder)
-        scores = panel.score(batch, models) if models else json.loads(SCORES.read_bytes())
-        current = calculate(batch, scores)
+        batch = study.public(folder)
+        scores = study.score(batch, models) if models else json.loads(scores_file.read_bytes())
+        current = replay(batch, scores)
         if record:
             data = current
         else:
             require(data == current, "Context replay changed")
     counts, changes = totals(data, key)
     if record:
-        with RESULT.open("x", encoding="utf-8", newline="\n") as out:
+        with result_file.open("x", encoding="utf-8", newline="\n") as out:
             out.write("{\n"+",\n".join(json.dumps(k)+": "+json.dumps(row, separators=(",", ":"))
                        for k, row in data.items())+"\n}\n")
     report(counts, changes)
@@ -123,13 +134,17 @@ def run(folder=None, online=False, models=None, record=False):
     return counts
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
+def cli(execute, description, sites):
+    parser = argparse.ArgumentParser(description=description)
     source = parser.add_mutually_exclusive_group()
     source.add_argument("--local", type=Path)
-    source.add_argument("--online", action="store_true", help="Read six public FAQ pages")
+    source.add_argument("--online", action="store_true", help=f"Read {sites} public FAQ pages")
     parser.add_argument("--models", type=Path, help="Local weights and loopback service")
     args = parser.parse_args()
     if args.models and not (args.local or args.online):
         parser.error("Provide the original text to re-run models")
-    run(args.local, args.online, args.models)
+    execute(args.local, args.online, args.models)
+
+
+if __name__ == "__main__":
+    cli(run, __doc__, 6)
