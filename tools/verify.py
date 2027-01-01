@@ -293,6 +293,7 @@ def main():
         ("Missing answers on two frozen FAQ samples", [*PYTHON, "tools/support_audit.py"]),
         ("Booking facts and indirect answers", [*PYTHON, "tools/booking_audit.py"]),
         ("Conditions and unfamiliar questions", [*PYTHON, "tools/wording_audit.py"]),
+        ("Read-only evidence pointers", [*PYTHON, "tools/pointer_audit.py"]),
         ("Sprite restart and saved citations", [*PYTHON, "tools/citation_page.py"]),
         ("Pinecone review freshness", [*PYTHON, "tools/citation_page.py", "--check"]),
         ("review marks and expired estimates", [*PYTHON, "tools/review_marks.py"]),

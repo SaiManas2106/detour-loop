@@ -28,7 +28,7 @@ def compare(question, lines, chosen, scores):
     # Only return fixed descriptions and source IDs. Keep all earlier warnings inspectable.
     finding = None
     if after is not before:
-        finding = after.checks.missing[0] if after.paired else after.request.form
+        finding = editor.condition_label(question, after.checks.missing[0]) if after.paired else after.request.form
     return dict(booking=result, booking_warning=before.paired, response_warning=after.paired,
                 finding=finding, selected=after.scoped.original.selected, visible=after.visible,
                 manual_review_required=True)
@@ -64,7 +64,7 @@ def main():
     editor.present(result["booking"], chosen, lines)
     print("\nResponse check · Same selection")
     if result["finding"] and result["response_warning"]:
-        print("Check for " + result["finding"] + ". The selected line may concern another situation.")
+        print(editor.missing_note((), (result["finding"],)))
     elif result["finding"]:
         print("Possible evidence ·", result["finding"])
         print("Verify that this applies to the passenger and the trip in the question.")

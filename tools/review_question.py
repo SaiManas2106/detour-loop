@@ -97,6 +97,21 @@ def describe_booking_window(query, lines, scores, advice):
     return replace(advice, request=replace(advice.request, form=window, kinds=(window,)), matches=matches)
 
 
+GENERIC_CONDITION = "the conditions in the question"
+
+
+def condition_label(query, finding):
+    """Keep an inferred topic out of the explanation unless its noun appears in the question."""
+    prefix = "a condition covering "
+    if not finding.startswith(prefix):
+        return finding
+    noun = finding[len(prefix):]
+    singular = "child" if noun == "children" else noun.removesuffix("s")
+    if any(re.search(r"\b" + re.escape(form) + r"\b", query.casefold()) for form in (noun, singular)):
+        return finding
+    return GENERIC_CONDITION
+
+
 def intent_view(query, lines, chosen, scores, *, fares=False, booking=False, coverage=False):
     """Keep earlier context visible even if the answer form changes the prompt."""
     booking = booking or coverage
@@ -120,6 +135,15 @@ def intent_view(query, lines, chosen, scores, *, fares=False, booking=False, cov
         candidate = expand(advice, query, lines, scores)
         if candidate.paired:
             advice = candidate
+            # Only change the explanation of the new warning. Never use a topic inferred
+            # from an ambiguous word as an asserted fact about the passenger.
+            check = candidate.checks
+            if len(check.missing) == 1:
+                reason, = check.missing
+                label = condition_label(query, reason)
+                if label != reason:
+                    cues = {label if k == reason else k: v for k, v in check.cues.items()}
+                    advice = replace(candidate, checks=replace(check, cues=cues, missing=(label,)))
     prior = advice.scoped.original
     check = advice.checks
     expanded = tuple(dict.fromkeys(k for label in check.outside for k in check.cues[label]))
@@ -140,6 +164,8 @@ def intent_notes(kinds, matches, explained, show):
 
 
 def missing_note(kinds, missing):
+    if tuple(missing) == (GENERIC_CONDITION,):
+        return "Check whether the selected line covers the situation in the question."
     if len(missing) == 1 and missing[0].startswith(("a condition covering ", "matching ")):
         return "Check for " + missing[0] + ". The selected line may concern another situation."
     if tuple(missing) == ("price or fee",):

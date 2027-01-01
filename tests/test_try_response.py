@@ -58,6 +58,30 @@ class ComparisonTests(TestCase):
         with self.assertRaises(ValueError):
             trial.editor.decision(*args, coverage=True, fares=True)
 
+    def test_inferred_subject_is_not_a_passenger_fact(self):
+        question = "Can I travel with lots of people?"
+        lines = {"a": "Wheelchair users can board from the lower level at each stop.",
+                 "b": "Customers should always check on the day."}
+        scores = {"a": (-10., -9.), "b": (-9., -8.)}
+        args = question, lines, ["a"], scores
+        comparison = trial.compare(*args)
+        released = trial.editor.decision(*args, coverage=True)
+        self.assertFalse(comparison["booking_warning"])
+        self.assertTrue(comparison["response_warning"])
+        self.assertEqual(comparison["finding"], trial.editor.GENERIC_CONDITION)
+        self.assertEqual(released["missing"], (comparison["finding"],))
+        self.assertEqual(released["selected"], ("a",))
+        self.assertNotIn("parking", json.dumps([comparison, released]))
+        self.assertIn("selected line", trial.editor.missing_note((), released["missing"]))
+
+    def test_label_needs_an_explicit_noun_and_keeps_scope_warnings(self):
+        reason = "a condition covering parking"
+        self.assertEqual(trial.editor.condition_label("Is parking available?", reason), reason)
+        for q in ["How many lots are there?", "Lots of bikes are here", "What is a parkingmeter?"]:
+            self.assertEqual(trial.editor.condition_label(q, reason), trial.editor.GENERIC_CONDITION)
+        self.assertEqual(trial.editor.condition_label("Can I visit on Friday?", "matching day of service"),
+                         "matching day of service")
+
     def test_never_suppress_on_a_multi_selection(self):
         q, lines, _, scores = trial.example("arrival")
         outcome = trial.compare(q, lines, list(lines), scores)
