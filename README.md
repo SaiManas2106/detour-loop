@@ -20,7 +20,9 @@ For a second case, [find the last boat, then withdraw its departure time](https:
 
 [Try the same trip at 13:45 and 14:15](docs/trip-conditions.md). The optional condition check points to a different lift after the cutoff and keeps both instructions visible. The test report separates fictional trips from 120 public questions, including the first failed trial.
 
-[Find a discount code, redeem it, then ask how much it saves](docs/detail-review.md). In the latest eight-site test, the optional editor removed one false prompt and kept all 33 useful warnings across 55 clear, topic-screened pairs. When both alternatives were insufficient, it retained all 51 prior warnings on 162 proposals. [See the earlier trial that lost a warning](docs/fare-review.md).
+[Find a discount code, redeem it, then ask how much it saves](docs/detail-review.md). In an eight-site test, the optional editor removed one false prompt and kept all 33 useful warnings across 55 clear, topic-screened pairs. When both alternatives were insufficient, it retained all 51 prior warnings on 162 proposals. [See the earlier trial that lost a warning](docs/fare-review.md).
+
+**What if neither line answers the question?** [Try a bike question with and without a rack policy](docs/support-review.md). In a follow-up on ten fresh sites, an experimental reader caught 78 of 200 unsupported selections, up from 52. On a separate comparison within the same sample it found six more gaps and raised one extra false prompt. The comparison is available offline. The editor keeps its existing behavior.
 
 [Try three questions about one bike surcharge](docs/request-review.md). An explanation can answer “why?” while leaving “how much?” unresolved. On the earlier 80 clear pairs the requested-fact check caught one extra insufficient answer without dropping any previous warning. False prompts stayed at ten.
 

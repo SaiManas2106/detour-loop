@@ -1,0 +1,92 @@
+{
+  "lines": {
+    "ticket": "The driver accepts cash at the front door. Card payments are unavailable on board.",
+    "station": "The station waiting room offers free wireless internet until the last departure."
+  },
+  "questions": {
+    "bicycle": [
+      "Can I bring my bicycle on this trip?",
+      "ticket"
+    ],
+    "rack": [
+      "Can I bring my bicycle on this trip?",
+      "rack"
+    ],
+    "card": [
+      "Can I pay the driver by card?",
+      "ticket"
+    ],
+    "wifi": [
+      "Where can I get Wi-Fi before boarding?",
+      "station"
+    ]
+  },
+  "scores": {
+    "bicycle": {
+      "ticket": [
+        -0.9329979419708252,
+        -11.280945777893066
+      ],
+      "station": [
+        -0.31365227699279785,
+        -11.260648727416992
+      ]
+    },
+    "wifi": {
+      "ticket": [
+        -2.54355788230896,
+        -10.790265083312988
+      ],
+      "station": [
+        0.7524586319923401,
+        -3.8296003341674805
+      ]
+    },
+    "rack": {
+      "ticket": [
+        -0.9329979419708252,
+        -11.280945777893066
+      ],
+      "station": [
+        -0.31365227699279785,
+        -11.260648727416992
+      ],
+      "rack": [
+        -0.4565865993499756,
+        0.7696589231491089
+      ]
+    },
+    "card": {
+      "ticket": [
+        0.8771683573722839,
+        2.405346632003784
+      ],
+      "station": [
+        -0.8763695955276489,
+        -11.427249908447266
+      ]
+    }
+  },
+  "margins": {
+    "bicycle": {
+      "ticket": -2.087538495659828,
+      "station": -4.369619160890579
+    },
+    "wifi": {
+      "ticket": -7.322731256484985,
+      "station": 2.9808281660079956
+    },
+    "rack": {
+      "ticket": -2.087538495659828,
+      "station": -4.369619160890579,
+      "rack": 2.174637734889984
+    },
+    "card": {
+      "ticket": 1.4584496021270752,
+      "station": -4.364375874400139
+    }
+  },
+  "extra": {
+    "rack": "Each bus can carry two bicycles on the front rack. Ask the driver for help loading yours."
+  }
+}

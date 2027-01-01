@@ -290,6 +290,7 @@ def main():
         ("Explanations, requirements and costs across two trials", [*PYTHON, "tools/request_audit.py"]),
         ("Fare trials and preserved editor warnings", [*PYTHON, "tools/fare_audit.py"]),
         ("Requested details and missing answers", [*PYTHON, "tools/detail_audit.py"]),
+        ("Missing answers on two frozen FAQ samples", [*PYTHON, "tools/support_audit.py"]),
         ("Sprite restart and saved citations", [*PYTHON, "tools/citation_page.py"]),
         ("Pinecone review freshness", [*PYTHON, "tools/citation_page.py", "--check"]),
         ("review marks and expired estimates", [*PYTHON, "tools/review_marks.py"]),
