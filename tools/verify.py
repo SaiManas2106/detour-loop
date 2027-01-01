@@ -296,6 +296,7 @@ def main():
         ("Read-only evidence pointers", [*PYTHON, "tools/pointer_audit.py"]),
         ("Local passage fit", [*PYTHON, "tools/fit_passages.py"]),
         ("Missing evidence and withdrawn passages", [*PYTHON, "tools/absence_audit.py"]),
+        ("Independent missing-answer comparison", [*PYTHON, "tools/gap_audit.py"]),
         ("Sprite restart and saved citations", [*PYTHON, "tools/citation_page.py"]),
         ("Pinecone review freshness", [*PYTHON, "tools/citation_page.py", "--check"]),
         ("review marks and expired estimates", [*PYTHON, "tools/review_marks.py"]),
