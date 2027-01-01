@@ -1,0 +1,295 @@
+{
+  "triples": {
+    "searoad": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "UII",
+      "UII"
+    ],
+    "peak": [
+      "DID",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "durham": [
+      "DDI",
+      "DDI",
+      "DII",
+      "DID",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "red": [
+      "DII",
+      "DII",
+      "UII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "gorge": [
+      "DUD",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DDI",
+      "DII",
+      "III",
+      "DII",
+      "DII"
+    ],
+    "maryland": [
+      "UII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DDI",
+      "III"
+    ],
+    "potomac": [
+      "DII",
+      "DII",
+      "DID",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "virginia": [
+      "DII",
+      "DII",
+      "DII",
+      "DDI",
+      "DII",
+      "UII",
+      "DII",
+      "DII",
+      "UII",
+      "DII"
+    ],
+    "getty": [
+      "DDI",
+      "DDD",
+      "DII",
+      "DII",
+      "DID",
+      "III",
+      "DDI",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "ferry": [
+      "DII",
+      "DII",
+      "DII",
+      "DIU",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "shuttle": [
+      "DII",
+      "DDD",
+      "DUD",
+      "DII",
+      "DII",
+      "DID",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "minibus": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ]
+  },
+  "indirect": {
+    "searoad": [],
+    "peak": [],
+    "durham": [
+      [
+        2,
+        1
+      ],
+      [
+        6,
+        1
+      ]
+    ],
+    "red": [
+      [
+        6,
+        1
+      ]
+    ],
+    "gorge": [],
+    "maryland": [],
+    "potomac": [],
+    "virginia": [],
+    "getty": [
+      [
+        1,
+        2
+      ]
+    ],
+    "ferry": [],
+    "shuttle": [
+      [
+        1,
+        1
+      ],
+      [
+        6,
+        3
+      ],
+      [
+        7,
+        1
+      ]
+    ],
+    "minibus": []
+  },
+  "conditions": {
+    "searoad": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      9
+    ],
+    "peak": [
+      3,
+      4,
+      7,
+      8
+    ],
+    "durham": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "red": [
+      1,
+      2,
+      3,
+      5,
+      7,
+      8,
+      10
+    ],
+    "gorge": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10
+    ],
+    "maryland": [
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "potomac": [
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      10
+    ],
+    "virginia": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "getty": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "ferry": [
+      1,
+      2,
+      3,
+      7,
+      8
+    ],
+    "shuttle": [
+      7
+    ],
+    "minibus": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8
+    ]
+  },
+  "notes": {
+    "order": "Sample and passage numbers are one-based. D sufficient, I insufficient, U uncertain. Published answer first, then the two closest alternatives in order. All labels are project judgments.",
+    "searoad": "Treat the marketing question and the unconfirmed nearest-airport superlative as uncertain.",
+    "durham": "An instruction to specify wheelchair needs implies accessible service. Booking only on confirmation addresses the request guarantee.",
+    "red": "Advice against leaving property does not settle permission. A lost item return process implies a retrieval service. The private-car cancellation rule cannot establish the public-shuttle rule.",
+    "gorge": "A timetable referral alone does not specify a fare. One alternative explains how to exchange a ticket.",
+    "maryland": "An access referral alone cannot establish accessibility. The alternate lap-child rule does not settle the multipart pricing question.",
+    "virginia": "No storage alone does not settle permission. A request to avoid the maintenance yard leaves open whether another public office exists.",
+    "getty": "A depot address in the parking instructions indirectly establishes location. A general wheelchair category gives no requested dimensions.",
+    "ferry": "A replacement glyph in the fourth question was retained as published. An alternative lists some check-in documents but is unclear about the full requirements.",
+    "shuttle": "Pending email approval implies confirmation is not immediate. A possible meet-and-greet surcharge implies availability. Advance notice and restrictions indirectly answer the oversized luggage question."
+  }
+}
