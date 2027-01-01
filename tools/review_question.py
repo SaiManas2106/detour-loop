@@ -97,8 +97,9 @@ def describe_booking_window(query, lines, scores, advice):
     return replace(advice, request=replace(advice.request, form=window, kinds=(window,)), matches=matches)
 
 
-def intent_view(query, lines, chosen, scores, *, fares=False, booking=False):
+def intent_view(query, lines, chosen, scores, *, fares=False, booking=False, coverage=False):
     """Keep earlier context visible even if the answer form changes the prompt."""
+    booking = booking or coverage
     if booking and fares:
         raise ValueError("Compare the booking and fare checks separately")
     if booking:
@@ -112,6 +113,13 @@ def intent_view(query, lines, chosen, scores, *, fares=False, booking=False):
         advice = describe_unresolved_code(query, lines, advice)
     if booking:
         advice = describe_booking_window(query, lines, scores, advice)
+    if coverage and not advice.paired:
+        # Only the additive half passed on unfamiliar wording. Never silence
+        # a booking prompt or substitute an unverified evidence label here.
+        from response_review import expand
+        candidate = expand(advice, query, lines, scores)
+        if candidate.paired:
+            advice = candidate
     prior = advice.scoped.original
     check = advice.checks
     expanded = tuple(dict.fromkeys(k for label in check.outside for k in check.cues[label]))
@@ -132,6 +140,8 @@ def intent_notes(kinds, matches, explained, show):
 
 
 def missing_note(kinds, missing):
+    if len(missing) == 1 and missing[0].startswith(("a condition covering ", "matching ")):
+        return "Check for " + missing[0] + ". The selected line may concern another situation."
     if tuple(missing) == ("price or fee",):
         if tuple(kinds) == ("code location",):
             return "Check where the code appears. Instructions for entering it alone are insufficient."
@@ -149,11 +159,12 @@ def intent_result(advice, scoped, extra):
                 explained=advice.explained, manual_review_required=True)
 
 
-def decision(query, lines, chosen, scores, conditions=False, intent=False, *, fares=False, booking=False):
+def decision(query, lines, chosen, scores, conditions=False, intent=False, *, fares=False, booking=False, coverage=False):
+    booking = booking or coverage
     if intent or fares or booking:
         if booking and fares:
             raise ValueError("Compare the booking and fare checks separately")
-        base = intent_view(query, lines, chosen, scores, booking=booking)
+        base = intent_view(query, lines, chosen, scores, booking=booking, coverage=coverage)
         outcome = intent_result(*base)
         if fares:
             # Leave every editor-facing field intact, including prompts that the trial would drop.
@@ -209,14 +220,15 @@ def main():
     source.add_argument("--stdin", action="store_true", help="Read one local JSON draft, output IDs only")
     parser.add_argument("--models", type=Path, help="Local model directory, required for new text")
     parser.add_argument("--intent", action="store_true", help="Inspect the requested fact and trip conditions")
+    parser.add_argument("--coverage", action="store_true", help="Include booking and missing condition checks")
     parser.add_argument("--booking", action="store_true", help="Check reservation details and booking instructions")
     parser.add_argument("--fares", action="store_true", help="Compare experimental fare checks alongside --intent")
     parser.add_argument("--conditions", action="store_true", help="Explain conflicting trip conditions")
     parser.add_argument("--select", nargs="+", help="Compare these line IDs in the fictional case")
     args = parser.parse_args()
-    booking = args.booking or args.example in BOOKING_EXAMPLES
+    booking = args.booking or args.coverage or args.example in BOOKING_EXAMPLES
     if booking and (args.fares or args.example in FARE_EXAMPLES):
-        parser.error("Use --booking separately from the fare experiment.")
+        parser.error("Use --booking or --coverage separately from the fare experiment.")
     if args.stdin and (not args.models or args.select):
         parser.error("Use --models with --stdin. Supply any selection inside the JSON.")
     try:
@@ -241,7 +253,7 @@ def main():
                   else demo["scores"][args.example] if args.example
                   else locked("scenario-scores", SCORES)[args.case])
         outcome = decision(query, lines, chosen, scores, conditions=args.conditions, intent=args.intent or bool(args.example),
-                           fares=args.fares or args.example in FARE_EXAMPLES, booking=booking)
+                           fares=args.fares or args.example in FARE_EXAMPLES, booking=booking, coverage=args.coverage)
     except Exception:
         parser.exit(2, "Comparison unavailable. Check the input and model files. Review the draft manually.\n")
     if args.stdin:

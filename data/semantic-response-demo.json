@@ -1,0 +1,122 @@
+{
+  "arrival": {
+    "question": "Do I need to book in advance?",
+    "lines": {
+      "driver": "If seats are available, you can pay the driver on board.",
+      "window": "Advance reservations open up to 30 days before departure.",
+      "cash": "The kiosk takes cash only."
+    },
+    "selected": [
+      "driver"
+    ],
+    "scores": {
+      "driver": [
+        -2.2900314331054688,
+        -11.012889862060547
+      ],
+      "window": [
+        1.3566510677337646,
+        -5.632052421569824
+      ],
+      "cash": [
+        -0.1861737221479416,
+        -11.132899284362793
+      ]
+    }
+  },
+  "window": {
+    "question": "How far ahead can I book?",
+    "lines": {
+      "driver": "If seats are available, you can pay the driver on board.",
+      "window": "Advance reservations open up to 30 days before departure.",
+      "cash": "The kiosk takes cash only."
+    },
+    "selected": [
+      "driver"
+    ],
+    "scores": {
+      "driver": [
+        -4.7362589836120605,
+        -11.362881660461426
+      ],
+      "window": [
+        3.0519752502441406,
+        -2.370767593383789
+      ],
+      "cash": [
+        -2.163081645965576,
+        -11.381738662719727
+      ]
+    }
+  },
+  "print": {
+    "question": "Do I need to print my booking confirmation?",
+    "lines": {
+      "screen": "Simply show the QR code on your phone to the driver.",
+      "paper": "The receipt can be printed after booking.",
+      "time": "The bus departs at noon."
+    },
+    "selected": [
+      "screen"
+    ],
+    "scores": {
+      "screen": [
+        0.2072850912809372,
+        -11.108540534973145
+      ],
+      "paper": [
+        2.359820604324341,
+        3.1559720039367676
+      ],
+      "time": [
+        0.025897182524204254,
+        -11.268630981445312
+      ]
+    }
+  },
+  "adult": {
+    "question": "Can a child travel without an adult?",
+    "lines": {
+      "bag": "Extra bags must be placed in the luggage compartment.",
+      "payment": "Contactless payments are accepted on all departures.",
+      "clock": "Weekday trains depart every hour."
+    },
+    "selected": [
+      "bag"
+    ],
+    "scores": {
+      "bag": [
+        -2.6336448192596436,
+        -11.093058586120605
+      ],
+      "payment": [
+        -1.2271134853363037,
+        -11.159172058105469
+      ],
+      "clock": [
+        -0.15610142052173615,
+        -11.282318115234375
+      ]
+    }
+  },
+  "sunday": {
+    "question": "Do I need to book in advance on Sunday?",
+    "lines": {
+      "day": "On weekdays, you can buy a ticket on board if seats are available.",
+      "seat": "Please reserve a seat in advance for weekend departures."
+    },
+    "selected": [
+      "day"
+    ],
+    "scores": {
+      "day": [
+        -0.6131437420845032,
+        -10.056791305541992
+      ],
+      "seat": [
+        -1.361610770225525,
+        -3.619567394256592
+      ]
+    }
+  }
+}
