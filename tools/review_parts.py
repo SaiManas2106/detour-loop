@@ -13,6 +13,7 @@ from evidence_chain import trace, separate, recognize
 from answer_form import evaluate as check_form
 from fact_conflict import compare as compare_facts
 from fact_evidence import examine
+from sufficiency import compare as compare_support
 from tools import review_question as editor
 
 
@@ -92,8 +93,44 @@ def show_facts(q, lines, report):
             print("Review shared conditions across the original question.")
 
 
+def support_view(question, lines, read):
+    """Keep these experimental actions separate from the editor and its citation history."""
+    split = separate(question)
+
+    def check(text):
+        old, candidate, checks = compare_support(text, lines, read(text, lines))
+        return dict(previous=vars(old), candidate=vars(candidate),
+                    weak=[k for k, item in checks.items() if item.weak])
+
+    return dict(whole=check(question), parts=[check(text) for text in split.parts],
+                shared_context=split.linked, manual_review_required=True)
+
+
+def show_support(report):
+    def action(d):
+        if d["line"] is not None:
+            return "inspect " + d["line"]
+        return "ask for evidence" if d["status"] == "ask" else "no suggestion"
+
+    print("Experimental comparison · review the full text before using any line")
+    for key in ("current", "after"):
+        if key not in report:
+            continue
+        print("With all lines" if key == "current" else "After removing " + report["removed"])
+        view = report[key]["sufficiency"]
+        for i, row in enumerate([view["whole"], *view["parts"]]):
+            old, new = row["previous"], row["candidate"]
+            print("Whole question" if not i else f"Part {i}", "· previous", action(old),
+                  "· with evidence check", action(new))
+            if old != new:
+                print("  All remaining passages scored very low." if new["status"] == "ask"
+                      else "  Weak support for the requested fact. Check the original line.")
+        if view["shared_context"]:
+            print("Read the parts together to check shared conditions.")
+
+
 def review(q, lines, selected, score, withdraw=None, *, compare_policy=False, trace_parts=False,
-           compare_form=False, facts=False):
+           compare_form=False, facts=False, sufficiency=False):
     if withdraw is not None and (withdraw not in lines or len(lines) < 2):
         raise ValueError("Check withdrawal ID")
     # Keep one immutable set of question/passage scores for the two views.
@@ -113,6 +150,8 @@ def review(q, lines, selected, score, withdraw=None, *, compare_policy=False, tr
         view["standalone"] = dict(suggestion=earlier.line, status=earlier.status, basis=earlier.basis)
         if facts:
             view["facts"] = fact_view(q, current, selected, read)
+        if sufficiency:
+            view["sufficiency"] = support_view(q, current, read)
         if compare_form:
             # Keep each experimental result out of editor choices and the historical citation list.
             def compare_text(text):
@@ -197,6 +236,7 @@ def run():
     parser.add_argument("--withdraw", help="Preview removal of one ID from current evidence")
     parser.add_argument("--models", type=Path)
     parser.add_argument("--facts", action="store_true", help="Find requested details in the original passages")
+    parser.add_argument("--sufficiency", action="store_true", help="Compare the local evidence check on each part")
     parser.add_argument("--trace", action="store_true", help="Compare experimental citations and unresolved parts")
     parser.add_argument("--compare-form", action="store_true", help="Check equivalent terms and requested facts")
     parser.add_argument("--compare-policy", action="store_true", help="Include two rejected whole-question experiments")
@@ -213,7 +253,7 @@ def run():
             read = Cpu(args.models)
         result = review(q, lines, selected, read, args.withdraw,
                         compare_policy=args.compare_policy, trace_parts=args.trace,
-                        compare_form=args.compare_form, facts=args.facts)
+                        compare_form=args.compare_form, facts=args.facts, sufficiency=args.sufficiency)
     except Exception:
         parser.exit(2, "Check input, withdrawal ID and installed models. Review manually.\n")
     if args.stdin:
@@ -224,6 +264,8 @@ def run():
             print(k, value)
         if args.facts:
             show_facts(q, lines, result)
+        if args.sufficiency:
+            show_support(result)
         if args.trace:
             show_trace(q, result["trace"])
         if args.compare_form:
@@ -238,7 +280,8 @@ def run():
                           "· candidate", new["suggestion"] or new["status"], "·", new["basis"].replace("_", " "))
                 if form["shared_context"]:
                     print("Review shared conditions across the original question.")
-        for key in ([] if (args.facts or args.trace) and not args.compare_policy else ["current", "after"]):
+        detail_only = (args.facts or args.trace or args.sufficiency) and not args.compare_policy
+        for key in ([] if detail_only else ["current", "after"]):
             if key not in result:
                 continue
             if key == "after":
