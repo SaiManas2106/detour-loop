@@ -1,0 +1,78 @@
+{
+  "lines": {
+    "driver": "You can board the shuttle without a reservation. Buy a ticket from the driver if seats are available.",
+    "timing": "You may reserve a seat up to 30 days in advance.",
+    "change": "To cancel your reservation, open your confirmation email and select Cancel Trip.",
+    "office": "The office closes at six on weekdays."
+  },
+  "questions": {
+    "need": [
+      "Do I need to book the shuttle in advance?",
+      "driver"
+    ],
+    "limit": [
+      "How far in advance can I book?",
+      "driver"
+    ],
+    "open": [
+      "How far in advance can I book?",
+      "timing"
+    ]
+  },
+  "scores": {
+    "need": {
+      "driver": [
+        -1.2251787185668945,
+        -0.13466881215572357
+      ],
+      "timing": [
+        0.2579468786716461,
+        -2.7348122596740723
+      ],
+      "change": [
+        -1.0351803302764893,
+        -10.536540985107422
+      ],
+      "office": [
+        -0.6761264801025391,
+        -11.312092781066895
+      ]
+    },
+    "limit": {
+      "driver": [
+        -2.5162363052368164,
+        -11.145185470581055
+      ],
+      "timing": [
+        0.4974111318588257,
+        -0.6228336691856384
+      ],
+      "change": [
+        -1.6645547151565552,
+        -11.34946346282959
+      ],
+      "office": [
+        -2.5112149715423584,
+        -11.230528831481934
+      ]
+    },
+    "open": {
+      "driver": [
+        -2.5162363052368164,
+        -11.145185470581055
+      ],
+      "timing": [
+        0.4974111318588257,
+        -0.6228336691856384
+      ],
+      "change": [
+        -1.6645547151565552,
+        -11.34946346282959
+      ],
+      "office": [
+        -2.5112149715423584,
+        -11.230528831481934
+      ]
+    }
+  }
+}
