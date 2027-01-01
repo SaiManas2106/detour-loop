@@ -11,6 +11,8 @@ from single_passage import inspect
 from policy_evidence import supplement
 from evidence_chain import trace, separate, recognize
 from answer_form import evaluate as check_form
+from fact_conflict import compare as compare_facts
+from fact_evidence import examine
 from tools import review_question as editor
 
 
@@ -42,8 +44,54 @@ def example(name):
     return q, lines, list(lines), read
 
 
+def fact_view(question, lines, selected, read):
+    """Report source positions only, even when selected passages have no model suggestion."""
+    split = separate(question)
+
+    def check(text):
+        signals = read(text, lines)
+        old = check_form(text, lines, *signals)
+        decision, finding = compare_facts(text, lines, signals)
+        refs = {k: vars(finding if k == old.line else examine(text, lines[k]))
+                for k in dict.fromkeys([*selected, old.line]) if k in lines}
+        return dict(previous=old.line, candidate=decision.line, status=decision.status,
+                    reason=decision.basis, sources=refs)
+
+    return dict(whole=check(question), parts=[check(text) for text in split.parts],
+                shared_context=split.linked, manual_review_required=True)
+
+
+EXPLANATIONS = {
+    "subject_missing": "Check the subject. This line may describe a different service or rider.",
+    "fact_missing": "I couldn’t locate that detail. Check the original line.",
+    "access_unverified": "The facility is mentioned but access still needs checking.",
+    "referral_only": "A referral alone may leave the question open.",
+    "different_fact_subject": "The value appears to belong to another subject.",
+    "review_context": "Read the entire passage. No specific sentence was isolated.",
+    "candidate_sentence": "Inspect this passage in context."
+}
+
+
+def show_facts(q, lines, report):
+    """Called only for public fixtures. The private command does not print draft text."""
+    for name in ("current", "after"):
+        if name not in report:
+            continue
+        view = report[name]["facts"]
+        print("All lines" if name == "current" else "After removing " + report["removed"])
+        parts = separate(q).parts
+        for text, part in zip(parts or [q], view["parts"] or [view["whole"]], strict=True):
+            print(text, "· earlier", part["previous"] or "none", "· now", part["candidate"] or part["status"])
+            for k, item in part["sources"].items():
+                print(" ", k, "·", item["kind"], "·", EXPLANATIONS[item["state"]])
+                if item["span"]:
+                    print("   ", lines[k][slice(*item["span"])])
+        if view["shared_context"]:
+            print("Review shared conditions across the original question.")
+
+
 def review(q, lines, selected, score, withdraw=None, *, compare_policy=False, trace_parts=False,
-           compare_form=False):
+           compare_form=False, facts=False):
     if withdraw is not None and (withdraw not in lines or len(lines) < 2):
         raise ValueError("Check withdrawal ID")
     # Keep one immutable set of question/passage scores for the two views.
@@ -61,6 +109,8 @@ def review(q, lines, selected, score, withdraw=None, *, compare_policy=False, tr
         # Neither whole-question experiment met its release criteria.
         # Keep the original result visible and show disagreements only on request.
         view["standalone"] = dict(suggestion=earlier.line, status=earlier.status, basis=earlier.basis)
+        if facts:
+            view["facts"] = fact_view(q, current, selected, read)
         if compare_form:
             # Keep each experimental result out of editor choices and the historical citation list.
             def compare_text(text):
@@ -144,6 +194,7 @@ def run():
     source.add_argument("--example", choices=EXAMPLES)
     parser.add_argument("--withdraw", help="Preview removal of one ID from current evidence")
     parser.add_argument("--models", type=Path)
+    parser.add_argument("--facts", action="store_true", help="Find requested details in the original passages")
     parser.add_argument("--trace", action="store_true", help="Compare experimental citations and unresolved parts")
     parser.add_argument("--compare-form", action="store_true", help="Check equivalent terms and requested facts")
     parser.add_argument("--compare-policy", action="store_true", help="Include two rejected whole-question experiments")
@@ -160,7 +211,7 @@ def run():
             read = Cpu(args.models)
         result = review(q, lines, selected, read, args.withdraw,
                         compare_policy=args.compare_policy, trace_parts=args.trace,
-                        compare_form=args.compare_form)
+                        compare_form=args.compare_form, facts=args.facts)
     except Exception:
         parser.exit(2, "Check input, withdrawal ID and installed models. Review manually.\n")
     if args.stdin:
@@ -169,6 +220,8 @@ def run():
         print("Fictional practice ·", q)
         for k, value in lines.items():
             print(k, value)
+        if args.facts:
+            show_facts(q, lines, result)
         if args.trace:
             show_trace(q, result["trace"])
         if args.compare_form:
@@ -183,7 +236,7 @@ def run():
                           "· candidate", new["suggestion"] or new["status"], "·", new["basis"].replace("_", " "))
                 if form["shared_context"]:
                     print("Review shared conditions across the original question.")
-        for key in ([] if args.trace and not args.compare_policy else ["current", "after"]):
+        for key in ([] if (args.facts or args.trace) and not args.compare_policy else ["current", "after"]):
             if key not in result:
                 continue
             if key == "after":

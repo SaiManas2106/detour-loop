@@ -1,0 +1,7 @@
+# Follow-up on a second set of sites
+
+The [first frozen trial](fact-plan.md) improved paired precision from 57/75 to 55/69 but removed two sufficient answers. One answer explained the purpose of a fee. The other confirmed a service without repeating the requested accessibility term. The trial also failed on a separate fictional follow-up about a staff escort. Keep its benchmark unchanged. These cases are now development evidence.
+
+For one follow-up freeze [a more conservative decision](../fact_conflict.py). Keep the first verifier's diagnostics. Withhold an earlier candidate only for a competing subject, a referral without the requested value or a value attached to a different subject. A missing term alone cannot suppress a suggestion. The first 607 questions, including the first 85, are excluded from new evidence.
+
+Take the first eight qualifying English passenger FAQ sites from a new search. The [updated history](../tools/conflict_history.py) screens 241 domains, 2,723 signatures and 2,069 earlier texts. Keep the [same selection](../tools/independent_panel.py), [labels](booking-plan.md), metrics, presentation order controls, sentence offset checks and release conditions as the [first trial](fact-plan.md). Compare directly to the original [answer form reader](../answer_form.py) on identical inputs. Commit fingerprints, labels and scorer before model inference. Do not combine independent and development outcomes. Report failures, retain the earlier editor by default and do not adjust the rule from this sample.
