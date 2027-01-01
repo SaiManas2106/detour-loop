@@ -8,13 +8,18 @@ At Boston’s Maverick station, one outage notice sent passengers from elevator 
 
 **What an editor gets.** A list of sentences to pause, the notice behind each one and a reason to check again even when nobody has posted an update. The editor keeps using their existing publishing tools. [Compare the workflows](docs/competition-review.md#questions-a-buyer-should-ask).
 
-**What does Pinecone change?** [Follow the entrance line through a shift change](https://saimanas2106.github.io/detour-loop/demo/#shift). Pinecone finds the step-free entrance. The outage alert puts that sentence on hold. When the editor withdraws it, the Fly Sprite reopens the poster and helpline that cited it. The other two copies keep their review state.
+**Who else copied that direction?** At 10:15 in the [one-minute review](https://saimanas2106.github.io/detour-loop/demo/#minute), choose **Pinecone + Sprite · Trace copies**, then **Withdraw entrance line**. The poster and helpline reopen. Two unrelated copies keep their review state. Restoring the words still leaves the decision with the editor. [Follow the recorded search and handoff](https://saimanas2106.github.io/detour-loop/demo/#shift).
 
 On 60 new questions about familiar drafts, Pinecone’s meaning ranking showed every required line for **38 of 40** answerable questions in two slots. Local BM25 covered **23 of 40**. Both suggested lines on all 20 unsupported questions. [Check both misses and all 60 cases](docs/boston-shift.md) or run `node tools/recount_shift.cjs`.
 
 For a second case, [find the last boat, then withdraw its departure time](https://saimanas2106.github.io/detour-loop/citations/). [Inspect the separate five-query run and 85 fictional questions](docs/citations.md).
 
 **What if the draft lacks the answer?** [Try a rider’s question](https://saimanas2106.github.io/detour-loop/demo/#facts). An elevator number cannot tell you whether a power chair and companion will fit. The local check flagged 18 of 20 missing facts in development. [See how it fared on published transit FAQs](docs/evidence-check.md).
+
+**Can each passage stand on its own?** [Inspect 108 new passenger questions](docs/single-review.md). In 103 simulated withdrawals with no answer left, the experimental check cut unsupported suggestions from 23 to 17 compared with the [compact reader](docs/answer-gap-review.md). It kept all useful suggestions but raised two extra false requests when the published reply was available. The editor keeps its existing behavior.
+
+<details>
+<summary>Explore earlier experiments on wording, fares, timing and missing answers</summary>
 
 **What if the editor picks the wrong line?** Run `python -B tools/review_question.py --case L01` to see two local models find a public exit when the first two results describe an evening van and a staff-only lift. On 60 new questions from four operators, the optional check surfaced three more published answers while keeping all 41 earlier hits. [Compare the reading cost, abstentions and mistakes](docs/semantic-review.md).
 
@@ -24,13 +29,15 @@ For a second case, [find the last boat, then withdraw its departure time](https:
 
 **Does the answer cover this passenger?** [Compare a child travel question with an unrelated baggage policy](docs/wording-review.md). On 100 clear pairs from 12 more sites, with no shared four-word sequence against 1,184 earlier questions, `--coverage` caught one more gap and retained every earlier warning. Precision was 82.6% and recall was 57%. The single primary gain came from one site.
 
-**What if the answer is missing?** [Try a withdrawal and inspect the evidence](docs/answer-gap-review.md). On 111 new questions the compact experiment caught 37 of 103 gaps after removal, up from 24 for the [previous reader](docs/passage-support-review.md). It kept every useful suggestion but left 32 unsupported ones. Across both paired settings its request precision was 80.4%. The default editor is unchanged.
+**What if the answer is missing?** [Try a withdrawal and inspect the evidence](docs/answer-gap-review.md). In an earlier test on 111 questions the compact experiment caught 37 of 103 gaps after removal, up from 24 for the [previous reader](docs/passage-support-review.md). It kept every useful suggestion but left 32 unsupported ones. Across both paired settings its request precision was 80.4%.
 
 **Do I need a reservation? How early can I reserve?** [Try the same driver instruction against both questions](docs/booking-review.md). In a 12-site test the optional `--booking` check reduced false prompts from 22 to 18 across 105 clear pairs and kept all 63 useful warnings. Precision reached 77.8% with 60.0% recall. All four improvements involved familiar phrasing. A separate indirect-answer experiment on eight more sites showed no gain and remains outside the editor.
 
 **What if neither line answers the question?** [Try a bike question with and without a rack policy](docs/support-review.md). In a follow-up on ten fresh sites, an experimental reader caught 78 of 200 unsupported selections, up from 52. On a separate comparison within the same sample it found six more gaps and raised one extra false prompt. The comparison is available offline. The editor keeps its existing behavior.
 
 [Try three questions about one bike surcharge](docs/request-review.md). An explanation can answer “why?” while leaving “how much?” unresolved. On the earlier 80 clear pairs the requested-fact check caught one extra insufficient answer without dropping any previous warning. False prompts stayed at ten.
+
+</details>
 
 ## Try the decision in one minute
 
@@ -39,6 +46,7 @@ For a second case, [find the last boat, then withdraw its departure time](https:
 1. **Which lines would you pause?** Leave the number search selected or make your own choice. Compare it with Detour Loop. The alert heading connects Lewis Courtyard to elevator 966. A separate Pinecone result raises a question for the editor.
 2. **Mark reviewed at 05:05.** Advance one second from 07:02:23. Neither notice changed. Both estimates expired, so the two directions need another check.
 3. **See the 10:15 update.** Both notices now mention a shuttle. Verify that option before rewriting. Check how often the agent would ask for a fresh look across six periods of Boston alerts.
+4. **Withdraw one line.** Trace the copies, then restore the wording. The Fly.io Sprite remembered which two drafts relied on the entrance advice across a program restart. Neither is automatically approved.
 
 The one-second transition runs on the [local watch](docs/between-checks.md). [Open the full demo](https://saimanas2106.github.io/detour-loop/demo/) for the four recorded Sprite checkpoints at 05:02, 05:05, 08:00 and 10:15.
 
