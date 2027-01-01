@@ -21,7 +21,7 @@ REPO = "https://github.com/SaiManas2106/detour-loop"
 RULES = "https://fly.io/hackmas/"
 FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfyfa0GMCBakU0rt54H54aFKYaVroS7R0yL96fNtbItREuRxg/viewform"
 ENTRY_DEMO = SITE + "demo/#minute"
-DEMO_BUILD = "8cc5e8b590c9b9a3a911e14f200fd78cec6b11d96ad4610a019138446c38a438"
+DEMO_BUILD = "9071337c7c30e6aa759d16b50e469d07df146c0f58e0265d429cb251e7a3f9be"
 DESCRIPTION = ("Detour Loop shows transit editors which directions to pause when two elevator outage notices "
                "send riders in a circle. It runs on a Fly Sprite, uses the Pinecone connector to find related "
                "draft lines and reopens the review when an estimate expires.")
@@ -195,13 +195,25 @@ def guide(f):
 
 [Try the one-minute review]({ENTRY_DEMO}) · [Verify the numbers]({SITE}verify/) · [Code]({REPO}) · [Recorded Sprite run](verification.md#what-ran-on-the-sprite)
 
-**You’re editing the next station bulletin.** A passenger needs a step-free exit at Maverick. The two Boston notices are historical. The draft is fictional. If you land on the Boston overview, choose **Try the one-minute review**.
+**You’re editing the next station update.** A rider at Maverick needs a step-free exit. The notice for elevator 965 sends them to 966. The notice for 966 sends them back. The two Boston notices are historical. The draft is fictional. If the link opens the overview, choose **Try the one-minute review**.
 
-1. **Compare with Detour Loop.** Keep the preselected busway line or make your own choice. Alert 695484 connects Lewis Courtyard to lift 966. A separate Pinecone result raises a question for the editor.
-2. **Mark reviewed at 05:05** and **Advance one second** from 07:02:23. The local watch asks you to check both directions again at {c['expiry']}. Neither notice changed.
-3. **See the 10:15 update** and choose **Verify counts**. Across {c['ids']:,} Boston alerts, the replay kept {c['clock']} checks and avoided {c['stale']} obsolete reminders compared with keeping every deadline. [Compare the methods](competition-review.md#see-the-decision-change-in-one-minute). Staff time saved is unmeasured.
+| Step | What to do | What to look for |
+|---|---|---|
+| Draft | Choose any lines to pause, then **Compare with Detour Loop**. | A lift number search catches the busway sentence. It misses Lewis Courtyard. |
+| Evidence | Compare your choices with the agent’s, then **Mark reviewed at 05:05**. | The original heading in alert 695484 links Lewis Courtyard to 966. A separate Pinecone match needs a human check. |
+| Deadline | **Advance one second** from 07:02:23. | At {c['expiry']} the review reopens. Neither alert changed. A repair estimate alone cannot confirm service. |
+| Impact | **See the 10:15 update** and choose **Verify counts**. | The first edit appeared at {c['edit']}. Waiting for new wording would have delayed the review by {c['gap']}. |
 
-**Who else copied the direction?** At the 10:15 handoff choose **Pinecone + Sprite · Trace copies**, then **Withdraw entrance line**. The poster and helpline reopen. The transfer card and platform reminder stay unchanged. Choose **Restore the wording** to see why an editor still needs to check both copies. Reset both lines and choose **Withdraw fare line**. None of the four copies cited that sentence, so no review reopens. Both outcomes replay recorded citations.
+**What would change for a transit desk?** Editors see the directions to pause and get another prompt when their evidence expires. Across {c['ids']:,} Boston alerts the local replay kept {c['clock']} checks and avoided {c['stale']} obsolete reminders compared with keeping every deadline. [Compare the methods](competition-review.md#see-the-decision-change-in-one-minute). Staff time saved is unmeasured.
+
+## Follow one sentence across the shift
+
+Choose **Pinecone + Sprite · Trace copies** on the Impact screen. Pinecone retrieved lines for the entrance and fare desk. The Sprite remembered which copies cited them across a program restart.
+
+- **Withdraw entrance line**. The poster and helpline reopen. The transfer card and platform reminder stay unchanged. Choose **Restore the wording**. The editor still needs to check both copies.
+- **Reset both lines**, then **Withdraw fare line**. None of the four copies cited the fare desk, so no review reopens. Both outcomes replay recorded citations.
+
+## Explore the evidence at your own pace
 
 **Can we answer a rider’s question?** [Try a missing fact]({SITE}demo/#facts). N59 retrieves a busway elevator but gives no cabin dimensions. Choose **Ask the operator for a missing fact**, then use **Next example** to find a voucher expiry elsewhere in the draft. [Check the local rules and published FAQ comparison](evidence-check.md).
 

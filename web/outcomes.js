@@ -23,9 +23,9 @@ function createOutcomeGuide(study, field) {
   const details=(title,body)=>'<details><summary>'+esc(title)+'</summary>'+body+'</details>';
   const origin='https://github.com/SaiManas2106/detour-loop/blob/49792ae6e6e86afaf41ef3746a50963166af613e/docs/';
   const buttons=[
-    ['impact',draft.methods.all.lines+' → '+draft.methods.revised.lines+' lines','First review · 5 drafts'],
+    ['impact',draft.methods.all.lines+' → '+draft.methods.revised.lines+' lines','First review · 5 fictional drafts'],
     ['languages',Object.keys(field.languages).length+' languages',field.rows.length+' passages tested'],
-    ['performance',Math.round(full/cached)+'× faster','Archive replay · engine time']
+    ['performance',Math.round(full/cached)+'× faster','Cached vs full run · engine time']
   ];
   metrics.innerHTML=buttons.map(([key,title,desc])=>
     '<button data-outcome="'+key+'" aria-controls="walkOutcomes"><span>'+esc(title)+'</span>'+

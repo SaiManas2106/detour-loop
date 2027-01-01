@@ -17,7 +17,7 @@
   const scenarios=[
     ['Boston · 6 February 2026','Would you publish this detour?',
       'You edit the passenger bulletin at Maverick. Detour Loop checks elevator alerts against your draft and flags the directions to revisit when the evidence changes.',
-      'Test the Busan plans','Inspect the Boston timeline','reviewTab'],
+      'Test the Busan plans','Open the Boston timeline','reviewTab'],
     ['Busan · Maintenance planning','Can you catch the loop before a closure?',
       'Try closing both lifts in a real maintenance plan. The failures are simulated. Which instructions would you hold?',
       'Change a sentence','Explore all '+study.pairs.length+' pairs','tryBusan'],
@@ -53,7 +53,7 @@
     title.textContent=edited?'What if we’d waited?':elapsed?'Why check again?':scenarios[0][1];
     intro.textContent=edited?'The first edit came '+interval(update-due)+' after both estimates expired. Waiting for new wording would have missed the 08:00 check.':
       elapsed?'Both estimates expired '+interval(snap.at-due)+' ago. A quiet feed doesn’t tell you whether either elevator is working.':
-      snap.status==='loop'?'A rider needs a step-free exit. Two outage notices send them in a circle. See which lines Detour Loop asks the editor to pause and when to check again.':scenarios[0][2];
+      snap.status==='loop'?'Two notices send riders in a circle. Detour Loop helps transit editors catch the affected directions and check them again when the evidence expires.':scenarios[0][2];
     track.hidden=!(elapsed||edited);
     track.replaceChildren();
     if(track.hidden)return;
@@ -165,12 +165,12 @@
     const a=snap.notices[0].lift,b=later?snap.notices[1].lift:snap.links.find(r=>r.from===a).to;
     const held=affectedLines(snap);
     const searchStep={connected:'Searched Pinecone',idle:'Skipped search',cached:'Reused ranking'}[snap.connector];
-    const bar=board('Maverick  /  Blue Line','Fly Sprite replay · '+searchStep,
+    const bar=board('Maverick · Blue Line','Fly Sprite replay · '+searchStep,
       later?'<div class="walkScene" role="img" aria-label="'+
         (revised?'Both alerts now mention a shuttle. Verify the change.':'Neither lift has a confirmed status at this time.')+
         '">'+lift(a,revised)+'<div class="walkArrow"><b>'+(revised?'Shuttle listed':'Estimates expired')+
         '</b></div>'+lift(b,revised)+'</div>':diagram(a,b,both));
-    const clocks=controls('Boston time',snapshots.slice(0,4).map(s=>time(s.at).slice(0,5)));
+    const clocks='<p class="walkPick">Choose a checkpoint · Boston time</p>'+controls('Boston time',snapshots.slice(0,4).map(s=>time(s.at).slice(0,5)));
     const lines='<details id="practiceLines"><summary>'+(later?'Which lines still need review?':'Which draft lines are on hold?')+
       '</summary>'+held.map(d=>{
         const n=snap.notices.find(item=>d.matched.includes(item.lift));
@@ -195,10 +195,10 @@
     }).join('');
     return start+
       result('Boston time · '+time(snap.at),snap.title,both?
-        'Hold '+held.length+' lines, including the entrance named only by place. Ask for a separate accessible route.':
+        'Pause '+held.length+' lines. One names a lift, the other only an entrance. Ask the operator for a step-free route.':
         'Lift '+a+' points to '+b+'. There is no second alert yet. Verify the alternative before relying on it.')+
-      (both?'<button id="openShortlist" class="walkLink" aria-haspopup="dialog">What would a number search miss? <span aria-hidden="true">→</span></button>'+
-        '<button id="openShift" class="walkLink" aria-haspopup="dialog">Trace a line through Pinecone and the Sprite <span aria-hidden="true">→</span></button>':'')+
+      (both?'<div class="walkEvidenceLinks"><button id="openShortlist" class="walkLink" aria-haspopup="dialog">Find missed lines <span aria-hidden="true">→</span></button>'+
+        '<button id="openShift" class="walkLink" aria-haspopup="dialog">Trace a Pinecone result <span aria-hidden="true">→</span></button></div>':'')+
       note+details('Read the original exit directions',quotes)+lines+'</div>';
   }
   function busan(){

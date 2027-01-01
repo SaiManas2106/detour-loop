@@ -1,12 +1,51 @@
 # Detour Loop
 
-**Would you publish a detour that sends someone back to the broken elevator?**
+**Two broken elevators. Each notice sends riders to the other one.**
 
-At Boston’s Maverick station, one outage notice sent passengers from elevator 965 to 966. The other sent them back. Detour Loop is a personal agent for transit bulletin editors. It spots conflicts, finds affected draft lines and reopens decisions when the evidence changes. Editors choose what to publish.
+At Boston’s Maverick station, passengers following the posted directions would go from elevator 965 to 966 and back. Detour Loop helps transit editors pause the affected instructions and catch the moment they need another review. The editor decides what to publish.
 
 [**Try the one-minute review →**](https://saimanas2106.github.io/detour-loop/demo/#minute) · [Verify the numbers](https://saimanas2106.github.io/detour-loop/verify/) · [Judge’s guide](docs/entry-evidence.md) · [Sprite run](docs/verification.md)
 
+[![Detour Loop’s Boston exercise. Two elevator outages point at each other while an editor chooses which lines to pause.](docs/guided-review.png)](https://saimanas2106.github.io/detour-loop/demo/#minute)
+
+## Try the decision in one minute
+
+[Open Maverick at 05:05](https://saimanas2106.github.io/detour-loop/demo/#minute). The notices are historical, the draft is fictional and the browser replays recorded results. No sign-in. Reload to clear your choices.
+
+1. **Draft.** The number search caught elevator 965. Which other sentence would you pause? Choose **Compare with Detour Loop**.
+2. **Evidence.** Compare your choices with the agent’s. The alert heading connects Lewis Courtyard to elevator 966 even though the draft omits the number. A separate Pinecone match needs a human check.
+3. **Deadline.** Choose **Mark reviewed at 05:05**, then **Advance one second**. At 07:02:24, both estimates expire. The review reopens even though neither notice has changed.
+4. **Impact.** Choose **See the 10:15 update**. Both notices now mention a shuttle. Check the route before rewriting the draft. Select **Verify counts** to recompute the comparison.
+
+**Why that second matters.** Both estimates expired at 07:02:24. The first edit came at 10:13:55. If the editor waited for new wording, the warning would come [3 hours, 11 minutes and 31 seconds later](https://saimanas2106.github.io/detour-loop/verify/#boston). Across **12,348 Boston alerts**, a local replay kept all **885 time-triggered checks** and avoided **358 obsolete reminders** compared with keeping every announced deadline. [Compare reminder policies](https://saimanas2106.github.io/detour-loop/demo/#timing) · [Recount by year](https://saimanas2106.github.io/detour-loop/verify/#reminders) · [Check the timing method](docs/review-clock.md).
+
+## Follow a sentence through Pinecone and the Sprite
+
+At the end of the review choose **Pinecone + Sprite · Trace copies**. Withdraw the entrance line. The station poster and helpline need a fresh check. Restore it and both still need review. Reset the exercise and withdraw the fare desk line. None of those four copies cited it, so none reopen.
+
+- **Pinecone finds candidates.** The connector searched the draft for related wording. The notices determine the holds. [Compare full text and meaning](https://saimanas2106.github.io/detour-loop/demo/#shift).
+- **The Fly.io Sprite remembers the citations.** After a program restart the agent still knew which copies depended on each line. It rejected stale saves without another search. [Inspect the recorded run](docs/boston-shift.md).
+- **The editor checks the facts.** [Remove just the express fare rule](https://saimanas2106.github.io/detour-loop/demo/#split). The answer about local buses still has support.
+
+The one-second transition runs on the [local watch](docs/between-checks.md). [Open the full demo](https://saimanas2106.github.io/detour-loop/demo/) for the four recorded Sprite checkpoints at 05:02, 05:05, 08:00 and 10:15.
+
+## What the agent changes
+
 **What an editor gets.** A list of sentences to pause, the notice behind each one and a reason to check again even when nobody has posted an update. The editor keeps using their existing publishing tools. [Compare the workflows](docs/competition-review.md#questions-a-buyer-should-ask).
+
+| An editor’s question | Measured result | Explore |
+|---|---|---|
+| What should I open first? | **22 → 12 sentences** across five fictional drafts. All 12 relevant lines retained, matching a simple rule. | [Exclude ambiguous lines](https://saimanas2106.github.io/detour-loop/verify/#drafts) |
+| What does Pinecone add? | **47 vs 43 of 52** answerable questions had every fact in the first two lines compared with local word search. Another 33 had no answer in the fictional draft. | [Change the reading limit](https://saimanas2106.github.io/detour-loop/verify/#search) |
+| Which languages did you test? | **268 passages in 13 languages** across 16 rounds. Three-field agreement rose from 128 to 226 on replay. | [Inspect a passage](https://saimanas2106.github.io/detour-loop/verify/#languages) |
+| How fast are rechecks? | **119.86 → 4.76 seconds** median engine time on one laptop. Reusing readings gave identical results at all 8,664 hourly checks. | [Recalculate the medians](https://saimanas2106.github.io/detour-loop/verify/#speed) |
+
+These are separate experiments. The language replay revisits known passages with AI-assisted labels. [Unseen operators unverified](docs/numbered-validation.md). [Staff savings remain unmeasured](docs/timed-review.md).
+
+[Try the missing heading at lift 858](https://saimanas2106.github.io/detour-loop/demo/#heading) · [Compare updates](https://saimanas2106.github.io/detour-loop/changes/) · [Explore 13 languages](https://saimanas2106.github.io/detour-loop/demo/#languages) · [See both search wins and losses](docs/editor-briefing.md)
+
+<details>
+<summary>Compare retrieval methods, trace copied lines and measure the review queue</summary>
 
 **Who else copied that direction?** At 10:15 in the [one-minute review](https://saimanas2106.github.io/detour-loop/demo/#minute), choose **Pinecone + Sprite · Trace copies**, then **Withdraw entrance line**. The poster and helpline reopen. Two unrelated copies keep their review state. Restoring the words still leaves the decision with the editor. [Follow the recorded search and handoff](https://saimanas2106.github.io/detour-loop/demo/#shift).
 
@@ -17,6 +56,13 @@ On 60 new questions about familiar drafts, Pinecone’s meaning ranking showed e
 **Can we find both facts in a new question?** [Try the voucher example](https://saimanas2106.github.io/detour-loop/demo/#split). A rule for local buses leaves the express fare unanswered. On 20 [fresh two-part questions](docs/witness-review.md) about familiar fictional drafts, Pinecone’s semantic search found both lines in **14 of 15** answerable cases, up from **8 of 15** with a single search. The trade-off is two searches for the same two reading slots. The five missing facts still drew candidates. [Try the handoff](docs/witness-review.md#try-the-review) or [inspect the earlier four examples](docs/fact-desk.md).
 
 For a second case, [find the last boat, then withdraw its departure time](https://saimanas2106.github.io/detour-loop/citations/). [Inspect the separate five-query run and 85 fictional questions](docs/citations.md).
+
+**Would a text search be enough?** [Compare the draft with the alert](https://saimanas2106.github.io/detour-loop/demo/#shortlist). “For step-free entry, use the Lewis Courtyard entrance.” That sentence never says *elevator* or *966*. Across five fictional drafts, numbers find 6 of 9 clear references, keywords find 8 and numbers plus local place names find all 9. [Inspect every method and exception](docs/shortlist.md).
+
+</details>
+
+<details>
+<summary>Explore missing facts, indirect answers and the latest tests on unfamiliar questions</summary>
 
 **What if the draft lacks the answer?** [Try a rider’s question](https://saimanas2106.github.io/detour-loop/demo/#facts). An elevator number cannot tell you whether a power chair and companion will fit. The local check flagged 18 of 20 missing facts in development. [See how it fared on published transit FAQs](docs/evidence-check.md).
 
@@ -29,6 +75,8 @@ For a second case, [find the last boat, then withdraw its departure time](https:
 **Can an indirect answer survive a stricter check?** [Compare independent passage scores on 53 questions from six new websites](docs/alignment-review.md). Both readers made 42 correct suggestions out of 52 and found 42 of 61 answerable cases. The new verifier remains experimental.
 
 **How did the earlier reader perform?** On [73 new passenger questions from eight websites](docs/complete-review.md), the optional reader recovered four valid suggestions and identified six more gaps across paired tests. It kept the nine earlier indirect successes out of 27 opportunities. It still suggested a line on 13 of 61 clear gaps, so an editor checks the evidence.
+
+</details>
 
 <details>
 <summary>Explore earlier experiments on wording, fares, timing and missing answers</summary>
@@ -59,24 +107,8 @@ For a second case, [find the last boat, then withdraw its departure time](https:
 
 </details>
 
-## Try the decision in one minute
-
-[Open the historical Boston case](https://saimanas2106.github.io/detour-loop/demo/#minute). No sign-in. The draft is fictional. Your choices disappear on reload.
-
-1. **Which lines would you pause?** Leave the number search selected or make your own choice. Compare it with Detour Loop. The alert heading connects Lewis Courtyard to elevator 966. A separate Pinecone result raises a question for the editor.
-2. **Mark reviewed at 05:05.** Advance one second from 07:02:23. Neither notice changed. Both estimates expired, so the two directions need another check.
-3. **See the 10:15 update.** Both notices now mention a shuttle. Verify that option before rewriting. Check how often the agent would ask for a fresh look across six periods of Boston alerts.
-4. **Withdraw one line.** The Fly.io Sprite remembered which copies cited the entrance advice across a program restart. Two reopen and still need review after you restore the text. Reset and withdraw the fare desk line instead. None of the four copies cited it, so none reopen.
-
-The one-second transition runs on the [local watch](docs/between-checks.md). [Open the full demo](https://saimanas2106.github.io/detour-loop/demo/) for the four recorded Sprite checkpoints at 05:02, 05:05, 08:00 and 10:15.
-
-**Would a text search be enough?** [Compare the draft with the alert](https://saimanas2106.github.io/detour-loop/demo/#shortlist). “For step-free entry, use the Lewis Courtyard entrance.” That sentence never says *elevator* or *966*. Across five fictional drafts, numbers find 6 of 9 clear references, keywords find 8 and numbers plus local place names find all 9. [Inspect every method and exception](docs/shortlist.md).
-
-Both estimates expired at 07:02:24. The first edit came at 10:13:55. [Inspect the three-hour gap](https://saimanas2106.github.io/detour-loop/verify/#boston). Across **12,348 Boston alerts**, a local replay kept all **885 time-triggered checks** and avoided **358 obsolete reminders** compared with keeping every announced deadline. [Compare reminder policies](https://saimanas2106.github.io/detour-loop/demo/#timing) · [Recount by year](https://saimanas2106.github.io/detour-loop/verify/#reminders) · [Check the timing method](docs/review-clock.md).
-
-[![Maverick’s two conflicting directions and the editor’s decision](docs/guided-review.png)](https://saimanas2106.github.io/detour-loop/demo/)
-
-## What the agent changes
+<details>
+<summary>Compare the workflow with an alert console and inspect two more failure cases</summary>
 
 **Could an existing alert console do this?** Try the [buyer’s comparison](docs/competition-review.md#where-this-fits-in-the-market). A simple [equipment-word rule](docs/number-search.md) held its own on Boston revisions. The test for an editor is whether a second outage brings the affected sentence back for review while there is still time to act. [Questions and worked answers](docs/judge-questions.md).
 
@@ -84,16 +116,7 @@ Both estimates expired at 07:02:24. The first edit came at 10:13:55. [Inspect th
 
 **What if there’s no loop and no deadline?** At Back Bay, a new alert made a four-day-old instruction worth checking. [Decide whether to reuse elevator 853](docs/editor-value.md). In a local replay of 571 alerts without end times, 34 links involved 26 earlier notices. A lift-number index found exactly the same pairs. The example shows why the draft still needs review after a notice is withdrawn.
 
-| An editor’s question | Measured result | Explore |
-|---|---|---|
-| What should I open first? | **22 → 12 sentences** across five fictional drafts. All 12 relevant lines retained, matching a simple rule. | [Exclude ambiguous lines](https://saimanas2106.github.io/detour-loop/verify/#drafts) |
-| What does Pinecone add? | **47 vs 43 of 52** answerable questions had every fact in the first two lines compared with local word search. Another 33 had no answer in the fictional draft. | [Change the reading limit](https://saimanas2106.github.io/detour-loop/verify/#search) |
-| Which languages did you test? | **268 passages in 13 languages** across 16 rounds. Three-field agreement rose from 128 to 226 on replay. | [Inspect a passage](https://saimanas2106.github.io/detour-loop/verify/#languages) |
-| How fast are rechecks? | **119.86 → 4.76 seconds** median engine time on one laptop. Reusing readings gave identical results at all 8,664 hourly checks. | [Recalculate the medians](https://saimanas2106.github.io/detour-loop/verify/#speed) |
-
-These are separate experiments. The language replay revisits known passages with AI-assisted labels. [Unseen operators unverified](docs/numbered-validation.md). [Staff savings remain unmeasured](docs/timed-review.md).
-
-[Try the missing heading at lift 858](https://saimanas2106.github.io/detour-loop/demo/#heading) · [Compare updates](https://saimanas2106.github.io/detour-loop/changes/) · [Explore 13 languages](https://saimanas2106.github.io/detour-loop/demo/#languages) · [See both search wins and losses](docs/editor-briefing.md)
+</details>
 
 <details>
 <summary>Explore nine more tests, from failed searches to international cases</summary>
