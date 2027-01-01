@@ -1,0 +1,172 @@
+{
+  "W01": {
+    "facts": [
+      "elm07",
+      "elm08"
+    ],
+    "indirect": [
+      2
+    ]
+  },
+  "W02": {
+    "facts": [
+      "elm03",
+      "elm05"
+    ],
+    "indirect": []
+  },
+  "W03": {
+    "facts": [
+      "forge05",
+      "forge11"
+    ],
+    "indirect": [
+      1
+    ]
+  },
+  "W04": {
+    "facts": [
+      "forge07",
+      null
+    ],
+    "indirect": [
+      1
+    ]
+  },
+  "W05": {
+    "facts": [
+      "larch04",
+      "larch07"
+    ],
+    "indirect": [
+      1,
+      2
+    ]
+  },
+  "W06": {
+    "facts": [
+      "larch11",
+      "larch02"
+    ],
+    "indirect": []
+  },
+  "W07": {
+    "facts": [
+      "marsh07",
+      "marsh08"
+    ],
+    "indirect": [
+      1
+    ]
+  },
+  "W08": {
+    "facts": [
+      "marsh04",
+      null
+    ],
+    "indirect": [
+      1
+    ]
+  },
+  "W09": {
+    "facts": [
+      "canal04",
+      "canal05"
+    ],
+    "indirect": [
+      1
+    ]
+  },
+  "W10": {
+    "facts": [
+      "canal11",
+      "canal10"
+    ],
+    "indirect": [
+      2
+    ]
+  },
+  "W11": {
+    "facts": [
+      "glen06",
+      "glen07"
+    ],
+    "indirect": [
+      1
+    ]
+  },
+  "W12": {
+    "facts": [
+      "glen12",
+      null
+    ],
+    "indirect": []
+  },
+  "W13": {
+    "facts": [
+      "orchard07",
+      "orchard09"
+    ],
+    "indirect": [
+      2
+    ]
+  },
+  "W14": {
+    "facts": [
+      "orchard12",
+      "orchard02"
+    ],
+    "indirect": [
+      1,
+      2
+    ]
+  },
+  "W15": {
+    "facts": [
+      "pier12",
+      "pier11"
+    ],
+    "indirect": [
+      1
+    ]
+  },
+  "W16": {
+    "facts": [
+      "pier09",
+      null
+    ],
+    "indirect": []
+  },
+  "W17": {
+    "facts": [
+      "summit01",
+      "summit03"
+    ],
+    "indirect": [
+      1
+    ]
+  },
+  "W18": {
+    "facts": [
+      "summit09",
+      "summit11"
+    ],
+    "indirect": [
+      2
+    ]
+  },
+  "W19": {
+    "facts": [
+      "m03",
+      "m04"
+    ],
+    "indirect": []
+  },
+  "W20": {
+    "facts": [
+      "m05",
+      null
+    ],
+    "indirect": []
+  }
+}
