@@ -1,0 +1,222 @@
+{
+  "triples": {
+    "trail": [
+      "DIU",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DDI",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "coast": [
+      "DUI",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "glas": [
+      "DII",
+      "DII",
+      "III",
+      "DII",
+      "DDI",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "dub": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "III",
+      "DII"
+    ],
+    "hop": [
+      "DID",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DUI",
+      "DII",
+      "DII"
+    ],
+    "ams": [
+      "DII",
+      "DII",
+      "III",
+      "DII",
+      "DII",
+      "DII",
+      "III",
+      "DII",
+      "DII"
+    ],
+    "eng": [
+      "DDI",
+      "DII",
+      "DII",
+      "DII",
+      "DUD",
+      "DIU",
+      "DDI",
+      "DDI",
+      "DII",
+      "DII"
+    ],
+    "hcoo": [
+      "UII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DID",
+      "DII"
+    ]
+  },
+  "conditions": {
+    "trail": [
+      2,
+      7,
+      9,
+      10
+    ],
+    "coast": [
+      2,
+      4,
+      5
+    ],
+    "glas": [
+      2,
+      7,
+      8,
+      9
+    ],
+    "dub": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "hop": [
+      2,
+      3,
+      4,
+      5,
+      7,
+      9
+    ],
+    "ams": [
+      1,
+      5,
+      6,
+      8,
+      9
+    ],
+    "eng": [
+      2,
+      4,
+      6,
+      7,
+      9,
+      10
+    ],
+    "hcoo": [
+      2,
+      3,
+      5,
+      6,
+      9,
+      10
+    ]
+  },
+  "indirect": {
+    "trail": [
+      [
+        6,
+        2
+      ],
+      [
+        9,
+        1
+      ]
+    ],
+    "coast": [
+      [
+        3,
+        1
+      ]
+    ],
+    "glas": [
+      [
+        2,
+        1
+      ],
+      [
+        5,
+        2
+      ]
+    ],
+    "dub": [
+      [
+        5,
+        1
+      ]
+    ],
+    "hop": [
+      [
+        1,
+        3
+      ]
+    ],
+    "ams": [
+      [
+        8,
+        1
+      ]
+    ],
+    "eng": [
+      [
+        5,
+        3
+      ],
+      [
+        6,
+        1
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        7,
+        2
+      ]
+    ],
+    "hcoo": [
+      [
+        9,
+        1
+      ],
+      [
+        9,
+        3
+      ]
+    ]
+  }
+}
