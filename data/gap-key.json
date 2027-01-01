@@ -1,0 +1,281 @@
+{
+  "triples": {
+    "blue": [
+      "UII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "III",
+      "DUI",
+      "DII"
+    ],
+    "royal": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DID",
+      "UII"
+    ],
+    "fork": [
+      "UID",
+      "DII",
+      "DII",
+      "DDI",
+      "DII",
+      "DII",
+      "III",
+      "III",
+      "DII",
+      "DII"
+    ],
+    "loop": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DDD",
+      "DII"
+    ],
+    "city": [
+      "DDI",
+      "DII",
+      "DII",
+      "DII",
+      "DDI",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "kintyre": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "redcar": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "super": [
+      "III",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "yosemite": [
+      "DDI",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "pacific": [
+      "III",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "surf": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "III",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "verde": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "III",
+      "DII",
+      "DII"
+    ]
+  },
+  "indirect": {
+    "blue": [],
+    "royal": [
+      [
+        5,
+        1
+      ]
+    ],
+    "fork": [],
+    "loop": [
+      [
+        1,
+        1
+      ],
+      [
+        9,
+        1
+      ]
+    ],
+    "city": [
+      [
+        6,
+        1
+      ]
+    ],
+    "kintyre": [],
+    "redcar": [
+      [
+        7,
+        1
+      ]
+    ],
+    "super": [],
+    "yosemite": [],
+    "pacific": [
+      [
+        3,
+        1
+      ]
+    ],
+    "surf": [],
+    "verde": [
+      [
+        6,
+        1
+      ]
+    ]
+  },
+  "conditions": {
+    "blue": [
+      1,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "royal": [
+      2,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10
+    ],
+    "fork": [
+      1,
+      3,
+      4,
+      5,
+      6
+    ],
+    "loop": [
+      1,
+      4,
+      5,
+      6,
+      8
+    ],
+    "city": [
+      5,
+      8,
+      10
+    ],
+    "kintyre": [
+      5,
+      6,
+      8,
+      9
+    ],
+    "redcar": [
+      3,
+      5,
+      6,
+      7
+    ],
+    "super": [
+      2,
+      8,
+      10
+    ],
+    "yosemite": [
+      4,
+      6
+    ],
+    "pacific": [
+      4,
+      6,
+      7
+    ],
+    "surf": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "verde": [
+      3,
+      7,
+      9,
+      10
+    ]
+  },
+  "notes": {
+    "order": "Sample and passage numbers are one-based. D sufficient, I insufficient, U uncertain. Published answer first, then the two closest alternatives in order. All labels are project judgments.",
+    "conditions": "Question depends on a particular circumstance, trip, time, access need, eligibility or service variant.",
+    "blue": "1 warns of sellouts but walk-up sales remain unclear. 7 gives arrival or boarding without both requested facts. 8 rival does not distinguish support animals explicitly.",
+    "royal": "5 lap child fare inferred from seat purchase requirement. 9 has two specific accessibility descriptions. 10 lacks a clear account of both packages and timing.",
+    "fork": "1 boarding versus entitlement to a seat is ambiguous in the reply. 7 gives an example rather than a timetable. Excluding table cars does not identify coach car numbers for 8.",
+    "loop": "1 a window sale implies reservations can be skipped. 8 has three answers. 9 the walking demands establish the challenge.",
+    "city": "At 5 the redemption rule matters for the first stop. At 6 signage limitations explain recognition.",
+    "redcar": "7 Ontario charters and itinerary assistance cover the proposed outing.",
+    "super": "1 points elsewhere. For 8 multiple stops alone does not explain the number or its variability.",
+    "yosemite": "1 two passages describe the sights.",
+    "pacific": "1 opening times do not establish departure times. For 3 the described return is on foot or by shuttle.",
+    "surf": "6 booking and information channels do not identify where to get the bus.",
+    "verde": "6 a check-in deadline and advice to come early imply an arrival window. 8 does not give the running days."
+  }
+}
