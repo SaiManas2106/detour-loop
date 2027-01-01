@@ -77,15 +77,16 @@ def compare(verifier, question, active, selected, show, conditions=False):
     return hint is not None
 
 
-def present(verifier, question, active, selected, show, conditions=False, intent=False):
+def present(verifier, question, active, selected, show, conditions=False, intent=False, booking=False):
     """Render a single advisory and preserve the ordinary detail check if scoring fails."""
-    if not intent or verifier is None or not selected:
+    if not (intent or booking) or verifier is None or not selected:
         check = explain(question, active, selected, show, comparing=verifier is not None)
         return check, compare(verifier, question, active, selected, show, conditions)
 
     from tools.review_question import intent_notes, intent_view, missing_note
     try:
-        advice, scoped, expanded = intent_view(question, active, selected, verifier.scores(question, active))
+        advice, scoped, expanded = intent_view(question, active, selected, verifier.scores(question, active),
+                                               booking=booking)
     except Exception:
         show("Comparison unavailable. Check the full draft manually.")
         return explain(question, active, selected, show), False
@@ -103,7 +104,7 @@ def present(verifier, question, active, selected, show, conditions=False, intent
     return check, (scoped.compare is not None or bool(scoped.prompts)) and check.action == "review"
 
 
-def choices(book, key, lookup, read, show, verifier=None, conditions=False, intent=False):
+def choices(book, key, lookup, read, show, verifier=None, conditions=False, intent=False, booking=False):
     question = book.questions[key]
     docs = book.pools[question["station"]][0]
     show(question["query"])
@@ -127,7 +128,7 @@ def choices(book, key, lookup, read, show, verifier=None, conditions=False, inte
     # Only reuse an identical selection in this open question and this one version.
     # A rejected or changed snapshot can never pass the original citation token check.
     previous = tuple(first)
-    last = present(verifier, question["query"], current, first, show, conditions, intent)
+    last = present(verifier, question["query"], current, first, show, conditions, intent, booking)
     if view["cited"]:
         show("Prior citations · " + ", ".join(view["cited"]) + " · " + view["state"])
     while True:
@@ -143,8 +144,8 @@ def choices(book, key, lookup, read, show, verifier=None, conditions=False, inte
             raise ValueError("Cite distinct current lines at this station")
         # A top result might be absent from the actual selection. Preserve the same
         # version token across the intervention so a concurrent withdrawal wins.
-        if not intent or tuple(lines) != previous:
-            last = present(verifier, question["query"], current, lines, show, conditions, intent)
+        if not (intent or booking) or tuple(lines) != previous:
+            last = present(verifier, question["query"], current, lines, show, conditions, intent, booking)
             previous = tuple(lines)
         check, reconsider = last
         if reconsider:
@@ -164,7 +165,7 @@ def choices(book, key, lookup, read, show, verifier=None, conditions=False, inte
         return
 
 
-def session(book, lookup, read=input, show=print, verifier=None, conditions=False, intent=False):
+def session(book, lookup, read=input, show=print, verifier=None, conditions=False, intent=False, booking=False):
     show("Fictional practice station drafts · No live travel information")
     while True:
         outstanding = book.pending()
@@ -177,7 +178,8 @@ def session(book, lookup, read=input, show=print, verifier=None, conditions=Fals
             if cmd == "quit":
                 return
             if cmd in book.questions:
-                choices(book, cmd, lookup, read, show, verifier=verifier, conditions=conditions, intent=intent)
+                choices(book, cmd, lookup, read, show, verifier=verifier, conditions=conditions,
+                        intent=intent, booking=booking)
                 continue
             parts = cmd.split()
             if len(parts) != 2 or parts[0] not in ("withdraw", "restore"):
@@ -203,7 +205,10 @@ def main():
     comparison.add_argument("--models", type=Path, help="Compare the current draft with two installed CPU models")
     parser.add_argument("--conditions", action="store_true", help="Check trip conditions with saved scores or --models")
     parser.add_argument("--intent", action="store_true", help="Check requested facts and trip conditions")
+    parser.add_argument("--booking", action="store_true", help="Include local reservation and booking evidence checks")
     args = parser.parse_args()
+    if args.booking:
+        args.intent = True
     if args.intent:
         args.conditions = True
     if args.conditions and not args.models:
@@ -260,7 +265,8 @@ def main():
         if verifier is None:
             session(book, lookup)
         else:
-            session(book, lookup, verifier=verifier, conditions=args.conditions, intent=args.intent)
+            session(book, lookup, verifier=verifier, conditions=args.conditions, intent=args.intent,
+                    booking=args.booking)
 
 
 if __name__ == "__main__":

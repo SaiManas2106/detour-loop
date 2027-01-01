@@ -22,6 +22,8 @@ For a second case, [find the last boat, then withdraw its departure time](https:
 
 [Find a discount code, redeem it, then ask how much it saves](docs/detail-review.md). In an eight-site test, the optional editor removed one false prompt and kept all 33 useful warnings across 55 clear, topic-screened pairs. When both alternatives were insufficient, it retained all 51 prior warnings on 162 proposals. [See the earlier trial that lost a warning](docs/fare-review.md).
 
+**Do I need a reservation? How early can I reserve?** [Try the same driver instruction against both questions](docs/booking-review.md). In a 12-site test the optional `--booking` check reduced false prompts from 22 to 18 across 105 clear pairs and kept all 63 useful warnings. Precision reached 77.8% with 60.0% recall. All four improvements involved familiar phrasing. A separate indirect-answer experiment on eight more sites showed no gain and remains outside the editor.
+
 **What if neither line answers the question?** [Try a bike question with and without a rack policy](docs/support-review.md). In a follow-up on ten fresh sites, an experimental reader caught 78 of 200 unsupported selections, up from 52. On a separate comparison within the same sample it found six more gaps and raised one extra false prompt. The comparison is available offline. The editor keeps its existing behavior.
 
 [Try three questions about one bike surcharge](docs/request-review.md). An explanation can answer “why?” while leaving “how much?” unresolved. On the earlier 80 clear pairs the requested-fact check caught one extra insufficient answer without dropping any previous warning. False prompts stayed at ten.

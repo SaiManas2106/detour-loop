@@ -15,6 +15,8 @@ from tools.wide_eval import bm25
 DRAFTS = "d945585a9c570b40dda5245aee6cf81294ff4da12a639aa736dff1c1456773d6"
 FARE_DEMO = "cab2f16f791ac48810bb2fb1688588e1fd7c854580ad63437826869235bb52cb"
 DETAIL_DEMO = "06bfbb1294894d4f3c26bff5837ae4404ffab06ba12a1c7e9f416d2d38261488"
+BOOKING_DEMO = "e83bc9a9b57dd17426d2310a6b25b09481b1301d062ce28b1b6fcd70f9b80533"
+BOOKING_EXAMPLES = ("need", "limit", "open")
 DETAIL_EXAMPLES = ("locate", "redeem", "price", "payment")
 FARE_EXAMPLES = ("discount", "amount", "proof", "inclusion", "booking")
 DEMO = "3ecf4f19c15789420cf5ee3baba15e8de5f57a0fe6fd42d47239219e42d57dcb"
@@ -82,15 +84,34 @@ def describe_unresolved_code(query, lines, advice):
     return replace(advice, request=request, matches=matches)
 
 
-def intent_view(query, lines, chosen, scores, *, fares=False):
+def describe_booking_window(query, lines, scores, advice):
+    """Explain a generic procedure label only if a visible line has usable timing evidence."""
+    if advice.request.kinds != ("procedure",) or advice.scoped.prompts or advice.scoped.preferred is not None:
+        return advice
+    from booking_review import NOTICE, resolve
+    window = "booking window"
+    matches = {k: (window,) if resolve(query, lines[k], (NOTICE,), scores[k]) == window else ()
+               for k in advice.visible}
+    if not any(matches.values()):
+        return advice
+    return replace(advice, request=replace(advice.request, form=window, kinds=(window,)), matches=matches)
+
+
+def intent_view(query, lines, chosen, scores, *, fares=False, booking=False):
     """Keep earlier context visible even if the answer form changes the prompt."""
-    if fares:
+    if booking and fares:
+        raise ValueError("Compare the booking and fare checks separately")
+    if booking:
+        from booking_review import review
+    elif fares:
         from fare_guard import review
     else:
         from detail_review import review
     advice = review(query, lines, chosen, scores)
     if not fares:
         advice = describe_unresolved_code(query, lines, advice)
+    if booking:
+        advice = describe_booking_window(query, lines, scores, advice)
     prior = advice.scoped.original
     check = advice.checks
     expanded = tuple(dict.fromkeys(k for label in check.outside for k in check.cues[label]))
@@ -128,9 +149,11 @@ def intent_result(advice, scoped, extra):
                 explained=advice.explained, manual_review_required=True)
 
 
-def decision(query, lines, chosen, scores, conditions=False, intent=False, *, fares=False):
-    if intent or fares:
-        base = intent_view(query, lines, chosen, scores)
+def decision(query, lines, chosen, scores, conditions=False, intent=False, *, fares=False, booking=False):
+    if intent or fares or booking:
+        if booking and fares:
+            raise ValueError("Compare the booking and fare checks separately")
+        base = intent_view(query, lines, chosen, scores, booking=booking)
         outcome = intent_result(*base)
         if fares:
             # Leave every editor-facing field intact, including prompts that the trial would drop.
@@ -180,20 +203,27 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--case", choices=tuple(examples()), help="Read one fictional case with recorded scores")
-    source.add_argument("--example", choices=("reason", "requirements", "cost", *FARE_EXAMPLES, *DETAIL_EXAMPLES),
+    source.add_argument("--example", choices=("reason", "requirements", "cost", *FARE_EXAMPLES, *DETAIL_EXAMPLES,
+                                            *BOOKING_EXAMPLES),
                         help="Compare questions about the fictional bike and ticket drafts")
     source.add_argument("--stdin", action="store_true", help="Read one local JSON draft, output IDs only")
     parser.add_argument("--models", type=Path, help="Local model directory, required for new text")
     parser.add_argument("--intent", action="store_true", help="Inspect the requested fact and trip conditions")
+    parser.add_argument("--booking", action="store_true", help="Check reservation details and booking instructions")
     parser.add_argument("--fares", action="store_true", help="Compare experimental fare checks alongside --intent")
     parser.add_argument("--conditions", action="store_true", help="Explain conflicting trip conditions")
     parser.add_argument("--select", nargs="+", help="Compare these line IDs in the fictional case")
     args = parser.parse_args()
+    booking = args.booking or args.example in BOOKING_EXAMPLES
+    if booking and (args.fares or args.example in FARE_EXAMPLES):
+        parser.error("Use --booking separately from the fare experiment.")
     if args.stdin and (not args.models or args.select):
         parser.error("Use --models with --stdin. Supply any selection inside the JSON.")
     try:
         if args.example:
-            if args.example in DETAIL_EXAMPLES:
+            if args.example in BOOKING_EXAMPLES:
+                demo = locked("booking-demo", BOOKING_DEMO)
+            elif args.example in DETAIL_EXAMPLES:
                 demo = locked("detail-demo", DETAIL_DEMO)
             elif args.example in FARE_EXAMPLES:
                 demo = locked("fare-demo", FARE_DEMO)
@@ -211,7 +241,7 @@ def main():
                   else demo["scores"][args.example] if args.example
                   else locked("scenario-scores", SCORES)[args.case])
         outcome = decision(query, lines, chosen, scores, conditions=args.conditions, intent=args.intent or bool(args.example),
-                           fares=args.fares or args.example in FARE_EXAMPLES)
+                           fares=args.fares or args.example in FARE_EXAMPLES, booking=booking)
     except Exception:
         parser.exit(2, "Comparison unavailable. Check the input and model files. Review the draft manually.\n")
     if args.stdin:
@@ -219,6 +249,12 @@ def main():
         return
     print("Fictional practice draft ·", "Local CPU" if args.models else "Recorded scores")
     print(query)
+    if args.example in BOOKING_EXAMPLES:
+        earlier = decision(query, lines, chosen, scores, intent=True)
+        if earlier["outside"] and not outcome["outside"]:
+            print("Earlier check · Asked for a separate line about " + ", ".join(earlier["outside"]) + ".")
+        if args.example == "limit" and "advance notice" in outcome["outside"]:
+            print("Being allowed to board today does not say how early reservations open.")
     if args.example in DETAIL_EXAMPLES:
         from answer_roles import review as reference
         old = reference(query, lines, chosen, scores)
