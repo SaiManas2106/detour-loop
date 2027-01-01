@@ -1,0 +1,139 @@
+{
+  "triples": {
+    "air": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "UII",
+      "DII",
+      "DDI",
+      "DII"
+    ],
+    "conway": [
+      "DDI",
+      "DDD",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DUI",
+      "DII",
+      "DII"
+    ],
+    "durango": [
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DII"
+    ],
+    "gold": [
+      "DII",
+      "DII",
+      "DII",
+      "DDI",
+      "DDI",
+      "DII",
+      "DII",
+      "DII",
+      "DII",
+      "DDI"
+    ]
+  },
+  "indirect": {
+    "air": [
+      [
+        3,
+        1
+      ],
+      [
+        9,
+        2
+      ]
+    ],
+    "conway": [
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        10,
+        1
+      ]
+    ],
+    "durango": [
+      [
+        6,
+        1
+      ],
+      [
+        9,
+        1
+      ]
+    ],
+    "gold": [
+      [
+        4,
+        2
+      ],
+      [
+        5,
+        2
+      ]
+    ]
+  },
+  "conditions": {
+    "air": [
+      2,
+      3,
+      4,
+      5,
+      7,
+      9,
+      10
+    ],
+    "conway": [
+      2,
+      4,
+      5,
+      7,
+      8,
+      9,
+      10
+    ],
+    "durango": [
+      5,
+      6,
+      10
+    ],
+    "gold": [
+      4,
+      5,
+      6,
+      9,
+      10
+    ]
+  },
+  "notes": [
+    "A stated free waiting allowance does not establish the maximum time a driver will wait. A seating restriction on just one excursion may be incomplete for a general exclusion question.",
+    "Equal fares at contrasting times and days establish price parity. A separate named excursion establishes the existence of other options.",
+    "Reserved seating answers whether free seat choice is allowed. A network list explicitly naming a destination on a connecting bus supports the connection."
+  ]
+}
