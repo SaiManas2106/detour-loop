@@ -9,6 +9,7 @@ sys.path.insert(0, str(ROOT))
 from question_parts import combine, scope
 from single_passage import inspect
 from policy_evidence import supplement
+from evidence_chain import trace, separate, recognize
 from tools import review_question as editor
 
 
@@ -40,7 +41,7 @@ def example(name):
     return q, lines, list(lines), read
 
 
-def review(q, lines, selected, score, withdraw=None, *, compare_policy=False):
+def review(q, lines, selected, score, withdraw=None, *, compare_policy=False, trace_parts=False):
     if withdraw is not None and (withdraw not in lines or len(lines) < 2):
         raise ValueError("Check withdrawal ID")
     # Keep one immutable set of question/passage scores for the two views.
@@ -58,6 +59,9 @@ def review(q, lines, selected, score, withdraw=None, *, compare_policy=False):
         # Neither whole-question experiment met its release criteria.
         # Keep the original result visible and show disagreements only on request.
         view["standalone"] = dict(suggestion=earlier.line, status=earlier.status, basis=earlier.basis)
+        if trace_parts and not separate(q).parts:
+            trial = recognize(q, current, *signals)
+            view["experimental_whole"] = dict(suggestion=trial.line, status=trial.status, basis=trial.basis)
         if compare_policy:
             extra = supplement(q, current, *signals)
         else:
@@ -85,9 +89,39 @@ def review(q, lines, selected, score, withdraw=None, *, compare_policy=False):
             history = [{"part": i, "id": d["suggestion"]} for i, d in enumerate(current["parts"], 1)
                        if d["suggestion"] in remaining]
             changes = dict(removed=withdraw, recheck=lost, prior_references=history, after=after)
+        if trace_parts:
+            changes["trace"] = trace(q, lines, read, withdraw)
     except (ValueError, KeyError, TypeError, ArithmeticError, RuntimeError):
         return report
     return dict(report, status="compared", current=current, **changes)
+
+
+def show_trace(q, comparison):
+    """Public practice questions only. The private input path emits IDs and statuses."""
+    print("Experimental citation check · every part needs review")
+    if comparison is None:
+        print("No reliable split. Check the original question manually.")
+        return
+    for key in ("current", "after"):
+        if key not in comparison:
+            continue
+        if key == "after":
+            print("After removing", comparison["removed"])
+        else:
+            print("With all lines")
+        for i, (part, row) in enumerate(zip(separate(q).parts, comparison[key]["parts"], strict=True), 1):
+            identifier = row["suggestion"]
+            if identifier is None:
+                status = "ask for evidence" if row["status"] == "ask" else "no supported line selected"
+            elif i in comparison[key]["retained"]:
+                status = "earlier reference " + identifier + " · verify again"
+            else:
+                status = "inspect " + identifier
+            if key == "after" and i in comparison["recheck"]:
+                status = "source removed · " + status
+            print(i, part, "·", status)
+    if comparison["shared_context"]:
+        print("Check shared conditions against the entire question.")
 
 
 def run():
@@ -97,6 +131,7 @@ def run():
     source.add_argument("--example", choices=EXAMPLES)
     parser.add_argument("--withdraw", help="Preview removal of one ID from current evidence")
     parser.add_argument("--models", type=Path)
+    parser.add_argument("--trace", action="store_true", help="Compare experimental citations and unresolved parts")
     parser.add_argument("--compare-policy", action="store_true", help="Include two rejected whole-question experiments")
     args = parser.parse_args()
     try:
@@ -109,7 +144,8 @@ def run():
         if args.models is not None:
             from tools.coverage_eval import Cpu
             read = Cpu(args.models)
-        result = review(q, lines, selected, read, args.withdraw, compare_policy=args.compare_policy)
+        result = review(q, lines, selected, read, args.withdraw,
+                        compare_policy=args.compare_policy, trace_parts=args.trace)
     except Exception:
         parser.exit(2, "Check input, withdrawal ID and installed models. Review manually.\n")
     if args.stdin:
@@ -118,7 +154,9 @@ def run():
         print("Fictional practice ·", q)
         for k, value in lines.items():
             print(k, value)
-        for key in ["current", "after"]:
+        if args.trace:
+            show_trace(q, result["trace"])
+        for key in ([] if args.trace and not args.compare_policy else ["current", "after"]):
             if key not in result:
                 continue
             if key == "after":

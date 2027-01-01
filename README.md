@@ -16,7 +16,7 @@ For a second case, [find the last boat, then withdraw its departure time](https:
 
 **What if the draft lacks the answer?** [Try a rider’s question](https://saimanas2106.github.io/detour-loop/demo/#facts). An elevator number cannot tell you whether a power chair and companion will fit. The local check flagged 18 of 20 missing facts in development. [See how it fared on published transit FAQs](docs/evidence-check.md).
 
-**Can one line answer both questions?** [Try a two-part request](docs/coverage-review.md). In 30 constructed exercises from real FAQs, checking each part separately found 40 of 56 answerable parts, up from 15 with one suggestion. After a withdrawal it found just 8 of 57. Two separate trials on 91 and 60 new questions kept the earlier whole-question reader in place. Both new variants missed our release criteria.
+**What if only half the answer survives?** [Try a two-part request](docs/chain-review.md). In 22 constructed exercises using real FAQ questions, the experimental reader recovered 29 of 41 answerable parts after a withdrawal. The previous interface showed 23 useful references including its history. Two of the new reader’s 31 suggestions lacked clear support. The separate test on 70 new questions kept the default editor unchanged. [See the earlier comparison](docs/coverage-review.md).
 
 <details>
 <summary>Explore earlier experiments on wording, fares, timing and missing answers</summary>
